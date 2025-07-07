@@ -1,6 +1,7 @@
 import { HttpClient } from "@angular/common/http";
 import { Injectable } from "@angular/core";
 import { BehaviorSubject, forkJoin, Observable, of } from "rxjs";
+import { QuadBubbleChartComponent } from "../chart-components/quad-bubble-chart/quad-bubble-chart.component";
 
 @Injectable({
   providedIn: 'root'
@@ -12,6 +13,7 @@ export class ChartService {
 
   selectionType$ = this.selectionTypeSubject.asObservable();
   selectionValue$ = this.selectionValueSubject.asObservable();
+  loader: any;
 
 
 
@@ -162,13 +164,9 @@ export class ChartService {
           ]
         };
         break;
-      // Add other widget configurations here as needed
-      case 'otherWidgetId':
-        widgetConfig = {
-          // Define another widget's configuration
-        };
-        break;
 
+     
+      // Add other widget configurations here as needed
       default:
         widgetConfig = null; // Handle invalid widgetId if necessary
         break;

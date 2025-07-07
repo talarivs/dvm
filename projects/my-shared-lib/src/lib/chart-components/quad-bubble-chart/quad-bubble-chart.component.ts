@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { AfterViewInit, ChangeDetectorRef, Component, EventEmitter, Input, OnDestroy, OnInit, Output } from '@angular/core';
+import { AfterViewInit, ChangeDetectorRef, Component, ElementRef, EventEmitter, Input, OnChanges, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTooltipModule } from '@angular/material/tooltip';
@@ -8,6 +8,10 @@ import { NgxEchartsModule } from 'ngx-echarts';
 import { ConfigService } from '../../shared-services/config-service';
 import { EChartsOption } from 'echarts';
 import { HttpClient } from '@angular/common/http';
+import * as ecStatRaw from 'echarts-stat';
+import { Subscription } from 'rxjs';
+
+const ecStat: any = ecStatRaw;
 
 @Component({
   selector: 'app-quad-bubble-chart',
@@ -25,93 +29,123 @@ import { HttpClient } from '@angular/common/http';
 })
 export class QuadBubbleChartComponent implements AfterViewInit, OnDestroy {
   @Input() data!: any;
-  private myChart!: echarts.ECharts;
+  private chart!: echarts.ECharts;
 
   ngAfterViewInit(): void {
     const chartDom = document.getElementById(this.data.widgetId);
     if (chartDom) {
-      this.myChart = echarts.init(chartDom);
+      this.chart = echarts.init(chartDom);
       this.renderChart();
       window.addEventListener('resize', this.resizeChart);
     }
   }
 
   private renderChart(): void {
-    const config = this.data.data;
-    const regions = config?.regions || [];
-    const points = config?.points || [];
+    echarts.registerTransform(ecStat.transform.clustering);
 
-    const graphicRects = regions.map((region: any) => ({
-      type: 'rect',
-      left: `${region.x}%`,
-      top: `${100 - region.y - region.height}%`,
-      shape: { width: `${region.width}%`, height: `${region.height}%` },
-      style: { fill: region.color, opacity: 0.4 },
-      z: -1
-    }));
+    const raw = this.resolvePath(this.data, this.data.series);
+    const clusterCount = this.data.clusterCount || 4;
+    const symbolSize = this.data.symbolSize || 15;
 
-    const graphicLabels = regions.map((region: any) => ({
-      type: 'text',
-      left: `${region.x + region.width - 5}%`,
-      top: `${100 - region.y - 5}%`,
-      style: {
-        text: region.name,
-        font: 'bold 14px sans-serif',
-        fill: '#000'
-      }
-    }));
+    const points: number[][] = [
+      ...(raw?.q1 ?? []),
+      ...(raw?.q2 ?? []),
+      ...(raw?.q3 ?? []),
+      ...(raw?.q4 ?? [])
+    ];
 
-    const seriesData = points.map((point: any) => ({
-      value: point.value,
-      name: point.name,
-      itemStyle: { color: point.color }
-    }));
+    const dimensionClusterIndex = 2;
+
+    const COLOR_ALL = [
+      '#37A2DA', '#e06343', '#37a354',
+      '#b55dba', '#b5bd48', '#8378EA', '#96BFFF'
+    ];
 
     const option: echarts.EChartsOption = {
-      title: { text: this.data.title || '', left: 'center' },
+      dataset: [
+        { source: points },
+        {
+          transform: {
+            type: 'ecStat:clustering',
+            config: {
+              clusterCount,
+              outputType: 'single',
+              outputClusterIndexDimension: dimensionClusterIndex
+            }
+          }
+        }
+      ],
+      tooltip: {
+        trigger: 'item',
+        formatter: (params: any) => `x: ${params.data[0]}, y: ${params.data[1]}`
+      },
+      visualMap: {
+        type: 'piecewise',
+        dimension: dimensionClusterIndex,
+        selectedMode: 'multiple',
+        pieces: Array.from({ length: clusterCount }, (_, i) => ({
+          value: i,
+          label: `Cluster ${i}`,
+          color: COLOR_ALL[i]
+        }))
+      },
       xAxis: {
-        min: config.xAxis.min,
-        max: config.xAxis.max,
+        min: this.data.xAxis?.min ?? 0,
+        max: this.data.xAxis?.max ?? 10,
         splitLine: { show: false }
       },
       yAxis: {
-        min: config.yAxis.min,
-        max: config.yAxis.max,
+        min: this.data.yAxis?.min ?? 0,
+        max: this.data.yAxis?.max ?? 10,
         splitLine: { show: false }
       },
-      tooltip: {
-        trigger: 'item',
-        formatter: (params: any) => {
-          const [x, y, size] = params.data.value;
-          return `${params.data.name}<br/>X: ${x}, Y: ${y}, Size: ${size}`;
-        }
-      },
-      graphic: [...graphicRects, ...graphicLabels],
+      grid: { left: 60, right: 20, top: 20, bottom: 30 },
       series: [
         {
           type: 'scatter',
-          data: seriesData,
-          symbolSize: (data: any[]) => data[2],
-          label: {
-            show: true,
-            formatter: (param: any) => param.data.name,
-            position: 'top',
-            color: '#333'
+          datasetIndex: 1,
+          encode: { tooltip: [0, 1] },
+          symbolSize,
+          itemStyle: {
+            borderColor: 'transparent'
           },
-          emphasis: { focus: 'series' }
+          markArea: {
+            silent: true,
+            itemStyle: { opacity: 0.2 },
+            data: this.getQuadrantAreas()
+          }
         }
       ]
     };
 
-    this.myChart.setOption(option);
+    this.chart.setOption(option);
+  }
+
+  private getQuadrantAreas(): any[] {
+    return (this.data.quadrantBackgrounds || []).map((quad: any) => ([
+      {
+        name: '',
+        xAxis: quad.xAxis,
+        yAxis: quad.yAxis,
+        itemStyle: { color: quad.color }
+      },
+      {
+        xAxis: quad.x2,
+        yAxis: quad.y2
+      }
+    ]));
+  }
+
+  private resolvePath(obj: any, path: string): any {
+    return path.split('.').reduce((o, key) => (o ? o[key] : undefined), obj);
   }
 
   private resizeChart = () => {
-    this.myChart?.resize();
+    this.chart?.resize();
   };
 
   ngOnDestroy(): void {
     window.removeEventListener('resize', this.resizeChart);
-    this.myChart?.dispose();
+    this.chart?.dispose();
   }
 }

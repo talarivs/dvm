@@ -16,10 +16,12 @@ import { DashboardComponent } from "./dashboard/dashboard.component";
 import { HttpClientModule, provideHttpClient } from '@angular/common/http';
 import { WidgetRendererComponent } from './widget-renderer/widget-renderer.component';
 import { SideNavbarComponent } from '../../../my-shared-lib/src/lib/chart-components/side-navbar/side-navbar.component';
+import { NgxEchartsModule } from 'ngx-echarts';
 
 @Component({
   selector: 'app-root',
   providers: [HttpClientModule],
+  standalone:true,
   imports: [    
     CommonModule,
     MatCardModule,
@@ -29,7 +31,8 @@ import { SideNavbarComponent } from '../../../my-shared-lib/src/lib/chart-compon
     MatButtonModule,
     MatInputModule,
     MatRadioModule,
-    SideNavbarComponent
+    SideNavbarComponent,
+    NgxEchartsModule,
   ],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss'
