@@ -1,0 +1,68 @@
+import { Injectable, ComponentFactoryResolver, ViewContainerRef } from '@angular/core';
+import { NumberStatsComponent } from '../../../../my-app/src/app/number-stats/number-stats.component';
+import { BarChartComponent } from '../chart-components/bar-chart/bar-chart.component';
+import { LineChartComponent } from '../chart-components/line-chart/line-chart.component';
+import { PieChartComponent } from '../chart-components/pie-chart/pie-chart.component';
+import { BubbleChartComponent } from '../chart-components/bubble-chart/bubble-chart.component';
+import { CountComponent } from '../chart-components/step-line-chart/count.component';
+import { StackedAreaChartComponent } from '../chart-components/stacked-area-chart/stacked-area-chart.component';
+import { WaterfallChartComponent } from '../chart-components/waterfall-chart/waterfall-chart.component';
+import { QuadBubbleChartComponent } from '../chart-components/quad-bubble-chart/quad-bubble-chart.component';
+
+
+@Injectable({
+    providedIn: 'root'
+})
+export class ChartRendererService {
+    constructor(private componentFactoryResolver: ComponentFactoryResolver) { }
+
+    renderChart(
+        type: string,
+        viewContainerRef: ViewContainerRef,
+        chartData: any
+    ): void {
+        viewContainerRef.clear();
+
+        let component: any;
+
+        switch (type) {
+            case 'count':
+                component = CountComponent;
+                break;
+            case 'line-chart':
+                component = LineChartComponent;
+                break;
+            case 'bar-chart':
+                component = BarChartComponent;
+                break;
+            case 'pie-chart':
+                component = PieChartComponent;
+                break;
+            case 'number-states':
+                component = NumberStatsComponent;
+                break;
+            case 'bubble-chart':
+                component = BubbleChartComponent;
+                break;
+            case 'stacked-area-chart':
+                component = StackedAreaChartComponent;
+                break;
+            case 'waterfall-chart':
+                component = WaterfallChartComponent;
+                break;
+            case 'quad-bubble-chart':
+                component = QuadBubbleChartComponent;
+                break;
+            default:
+                console.error(`Unknown chart type: ${type}`);
+                return;
+        }
+
+        const componentFactory = this.componentFactoryResolver.resolveComponentFactory(component);
+        const componentRef = viewContainerRef.createComponent(componentFactory);
+
+        if (componentRef.instance) {
+            (componentRef.instance as any).data = chartData;
+        }
+    }
+}

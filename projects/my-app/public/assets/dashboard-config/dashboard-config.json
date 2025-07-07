@@ -1,0 +1,130 @@
+[
+  {
+    "id": "row1",
+    "title": "Stats",
+    "stats": [
+      {
+        "widgetId": "widget1",
+        "type": "number-states",
+        "value": "data",
+        "title": "Total Users",
+        "class": "col-12 col-md-6 col-sm-12 col-lg-3",
+        "bgColor": "rgb(177, 53, 84)",
+        "description": "Active users",
+        "apiUrl": "assets/stats-config/total-user-stats.json"
+      },
+      {
+        "widgetId": "widget2",
+        "type": "number-states",
+        "value": "data",
+        "title": "Total customer",
+        "class": "col-12 col-md-6 col-sm-12 col-lg-3",
+        "bgColor": "rgb(53, 162, 177)",
+        "description": "Active users",
+        "apiUrl": "assets/stats-config/total-customer.json"
+      },
+      {
+        "widgetId": "widget3",
+        "type": "number-states",
+        "value": "data",
+        "title": "Total sales",
+        "class": "col-12 col-md-6 col-sm-12 col-lg-3",
+        "bgColor": "rgb(100, 53, 177)",
+        "description": "Current Sale ",
+        "apiUrl": "assets/stats-config/total-sales.json"
+      },
+      {
+        "widgetId": "widget4",
+        "type": "number-states",
+        "value": "data",
+        "title": "Total Profit",
+        "class": " col-12 col-md-6 col-sm-12 col-lg-3",
+        "bgColor": "rgb(122, 114, 246)",
+        "description": "Current Sale",
+        "apiUrl": "assets/stats-config/total-loss.json"
+      }
+    ]
+  },
+  {
+    "id": "row2",
+    "title": "Chart examples",
+    "stats": [
+      {
+        "widgetId": "widget5",
+        "type": "line-chart",
+        "title": "Revenue Growth",
+        "class": " col-12 col-md-6 col-sm-12 col-lg-4",
+        "apiUrl": "assets/charts-config/line-chart-config.json",
+        "xAxis": "data.category",
+        "yAxis": "value",
+        "series": "data.value"
+      },
+      {
+        "widgetId": "widget6",
+        "type": "bar-chart",
+        "title": "Sales Overview",
+        "class": " col-12 col-md-6 col-sm-12 col-lg-4",
+        "apiUrl": "assets/charts-config/bar-chart-config.json",
+        "xAxis": "data.category",
+        "yAxis": "value",
+        "series": "data.value"
+      },
+      {
+        "widgetId": "widget7",
+        "type": "bubble-chart",
+        "title": "GDP Growth",
+        "class": " col-12 col-md-6 col-sm-12 col-lg-4",
+        "apiUrl": "assets/charts-config/bubble-chart-config.json",
+        "xAxis": "GDP per Capita",
+        "yAxis": "Life Expectancy",
+        "series": "data.points"
+      }
+    ]
+  },
+  {
+    "id": "row3",
+    "title": "Custom charts",
+    "stats": [
+      {
+        "widgetId": "widget8",
+        "type": "pie-chart",
+        "title": "Performance Details",
+        "class": " col-12 col-md-6 col-sm-12 col-lg-4",
+        "apiUrl": "assets/charts-config/pie-chart-config.json",
+        "series": "data"
+      },
+      {
+        "widgetId": "widget9",
+        "type": "stacked-area-chart",
+        "title": "Website Traffic Trends",
+        "class": " col-12 col-md-6 col-sm-12 col-lg-4",
+        "apiUrl": "assets/charts-config/stacked-area-chart-config.json",
+        "xAxis": "data.category",
+        "yAxis": "value",
+        "series": "data.series"
+      },
+      {
+        "widgetId": "widget10",
+        "type": "waterfall-chart",
+        "title": "Quarterly Profit Breakdown",
+        "class": "col-12 col-md-6 col-sm-12 col-lg-4",
+        "apiUrl": "assets/charts-config/waterfall-chart-config.json",
+        "xAxis": "data.category",
+        "series": "data.series"
+      }
+    ]
+  },
+  {
+    "id": "row4",
+    "title": "Custom charts",
+    "stats": [
+      {
+        "widgetId": "widget11",
+        "type": "quad-bubble-chart",
+        "title": "Product Health Quadrant",
+        "apiUrl": "assets/quad-axis-chart-data/quad-bubble-chart-config.json",
+        "series": "data.points"     
+      }
+    ]
+  }
+]

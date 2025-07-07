@@ -1,0 +1,20 @@
+{
+   "data": {
+  "xAxis": { "min": 0, "max": 100 },
+  "yAxis": { "min": 0, "max": 100 },
+  "regions": [
+    { "name": "Caution Zone", "x": 0, "y": 50, "width": 50, "height": 50, "color": "#FFFFCC" },
+    { "name": "Growth", "x": 50, "y": 50, "width": 50, "height": 50, "color": "#A7D99C" },
+    { "name": "Harvest", "x": 0, "y": 0, "width": 50, "height": 50, "color": "#D3D3D3" },
+    { "name": "Core/Niche", "x": 50, "y": 0, "width": 50, "height": 50, "color": "#B3E5FC" }
+  ],
+  "points": [
+    { "name": "Q60 MIN", "value": [25, 75, 90], "color": "green" },
+    { "name": "Q78 MIN", "value": [25, 60, 40], "color": "blue" },
+    { "name": "Q95 MIN", "value": [25, 45, 20], "color": "green" },
+    { "name": "Q60 OG", "value": [55, 75, 30], "color": "green" },
+    { "name": "V903", "value": [75, 75, 70], "color": "blue" },
+    { "name": "Q50 OG", "value": [75, 60, 50], "color": "blue" }
+  ]
+}
+}

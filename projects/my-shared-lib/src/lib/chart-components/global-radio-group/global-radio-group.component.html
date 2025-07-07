@@ -1,0 +1,10 @@
+<div *ngIf="radioLabel">
+  <label>{{ radioLabel }}</label><br />
+</div>
+
+<mat-radio-group [(ngModel)]="selectedRegion" (change)="onRegionChange($event.value)">
+  <mat-radio-button *ngFor="let option of radioOptions" [value]="option" class="me-3">
+    {{ option }}
+  </mat-radio-button>
+</mat-radio-group>
+
