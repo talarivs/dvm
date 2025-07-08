@@ -5,11 +5,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import * as echarts from 'echarts';
 import { NgxEchartsModule } from 'ngx-echarts';
-import { ConfigService } from '../../shared-services/config-service';
-import { EChartsOption } from 'echarts';
-import { HttpClient } from '@angular/common/http';
 import * as ecStatRaw from 'echarts-stat';
-import { Subscription } from 'rxjs';
 
 const ecStat: any = ecStatRaw;
 

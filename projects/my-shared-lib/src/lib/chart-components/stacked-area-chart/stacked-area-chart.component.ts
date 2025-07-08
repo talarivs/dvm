@@ -27,8 +27,8 @@ export class StackedAreaChartComponent implements AfterViewInit, OnDestroy {
   }
 
   private renderChart(): void {
-    const xAxisData = this.resolvePath(this.data, this.data.xAxis); // e.g., data.category
-    const seriesRaw = this.resolvePath(this.data, this.data.series); // e.g., data.series
+    const xAxisData = this.resolvePath(this.data, this.data.xAxis);
+    const seriesRaw = this.resolvePath(this.data, this.data.series);
 
     if (!xAxisData || !Array.isArray(seriesRaw)) {
       console.warn('Invalid xAxis or series data for stacked area chart');
@@ -46,7 +46,7 @@ export class StackedAreaChartComponent implements AfterViewInit, OnDestroy {
 
     const option = {
       title: {
-        text: this.data.title || ''
+        // text: this.data.title || ''
       },
       tooltip: {
         trigger: 'axis'

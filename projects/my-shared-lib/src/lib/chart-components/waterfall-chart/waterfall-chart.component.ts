@@ -40,7 +40,7 @@ export class WaterfallChartComponent implements AfterViewInit, OnDestroy {
 
     const option = {
       title: {
-        text: this.data.title || ''
+        // text: this.data.title || ''
       },
       tooltip: {
         trigger: 'axis',

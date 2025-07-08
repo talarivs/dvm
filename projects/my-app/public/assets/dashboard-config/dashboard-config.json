@@ -75,8 +75,8 @@
         "title": "GDP Growth",
         "class": " col-12 col-md-6 col-sm-12 col-lg-4",
         "apiUrl": "assets/charts-config/bubble-chart-config.json",
-        "xAxis": "GDP per Capita",
-        "yAxis": "Life Expectancy",
+        "xAxis": "",
+        "yAxis": "",
         "series": "data.points"
       }
     ]

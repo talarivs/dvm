@@ -35,7 +35,7 @@ export class PieChartComponent implements AfterViewInit, OnDestroy {
 
     const option = {
       title: {
-        text: this.data.title || '',
+        // text: this.data.title || '',
         left: 'center'
       },
       tooltip: {

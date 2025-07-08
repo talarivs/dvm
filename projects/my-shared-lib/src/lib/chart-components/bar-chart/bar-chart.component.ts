@@ -47,7 +47,7 @@ ngAfterViewInit(): void {
   const seriesData = this.resolvePath(this.data, this.data.series);
 
   const option = {
-    title: { text: this.data.title || '' },
+    // title: { text: this.data.title || '' },
     tooltip: { trigger: 'axis' },
     xAxis: {
       type: 'category',

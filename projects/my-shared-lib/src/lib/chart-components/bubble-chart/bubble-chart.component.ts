@@ -29,12 +29,12 @@ export class BubbleChartComponent implements AfterViewInit {
   }
 
  private renderChart(): void {
-  const seriesData = this.resolvePath(this.data, this.data.series);  // ✅ FIXED HERE
+  const seriesData = this.resolvePath(this.data, this.data.series); 
 
-  console.log('Series Data:', seriesData);  // ← should show your point array
+  console.log('Series Data:', seriesData); 
 
   const option = {
-    title: { text: this.data.title || '' },
+    // title: { text: this.data.title || '' },
     tooltip: {
       trigger: 'item',
       formatter: function (params: any) {
@@ -48,12 +48,12 @@ export class BubbleChartComponent implements AfterViewInit {
       }
     },
     xAxis: {
-      name: this.data.xAxis || 'GDP',
+      name: this.data.xAxis,
       scale: true,
       min: 0
     },
     yAxis: {
-      name: this.data.yAxis || 'Life Expectancy',
+      name: this.data.yAxis,
       scale: true,
       min: 60
     },
@@ -62,7 +62,7 @@ export class BubbleChartComponent implements AfterViewInit {
         type: 'scatter',
         data: seriesData,
         symbolSize: function (data: any[]) {
-          return Math.sqrt(data[2]) / 100;  // Adjust as needed
+          return Math.sqrt(data[2]) / 100; 
         },
         emphasis: {
           focus: 'series',
