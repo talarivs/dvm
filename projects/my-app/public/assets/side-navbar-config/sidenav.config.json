@@ -1,0 +1,12 @@
+[
+  {
+    "name": "dashboard",
+    "icon": "dashboard",
+    "path": "/dashboard"
+  },
+  {
+    "name": "dashboard1",
+    "icon": "dashboard_customize",
+    "path": "/dashboard1"
+  }
+]

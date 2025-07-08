@@ -5,7 +5,21 @@ import { LineChartComponent } from '../../../my-shared-lib/src/lib/chart-compone
 import { QuadBubbleChartComponent } from '../../../my-shared-lib/src/lib/chart-components/quad-bubble-chart/quad-bubble-chart.component';
 
 export const routes: Routes = [
-  { path: '', component:DashboardComponent },
+  {
+    path: '', component: DashboardComponent,
+    data: { configFile: 'dashboard-config.json' }
+  },
+
+  {
+    path: 'dashboard',
+    component: DashboardComponent,
+    data: { configFile: 'dashboard-config.json' }
+  },
+  {
+    path: 'dashboard1',
+    component: DashboardComponent,
+    data: { configFile: 'dashboard-one-config.json' }
+  },
   { path: 'sales-overview', component: BarChartComponent },
   { path: 'revenue-growth', component: LineChartComponent },
   { path: 'product-health', component: QuadBubbleChartComponent }

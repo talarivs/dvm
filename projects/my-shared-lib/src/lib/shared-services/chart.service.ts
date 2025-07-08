@@ -13,12 +13,14 @@ export class ChartService {
 
   selectionType$ = this.selectionTypeSubject.asObservable();
   selectionValue$ = this.selectionValueSubject.asObservable();
-  loader: any;
 
 
 
   constructor(
-    private http: HttpClient) { }
+    private http: HttpClient
+  ) { }
+
+
   setSelection(type: 'year' | 'region', value: string | number) {
     this.selectionTypeSubject.next(type);
     this.selectionValueSubject.next(value);
@@ -41,25 +43,11 @@ export class ChartService {
   getSelectionType(): 'year' | 'region' {
     return this.selectionTypeSubject.getValue();
   }
-  // private selectedYearSubject = new BehaviorSubject<number>(2023);
-  // selection$ = this.selectedYearSubject.asObservable();
 
-  // constructor(
-  //   private http: HttpClient) { }
-
-
-  // setSelectedYear(year: number) {
-  //   this.selectedYearSubject.next(year);
-  // }
-
-  // getSelectedYear(): number {
-  //   return this.selectedYearSubject.getValue();
-  // }
-
-
-  getChart(): Observable<any> {
-    return this.http.get<any>('/assets/dashboard-config/dashboard-config.json');
+  getChart(configFileName: string): Observable<any> {
+    return this.http.get(`/assets/dashboard-config/${configFileName}`);
   }
+
 
   getChartConfig(url: string): Observable<any> {
     return this.http.get<any>(url);

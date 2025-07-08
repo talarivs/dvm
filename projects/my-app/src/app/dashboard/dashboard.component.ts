@@ -6,12 +6,12 @@ import { WidgetRendererComponent } from '../widget-renderer/widget-renderer.comp
 import { ChartRendererService } from '../../../../my-shared-lib/src/lib/shared-services/chart-renderer.service';
 import { ChartService } from '../../../../my-shared-lib/src/lib/shared-services/chart.service';
 import { forkJoin, map } from 'rxjs';
-import { GlobalDropdownComponent } from '../../../../my-shared-lib/src/lib/chart-components/global-dropdown/global-dropdown.component';
 import { GlobalSelectionComponent } from '../../../../my-shared-lib/src/lib/chart-components/global-selection/global-selection.component';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-dashboard',
-  imports: [HttpClientModule, WidgetRendererComponent, ],
+  imports: [HttpClientModule, WidgetRendererComponent, GlobalSelectionComponent ],
   standalone: true,
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.scss'
@@ -24,14 +24,22 @@ export class DashboardComponent implements OnInit {
 
   globalDropdownConfig: any;
   selectedYear: number = 2024;
+  configFileName!: string;
 
   constructor(
     private chartRendererService: ChartRendererService,
     private http: HttpClient,
     public _chartService: ChartService,
+     private route: ActivatedRoute
   ) { }
 
   ngOnInit() {
+
+    const data = this.route.snapshot.data;
+    if (data['configFile']) {
+      this.configFileName = data['configFile'];
+    }
+
     this.loadCharts();
   }
 
@@ -40,7 +48,7 @@ export class DashboardComponent implements OnInit {
   }
 
   loadCharts() {
-    this._chartService.getChart().subscribe((response) => {
+    this._chartService.getChart(this.configFileName).subscribe((response) => {
       const statObservables: any[] = [];
 
       response.forEach((res: any) => {

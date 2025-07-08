@@ -1,0 +1,102 @@
+[
+  {
+    "id": "row1",
+    "title": "Stats",
+    "stats": [
+      {
+        "widgetId": "widget1",
+        "type": "number-states",
+        "value": "data",
+        "title": "Total Users",
+        "class": "col-12 col-md-6 col-sm-12 col-lg-3",
+        "bgColor": "rgb(177, 53, 84)",
+        "description": "Active users",
+        "apiUrl": "assets/stats-config/total-user-stats.json"
+      },
+      {
+        "widgetId": "widget2",
+        "type": "number-states",
+        "value": "data",
+        "title": "Total customer",
+        "class": "col-12 col-md-6 col-sm-12 col-lg-3",
+        "bgColor": "rgb(53, 162, 177)",
+        "description": "Active users",
+        "apiUrl": "assets/stats-config/total-customer.json"
+      },
+      {
+        "widgetId": "widget3",
+        "type": "number-states",
+        "value": "data",
+        "title": "Total sales",
+        "class": "col-12 col-md-6 col-sm-12 col-lg-3",
+        "bgColor": "rgb(100, 53, 177)",
+        "description": "Current Sale ",
+        "apiUrl": "assets/stats-config/total-sales.json"
+      },
+      {
+        "widgetId": "widget4",
+        "type": "number-states",
+        "value": "data",
+        "title": "Total Profit",
+        "class": " col-12 col-md-6 col-sm-12 col-lg-3",
+        "bgColor": "rgb(122, 114, 246)",
+        "description": "Current Sale",
+        "apiUrl": "assets/stats-config/total-loss.json"
+      }
+    ]
+  },
+  {
+    "id": "row4",
+    "title": "Quadrant Chart Only",
+    "stats": [
+      {
+        "widgetId": "widget16",
+        "type": "quad-bubble-chart",
+        "title": "Quadrant Bubble Chart",
+        "class": " col-12 col-md-6 col-sm-12 col-lg-4",
+        "apiUrl": "assets/quad-axis-chart-data/quad-bubble-chart-config.json",
+        "series": "data",
+        "clusterCount": 4,
+        "symbolSize": 15,
+        "xAxis": {
+          "min": -5,
+          "max": 5
+        },
+        "yAxis": {
+          "min": -5,
+          "max": 5
+        },
+        "quadrantBackgrounds": [
+          {
+            "xAxis": 0,
+            "yAxis": 0,
+            "x2": 5,
+            "y2": 5,
+            "color": "#B3E5FC"
+          },
+          {
+            "xAxis": -5,
+            "yAxis": 0,
+            "x2": 0,
+            "y2": 5,
+            "color": "#C8E6C9"
+          },
+          {
+            "xAxis": -5,
+            "yAxis": -5,
+            "x2": 0,
+            "y2": 0,
+            "color": "#FFCDD2"
+          },
+          {
+            "xAxis": 0,
+            "yAxis": -5,
+            "x2": 5,
+            "y2": 0,
+            "color": "#FFF9C4"
+          }
+        ]
+      }
+    ]
+  }
+]
