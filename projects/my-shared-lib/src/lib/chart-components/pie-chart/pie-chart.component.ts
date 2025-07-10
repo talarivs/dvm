@@ -35,7 +35,7 @@ export class PieChartComponent implements AfterViewInit, OnDestroy {
 
 
   private renderChart(chartData?: [{ name: string; value: number }]): void {
-    debugger
+    // debugger
     const option = {
       title: {
         left: 'center'

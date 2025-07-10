@@ -8,5 +8,10 @@
     "name": "dashboard1",
     "icon": "dashboard_customize",
     "path": "/dashboard1"
+  },
+  {
+    "name": "layout",
+    "icon": "dashboard_customize",
+    "path": "/layout"
   }
 ]
