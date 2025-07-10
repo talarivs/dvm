@@ -1,7 +1,7 @@
 import { AfterViewInit, Component, OnInit, QueryList, ViewChild, ViewChildren, ViewContainerRef } from '@angular/core';
 import { HttpClient, HttpClientModule } from '@angular/common/http';
 import { NumberStatsComponent } from "../number-stats/number-stats.component";
-import { NgClass } from '@angular/common';
+import { CommonModule, NgClass } from '@angular/common';
 import { WidgetRendererComponent } from '../widget-renderer/widget-renderer.component';
 import { ChartRendererService } from '../../../../my-shared-lib/src/lib/shared-services/chart-renderer.service';
 import { ChartService } from '../../../../my-shared-lib/src/lib/shared-services/chart.service';
@@ -11,13 +11,13 @@ import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-dashboard',
-  imports: [HttpClientModule, WidgetRendererComponent, GlobalSelectionComponent ],
+  imports: [HttpClientModule, WidgetRendererComponent, GlobalSelectionComponent, CommonModule ],
   standalone: true,
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.scss'
 })
 export class DashboardComponent implements OnInit {
-  charts: any[] = [];
+  configurations: any[] = [];
   dashboardType: any;
   @ViewChildren('chartContainer', { read: ViewContainerRef })
   chartContainers!: QueryList<ViewContainerRef>;
@@ -48,63 +48,7 @@ export class DashboardComponent implements OnInit {
   }
 
   loadCharts() {
-    this._chartService.getChart(this.configFileName).subscribe((response) => {
-      const statObservables: any[] = [];
-
-      response.forEach((res: any) => {
-        res.stats.forEach((stat: any) => {
-          statObservables.push(
-            this._chartService.getChartConfig(stat.apiUrl).pipe(
-              map((statData) => ({ stat, statData }))
-            )
-          );
-        });
-      });
-
-      forkJoin(statObservables).subscribe((results) => {
-        results.forEach(({ stat, statData }) => {
-          delete stat.apiUrl;
-          Object.assign(stat, statData);
-        });
-
-        this.charts = response;
-      });
-    });
+    this._chartService.getChart(this.configFileName).subscribe((response) => this.configurations = response);
   }
 
 }
-
-
-// ngOnInit() {
-//   // Fetch charts from API
-//   this._chartService.getChart().subscribe((response) => {
-//     const statObservables: any[] = [];
-
-//     if (response) {
-//       response.forEach((res: any) => {
-//         res.stats.forEach((stat: any) => {
-
-//           statObservables.push(
-//             this._chartService.getStatData(stat.apiUrl).pipe(
-
-//               map((statData) => ({ stat, statData }))
-//             )
-//           );
-//         });
-//       });
-//     }
-
-//     forkJoin(statObservables).subscribe((results) => {
-
-//       results.forEach(({ stat, statData }) => {
-//         delete stat.apiUrl;
-//         Object.assign(stat, statData);
-//       });
-
-
-//       console.log(response);
-//       this.charts = response;
-//       this.dashboardType = 'Client Dashboard';
-//     });
-//   });
-// }

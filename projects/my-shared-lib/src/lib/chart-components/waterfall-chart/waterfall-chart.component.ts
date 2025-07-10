@@ -20,27 +20,26 @@ export class WaterfallChartComponent implements AfterViewInit, OnDestroy {
 
 
   ngAfterViewInit(): void {
-    const chartDom = document.getElementById(this.data.widgetId);
-    if (!chartDom) return;
-
-    this.myChart = echarts.init(chartDom);
-
-    this.renderChart();
-    window.addEventListener('resize', this.resizeChart);
+    this.chartService.getChartConfig(this.data?.apiUrl).subscribe({
+      next: (value) => {
+        const chartDom = document.getElementById(this.data.widgetId);
+        if (chartDom && value) {
+          this.myChart = echarts.init(chartDom);
+          this.myChart.showLoading();
+          this.renderChart(value?.data);
+          window.addEventListener('resize', this.resizeChart);
+        }
+      },
+      error: (err) => {
+        this.myChart.showLoading();
+      },
+    })
   }
 
-  private renderChart(): void {
-    const xAxisData = this.resolvePath(this.data, this.data.xAxis);
-    const seriesData = this.resolvePath(this.data, this.data.series);
-
-    if (!xAxisData || !seriesData) {
-      console.warn('Invalid xAxis or series data for waterfall chart');
-      return;
-    }
+  private renderChart(chartData?: { category: string[]; series: any[] }): void {
 
     const option = {
       title: {
-        // text: this.data.title || ''
       },
       tooltip: {
         trigger: 'axis',
@@ -66,19 +65,17 @@ export class WaterfallChartComponent implements AfterViewInit, OnDestroy {
       },
       xAxis: {
         type: 'category',
-        data: xAxisData
       },
       yAxis: {
         type: 'value'
       },
-      series: seriesData
+      series: chartData?.series
     };
 
     this.myChart.setOption(option);
-  }
-
-  private resolvePath(obj: any, path: string): any {
-    return path?.split('.').reduce((acc, key) => acc && acc[key], obj);
+    setTimeout(() => {
+      this.myChart.hideLoading();
+    }, 1000);
   }
 
   private resizeChart = () => {

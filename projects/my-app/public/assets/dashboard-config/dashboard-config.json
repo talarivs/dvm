@@ -2,20 +2,43 @@
   {
     "id": "row1",
     "title": "Stats",
-    "stats": [
+    "columns": [
       {
         "widgetId": "widget1",
-        "type": "number-states",
+        "type": "number-stats",
         "value": "data",
         "title": "Total Users",
         "class": "col-12 col-md-6 col-sm-12 col-lg-3",
         "bgColor": "rgb(177, 53, 84)",
         "description": "Active users",
-        "apiUrl": "assets/stats-config/total-user-stats.json"
+        "apiUrl": "assets/stats-config/total-user-stats.json",
+        "rows": [
+          {
+            "id": "row1",
+            "title": "Sales Oportunity",
+            "columns": [
+              {
+                "type": "number-stats",
+                "value": "data",
+                "title": "Current Engine System Price",
+                "apiUrl": ""
+              }
+            ]
+          },
+          {
+            "id": "row1",
+            "title": "CSec Opportunity",
+            "columns": [
+              {
+
+              }
+            ]
+          }
+        ]
       },
       {
         "widgetId": "widget2",
-        "type": "number-states",
+        "type": "number-stats",
         "value": "data",
         "title": "Total customer",
         "class": "col-12 col-md-6 col-sm-12 col-lg-3",
@@ -25,7 +48,7 @@
       },
       {
         "widgetId": "widget3",
-        "type": "number-states",
+        "type": "number-stats",
         "value": "data",
         "title": "Total sales",
         "class": "col-12 col-md-6 col-sm-12 col-lg-3",
@@ -35,7 +58,7 @@
       },
       {
         "widgetId": "widget4",
-        "type": "number-states",
+        "type": "number-stats",
         "value": "data",
         "title": "Total Profit",
         "class": " col-12 col-md-6 col-sm-12 col-lg-3",
@@ -48,7 +71,7 @@
   {
     "id": "row2",
     "title": "Chart examples",
-    "stats": [
+    "columns": [
       {
         "widgetId": "widget5",
         "type": "line-chart",
@@ -84,7 +107,7 @@
   {
     "id": "row3",
     "title": "Custom charts",
-    "stats": [
+    "columns": [
       {
         "widgetId": "widget8",
         "type": "pie-chart",
@@ -116,7 +139,7 @@
   },
   {
     "id": "row4",
-    "title": "Custom charts",
+   
     "stats": [
       {
         "widgetId": "widget11",

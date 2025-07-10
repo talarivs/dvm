@@ -28,18 +28,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
       const container = this.chartContainers.first;
       const chart = this.charts;
       if (chart) {
-        this.chartService.getWidgetData(chart.widgetId).subscribe(
-          res => {
-            const chartConfiguration = res;
-
-            const chartWithData = {
-              ...chart,
-              ...chartConfiguration?.chart  // specifically pass chart config for bubble charts
-            };
-
-            this.chartRendererService.renderChart(chart.type, container, chartWithData);
-          }
-        )
+        this.chartRendererService.renderChart(chart.type, container, chart);
       }
     }
   }

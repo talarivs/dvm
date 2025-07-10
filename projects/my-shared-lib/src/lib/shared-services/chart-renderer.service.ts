@@ -38,7 +38,7 @@ export class ChartRendererService {
             case 'pie-chart':
                 component = PieChartComponent;
                 break;
-            case 'number-states':
+            case 'number-stats':
                 component = NumberStatsComponent;
                 break;
             case 'bubble-chart':

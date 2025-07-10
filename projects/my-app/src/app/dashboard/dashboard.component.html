@@ -1,11 +1,11 @@
 <app-global-selection></app-global-selection>
 
 <div>
-  @for(item of charts; track $index){
+  @for(item of configurations; track $index){
   <div class="row d-flex">
     <h2>{{item?.title}}</h2>
-    @for(chart of item.stats; track $index){
-    <div class="col {{chart.class}}">
+    @for(chart of item?.columns; track $index){
+    <div class="col {{chart?.class}}">
       <app-widget-renderer [charts]="chart"></app-widget-renderer>
     </div>
     }
