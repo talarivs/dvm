@@ -1,7 +1,6 @@
 import { AfterViewInit, Component, Input, OnDestroy, OnInit } from '@angular/core';
 import * as echarts from 'echarts';
-import { Subscription } from 'rxjs';
-import { ChartService } from '../../shared-services/chart.service';
+import { ConfigService } from '../../shared-services/config.service';
 
 @Component({
   selector: 'app-pie-chart',
@@ -13,11 +12,10 @@ export class PieChartComponent implements AfterViewInit, OnDestroy {
   private myChart!: echarts.ECharts;
   private resizeHandler = () => this.myChart?.resize();
 
-  private subscription!: Subscription;
-  constructor(private chartService: ChartService) { }
+  constructor(private configService: ConfigService) { }
 
   ngAfterViewInit(): void {
-    this.chartService.getChartConfig(this.data?.apiUrl).subscribe({
+    this.configService.getChartConfig(this.data?.apiUrl).subscribe({
       next: (value) => {
         const chartDom = document.getElementById(this.data.widgetId);
         if (chartDom && value) {

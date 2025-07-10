@@ -1,7 +1,7 @@
 import { AfterViewInit, Component, Input, OnInit } from '@angular/core';
 import * as echarts from 'echarts';
 import { combineLatest, Subscription } from 'rxjs';
-import { ChartService } from '../../shared-services/chart.service';
+import { ConfigService } from '../../shared-services/config.service';
 
 @Component({
   selector: 'app-count',
@@ -15,7 +15,7 @@ export class CountComponent implements AfterViewInit {
 
   private subscription!: Subscription;
 
-  constructor(private chartService: ChartService) { }
+  constructor(private configService: ConfigService) { }
 
   ngAfterViewInit(): void {
     const chartDom = document.getElementById(this.data.widgetId);
@@ -24,16 +24,16 @@ export class CountComponent implements AfterViewInit {
     }
 
     this.subscription = combineLatest([
-      this.chartService.selectionType$,
-      this.chartService.selectionValue$
+      this.configService.selectionType$,
+      this.configService.selectionValue$
     ]).subscribe(([type, value]) => {
       this.renderChart(type, value);
     });
 
     // Initial load
     this.renderChart(
-      this.chartService.getSelectionType(),
-      this.chartService.getSelectedValue()
+      this.configService.getSelectionType(),
+      this.configService.getSelectedValue()
     );
 
     this.addResizeListener();
@@ -50,7 +50,7 @@ export class CountComponent implements AfterViewInit {
       return;
     }
 
-    this.chartService.getChartConfig(config.apiUrl).subscribe((loadedData) => {
+    this.configService.getChartConfig(config.apiUrl).subscribe((loadedData) => {
       const xAxis = this.resolvePath(loadedData, config.xAxis);
       const yAxis = config.yAxis;
 
@@ -97,167 +97,3 @@ export class CountComponent implements AfterViewInit {
     this.myChart?.dispose();
   }
 }
-
-
-// ngAfterViewInit(): void {
-//     this.initializeChart(this.chartService.getSelectedYear());
-//     this.addResizeListener();
-
-//     this.subscription = this.chartService.selection$.subscribe((year) => {
-//       this.updateChartForYear(year);
-//     });
-//   }
-
-//   private initializeChart(year: number): void {
-//     const chartDom = document.getElementById(this.data.widgetId);
-//     if (chartDom) {
-//       if (this.myChart) {
-//         this.myChart.dispose();
-//       }
-
-//       this.myChart = echarts.init(chartDom);
-//       this.updateChartForYear(year);
-//     }
-//   }
-
-//   private updateChartForYear(year: number): void {
-//     const config = this.data.chartDataByYear?.[year];
-//     if (!config) {
-//       console.warn('Step line chart data not found for year:', year);
-//       return;
-//     }
-
-//     const option = {
-//       tooltip: { trigger: 'axis' },
-//       legend: { data: config.series.map((s: any) => s.name) },
-//       grid: { left: '3%', right: '4%', bottom: '3%', containLabel: true },
-//       xAxis: config.xAxis,
-//       yAxis: config.yAxis,
-//       series: config.series
-//     };
-
-//     this.myChart.setOption(option);
-//   }
-
-//   private addResizeListener(): void {
-//     window.addEventListener('resize', this.handleResize);
-//   }
-
-//   private handleResize = (): void => {
-//     if (this.myChart) {
-//       this.myChart.resize();
-//     }
-//   };
-
-//   ngOnDestroy(): void {
-//     window.removeEventListener('resize', this.handleResize);
-//     this.subscription?.unsubscribe();
-//     if (this.myChart) {
-//       this.myChart.dispose();
-//     }
-//   }
-// }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-//   ngAfterViewInit(): void {
-//     this.initializeChart();
-//     this.addResizeListener();
-//   }
-
-//   private initializeChart(): void {
-//     const chartDom = document.getElementById(this.data.widgetId);
-//     if (chartDom) {
-//       if (this.myChart) {
-//         this.myChart.dispose();
-//       }
-
-//       this.myChart = echarts.init(chartDom);
-
-//       const option = {
-//         title: {
-//           // text: 'Step Line'
-//         },
-//         tooltip: {
-//           trigger: 'axis'
-//         },
-//         legend: {
-//           data: ['Step Start', 'Step Middle', 'Step End']
-//         },
-//         grid: {
-//           left: '3%',
-//           right: '4%',
-//           bottom: '3%',
-//           containLabel: true
-//         },
-//         toolbox: {
-//           feature: {
-//             saveAsImage: {}
-//           }
-//         },
-//         xAxis: {
-//           type: 'category',
-//           data: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
-//         },
-//         yAxis: {
-//           type: 'value'
-//         },
-//         series: [
-//           {
-//             name: 'Step Start',
-//             type: 'line',
-//             step: 'start',
-//             data: [120, 132, 101, 134, 90, 230, 210]
-//           },
-//           {
-//             name: 'Step Middle',
-//             type: 'line',
-//             step: 'middle',
-//             data: [220, 282, 201, 234, 290, 430, 410]
-//           },
-//           {
-//             name: 'Step End',
-//             type: 'line',
-//             step: 'end',
-//             data: [450, 432, 401, 454, 590, 530, 510]
-//           }
-//         ]
-//       };
-
-//       this.myChart.setOption(option);
-//     } else {
-//       console.error('Chart container not found!');
-//     }
-//   }
-
-//   private addResizeListener(): void {
-//     window.addEventListener('resize', this.handleResize);
-//   }
-
-//   private handleResize = (): void => {
-//     if (this.myChart) {
-//       this.myChart.resize();
-//     }
-//   };
-
-//   ngOnDestroy(): void {
-//     // Clean up resize listener and dispose of the chart instance
-//     window.removeEventListener('resize', this.handleResize);
-//     if (this.myChart) {
-//       this.myChart.dispose();
-//     }
-//   }
-// }

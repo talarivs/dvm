@@ -1,9 +1,7 @@
 import { CommonModule } from '@angular/common';
-import { AfterViewInit, Component, Input, NgModule, OnInit } from '@angular/core';
+import { AfterViewInit, Component, Input } from '@angular/core';
 import * as echarts from 'echarts';
-import { Subscription } from 'rxjs';
-import { ChartService } from '../../shared-services/chart.service';
-import { HttpClient } from '@angular/common/http';
+import { ConfigService } from '../../shared-services/config.service';
 @Component({
   selector: 'app-bar-chart',
   imports: [CommonModule],
@@ -14,11 +12,11 @@ export class BarChartComponent implements AfterViewInit {
 
   @Input() data!: any;
   private myChart!: echarts.ECharts;
-  constructor(private chartService: ChartService) { }
+  constructor(private configService: ConfigService) { }
 
 
   ngAfterViewInit(): void {
-    this.chartService.getChartConfig(this.data?.apiUrl).subscribe({
+    this.configService.getChartConfig(this.data?.apiUrl).subscribe({
       next: (value) => {
         const chartDom = document.getElementById(this.data.widgetId);
         if (chartDom && value) {
