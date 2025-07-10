@@ -4,11 +4,12 @@ import { CommonModule } from '@angular/common';
 import { WidgetRendererComponent } from '../widget-renderer/widget-renderer.component';
 import { ChartRendererService } from '../../../../my-shared-lib/src/lib/shared-services/chart-renderer.service';
 import { ActivatedRoute } from '@angular/router';
-import { ChartConfigService } from '../../../../my-shared-lib/src/lib/shared-services/chart-config.service';
+import { ConfigService } from '../../../../my-shared-lib/src/lib/shared-services/config.service';
+import { GlobalFilterComponent } from '../../../../my-shared-lib/src/lib/global-components/global-filter/global-filter.component';
 
 @Component({
   selector: 'app-dashboard',
-  imports: [HttpClientModule, WidgetRendererComponent, CommonModule ],
+  imports: [HttpClientModule, WidgetRendererComponent, CommonModule, GlobalFilterComponent ],
   standalone: true,
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.scss'
@@ -24,7 +25,7 @@ export class DashboardComponent implements OnInit {
   configFileName!: string;
 
   constructor(
-    public _chartService: ChartConfigService,
+    public configService: ConfigService,
      private route: ActivatedRoute
   ) { }
 
@@ -39,7 +40,7 @@ export class DashboardComponent implements OnInit {
   }
 
   loadCharts() {
-    this._chartService.getChart(this.configFileName).subscribe((response) => this.configurations = response);
+    this.configService.getChart(this.configFileName).subscribe((response) => this.configurations = response);
   }
 
 }

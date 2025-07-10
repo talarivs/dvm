@@ -6,7 +6,7 @@ import { QuadBubbleChartComponent } from "../chart-components/quad-bubble-chart/
 @Injectable({
   providedIn: 'root'
 })
-export class ChartConfigService {
+export class ConfigService {
 
   private selectionTypeSubject = new BehaviorSubject<'year' | 'region'>('year');
   private selectionValueSubject = new BehaviorSubject<string | number>(2023);

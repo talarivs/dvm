@@ -2,11 +2,13 @@
   {
     "name": "dashboard",
     "icon": "dashboard",
-    "path": "/dashboard"
+    "path": "/dashboard",
+    "config_path": "assets/dashboard-config/dashboard-config.json"
   },
   {
     "name": "dashboard1",
     "icon": "dashboard_customize",
-    "path": "/dashboard1"
+    "path": "/dashboard1",
+    "config_path": "assets/dashboard-config/dashboard-one-config.json"
   }
 ]

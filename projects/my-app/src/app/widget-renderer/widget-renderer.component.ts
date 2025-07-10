@@ -1,7 +1,7 @@
 import { AfterViewInit, Component, Input, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren, ViewContainerRef } from '@angular/core';
 import { ChartRendererService } from '../../../../my-shared-lib/src/lib/shared-services/chart-renderer.service';
 import { Subscription } from 'rxjs';
-import { ChartConfigService } from '../../../../my-shared-lib/src/lib/shared-services/chart-config.service';
+import { ConfigService } from '../../../../my-shared-lib/src/lib/shared-services/config.service';
 
 
 @Component({
@@ -20,7 +20,7 @@ export class WidgetRendererComponent implements AfterViewInit, OnDestroy {
 
   constructor(
     private chartRendererService: ChartRendererService,
-    private chartService: ChartConfigService
+    private configService: ConfigService
   ) { }
 
   ngAfterViewInit(): void {
