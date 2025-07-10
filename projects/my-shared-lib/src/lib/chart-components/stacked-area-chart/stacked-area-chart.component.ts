@@ -1,7 +1,7 @@
 import { AfterViewInit, Component, Input, OnDestroy } from '@angular/core';
 import * as echarts from 'echarts';
 import { Subscription } from 'rxjs';
-import { ChartService } from '../../shared-services/chart.service';
+import { ChartConfigService } from '../../shared-services/chart-config.service';
 
 @Component({
   selector: 'app-stacked-area-chart',
@@ -15,7 +15,7 @@ export class StackedAreaChartComponent implements AfterViewInit, OnDestroy {
   private subscription!: Subscription;
   private resizeHandler = () => this.myChart?.resize();
 
-  constructor(private chartService: ChartService) { }
+  constructor(private chartService: ChartConfigService) { }
 
   ngAfterViewInit(): void {
 

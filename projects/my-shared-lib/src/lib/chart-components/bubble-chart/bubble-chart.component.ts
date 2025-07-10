@@ -1,6 +1,6 @@
 import { AfterViewInit, Component, Input } from '@angular/core';
 import * as echarts from 'echarts';
-import { ChartService } from '../../shared-services/chart.service';
+import { ChartConfigService } from '../../shared-services/chart-config.service';
 @Component({
   selector: 'app-bubble-chart',
   imports: [],
@@ -12,7 +12,7 @@ export class BubbleChartComponent implements AfterViewInit {
   @Input() data!: any;
   private myChart!: echarts.ECharts;
 
-  constructor(private chartService: ChartService) { }
+  constructor(private chartService: ChartConfigService) { }
 
   ngAfterViewInit(): void {
     this.chartService.getChartConfig(this.data?.apiUrl).subscribe({

@@ -1,7 +1,7 @@
 import { AfterViewInit, Component, Input, OnInit } from '@angular/core';
 import * as echarts from 'echarts';
 import { Subscription } from 'rxjs';
-import { ChartService } from '../../shared-services/chart.service';
+import { ChartConfigService } from '../../shared-services/chart-config.service';
 
 @Component({
   selector: 'app-line-chart',
@@ -14,7 +14,7 @@ export class LineChartComponent implements AfterViewInit {
   @Input() data!: any;
   private myChart!: echarts.ECharts;
 
-  constructor(private chartService: ChartService) {}
+  constructor(private chartService: ChartConfigService) {}
    
  ngAfterViewInit(): void {
     this.chartService.getChartConfig(this.data?.apiUrl).subscribe({

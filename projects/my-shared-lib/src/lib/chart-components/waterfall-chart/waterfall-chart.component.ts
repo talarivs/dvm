@@ -1,7 +1,7 @@
 import { AfterViewInit, Component, Input, OnDestroy } from '@angular/core';
 import * as echarts from 'echarts';
 import { Subscription, combineLatest } from 'rxjs';
-import { ChartService } from '../../shared-services/chart.service';
+import { ChartConfigService } from '../../shared-services/chart-config.service';
 import { HttpClient } from '@angular/common/http';
 
 @Component({
@@ -16,7 +16,7 @@ export class WaterfallChartComponent implements AfterViewInit, OnDestroy {
   private subscription!: Subscription;
   private resizeHandler = () => this.myChart?.resize();
 
-  constructor(private chartService: ChartService, private http: HttpClient) { }
+  constructor(private chartService: ChartConfigService, private http: HttpClient) { }
 
 
   ngAfterViewInit(): void {

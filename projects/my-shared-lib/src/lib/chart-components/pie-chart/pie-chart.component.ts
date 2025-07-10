@@ -1,7 +1,7 @@
 import { AfterViewInit, Component, Input, OnDestroy, OnInit } from '@angular/core';
 import * as echarts from 'echarts';
 import { Subscription } from 'rxjs';
-import { ChartService } from '../../shared-services/chart.service';
+import { ChartConfigService } from '../../shared-services/chart-config.service';
 
 @Component({
   selector: 'app-pie-chart',
@@ -14,7 +14,7 @@ export class PieChartComponent implements AfterViewInit, OnDestroy {
   private resizeHandler = () => this.myChart?.resize();
 
   private subscription!: Subscription;
-  constructor(private chartService: ChartService) { }
+  constructor(private chartService: ChartConfigService) { }
 
   ngAfterViewInit(): void {
     this.chartService.getChartConfig(this.data?.apiUrl).subscribe({

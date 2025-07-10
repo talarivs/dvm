@@ -1,7 +1,7 @@
 import { AfterViewInit, Component, Input, OnInit } from '@angular/core';
 import * as echarts from 'echarts';
 import { combineLatest, Subscription } from 'rxjs';
-import { ChartService } from '../../shared-services/chart.service';
+import { ChartConfigService } from '../../shared-services/chart-config.service';
 
 @Component({
   selector: 'app-count',
@@ -15,7 +15,7 @@ export class CountComponent implements AfterViewInit {
 
   private subscription!: Subscription;
 
-  constructor(private chartService: ChartService) { }
+  constructor(private chartService: ChartConfigService) { }
 
   ngAfterViewInit(): void {
     const chartDom = document.getElementById(this.data.widgetId);

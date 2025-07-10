@@ -1,7 +1,7 @@
 import { CommonModule, NgStyle } from '@angular/common';
 import { Component, Input, input, OnInit } from '@angular/core';
 import { Data } from '@angular/router';
-import { ChartService } from '../../../../my-shared-lib/src/lib/shared-services/chart.service';
+import { ChartConfigService } from '../../../../my-shared-lib/src/lib/shared-services/chart-config.service';
 
 @Component({
   selector: 'app-number-stats',
@@ -13,7 +13,7 @@ export class NumberStatsComponent {
 @Input() data!:any;
 stat!: string;
 
-  constructor(private chartService: ChartService) {}
+  constructor(private chartService: ChartConfigService) {}
    
  ngAfterViewInit(): void {
     this.chartService.getChartConfig(this.data?.apiUrl).subscribe({
