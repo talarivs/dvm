@@ -8,7 +8,12 @@
   {
     "name": "dashboard1",
     "icon": "dashboard_customize",
-    "path": "/dashboard1",
-    "config_path": "assets/dashboard-config/dashboard-one-config.json"
+    "path": "/dashboard1"
+  },
+  {
+    "name": "layout",
+    "icon": "dashboard_customize",
+    "path": "/layout",
+    "config_path": "assets/dashboard-config/layout-config.json"
   }
 ]

@@ -22,5 +22,10 @@ export const routes: Routes = [
   },
   { path: 'sales-overview', component: BarChartComponent },
   { path: 'revenue-growth', component: LineChartComponent },
-  { path: 'product-health', component: QuadBubbleChartComponent }
+  { path: 'product-health', component: QuadBubbleChartComponent },
+  {
+    path: 'layout',
+    component: DashboardComponent,
+    data: { configFile: 'layout-config.json' }
+  },
 ];
