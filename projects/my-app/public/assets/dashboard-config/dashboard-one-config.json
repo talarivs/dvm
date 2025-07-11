@@ -145,6 +145,19 @@
           "Projected Engine System Sales",
           "Opportunity %"
         ]
+      },
+      {
+        "widgetId": "widget6",
+        "type": "slider",
+        "title": "Years for Price Change",
+        "class": "col-12 col-md-6 col-sm-12 col-lg-4",
+        "apiUrl": "assets/charts-config/slider-config.json",
+        "label": "Years for Price Change",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "rangeStart": 0,
+        "rangeEnd": 3
       }
     ]
   }

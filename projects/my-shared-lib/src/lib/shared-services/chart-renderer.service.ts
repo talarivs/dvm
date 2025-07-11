@@ -11,6 +11,7 @@ import { QuadBubbleChartComponent } from '../chart-components/quad-bubble-chart/
 import { HorizontalBarChartComponent } from '../chart-components/horizontal-bar-chart/horizontal-bar-chart.component';
 import { TreemapChartComponent } from '../chart-components/treemap-chart/treemap-chart.component';
 import { LineColumnChartComponent } from '../chart-components/line-column-chart/line-column-chart.component';
+import { MatSliderComponent } from '../chart-components/mat-slider/mat-slider.component';
 
 
 @Injectable({
@@ -64,7 +65,10 @@ export class ChartRendererService {
                 break; 
             case 'line-column-chart':
                 component = LineColumnChartComponent;
-                break;           
+                break;  
+            case 'slider':
+                component = MatSliderComponent;
+                break;               
             default:
                 console.error(`Unknown chart type: ${type}`);
                 return;
