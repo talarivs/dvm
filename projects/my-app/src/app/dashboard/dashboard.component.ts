@@ -5,10 +5,11 @@ import { WidgetRendererComponent } from '../widget-renderer/widget-renderer.comp
 import { ChartRendererService } from '../../../../my-shared-lib/src/lib/shared-services/chart-renderer.service';
 import { ActivatedRoute } from '@angular/router';
 import { ConfigService } from '../../../../my-shared-lib/src/lib/shared-services/config.service';
+import { GlobalFilterComponent } from '../../../../my-shared-lib/src/lib/global-components/global-filter/global-filter.component';
 
 @Component({
   selector: 'app-dashboard',
-  imports: [HttpClientModule, WidgetRendererComponent, CommonModule ],
+  imports: [HttpClientModule, WidgetRendererComponent, CommonModule,GlobalFilterComponent ],
   standalone: true,
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.scss'
