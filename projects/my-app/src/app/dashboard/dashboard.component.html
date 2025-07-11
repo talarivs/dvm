@@ -1,7 +1,9 @@
 
+@if(!!configurations?.filters) {
 <app-global-filter></app-global-filter>
+}
 <div>
-  @for (item of configurations; track $index) {
+  @for (item of configurations?.pageContent; track $index) {
     <div class="row">
       <h2>{{ item?.title }}</h2>
 

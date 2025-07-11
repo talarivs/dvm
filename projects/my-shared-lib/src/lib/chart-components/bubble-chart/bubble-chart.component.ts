@@ -1,6 +1,7 @@
-import { AfterViewInit, Component, Input } from '@angular/core';
+import { AfterViewInit, Component, Input, OnDestroy } from '@angular/core';
 import * as echarts from 'echarts';
 import { ConfigService } from '../../shared-services/config.service';
+import { GlobalFilterService } from '../../shared-services/global-filter-service';
 @Component({
   selector: 'app-bubble-chart',
   imports: [],
@@ -8,28 +9,44 @@ import { ConfigService } from '../../shared-services/config.service';
   templateUrl: './bubble-chart.component.html',
   styleUrl: './bubble-chart.component.scss'
 })
-export class BubbleChartComponent implements AfterViewInit {
+export class BubbleChartComponent implements AfterViewInit, OnDestroy {
   @Input() data!: any;
   private myChart!: echarts.ECharts;
 
-  constructor(private configService: ConfigService) { }
+  constructor(
+    private configService: ConfigService,
+    private globalFilterService: GlobalFilterService
+   ) {
+    this.globalFilterService.filter$.subscribe((filters) => {
+      if (Object.keys(filters).length !== 0) {
+        this.loadAndRenderChart(filters);
+      }
+    });
+  }
 
   ngAfterViewInit(): void {
-    this.configService.getConfig(this.data?.apiUrl).subscribe({
-      next: (value) => {
-        const chartDom = document.getElementById(this.data?.widgetId);
-        if (chartDom && value) {
-          this.myChart = echarts.init(chartDom);
-          this.myChart.showLoading();
-          this.renderChart(value?.data);
-          window.addEventListener('resize', this.resizeChart);
+    this.loadAndRenderChart();
+  }
 
-        }
+  private loadAndRenderChart(filters?: any): void {
+    const chartDom = document.getElementById(this.data.widgetId);
+    if (!chartDom) return;
+
+    if (!this.myChart) {
+      this.myChart = echarts.init(chartDom);
+    }
+
+    this.myChart.showLoading();
+
+    this.configService.getConfig(this.data.apiUrl, filters).subscribe({
+      next: (res) => {
+        this.renderChart(res?.data);
+        this.addResizeListener();
       },
-      error: (err) => {
+      error: () => {
         this.myChart.showLoading();
-      },
-    })
+      }
+    });
   }
 
   private renderChart(chartData?: { points: any[] }): void {
@@ -82,6 +99,9 @@ export class BubbleChartComponent implements AfterViewInit {
   }
 
 
+  private addResizeListener(): void {
+    window.addEventListener('resize', this.resizeChart);
+  }
   private resizeChart = () => {
     this.myChart?.resize();
   };

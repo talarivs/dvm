@@ -8,7 +8,8 @@
                 "label": "name",
                 "value": "value"
             },
-            "type": "dropdown"
+            "type": "dropdown",
+            "isMultiSelect": true
         },
         {
             "name": "DBU/EBU Direct",
@@ -48,7 +49,8 @@
                 "label": "name",
                 "value": "value"
             },
-            "type": "dropdown"
+            "type": "dropdown",
+            "isMultiSelect": true
         },
         {
             "name": "Customer Type",

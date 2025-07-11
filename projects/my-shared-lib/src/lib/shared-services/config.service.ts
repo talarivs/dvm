@@ -1,4 +1,4 @@
-import { HttpClient } from "@angular/common/http";
+import { HttpClient, HttpParams } from "@angular/common/http";
 import { Injectable } from "@angular/core";
 import { BehaviorSubject, forkJoin, Observable, of } from "rxjs";
 import { QuadBubbleChartComponent } from "../chart-components/quad-bubble-chart/quad-bubble-chart.component";
@@ -17,8 +17,22 @@ export class ConfigService {
   }
 
 
-  getConfig(url: string): Observable<any> {
-    return this.http.get<any>(url);
+  getConfig(url: string, params?:any): Observable<any> {
+    let httpParams = new HttpParams();
+
+    if (params) {
+      for (const key in params) {
+        if (Array.isArray(params[key])) {
+          params[key].forEach((value: string) => {
+            httpParams = httpParams.append(key, value);
+          });
+        } else {
+          httpParams = httpParams.set(key, params[key]);
+        }
+      }
+    }
+  
+    return this.http.get<any>(url, { params: httpParams });
   }
 
 }

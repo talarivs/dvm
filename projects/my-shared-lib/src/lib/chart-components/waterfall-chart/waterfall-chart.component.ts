@@ -2,6 +2,7 @@ import { AfterViewInit, Component, Input, OnDestroy } from '@angular/core';
 import * as echarts from 'echarts';
 import { Subscription } from 'rxjs';
 import { ConfigService } from '../../shared-services/config.service';
+import { GlobalFilterService } from '../../shared-services/global-filter-service';
 
 @Component({
   selector: 'app-waterfall-chart',
@@ -15,24 +16,41 @@ export class WaterfallChartComponent implements AfterViewInit, OnDestroy {
   private subscription!: Subscription;
   private resizeHandler = () => this.myChart?.resize();
 
-  constructor(private configService: ConfigService) { }
+  constructor(
+    private configService: ConfigService,
+    private globalFilterService: GlobalFilterService
+  ) {
+    this.globalFilterService.filter$.subscribe((filters) => {
+      if (Object.keys(filters).length !== 0) {
+        this.loadAndRenderChart(filters);
+      }
+    });
+  }
 
 
   ngAfterViewInit(): void {
-    this.configService.getConfig(this.data?.apiUrl).subscribe({
-      next: (value) => {
-        const chartDom = document.getElementById(this.data.widgetId);
-        if (chartDom && value) {
-          this.myChart = echarts.init(chartDom);
-          this.myChart.showLoading();
-          this.renderChart(value?.data);
-          window.addEventListener('resize', this.resizeChart);
-        }
+   this.loadAndRenderChart();
+  }
+
+  private loadAndRenderChart(filters?: any): void {
+    const chartDom = document.getElementById(this.data.widgetId);
+    if (!chartDom) return;
+
+    if (!this.myChart) {
+      this.myChart = echarts.init(chartDom);
+    }
+
+    this.myChart.showLoading();
+
+    this.configService.getConfig(this.data.apiUrl, filters).subscribe({
+      next: (res) => {
+        this.renderChart(res?.data);
+        this.addResizeListener();
       },
-      error: (err) => {
+      error: () => {
         this.myChart.showLoading();
-      },
-    })
+      }
+    });
   }
 
   private renderChart(chartData?: { category: string[]; series: any[] }): void {
@@ -77,12 +95,17 @@ export class WaterfallChartComponent implements AfterViewInit, OnDestroy {
     }, 1000);
   }
 
-  private resizeChart = () => {
+  private addResizeListener(): void {
+    window.addEventListener('resize', this.handleResize);
+  }
+
+  private handleResize = (): void => {
     this.myChart?.resize();
   };
 
+
   ngOnDestroy(): void {
-    window.removeEventListener('resize', this.resizeChart);
+    window.removeEventListener('resize', this.handleResize);
     this.myChart?.dispose();
   }
 }

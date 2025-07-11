@@ -1,4 +1,8 @@
-[
+{
+  "filters": [
+    
+  ],
+  "pageContent": [
   {
     "id": "row1",
     "title": "Stats",
@@ -11,30 +15,7 @@
         "class": "col-12 col-md-6 col-sm-12 col-lg-3",
         "bgColor": "rgb(177, 53, 84)",
         "description": "Active users",
-        "apiUrl": "assets/stats-config/total-user-stats.json",
-        "rows": [
-          {
-            "id": "row1",
-            "title": "Sales Oportunity",
-            "columns": [
-              {
-                "type": "number-stats",
-                "value": "data",
-                "title": "Current Engine System Price",
-                "apiUrl": ""
-              }
-            ]
-          },
-          {
-            "id": "row1",
-            "title": "CSec Opportunity",
-            "columns": [
-              {
-
-              }
-            ]
-          }
-        ]
+        "apiUrl": "assets/stats-config/total-user-stats.json"
       },
       {
         "widgetId": "widget2",
@@ -192,3 +173,4 @@
     ]
   }
 ]
+}

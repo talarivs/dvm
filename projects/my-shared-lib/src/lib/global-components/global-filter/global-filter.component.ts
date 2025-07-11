@@ -16,7 +16,6 @@ import { GlobalDropdownComponent } from "../global-dropdown/global-dropdown.comp
 })
 export class GlobalFilterComponent {
   @Input() data!: any;
-  regions = new FormControl('');
 
   filters:any;
 
@@ -35,6 +34,5 @@ export class GlobalFilterComponent {
         
       },
     })
-   
   }
 }

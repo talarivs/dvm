@@ -15,7 +15,7 @@ import { GlobalFilterComponent } from '../../../../my-shared-lib/src/lib/global-
   styleUrl: './dashboard.component.scss'
 })
 export class DashboardComponent implements OnInit {
-  configurations: any[] = [];
+  configurations: any = {};
   dashboardType: any;
   @ViewChildren('chartContainer', { read: ViewContainerRef })
   chartContainers!: QueryList<ViewContainerRef>;
