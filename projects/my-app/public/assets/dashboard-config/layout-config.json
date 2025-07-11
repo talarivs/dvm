@@ -51,10 +51,10 @@
     "columns": [
       {
         "widgetId": "widget10",
-        "type": "waterfall-chart",
+        "type": "drill-down",
         "title": "Opprtunity by Segment and Customer",
         "class": "col-12 col-md-10 col-sm-12 col-lg-6",
-        "apiUrl": "assets/charts-config/waterfall-chart-config.json",
+        "apiUrl": "assets/charts-config/drill-down-config.json",
         "xAxis": "data.category",
         "series": "data.series"
       },

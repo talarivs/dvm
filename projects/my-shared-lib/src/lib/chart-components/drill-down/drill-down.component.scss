@@ -1,0 +1,110 @@
+
+::ng-deep .ngx-datatable.material.single-selection .datatable-body-row.active:hover,
+.ngx-datatable.material.single-selection .datatable-body-row.active .datatable-body-cell {
+  color: #656565;
+}
+
+::ng-deep .ngx-datatable.material.single-selection .datatable-body-row.active:focus,
+.ngx-datatable.material.single-selection .datatable-body-row.active:focus .datatable-row-group,
+.ngx-datatable.material.multi-selection .datatable-body-row.active:focus,
+.ngx-datatable.material.multi-selection .datatable-body-row.active:focus .datatable-row-group,
+.ngx-datatable.material.multi-click-selection .datatable-body-row.active:focus,
+.ngx-datatable.material.multi-click-selection .datatable-body-row.active:focus .datatable-row-group {
+  background-color: #656565;
+}
+
+::ng-deep .ngx-datatable.material.single-selection .datatable-body-row.active,
+.ngx-datatable.material.single-selection .datatable-body-row.active .datatable-row-group,
+.ngx-datatable.material.multi-selection .datatable-body-row.active,
+.ngx-datatable.material.multi-selection .datatable-body-row.active .datatable-row-group,
+.ngx-datatable.material.multi-click-selection .datatable-body-row.active,
+.ngx-datatable.material.multi-click-selection .datatable-body-row.active .datatable-row-group {
+  background-color: #656565;
+}
+::ng-deep .ngx-datatable.material .datatable-body .datatable-body-row .datatable-body-cell {
+  padding: 0.1rem 1.2rem;
+}
+
+::ng-deep .ngx-datatable.material .datatable-header .datatable-header-cell {
+  padding: 0.1rem 1.2rem !important;
+}
+
+::ng-deep .ngx-datatable.material .datatable-header {
+  height: auto !important;
+
+}
+
+::ng-deep .ngx-datatable.fixed-header .datatable-header .datatable-header-inner .datatable-header-cell {
+  color:#ffff;
+  font-size: 14px;
+  background-color: #000;
+  border-right:1px solid white;;
+  font-weight: 500;
+}
+
+::ng-deep .ngx-datatable.material .datatable-body .datatable-body-row .datatable-body-cell {
+  font-size: 12px;
+  border-right:1px dotted lightgray;;
+}
+
+::ng-deep .ngx-datatable {
+  .sortable .sort-btn:before {
+    font-family: data-table;
+    content: "\21F5";
+  }
+
+  .sortable .sort-btn.datatable-icon-down:before {
+    content: "\2193";
+  }
+
+  .sortable .sort-btn.datatable-icon-up:before {
+    content: "\2191";
+  }
+}
+
+::ng-deep .ngx-datatable .datatable-header .datatable-header-cell .sort-btn {
+  float: right;
+  padding-top: 2.5px;
+}
+
+::ng-deep .ngx-datatable.material .empty-row {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 300px;
+  @apply text-secondary-light;
+}
+
+::ng-deep .ngx-datatable.material .empty-row::after {
+  font-family: "Material Icons";
+  font-size: 100px;
+  @apply text-secondary-light font-extrabold;
+  content: "\e4f5";
+}
+
+::ng-deep .ngx-datatable .datatable-footer-inner {
+  overflow-y: hidden;
+}
+
+::ng-deep .ngx-datatable .datatable-header .datatable-header-cell .datatable-header-cell-template-wrap {
+  display: flex;
+  justify-content: space-between;
+}
+::ng-deep .ngx-datatable.material.single-selection .datatable-body-row.active:hover,
+.ngx-datatable.material.single-selection .datatable-body-row.active .datatable-body-cell {
+  background-color: #d3d3d3 !important;
+}
+::ng-deep button.datatable-tree-button {
+  display: none !important;
+}
+
+::ng-deep .datatable-row-odd {
+  background-color: #f0f0f0;
+} 
+::ng-deep .ngx-datatable.material .datatable-body-cell {
+  white-space: normal !important;
+  word-wrap: break-word;
+  line-height: 1.3;
+}

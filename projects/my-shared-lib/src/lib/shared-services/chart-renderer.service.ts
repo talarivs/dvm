@@ -8,6 +8,7 @@ import { CountComponent } from '../chart-components/step-line-chart/count.compon
 import { StackedAreaChartComponent } from '../chart-components/stacked-area-chart/stacked-area-chart.component';
 import { WaterfallChartComponent } from '../chart-components/waterfall-chart/waterfall-chart.component';
 import { QuadBubbleChartComponent } from '../chart-components/quad-bubble-chart/quad-bubble-chart.component';
+import { DrillDownComponent } from '../chart-components/drill-down/drill-down.component';
 
 
 @Injectable({
@@ -52,6 +53,9 @@ export class ChartRendererService {
                 break;
             case 'quad-bubble-chart':
                 component = QuadBubbleChartComponent;
+                break;
+            case 'drill-down':
+                component = DrillDownComponent;
                 break;
             default:
                 console.error(`Unknown chart type: ${type}`);

@@ -1,0 +1,26 @@
+<ngx-datatable
+  class="material"
+  [rows]="flattenedRows"
+  [columns]="visibleColumns"
+  [columnMode]="'force'"
+  [headerHeight]="40"
+  [footerHeight]="0"
+  [rowHeight]="20"
+  >
+</ngx-datatable>
+
+<ng-template #treeCell let-row="row" let-value="value" let-column="column">
+  <div *ngIf="row.level === column.levelIndex + 1"
+       (click)="row.children ? toggleExpand(row) : null"
+       style="display: flex; align-items: baseline; cursor: pointer;">
+       
+    <mat-icon *ngIf="row.children?.length"
+              style="font-size: 12px;width: 15px;">
+      {{ row.expanded ? 'remove_circle_outline' : 'add_circle_outline' }}
+    </mat-icon>
+
+    {{ row.name }}
+  </div>
+</ng-template>
+
+
