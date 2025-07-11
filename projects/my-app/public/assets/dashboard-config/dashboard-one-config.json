@@ -102,7 +102,7 @@
    
     "stats": [
       {
-        "widgetId": "widget11",
+        "widgetId": "widget1",
         "type": "quad-bubble-chart",
         "title": "Quadrant Bubble Chart",
         "class": "col-12 col-md-6 col-sm-12 col-lg-4",
@@ -148,6 +148,68 @@
             "color": "#FFF9C4"
           }
         ]
+      },
+      {
+        "widgetId": "widget2",
+        "type": "horizontal-bar-chart",
+        "title": "Department Spending",
+        "class": "col-12 col-md-6 col-sm-12 col-lg-4",
+        "apiUrl": "assets/charts-config/horizontal-bar-chart-config.json",
+        "xAxis": "data.value",
+        "yAxis": {
+          "type": "category",
+          "dataKey": "data.category"
+        },
+        "series": "data.value",
+        "orientation": "left",
+        "barColor": "#A8D5BA"
+      },
+      {
+        "widgetId": "widget3",
+        "type": "horizontal-bar-chart",
+        "title": "Department Spending",
+        "class": "col-12 col-md-6 col-sm-12 col-lg-4",
+        "apiUrl": "assets/charts-config/horizontal-bar-chart-config.json",
+        "xAxis": "data.value",
+        "yAxis": "data.category",
+        "series": "data.value",
+        "orientation": "right",
+        "barColor": "#D3D3D3"
+      },
+      {
+        "widgetId": "widget4",
+        "type": "treemap-chart",
+        "title": "Department Budget",
+        "class": "col-12 col-md-6 col-sm-12 col-lg-4",
+        "apiUrl": "assets/charts-config/treemap-chart-config.json",
+        "series": "data"
+      },
+      {
+        "widgetId": "widget5",
+        "type": "line-column-chart",
+        "title": "Projected Sales vs Opportunity %",
+        "class": "col-12 col-md-6 col-lg-6",
+        "apiUrl": "assets/charts-config/line-column-chart-config.json",
+        "xAxis": "data.years",
+        "barSeries": "data.sales",
+        "lineSeries": "data.opportunity",
+        "seriesNames": [
+          "Projected Engine System Sales",
+          "Opportunity %"
+        ]
+      },
+      {
+        "widgetId": "widget6",
+        "type": "slider",
+        "title": "Years for Price Change",
+        "class": "col-12 col-md-6 col-sm-12 col-lg-4",
+        "apiUrl": "assets/charts-config/slider-config.json",
+        "label": "Years for Price Change",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "rangeStart": 0,
+        "rangeEnd": 3
       }
     ]
   }
