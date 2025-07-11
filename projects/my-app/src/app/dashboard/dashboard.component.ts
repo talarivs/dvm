@@ -40,7 +40,7 @@ export class DashboardComponent implements OnInit {
   }
 
   loadCharts() {
-    this.configService.getChart(this.configFileName).subscribe((response) => this.configurations = response);
+    this.configService.getDashboardConfig(this.configFileName).subscribe((response) => this.configurations = response);
   }
 
 }

@@ -1,0 +1,17 @@
+{
+    "data": [
+        {
+            "name": "North America", 
+            "value": "US"
+        },
+         {
+            "name": "Africa", 
+            "value": "africa"
+        },
+         {
+            "name": "Australia", 
+            "value": "australia"
+        }
+
+    ]
+}

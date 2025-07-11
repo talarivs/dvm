@@ -1,0 +1,9 @@
+<div class="dropdown container-fluid">
+    <div class="row flex">
+    @for(item of filters?.globalFilter; track $index){
+        <div class="col-auto">
+            <app-global-dropdown [data]="item"></app-global-dropdown>
+        </div>
+    }
+</div>
+</div>

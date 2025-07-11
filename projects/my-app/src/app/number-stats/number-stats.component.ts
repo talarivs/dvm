@@ -15,7 +15,7 @@ stat!: string;
   constructor(private configService: ConfigService) {}
    
  ngAfterViewInit(): void {
-    this.configService.getChartConfig(this.data?.apiUrl).subscribe({
+    this.configService.getConfig(this.data?.apiUrl).subscribe({
       next:(value:any) => {
         this.stat = value?.data;
       },

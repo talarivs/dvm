@@ -16,7 +16,7 @@ export class LineChartComponent implements AfterViewInit {
   constructor(private configService: ConfigService) {}
    
  ngAfterViewInit(): void {
-    this.configService.getChartConfig(this.data?.apiUrl).subscribe({
+    this.configService.getConfig(this.data?.apiUrl).subscribe({
       next:(value) => {
         const chartDom = document.getElementById(this.data.widgetId);
         if (chartDom && value) {

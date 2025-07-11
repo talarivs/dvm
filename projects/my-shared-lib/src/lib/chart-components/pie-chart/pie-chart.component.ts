@@ -15,7 +15,7 @@ export class PieChartComponent implements AfterViewInit, OnDestroy {
   constructor(private configService: ConfigService) { }
 
   ngAfterViewInit(): void {
-    this.configService.getChartConfig(this.data?.apiUrl).subscribe({
+    this.configService.getConfig(this.data?.apiUrl).subscribe({
       next: (value) => {
         const chartDom = document.getElementById(this.data.widgetId);
         if (chartDom && value) {
@@ -33,7 +33,6 @@ export class PieChartComponent implements AfterViewInit, OnDestroy {
 
 
   private renderChart(chartData?: [{ name: string; value: number }]): void {
-    debugger
     const option = {
       title: {
         left: 'center'
