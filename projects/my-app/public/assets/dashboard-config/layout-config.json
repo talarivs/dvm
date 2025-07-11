@@ -1,0 +1,130 @@
+[
+  {
+    "id": "row1",
+    "title": "Dropdown row",
+    "columns": [
+      {
+        "widgetId": "widget1",
+        "type": "number-stats",
+        "value": "data",
+        "title": "drop down 1",
+        "class": "col-12 col-md-6 col-sm-12 col-lg-3",
+        "bgColor": "rgb(177, 53, 84)",
+        "description": "Active users",
+        "apiUrl": ""
+      },
+      {
+        "widgetId": "widget1",
+        "type": "number-stats",
+        "value": "data",
+        "title": "drop down 2",
+        "class": "col-12 col-md-6 col-sm-12 col-lg-3",
+        "bgColor": "rgb(177, 53, 84)",
+        "description": "Active users",
+        "apiUrl": ""
+      },
+      {
+        "widgetId": "widget1",
+        "type": "number-stats",
+        "value": "data",
+        "title": "drop down 3",
+        "class": "col-12 col-md-6 col-sm-12 col-lg-3",
+        "bgColor": "rgb(177, 53, 84)",
+        "description": "Active users",
+        "apiUrl": ""
+      },
+      {
+        "widgetId": "widget1",
+        "type": "number-stats",
+        "value": "data",
+        "title": "drop down 4",
+        "class": "col-12 col-md-6 col-sm-12 col-lg-3",
+        "bgColor": "rgb(177, 53, 84)",
+        "description": "Active users",
+        "apiUrl": ""
+      }
+    ]
+  },
+  {
+    "id": "row2",
+    "title": "",
+    "columns": [
+      {
+        "widgetId": "widget10",
+        "type": "waterfall-chart",
+        "title": "Opprtunity by Segment and Customer",
+        "class": "col-12 col-md-10 col-sm-12 col-lg-6",
+        "apiUrl": "assets/charts-config/waterfall-chart-config.json",
+        "xAxis": "data.category",
+        "series": "data.series"
+      },
+      {
+        "title": "Opprtunity",
+        "type": "",
+        "widgetId": "widget10",
+        "rows": [
+          {
+            "id": "row1",
+            "title": "",
+            "columns": [
+              {
+                "type": "number-stats",
+                "value": "data",
+                "title": "Engine System",
+                "class": "col-4 col-md-6 col-sm-12 col-lg-4",
+                "bgColor": "rgb(100, 53, 177)",
+                "apiUrl": ""
+              },
+              {
+                "widgetId": "widget3",
+                "type": "number-stats",
+                "value": "data",
+                "title": "Opprtunity $",
+                "class": "col-4 col-md-6 col-sm-12 col-lg-4",
+                "bgColor": "rgb(100, 53, 177)",
+                "description": "Current Sale ",
+                "apiUrl": ""
+              },
+              {
+                "widgetId": "widget3",
+                "type": "number-stats",
+                "value": "data",
+                "title": "Opprtunity %",
+                "class": "col-4 col-md-6 col-sm-12 col-lg-4",
+                "bgColor": "rgb(100, 53, 177)",
+                "description": "Current Sale ",
+                "apiUrl": ""
+              }
+            ]
+          },
+          {
+            "id": "row2",
+            "title": "Opprtunity",
+            "columns": [
+              {
+                "widgetId": "widget8",
+                "type": "bar-chart",
+                "title": "Sales Overview",
+                "class": " col-12 col-md-6 col-sm-12 col-lg-6",
+                "apiUrl": "assets/charts-config/bar-chart-config.json",
+                "xAxis": "data.category",
+                "yAxis": "value",
+                "series": "data.value"
+              },
+              {
+                "widgetId": "widget9",
+                "type": "bar-chart",
+                "title": "Sales Overview",
+                "class": " col-12 col-md-6 col-sm-12 col-lg-6",
+                "apiUrl": "assets/charts-config/bar-chart-config.json",
+                "xAxis": "data.category",
+                "yAxis": "value",
+                "series": "data.value"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

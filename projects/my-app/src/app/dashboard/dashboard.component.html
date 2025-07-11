@@ -1,14 +1,30 @@
 
 <app-global-filter></app-global-filter>
 <div>
-  @for(item of configurations; track $index){
-  <div class="row d-flex">
-    <h2>{{item?.title}}</h2>
-    @for(chart of item?.columns; track $index){
-    <div class="col {{chart?.class}}">
-      <app-widget-renderer [charts]="chart"></app-widget-renderer>
+  @for (item of configurations; track $index) {
+    <div class="row">
+      <h2>{{ item?.title }}</h2>
+
+      @for (column of item?.columns; track $index) {
+        <div class="col {{ column?.class }}">
+          <app-widget-renderer [charts]="column"></app-widget-renderer>
+
+          <!-- Nested rows inside columns -->
+          @if (column?.rows?.length > 0) {
+            @for (nestedRow of column.rows; track $index) {
+              <div class="row">
+                <h3>{{ nestedRow?.title }}</h3>
+
+                @for (nestedColumn of nestedRow.columns; track $index) {
+                  <div class="col {{ nestedColumn?.class }}">
+                    <app-widget-renderer [charts]="nestedColumn"></app-widget-renderer>
+                  </div>
+                }
+              </div>
+            }
+          }
+        </div>
+      }
     </div>
-    }
-  </div>
   }
 </div>
