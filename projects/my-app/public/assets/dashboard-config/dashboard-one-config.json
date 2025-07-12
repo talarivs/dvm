@@ -1,216 +1,216 @@
-[
-  {
-    "id": "row1",
-    "title": "Stats",
-    "columns": [
-      {
-        "widgetId": "widget1",
-        "type": "number-stats",
-        "value": "data",
-        "title": "Total Users",
-        "class": "col-12 col-md-6 col-sm-12 col-lg-6",
-        "bgColor": "rgb(177, 53, 84)",
-        "description": "Active users",
-        "apiUrl": "assets/stats-config/total-user-stats.json",
-        "rows": [
-          {
-            "id": "row1",
-            "title": "Sales Oportunity",
-            "columns": [
-              {
-                "type": "number-stats",
-                "value": "data",
-                "title": "Current Engine System Price",
-                "apiUrl": ""
-              }
-            ]
-          },
-          {
-            "id": "row1",
-            "title": "CSec Opportunity",
-            "columns": [
-              {
-
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "widgetId": "widget2",
-        "type": "number-stats",
-        "value": "data",
-        "title": "Total customer",
-        "class": "col-12 col-md-6 col-sm-12 col-lg-6",
-        "bgColor": "rgb(53, 162, 177)",
-        "description": "Active users",
-        "apiUrl": "assets/stats-config/total-customer.json"
-      }
-    ]
-  },
-  {
-    "id": "row2",
-    "title": "Chart examples",
-    "columns": [
-      {
-        "widgetId": "widget5",
-        "type": "line-chart",
-        "title": "Revenue Growth",
-        "class": " col-12 col-md-6 col-sm-12 col-lg-6",
-        "apiUrl": "assets/charts-config/line-chart-config.json",
-        "xAxis": "data.category",
-        "yAxis": "value",
-        "series": "data.value"
-      },
-      {
-        "widgetId": "widget6",
-        "type": "bar-chart",
-        "title": "Sales Overview",
-        "class": " col-12 col-md-6 col-sm-12 col-lg-6",
-        "apiUrl": "assets/charts-config/bar-chart-config.json",
-        "xAxis": "data.category",
-        "yAxis": "value",
-        "series": "data.value"
-      }
-    ]
-  },
-  {
-    "id": "row3",
-    "title": "Custom charts",
-    "columns": [
-      {
-        "widgetId": "widget8",
-        "type": "pie-chart",
-        "title": "Performance Details",
-        "class": " col-12 col-md-6 col-sm-12 col-lg-6",
-        "apiUrl": "assets/charts-config/pie-chart-config.json",
-        "series": "data"
-      },
-      {
-        "widgetId": "widget10",
-        "type": "waterfall-chart",
-        "title": "Quarterly Profit Breakdown",
-        "class": "col-12 col-md-6 col-sm-12 col-lg-6",
-        "apiUrl": "assets/charts-config/waterfall-chart-config.json",
-        "xAxis": "data.category",
-        "series": "data.series"
-      }
-    ]
-  },
-  {
-    "id": "row4",
-   
-    "stats": [
-      {
-        "widgetId": "widget1",
-        "type": "quad-bubble-chart",
-        "title": "Quadrant Bubble Chart",
-        "class": "col-12 col-md-6 col-sm-12 col-lg-4",
-        "apiUrl": "assets/quad-axis-chart-data/quad-bubble-chart-config.json",
-        "series": "data",
-        "clusterCount": 4,
-        "symbolSize": 15,
-        "xAxis": {
-          "min": -5,
-          "max": 5
+{
+  "filters": [],
+  "pageContent": [
+    {
+      "id": "row1",
+      "title": "Stats",
+      "columns": [
+        {
+          "widgetId": "widget1",
+          "type": "number-stats",
+          "value": "data",
+          "title": "Total Users",
+          "class": "col-12 col-md-6 col-sm-12 col-lg-6",
+          "bgColor": "rgb(177, 53, 84)",
+          "description": "Active users",
+          "apiUrl": "assets/stats-config/total-user-stats.json",
+          "rows": [
+            {
+              "id": "row1",
+              "title": "Sales Oportunity",
+              "columns": [
+                {
+                  "type": "number-stats",
+                  "value": "data",
+                  "title": "Current Engine System Price",
+                  "apiUrl": ""
+                }
+              ]
+            },
+            {
+              "id": "row1",
+              "title": "CSec Opportunity",
+              "columns": [
+                {}
+              ]
+            }
+          ]
         },
-        "yAxis": {
-          "min": -5,
-          "max": 5
+        {
+          "widgetId": "widget2",
+          "type": "number-stats",
+          "value": "data",
+          "title": "Total customer",
+          "class": "col-12 col-md-6 col-sm-12 col-lg-6",
+          "bgColor": "rgb(53, 162, 177)",
+          "description": "Active users",
+          "apiUrl": "assets/stats-config/total-customer.json"
+        }
+      ]
+    },
+    {
+      "id": "row2",
+      "title": "Chart examples",
+      "columns": [
+        {
+          "widgetId": "widget5",
+          "type": "line-chart",
+          "title": "Revenue Growth",
+          "class": " col-12 col-md-6 col-sm-12 col-lg-6",
+          "apiUrl": "assets/charts-config/line-chart-config.json",
+          "xAxis": "data.category",
+          "yAxis": "value",
+          "series": "data.value"
         },
-        "quadrantBackgrounds": [
-          {
-            "xAxis": 0,
-            "yAxis": 0,
-            "x2": 5,
-            "y2": 5,
-            "color": "#B3E5FC"
-          },
-          {
-            "xAxis": -5,
-            "yAxis": 0,
-            "x2": 0,
-            "y2": 5,
-            "color": "#C8E6C9"
-          },
-          {
-            "xAxis": -5,
-            "yAxis": -5,
-            "x2": 0,
-            "y2": 0,
-            "color": "#FFCDD2"
-          },
-          {
-            "xAxis": 0,
-            "yAxis": -5,
-            "x2": 5,
-            "y2": 0,
-            "color": "#FFF9C4"
-          }
-        ]
-      },
-      {
-        "widgetId": "widget2",
-        "type": "horizontal-bar-chart",
-        "title": "Department Spending",
-        "class": "col-12 col-md-6 col-sm-12 col-lg-4",
-        "apiUrl": "assets/charts-config/horizontal-bar-chart-config.json",
-        "xAxis": "data.value",
-        "yAxis": {
-          "type": "category",
-          "dataKey": "data.category"
+        {
+          "widgetId": "widget6",
+          "type": "bar-chart",
+          "title": "Sales Overview",
+          "class": " col-12 col-md-6 col-sm-12 col-lg-6",
+          "apiUrl": "assets/charts-config/bar-chart-config.json",
+          "xAxis": "data.category",
+          "yAxis": "value",
+          "series": "data.value"
+        }
+      ]
+    },
+    {
+      "id": "row3",
+      "title": "Custom charts",
+      "columns": [
+        {
+          "widgetId": "widget8",
+          "type": "pie-chart",
+          "title": "Performance Details",
+          "class": " col-12 col-md-6 col-sm-12 col-lg-6",
+          "apiUrl": "assets/charts-config/pie-chart-config.json",
+          "series": "data"
         },
-        "series": "data.value",
-        "orientation": "left",
-        "barColor": "#A8D5BA"
-      },
-      {
-        "widgetId": "widget3",
-        "type": "horizontal-bar-chart",
-        "title": "Department Spending",
-        "class": "col-12 col-md-6 col-sm-12 col-lg-4",
-        "apiUrl": "assets/charts-config/horizontal-bar-chart-config.json",
-        "xAxis": "data.value",
-        "yAxis": "data.category",
-        "series": "data.value",
-        "orientation": "right",
-        "barColor": "#D3D3D3"
-      },
-      {
-        "widgetId": "widget4",
-        "type": "treemap-chart",
-        "title": "Department Budget",
-        "class": "col-12 col-md-6 col-sm-12 col-lg-4",
-        "apiUrl": "assets/charts-config/treemap-chart-config.json",
-        "series": "data"
-      },
-      {
-        "widgetId": "widget5",
-        "type": "line-column-chart",
-        "title": "Projected Sales vs Opportunity %",
-        "class": "col-12 col-md-6 col-lg-6",
-        "apiUrl": "assets/charts-config/line-column-chart-config.json",
-        "xAxis": "data.years",
-        "barSeries": "data.sales",
-        "lineSeries": "data.opportunity",
-        "seriesNames": [
-          "Projected Engine System Sales",
-          "Opportunity %"
-        ]
-      },
-      {
-        "widgetId": "widget6",
-        "type": "slider",
-        "title": "Years for Price Change",
-        "class": "col-12 col-md-6 col-sm-12 col-lg-4",
-        "apiUrl": "assets/charts-config/slider-config.json",
-        "label": "Years for Price Change",
-        "min": 0,
-        "max": 3,
-        "step": 1,
-        "rangeStart": 0,
-        "rangeEnd": 3
-      }
-    ]
-  }
-]
+        {
+          "widgetId": "widget10",
+          "type": "waterfall-chart",
+          "title": "Quarterly Profit Breakdown",
+          "class": "col-12 col-md-6 col-sm-12 col-lg-6",
+          "apiUrl": "assets/charts-config/waterfall-chart-config.json",
+          "xAxis": "data.category",
+          "series": "data.series"
+        }
+      ]
+    },
+    {
+      "id": "row4",
+      "stats": [
+        {
+          "widgetId": "widget1",
+          "type": "quad-bubble-chart",
+          "title": "Quadrant Bubble Chart",
+          "class": "col-12 col-md-6 col-sm-12 col-lg-4",
+          "apiUrl": "assets/quad-axis-chart-data/quad-bubble-chart-config.json",
+          "series": "data",
+          "clusterCount": 4,
+          "symbolSize": 15,
+          "xAxis": {
+            "min": -5,
+            "max": 5
+          },
+          "yAxis": {
+            "min": -5,
+            "max": 5
+          },
+          "quadrantBackgrounds": [
+            {
+              "xAxis": 0,
+              "yAxis": 0,
+              "x2": 5,
+              "y2": 5,
+              "color": "#B3E5FC"
+            },
+            {
+              "xAxis": -5,
+              "yAxis": 0,
+              "x2": 0,
+              "y2": 5,
+              "color": "#C8E6C9"
+            },
+            {
+              "xAxis": -5,
+              "yAxis": -5,
+              "x2": 0,
+              "y2": 0,
+              "color": "#FFCDD2"
+            },
+            {
+              "xAxis": 0,
+              "yAxis": -5,
+              "x2": 5,
+              "y2": 0,
+              "color": "#FFF9C4"
+            }
+          ]
+        },
+        {
+          "widgetId": "widget2",
+          "type": "horizontal-bar-chart",
+          "title": "Department Spending",
+          "class": "col-12 col-md-6 col-sm-12 col-lg-4",
+          "apiUrl": "assets/charts-config/horizontal-bar-chart-config.json",
+          "xAxis": "data.value",
+          "yAxis": {
+            "type": "category",
+            "dataKey": "data.category"
+          },
+          "series": "data.value",
+          "orientation": "left",
+          "barColor": "#A8D5BA"
+        },
+        {
+          "widgetId": "widget3",
+          "type": "horizontal-bar-chart",
+          "title": "Department Spending",
+          "class": "col-12 col-md-6 col-sm-12 col-lg-4",
+          "apiUrl": "assets/charts-config/horizontal-bar-chart-config.json",
+          "xAxis": "data.value",
+          "yAxis": "data.category",
+          "series": "data.value",
+          "orientation": "right",
+          "barColor": "#D3D3D3"
+        },
+        {
+          "widgetId": "widget4",
+          "type": "treemap-chart",
+          "title": "Department Budget",
+          "class": "col-12 col-md-6 col-sm-12 col-lg-4",
+          "apiUrl": "assets/charts-config/treemap-chart-config.json",
+          "series": "data"
+        },
+        {
+          "widgetId": "widget5",
+          "type": "line-column-chart",
+          "title": "Projected Sales vs Opportunity %",
+          "class": "col-12 col-md-6 col-lg-6",
+          "apiUrl": "assets/charts-config/line-column-chart-config.json",
+          "xAxis": "data.years",
+          "barSeries": "data.sales",
+          "lineSeries": "data.opportunity",
+          "seriesNames": [
+            "Projected Engine System Sales",
+            "Opportunity %"
+          ]
+        },
+        {
+          "widgetId": "widget6",
+          "type": "slider",
+          "title": "Years for Price Change",
+          "class": "col-12 col-md-6 col-sm-12 col-lg-4",
+          "apiUrl": "assets/charts-config/slider-config.json",
+          "label": "Years for Price Change",
+          "min": 0,
+          "max": 3,
+          "step": 1,
+          "rangeStart": 0,
+          "rangeEnd": 3
+        }
+      ]
+    }
+  ]
+}
