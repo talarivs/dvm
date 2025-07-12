@@ -86,7 +86,7 @@
         {
           "widgetId": "widget1-2",
           "type": "button",
-          "name": "Breakdown View",
+          "name": "Filtered View",
           "class": "col-12 col-md-6 col-sm-12 col-lg-2"
         }
       ]
