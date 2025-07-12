@@ -1,0 +1,139 @@
+{
+  "filters": [
+    {
+      "name": "Region",
+      "key": "region",
+      "apiUrl": "assets/dropdown-filtering-configs/region-config.json",
+      "options": {
+        "label": "name",
+        "value": "value"
+      },
+      "type": "dropdown",
+      "isMultiSelect": true
+    },
+    {
+      "name": "DBU/EBU Direct",
+      "key": "dbu-ebu-direct",
+      "apiUrl": "assets/dropdown-filtering-configs/dbu-direct-config.json",
+      "options": {
+        "label": "name",
+        "value": "value"
+      },
+      "type": "dropdown"
+    },
+    {
+      "name": "Engine-Model",
+      "key": "engine-model",
+      "apiUrl": "assets/dropdown-filtering-configs/engine-cert-config.json",
+      "options": {
+        "label": "name",
+        "value": "value"
+      },
+      "type": "dropdown"
+    },
+    {
+      "name": "Certification",
+      "key": "certification",
+      "apiUrl": "assets/dropdown-filtering-configs/engine-cert-config.json",
+      "options": {
+        "label": "name",
+        "value": "value"
+      },
+      "type": "dropdown"
+    },
+    {
+      "name": "Segment",
+      "key": "segment",
+      "apiUrl": "assets/dropdown-filtering-configs/segment-config.json",
+      "options": {
+        "label": "name",
+        "value": "value"
+      },
+      "type": "dropdown"
+    },
+    {
+      "name": "Customer Type",
+      "key": "customer-type",
+      "apiUrl": "assets/dropdown-filtering-configs/customer-type-config.json",
+      "options": {
+        "label": "name",
+        "value": "value"
+      },
+      "type": "dropdown"
+    },
+    {
+      "name": "Sub-Segment",
+      "key": "sub-segment",
+      "apiUrl": "assets/dropdown-filtering-configs/sub-segment-config.json",
+      "options": {
+        "label": "name",
+        "value": "value"
+      },
+      "type": "dropdown",
+      "isMultiSelect": true
+    }
+  ],
+  "pageContent": [
+    {
+      "id": "row1",
+      "columns": [
+        {
+          "widgetId": "widget1-1",
+          "type": "button",
+          "name": "Comparison View",
+          "class": "col-12 col-md-6 col-sm-12 col-lg-2"
+        },
+        {
+          "widgetId": "widget1-2",
+          "type": "button",
+          "name": "Breakdown View",
+          "class": "col-12 col-md-6 col-sm-12 col-lg-2"
+        }
+      ]
+    },
+    {
+      "id": "row2",
+      "title": "",
+      "columns": [
+        {
+          "widgetId": "widget2-1",
+          "type": "combined-chart",
+          "title": "Opprtunity by Segment and Customer",
+          "class": "col-12 col-md-10 col-sm-12 col-lg-6",
+          "apiUrl": "assets/charts-config/combined-chart-config.json",
+          "xAxisLabel": "HP",
+          "yAxisLabel": "ESP",
+          "chartConfig": [
+            {
+              "type": "line",
+              "linecolor": "red",
+              "bgcolor": "rgba(150, 50, 100, 0.5)"
+            },
+            {
+              "type": "line",
+              "linecolor": "black",
+              "bgcolor": "rgba(25, 18, 22, 0.5)"
+            },
+            {
+              "type": "line",
+              "linecolor": "blue",
+              "bgcolor": "rgba(25, 18, 22, 0.5)"
+            },
+            {
+              "type": "scatter"
+            }
+          ]
+        },
+        {
+          "widgetId": "widget2-2",
+          "type": "drill-down",
+          "title": "Opprtunity by Segment and Customer",
+          "class": "col-12 col-md-10 col-sm-12 col-lg-6",
+          "apiUrl": "assets/charts-config/drill-down-config.json",
+          "xAxis": "data.category",
+          "series": "data.series"
+        }
+      ]
+    }
+  ]
+}

@@ -24,8 +24,8 @@ export const routes: Routes = [
   { path: 'revenue-growth', component: LineChartComponent },
   { path: 'product-health', component: QuadBubbleChartComponent },
   {
-    path: 'layout',
+    path: 'customer-overview',
     component: DashboardComponent,
-    data: { configFile: 'layout-config.json' }
+    data: { configFile: 'customer-overview.json' }
   },
 ];

@@ -11,9 +11,9 @@
     "path": "/dashboard1"
   },
   {
-    "name": "layout",
-    "icon": "dashboard_customize",
-    "path": "/layout",
-    "config_path": "assets/dashboard-config/layout-config.json"
+    "name": "Customer Overview",
+    "icon": "person",
+    "path": "/customer-overview",
+    "config_path": "assets/dashboard-config/customer-overview.json"
   }
 ]
