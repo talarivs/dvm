@@ -29,7 +29,7 @@ export class DrillDownComponent implements AfterViewInit {
   constructor(private configService: ConfigService) {}
 
   ngAfterViewInit(): void {
-    this.configService.getChartConfig(this.data?.apiUrl).subscribe({
+    this.configService.getConfig(this.data?.apiUrl).subscribe({
       next: (value) => {
         this.rawData = value;
         this.showTotalLevels = this.getShowTotalLevels();
