@@ -1,26 +1,29 @@
 {
     "headers": [
-        {
-            "name": "Customer Name",
-            "expandabile": true
-        },
-        {
-            "name": "Engine Model",
-            "expandabile": true
-        },
-        {
-            "name": "Customer Spec",
-            "expandabile": true
-        },
-        {
-            "name": "Total Impact",
-            "expandabile": false
-        },
-        {
-            "name": "Price Range",
-            "expandabile": false
-        }
-    ],
+    {
+      "name": "Customer Name",
+      "expandabile": true,
+      "showTotal": false
+    },
+    {
+      "name": "Engine Model",
+      "expandabile": true,
+      "showTotal": true
+    },
+    {
+      "name": "Customer Spec",
+      "expandabile": true,
+      "showTotal": true
+    },
+    {
+      "name": "Total Impact",
+      "expandabile": false
+    },
+    {
+      "name": "Price Range",
+      "expandabile": false
+    }
+  ],
     "data": [
         {
             "name": "terberg",
@@ -41,7 +44,14 @@
                             "level": 3,
                             "total_impact": 2344,
                             "price_range": 25
+                        },
+                         {
+                            "name": "spec2",
+                            "level": 3,
+                            "total_impact": 2344,
+                            "price_range": 25
                         }
+
                     ]
                 },
                 {
