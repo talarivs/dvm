@@ -5,16 +5,17 @@ import { WidgetRendererComponent } from '../widget-renderer/widget-renderer.comp
 import { ChartRendererService } from '../../../../my-shared-lib/src/lib/shared-services/chart-renderer.service';
 import { ActivatedRoute } from '@angular/router';
 import { ConfigService } from '../../../../my-shared-lib/src/lib/shared-services/config.service';
+import { GlobalFilterComponent } from '../../../../my-shared-lib/src/lib/global-components/global-filter/global-filter.component';
 
 @Component({
   selector: 'app-dashboard',
-  imports: [HttpClientModule, WidgetRendererComponent, CommonModule ],
+  imports: [HttpClientModule, WidgetRendererComponent, CommonModule,GlobalFilterComponent ],
   standalone: true,
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.scss'
 })
 export class DashboardComponent implements OnInit {
-  configurations: any[] = [];
+  configurations: any = {};
   dashboardType: any;
   @ViewChildren('chartContainer', { read: ViewContainerRef })
   chartContainers!: QueryList<ViewContainerRef>;
@@ -39,7 +40,7 @@ export class DashboardComponent implements OnInit {
   }
 
   loadCharts() {
-    this.configService.getChart(this.configFileName).subscribe((response) => this.configurations = response);
+    this.configService.getDashboardConfig(this.configFileName).subscribe((response) => this.configurations = response);
   }
 
 }

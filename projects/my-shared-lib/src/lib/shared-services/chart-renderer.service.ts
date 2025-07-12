@@ -9,6 +9,10 @@ import { StackedAreaChartComponent } from '../chart-components/stacked-area-char
 import { WaterfallChartComponent } from '../chart-components/waterfall-chart/waterfall-chart.component';
 import { QuadBubbleChartComponent } from '../chart-components/quad-bubble-chart/quad-bubble-chart.component';
 import { DrillDownComponent } from '../chart-components/drill-down/drill-down.component';
+import { HorizontalBarChartComponent } from '../chart-components/horizontal-bar-chart/horizontal-bar-chart.component';
+import { TreemapChartComponent } from '../chart-components/treemap-chart/treemap-chart.component';
+import { LineColumnChartComponent } from '../chart-components/line-column-chart/line-column-chart.component';
+import { MatSliderComponent } from '../chart-components/mat-slider/mat-slider.component';
 
 
 @Injectable({
@@ -57,6 +61,18 @@ export class ChartRendererService {
             case 'drill-down':
                 component = DrillDownComponent;
                 break;
+            case 'horizontal-bar-chart':
+                component = HorizontalBarChartComponent;
+                break;    
+            case 'treemap-chart':
+                component = TreemapChartComponent;
+                break; 
+            case 'line-column-chart':
+                component = LineColumnChartComponent;
+                break;  
+            case 'slider':
+                component = MatSliderComponent;
+                break;               
             default:
                 console.error(`Unknown chart type: ${type}`);
                 return;

@@ -1,35 +1,55 @@
 import { CommonModule } from '@angular/common';
-import { AfterViewInit, Component, Input } from '@angular/core';
+import { AfterViewInit, Component, Input, OnDestroy } from '@angular/core';
 import * as echarts from 'echarts';
 import { ConfigService } from '../../shared-services/config.service';
+import { GlobalFilterService } from '../../shared-services/global-filter-service';
 @Component({
   selector: 'app-bar-chart',
   imports: [CommonModule],
   templateUrl: './bar-chart.component.html',
   styleUrl: './bar-chart.component.scss'
 })
-export class BarChartComponent implements AfterViewInit {
+export class BarChartComponent implements AfterViewInit, OnDestroy {
 
   @Input() data!: any;
   private myChart!: echarts.ECharts;
-  constructor(private configService: ConfigService) { }
+  private currentFilters: any = {};
+
+  constructor(
+    private configService: ConfigService,
+    private globalFilterService: GlobalFilterService
+  ) {
+    this.globalFilterService.filter$.subscribe((filters) => {
+      if (Object.keys(filters).length !== 0) {
+        this.loadAndRenderChart(filters);
+      }
+    });
+  }
 
 
   ngAfterViewInit(): void {
-    this.configService.getChartConfig(this.data?.apiUrl).subscribe({
-      next: (value) => {
-        const chartDom = document.getElementById(this.data.widgetId);
-        if (chartDom && value) {
-          this.myChart = echarts.init(chartDom);
-          this.myChart.showLoading();
-          this.renderChart(value?.data);
-          this.addResizeListener();
-        }
+    this.loadAndRenderChart();
+  }
+
+  private loadAndRenderChart(filters?: any): void {
+    const chartDom = document.getElementById(this.data.widgetId);
+    if (!chartDom) return;
+
+    if (!this.myChart) {
+      this.myChart = echarts.init(chartDom);
+    }
+
+    this.myChart.showLoading();
+
+    this.configService.getConfig(this.data.apiUrl, filters).subscribe({
+      next: (res) => {
+        this.renderChart(res?.data);
+        this.addResizeListener();
       },
-      error: (err) => {
+      error: () => {
         this.myChart.showLoading();
-      },
-    })
+      }
+    });
   }
 
   private renderChart(chartData?: { category: string[]; value: number[] }): void {
@@ -39,7 +59,7 @@ export class BarChartComponent implements AfterViewInit {
       tooltip: { trigger: 'axis' },
       xAxis: {
         type: 'category',
-        data: chartData?.category
+        data: chartData?.category || []
       },
       yAxis: {
         type: 'value'
@@ -47,7 +67,7 @@ export class BarChartComponent implements AfterViewInit {
       series: [
         {
           type: 'bar',
-          data: chartData?.value,
+          data: chartData?.value || [],
           itemStyle: { color: '#5470C6' }
         }
       ]

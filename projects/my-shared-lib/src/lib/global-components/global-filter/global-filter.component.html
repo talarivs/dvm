@@ -1,0 +1,11 @@
+<div class="dropdown container-fluid">
+    <div class="row flex">
+    @for(item of filters; track $index){
+        <div class="col-auto">
+            <app-global-dropdown *ngIf="item.type === 'dropdown'" [data]="item"></app-global-dropdown>
+            <app-mat-slider *ngIf="item.type === 'slider-range'"></app-mat-slider>
+        </div>
+    }
+    
+</div>
+</div>

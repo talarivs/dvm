@@ -1,6 +1,7 @@
-import { AfterViewInit, Component, Input, OnInit } from '@angular/core';
+import { AfterViewInit, Component, Input, OnDestroy, OnInit } from '@angular/core';
 import * as echarts from 'echarts';
 import { ConfigService } from '../../shared-services/config.service';
+import { GlobalFilterService } from '../../shared-services/global-filter-service';
 
 @Component({
   selector: 'app-line-chart',
@@ -9,27 +10,44 @@ import { ConfigService } from '../../shared-services/config.service';
   templateUrl: './line-chart.component.html',
   styleUrl: './line-chart.component.scss'
 })
-export class LineChartComponent implements AfterViewInit {
+export class LineChartComponent implements AfterViewInit, OnDestroy {
   @Input() data!: any;
   private myChart!: echarts.ECharts;
 
-  constructor(private configService: ConfigService) {}
-   
- ngAfterViewInit(): void {
-    this.configService.getChartConfig(this.data?.apiUrl).subscribe({
-      next:(value) => {
-        const chartDom = document.getElementById(this.data.widgetId);
-        if (chartDom && value) {
-          this.myChart = echarts.init(chartDom);
-          this.myChart.showLoading();
-          this.renderChart(value?.data);
-          this.addResizeListener();
-        }
+  constructor(
+    private configService: ConfigService,
+    private globalFilterService: GlobalFilterService
+  ) {
+    this.globalFilterService.filter$.subscribe((filters) => {
+      if (Object.keys(filters).length !== 0) {
+        this.loadAndRenderChart(filters);
+      }
+    });
+  }
+
+  ngAfterViewInit(): void {
+    this.loadAndRenderChart();
+  }
+
+  private loadAndRenderChart(filters?: any): void {
+    const chartDom = document.getElementById(this.data.widgetId);
+    if (!chartDom) return;
+
+    if (!this.myChart) {
+      this.myChart = echarts.init(chartDom);
+    }
+
+    this.myChart.showLoading();
+
+    this.configService.getConfig(this.data.apiUrl, filters).subscribe({
+      next: (res) => {
+        this.renderChart(res?.data);
+        this.addResizeListener();
       },
-      error:(err) => {
-         this.myChart.showLoading();
-      },
-    })    
+      error: () => {
+        this.myChart.showLoading();
+      }
+    });
   }
 
   private renderChart(chartData?: { category: string[]; value: number[] }): void {
@@ -37,7 +55,7 @@ export class LineChartComponent implements AfterViewInit {
       tooltip: { trigger: 'axis' },
       xAxis: {
         type: 'category',
-        data: chartData?.category
+        data: chartData?.category || []
       },
       yAxis: {
         type: 'value'
@@ -45,7 +63,7 @@ export class LineChartComponent implements AfterViewInit {
       series: [
         {
           type: 'line',
-          data: chartData?.value,
+          data: chartData?.value || [],
           smooth: true,
           lineStyle: { width: 2 },
           itemStyle: { color: '#91cc75' }
@@ -54,10 +72,7 @@ export class LineChartComponent implements AfterViewInit {
     };
 
     this.myChart.setOption(option);
-    setTimeout(() => {
-      this.myChart.hideLoading();
-    }, 1000);
-   
+    setTimeout(() => this.myChart.hideLoading(), 1000);
   }
 
   private addResizeListener(): void {

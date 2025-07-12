@@ -1,0 +1,88 @@
+{
+    "globalFilter": [
+        {
+            "name": "Region",
+            "key": "region",
+            "apiUrl": "assets/dropdown-filtering-configs/region-config.json",
+            "options": {
+                "label": "name",
+                "value": "value"
+            },
+            "type": "dropdown",
+            "isMultiSelect": true
+        },
+        {
+            "name": "DBU/EBU Direct",
+            "key": "dbu-ebu-direct",
+            "apiUrl": "assets/dropdown-filtering-configs/dbu-direct-config.json",
+            "options": {
+                "label": "name",
+                "value": "value"
+            },
+            "type": "dropdown"
+        },
+        {
+            "name": "Engine-Cert",
+            "key": "engine-cert",
+            "apiUrl": "assets/dropdown-filtering-configs/engine-cert-config.json",
+            "options": {
+                "label": "name",
+                "value": "value"
+            },
+            "type": "dropdown"
+        },
+        {
+            "name": "Segment",
+            "key": "segment",
+            "apiUrl": "assets/dropdown-filtering-configs/segment-config.json",
+            "options": {
+                "label": "name",
+                "value": "value"
+            },
+            "type": "dropdown"
+        },
+        {
+            "name": "Sub-Segment",
+            "key": "sub-segment",
+            "apiUrl": "assets/dropdown-filtering-configs/sub-segment-config.json",
+            "options": {
+                "label": "name",
+                "value": "value"
+            },
+            "type": "dropdown",
+            "isMultiSelect": true
+        },
+        {
+            "name": "Customer Type",
+            "key": "customer-type",
+            "apiUrl": "assets/dropdown-filtering-configs/customer-type-config.json",
+            "options": {
+                "label": "name",
+                "value": "value"
+            },
+            "type": "dropdown"
+        },
+        {
+            "name": "Customer",
+            "key": "customer",
+            "apiUrl": "assets/dropdown-filtering-configs/customer.json",
+            "options": {
+                "label": "name",
+                "value": "value"
+            },
+            "type": "dropdown"
+        },
+        {
+            "name": "Customer Spec",
+            "key": "customer_spec",
+            "apiUrl": "assets/dropdown-filtering-configs/customer-spec-config.json",
+            "options": {
+                "label": "name",
+                "value": "value"
+            },
+            "type": "dropdown"
+        }
+
+
+    ]
+}

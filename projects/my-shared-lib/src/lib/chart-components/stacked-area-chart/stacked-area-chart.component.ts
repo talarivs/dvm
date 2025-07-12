@@ -2,6 +2,7 @@ import { AfterViewInit, Component, Input, OnDestroy } from '@angular/core';
 import * as echarts from 'echarts';
 import { Subscription } from 'rxjs';
 import { ConfigService } from '../../shared-services/config.service';
+import { GlobalFilterService } from '../../shared-services/global-filter-service';
 
 @Component({
   selector: 'app-stacked-area-chart',
@@ -12,28 +13,44 @@ import { ConfigService } from '../../shared-services/config.service';
 export class StackedAreaChartComponent implements AfterViewInit, OnDestroy {
   @Input() data!: any;
   private myChart!: echarts.ECharts;
-  private subscription!: Subscription;
   private resizeHandler = () => this.myChart?.resize();
 
-  constructor(private configService: ConfigService) { }
+  constructor(
+    private configService: ConfigService,
+    private globalFilterService: GlobalFilterService
+ ) {
+    this.globalFilterService.filter$.subscribe((filters) => {
+      if (Object.keys(filters).length !== 0) {
+        this.loadAndRenderChart(filters);
+      }
+    });
+  }
 
   ngAfterViewInit(): void {
-
-    this.configService.getChartConfig(this.data?.apiUrl).subscribe({
-      next: (value) => {
-        const chartDom = document.getElementById(this.data.widgetId);
-        if (chartDom && value) {
-          this.myChart = echarts.init(chartDom);
-          this.myChart.showLoading();
-          this.renderChart(value?.data);
-          window.addEventListener('resize', this.resizeHandler);
-        }
-      },
-      error: (err) => {
-        this.myChart.showLoading();
-      },
-    })
+    this.loadAndRenderChart();
   }
+
+  private loadAndRenderChart(filters?: any): void {
+    const chartDom = document.getElementById(this.data.widgetId);
+    if (!chartDom) return;
+
+    if (!this.myChart) {
+      this.myChart = echarts.init(chartDom);
+    }
+
+    this.myChart.showLoading();
+
+    this.configService.getConfig(this.data.apiUrl, filters).subscribe({
+      next: (res) => {
+        this.renderChart(res?.data);
+        this.addResizeListener();
+      },
+      error: () => {
+        this.myChart.showLoading();
+      }
+    });
+  }
+
 
   private renderChart(chartData?: { category: string[]; series: any[] }): void {
     const series = chartData?.series.map((s: any) => ({
@@ -42,7 +59,7 @@ export class StackedAreaChartComponent implements AfterViewInit, OnDestroy {
       stack: s.stack || 'Total',
       areaStyle: s.areaStyle || {},
       emphasis: { focus: 'series' },
-      data: s.value // Use `value` as the actual series data
+      data: s.value
     }));
 
     const option = {
@@ -73,6 +90,14 @@ export class StackedAreaChartComponent implements AfterViewInit, OnDestroy {
       this.myChart.hideLoading();
     }, 1000);
   }
+
+  private addResizeListener(): void {
+    window.addEventListener('resize', this.handleResize);
+  }
+
+  private handleResize = (): void => {
+    this.myChart?.resize();
+  };
 
   ngOnDestroy(): void {
     window.removeEventListener('resize', this.resizeHandler);
