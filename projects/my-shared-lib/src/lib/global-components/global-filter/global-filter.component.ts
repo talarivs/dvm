@@ -6,7 +6,7 @@ import { MatSelectModule } from '@angular/material/select';
 import { ConfigService } from '../../shared-services/config.service';
 import { HttpClient } from '@angular/common/http';
 import { GlobalDropdownComponent } from "../global-dropdown/global-dropdown.component";
-import { MatSliderComponent } from '../../chart-components/mat-slider/mat-slider.component';
+import { MatSliderComponent } from '../mat-slider/mat-slider.component';
 
 
 @Component({

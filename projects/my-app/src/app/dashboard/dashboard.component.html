@@ -1,6 +1,6 @@
 
 @if(!!configurations?.filters) {
-<app-global-filter [filters]="configurations.filters"></app-global-filter>
+<app-global-filter [filters]="configurations?.filters"></app-global-filter>
 }
 <div>
   @for (item of configurations?.pageContent; track $index) {
