@@ -1,5 +1,5 @@
 {
-    "data": [
+    "data":
         {
             "min": 0,
             "max": 3,
@@ -8,5 +8,4 @@
             "rangeEnd": 3,
             "name": "Years Of Price Change"   
         }
-    ]
 }
