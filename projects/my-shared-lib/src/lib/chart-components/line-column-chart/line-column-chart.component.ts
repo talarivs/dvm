@@ -2,7 +2,6 @@
 import { CommonModule } from '@angular/common';
 import { AfterViewInit, Component, Input } from '@angular/core';
 import * as echarts from 'echarts';
-import { ChartService } from '../../shared-services/chart.service';
 import { HttpClient } from '@angular/common/http';
 
 @Component({
@@ -16,7 +15,7 @@ export class LineColumnChartComponent implements AfterViewInit {
   @Input() data!: any;
   private myChart!: echarts.ECharts;
 
-  constructor(private chartService: ChartService, private http: HttpClient) { }
+  constructor( private http: HttpClient) { }
 
   ngAfterViewInit(): void {
     const chartDom = document.getElementById(this.data.widgetId);
