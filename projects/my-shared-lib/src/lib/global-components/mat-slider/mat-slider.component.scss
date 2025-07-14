@@ -1,16 +1,28 @@
+.slider-container {
+  // optional container styles
+}
 
+.slider-label{
+  font-size: 20px;
+  font-weight: 600;
+}
 .input-group {
   display: flex;
-  gap: 0.5rem;
+  gap: 0.5rem; /* You can increase or decrease this value as needed */
+}
+.slider-inputs mat-form-field {
+  width: 80px;
+  height: 36px;
+  margin: 0;
+  gap: 0.15rem;
 }
 
-.mat-form-field {
-  width: 150px;
+::ng-deep .slider-inputs .mat-mdc-form-field-infix {
+  padding: 4px 8px !important;
+  min-height: 30px;
 }
-::ng-deep .mdc-text-field  {
-background: #ffff;
-}
- ::ng-deep .mdc-slider__track--active {
-  background-color: white !important;
 
+::ng-deep .slider-inputs input.mat-input-element {
+  padding: 4px 6px !important;
+  font-size: 14px;
 }
