@@ -2,7 +2,10 @@ import { CommonModule } from '@angular/common';
 import { AfterViewInit, Component, Input } from '@angular/core';
 import * as echarts from 'echarts';
 import { Subscription } from 'rxjs';
+<<<<<<< HEAD
 // import { ChartService } from '../../shared-services/chart.service';
+=======
+>>>>>>> origin/develop
 import { HttpClient } from '@angular/common/http';
 
 @Component({
@@ -18,7 +21,7 @@ export class HorizontalBarChartComponent implements AfterViewInit {
   private myChart!: echarts.ECharts;
   private sub!: Subscription;
 
-  constructor( private http: HttpClient) { }
+  constructor(private http: HttpClient) { }
 
   ngAfterViewInit(): void {
     const chartDom = document.getElementById(this.data.widgetId);

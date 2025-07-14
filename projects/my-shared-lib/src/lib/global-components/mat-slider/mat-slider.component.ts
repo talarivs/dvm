@@ -1,0 +1,62 @@
+import { Component, Input, Output, EventEmitter, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { MatSliderModule } from '@angular/material/slider';
+import { FormsModule } from '@angular/forms';
+import { MatInputModule } from "@angular/material/input";
+import { HttpClient } from '@angular/common/http';
+import { ConfigService } from '../../shared-services/config.service';
+import { GlobalFilterService } from '../../shared-services/global-filter-service';
+
+@Component({
+  selector: 'app-mat-slider',
+  standalone: true,
+  imports: [CommonModule, MatSliderModule, FormsModule, MatInputModule],
+  templateUrl: './mat-slider.component.html',
+  styleUrl: './mat-slider.component.scss'
+})
+export class MatSliderComponent implements OnInit {
+  @Input() data!: any; // input like bar-chart
+  @Output() valueChange = new EventEmitter<{ start: number; end: number }>();
+
+  min!: number;
+  max!: number;
+  step!: number;
+  label!: string;
+
+  rangeStart!: number;
+  rangeEnd!: number;
+
+  constructor(
+    private http: HttpClient,
+    private configService: ConfigService,
+    private globalFilterService: GlobalFilterService
+  ) { }
+
+  ngOnInit() {
+    if (!this.data) {
+      console.error('Slider data not provided');
+      return;
+    }
+
+    this.configService.getConfig(this.data?.apiUrl).subscribe({
+      next: (res) => {
+         
+        this.min = res?.data?.min;
+        this.max = res?.data?.max;
+        this.step = res?.data?.step;
+        this.label = res?.data?.name ?? 'Slider';
+
+        this.rangeStart = res?.data?.rangeStart ?? this.min;
+        this.rangeEnd = res?.data?.rangeEnd ?? this.max;
+      },
+      error: (err) => {
+        console.error(err);
+      }
+    });
+
+  }
+
+  onRangeChange() {
+    this.valueChange.emit({ start: this.rangeStart, end: this.rangeEnd });
+  }
+}
