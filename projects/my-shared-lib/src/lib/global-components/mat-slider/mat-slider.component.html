@@ -1,14 +1,12 @@
 <div class="slider-container">
-  <!-- <mat-label class="slider-label">{{ label }}</mat-label> -->
+  <mat-label class="slider-label">{{ label }}</mat-label>
 
-  <div class="input-group">
+  <div class="slider-inputs input-group">
     <mat-form-field appearance="outline">
-      <!-- <mat-label>Min</mat-label> -->
       <input matInput type="number" [(ngModel)]="rangeStart" (change)="onRangeChange()" [min]="min" [max]="max" [step]="step" />
     </mat-form-field>
 
     <mat-form-field appearance="outline">
-      <!-- <mat-label>Max</mat-label> -->
       <input matInput type="number" [(ngModel)]="rangeEnd" (change)="onRangeChange()" [min]="min" [max]="max" [step]="step" />
     </mat-form-field>
   </div>
