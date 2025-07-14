@@ -1,4 +1,8 @@
 {
-  
+  "min": 0,
+                            "max": 3,
+                            "step": 1,
+                            "rangeStart": 0,
+                            "rangeEnd": 3
 
 }

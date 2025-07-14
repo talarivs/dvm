@@ -1,0 +1,95 @@
+{
+    "filters": [],
+    "pageContent": [
+        {
+            "id": "row1",
+            "columns": [
+                {
+                    "widgetId": "widget1",
+                    "rows": [
+                        {
+                            "id": "row1",
+                            "widgetId": "widget1",
+                            "type": "slider",
+                            "title": "Years for Price Change",
+                            "class": "col-12 col-md-6 col-lg-12",
+                            "apiUrl": "",
+                            "label": "Years for Price Change",
+                            "min": 0,
+                            "max": 3,
+                            "step": 1,
+                            "rangeStart": 0,
+                            "rangeEnd": 3
+                        },
+                        {
+                            "id": "row2",
+                            "title": "Sales Opportunity",
+                            "columns": [
+                                {
+                                    "widgetId": "widget1",
+                                    "type": "number-stats",
+                                    "value": "data",
+                                    "title": "Engine System Sales (2024)",
+                                    "class": "col-4 col-md-6 col-sm-12 col-lg-6",
+                                    "bgColor": "rgb(220, 235, 255)",
+                                    "apiUrl": "assets/stats-config/total-customer.json"
+                                },
+                                {
+                                    "widgetId": "widget2",
+                                    "type": "number-stats",
+                                    "value": "data",
+                                    "title": "Proposed Engine System Sales",
+                                    "class": "col-4 col-md-6 col-sm-12 col-lg-6",
+                                    "bgColor": "rgb(220, 235, 255)",
+                                    "description": "Current Sale ",
+                                    "apiUrl": "assets/stats-config/total-loss.json"
+                                }
+                            ]
+                        },
+                        {
+                            "id": "row3",
+                            "columns": [
+                                {
+                                    "widgetId": "widget1",
+                                    "type": "number-stats",
+                                    "value": "data",
+                                    "title": "Opportunity ($)",
+                                    "class": "col-4 col-md-6 col-sm-12 col-lg-6",
+                                    "bgColor": "rgb(220, 235, 255)",
+                                    "apiUrl": "assets/stats-config/total-sales.json"
+                                },
+                                {
+                                    "widgetId": "widget2",
+                                    "type": "number-stats",
+                                    "value": "data",
+                                    "title": "Opportunity (%)",
+                                    "class": "col-4 col-md-6 col-sm-12 col-lg-6",
+                                    "bgColor": "rgb(220, 235, 255)",
+                                    "apiUrl": "assets/stats-config/total-user-stats.json"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "widgetId": "widget5",
+                    "type": "line-column-chart",
+                    "title": "Total opportunity Yearly Sales and Percentage change",
+                    "class": "col-12 col-md-8 col-lg-8",
+                    "apiUrl": "assets/charts-config/line-column-chart-config.json",
+                    "xAxis": "data.years",
+                    "barSeries": "data.sales",
+                    "lineSeries": "data.opportunity",
+                    "seriesNames": [
+                        "Projected Engine System Sales",
+                        "Opportunity %"
+                    ],
+                    "yAxisNames": [
+                        "Yearly Sales ($)",
+                        "Yearly Price Change Percent"
+                    ]
+                }
+            ]
+        }
+    ]
+}
