@@ -23,8 +23,8 @@
       },
       {
         "name": "Segment",
-        "key": "segment",
-        "options": "segment",
+        "key": "application_id",
+        "options": "application_id",
         "type": "dropdown"
       },
       {
@@ -36,8 +36,8 @@
       },
       {
         "name": "Customer Type",
-        "key": "customer_type",
-        "options": "customer_type",
+        "key": "line_selection_by_customer_type",
+        "options": "line_selection_by_customer_type",
         "type": "dropdown"
       },
       {
