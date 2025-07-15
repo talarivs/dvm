@@ -1,8 +1,8 @@
-<mat-form-field appearance="outline" style="width: 300px;">
+<mat-form-field appearance="outline" style="width: 150px;">
   <mat-label>{{ data?.name }}</mat-label>
   <mat-select [(ngModel)]="selected" (ngModelChange)="onChange()" [multiple]="data?.isMultiSelect">
     <mat-option *ngFor="let option of options" [value]="option.value">
-      {{ option.name }}
+      {{ option.value }}
     </mat-option>
   </mat-select>
 </mat-form-field>

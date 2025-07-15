@@ -81,8 +81,16 @@
                 "value": "value"
             },
             "type": "dropdown"
+        },
+        {
+            "apiUrl": "assets/charts-config/slider-config.json",
+            "label": "name",
+            "min": "min",
+            "max": "max",
+            "step": "step",
+            "rangeStart": "rangeStart",
+            "rangeEnd": "rangeEnd",
+            "type": "slider-range"
         }
-
-
     ]
 }

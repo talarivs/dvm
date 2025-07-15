@@ -17,7 +17,7 @@ export class HorizontalBarChartComponent implements AfterViewInit {
   private myChart!: echarts.ECharts;
   private sub!: Subscription;
 
-  constructor( private http: HttpClient) { }
+  constructor(private http: HttpClient) { }
 
   ngAfterViewInit(): void {
     const chartDom = document.getElementById(this.data.widgetId);

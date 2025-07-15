@@ -12,9 +12,9 @@ import { DrillDownComponent } from '../chart-components/drill-down/drill-down.co
 import { HorizontalBarChartComponent } from '../chart-components/horizontal-bar-chart/horizontal-bar-chart.component';
 import { TreemapChartComponent } from '../chart-components/treemap-chart/treemap-chart.component';
 import { LineColumnChartComponent } from '../chart-components/line-column-chart/line-column-chart.component';
-import { MatSliderComponent } from '../chart-components/mat-slider/mat-slider.component';
 import { CombinedChartComponent } from '../chart-components/combined-chart/combined-chart.component';
 import { ButtonComponent } from '../chart-components/button/button.component';
+import { MatSliderComponent } from '../global-components/mat-slider/mat-slider.component';
 
 
 @Injectable({

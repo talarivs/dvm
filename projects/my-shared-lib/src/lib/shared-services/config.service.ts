@@ -17,21 +17,19 @@ export class ConfigService {
   }
 
 
-  getConfig(url: string, params?:any): Observable<any> {
+  getConfig(url: string, params?: any): Observable<any> {
     let httpParams = new HttpParams();
 
     if (params) {
       for (const key in params) {
         if (Array.isArray(params[key])) {
-          params[key].forEach((value: string) => {
-            httpParams = httpParams.append(key, value);
-          });
+          httpParams = httpParams.append(key, params[key].join(','));
         } else {
           httpParams = httpParams.set(key, params[key]);
         }
       }
     }
-  
+
     return this.http.get<any>(url, { params: httpParams });
   }
 

@@ -15,5 +15,11 @@
     "icon": "person",
     "path": "/customer-overview",
     "config_path": "assets/dashboard-config/customer-overview.json"
+  },
+  {
+    "name": "opportunity-simulator",
+    "icon": "analytics",
+    "path": "/opportunity-simulator",
+    "config_path": "assets/dashboard-config/opportunity-simulator-config.json"
   }
 ]

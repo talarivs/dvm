@@ -2,6 +2,7 @@ import { CommonModule } from '@angular/common';
 import { AfterViewInit, Component, Input } from '@angular/core';
 import * as echarts from 'echarts';
 import { Subscription } from 'rxjs';
+// import { ChartService } from '../../shared-services/chart.service';
 import { HttpClient } from '@angular/common/http';
 
 @Component({

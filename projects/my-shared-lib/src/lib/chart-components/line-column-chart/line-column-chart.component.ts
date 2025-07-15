@@ -1,8 +1,9 @@
-// 📁 line-column-chart.component.ts
 import { CommonModule } from '@angular/common';
-import { AfterViewInit, Component, Input } from '@angular/core';
+import { AfterViewInit, Component, Input, OnDestroy } from '@angular/core';
 import * as echarts from 'echarts';
 import { HttpClient } from '@angular/common/http';
+import { ConfigService } from '../../shared-services/config.service';
+import { GlobalFilterService } from '../../shared-services/global-filter-service';
 
 @Component({
   selector: 'app-line-column-chart',
@@ -11,31 +12,59 @@ import { HttpClient } from '@angular/common/http';
   templateUrl: './line-column-chart.component.html',
   styleUrl: './line-column-chart.component.scss'
 })
-export class LineColumnChartComponent implements AfterViewInit {
+export class LineColumnChartComponent implements AfterViewInit, OnDestroy {
   @Input() data!: any;
   private myChart!: echarts.ECharts;
 
-  constructor(private http: HttpClient) { }
-
-  ngAfterViewInit(): void {
-    const chartDom = document.getElementById(this.data.widgetId);
-    if (chartDom) {
-      const oldInstance = echarts.getInstanceByDom(chartDom);
-      if (oldInstance) {
-        oldInstance.dispose();
+  constructor(
+    private configService: ConfigService,
+    private globalFilterService: GlobalFilterService
+  ) {
+    this.globalFilterService.filter$.subscribe((filters) => {
+      if (Object.keys(filters).length > 0) {
+        this.loadAndRenderChart(filters);
       }
-      this.myChart = echarts.init(chartDom);
-      this.renderChart();
-    }
+    });
   }
 
+  ngAfterViewInit(): void {
+    this.loadAndRenderChart(); // Initial load without filters
+  }
 
-  private renderChart(): void {
-    if (!this.data) return;
+  private loadAndRenderChart(filters?: any): void {
+    const chartDom = document.getElementById(this.data.widgetId);
+    if (!chartDom) return;
 
-    const xAxisData = this.resolvePath(this.data, this.data.xAxis);
-    const barData = this.resolvePath(this.data, this.data.barSeries);
-    const lineData = this.resolvePath(this.data, this.data.lineSeries);
+    if (!this.myChart) {
+      this.myChart = echarts.init(chartDom);
+    }
+
+    this.myChart.showLoading();
+
+    this.configService.getConfig(this.data.apiUrl, filters).subscribe({
+      next: (res) => {
+        this.renderChart({ data: res.data });
+        this.myChart.hideLoading();
+        window.addEventListener('resize', this.resizeChart);
+      },
+      error: (err) => {
+        console.error('Failed to load chart data:', err);
+        this.myChart.hideLoading();
+      }
+    });
+  }
+
+  private renderChart(fullData: any): void {
+    if (!fullData) return;
+
+    const xAxisData = this.resolvePath(fullData, this.data.xAxis);
+    const barData = this.resolvePath(fullData, this.data.barSeries) || [];
+    const lineData = this.resolvePath(fullData, this.data.lineSeries) || [];
+
+    if (!Array.isArray(barData) || !Array.isArray(lineData) || !Array.isArray(xAxisData)) {
+      console.error('Invalid or missing data for chart rendering:', { xAxisData, barData, lineData });
+      return;
+    }
 
     const option: echarts.EChartsOption = {
       tooltip: {
@@ -49,30 +78,28 @@ export class LineColumnChartComponent implements AfterViewInit {
         type: 'category',
         data: xAxisData
       },
-      // yAxis: this.data.yAxis || [],
-      yAxis: this.data.yAxis && this.data.yAxis.length > 0
+      yAxis: this.data.yAxis?.length > 0
         ? this.data.yAxis
         : [
           {
             type: 'value',
-            name: 'Default Left Axis',
+            name: this.data.yAxisNames?.[0] || 'Default Left Axis',
             position: 'left'
           },
           {
             type: 'value',
-            name: 'Default Right Axis',
+            name: this.data.yAxisNames?.[1] || 'Default Right Axis',
             position: 'right'
           }
         ],
+
       series: [
         {
           name: this.data.seriesNames?.[0] || 'Bar Series',
           type: 'bar',
           yAxisIndex: 0,
           data: barData.map((v: any) => (v / 1000).toFixed(2)),
-          itemStyle: {
-            color: this.data.barColor || '#87CEFA'
-          },
+          itemStyle: { color: this.data.barColor || '#87CEFA' },
           label: {
             show: true,
             position: 'top',
@@ -110,7 +137,7 @@ export class LineColumnChartComponent implements AfterViewInit {
     this.myChart.setOption(option);
   }
 
-  resolvePath(obj: any, path: string): any {
+  private resolvePath(obj: any, path: string): any {
     try {
       return path.split('.').reduce((acc, part) => acc && acc[part], obj);
     } catch (e) {
@@ -119,10 +146,12 @@ export class LineColumnChartComponent implements AfterViewInit {
     }
   }
 
-  ngOnDestroy(): void {
-    if (this.myChart) {
-      this.myChart.dispose();
-    }
-  }
+  private resizeChart = () => {
+    this.myChart?.resize();
+  };
 
+  ngOnDestroy(): void {
+    this.myChart?.dispose();
+    window.removeEventListener('resize', this.resizeChart);
+  }
 }
