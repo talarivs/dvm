@@ -21,6 +21,11 @@ export const routes: Routes = [
     data: { configFile: 'opportunity-simulator-config.json' }
   },
   {
+    path: 'opportunity-overview',
+    component: DashboardComponent,
+    data: { configFile: 'opportunity-overview-config.json' }
+  },
+  {
     path: 'dashboard1',
     component: DashboardComponent,
     data: { configFile: 'dashboard-one-config.json' }

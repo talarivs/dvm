@@ -83,6 +83,16 @@
       "type": "dropdown"
     },
     {
+      "name": "Starting Year for Price Range",
+      "key": "starting_year",
+      "apiUrl": "assets/dropdown-filtering-configs/starting-year-config.json",
+      "options": {
+        "label": "name",
+        "value": "value"
+      },
+      "type": "dropdown"
+    },
+    {
       "apiUrl": "assets/charts-config/slider-config.json",
       "label": "name",
       "min": "min",
@@ -146,7 +156,7 @@
                                     "widgetId": "widget1",
                                     "type": "number-stats",
                                     "value": "data",
-                                    "title": "Opportunity ($)",
+                                    "title": "Opportunity \n($)",
                                     "class": "col-4 col-md-6 col-sm-12 col-lg-6",
                                     "bgColor": "rgb(220, 235, 255)",
                                     "apiUrl": "assets/stats-config/total-sales.json"
@@ -155,7 +165,7 @@
                                     "widgetId": "widget2",
                                     "type": "number-stats",
                                     "value": "data",
-                                    "title": "Opportunity (%)",
+                                    "title": "Opportunity \n (%)",
                                     "class": "col-4 col-md-6 col-sm-12 col-lg-6",
                                     "bgColor": "rgb(220, 235, 255)",
                                     "apiUrl": "assets/stats-config/total-user-stats.json"
