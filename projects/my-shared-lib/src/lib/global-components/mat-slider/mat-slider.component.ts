@@ -58,10 +58,11 @@ export class MatSliderComponent implements OnInit {
     this.valueChange.emit({ start: this.rangeStart, end: this.rangeEnd });
 
     if (this.data && this.data?.key) {
-      this.globalFilterService.updateFilterSelection(this.data.key, [
-        this.rangeStart,
-        this.rangeEnd,
-      ]);
+      this.globalFilterService.updateFilterSelection(
+        this.data.key,
+        [this.rangeStart, this.rangeEnd],
+        this.data.isQueryParam
+      );
     }
   }
 }

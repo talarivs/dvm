@@ -73,7 +73,8 @@ export class GlobalDropdownComponent implements ControlValueAccessor, OnInit {
     if (this.data && this.data?.key) {
       this.globalFilterService.updateFilterSelection(
         this.data?.key,
-        this.selected
+        this.selected,
+        this.data?.isQueryParam
       );
     }
     this.filterChanged.emit(this.selected);
