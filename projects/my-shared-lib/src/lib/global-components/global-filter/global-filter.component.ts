@@ -14,6 +14,7 @@ import { HttpClient } from '@angular/common/http';
 import { GlobalDropdownComponent } from '../global-dropdown/global-dropdown.component';
 import { MatSliderComponent } from '../mat-slider/mat-slider.component';
 import { elementAt, startWith } from 'rxjs';
+import { MatIcon } from '@angular/material/icon';
 
 @Component({
   selector: 'app-global-filter',
@@ -25,6 +26,7 @@ import { elementAt, startWith } from 'rxjs';
     ReactiveFormsModule,
     GlobalDropdownComponent,
     MatSliderComponent,
+    MatIcon,
   ],
   templateUrl: './global-filter.component.html',
   styleUrl: './global-filter.component.scss',
@@ -91,4 +93,9 @@ export class GlobalFilterComponent {
     where[where.length - 1].logicalOperator = '';
     return where;
   }
+
+  resetButton() {
+   this.filterForm.reset();
+  }
+
 }
