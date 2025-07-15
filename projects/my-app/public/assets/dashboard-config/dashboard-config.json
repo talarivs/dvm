@@ -1,98 +1,101 @@
 {
-  "filters": [
-    {
-      "name": "Region",
-      "key": "region",
-      "apiUrl": "assets/dropdown-filtering-configs/region-config.json",
-      "options": {
-        "label": "name",
-        "value": "value"
+  "filters": {
+    "apiUrl": "http://localhost:8085/off_highway/dashboard/dropdown",
+    "content": [
+      {
+        "name": "Region",
+        "key": "region",
+        "options": "region",
+        "type": "dropdown",
+        "isMultiSelect": true
       },
-      "type": "dropdown",
-      "isMultiSelect": true
-    },
-    {
-      "name": "DBU/EBU Direct",
-      "key": "dbu-ebu-direct",
-      "apiUrl": "assets/dropdown-filtering-configs/dbu-direct-config.json",
-      "options": {
-        "label": "name",
-        "value": "value"
+      {
+        "name": "DBU/EBU Direct",
+        "key": "dbu_ebu_direct",
+        "options": "dbu_ebu_direct",
+        "type": "dropdown"
       },
-      "type": "dropdown"
-    },
-    {
-      "name": "Engine-Cert",
-      "key": "engine-cert",
-      "apiUrl": "assets/dropdown-filtering-configs/engine-cert-config.json",
-      "options": {
-        "label": "name",
-        "value": "value"
+      {
+        "name": "Engine-Cert",
+        "key": "cert_ps",
+        "options": "cert_ps",
+        "type": "dropdown"
       },
-      "type": "dropdown"
-    },
-    {
-      "name": "Segment",
-      "key": "segment",
-      "apiUrl": "assets/dropdown-filtering-configs/segment-config.json",
-      "options": {
-        "label": "name",
-        "value": "value"
+      {
+        "name": "Segment",
+        "key": "segment",
+        "options": "segment",
+        "type": "dropdown"
       },
-      "type": "dropdown"
-    },
-    {
-      "name": "Sub-Segment",
-      "key": "sub-segment",
-      "apiUrl": "assets/dropdown-filtering-configs/sub-segment-config.json",
-      "options": {
-        "label": "name",
-        "value": "value"
+      {
+        "name": "Sub-Segment",
+        "key": "sub_segment",
+        "options": "sub_segment",
+        "type": "dropdown",
+        "isMultiSelect": true
       },
-      "type": "dropdown",
-      "isMultiSelect": true
-    },
-    {
-      "name": "Customer Type",
-      "key": "customer-type",
-      "apiUrl": "assets/dropdown-filtering-configs/customer-type-config.json",
-      "options": {
-        "label": "name",
-        "value": "value"
+      {
+        "name": "Customer Type",
+        "key": "customer_type",
+        "options": "customer_type",
+        "type": "dropdown"
       },
-      "type": "dropdown"
-    },
-    {
-      "name": "Customer",
-      "key": "customer",
-      "apiUrl": "assets/dropdown-filtering-configs/customer.json",
-      "options": {
-        "label": "name",
-        "value": "value"
+      {
+        "name": "Customer",
+        "key": "customer_name",
+        "options": "customer_name",
+        "type": "dropdown"
       },
-      "type": "dropdown"
-    },
-    {
-      "name": "Customer Spec",
-      "key": "customer_spec",
-      "apiUrl": "assets/dropdown-filtering-configs/customer-spec-config.json",
-      "options": {
-        "label": "name",
-        "value": "value"
+      {
+        "name": "Customer Spec",
+        "key": "customer_spec",
+        "options": "customer_spec",
+        "type": "dropdown"
       },
-      "type": "dropdown"
-    },
-    {
-      "apiUrl": "assets/charts-config/slider-config.json",
-      "label": "name",
-      "min": "min",
-      "max": "max",
-      "step": "step",
-      "rangeStart": "rangeStart",
-      "rangeEnd": "rangeEnd",
-      "type": "slider-range"
-    }
-  ],
+      {
+        "name": "AEX",
+        "key": "aex_24_23",
+        "options": "aex_24_23",
+        "type": "dropdown"
+      },
+      {
+        "name": "Spec",
+        "key": "spec",
+        "options": "spec",
+        "type": "dropdown"
+      },
+       {
+        "name": "Pricing Strategy",
+        "key": "pricing_strategy",
+        "options": "pricing_strategy",
+        "type": "dropdown"
+      },
+      {
+        "name": "Engine Model",
+        "key": "engine_model_1",
+        "options": "engine_model_1",
+        "type": "dropdown"
+      },
+      {
+        "name": "Certification",
+        "key": "certification",
+        "options": "certification",
+        "type": "dropdown"
+      },
+
+      {
+        "apiUrl": "assets/charts-config/slider-config.json",
+        "key":"slider_range",
+        "label": "name",
+        "min": "min",
+        "max": "max",
+        "step": "step",
+        "rangeStart": "rangeStart",
+        "rangeEnd": "rangeEnd",
+        "type": "slider-range"
+      }
+    ]
+  },
   "pageContent": [
     {
       "id": "row1",
