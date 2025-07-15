@@ -1,0 +1,173 @@
+{
+    "filters": [
+        {
+            "name": "Region",
+            "key": "region",
+            "apiUrl": "assets/dropdown-filtering-configs/region-config.json",
+            "options": {
+                "label": "name",
+                "value": "value"
+            },
+            "type": "dropdown",
+            "isMultiSelect": true
+        },
+        {
+            "name": "DBU/EBU Direct",
+            "key": "dbu-ebu-direct",
+            "apiUrl": "assets/dropdown-filtering-configs/dbu-direct-config.json",
+            "options": {
+                "label": "name",
+                "value": "value"
+            },
+            "type": "dropdown"
+        },
+        {
+            "name": "Engine-Cert",
+            "key": "engine-cert",
+            "apiUrl": "assets/dropdown-filtering-configs/engine-cert-config.json",
+            "options": {
+                "label": "name",
+                "value": "value"
+            },
+            "type": "dropdown"
+        },
+        {
+            "name": "Segment",
+            "key": "segment",
+            "apiUrl": "assets/dropdown-filtering-configs/segment-config.json",
+            "options": {
+                "label": "name",
+                "value": "value"
+            },
+            "type": "dropdown"
+        },
+        {
+            "name": "Sub-Segment",
+            "key": "sub-segment",
+            "apiUrl": "assets/dropdown-filtering-configs/sub-segment-config.json",
+            "options": {
+                "label": "name",
+                "value": "value"
+            },
+            "type": "dropdown",
+            "isMultiSelect": true
+        },
+        {
+            "name": "Customer Type",
+            "key": "customer-type",
+            "apiUrl": "assets/dropdown-filtering-configs/customer-type-config.json",
+            "options": {
+                "label": "name",
+                "value": "value"
+            },
+            "type": "dropdown"
+        },
+        {
+            "name": "Customer",
+            "key": "customer",
+            "apiUrl": "assets/dropdown-filtering-configs/customer.json",
+            "options": {
+                "label": "name",
+                "value": "value"
+            },
+            "type": "dropdown"
+        },
+        {
+            "name": "Customer Spec",
+            "key": "customer_spec",
+            "apiUrl": "assets/dropdown-filtering-configs/customer-spec-config.json",
+            "options": {
+                "label": "name",
+                "value": "value"
+            },
+            "type": "dropdown"
+        }
+    ],
+    "pageContent": [
+        {
+            "id": "row1",
+            "columns": [
+                {
+                    "widgetId": "widget4",
+                    "type": "treemap-chart",
+                    "title": "Opportunity by Segment and Customer",
+                    "class": "col-12 col-md-6 col-sm-12 col-lg-6",
+                    "apiUrl": "assets/charts-config/treemap-chart-config.json",
+                    "series": "data"
+                },
+                {
+                    "widgetId": "widget1",
+                    "rows": [
+                        {
+                            "id": "row2",
+                            "title": "Sales Opportunity",
+                            "columns": [
+                                {
+                                    "widgetId": "widget1",
+                                    "type": "number-stats",
+                                    "value": "data",
+                                    "title": "Engine System Sales (2024)",
+                                    "class": "col-4 col-md-6 col-sm-12 col-lg-4",
+                                    "bgColor": "rgb(220, 235, 255)",
+                                    "apiUrl": "assets/stats-config/total-customer.json"
+                                },
+                                {
+                                    "widgetId": "widget2",
+                                    "type": "number-stats",
+                                    "value": "data",
+                                    "title": "Opportunity($)",
+                                    "class": "col-4 col-md-6 col-sm-12 col-lg-4",
+                                    "bgColor": "rgb(220, 235, 255)",
+                                    "description": "Current Sale ",
+                                    "apiUrl": "assets/stats-config/total-loss.json"
+                                },
+                                {
+                                    "widgetId": "widget2",
+                                    "type": "number-stats",
+                                    "value": "data",
+                                    "title": "Opportunity(%)",
+                                    "class": "col-4 col-md-6 col-sm-12 col-lg-4",
+                                    "bgColor": "rgb(220, 235, 255)",
+                                    "description": "Current Sale ",
+                                    "apiUrl": "assets/stats-config/total-loss.json"
+                                }
+                            ]
+                        },
+                        {
+                            "id": "row3",
+                            "columns": [
+                                {
+                                    "widgetId": "widget2",
+                                    "type": "horizontal-bar-chart",
+                                    "title": "Opportunity $",
+                                    "class": "col-12 col-md-6 col-sm-12 col-lg-6",
+                                    "apiUrl": "assets/charts-config/horizontal-bar-chart-config.json",
+                                    "xAxis": "data.value",
+                                    "yAxis": {
+                                        "type": "category",
+                                        "dataKey": "data.category"
+                                    },
+                                    "series": "data.value",
+                                    "orientation": "left",
+                                    "barColor": "#A8D5BA"
+                                },
+                                {
+                                    "widgetId": "widget3",
+                                    "type": "horizontal-bar-chart",
+                                    "title": "Sales",
+                                    "class": "col-12 col-md-6 col-sm-12 col-lg-6",
+                                    "apiUrl": "assets/charts-config/horizontal-bar-chart-config.json",
+                                    "xAxis": "data.value",
+                                    "yAxis": "data.category",
+                                    "series": "data.value",
+                                    "orientation": "right",
+                                    "barColor": "#D3D3D3"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
