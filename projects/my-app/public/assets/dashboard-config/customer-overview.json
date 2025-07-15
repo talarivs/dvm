@@ -71,6 +71,17 @@
       },
       "type": "dropdown",
       "isMultiSelect": true
+    },
+     {
+      "name": "Price Change Flag",
+      "key": "price-change flag",
+      "apiUrl": "assets/dropdown-filtering-configs/sub-segment-config.json",
+      "options": {
+        "label": "name",
+        "value": "value"
+      },
+      "type": "dropdown",
+      "isMultiSelect": false
     }
   ],
   "pageContent": [
@@ -120,7 +131,8 @@
               "bgcolor": "rgba(25, 18, 22, 0.5)"
             },
             {
-              "type": "scatter"
+              "type": "scatter",
+              "tooltip":"custom"
             }
           ]
         },
