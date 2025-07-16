@@ -1,7 +1,18 @@
 <mat-form-field appearance="outline" style="width: 150px;">
   <mat-label>{{ data?.name }}</mat-label>
   <mat-select [(ngModel)]="selected" (ngModelChange)="onChange()" [multiple]="data?.isMultiSelect">
-    <mat-option *ngFor="let option of options" [value]="option">
+    
+    <mat-option>
+      <ngx-mat-select-search
+        [formControl]="searchCtrl"
+        [placeholderLabel]="'Search...'"
+        noEntriesFoundLabel="No options found">
+      </ngx-mat-select-search>
+    </mat-option>
+
+    <mat-option [value]="''">All</mat-option>
+
+    <mat-option *ngFor="let option of filteredOptions" [value]="option">
       {{ option }}
     </mat-option>
   </mat-select>

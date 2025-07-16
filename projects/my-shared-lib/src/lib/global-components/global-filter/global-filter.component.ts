@@ -44,7 +44,7 @@ export class GlobalFilterComponent {
     this.filters = this.config?.content || [];
 
     this.filters.forEach((item: any) => {
-      this.filterForm.addControl(item?.key, new FormControl(null));
+      this.filterForm.addControl(item?.key, new FormControl(''));
     });
 
     this.filterForm.valueChanges
@@ -58,9 +58,18 @@ export class GlobalFilterComponent {
           },
         };
 
-        this.configService
-          .getDropdownOptions(apiUrl, payload)
-          .subscribe((res) => (this.options = res));
+       this.configService.getDropdownOptions(apiUrl, payload).subscribe((res) => {
+          this.filters = this.filters.map((filter: any) => {
+            if (res.hasOwnProperty(filter.key)) {
+              return {
+                ...filter,
+                optionsList: res[filter.key],
+              };
+            }
+            return filter;
+          });
+          this.options = res;
+        });
       });
   }
 
