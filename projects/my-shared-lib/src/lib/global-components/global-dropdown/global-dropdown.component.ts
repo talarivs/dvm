@@ -120,7 +120,8 @@ export class GlobalDropdownComponent
   }
 
   writeValue(value: any): void {
-    this.selected = value ?? (this.data?.isMultiSelect ? [] : '');
+    // this.selected = value ?? (this.data?.isMultiSelect ? [] : '');
+     this.selected = value || [];
   }
 
   registerOnChange(fn: any): void {

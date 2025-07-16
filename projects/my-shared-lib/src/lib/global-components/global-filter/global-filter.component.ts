@@ -44,7 +44,7 @@ export class GlobalFilterComponent {
     this.filters = this.config?.content || [];
 
     this.filters.forEach((item: any) => {
-      this.filterForm.addControl(item?.key, new FormControl(''));
+      this.filterForm.addControl(item?.key, new FormControl(null));
     });
 
     this.filterForm.valueChanges
@@ -90,7 +90,7 @@ export class GlobalFilterComponent {
     ];
 
     this.config.content.forEach((elm: any) => {
-      if (!!this.filterForm.value[elm.key] && !elm.isQueryParam) {
+      if (!!this.filterForm.value[elm.key] && !elm.isQueryParam && !!this.filterForm.value) {
         where.push({
           attributeName: elm.key,
           operator: '=',
