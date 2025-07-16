@@ -71,7 +71,7 @@ export class GlobalDropdownComponent
       this.configService.getConfig(this.data?.apiUrl).subscribe({
         next: (res) => {
           this.options = this.data?.optionsList;
-          this.filteredOptions = [...this.options];
+          this.filteredOptions = this.options;
         },
         error: (err) => console.error(err),
       });
