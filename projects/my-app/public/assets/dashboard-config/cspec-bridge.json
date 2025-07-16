@@ -1,0 +1,127 @@
+{
+  "filters": {
+    "apiUrl": "http://localhost:8085/off_highway/dashboard/dropdown",
+    "content": [
+      {
+        "name": "Region",
+        "key": "region",
+        "options": "region",
+        "type": "dropdown",
+        "isMultiSelect": true
+      },
+      {
+        "name": "DBU/EBU Direct",
+        "key": "dbu_ebu_direct",
+        "options": "dbu_ebu_direct",
+        "type": "dropdown",
+        "isMultiSelect": true
+      },
+      {
+        "name": "Engine-Model",
+        "key": "engine_model",
+        "options": "engine_model",
+        "type": "dropdown",
+        "isMultiSelect": true
+      },
+      {
+        "name": "Certification",
+        "key": "cert",
+        "options": "cert",
+        "type": "dropdown",
+        "isMultiSelect": true
+      },
+      {
+        "name": "Segment",
+        "key": "application_id",
+        "options": "application_id",
+        "type": "dropdown",
+        "isMultiSelect": true
+      },
+       {
+        "name": "Customer Type",
+        "key": "line_selection_by_customer_type",
+        "options": "line_selection_by_customer_type",
+        "type": "dropdown",
+        "isMultiSelect": true
+      },
+      {
+        "name": "Sub-Segment",
+        "key": "sub_segment",
+        "options": "sub_segment",
+        "type": "dropdown",
+        "isMultiSelect": true
+      },
+      {
+        "name": "Price Change Flag",
+        "key": "price_change_flag",
+        "options": "price_change_flag",
+        "type": "dropdown",
+        "isMultiSelect": true
+      }
+    ]
+  },
+  "pageContent": [
+    {
+      "id": "row1",
+      "columns": [
+        {
+          "widgetId": "widget1-1",
+          "type": "button",
+          "name": "Comparison View",
+          "class": "col-12 col-md-6 col-sm-12 col-lg-2"
+        },
+        {
+          "widgetId": "widget1-2",
+          "type": "button",
+          "name": "Filtered View",
+          "class": "col-12 col-md-6 col-sm-12 col-lg-2"
+        }
+      ]
+    },
+    {
+      "id": "row2",
+      "title": "",
+      "columns": [
+        {
+          "widgetId": "widget2-1",
+          "type": "combined-chart",
+          "title": "Opprtunity by Segment and Customer",
+          "class": "col-12 col-md-10 col-sm-12 col-lg-6",
+          "apiUrl": "assets/charts-config/combined-chart-config.json",
+          "xAxisLabel": "HP",
+          "yAxisLabel": "ESP",
+          "chartConfig": [
+            {
+              "type": "line",
+              "linecolor": "red",
+              "bgcolor": "rgba(150, 50, 100, 0.5)"
+            },
+            {
+              "type": "line",
+              "linecolor": "black",
+              "bgcolor": "rgba(25, 18, 22, 0.5)"
+            },
+            {
+              "type": "line",
+              "linecolor": "blue",
+              "bgcolor": "rgba(25, 18, 22, 0.5)"
+            },
+            {
+              "type": "scatter",
+              "tooltip": "custom"
+            }
+          ]
+        },
+        {
+          "widgetId": "widget2-2",
+          "type": "drill-down",
+          "title": "Opprtunity by Segment and Customer",
+          "class": "col-12 col-md-10 col-sm-12 col-lg-6",
+          "apiUrl": "assets/charts-config/drill-down-config.json",
+          "xAxis": "data.category",
+          "series": "data.series"
+        }
+      ]
+    }
+  ]
+}

@@ -1,9 +1,9 @@
 import { CommonModule } from '@angular/common';
-import { AfterViewInit, Component, Input } from '@angular/core';
+import { AfterViewInit, Component, Input, OnDestroy } from '@angular/core';
 import * as echarts from 'echarts';
 import { Subscription } from 'rxjs';
-// import { ChartService } from '../../shared-services/chart.service';
-import { HttpClient } from '@angular/common/http';
+import { ConfigService } from '../../shared-services/config.service';
+import { GlobalFilterService } from '../../shared-services/global-filter-service';
 
 @Component({
   selector: 'app-tree-map-chart',
@@ -12,33 +12,55 @@ import { HttpClient } from '@angular/common/http';
   templateUrl: './treemap-chart.component.html',
   styleUrl: './treemap-chart.component.scss'
 })
-export class TreemapChartComponent implements AfterViewInit {
-
+export class TreemapChartComponent implements AfterViewInit, OnDestroy {
   @Input() data!: any;
+
   private myChart!: echarts.ECharts;
-  private sub!: Subscription;
+  private filterSub!: Subscription;
 
-  constructor(private http: HttpClient) {}
-
-  ngAfterViewInit(): void {
-    const chartDom = document.getElementById(this.data.widgetId);
-    if (chartDom) {
-      this.myChart = echarts.init(chartDom);
-      this.renderChart();
-    }
+  constructor(
+    private configService: ConfigService,
+    private globalFilterService: GlobalFilterService
+  ) {
+    this.filterSub = this.globalFilterService.filter$.subscribe((filters) => {
+      if (Object.keys(filters).length !== 0) {
+        this.loadAndRenderChart(filters);
+      }
+    });
   }
 
-  private renderChart(): void {
-    if (!this.data) return;
+  ngAfterViewInit(): void {
+    this.loadAndRenderChart();
+  }
 
-    const treeData = this.resolvePath(this.data, this.data.series); // e.g., 'data'
+  private loadAndRenderChart(filters?: any): void {
+    const chartDom = document.getElementById(this.data.widgetId);
+    if (!chartDom) return;
 
+    if (!this.myChart) {
+      this.myChart = echarts.init(chartDom);
+    }
+
+    this.myChart.showLoading();
+
+    this.configService.getConfig(this.data.apiUrl, filters).subscribe({
+      next: (res) => {
+        const treeData = this.resolvePath(res, this.data.series);
+        this.renderChart(treeData);
+      },
+      error: () => {
+        this.myChart.showLoading(); // Optional: handle failure gracefully
+      }
+    });
+  }
+
+  private renderChart(treeData: any): void {
     const option: echarts.EChartsOption = {
       tooltip: { trigger: 'item', formatter: '{b}: {c}' },
       series: [
         {
           type: 'treemap',
-          data: treeData,
+          data: treeData || [],
           roam: false,
           nodeClick: false,
           breadcrumb: { show: false },
@@ -54,9 +76,10 @@ export class TreemapChartComponent implements AfterViewInit {
     };
 
     this.myChart.setOption(option);
+    setTimeout(() => this.myChart.hideLoading(), 800);
   }
 
-  resolvePath(obj: any, path: string): any {
+  private resolvePath(obj: any, path: string): any {
     try {
       return path.split('.').reduce((acc, part) => acc && acc[part], obj);
     } catch (e) {
@@ -66,7 +89,7 @@ export class TreemapChartComponent implements AfterViewInit {
   }
 
   ngOnDestroy(): void {
-    this.sub?.unsubscribe();
+    this.filterSub?.unsubscribe();
     this.myChart?.dispose();
   }
 }

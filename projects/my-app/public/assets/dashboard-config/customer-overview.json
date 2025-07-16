@@ -1,89 +1,65 @@
 {
-  "filters": [
-    {
-      "name": "Region",
-      "key": "region",
-      "apiUrl": "assets/dropdown-filtering-configs/region-config.json",
-      "options": {
-        "label": "name",
-        "value": "value"
+  "filters": {
+    "apiUrl": "http://localhost:8085/off_highway/dashboard/dropdown",
+    "content": [
+      {
+        "name": "Region",
+        "key": "region",
+        "options": "region",
+        "type": "dropdown",
+        "isMultiSelect": true
       },
-      "type": "dropdown",
-      "isMultiSelect": true
-    },
-    {
-      "name": "DBU/EBU Direct",
-      "key": "dbu-ebu-direct",
-      "apiUrl": "assets/dropdown-filtering-configs/dbu-direct-config.json",
-      "options": {
-        "label": "name",
-        "value": "value"
+      {
+        "name": "DBU/EBU Direct",
+        "key": "dbu_ebu_direct",
+        "options": "dbu_ebu_direct",
+        "type": "dropdown",
+        "isMultiSelect": true
       },
-      "type": "dropdown"
-    },
-    {
-      "name": "Engine-Model",
-      "key": "engine-model",
-      "apiUrl": "assets/dropdown-filtering-configs/engine-cert-config.json",
-      "options": {
-        "label": "name",
-        "value": "value"
+      {
+        "name": "Engine-Model",
+        "key": "engine_model",
+        "options": "engine_model",
+        "type": "dropdown",
+        "isMultiSelect": true
       },
-      "type": "dropdown"
-    },
-    {
-      "name": "Certification",
-      "key": "certification",
-      "apiUrl": "assets/dropdown-filtering-configs/engine-cert-config.json",
-      "options": {
-        "label": "name",
-        "value": "value"
+      {
+        "name": "Certification",
+        "key": "cert",
+        "options": "cert",
+        "type": "dropdown",
+        "isMultiSelect": true
       },
-      "type": "dropdown"
-    },
-    {
-      "name": "Segment",
-      "key": "segment",
-      "apiUrl": "assets/dropdown-filtering-configs/segment-config.json",
-      "options": {
-        "label": "name",
-        "value": "value"
+      {
+        "name": "Segment",
+        "key": "application_id",
+        "options": "application_id",
+        "type": "dropdown",
+        "isMultiSelect": true
       },
-      "type": "dropdown"
-    },
-    {
-      "name": "Customer Type",
-      "key": "customer-type",
-      "apiUrl": "assets/dropdown-filtering-configs/customer-type-config.json",
-      "options": {
-        "label": "name",
-        "value": "value"
+       {
+        "name": "Customer Type",
+        "key": "line_selection_by_customer_type",
+        "options": "line_selection_by_customer_type",
+        "type": "dropdown",
+        "isMultiSelect": true
       },
-      "type": "dropdown"
-    },
-    {
-      "name": "Sub-Segment",
-      "key": "sub-segment",
-      "apiUrl": "assets/dropdown-filtering-configs/sub-segment-config.json",
-      "options": {
-        "label": "name",
-        "value": "value"
+      {
+        "name": "Sub-Segment",
+        "key": "sub_segment",
+        "options": "sub_segment",
+        "type": "dropdown",
+        "isMultiSelect": true
       },
-      "type": "dropdown",
-      "isMultiSelect": true
-    },
-     {
-      "name": "Price Change Flag",
-      "key": "price-change flag",
-      "apiUrl": "assets/dropdown-filtering-configs/sub-segment-config.json",
-      "options": {
-        "label": "name",
-        "value": "value"
-      },
-      "type": "dropdown",
-      "isMultiSelect": false
-    }
-  ],
+      {
+        "name": "Price Change Flag",
+        "key": "price_change_flag",
+        "options": "price_change_flag",
+        "type": "dropdown",
+        "isMultiSelect": true
+      }
+    ]
+  },
   "pageContent": [
     {
       "id": "row1",
@@ -132,7 +108,7 @@
             },
             {
               "type": "scatter",
-              "tooltip":"custom"
+              "tooltip": "custom"
             }
           ]
         },

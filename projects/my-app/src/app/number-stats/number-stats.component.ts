@@ -30,6 +30,10 @@ export class NumberStatsComponent implements AfterViewInit, OnDestroy {
       }
     });
   }
+  get formattedTitle(): string {
+  return this.data?.title?.replace(/\n/g, '<br>') || '';
+}
+
 
   loadStat(filters?: any): void {
     this.configService.getConfig(this.data?.apiUrl, filters).subscribe({

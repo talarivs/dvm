@@ -1,6 +1,6 @@
 [
   {
-    "name": "dashboard",
+    "name": "Dashboard",
     "icon": "dashboard",
     "path": "/dashboard",
     "config_path": "assets/dashboard-config/dashboard-config.json"
@@ -17,9 +17,15 @@
     "config_path": "assets/dashboard-config/customer-overview.json"
   },
   {
-    "name": "opportunity-simulator",
+    "name": "Opportunity-simulator",
     "icon": "analytics",
     "path": "/opportunity-simulator",
     "config_path": "assets/dashboard-config/opportunity-simulator-config.json"
+  },
+  {
+    "name": "Opportunity-overview",
+    "icon": "insights",
+    "path": "/opportunity-overview",
+    "config_path": "assets/dashboard-config/opportunity-overview-config.json"
   }
 ]

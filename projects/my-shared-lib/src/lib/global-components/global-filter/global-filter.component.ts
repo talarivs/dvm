@@ -1,29 +1,101 @@
 import { CommonModule } from '@angular/common';
 import { Component, Input } from '@angular/core';
-import { FormsModule, ReactiveFormsModule, FormControl } from '@angular/forms';
+import {
+  FormsModule,
+  ReactiveFormsModule,
+  FormControl,
+  FormGroup,
+  Validators,
+} from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatSelectModule } from '@angular/material/select';
 import { ConfigService } from '../../shared-services/config.service';
 import { HttpClient } from '@angular/common/http';
-import { GlobalDropdownComponent } from "../global-dropdown/global-dropdown.component";
+import { GlobalDropdownComponent } from '../global-dropdown/global-dropdown.component';
 import { MatSliderComponent } from '../mat-slider/mat-slider.component';
-
+import { elementAt, startWith } from 'rxjs';
+import { MatIcon } from '@angular/material/icon';
 
 @Component({
   selector: 'app-global-filter',
-  imports: [CommonModule, MatFormFieldModule, MatSelectModule, FormsModule, ReactiveFormsModule, GlobalDropdownComponent, MatSliderComponent],
+  imports: [
+    CommonModule,
+    MatFormFieldModule,
+    MatSelectModule,
+    FormsModule,
+    ReactiveFormsModule,
+    GlobalDropdownComponent,
+    MatSliderComponent,
+    MatIcon,
+  ],
   templateUrl: './global-filter.component.html',
-  styleUrl: './global-filter.component.scss'
+  styleUrl: './global-filter.component.scss',
 })
 export class GlobalFilterComponent {
-  @Input() filters!: any;
+  @Input() config!: any;
+  filters!: any[];
+  options: any = {};
+  filterForm: FormGroup = new FormGroup({});
 
-  constructor(
-    private http: HttpClient,
-    private configService: ConfigService
-  ) { }
-
+  constructor(private http: HttpClient, private configService: ConfigService) {}
 
   ngOnInit(): void {
+    const { apiUrl } = this.config;
+    this.filters = this.config?.content || [];
+
+    this.filters.forEach((item: any) => {
+      this.filterForm.addControl(item?.key, new FormControl(null));
+    });
+
+    this.filterForm.valueChanges
+      .pipe(startWith(this.filterForm.value))
+      .subscribe((val) => {
+        const payload = {
+          filter: {
+            where: this.getWhereCondition(),
+            join: {},
+            orderBy: {},
+          },
+        };
+
+        this.configService
+          .getDropdownOptions(apiUrl, payload)
+          .subscribe((res) => (this.options = res));
+      });
   }
+
+  private getWhereCondition() {
+    const where: any[] = [
+      {
+        attributeName: 'customer_name',
+        operator: '!=',
+        attributeValues: ['NA'],
+        logicalOperator: 'AND',
+      },
+      {
+        attributeName: 'latest_shop_order_flag',
+        operator: '=',
+        attributeValues: [0],
+        logicalOperator: 'AND',
+      },
+    ];
+    
+    this.config.content.forEach((elm: any) => {
+      if (!!this.filterForm.value[elm.key]) {
+        where.push({
+          attributeName: elm.key,
+          operator: '=',
+          attributeValues: Array.isArray(this.filterForm.value[elm.key]) ? this.filterForm.value[elm.key] : [this.filterForm.value[elm.key]],
+          logicalOperator: 'AND',
+        });
+      }
+    });
+    where[where.length - 1].logicalOperator = '';
+    return where;
+  }
+
+  resetButton() {
+   this.filterForm.reset();
+  }
+
 }

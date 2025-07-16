@@ -2,7 +2,7 @@ import { Component, Input, Output, EventEmitter, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatSliderModule } from '@angular/material/slider';
 import { FormsModule } from '@angular/forms';
-import { MatInputModule } from "@angular/material/input";
+import { MatInputModule } from '@angular/material/input';
 import { HttpClient } from '@angular/common/http';
 import { ConfigService } from '../../shared-services/config.service';
 import { GlobalFilterService } from '../../shared-services/global-filter-service';
@@ -12,7 +12,7 @@ import { GlobalFilterService } from '../../shared-services/global-filter-service
   standalone: true,
   imports: [CommonModule, MatSliderModule, FormsModule, MatInputModule],
   templateUrl: './mat-slider.component.html',
-  styleUrl: './mat-slider.component.scss'
+  styleUrl: './mat-slider.component.scss',
 })
 export class MatSliderComponent implements OnInit {
   @Input() data!: any; // input like bar-chart
@@ -30,7 +30,7 @@ export class MatSliderComponent implements OnInit {
     private http: HttpClient,
     private configService: ConfigService,
     private globalFilterService: GlobalFilterService
-  ) { }
+  ) {}
 
   ngOnInit() {
     if (!this.data) {
@@ -40,7 +40,6 @@ export class MatSliderComponent implements OnInit {
 
     this.configService.getConfig(this.data?.apiUrl).subscribe({
       next: (res) => {
-         
         this.min = res?.data?.min;
         this.max = res?.data?.max;
         this.step = res?.data?.step;
@@ -51,12 +50,19 @@ export class MatSliderComponent implements OnInit {
       },
       error: (err) => {
         console.error(err);
-      }
+      },
     });
-
   }
 
   onRangeChange() {
     this.valueChange.emit({ start: this.rangeStart, end: this.rangeEnd });
+
+    if (this.data && this.data?.key) {
+      this.globalFilterService.updateFilterSelection(
+        this.data.key,
+        [this.rangeStart, this.rangeEnd],
+        this.data.isQueryParam
+      );
+    }
   }
 }

@@ -5,18 +5,25 @@ import { BehaviorSubject } from 'rxjs';
   providedIn: 'root'
 })
 export class GlobalFilterService {
-  private filters: { [key: string]: any[] } = {};
+  private filters: any = {
+    queryParams: {},
+    requestParams: {}
+  };
   private filterSubject = new BehaviorSubject<{ [key: string]: any[] }>({});
   filter$ = this.filterSubject.asObservable();
 
-  updateFilterSelection(key: string, values: any[]): void {
-    this.filters[key] = values;
+  updateFilterSelection(key: string, values: any[], isQueryParam = false): void {
+    if (isQueryParam) {
+      this.filters.queryParams[key] = values;
+    } else {
+      this.filters.requestParams[key] = values;
+    }
 
     // Emits the updated full object
-    this.filterSubject.next({ ...this.filters });
+    this.filterSubject.next(this.filters);
   }
 
-  getCurrentFilters(): { [key: string]: any[] } {
-    return { ...this.filters };
+  getCurrentFilters(): any {
+    return this.filters;
   }
 }
