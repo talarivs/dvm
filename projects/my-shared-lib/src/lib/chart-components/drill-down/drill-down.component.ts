@@ -9,10 +9,12 @@ import {
 import { MatIconModule } from '@angular/material/icon';
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 import { ConfigService } from '../../shared-services/config.service';
+import { MatMenuModule } from '@angular/material/menu';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'lib-drill-down',
-  imports: [NgxDatatableModule, CommonModule, MatIconModule],
+  imports: [NgxDatatableModule, CommonModule, MatIconModule,MatMenuModule],
   templateUrl: './drill-down.component.html',
   styleUrl: './drill-down.component.scss',
 })
@@ -26,7 +28,7 @@ export class DrillDownComponent implements AfterViewInit {
   @ViewChild('treeCell', { static: true }) treeCell!: TemplateRef<any>;
   selectedCell:any;
 
-  constructor(private configService: ConfigService) {}
+  constructor(private configService: ConfigService,private router:Router) {}
 
   ngAfterViewInit(): void {
     this.configService.getConfig(this.data?.apiUrl).subscribe({
@@ -158,5 +160,10 @@ export class DrillDownComponent implements AfterViewInit {
 
     console.log('Selected cell value:', cellValue);
   }
+}
+navigateTo(page: string, row: any): void {
+this.router.navigate([`/${page}`], {
+    queryParams: { id: row.id }  // optional
+  });
 }
 }

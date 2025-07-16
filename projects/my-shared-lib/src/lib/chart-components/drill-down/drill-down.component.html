@@ -8,10 +8,18 @@
   </div>
 
   <div *ngIf="!row.isTotal && row.level === column.levelIndex + 1" (click)="row.children ? toggleExpand(row) : null"
-    style="display: flex; align-items: baseline; cursor: pointer;">
-    <mat-icon *ngIf="row.children?.length" style="font-size: 12px; width: 15px;">
+    style="display: flex; align-items: center;justify-content: space-between;">
+   <div style="display: flex; align-items: baseline; cursor: pointer;"> <mat-icon *ngIf="row.children?.length" style="font-size: 12px; width: 15px;">
       {{ row.expanded ? 'remove_circle_outline' : 'add_circle_outline' }}
     </mat-icon>
     {{ row.name }}
+    </div>
+        <mat-icon *ngIf="column.levelIndex === 2" [matMenuTriggerFor]="menu">more_vert</mat-icon>
   </div>
+  <mat-menu #menu="matMenu">
+  <button mat-menu-item (click)="navigateTo('opportunity-simulator', row)">Opportunity Simulator</button>
+  <button mat-menu-item (click)="navigateTo('', row)">Home</button>
+  <button mat-menu-item (click)="navigateTo('', row)">Home</button>
+</mat-menu>
 </ng-template>
+

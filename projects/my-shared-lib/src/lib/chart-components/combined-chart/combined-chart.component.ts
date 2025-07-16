@@ -88,6 +88,7 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
             name,
             type: 'scatter',
             data,
+            z: 10,
             symbolSize: function (data: any) {
               return data[2] || 10;
             },
@@ -109,6 +110,7 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
       },
 
       tooltip: {
+        position:'right',
         formatter: (params: any) => {
           if (!config || config.tooltip !== 'custom') {
             return `${params.seriesName}<br/>${params.name}: ${params.value}`;
@@ -124,10 +126,10 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
         font-family: Arial; font-size: 13px;
         background: white; border-radius: 8px;
       ">
-        <div id="tooltip-chart" style="width: 100%; height: 180px; margin-bottom: 10px;"></div>
+        <div id="tooltip-chart" style="width: 100%; height: 180px;"></div>
 
-        <div style="font-size: 16px; font-weight: bold;">${params.data.appId || '-'}</div>
-        <div style="font-size: 12px; color: #666;">Application ID</div>
+        <div style="font-size: 16px; font-weight: bold">${params.data.appId || '-'}</div>
+        <div style="font-size: 12px; color: #666; margin-bottom: 10px;">Application ID</div>
 
 
         <div style="display: flex; justify-content: space-between; font-weight: bold; font-size: 16px;">
