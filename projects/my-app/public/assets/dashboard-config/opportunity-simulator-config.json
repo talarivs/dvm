@@ -16,7 +16,13 @@
         "type": "dropdown"
       },
       {
-        "name": "Engine-Cert",
+        "name": "Engine-Model",
+        "key": "engine_model_1",
+        "options": "engine_model_1",
+        "type": "dropdown"
+      },
+      {
+        "name": "Certification",
         "key": "cert_ps",
         "options": "cert_ps",
         "type": "dropdown"
@@ -41,7 +47,7 @@
         "type": "dropdown"
       },
       {
-        "name": "Customer",
+        "name": "Customer Name",
         "key": "customer_name",
         "options": "customer_name",
         "type": "dropdown"
@@ -58,117 +64,131 @@
         "options": "aex_24_23",
         "type": "dropdown"
       },
-
       {
+        "apiUrl": "assets/dropdown-filtering-configs/starting-year-config.json",
         "name": "Starting Year For Price Change",
-        "key": "starting_year_for_price_change",
-        "options": "starting_year_for_price_change",
-        "type": "dropdown"
+        "key": "year",
+        "options": "data",
+        "type": "dropdown",
+        "isQueryParam": true
       },
-
       {
         "apiUrl": "assets/charts-config/slider-config.json",
-        "key":"slider_range",
+        "key": "slider_range",
         "label": "name",
         "min": "min",
         "max": "max",
         "step": "step",
         "rangeStart": "rangeStart",
         "rangeEnd": "rangeEnd",
-        "type": "slider-range"
+        "type": "slider-range",
+        "isQueryParam": true
       }
     ]
   },
-    "pageContent": [
+  "pageContent": [
+    {
+      "id": "row1",
+      "columns": [
         {
-            "id": "row1",
-            "columns": [
+          "widgetId": "widget1",
+          "rows": [
+            {
+              "id": "row1",
+              "widgetId": "widget1",
+              "type": "slider",
+              "title": "Years for Price Change",
+              "class": "col-12 col-md-6 col-lg-12",
+              "apiUrl": "",
+              "label": "Years for Price Change",
+              "min": 0,
+              "max": 3,
+              "step": 1,
+              "rangeStart": 0,
+              "rangeEnd": 3
+            },
+            {
+              "id": "row2",
+              "title": "Sales Opportunity",
+              "columns": [
                 {
-                    "widgetId": "widget1",
-                    "rows": [
-                        {
-                            "id": "row1",
-                            "widgetId": "widget1",
-                            "type": "slider",
-                            "title": "Years for Price Change",
-                            "class": "col-12 col-md-6 col-lg-12",
-                            "apiUrl": "",
-                            "label": "Years for Price Change",
-                            "min": 0,
-                            "max": 3,
-                            "step": 1,
-                            "rangeStart": 0,
-                            "rangeEnd": 3
-                        },
-                        {
-                            "id": "row2",
-                            "title": "Sales Opportunity",
-                            "columns": [
-                                {
-                                    "widgetId": "widget1",
-                                    "type": "number-stats",
-                                    "value": "data",
-                                    "title": "Engine System Sales (2024)",
-                                    "class": "col-4 col-md-6 col-sm-12 col-lg-6",
-                                    "bgColor": "rgb(220, 235, 255)",
-                                    "apiUrl": "assets/stats-config/total-customer.json"
-                                },
-                                {
-                                    "widgetId": "widget2",
-                                    "type": "number-stats",
-                                    "value": "data",
-                                    "title": "Proposed Engine System Sales",
-                                    "class": "col-4 col-md-6 col-sm-12 col-lg-6",
-                                    "bgColor": "rgb(220, 235, 255)",
-                                    "description": "Current Sale ",
-                                    "apiUrl": "assets/stats-config/total-loss.json"
-                                }
-                            ]
-                        },
-                        {
-                            "id": "row3",
-                            "columns": [
-                                {
-                                    "widgetId": "widget1",
-                                    "type": "number-stats",
-                                    "value": "data",
-                                    "title": "Opportunity \n($)",
-                                    "class": "col-4 col-md-6 col-sm-12 col-lg-6",
-                                    "bgColor": "rgb(220, 235, 255)",
-                                    "apiUrl": "assets/stats-config/total-sales.json"
-                                },
-                                {
-                                    "widgetId": "widget2",
-                                    "type": "number-stats",
-                                    "value": "data",
-                                    "title": "Opportunity \n (%)",
-                                    "class": "col-4 col-md-6 col-sm-12 col-lg-6",
-                                    "bgColor": "rgb(220, 235, 255)",
-                                    "apiUrl": "assets/stats-config/total-user-stats.json"
-                                }
-                            ]
-                        }
-                    ]
+                  "widgetId": "widget1",
+                  "type": "number-stats",
+                  "key": "engineSystemSales",
+                  "parentKey": "salesOpportunity",
+                  "value": "data",
+                  "title": "Engine System Sales (2024)",
+                  "class": "col-4 col-md-6 col-sm-12 col-lg-6",
+                  "bgColor": "rgb(220, 235, 255)",
+                  "apiUrl": "http://localhost:8085/off_highway/dashboard/salesOpportunity",
+                  "prefix": "$"
                 },
                 {
-                    "widgetId": "widget5",
-                    "type": "line-column-chart",
-                    "title": "Total opportunity Yearly Sales and Percentage change",
-                    "class": "col-12 col-md-8 col-lg-8",
-                    "apiUrl": "assets/charts-config/line-column-chart-config.json",
-                    "xAxis": "data.years",
-                    "barSeries": "data.sales",
-                    "lineSeries": "data.opportunity",
-                    "seriesNames": [
-                        "Projected Engine System Sales",
-                        "Opportunity %"
-                    ],
-                    "yAxisNames": [
-                        "Yearly Sales ($)",
-                        "Yearly Price Change Percent"
-                    ]
+                  "widgetId": "widget2",
+                  "type": "number-stats",
+                  "key": "proposedEngineSystemSales",
+                  "parentKey": "salesOpportunity",
+                  "value": "data",
+                  "title": "Proposed Engine System Sales",
+                  "class": "col-4 col-md-6 col-sm-12 col-lg-6",
+                  "bgColor": "rgb(220, 235, 255)",
+                  "description": "Current Sale ",
+                  "apiUrl": "http://localhost:8085/off_highway/dashboard/salesOpportunity",
+                  "prefix": "$"
                 }
-            ]
+              ]
+            },
+            {
+              "id": "row3",
+              "columns": [
+                {
+                  "widgetId": "widget1",
+                  "type": "number-stats",
+                  "parentKey": "salesOpportunity",
+                  "value": "data",
+                  "title": "Opportunity \n($)",
+                  "class": "col-4 col-md-6 col-sm-12 col-lg-6",
+                  "bgColor": "rgb(220, 235, 255)",
+                  "apiUrl": "http://localhost:8085/off_highway/dashboard/salesOpportunity",
+                  "prefix": "$",
+                  "key": "opportunity"
+                },
+                {
+                  "widgetId": "widget2",
+                  "type": "number-stats",
+                  "key": "opportunity%",
+                  "parentKey": "salesOpportunity",
+                  "value": "data",
+                  "title": "Opportunity \n (%)",
+                  "class": "col-4 col-md-6 col-sm-12 col-lg-6",
+                  "bgColor": "rgb(220, 235, 255)",
+                  "apiUrl": "http://localhost:8085/off_highway/dashboard/salesOpportunity"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "widgetId": "widget5",
+          "type": "line-column-chart",
+          "title": "Total opportunity Yearly Sales and Percentage change",
+          "class": "col-12 col-md-8 col-lg-8",
+          "apiUrl": "http://localhost:8085/off_highway/dashboard/totalOpportunity",
+          "dataKey": "totalOpportunity",
+          "xAxis": "years",
+          "barSeries": "priceList",
+          "lineSeries": "percentage",
+          "seriesNames": [
+            "Projected Engine System Sales",
+            "Opportunity %"
+          ],
+          "yAxisNames": [
+            "Yearly Sales ($)",
+            "Yearly Price Change Percent"
+          ],
+          "useQueryParams": true
         }
-    ]
+      ]
+    }
+  ]
 }

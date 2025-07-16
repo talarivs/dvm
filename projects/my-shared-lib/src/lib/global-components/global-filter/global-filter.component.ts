@@ -35,7 +35,7 @@ export class GlobalFilterComponent {
   options: any = {};
   filterForm: FormGroup = new FormGroup({});
 
-  constructor(private http: HttpClient, private configService: ConfigService) {}
+  constructor(private http: HttpClient, private configService: ConfigService) { }
 
   ngOnInit(): void {
     const { apiUrl } = this.config;
@@ -77,9 +77,9 @@ export class GlobalFilterComponent {
         logicalOperator: 'AND',
       },
     ];
-    
+
     this.config.content.forEach((elm: any) => {
-      if (!!this.filterForm.value[elm.key]) {
+      if (!!this.filterForm.value[elm.key] && !elm.isQueryParam) {
         where.push({
           attributeName: elm.key,
           operator: '=',

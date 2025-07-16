@@ -10,26 +10,108 @@ import { environment } from '../../../../my-app/environments/environment';
 export class ConfigService {
   private BASE_URL = environment.BASE_URL;
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient) { }
 
   getDashboardConfig(configFileName: string): Observable<any> {
     return this.http.get(`/assets/dashboard-config/${configFileName}`);
   }
 
-  getConfig(url: string, params?: any): Observable<any> {
-    let httpParams = new HttpParams();
+  // getConfig(url: string, params?: any): Observable<any> {
+  //   let httpParams = new HttpParams();
 
-    if (params) {
-      for (const key in params) {
-        if (Array.isArray(params[key])) {
-          httpParams = httpParams.append(key, params[key].join(','));
+  //   if (params) {
+  //     for (const key in params) {
+  //       if (Array.isArray(params[key])) {
+  //         httpParams = httpParams.append(key, params[key].join(','));
+  //       } else {
+  //         httpParams = httpParams.set(key, params[key]);
+  //       }
+  //     }
+  //   }
+
+  //   return this.http.get<any>(url, { params: httpParams });
+  // }
+
+
+
+  getConfig(url: string, filters?: any): Observable<any> {
+    const useQueryParams = filters?.useQueryParams === true;
+
+    // Remove useQueryParams from filters to avoid polluting requestParams
+    if (filters && 'useQueryParams' in filters) {
+      delete filters.useQueryParams;
+    }
+
+    const queryParamFilters = filters?.queryParams || {};
+    console.log('Filters:', filters);
+    console.log('Query Params:', queryParamFilters);
+    const requestParamFilters = filters?.requestParams || {};
+    console.log('Request Params:', requestParamFilters);
+
+    // Initialize payload with static filters
+    const whereConditions = [
+      {
+        attributeName: 'customer_name',
+        operator: '!=',
+        attributeValues: ['NA'],
+        logicalOperator: 'AND',
+      },
+      {
+        attributeName: 'latest_shop_order_flag',
+        operator: '=',
+        attributeValues: [0],
+        logicalOperator: 'AND',
+      }
+    ];
+
+    // Add dynamic filters from form values
+    const dynamicFilters = Object.entries(requestParamFilters)
+      .filter(([_, value]) => value !== null && value !== undefined && value !== '')
+      .map(([key, value]) => ({
+        attributeName: key,
+        operator: '=',
+        attributeValues: Array.isArray(value) ? value : [value],
+        logicalOperator: 'AND'
+      }));
+
+    if (dynamicFilters.length > 0) {
+      dynamicFilters[dynamicFilters.length - 1].logicalOperator = '';
+   
+      whereConditions[whereConditions.length - 1].logicalOperator = 'AND';
+    } else {
+    
+      whereConditions[whereConditions.length - 1].logicalOperator = '';
+    }
+
+    const payload = {
+      filter: {
+        where: [...whereConditions, ...dynamicFilters],
+        join: {},
+        orderBy: {}
+      }
+    };
+
+    // Construct query params if needed
+    let queryParams = new HttpParams();
+    if (useQueryParams) {
+      for (const key in queryParamFilters) {
+        const value = queryParamFilters[key];
+
+        if (key === 'slider_range' && Array.isArray(value) && value.length === 2) {
+          const start = parseInt(value[0], 10) + 1;
+          const end = parseInt(value[1], 10);
+
+          queryParams = queryParams.set('startRange', start.toString());
+          queryParams = queryParams.set('endRange', end.toString());
         } else {
-          httpParams = httpParams.set(key, params[key]);
+          queryParams = queryParams.set(key, Array.isArray(value) ? value.join(',') : value);
         }
       }
     }
 
-    return this.http.get<any>(url, { params: httpParams });
+    return this.http.post<any>(url, payload, {
+      params: queryParams
+    });
   }
 
   getDropdownOptions(url: string, payload: any): Observable<any> {
