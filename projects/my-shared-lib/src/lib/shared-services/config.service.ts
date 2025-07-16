@@ -2,13 +2,11 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { BehaviorSubject, forkJoin, Observable, of } from 'rxjs';
 import { QuadBubbleChartComponent } from '../chart-components/quad-bubble-chart/quad-bubble-chart.component';
-import { environment } from '../../../../my-app/environments/environment';
 
 @Injectable({
   providedIn: 'root',
 })
 export class ConfigService {
-  private BASE_URL = environment.BASE_URL;
 
   constructor(private http: HttpClient) { }
 

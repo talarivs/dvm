@@ -13,7 +13,8 @@
         "name": "DBU/EBU Direct",
         "key": "dbu_ebu_direct",
         "options": "dbu_ebu_direct",
-        "type": "dropdown"
+        "type": "dropdown",
+        "isMultiSelect": true
       },
       {
         "name": "Engine-Model",
@@ -25,13 +26,15 @@
         "name": "Certification",
         "key": "cert_ps",
         "options": "cert_ps",
-        "type": "dropdown"
+        "type": "dropdown",
+        "isMultiSelect": true
       },
       {
         "name": "Segment",
         "key": "application_id",
         "options": "application_id",
-        "type": "dropdown"
+        "type": "dropdown",
+        "isMultiSelect": true
       },
       {
         "name": "Sub-Segment",
@@ -44,33 +47,39 @@
         "name": "Customer Type",
         "key": "line_selection_by_customer_type",
         "options": "line_selection_by_customer_type",
-        "type": "dropdown"
+        "type": "dropdown",
+        "isMultiSelect": true
       },
       {
         "name": "Customer Name",
         "key": "customer_name",
         "options": "customer_name",
-        "type": "dropdown"
+        "type": "dropdown",
+        "isMultiSelect": true
       },
       {
         "name": "Customer Spec",
         "key": "customer_spec",
         "options": "customer_spec",
-        "type": "dropdown"
+        "type": "dropdown",
+        "isMultiSelect": true
       },
       {
         "name": "AEX",
         "key": "aex_24_23",
         "options": "aex_24_23",
-        "type": "dropdown"
+        "type": "dropdown",
+        "isMultiSelect": true
       },
       {
         "apiUrl": "assets/dropdown-filtering-configs/starting-year-config.json",
         "name": "Starting Year For Price Change",
+
         "key": "year",
         "options": "data",
         "type": "dropdown",
         "isQueryParam": true
+
       },
       {
         "apiUrl": "assets/charts-config/slider-config.json",
@@ -114,27 +123,35 @@
                 {
                   "widgetId": "widget1",
                   "type": "number-stats",
+
                   "key": "engineSystemSales",
                   "parentKey": "salesOpportunity",
+
                   "value": "data",
                   "title": "Engine System Sales (2024)",
                   "class": "col-4 col-md-6 col-sm-12 col-lg-6",
                   "bgColor": "rgb(220, 235, 255)",
+
                   "apiUrl": "http://localhost:8085/off_highway/dashboard/salesOpportunity",
                   "prefix": "$"
+
                 },
                 {
                   "widgetId": "widget2",
                   "type": "number-stats",
+
                   "key": "proposedEngineSystemSales",
                   "parentKey": "salesOpportunity",
+
                   "value": "data",
                   "title": "Proposed Engine System Sales",
                   "class": "col-4 col-md-6 col-sm-12 col-lg-6",
                   "bgColor": "rgb(220, 235, 255)",
                   "description": "Current Sale ",
+
                   "apiUrl": "http://localhost:8085/off_highway/dashboard/salesOpportunity",
                   "prefix": "$"
+
                 }
               ]
             },
@@ -144,25 +161,33 @@
                 {
                   "widgetId": "widget1",
                   "type": "number-stats",
+
                   "parentKey": "salesOpportunity",
+
                   "value": "data",
                   "title": "Opportunity \n($)",
                   "class": "col-4 col-md-6 col-sm-12 col-lg-6",
                   "bgColor": "rgb(220, 235, 255)",
+
                   "apiUrl": "http://localhost:8085/off_highway/dashboard/salesOpportunity",
                   "prefix": "$",
                   "key": "opportunity"
+
                 },
                 {
                   "widgetId": "widget2",
                   "type": "number-stats",
+
                   "key": "opportunity%",
                   "parentKey": "salesOpportunity",
+
                   "value": "data",
                   "title": "Opportunity \n (%)",
                   "class": "col-4 col-md-6 col-sm-12 col-lg-6",
                   "bgColor": "rgb(220, 235, 255)",
+
                   "apiUrl": "http://localhost:8085/off_highway/dashboard/salesOpportunity"
+
                 }
               ]
             }
@@ -173,6 +198,7 @@
           "type": "line-column-chart",
           "title": "Total opportunity Yearly Sales and Percentage change",
           "class": "col-12 col-md-8 col-lg-8",
+
           "apiUrl": "http://localhost:8085/off_highway/dashboard/totalOpportunity",
           "dataKey": "totalOpportunity",
           "xAxis": "years",
@@ -192,3 +218,4 @@
     }
   ]
 }
+

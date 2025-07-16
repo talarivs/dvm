@@ -4,8 +4,11 @@
     style="position: fixed; top: 0; left: 0; right: 0; z-index: 1001;">
     <span class="fw-bold fs-5">SPRICED</span>
 
+   
     <div class="d-flex align-items-center gap-3">
-      <button mat-icon-button (click)="Logout()" title="Logout" class="text-black">
+       <div style="font-weight: 500;">Welcome, {{ username }} </div>
+        <div class="vl hidden lg:block mt-2"></div>
+      <button mat-icon-button (click)="logout()" title="Logout" class="text-black">
         <mat-icon>logout</mat-icon>
       </button>
     </div>

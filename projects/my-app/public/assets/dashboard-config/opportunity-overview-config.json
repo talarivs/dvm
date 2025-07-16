@@ -13,7 +13,8 @@
         "name": "DBU/EBU Direct",
         "key": "dbu_ebu_direct",
         "options": "dbu_ebu_direct",
-        "type": "dropdown"
+        "type": "dropdown",
+        "isMultiSelect": true
       },
       {
         "name": "Engine-Model",
@@ -25,13 +26,15 @@
         "name": "Certification",
         "key": "cert_ps",
         "options": "cert_ps",
-        "type": "dropdown"
+        "type": "dropdown",
+        "isMultiSelect": true
       },
       {
         "name": "Segment",
         "key": "application_id",
         "options": "application_id",
-        "type": "dropdown"
+        "type": "dropdown",
+        "isMultiSelect": true
       },
       {
         "name": "Sub-Segment",
@@ -44,21 +47,25 @@
         "name": "Customer Type",
         "key": "line_selection_by_customer_type",
         "options": "line_selection_by_customer_type",
-        "type": "dropdown"
+        "type": "dropdown",
+        "isMultiSelect": true
       },
       {
         "name": "Customer Name",
         "key": "customer_name",
         "options": "customer_name",
-        "type": "dropdown"
+        "type": "dropdown",
+        "isMultiSelect": true
       },
       {
         "name": "AEX",
         "key": "aex_24_23",
         "options": "aex_24_23",
-        "type": "dropdown"
+        "type": "dropdown",
+        "isMultiSelect": true
       },
       {
+
         "name": "Customer Spec",
         "key": "customer_spec",
         "options": "customer_spec",
@@ -68,9 +75,11 @@
         "apiUrl": "assets/dropdown-filtering-configs/pricing-strategy-config.json",
         "name": "Pricing Strategy",
         "key": "pricing_strategy",
+
         "options": "data",
         "type": "dropdown",
         "isQueryParam": true
+
       }
     ]
   },
