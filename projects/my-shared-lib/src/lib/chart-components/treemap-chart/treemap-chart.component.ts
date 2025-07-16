@@ -43,7 +43,10 @@ export class TreemapChartComponent implements AfterViewInit, OnDestroy {
 
     this.myChart.showLoading();
 
-    this.configService.getConfig(this.data.apiUrl, filters).subscribe({
+    this.configService.getConfig(this.data.apiUrl, {
+      ...filters,
+      useQueryParams: this.data?.useQueryParams || false
+    }).subscribe({
       next: (res) => {
         const treeData = this.resolvePath(res, this.data.series);
         this.renderChart(treeData);

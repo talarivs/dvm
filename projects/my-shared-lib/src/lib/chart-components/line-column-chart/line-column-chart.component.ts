@@ -40,9 +40,13 @@ export class LineColumnChartComponent implements AfterViewInit, OnDestroy {
 
     this.myChart.showLoading();
 
-    this.configService.getConfig(this.data.apiUrl, filters).subscribe({
+    this.configService.getConfig(this.data.apiUrl, {
+      ...filters,
+      useQueryParams: this.data?.useQueryParams || false
+    }).subscribe({
       next: (res) => {
-        this.renderChart({ data: res.data });
+        const chartData = this.data?.dataKey ? res[this.data.dataKey] : res;
+        this.renderChart(chartData);
         this.myChart.hideLoading();
         window.addEventListener('resize', this.resizeChart);
       },
