@@ -42,7 +42,10 @@ export class HorizontalBarChartComponent implements AfterViewInit, OnDestroy {
 
     this.myChart.showLoading();
 
-    this.configService.getConfig(this.data.apiUrl, filters).subscribe({
+    this.configService.getConfig(this.data.apiUrl, {
+      ...filters,
+      useQueryParams: this.data?.useQueryParams || false
+    }).subscribe({
       next: (res) => {
         this.renderChart(res?.data);
         this.addResizeListener();

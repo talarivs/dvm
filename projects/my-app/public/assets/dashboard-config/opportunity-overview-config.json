@@ -83,8 +83,9 @@
           "type": "treemap-chart",
           "title": "Opportunity by Segment and Customer",
           "class": "col-12 col-md-6 col-sm-12 col-lg-6",
-          "apiUrl": "assets/charts-config/treemap-chart-config.json",
-          "series": "data"
+          "apiUrl": "http://localhost:8085/api/v1/grouped-dropdown",
+          "series": "data",
+          "useQueryParams": true
         },
         {
           "widgetId": "widget1",
@@ -140,7 +141,7 @@
                   "type": "horizontal-bar-chart",
                   "title": "Opportunity $",
                   "class": "col-12 col-md-6 col-sm-12 col-lg-6",
-                  "apiUrl": "assets/charts-config/horizontal-bar-chart-config.json",
+                  "apiUrl": "http://localhost:8085/api/v1/grouped-dropdown/opportunity-summary",
                   "xAxis": "data.value",
                   "yAxis": {
                     "type": "category",
@@ -148,19 +149,21 @@
                   },
                   "series": "data.value",
                   "orientation": "left",
-                  "barColor": "#A8D5BA"
+                  "barColor": "#A8D5BA",
+                  "useQueryParams": true
                 },
                 {
                   "widgetId": "widget3",
                   "type": "horizontal-bar-chart",
                   "title": "Sales",
                   "class": "col-12 col-md-6 col-sm-12 col-lg-6",
-                  "apiUrl": "assets/charts-config/horizontal-bar-chart-config.json",
+                  "apiUrl": "http://localhost:8085/api/v1/grouped-dropdown/sales-summary",
                   "xAxis": "data.value",
                   "yAxis": "data.category",
                   "series": "data.value",
                   "orientation": "right",
-                  "barColor": "#D3D3D3"
+                  "barColor": "#D3D3D3",
+                  "useQueryParams": true
                 }
               ]
             }
