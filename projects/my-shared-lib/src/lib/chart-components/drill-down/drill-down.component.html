@@ -9,7 +9,7 @@
 
   <div *ngIf="!row.isTotal && row.level === column.levelIndex + 1" (click)="row.children ? toggleExpand(row) : null"
     style="display: flex; align-items: center;justify-content: space-between;">
-   <div style="display: flex; align-items: baseline; cursor: pointer;"> <mat-icon *ngIf="row.children?.length" style="font-size: 12px; width: 15px;">
+   <div style="display: flex; align-items: baseline; cursor: pointer;"> <mat-icon *ngIf="row.children?.length" style="font-size: 12px; width: 20px;">
       {{ row.expanded ? 'remove_circle_outline' : 'add_circle_outline' }}
     </mat-icon>
     {{ row.name }}

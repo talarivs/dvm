@@ -35,7 +35,7 @@ export class DrillDownComponent implements AfterViewInit {
       next: (value) => {
         this.rawData = value;
         this.showTotalLevels = this.getShowTotalLevels();
-        this.flattenTree(this.rawData.data);
+        this.flattenTree(this.rawData);
         this.updateVisibleColumns();
       },
       error: (err) => {
@@ -46,13 +46,13 @@ export class DrillDownComponent implements AfterViewInit {
 
   toggleExpand(row: any): void {
     row.expanded = !row.expanded;
-    this.flattenTree(this.rawData.data);
+    this.flattenTree(this.rawData);
     this.updateVisibleColumns();
   }
 
   flattenTree(data: any[]): void {
     const result: any[] = [];
-
+    console.log(data)
     const traverse = (nodes: any[], parent: any = null): void => {
       for (const node of nodes) {
         node.parent = parent;
@@ -90,7 +90,7 @@ export class DrillDownComponent implements AfterViewInit {
 
     let encounteredExpandable = false;
 
-    this.visibleColumns = this.rawData.headers
+    this.visibleColumns = this.data.headers
       .map((header: any, index: number) => {
         if (header.expandabile) {
           const column: any = {
@@ -122,7 +122,7 @@ export class DrillDownComponent implements AfterViewInit {
       isTotal: true,
     };
 
-    const numericFields = this.rawData.headers
+    const numericFields = this.data.headers
       .filter((h: any) => !h.expandabile && !h.showTotal)
       .map((h: any) => this.toProp(h.name));
 
@@ -137,16 +137,17 @@ export class DrillDownComponent implements AfterViewInit {
   }
 
   getShowTotalLevels(): number[] {
-    return this.rawData?.headers
+    return this.data?.headers
       ?.map((h: any, index: number) =>
         h.expandabile && index !== 0 ? index + 1 : null
       )
       ?.filter((i: any) => i !== null);
   }
 
-  toProp(name: string): string {
-    return name.toLowerCase().replace(/\s+/g, '_').replace(/[^\w]/g, '');
-  }
+  toProp(name: string){
+  const header = this.data.headers.find((h:any) => h.name === name);
+  return header?.prop;
+}
   onCellActivate(event: any) {
     if (event.type === 'click') {
     const rowIndex = event.rowIndex;

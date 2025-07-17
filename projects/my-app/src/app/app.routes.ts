@@ -38,4 +38,9 @@ export const routes: Routes = [
     component: DashboardComponent,
     data: { configFile: 'customer-overview.json' }
   },
+    {
+    path: 'cspec-bridge',
+    component: DashboardComponent,
+    data: { configFile: 'cspec-bridge.json' }
+  },
 ];

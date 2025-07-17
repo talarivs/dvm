@@ -17,6 +17,12 @@
     "config_path": "assets/dashboard-config/customer-overview.json"
   },
   {
+    "name": "CSpec Bridge",
+    "icon": "merge_type",
+    "path": "/cspec-bridge",
+    "config_path": "assets/dashboard-config/cspec-bridge.json"
+  },
+  {
     "name": "Opportunity-simulator",
     "icon": "analytics",
     "path": "/opportunity-simulator",

@@ -37,7 +37,7 @@
         "type": "dropdown",
         "isMultiSelect": true
       },
-       {
+      {
         "name": "Customer Type",
         "key": "line_selection_by_customer_type",
         "options": "line_selection_by_customer_type",
@@ -118,8 +118,36 @@
           "title": "Opprtunity by Segment and Customer",
           "class": "col-12 col-md-10 col-sm-12 col-lg-6",
           "apiUrl": "assets/charts-config/drill-down-config.json",
-          "xAxis": "data.category",
-          "series": "data.series"
+          "headers": [
+            {
+              "name": "Customer Name",
+              "expandabile": true,
+              "showTotal": false,
+              "prop": "name"
+            },
+            {
+              "name": "Engine Model",
+              "expandabile": true,
+              "showTotal": true,
+              "prop": "name"
+            },
+            {
+              "name": "Customer Spec",
+              "expandabile": true,
+              "showTotal": true,
+              "prop": "name"
+            },
+            {
+              "name": "Total Impact",
+              "expandabile": false,
+              "prop": "totalImpact"
+            },
+            {
+              "name": "Price Range",
+              "expandabile": false,
+              "prop": "priceChange"
+            }
+          ]
         }
       ]
     }
