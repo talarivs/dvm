@@ -5,8 +5,10 @@ import {
   EventEmitter,
   forwardRef,
   Input,
+  OnChanges,
   OnInit,
   Output,
+  SimpleChanges,
 } from '@angular/core';
 import {
   ControlValueAccessor,
@@ -19,6 +21,8 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatSelectModule } from '@angular/material/select';
 import { ConfigService } from '../../shared-services/config.service';
 import { GlobalFilterService } from '../../shared-services/global-filter-service';
+import { NgxMatSelectSearchModule } from 'ngx-mat-select-search';
+import { map, startWith } from 'rxjs';
 
 @Component({
   selector: 'app-global-dropdown',
@@ -28,6 +32,7 @@ import { GlobalFilterService } from '../../shared-services/global-filter-service
     MatSelectModule,
     FormsModule,
     ReactiveFormsModule,
+    NgxMatSelectSearchModule,
   ],
   providers: [
     {
@@ -39,12 +44,16 @@ import { GlobalFilterService } from '../../shared-services/global-filter-service
   templateUrl: './global-dropdown.component.html',
   styleUrl: './global-dropdown.component.scss',
 })
-export class GlobalDropdownComponent implements ControlValueAccessor, OnInit {
+export class GlobalDropdownComponent
+  implements ControlValueAccessor, OnInit, OnChanges
+{
   @Input() data: any;
   @Input() options: any[] = [];
   @Output() filterChanged = new EventEmitter<any>();
 
   selected: any[] = [];
+  searchCtrl = new FormControl('');
+  filteredOptions: any[] = [];
 
   selectedDropdownList: { [key: string]: any[] } = {};
 
@@ -57,13 +66,43 @@ export class GlobalDropdownComponent implements ControlValueAccessor, OnInit {
     private globalFilterService: GlobalFilterService
   ) {}
 
-  ngOnInit(): void {
+  ngOnChanges(changes: SimpleChanges): void {
     if (!!this.data?.apiUrl) {
       this.configService.getConfig(this.data?.apiUrl).subscribe({
-        next: (res) => (this.options = res?.data || []),
+        next: (res) => {
+          this.options = this.data?.optionsList;
+          this.filteredOptions = this.options;
+        },
         error: (err) => console.error(err),
       });
+    } else {
+      this.filteredOptions = this.data?.optionsList;
     }
+  }
+
+  ngOnInit(): void {
+    this.searchDropOptions();
+  }
+
+  private searchDropOptions() {
+    // Search functionality
+    this.searchCtrl.valueChanges
+      .pipe(
+        startWith(''),
+        map((searchText) => {
+          const lower = (searchText || '').toLowerCase();
+          return this.data?.optionsList?.filter((opt: any) => {
+            const valueToCheck =
+              typeof opt === 'string'
+                ? opt
+                : (opt.name || opt.value || '').toString();
+            return valueToCheck.toLowerCase().includes(lower);
+          });
+        })
+      )
+      .subscribe((filtered) => {
+        this.filteredOptions = filtered;
+      });
   }
 
   onChange(): void {
@@ -81,7 +120,8 @@ export class GlobalDropdownComponent implements ControlValueAccessor, OnInit {
   }
 
   writeValue(value: any): void {
-    this.selected = value || [];
+    // this.selected = value ?? (this.data?.isMultiSelect ? [] : '');
+     this.selected = value || [];
   }
 
   registerOnChange(fn: any): void {

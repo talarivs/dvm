@@ -37,7 +37,7 @@ export class GlobalFilterComponent {
   options: any = {};
   filterForm: FormGroup = new FormGroup({});
 
-  constructor(private http: HttpClient, private configService: ConfigService) {}
+  constructor(private http: HttpClient, private configService: ConfigService) { }
 
   ngOnInit(): void {
     const { apiUrl } = this.config;
@@ -58,9 +58,18 @@ export class GlobalFilterComponent {
           },
         };
 
-        this.configService
-          .getDropdownOptions(apiUrl, payload)
-          .subscribe((res) => (this.options = res));
+       this.configService.getDropdownOptions(apiUrl, payload).subscribe((res) => {
+          this.filters = this.filters.map((filter: any) => {
+            if (res.hasOwnProperty(filter.key)) {
+              return {
+                ...filter,
+                optionsList: res[filter.key],
+              };
+            }
+            return filter;
+          });
+          this.options = res;
+        });
       });
   }
 
@@ -79,9 +88,9 @@ export class GlobalFilterComponent {
         logicalOperator: 'AND',
       },
     ];
-    
+
     this.config.content.forEach((elm: any) => {
-      if (!!this.filterForm.value[elm.key]) {
+      if (!!this.filterForm.value[elm.key] && !elm.isQueryParam && !!this.filterForm.value) {
         where.push({
           attributeName: elm.key,
           operator: '=',

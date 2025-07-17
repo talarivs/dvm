@@ -1,10 +1,5 @@
 [
-  {
-    "name": "Dashboard",
-    "icon": "dashboard",
-    "path": "/dashboard",
-    "config_path": "assets/dashboard-config/dashboard-config.json"
-  },
+  
   {
     "name": "dashboard1",
     "icon": "dashboard_customize",
