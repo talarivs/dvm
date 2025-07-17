@@ -3,16 +3,17 @@
 
   <div class="slider-inputs input-group">
     <mat-form-field appearance="outline">
-      <input matInput type="number" [(ngModel)]="rangeStart" (change)="onRangeChange()" [min]="min" [max]="max" [step]="step" />
+      <input matInput type="number" [(ngModel)]="rangeStart" (change)="onRangeChange()" [min]="min" [max]="max"
+        [step]="step" readonly />
     </mat-form-field>
 
     <mat-form-field appearance="outline">
-      <input matInput type="number" [(ngModel)]="rangeEnd" (change)="onRangeChange()" [min]="min" [max]="max" [step]="step" />
+      <input matInput type="number" [(ngModel)]="rangeEnd" (change)="onRangeChange()" [min]="min" [max]="max"
+        [step]="step" />
     </mat-form-field>
   </div>
 
   <mat-slider [min]="min" [max]="max" [step]="step" (change)="onRangeChange()">
-    <input matSliderStartThumb [(ngModel)]="rangeStart" />
-    <input matSliderEndThumb [(ngModel)]="rangeEnd" />
+    <input matSliderThumb [(ngModel)]="rangeEnd">
   </mat-slider>
 </div>

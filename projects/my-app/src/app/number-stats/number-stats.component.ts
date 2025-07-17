@@ -50,14 +50,27 @@ export class NumberStatsComponent implements AfterViewInit, OnDestroy {
     if (value === null || value === undefined || value === '') return '-';
 
     const numericValue = Number(value);
-
     if (isNaN(numericValue)) return '-';
 
-    const rounded = Math.round(numericValue);
     const prefix = this.data?.prefix || '';
+    const absValue = Math.abs(numericValue);
+    let formattedValue = '';
+    let suffix = '';
 
-    return `${prefix}${rounded}`;
+    if (absValue >= 1e9) {
+      formattedValue = (numericValue / 1e9).toFixed(2);
+      suffix = 'B';
+    } else if (absValue >= 1e6) {
+      formattedValue = (numericValue / 1e6).toFixed(2);
+      suffix = 'M';
+    } else {
+      formattedValue = numericValue.toFixed(2);
+    }
+
+    return `${prefix}${formattedValue}${suffix}`;
   }
+
+
 
 
 
@@ -67,7 +80,7 @@ export class NumberStatsComponent implements AfterViewInit, OnDestroy {
         const parent = this.data?.parentKey ? res[this.data.parentKey] : res;
         const rawValue = parent?.[this.data.key];
 
-        this.stat = this.formatStat(rawValue); // formatted value with prefix
+        this.stat = this.formatStat(rawValue);
       },
       error: (err) => {
         console.error("Error loading stat:", err);

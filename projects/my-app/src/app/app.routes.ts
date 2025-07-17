@@ -6,7 +6,7 @@ import { AuthGuard } from './shared/guards/auth.guard';
 export const routes: Routes = [
   {
     path: '',
-    redirectTo: 'dashboard',
+    redirectTo: 'opportunity-overview',
     pathMatch: 'full',
   },
   {
@@ -34,6 +34,6 @@ export const routes: Routes = [
   },
   {
     path: '**',
-    redirectTo: 'dashboard',
+    redirectTo: 'opportunity-overview',
   },
 ];

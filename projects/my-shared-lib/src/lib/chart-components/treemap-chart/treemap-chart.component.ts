@@ -58,6 +58,20 @@ export class TreemapChartComponent implements AfterViewInit, OnDestroy {
   }
 
   private renderChart(treeData: any): void {
+    if (treeData && treeData.length > 0) {
+      treeData.forEach((parent: any) => {
+        if (parent.children && parent.children.length > 0) {
+          let largestChild = parent.children[0];
+          for (let i = 1; i < parent.children.length; i++) {
+            if (parent.children[i].value > largestChild.value) {
+              largestChild = parent.children[i];
+            }
+          }
+          largestChild.upperLabel = parent.name;
+        }
+      });
+    }
+
     const option: echarts.EChartsOption = {
       tooltip: { trigger: 'item', formatter: '{b}: {c}' },
       series: [
@@ -69,7 +83,31 @@ export class TreemapChartComponent implements AfterViewInit, OnDestroy {
           breadcrumb: { show: false },
           label: {
             show: true,
-            formatter: '{b}'
+            formatter: (params: any) => {
+              const { upperLabel, name } = params.data;
+              if (upperLabel) {
+                return `{parent|${upperLabel}}\n{child|${name}}`;
+              } 
+              return `{child|${name}}`;
+            },
+            rich: {
+              parent: {
+                fontSize: 12,
+                fontWeight: 'bold',
+                align: 'left',
+                verticalAlign: 'top',
+                padding: [0, 0, 0, 5]
+              },
+              child: {
+                fontSize: 10,
+                align: 'left',
+                verticalAlign: 'bottom',
+                padding: [0, 0, 5, 5]
+              }
+            }
+          },
+          upperLabel: {
+            show: false
           },
           itemStyle: {
             borderColor: '#fff'
