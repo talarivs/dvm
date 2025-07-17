@@ -70,13 +70,17 @@ export class GlobalDropdownComponent
     if (!!this.data?.apiUrl) {
       this.configService.getConfig(this.data?.apiUrl).subscribe({
         next: (res) => {
-          this.options = this.data?.optionsList;
+        const key = this.data.options;
+        const optionValues = res[key] || [];
+
+        this.options = optionValues;
           this.filteredOptions = this.options;
+        this.data.optionsList = this.options;
         },
         error: (err) => console.error(err),
       });
     } else {
-      this.filteredOptions = this.data?.optionsList;
+      this.filteredOptions = this.data?.optionsList || [];
     }
   }
 
