@@ -69,6 +69,12 @@ export class LineColumnChartComponent implements AfterViewInit, OnDestroy {
       return;
     }
 
+    // Compute max bar value from original data (before scaling)
+    const rawBarData = barData.map((v: any) => +v);
+    const maxBarValue = Math.max(...rawBarData);
+    const scaledBarMax = maxBarValue / 1000;
+    const rightAxisMax = scaledBarMax * 2; // double the scaled bar max
+
     const option: echarts.EChartsOption = {
       tooltip: {
         trigger: 'axis',
@@ -79,23 +85,30 @@ export class LineColumnChartComponent implements AfterViewInit, OnDestroy {
       },
       xAxis: {
         type: 'category',
-        data: xAxisData
+        data: xAxisData,
+        splitLine: { show: false }, 
+        axisLine: { show: true },   
+        axisTick: { show: true }
       },
-      yAxis: this.data.yAxis?.length > 0
-        ? this.data.yAxis
-        : [
-          {
-            type: 'value',
-            name: this.data.yAxisNames?.[0] || 'Default Left Axis',
-            position: 'left'
-          },
-          {
-            type: 'value',
-            name: this.data.yAxisNames?.[1] || 'Default Right Axis',
-            position: 'right'
-          }
-        ],
-
+      yAxis: [
+        {
+          type: 'value',
+          name: this.data.yAxisNames?.[0] || 'Default Left Axis',
+          position: 'left',
+          splitLine: { show: false }, 
+          axisLine: { show: true },
+          axisTick: { show: true }
+        },
+        {
+          type: 'value',
+          name: this.data.yAxisNames?.[1] || 'Default Right Axis',
+          position: 'right',
+          max: rightAxisMax,
+          splitLine: { show: false }, 
+          axisLine: { show: true },
+          axisTick: { show: true }
+        }
+      ],
       series: [
         {
           name: this.data.seriesNames?.[0] || 'Bar Series',
@@ -139,6 +152,7 @@ export class LineColumnChartComponent implements AfterViewInit, OnDestroy {
 
     this.myChart.setOption(option);
   }
+
 
   private resolvePath(obj: any, path: string): any {
     try {
