@@ -73,7 +73,20 @@ export class TreemapChartComponent implements AfterViewInit, OnDestroy {
     }
 
     const option: echarts.EChartsOption = {
-      tooltip: { trigger: 'item', formatter: '{b}: {c}' },
+      tooltip: {
+        trigger: 'item',
+        formatter: (params: any) => {
+          const path = params.treePathInfo;
+          const parentName = path?.[1]?.name || '';
+          const childName = params.name || '';
+          const value = params.value ?? '';
+
+          return `
+      <b>Segment:</b> ${parentName}<br/>
+      <b>Customer Name:</b> ${childName}<br/>
+      <b>Opportunity $:</b> ${value}`;
+        }
+      },
       series: [
         {
           type: 'treemap',
@@ -87,7 +100,7 @@ export class TreemapChartComponent implements AfterViewInit, OnDestroy {
               const { upperLabel, name } = params.data;
               if (upperLabel) {
                 return `{parent|${upperLabel}}\n{child|${name}}`;
-              } 
+              }
               return `{child|${name}}`;
             },
             rich: {

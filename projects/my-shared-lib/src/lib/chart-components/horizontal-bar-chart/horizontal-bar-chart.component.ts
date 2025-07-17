@@ -56,6 +56,34 @@ export class HorizontalBarChartComponent implements AfterViewInit, OnDestroy {
     });
   }
 
+  formatStat(value: any): string {
+    if (value === null || value === undefined || value === '') return '-';
+
+    const numericValue = Number(value);
+    if (isNaN(numericValue)) return '-';
+
+    const prefix = this.data?.prefix || '';
+    const absValue = Math.abs(numericValue);
+    let formattedValue = '';
+    let suffix = '';
+
+    if (absValue >= 1e9) {
+      formattedValue = (numericValue / 1e9).toFixed(2);
+      suffix = 'B';
+    } else if (absValue >= 1e6) {
+      formattedValue = (numericValue / 1e6).toFixed(2);
+      suffix = 'M';
+    } else if (absValue >= 1e3) {
+      formattedValue = (numericValue / 1e3).toFixed(2);
+      suffix = 'K';
+    } else {
+      formattedValue = numericValue.toFixed(2);
+    }
+
+    return `${prefix}${formattedValue}${suffix}`;
+  }
+
+
   private renderChart(chartData?: { category: string[]; value: number[] }): void {
     if (!this.data) return;
 
@@ -64,16 +92,20 @@ export class HorizontalBarChartComponent implements AfterViewInit, OnDestroy {
     const option = {
       tooltip: { trigger: 'axis' },
       grid: {
-        left: '10px',   // enough space for long y-axis labels
-        right: '10px',  // space to avoid label clipping on bar
+        left: '20px',   // enough space for long y-axis labels
+        right: '20px',  // space to avoid label clipping on bar
         top: '10px',
         bottom: '10px',
         containLabel: true
       },
       xAxis: {
         type: 'value',
-        inverse: extendLeft
+        inverse: extendLeft,
+        axisLabel: {
+          formatter: (value: any) => this.formatStat(value)
+        }
       },
+
       yAxis: {
         type: 'category',
         data: chartData?.category || [],
@@ -90,13 +122,15 @@ export class HorizontalBarChartComponent implements AfterViewInit, OnDestroy {
           },
           label: {
             show: true,
-            position: 'insideRight', // default position
+            position: (params: any) => {
+              return params.value < 30 ? 'right' : 'insideRight';
+            },
             color: 'black',
             formatter: (params: any) => {
               const value = params.value;
-              // Threshold: if bar is too small, skip label (or show it outside)
-              return value < 30 ? '' : value;
+              return value < 30 ? '' : this.formatStat(value);
             }
+
           },
           emphasis: {
             label: {
