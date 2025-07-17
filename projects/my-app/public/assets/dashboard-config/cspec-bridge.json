@@ -1,6 +1,6 @@
 {
   "filters": {
-    "apiUrl": "http://localhost:8085/off_highway/dashboard/dropdown",
+    "apiUrl": "https://dev-off-highway.alpha.simadvisory.com/off_highway/dashboard/dropdown",
     "content": [
       {
         "name": "Region",
@@ -16,7 +16,7 @@
         "type": "dropdown",
         "isMultiSelect": true
       },
-       {
+      {
         "name": "Engine-Cert",
         "key": "cert_ps",
         "options": "cert_ps",
@@ -58,7 +58,7 @@
         "type": "dropdown",
         "isMultiSelect": true
       },
-       {
+      {
         "name": "AEX",
         "key": "aex_24_23",
         "options": "aex_24_23",
@@ -72,14 +72,24 @@
       "id": "row2",
       "title": "",
       "columns": [
-      {
+        {
           "widgetId": "widget2-1",
           "type": "waterfall-stack",
           "title": "Proposed ESP",
           "class": "col-12 col-md-10 col-sm-12 col-lg-8",
-          "apiUrl": "assets/charts-config/waterfall-chart-config.json",
-          "xAxis": "data.category",
-          "series": "data.series"
+          "apiUrl": "assets/charts-config/waterfal-stack.json",
+          "categories": [
+            "PID",
+            "ACO",
+            "EBU Disc",
+            "CES DN",
+            "CES Disc",
+            "EBU + CES Imp",
+            "DBU Cost",
+            "DBU Mar",
+            "DBU Imp",
+            "Final Prices"
+          ]
         }
       ]
     }

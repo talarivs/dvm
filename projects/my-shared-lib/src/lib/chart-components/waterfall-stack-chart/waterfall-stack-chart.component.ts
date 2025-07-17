@@ -40,10 +40,9 @@ export class WaterfallStackChartComponent {
     }
 
     this.myChart.showLoading();
-
     this.configService.getConfig(this.data.apiUrl, filters).subscribe({
       next: (res) => {
-        this.renderChart(res?.data);
+        this.renderChart(res);
         this.addResizeListener();
       },
       error: () => {
@@ -53,41 +52,11 @@ export class WaterfallStackChartComponent {
   }
 
   private renderChart(chartData?: { category: string[]; series: any[] }): void {
-    const apiResponse: any = {
-      base: {
-        PID: 14527,
-        'DBU Cost': 22117,
-        'Final Prices': {
-          'Proposed Price': 26890,
-          'Current Price': 25330,
-        },
-      },
-      series: {
-        ACO: 1445,
-        'EBU Disc': -1000,
-        'CES DN': 6457,
-        'CES Disc': 0,
-        'EBU + CES Imp': 1201,
-        'DBU Mar': 3213,
-        'DBU Imp': 359,
-      },
-      priceChange: -0.010005623860747295,
-    };
+    const apiResponse: any = chartData;
 
-    const categories = [
-      'PID',
-      'ACO',
-      'EBU Disc',
-      'CES DN',
-      'CES Disc',
-      'EBU + CES Imp',
-      'DBU Cost',
-      'DBU Mar',
-      'DBU Imp',
-      'Final Prices',
-    ];
-
-    const base = categories.map((cat) => {
+    const categories =this.data.categories;
+    console.log(categories)
+    const base = categories.map((cat:any) => {
       if (cat === 'PID') return apiResponse.base.PID;
       // REMOVE DBU Cost here, as it's handled separately in stacked bars
       if (cat === 'Final Prices')
@@ -96,7 +65,7 @@ export class WaterfallStackChartComponent {
     });
 
     // Construct changeOriginal with signs preserved
-    const changeOriginal = categories.map((cat) => {
+    const changeOriginal = categories.map((cat:any) => {
       if (cat in apiResponse.series) return apiResponse.series[cat];
       return 0;
     });
@@ -115,13 +84,13 @@ export class WaterfallStackChartComponent {
     }
 
     // Final Price stack separation
-    const finalPriceBase = categories.map((cat) =>
+    const finalPriceBase = categories.map((cat: string) =>
       cat === 'Final Prices'
         ? apiResponse.base['Final Prices']['Current Price']
         : 0
     );
 
-    const finalPriceInc = categories.map((cat) =>
+    const finalPriceInc = categories.map((cat: string) =>
       cat === 'Final Prices'
         ? apiResponse.base['Final Prices']['Proposed Price'] -
         apiResponse.base['Final Prices']['Current Price']
@@ -129,10 +98,10 @@ export class WaterfallStackChartComponent {
     );
 
     // DBU Cost stack
-    const dbuCostBase = categories.map((cat) =>
+    const dbuCostBase = categories.map((cat: string) =>
       cat === 'DBU Cost' ? apiResponse.base['DBU Cost'] : 0
     );
-    const dbuCostInc = categories.map((cat) =>
+    const dbuCostInc = categories.map((cat: string) =>
       cat === 'DBU Cost'
         ? support[categories.indexOf('DBU Cost') + 1] -
         apiResponse.base['DBU Cost']
@@ -181,7 +150,7 @@ const chartOption = {
       name: 'PID',
       type: 'bar',
       stack: null,
-      data: dataModel.categories.map((cat) =>
+      data: dataModel.categories.map((cat: string) =>
         cat === 'PID' ? dataModel.base[dataModel.categories.indexOf(cat)] : 0
       ),
       itemStyle: {

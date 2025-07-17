@@ -11,10 +11,12 @@ import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 import { ConfigService } from '../../shared-services/config.service';
 import { MatMenuModule } from '@angular/material/menu';
 import { Router } from '@angular/router';
+import { Subscription } from 'rxjs';
+import { GlobalFilterService } from '../../shared-services/global-filter-service';
 
 @Component({
   selector: 'lib-drill-down',
-  imports: [NgxDatatableModule, CommonModule, MatIconModule,MatMenuModule],
+  imports: [NgxDatatableModule, CommonModule, MatIconModule, MatMenuModule],
   templateUrl: './drill-down.component.html',
   styleUrl: './drill-down.component.scss',
 })
@@ -24,23 +26,35 @@ export class DrillDownComponent implements AfterViewInit {
   visibleColumns: any[] = [];
   rawData: any;
   showTotalLevels: number[] = [];
-
+  private filterSub!: Subscription;
   @ViewChild('treeCell', { static: true }) treeCell!: TemplateRef<any>;
-  selectedCell:any;
+  selectedCell: any;
 
-  constructor(private configService: ConfigService,private router:Router) {}
+  constructor(
+    private configService: ConfigService,
+    private router: Router,
+    private globalFilterService: GlobalFilterService
+  ) {
+    this.globalFilterService.filter$.subscribe((filters) => {
+      if (Object.keys(filters).length !== 0) {
+        this.loadAndRenderChart(filters);
+      }
+    });
+  }
 
   ngAfterViewInit(): void {
-    this.configService.getConfig(this.data?.apiUrl).subscribe({
-      next: (value) => {
-        this.rawData = value;
+    this.loadAndRenderChart();
+  }
+
+  private loadAndRenderChart(filters?: any): void {
+    this.configService.getConfig(this.data.apiUrl, filters).subscribe({
+      next: (res) => {
+        this.rawData = res;
         this.showTotalLevels = this.getShowTotalLevels();
         this.flattenTree(this.rawData);
         this.updateVisibleColumns();
       },
-      error: (err) => {
-        console.error(err);
-      },
+      error: () => {},
     });
   }
 
@@ -52,7 +66,7 @@ export class DrillDownComponent implements AfterViewInit {
 
   flattenTree(data: any[]): void {
     const result: any[] = [];
-    console.log(data)
+    console.log(data);
     const traverse = (nodes: any[], parent: any = null): void => {
       for (const node of nodes) {
         node.parent = parent;
@@ -144,27 +158,27 @@ export class DrillDownComponent implements AfterViewInit {
       ?.filter((i: any) => i !== null);
   }
 
-  toProp(name: string){
-  const header = this.data.headers.find((h:any) => h.name === name);
-  return header?.prop;
-}
+  toProp(name: string) {
+    const header = this.data.headers.find((h: any) => h.name === name);
+    return header?.prop;
+  }
   onCellActivate(event: any) {
     if (event.type === 'click') {
-    const rowIndex = event.rowIndex;
-    const columnProp = event.column.prop || this.toProp(event.column.name);
-    const cellValue = event.row[columnProp];
+      const rowIndex = event.rowIndex;
+      const columnProp = event.column.prop || this.toProp(event.column.name);
+      const cellValue = event.row[columnProp];
 
-    this.selectedCell = {
-      rowIndex,
-      columnProp
-    };
+      this.selectedCell = {
+        rowIndex,
+        columnProp,
+      };
 
-    console.log('Selected cell value:', cellValue);
+      console.log('Selected cell value:', cellValue);
+    }
   }
-}
-navigateTo(page: string, row: any): void {
-this.router.navigate([`/${page}`], {
-    queryParams: { id: row.id }  // optional
-  });
-}
+  navigateTo(page: string, row: any): void {
+    this.router.navigate([`/${page}`], {
+      queryParams: { id: row.id }, // optional
+    });
+  }
 }

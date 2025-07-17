@@ -1,6 +1,6 @@
 {
   "filters": {
-    "apiUrl": "http://localhost:8085/off_highway/dashboard/dropdown",
+    "apiUrl": "https://dev-off-highway.alpha.simadvisory.com/off_highway/dashboard/dropdown",
     "content": [
       {
         "name": "Region",
@@ -18,15 +18,15 @@
       },
       {
         "name": "Engine-Model",
-        "key": "engine_model",
-        "options": "engine_model",
+        "key": "engine_model_1",
+        "options": "engine_model_1",
         "type": "dropdown",
         "isMultiSelect": true
       },
       {
         "name": "Certification",
-        "key": "cert",
-        "options": "cert",
+        "key": "cert_ps",
+        "options": "cert_ps",
         "type": "dropdown",
         "isMultiSelect": true
       },
@@ -48,13 +48,6 @@
         "name": "Sub-Segment",
         "key": "sub_segment",
         "options": "sub_segment",
-        "type": "dropdown",
-        "isMultiSelect": true
-      },
-      {
-        "name": "Price Change Flag",
-        "key": "price_change_flag",
-        "options": "price_change_flag",
         "type": "dropdown",
         "isMultiSelect": true
       }
@@ -117,7 +110,7 @@
           "type": "drill-down",
           "title": "Opprtunity by Segment and Customer",
           "class": "col-12 col-md-10 col-sm-12 col-lg-6",
-          "apiUrl": "assets/charts-config/drill-down-config.json",
+          "apiUrl": "http://localhost:8085/off_highway/dashboard/impactCustomer",
           "headers": [
             {
               "name": "Customer Name",

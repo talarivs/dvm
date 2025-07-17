@@ -1,0 +1,20 @@
+{
+      "base": {
+        "PID": 14527,
+        "DBU Cost": 22117,
+        "Final Prices": {
+        "Proposed Price": 26890,
+        "Current Price": 25330
+        }
+    },
+      "series": {
+        "ACO": 1445,
+        "EBU Disc": -312,
+        "CES DN": 6457,
+        "CES Disc": 0,
+        "EBU + CES Imp": 1201,
+        "DBU Mar": 3213,
+        "DBU Imp": 359
+    },
+      "priceChange": -0.010005623860747295
+}
