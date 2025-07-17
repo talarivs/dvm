@@ -75,11 +75,10 @@
         "apiUrl": "assets/dropdown-filtering-configs/pricing-strategy-config.json",
         "name": "Pricing Strategy",
         "key": "pricing_strategy",
-
         "options": "data",
         "type": "dropdown",
-        "isQueryParam": true
-
+        "isQueryParam": true,
+        "method": "get"
       }
     ]
   },
