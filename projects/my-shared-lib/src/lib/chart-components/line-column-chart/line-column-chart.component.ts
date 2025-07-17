@@ -85,19 +85,28 @@ export class LineColumnChartComponent implements AfterViewInit, OnDestroy {
       },
       xAxis: {
         type: 'category',
-        data: xAxisData
+        data: xAxisData,
+        splitLine: { show: false }, 
+        axisLine: { show: true },   
+        axisTick: { show: true }
       },
       yAxis: [
         {
           type: 'value',
           name: this.data.yAxisNames?.[0] || 'Default Left Axis',
-          position: 'left'
+          position: 'left',
+          splitLine: { show: false }, 
+          axisLine: { show: true },
+          axisTick: { show: true }
         },
         {
           type: 'value',
           name: this.data.yAxisNames?.[1] || 'Default Right Axis',
           position: 'right',
-          max: rightAxisMax
+          max: rightAxisMax,
+          splitLine: { show: false }, 
+          axisLine: { show: true },
+          axisTick: { show: true }
         }
       ],
       series: [
