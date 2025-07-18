@@ -23,6 +23,7 @@ import { ConfigService } from '../../shared-services/config.service';
 import { GlobalFilterService } from '../../shared-services/global-filter-service';
 import { NgxMatSelectSearchModule } from 'ngx-mat-select-search';
 import { map, startWith } from 'rxjs';
+import { MatTooltipModule } from '@angular/material/tooltip';
 
 @Component({
   selector: 'app-global-dropdown',
@@ -33,6 +34,7 @@ import { map, startWith } from 'rxjs';
     FormsModule,
     ReactiveFormsModule,
     NgxMatSelectSearchModule,
+    MatTooltipModule,
   ],
   providers: [
     {

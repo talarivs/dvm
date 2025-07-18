@@ -3,6 +3,7 @@ import { AfterViewInit, Component, Input, OnDestroy } from '@angular/core';
 import { ConfigService } from '../../../../my-shared-lib/src/lib/shared-services/config.service';
 import { GlobalFilterService } from '../../../../my-shared-lib/src/lib/shared-services/global-filter-service';
 import { Subscription } from 'rxjs';
+import  { formatStat } from '../../../../my-shared-lib/src/lib/utils/format.utils';
 
 @Component({
   selector: 'app-number-stats',
@@ -35,64 +36,23 @@ export class NumberStatsComponent implements AfterViewInit, OnDestroy {
   }
 
 
-  // loadStat(filters?: any): void {
-  //   this.configService.getConfig(this.data?.apiUrl, filters).subscribe({
-  //     next: (value: any) => {
-  //       this.stat = value?.data;
-  //     },
-  //     error: (err) => {
-  //       console.error("Error loading stat:", err);
-  //     },
-  //   });
-  // }
-
-  formatStat(value: any): string {
-  if (value === null || value === undefined || value === '') return '-';
-
-  const numericValue = Number(value);
-  if (isNaN(numericValue)) return '-';
-
-  const prefix = this.data?.prefix || '';
-  const absValue = Math.abs(numericValue);
-  let formattedValue = '';
-  let suffix = '';
-
-  if (absValue >= 1e9) {
-    formattedValue = (numericValue / 1e9).toFixed(2);
-    suffix = 'B';
-  } else if (absValue >= 1e6) {
-    formattedValue = (numericValue / 1e6).toFixed(2);
-    suffix = 'M';
-  } else if (absValue >= 1e3) {
-    formattedValue = (numericValue / 1e3).toFixed(2);
-    suffix = 'K';
-  } else {
-    formattedValue = numericValue.toFixed(2);
-  }
-
-  return `${prefix}${formattedValue}${suffix}`;
-}
-
-
-
-
-
-
   loadStat(filters?: any): void {
-    this.configService.getConfig(this.data?.apiUrl, filters).subscribe({
-      next: (res: any) => {
-        const parent = this.data?.parentKey ? res[this.data.parentKey] : res;
-        const rawValue = parent?.[this.data.key];
+  this.configService.getConfig(this.data?.apiUrl, filters).subscribe({
+    next: (res: any) => {
+      const parent = this.data?.parentKey ? res[this.data.parentKey] : res;
+      const rawValue = parent?.[this.data.key];
 
-        this.stat = this.formatStat(rawValue);
-      },
-      error: (err) => {
-        console.error("Error loading stat:", err);
-      },
-    });
-  }
-
-
+      if (this.data?.useFormatStat) {
+        this.stat = formatStat(rawValue, this.data?.prefix || '');
+      } else {
+        this.stat = rawValue;
+      }
+    },
+    error: (err) => {
+      console.error("Error loading stat:", err);
+    },
+  });
+}
 
   ngOnDestroy(): void {
     this.filterSub?.unsubscribe();
