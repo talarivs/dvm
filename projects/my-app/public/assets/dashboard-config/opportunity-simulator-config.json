@@ -106,20 +106,6 @@
           "widgetId": "widget1",
           "rows": [
             {
-              "id": "row1",
-              "widgetId": "widget1",
-              "type": "slider",
-              "title": "Years for Price Change",
-              "class": "col-12 col-md-6 col-lg-12",
-              "apiUrl": "",
-              "label": "Years for Price Change",
-              "min": 0,
-              "max": 3,
-              "step": 1,
-              "rangeStart": 0,
-              "rangeEnd": 3
-            },
-            {
               "id": "row2",
               "title": "Sales Opportunity",
               "columns": [
