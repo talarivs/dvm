@@ -3,6 +3,7 @@ import { AfterViewInit, Component, Input, OnDestroy } from '@angular/core';
 import * as echarts from 'echarts';
 import { ConfigService } from '../../shared-services/config.service';
 import { GlobalFilterService } from '../../shared-services/global-filter-service';
+import { formatStat, commaSeparatedValue } from '../../utils/format.utils';
 
 @Component({
   selector: 'app-horizontal-bar-chart',
@@ -56,32 +57,6 @@ export class HorizontalBarChartComponent implements AfterViewInit, OnDestroy {
     });
   }
 
-  formatStat(value: any): string {
-    if (value === null || value === undefined || value === '') return '-';
-
-    const numericValue = Number(value);
-    if (isNaN(numericValue)) return '-';
-
-    const prefix = this.data?.prefix || '';
-    const absValue = Math.abs(numericValue);
-    let formattedValue = '';
-    let suffix = '';
-
-    if (absValue >= 1e9) {
-      formattedValue = (numericValue / 1e9).toFixed(2);
-      suffix = 'B';
-    } else if (absValue >= 1e6) {
-      formattedValue = (numericValue / 1e6).toFixed(2);
-      suffix = 'M';
-    } else if (absValue >= 1e3) {
-      formattedValue = (numericValue / 1e3).toFixed(2);
-      suffix = 'K';
-    } else {
-      formattedValue = numericValue.toFixed(2);
-    }
-
-    return `${prefix}${formattedValue}${suffix}`;
-  }
 
 
   private renderChart(chartData?: { category: string[]; value: number[] }): void {
@@ -96,11 +71,17 @@ export class HorizontalBarChartComponent implements AfterViewInit, OnDestroy {
           type: 'shadow'
         },
         formatter: (params: any) => {
-          const data = params[0]; // since only one series
+          const data = params[0]; 
           const category = data?.name || '';
           const value = data?.value || 0;
-          return `Engine Model:<strong>${category}</strong><br/>${value}`;
+
+          const formattedValue = this.data?.useCommaStat
+            ? commaSeparatedValue(value)
+            : value;
+
+          return `Engine Model:<strong>${category}</strong><br/>${formattedValue}`;
         }
+
       },
       grid: {
         left: '20px',
@@ -113,7 +94,7 @@ export class HorizontalBarChartComponent implements AfterViewInit, OnDestroy {
         type: 'value',
         inverse: extendLeft,
         axisLabel: {
-          show: false 
+          show: false
         },
         splitLine: {
           show: false
@@ -142,8 +123,19 @@ export class HorizontalBarChartComponent implements AfterViewInit, OnDestroy {
             color: 'black',
             formatter: (params: any) => {
               const value = params.value;
-              return value < 30 ? '' : this.formatStat(value);
+              if (value < 30) return '';
+
+              if (this.data?.useFormatStat) {
+                return formatStat(value, this.data?.prefix || '');
+              }
+
+              if (this.data?.useCommaStat) {
+                return commaSeparatedValue(value);
+              }
+
+              return value;
             }
+
           },
           emphasis: {
             label: {

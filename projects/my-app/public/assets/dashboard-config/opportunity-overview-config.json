@@ -94,7 +94,8 @@
           "class": "col-12 col-md-6 col-sm-12 col-lg-6",
           "apiUrl": "http://localhost:8085/api/v1/grouped-dropdown",
           "series": "data",
-          "useQueryParams": true
+          "useQueryParams": true,
+          "useCommaStat": true
         },
         {
           "widgetId": "widget1",
@@ -113,7 +114,8 @@
                   "class": "col-4 col-md-6 col-sm-12 col-lg-4",
                   "bgColor": "rgb(220, 235, 255)",
                   "apiUrl": "http://localhost:8085/api/v1/grouped-dropdown/financial-summary",
-                  "prefix": "$"
+                  "prefix": "$",
+                  "useFormatStat": true
                 },
                 {
                   "widgetId": "widget2",
@@ -126,7 +128,8 @@
                   "bgColor": "rgb(220, 235, 255)",
                   "description": "Current Sale ",
                   "apiUrl": "http://localhost:8085/api/v1/grouped-dropdown/financial-summary",
-                  "prefix": "$"
+                  "prefix": "$",
+                  "useFormatStat": true
                 },
                 {
                   "widgetId": "widget2",
@@ -138,7 +141,8 @@
                   "class": "col-4 col-md-6 col-sm-12 col-lg-4",
                   "bgColor": "rgb(220, 235, 255)",
                   "description": "Current Sale ",
-                  "apiUrl": "http://localhost:8085/api/v1/grouped-dropdown/financial-summary"
+                  "apiUrl": "http://localhost:8085/api/v1/grouped-dropdown/financial-summary",
+                  "useFormatStat": true
                 }
               ]
             },
@@ -159,7 +163,9 @@
                   "series": "data.value",
                   "orientation": "left",
                   "barColor": "#A8D5BA",
-                  "useQueryParams": true
+                  "useQueryParams": true,
+                  "useFormatStat": true,
+                  "useCommaStat": true
                 },
                 {
                   "widgetId": "widget3",
@@ -172,7 +178,9 @@
                   "series": "data.value",
                   "orientation": "right",
                   "barColor": "#D3D3D3",
-                  "useQueryParams": true
+                  "useQueryParams": true,
+                  "useFormatStat": true,
+                  "useCommaStat": true
                 }
               ]
             }
