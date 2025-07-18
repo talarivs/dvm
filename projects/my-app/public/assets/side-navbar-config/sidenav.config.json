@@ -1,9 +1,15 @@
 [
-  
   {
-    "name": "dashboard1",
-    "icon": "dashboard_customize",
-    "path": "/dashboard1"
+    "name": "Opportunity-simulator",
+    "icon": "analytics",
+    "path": "/opportunity-simulator",
+    "config_path": "assets/dashboard-config/opportunity-simulator-config.json"
+  },
+  {
+    "name": "Opportunity-overview",
+    "icon": "insights",
+    "path": "/opportunity-overview",
+    "config_path": "assets/dashboard-config/opportunity-overview-config.json"
   },
   {
     "name": "Customer Overview",
@@ -16,17 +22,5 @@
     "icon": "merge_type",
     "path": "/cspec-bridge",
     "config_path": "assets/dashboard-config/cspec-bridge.json"
-  },
-  {
-    "name": "Opportunity-simulator",
-    "icon": "analytics",
-    "path": "/opportunity-simulator",
-    "config_path": "assets/dashboard-config/opportunity-simulator-config.json"
-  },
-  {
-    "name": "Opportunity-overview",
-    "icon": "insights",
-    "path": "/opportunity-overview",
-    "config_path": "assets/dashboard-config/opportunity-overview-config.json"
   }
 ]
