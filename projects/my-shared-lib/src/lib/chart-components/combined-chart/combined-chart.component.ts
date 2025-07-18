@@ -31,7 +31,7 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
   }
 
   private loadAndRenderChart(filters?: any): void {
-    const chartDom = document.getElementById(this.data.widgetId);
+    const chartDom = document.getElementById(this.data?.widgetId);
     if (!chartDom) return;
 
     if (!this.myChart) {
@@ -40,7 +40,7 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
 
     this.myChart.showLoading();
 
-    this.configService.getConfig(this.data.apiUrl, filters).subscribe({
+    this.configService.getConfig(this.data?.apiUrl, filters).subscribe({
       next: (res) => {
         this.renderChart(res?.data);
         this.addResizeListener();
@@ -105,10 +105,9 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
             name,
             type: 'scatter',
             data: data,
-            large: true,
             z: 10,
-            // symbolSize: (point: any) =>
-            //   this.normalizeBubbleSize(point[2], minSizeValue, maxSizeValue),
+            symbolSize: (point: any) =>
+              this.normalizeBubbleSize(point[2], minSizeValue, maxSizeValue),
             itemStyle: {
               color: cfg.scatterColor || 'gray',
               opacity: 0.8,
@@ -207,14 +206,13 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
     value: number,
     minValue: number,
     maxValue: number,
-    minSize = 2,
-    maxSize = 20
+    minSize = 1,
+    maxSize = 12
   ): number {
     if (!value || maxValue === minValue) return (minSize + maxSize) / 2;
     const logMin = Math.log(minValue + 1);
     const logMax = Math.log(maxValue + 1);
     const logValue = Math.log(value + 1);
-
     const scale = (logValue - logMin) / (logMax - logMin);
     return scale * (maxSize - minSize) + minSize;
   }
@@ -244,7 +242,7 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
       },
       xAxis: {
         type: 'category',
-        data: ['ENGINE & ACCESSORY INC\n250'],
+        data: data.company,
         axisLabel: {
           interval: 0,
           lineHeight: 16,

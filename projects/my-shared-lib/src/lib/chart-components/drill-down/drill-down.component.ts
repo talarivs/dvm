@@ -47,7 +47,7 @@ export class DrillDownComponent implements AfterViewInit {
   }
 
   private loadAndRenderChart(filters?: any): void {
-    this.configService.getConfig(this.data.apiUrl, filters).subscribe({
+    this.configService.getConfig(this.data?.apiUrl, filters).subscribe({
       next: (res) => {
         this.rawData = res;
         this.showTotalLevels = this.getShowTotalLevels();
