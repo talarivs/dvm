@@ -1,4 +1,6 @@
 {
+  
+  "dashboard-name": "Opportunity Simulator",
   "filters": {
     "apiUrl": "http://localhost:8085/off_highway/dashboard/dropdown",
     "content": [
@@ -62,7 +64,7 @@
         "key": "customer_spec",
         "options": "customer_spec",
         "type": "dropdown",
-        "isMultiSelect": true
+        "isMultiSelect": false
       },
       {
         "name": "AEX",
@@ -73,7 +75,7 @@
       },
       {
         "apiUrl": "assets/dropdown-filtering-configs/starting-year-config.json",
-        "name": "Starting Year For Price Change",
+        "name": "Starting Year ",
         "key": "year",
         "options": "data",
         "type": "dropdown",
@@ -97,6 +99,7 @@
   },
   "pageContent": [
     {
+
       "id": "row1",
       "columns": [
         {
