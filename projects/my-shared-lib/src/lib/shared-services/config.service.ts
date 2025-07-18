@@ -105,7 +105,7 @@ export class ConfigService {
       {
         attributeName: 'latest_shop_order_flag',
         operator: '=',
-        attributeValues: [0],
+        attributeValues: [true],
         logicalOperator: 'AND',
       }
     ];
