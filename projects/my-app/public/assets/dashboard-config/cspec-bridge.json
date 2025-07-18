@@ -1,6 +1,6 @@
 {
   "filters": {
-    "apiUrl": "http://localhost:8085/off_highway/dashboard/dropdown",
+    "apiUrl": "https://dev-off-highway.alpha.simadvisory.com/off_highway/dashboard/dropdown",
     "content": [
       {
         "name": "Region",
@@ -17,7 +17,13 @@
         "isMultiSelect": true
       },
       {
-        "name": "Engine-Cert",
+        "name": "Engine-Model",
+        "key": "engine_model_1",
+        "options": "engine_model_1",
+        "type": "dropdown"
+      },
+      {
+        "name": "Certification",
         "key": "cert_ps",
         "options": "cert_ps",
         "type": "dropdown",
@@ -45,7 +51,7 @@
         "isMultiSelect": true
       },
       {
-        "name": "Customer",
+        "name": "Customer Name",
         "key": "customer_name",
         "options": "customer_name",
         "type": "dropdown",
@@ -53,10 +59,10 @@
       },
       {
         "name": "Customer Spec",
-        "key": "spec",
-        "options": "spec",
+        "key": "customer_spec",
+        "options": "customer_spec",
         "type": "dropdown",
-        "isMultiSelect": true
+        "isMultiSelect": false
       },
       {
         "name": "AEX",
