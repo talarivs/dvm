@@ -1,5 +1,4 @@
 [
-  
   {
     "name": "Opportunity-simulator",
     "icon": "analytics",
@@ -11,5 +10,11 @@
     "icon": "insights",
     "path": "/opportunity-overview",
     "config_path": "assets/dashboard-config/opportunity-overview-config.json"
+  },
+  {
+    "name": "Customer Overview",
+    "icon": "person",
+    "path": "/customer-overview",
+    "config_path": "assets/dashboard-config/customer-overview.json"
   }
 ]

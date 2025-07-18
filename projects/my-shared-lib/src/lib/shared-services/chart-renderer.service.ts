@@ -8,9 +8,15 @@ import { CountComponent } from '../chart-components/step-line-chart/count.compon
 import { StackedAreaChartComponent } from '../chart-components/stacked-area-chart/stacked-area-chart.component';
 import { WaterfallChartComponent } from '../chart-components/waterfall-chart/waterfall-chart.component';
 import { QuadBubbleChartComponent } from '../chart-components/quad-bubble-chart/quad-bubble-chart.component';
+import { DrillDownComponent } from '../chart-components/drill-down/drill-down.component';
 import { HorizontalBarChartComponent } from '../chart-components/horizontal-bar-chart/horizontal-bar-chart.component';
 import { TreemapChartComponent } from '../chart-components/treemap-chart/treemap-chart.component';
 import { LineColumnChartComponent } from '../chart-components/line-column-chart/line-column-chart.component';
+import { CombinedChartComponent } from '../chart-components/combined-chart/combined-chart.component';
+import { ButtonComponent } from '../chart-components/button/button.component';
+import { MatSliderComponent } from '../global-components/mat-slider/mat-slider.component';
+import { WaterfallStackChartComponent } from '../chart-components/waterfall-stack-chart/waterfall-stack-chart.component';
+
 
 @Injectable({
     providedIn: 'root'
@@ -55,6 +61,9 @@ export class ChartRendererService {
             case 'quad-bubble-chart':
                 component = QuadBubbleChartComponent;
                 break;
+            case 'drill-down':
+                component = DrillDownComponent;
+                break;
             case 'horizontal-bar-chart':
                 component = HorizontalBarChartComponent;
                 break;    
@@ -64,6 +73,19 @@ export class ChartRendererService {
             case 'line-column-chart':
                 component = LineColumnChartComponent;
                 break;  
+            case 'slider':
+                component = MatSliderComponent;
+                break;
+             case 'combined-chart':
+                component = CombinedChartComponent;
+                break;  
+            case 'button':
+                component = ButtonComponent;
+                break;  
+             case 'waterfall-stack':
+                component = WaterfallStackChartComponent;
+                break;                  
+            default:
                 console.error(`Unknown chart type: ${type}`);
                 return;
         }
