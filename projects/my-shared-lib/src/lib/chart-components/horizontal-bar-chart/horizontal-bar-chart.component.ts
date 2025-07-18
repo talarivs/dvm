@@ -98,7 +98,7 @@ export class HorizontalBarChartComponent implements AfterViewInit, OnDestroy {
         formatter: (params: any) => {
           const data = params[0]; // since only one series
           const category = data?.name || '';
-          const value = this.formatStat(data?.value);
+          const value = data?.value || 0;
           return `Engine Model:<strong>${category}</strong><br/>${value}`;
         }
       },
