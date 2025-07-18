@@ -20,8 +20,7 @@
         "name": "Engine-Model",
         "key": "engine_model_1",
         "options": "engine_model_1",
-        "type": "dropdown",
-        "isMultiSelect": true
+        "type": "dropdown"
       },
       {
         "name": "Certification",
@@ -38,6 +37,13 @@
         "isMultiSelect": true
       },
       {
+        "name": "Sub-Segment",
+        "key": "sub_segment",
+        "options": "sub_segment",
+        "type": "dropdown",
+        "isMultiSelect": true
+      },
+      {
         "name": "Customer Type",
         "key": "line_selection_by_customer_type",
         "options": "line_selection_by_customer_type",
@@ -45,9 +51,23 @@
         "isMultiSelect": true
       },
       {
-        "name": "Sub-Segment",
-        "key": "sub_segment",
-        "options": "sub_segment",
+        "name": "Customer Name",
+        "key": "customer_name",
+        "options": "customer_name",
+        "type": "dropdown",
+        "isMultiSelect": true
+      },
+      {
+        "name": "Customer Spec",
+        "key": "customer_spec",
+        "options": "customer_spec",
+        "type": "dropdown",
+        "isMultiSelect": false
+      },
+      {
+        "name": "AEX",
+        "key": "aex_24_23",
+        "options": "aex_24_23",
         "type": "dropdown",
         "isMultiSelect": true
       }
