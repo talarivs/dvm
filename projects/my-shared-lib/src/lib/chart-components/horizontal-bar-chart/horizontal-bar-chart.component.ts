@@ -71,7 +71,7 @@ export class HorizontalBarChartComponent implements AfterViewInit, OnDestroy {
           type: 'shadow'
         },
         formatter: (params: any) => {
-          const data = params[0]; 
+          const data = params[0];
           const category = data?.name || '';
           const value = data?.value || 0;
 
@@ -79,7 +79,7 @@ export class HorizontalBarChartComponent implements AfterViewInit, OnDestroy {
             ? commaSeparatedValue(value)
             : value;
 
-          return `Engine Model:<strong>${category}</strong><br/>${formattedValue}`;
+          return `Engine Model:<strong>${category}<br/>opportunity: </strong>${formattedValue}`;
         }
 
       },
