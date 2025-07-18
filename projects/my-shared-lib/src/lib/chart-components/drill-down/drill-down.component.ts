@@ -67,7 +67,6 @@ export class DrillDownComponent implements AfterViewInit {
 
   flattenTree(data: any[]): void {
     const result: any[] = [];
-    console.log(data);
     const traverse = (nodes: any[], parent: any = null): void => {
       for (const node of nodes) {
         node.parent = parent;
@@ -123,7 +122,8 @@ export class DrillDownComponent implements AfterViewInit {
         } else {
           return {
             name: header.name,
-            prop: this.toProp(header.name),
+            prop: header.prop,
+            width: header.width || undefined
           };
         }
       })

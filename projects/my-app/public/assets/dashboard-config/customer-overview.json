@@ -80,26 +80,31 @@
           "type": "combined-chart",
           "title": "Opprtunity by Segment and Customer",
           "class": "col-12 col-md-10 col-sm-12 col-lg-6",
-          "apiUrl": "assets/charts-config/combined-chart-config.json",
+          "apiUrl": "http://localhost:8085/api/v1/price-performance/data",
           "xAxisLabel": "HP",
           "yAxisLabel": "ESP",
           "chartConfig": [
             {
               "type": "line",
-              "linecolor": "red",
-              "bgcolor": "rgba(150, 50, 100, 0.5)"
-            },
-            {
-              "type": "line",
               "linecolor": "black",
-              "bgcolor": "rgba(25, 18, 22, 0.5)"
+              "bgcolor": "rgba(25, 18, 22, 0.2)"
             },
             {
               "type": "line",
               "linecolor": "blue",
-              "bgcolor": "rgba(25, 18, 22, 0.5)"
+              "bgcolor": "rgba(25, 18, 22, 0.2)"
+            },        
+            {
+              "type": "line",
+              "linecolor": "#0E4B6C",
+              "bgcolor": "rgba(14, 75, 108, 0.2)"
             },
             {
+              "type": "line",
+              "linecolor": "red",
+              "bgcolor": "rgba(150, 50, 100, 0.2)"
+            },
+             {
               "type": "scatter",
               "tooltip": "custom"
             }
@@ -116,29 +121,36 @@
               "name": "Customer Name",
               "expandabile": true,
               "showTotal": false,
-              "prop": "name"
+              "prop": "name",
+              "width": 300
             },
             {
               "name": "Engine Model",
               "expandabile": true,
               "showTotal": true,
-              "prop": "name"
+              "prop": "name",
+              "width": 200
+
             },
             {
               "name": "Customer Spec",
               "expandabile": true,
               "showTotal": true,
-              "prop": "name"
+              "prop": "name",
+              "width": 200
+
             },
             {
               "name": "Total Impact",
               "expandabile": false,
-              "prop": "totalImpact"
+              "prop": "totalImpact",
+              "width": 50
             },
             {
               "name": "Price Range",
               "expandabile": false,
-              "prop": "priceChange"
+              "prop": "priceChange",
+              "width": 50
             }
           ]
         }

@@ -2,6 +2,7 @@ import { AfterViewInit, Component, Input, OnDestroy } from '@angular/core';
 import * as echarts from 'echarts';
 import { ConfigService } from '../../shared-services/config.service';
 import { GlobalFilterService } from '../../shared-services/global-filter-service';
+import { min } from 'rxjs';
 
 @Component({
   selector: 'lib-combined-chart',
@@ -52,6 +53,22 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
 
   private renderChart(chartData?: any): void {
     let config: any;
+    let scatterSizes: number[] = [];
+
+    this.data.chartConfig.forEach((cfg: any, index: number) => {
+      if (cfg.type === 'scatter') {
+        const rawSeries = chartData[`series${index + 1}`];
+        const seriesData = Array.isArray(rawSeries)
+          ? rawSeries
+          : rawSeries?.value ?? [];
+
+        scatterSizes.push(...seriesData.map((d: any) => d.value?.[2] || 0));
+      }
+    });
+
+    const minSizeValue = Math.min(...scatterSizes);
+    const maxSizeValue = Math.max(...scatterSizes);
+
     const series = this.data.chartConfig.map((cfg: any, index: any) => {
       config = cfg;
       const name = cfg.name || `Series ${index + 1}`;
@@ -87,11 +104,11 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
           return {
             name,
             type: 'scatter',
-            data,
+            data: data,
+            large: true,
             z: 10,
-            symbolSize: function (data: any) {
-              return data[2] || 10;
-            },
+            symbolSize: (point: any) =>
+              this.normalizeBubbleSize(point[2] || 0, minSizeValue, maxSizeValue),
             itemStyle: {
               color: cfg.scatterColor || 'gray',
               opacity: 0.8,
@@ -108,9 +125,13 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
         text: 'Comparison View',
         left: 'center',
       },
+      // legend: {
+      //   show: true,
+      //   top: 60,
+      // },
 
       tooltip: {
-        position:'right',
+        position: 'right',
         formatter: (params: any) => {
           if (!config || config.tooltip !== 'custom') {
             return `${params.seriesName}<br/>${params.name}: ${params.value}`;
@@ -121,53 +142,59 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
           }, 0);
 
           return `
-      <div style="
-        width: 420px; padding: 10px;
-        font-family: Arial; font-size: 13px;
-        background: white; border-radius: 8px;
-      ">
-        <div id="tooltip-chart" style="width: 100%; height: 180px;"></div>
+        <div style="
+          width: 420px; padding: 10px;
+          font-family: Arial; font-size: 13px;
+          background: white; border-radius: 8px;
+        ">
+          <div id="tooltip-chart" style="width: 100%; height: 180px;"></div>
 
-        <div style="font-size: 16px; font-weight: bold">${params.data.appId || '-'}</div>
-        <div style="font-size: 12px; color: #666; margin-bottom: 10px;">Application ID</div>
-
-
-        <div style="display: flex; justify-content: space-between; font-weight: bold; font-size: 16px;">
-          <div>${params.data.displacement || '-'}</div>
-          <div style="text-align: center;">${params.data.certification || '-'
+          <div style="font-size: 16px; font-weight: bold">${params.data.appId || '-'
             }</div>
-          <div>${params.data.volumes || '-'}</div>
-          <div>${params.data.impact || '-'}</div>
-        </div>
+          <div style="font-size: 12px; color: #666; margin-bottom: 10px;">Application ID</div>
 
-        <div style="display: flex; justify-content: space-between; font-size: 12px; color: #666;">
-          <div>Displacement</div>
-          <div>Certification</div>
-          <div>Volumes (2024)</div>
-          <div>Total Impact</div>
+          <div style="display: flex; justify-content: space-between; font-weight: bold; font-size: 16px;">
+            <div>${params.data.displacement || '-'}</div>
+            <div style="text-align: center;">${params.data.certification || '-'
+            }</div>
+            <div>${params.data.volumes || '-'}</div>
+            <div>${params.data.impact || '-'}</div>
+          </div>
+
+          <div style="display: flex; justify-content: space-between; font-size: 12px; color: #666;">
+            <div>Displacement</div>
+            <div>Certification</div>
+            <div>Volumes (2024)</div>
+            <div>Total Impact</div>
+          </div>
         </div>
-      </div>
-    `;
+      `;
         },
       },
 
-      // legend: {
-      //   data: ['Series 1', 'Series 2', 'Series 3'],
-      //   top: '10%',
-      // },
       xAxis: {
         type: 'value',
         name: this.data.xAxisLabel,
         nameLocation: 'center',
         nameGap: 30,
+        min: 50
       },
       yAxis: {
         type: 'value',
         name: this.data.yAxisLabel,
         nameGap: 50,
         nameLocation: 'center',
+        min: 50
+
       },
       series: series,
+      dataZoom: [
+  {
+    type: 'inside', 
+    xAxisIndex: 0,
+    yAxisIndex: 0,
+  },
+],
     };
 
     this.myChart.setOption(option);
@@ -175,6 +202,24 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
       this.myChart.hideLoading();
     }, 1000);
   }
+
+  normalizeBubbleSize(
+    value: number,
+    minValue: number,
+    maxValue: number,
+    minSize = 2,
+    maxSize = 20
+  ): number {
+    if (!value || maxValue === minValue) return (minSize + maxSize) / 2;
+
+    const logMin = Math.log(minValue + 1);
+    const logMax = Math.log(maxValue + 1);
+    const logValue = Math.log(value + 1);
+
+    const scale = (logValue - logMin) / (logMax - logMin);
+    return scale * (maxSize - minSize) + minSize;
+  }
+
 
   renderTooltipChart(data: any) {
     const container = document.getElementById('tooltip-chart');
@@ -188,12 +233,12 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
     const chart = echarts.init(container);
 
     const option = {
-      tooltip: {
-        trigger: 'axis',
-        axisPointer: {
-          type: 'shadow',
-        },
-      },
+      // tooltip: {
+      //   trigger: 'axis',
+      //   axisPointer: {
+      //     type: 'shadow',
+      //   },
+      // },
       legend: {
         data: ['Min Price', 'Max Price', 'Price Change %'],
         top: 0,
