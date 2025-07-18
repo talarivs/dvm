@@ -68,7 +68,7 @@ export class GlobalDropdownComponent
 
   ngOnChanges(changes: SimpleChanges): void {
     if (!!this.data?.apiUrl) {
-      this.configService.getConfig(this.data?.apiUrl).subscribe({
+      this.configService.getConfig(this.data?.apiUrl, null, this.data?.method).subscribe({
         next: (res) => {
         const key = this.data.options;
         const optionValues = res[key] || [];

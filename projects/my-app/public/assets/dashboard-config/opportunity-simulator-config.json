@@ -1,4 +1,6 @@
 {
+  
+  "dashboard-name": "Opportunity Simulator",
   "filters": {
     "apiUrl": "http://localhost:8085/off_highway/dashboard/dropdown",
     "content": [
@@ -62,7 +64,7 @@
         "key": "customer_spec",
         "options": "customer_spec",
         "type": "dropdown",
-        "isMultiSelect": true
+        "isMultiSelect": false
       },
       {
         "name": "AEX",
@@ -73,12 +75,12 @@
       },
       {
         "apiUrl": "assets/dropdown-filtering-configs/starting-year-config.json",
-        "name": "Starting Year For Price Change",
+        "name": "Starting Year ",
         "key": "year",
         "options": "data",
         "type": "dropdown",
-        "isQueryParam": true
-
+        "isQueryParam": true,
+        "method": "get"
       },
       {
         "apiUrl": "assets/charts-config/slider-config.json",
@@ -90,12 +92,14 @@
         "rangeStart": "rangeStart",
         "rangeEnd": "rangeEnd",
         "type": "slider-range",
-        "isQueryParam": true
+        "isQueryParam": true,
+        "method": "get"
       }
     ]
   },
   "pageContent": [
     {
+
       "id": "row1",
       "columns": [
         {
@@ -185,8 +189,8 @@
                   "class": "col-4 col-md-6 col-sm-12 col-lg-6",
                   "bgColor": "rgb(220, 235, 255)",
 
-                  "apiUrl": "http://localhost:8085/off_highway/dashboard/salesOpportunity"
-
+                  "apiUrl": "http://localhost:8085/off_highway/dashboard/salesOpportunity",
+                  "filterListner": ["widget5"]
                 }
               ]
             }
@@ -211,7 +215,8 @@
             "Yearly Sales ($)",
             "Yearly Price Change Percent"
           ],
-          "useQueryParams": true
+          "useQueryParams": true,
+          "triggerFilterEvent": true
         }
       ]
     }

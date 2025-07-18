@@ -38,13 +38,14 @@ export class MatSliderComponent implements OnInit {
       return;
     }
 
-    this.configService.getConfig(this.data?.apiUrl).subscribe({
+    this.configService.getConfig(this.data?.apiUrl, null, this.data?.method).subscribe({
       next: (res) => {
         this.min = res?.data?.min;
         this.max = res?.data?.max;
         this.step = res?.data?.step;
         this.label = res?.data?.name ?? 'Slider';
 
+        // Take rangeStart from config and fix it
         this.rangeStart = res?.data?.rangeStart ?? this.min;
         this.rangeEnd = res?.data?.rangeEnd ?? this.max;
       },
@@ -55,6 +56,7 @@ export class MatSliderComponent implements OnInit {
   }
 
   onRangeChange() {
+    // Force fixed start value
     this.valueChange.emit({ start: this.rangeStart, end: this.rangeEnd });
 
     if (this.data && this.data?.key) {

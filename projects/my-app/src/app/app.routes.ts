@@ -6,14 +6,8 @@ import { AuthGuard } from './shared/guards/auth.guard';
 export const routes: Routes = [
   {
     path: '',
-    redirectTo: 'dashboard',
+    redirectTo: 'opportunity-simulator',
     pathMatch: 'full',
-  },
-  {
-    path: 'dashboard',
-    component: DashboardComponent,
-    canActivate: [AuthGuard],
-    data: { configFile: 'dashboard-config.json' },
   },
   {
     path: 'opportunity-simulator',
@@ -44,6 +38,6 @@ export const routes: Routes = [
     },
     {
     path: '**',
-    redirectTo: 'dashboard',
+    redirectTo: 'opportunity-simulator',
   },
 ];
