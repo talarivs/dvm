@@ -136,7 +136,8 @@
                   "bgColor": "rgb(220, 235, 255)",
 
                   "apiUrl": "/off_highway/dashboard/salesOpportunity",
-                  "prefix": "$"
+                  "prefix": "$",
+                  "useFormatStat": true
 
                 },
                 {
@@ -153,7 +154,8 @@
                   "description": "Current Sale ",
 
                   "apiUrl": "/off_highway/dashboard/salesOpportunity",
-                  "prefix": "$"
+                  "prefix": "$",
+                  "useFormatStat": true
 
                 }
               ]
@@ -164,33 +166,30 @@
                 {
                   "widgetId": "widget1",
                   "type": "number-stats",
-
                   "parentKey": "salesOpportunity",
-
                   "value": "data",
                   "title": "Opportunity \n($)",
                   "class": "col-4 col-md-6 col-sm-12 col-lg-6",
                   "bgColor": "rgb(220, 235, 255)",
-
                   "apiUrl": "/off_highway/dashboard/salesOpportunity",
                   "prefix": "$",
-                  "key": "opportunity"
+                  "key": "opportunity",
+                  "useFormatStat": true
 
                 },
                 {
                   "widgetId": "widget2",
                   "type": "number-stats",
-
                   "key": "opportunity%",
                   "parentKey": "salesOpportunity",
-
                   "value": "data",
                   "title": "Opportunity \n (%)",
                   "class": "col-4 col-md-6 col-sm-12 col-lg-6",
                   "bgColor": "rgb(220, 235, 255)",
 
                   "apiUrl": "/off_highway/dashboard/salesOpportunity",
-                  "filterListner": ["widget5"]
+                  "filterListner": ["widget5"],
+                  "useFormatStat": true
                 }
               ]
             }

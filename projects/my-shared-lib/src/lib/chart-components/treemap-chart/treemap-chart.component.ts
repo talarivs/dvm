@@ -4,6 +4,7 @@ import * as echarts from 'echarts';
 import { Subscription } from 'rxjs';
 import { ConfigService } from '../../shared-services/config.service';
 import { GlobalFilterService } from '../../shared-services/global-filter-service';
+import { commaSeparatedValue } from '../../utils/format.utils';
 
 @Component({
   selector: 'app-tree-map-chart',
@@ -80,11 +81,12 @@ export class TreemapChartComponent implements AfterViewInit, OnDestroy {
           const parentName = path?.[1]?.name || '';
           const childName = params.name || '';
           const value = params.value ?? '';
+          const formattedValue = commaSeparatedValue(value);
 
           return `
-      <b>Segment:</b> ${parentName}<br/>
-      <b>Customer Name:</b> ${childName}<br/>
-      <b>Opportunity $:</b> ${value}`;
+    <b>Segment:</b> ${parentName}<br/>
+    <b>Customer Name:</b> ${childName}<br/>
+    <b>Opportunity $:</b> ${formattedValue}`;
         }
       },
       series: [
@@ -125,7 +127,7 @@ export class TreemapChartComponent implements AfterViewInit, OnDestroy {
           itemStyle: {
             borderColor: '#fff'
           },
-          left:0,
+          left: 0,
           top: 0,
           right: 0,
           bottom: 0

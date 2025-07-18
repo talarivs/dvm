@@ -95,6 +95,7 @@
           "apiUrl": "/api/v1/grouped-dropdown",
           "series": "data",
           "useQueryParams": true,
+          "useCommaStat": true,
           "triggerFilterEvent": true,
           "filterKey": ["application_id"],
           "filterListner": ["widget6","widget7"]
@@ -117,6 +118,7 @@
                   "bgColor": "rgb(220, 235, 255)",
                   "apiUrl": "/api/v1/grouped-dropdown/financial-summary",
                   "prefix": "$",
+                  "useFormatStat": true,
                    "filterListner": ["widget1","widget6","widget7"]
                 },
                 {
@@ -131,6 +133,7 @@
                   "description": "Current Sale ",
                   "apiUrl": "/api/v1/grouped-dropdown/financial-summary",
                   "prefix": "$",
+                  "useFormatStat": true,
                    "filterListner": ["widget1","widget6","widget7"]
                 },
                 {
@@ -144,6 +147,7 @@
                   "bgColor": "rgb(220, 235, 255)",
                   "description": "Current Sale ",
                   "apiUrl": "/api/v1/grouped-dropdown/financial-summary",
+                  "useFormatStat": true,
                   "filterListner": ["widget1","widget6","widget7"]
                 }
               ]
@@ -166,6 +170,8 @@
                   "orientation": "left",
                   "barColor": "#A8D5BA",
                   "useQueryParams": true,
+                  "useFormatStat": true,
+                  "useCommaStat": true,
                   "filterKey": "engine_model_1",
                   "filterListner": ["widget1","widget7"],
                   "triggerFilterEvent": true
@@ -182,6 +188,8 @@
                   "orientation": "right",
                   "barColor": "#D3D3D3",
                   "useQueryParams": true,
+                  "useFormatStat": true,
+                  "useCommaStat": true,
                   "filterKey": "engine_model_1",
                   "filterListner": ["widget1","widget6"],
                   "triggerFilterEvent": true
