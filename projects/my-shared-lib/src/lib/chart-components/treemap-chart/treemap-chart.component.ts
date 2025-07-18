@@ -15,27 +15,45 @@ import { commaSeparatedValue } from '../../utils/format.utils';
 })
 export class TreemapChartComponent implements AfterViewInit, OnDestroy {
   @Input() data!: any;
+  @Input() set widgetId(val: string) {
+    this._widgetId = val;
+  }
+  get widgetId(): string {
+    return this._widgetId || this.data?.widgetId;
+  }
 
+  private _widgetId!: string;
   private myChart!: echarts.ECharts;
   private filterSub!: Subscription;
+  private originalTreemapData: any;
+  private selectedCustomer: string | null = null;
 
   constructor(
     private configService: ConfigService,
     private globalFilterService: GlobalFilterService
-  ) {
-    this.filterSub = this.globalFilterService.filter$.subscribe((filters) => {
-      if (Object.keys(filters).length !== 0) {
-        this.loadAndRenderChart(filters);
-      }
-    });
-  }
+  ) {}
 
   ngAfterViewInit(): void {
     this.loadAndRenderChart();
+
+    this.filterSub = this.globalFilterService.filter$.subscribe((filters: any) => {
+      if (filters?.widgetId === this.widgetId) return;
+
+      const customer = filters?.requestParams?.['customer_name']?.[0];
+
+      if (customer) {
+        this.highlightNode(customer);
+      } else {
+        this.resetHighlight();
+      }
+
+      // Always re-fetch if filters changed
+      this.loadAndRenderChart(filters);
+    });
   }
 
   private loadAndRenderChart(filters?: any): void {
-    const chartDom = document.getElementById(this.data.widgetId);
+    const chartDom = document.getElementById(this.widgetId);
     if (!chartDom) return;
 
     if (!this.myChart) {
@@ -50,28 +68,25 @@ export class TreemapChartComponent implements AfterViewInit, OnDestroy {
     }).subscribe({
       next: (res) => {
         const treeData = this.resolvePath(res, this.data.series);
+        this.originalTreemapData = JSON.parse(JSON.stringify(treeData));
         this.renderChart(treeData);
       },
       error: () => {
-        this.myChart.showLoading(); // Optional: handle failure gracefully
+        this.myChart.hideLoading();
       }
     });
   }
 
   private renderChart(treeData: any): void {
-    if (treeData && treeData.length > 0) {
-      treeData.forEach((parent: any) => {
-        if (parent.children && parent.children.length > 0) {
-          let largestChild = parent.children[0];
-          for (let i = 1; i < parent.children.length; i++) {
-            if (parent.children[i].value > largestChild.value) {
-              largestChild = parent.children[i];
-            }
-          }
-          largestChild.upperLabel = parent.name;
-        }
-      });
-    }
+    // Add parent label logic
+    treeData.forEach((parent: any) => {
+      const maxChild = parent.children?.reduce((a: any, b: any) =>
+        a.value > b.value ? a : b, {}
+      );
+      if (maxChild) {
+        maxChild.upperLabel = parent.name;
+      }
+    });
 
     const option: echarts.EChartsOption = {
       tooltip: {
@@ -81,18 +96,16 @@ export class TreemapChartComponent implements AfterViewInit, OnDestroy {
           const parentName = path?.[1]?.name || '';
           const childName = params.name || '';
           const value = params.value ?? '';
-          const formattedValue = commaSeparatedValue(value);
-
           return `
-    <b>Segment:</b> ${parentName}<br/>
-    <b>Customer Name:</b> ${childName}<br/>
-    <b>Opportunity $:</b> ${formattedValue}`;
+            <b>Segment:</b> ${parentName}<br/>
+            <b>Customer Name:</b> ${childName}<br/>
+            <b>Opportunity $:</b> ${value}`;
         }
       },
       series: [
         {
           type: 'treemap',
-          data: treeData || [],
+          data: treeData,
           roam: false,
           nodeClick: false,
           breadcrumb: { show: false },
@@ -100,50 +113,82 @@ export class TreemapChartComponent implements AfterViewInit, OnDestroy {
             show: true,
             formatter: (params: any) => {
               const { upperLabel, name } = params.data;
-              if (upperLabel) {
-                return `{parent|${upperLabel}}\n{child|${name}}`;
-              }
+              if (upperLabel) return `{parent|${upperLabel}}\n{child|${name}}`;
               return `{child|${name}}`;
             },
             rich: {
-              parent: {
-                fontSize: 12,
-                fontWeight: 'bold',
-                align: 'left',
-                verticalAlign: 'top',
-                padding: [0, 0, 0, 5]
-              },
-              child: {
-                fontSize: 10,
-                align: 'left',
-                verticalAlign: 'bottom',
-                padding: [0, 0, 5, 5]
-              }
+              parent: { fontSize: 12, fontWeight: 'bold', padding: [0, 0, 0, 5] },
+              child: { fontSize: 10, padding: [0, 0, 5, 5] }
             }
           },
-          upperLabel: {
-            show: false
-          },
-          itemStyle: {
-            borderColor: '#fff'
-          },
-          left: 0,
-          top: 0,
-          right: 0,
-          bottom: 0
+          itemStyle: { borderColor: '#fff' }
         }
       ]
     };
 
     this.myChart.setOption(option);
     setTimeout(() => this.myChart.hideLoading(), 800);
+
+    if (this.data?.triggerFilterEvent) {
+      this.setupChartClickEvent();
+    }
+  }
+
+  private setupChartClickEvent(): void {
+    this.myChart.off('click');
+
+    this.myChart.on('click', (params: any) => {
+      const segment = params?.treePathInfo?.[1]?.name;
+      const customer = params?.name;
+
+      if (!segment || !customer) return;
+
+      // toggle logic if clicked again on same, reset
+      if (this.selectedCustomer === customer) {
+        this.resetHighlight();
+        this.globalFilterService.resetFilterSelection('application_id');
+        this.globalFilterService.resetFilterSelection('customer_name');
+        this.selectedCustomer = null;
+        return;
+      }
+
+      this.selectedCustomer = customer;
+      this.highlightNode(customer);
+
+      this.globalFilterService.updateFilterSelection('application_id', [segment], false, this.widgetId);
+      this.globalFilterService.updateFilterSelection('customer_name', [customer], false, this.widgetId);
+    });
+  }
+
+  private highlightNode(name: string): void {
+    const updated = JSON.parse(JSON.stringify(this.originalTreemapData));
+
+    updated.forEach((parent: any) => {
+      parent.children?.forEach((child: any) => {
+        child.itemStyle = { opacity: child.name === name ? 1 : 0.3 };
+      });
+    });
+
+    this.myChart.setOption({ series: [{ type: 'treemap', data: updated }] });
+  }
+
+  private resetHighlight(): void {
+    this.selectedCustomer = null;
+
+    const reset = JSON.parse(JSON.stringify(this.originalTreemapData));
+    reset.forEach((parent: any) => {
+      parent.children?.forEach((child: any) => {
+        child.itemStyle = { opacity: 1 };
+      });
+    });
+
+    this.myChart.setOption({ series: [{ type: 'treemap', data: reset }] });
   }
 
   private resolvePath(obj: any, path: string): any {
     try {
       return path.split('.').reduce((acc, part) => acc && acc[part], obj);
-    } catch (e) {
-      console.error('Failed to resolve path:', path);
+    } catch {
       return [];
     }
   }

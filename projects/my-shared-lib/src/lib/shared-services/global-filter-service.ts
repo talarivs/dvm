@@ -2,32 +2,67 @@ import { Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
+@Injectable({ providedIn: 'root' })
 export class GlobalFilterService {
   private filters: any = {
     queryParams: {},
-    requestParams: {}
+    requestParams: {},
   };
-  private filterSubject = new BehaviorSubject<{ [key: string]: any[] }>({});
+
+  private widgetId: string | null = null;
+  private filterSubject = new BehaviorSubject<any>({
+    ...this.filters,
+    widgetId: null,
+  });
+  private selectedFilters: { [key: string]: string | null } = {};
+
   filter$ = this.filterSubject.asObservable();
 
-  updateFilterSelection(key: string, values: any[], isQueryParam = false): void {
+  isSelected(key: string, value: string): boolean {
+    return this.selectedFilters[key] === value;
+  }
+  updateFilterSelection(
+    key: string,
+    values: any[],
+    isQueryParam = false,
+    widgetId?: string
+  ): void {
+    this.selectedFilters[key] = values?.[0] || null;
     if (isQueryParam) {
       this.filters.queryParams[key] = values;
     } else {
       this.filters.requestParams[key] = values;
     }
 
-    // Emits the updated full object
-    this.filterSubject.next(this.filters);
+    this.widgetId = widgetId || null;
+
+    this.filterSubject.next({
+      ...this.filters,
+      widgetId: this.widgetId,
+    });
+  }
+
+  resetFilterSelection(key: string, isQueryParam = false): void {
+    delete this.selectedFilters[key];
+    if (isQueryParam) {
+      delete this.filters.queryParams[key];
+    } else {
+      delete this.filters.requestParams[key];
+    }
+
+    this.filterSubject.next({
+      ...this.filters,
+      widgetId: this.widgetId,
+    });
   }
 
   getCurrentFilters(): any {
     return this.filters;
   }
   updateAllFilters(newFilters: any): void {
-  this.filters = newFilters;
-  this.filterSubject.next(this.filters);
-}
+    this.filters = newFilters;
+    this.filterSubject.next(this.filters);
+  }
 }

@@ -17,15 +17,29 @@ export class HorizontalBarChartComponent implements AfterViewInit, OnDestroy {
   @Input() data!: any;
   private myChart!: echarts.ECharts;
   private currentFilters: any = {};
+  private selectedCategory: string | null = null;
 
   constructor(
     private configService: ConfigService,
     private globalFilterService: GlobalFilterService
   ) {
+   
     this.globalFilterService.filter$.subscribe((filters) => {
-      if (Object.keys(filters).length !== 0) {
-        this.loadAndRenderChart(filters);
-      }
+  const triggerWidgetId = filters?.widgetId;
+  const listenerIds = this.data?.filterListner || [];
+
+  if (triggerWidgetId && !listenerIds.includes(triggerWidgetId)) return;
+
+  const filterKey = this.data?.filterKey || 'category';
+  const selected = filters?.requestParams?.[filterKey]?.[0] || null;
+  this.selectedCategory = selected;
+
+  this.loadAndRenderChart(filters);
+
+
+      // if (Object.keys(filters).length !== 0) {
+      //   this.loadAndRenderChart(filters);
+      // }
     });
   }
 
@@ -34,7 +48,8 @@ export class HorizontalBarChartComponent implements AfterViewInit, OnDestroy {
   }
 
   private loadAndRenderChart(filters?: any): void {
-    const chartDom = document.getElementById(this.data.widgetId);
+    this.currentFilters = filters;
+    const chartDom = document.getElementById(this.data?.widgetId);
     if (!chartDom) return;
 
     if (!this.myChart) {
@@ -110,47 +125,105 @@ export class HorizontalBarChartComponent implements AfterViewInit, OnDestroy {
       },
       series: [
         {
-          type: 'bar',
-          data: chartData?.value || [],
-          itemStyle: {
-            color: this.data.barColor || '#91CC75'
-          },
-          label: {
-            show: true,
-            position: (params: any) => {
-              return params.value < 30 ? 'right' : 'insideRight';
-            },
-            color: 'black',
-            formatter: (params: any) => {
-              const value = params.value;
-              if (value < 30) return '';
+  type: 'bar',
+  data: chartData?.category.map((cat, index) => {
+    const value = chartData?.value[index];
+    const isSelected = this.selectedCategory === null || this.selectedCategory === cat;
 
-              if (this.data?.useFormatStat) {
-                return formatStat(value, this.data?.prefix || '');
-              }
+    return {
+      value,
+      itemStyle: {
+        color: isSelected
+          ? this.data.barColor || '#91CC75'
+          : 'rgba(200, 200, 200, 0.3)' // faded
+      },
+      label: {
+        show: true,
+        position: value < 30 ? 'right' : 'insideRight',
+        color: 'black',
+        formatter: () => {
+          return value < 30 ? '' : formatStat(value);
+        }
+      }
+    };
+  }) || []
+},
+      
+  {
+    type: 'bar',
+    data: chartData?.category.map((cat, index) => {
+      const value = chartData?.value[index];
+      const isSelected = this.selectedCategory === null || this.selectedCategory === cat;
 
-              if (this.data?.useCommaStat) {
-                return commaSeparatedValue(value);
-              }
-
-              return value;
-            }
-
-          },
-          emphasis: {
-            label: {
-              show: true
-            }
+      return {
+        value,
+        itemStyle: {
+          color: isSelected
+            ? this.data.barColor || '#91CC75'
+            : 'rgba(200, 200, 200, 0.3)' // faded color for unselected bars
+        },
+        label: {
+          show: true,
+          position: value < 30 ? 'right' : 'insideRight',
+          color: 'black',
+          formatter: () => {
+            return value < 30 ? '' : formatStat(value);
           }
         }
-      ]
+      };
+    }) || [],
+    emphasis: {
+      label: {
+        show: true
+      }
+    }
+  }
+]
+
     };
 
 
 
     this.myChart.setOption(option);
     setTimeout(() => this.myChart.hideLoading(), 1000);
+
+    if (this.data?.triggerFilterEvent) {
+  this.setupChartClickEvent();
+}
   }
+
+
+private setupChartClickEvent(): void {
+  this.myChart.off('click');
+
+  this.myChart.on('click', (params: any) => {
+    const clickedCategory = params?.name;
+    const filterKey = this.data?.filterKey || 'category';
+    const widgetId = this.data?.widgetId;
+
+    if (!clickedCategory) return;
+
+    //  reset logic
+    if (this.globalFilterService.isSelected(filterKey, clickedCategory)) {
+      this.selectedCategory = null;
+      this.globalFilterService.resetFilterSelection(filterKey);
+    } else {
+      this.selectedCategory = clickedCategory;
+      this.globalFilterService.updateFilterSelection(
+        filterKey,
+        [clickedCategory],
+        false,
+        widgetId
+      );
+    }
+
+    this.loadAndRenderChart(this.currentFilters); // Reapply selection
+  });
+}
+
+
+
+
 
   private addResizeListener(): void {
     window.addEventListener('resize', this.handleResize);
