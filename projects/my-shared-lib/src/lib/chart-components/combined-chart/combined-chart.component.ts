@@ -107,8 +107,8 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
             data: data,
             large: true,
             z: 10,
-            symbolSize: (point: any) =>
-              this.normalizeBubbleSize(point[2] || 0, minSizeValue, maxSizeValue),
+            // symbolSize: (point: any) =>
+            //   this.normalizeBubbleSize(point[2], minSizeValue, maxSizeValue),
             itemStyle: {
               color: cfg.scatterColor || 'gray',
               opacity: 0.8,
@@ -211,7 +211,6 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
     maxSize = 20
   ): number {
     if (!value || maxValue === minValue) return (minSize + maxSize) / 2;
-
     const logMin = Math.log(minValue + 1);
     const logMax = Math.log(maxValue + 1);
     const logValue = Math.log(value + 1);
