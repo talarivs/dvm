@@ -77,7 +77,7 @@
           "type": "waterfall-stack",
           "title": "Proposed ESP",
           "class": "col-12 col-md-10 col-sm-12 col-lg-8",
-          "apiUrl": "assets/charts-config/waterfal-stack.json",
+          "apiUrl": "http://localhost:8085/off_highway/dashboard/totalBreakdown",
           "categories": [
             "PID",
             "ACO",

@@ -13,10 +13,10 @@ import { MatMenuModule } from '@angular/material/menu';
 import { Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { GlobalFilterService } from '../../shared-services/global-filter-service';
-
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 @Component({
   selector: 'lib-drill-down',
-  imports: [NgxDatatableModule, CommonModule, MatIconModule, MatMenuModule],
+  imports: [NgxDatatableModule, CommonModule, MatIconModule, MatMenuModule,MatProgressSpinnerModule],
   templateUrl: './drill-down.component.html',
   styleUrl: './drill-down.component.scss',
 })
@@ -29,7 +29,7 @@ export class DrillDownComponent implements AfterViewInit {
   private filterSub!: Subscription;
   @ViewChild('treeCell', { static: true }) treeCell!: TemplateRef<any>;
   selectedCell: any;
-
+  isLoading=true;
   constructor(
     private configService: ConfigService,
     private router: Router,
@@ -53,6 +53,7 @@ export class DrillDownComponent implements AfterViewInit {
         this.showTotalLevels = this.getShowTotalLevels();
         this.flattenTree(this.rawData);
         this.updateVisibleColumns();
+        this.isLoading=false;
       },
       error: () => {},
     });

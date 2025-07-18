@@ -74,13 +74,11 @@
   align-items: center;
   width: 100%;
   height: 300px;
-  @apply text-secondary-light;
 }
 
 ::ng-deep .ngx-datatable.material .empty-row::after {
   font-family: "Material Icons";
   font-size: 100px;
-  @apply text-secondary-light font-extrabold;
   content: "\e4f5";
 }
 
@@ -103,6 +101,9 @@
 ::ng-deep .datatable-row-odd {
   background-color: #f0f0f0;
 } 
+::ng-deep .datatable-row-even {
+  background-color: #ffff;
+} 
 ::ng-deep .ngx-datatable.material .datatable-body-cell {
   white-space: normal !important;
   word-wrap: break-all;
@@ -111,4 +112,21 @@
 ::ng-deep  .ngx-datatable.material .datatable-body {
   height:66vh !important;
   overflow-y: scroll;
+}
+
+.table-wrapper {
+  position: relative;
+}
+
+.table-spinner-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
 }

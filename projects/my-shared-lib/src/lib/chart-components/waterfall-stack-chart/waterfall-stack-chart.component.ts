@@ -92,8 +92,8 @@ export class WaterfallStackChartComponent {
 
     const finalPriceInc = categories.map((cat: string) =>
       cat === 'Final Prices'
-        ? apiResponse.base['Final Prices']['Proposed Price'] -
-        apiResponse.base['Final Prices']['Current Price']
+        ? Math.abs(apiResponse.base['Final Prices']['Proposed Price'] -
+        apiResponse.base['Final Prices']['Current Price'])
         : 0
     );
 
@@ -103,11 +103,10 @@ export class WaterfallStackChartComponent {
     );
     const dbuCostInc = categories.map((cat: string) =>
       cat === 'DBU Cost'
-        ? support[categories.indexOf('DBU Cost') + 1] -
-        apiResponse.base['DBU Cost']
+        ?Math.abs(support[categories.indexOf('DBU Cost') + 1] -
+        apiResponse.base['DBU Cost'])
         : 0
     );
-
     const priceChangeLabel = `Price Change\n${(
       apiResponse.priceChange * 100
     ).toFixed(1)}%`;
@@ -162,6 +161,7 @@ const chartOption = {
         formatter: (params: any) =>
           params.value !== 0 ? params.value.toFixed(2) : '',
       },
+      //barWidth: '30%',
     },
     {
       name: 'DBU Cost Base',
@@ -177,6 +177,7 @@ const chartOption = {
         formatter: (params: { value: number }) =>
           params.value !== 0 ? params.value.toFixed(0) : '',
       },
+      //barWidth: '30%',
     },
     {
       name: 'DBU Cost Increase',
@@ -190,6 +191,7 @@ const chartOption = {
         formatter: (params: { value: number }) =>
           params.value !== 0 ? params.value.toFixed(0) : '',
       },
+      // //barWidth: '30%',
     },
     {
       name: 'Final Price Base',
@@ -205,6 +207,7 @@ const chartOption = {
         formatter: (params: { value: number }) =>
           params.value !== 0 ? params.value.toFixed(0) : '',
       },
+      //barWidth: '30%',
     },
     {
       name: 'Final Price Increase',
@@ -218,6 +221,7 @@ const chartOption = {
         formatter: (params: { value: number }) =>
           params.value !== 0 ? params.value.toFixed(0) : '',
       },
+      // //barWidth: '30%',
     },
     {
       name: 'Support',
@@ -225,6 +229,7 @@ const chartOption = {
       stack: 'stack',
       data: dataModel.support,
       itemStyle: { color: 'transparent' },
+      //barWidth: '30%',
     },
     {
       name: 'Change',
@@ -249,6 +254,7 @@ const chartOption = {
             ? `-${params.value.toFixed(0)}`
             : `${params.value.toFixed(0)}`,
       },
+      // //barWidth: '30%',
     },
   ],
   graphic: {
