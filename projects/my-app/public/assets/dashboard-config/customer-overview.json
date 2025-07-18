@@ -1,6 +1,6 @@
 {
   "filters": {
-    "apiUrl": "https://dev-off-highway.alpha.simadvisory.com/off_highway/dashboard/dropdown",
+    "apiUrl": "http://localhost:8085/off_highway/dashboard/dropdown",
     "content": [
       {
         "name": "Region",

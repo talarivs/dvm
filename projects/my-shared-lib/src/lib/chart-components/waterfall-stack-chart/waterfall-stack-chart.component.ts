@@ -187,7 +187,7 @@ const chartOption = {
       itemStyle: { color: '#2196F3' }, // blue
       label: {
         show: true,
-        position: 'top',
+        position: 'center',
         formatter: (params: { value: number }) =>
           params.value !== 0 ? params.value.toFixed(0) : '',
       },
@@ -217,12 +217,51 @@ const chartOption = {
       itemStyle: { color: '#2196F3' }, // blue
       label: {
         show: true,
-        position: 'top',
+        position: 'center',
         formatter: (params: { value: number }) =>
           params.value !== 0 ? params.value.toFixed(0) : '',
       },
       // //barWidth: '30%',
     },
+    {
+  name: 'DBU Total',
+  type: 'bar',
+  stack: null, // not part of stack
+  data: dataModel.dbuCostBase.map((base: number, i: number) => {
+    const inc = dataModel.dbuCostInc[i] || 0;
+    return base + inc;
+  }),
+  itemStyle: { color: 'transparent' }, // transparent bars
+  emphasis: { disabled: true }, // don't highlight
+  label: {
+    show: true,
+    position: 'top',
+    fontWeight: 'bold',
+    formatter: (params: { value: number }) =>
+      params.value !== 0 ? params.value.toFixed(0) : '',
+  },
+  z: 10 // ensure it renders above others
+},
+{
+  name: 'Final Price Total',
+  type: 'bar',
+  stack: null,
+  data: dataModel.finalPriceBase.map((base: number, i: number) => {
+    const inc = dataModel.finalPriceInc[i] || 0;
+    return base + inc;
+  }),
+  itemStyle: { color: 'transparent' },
+  emphasis: { disabled: true },
+  label: {
+    show: true,
+    position: 'top',
+    fontWeight: 'bold',
+    formatter: (params: { value: number }) =>
+      params.value !== 0 ? params.value.toFixed(0) : '',
+  },
+  z: 10
+},
+
     {
       name: 'Support',
       type: 'bar',
