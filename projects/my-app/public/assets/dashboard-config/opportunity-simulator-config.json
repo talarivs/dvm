@@ -2,7 +2,7 @@
   
   "dashboard-name": "Opportunity Simulator",
   "filters": {
-    "apiUrl": "http://localhost:8085/off_highway/dashboard/dropdown",
+    "apiUrl": "/off_highway/dashboard/dropdown",
     "content": [
       {
         "name": "Region",
@@ -135,8 +135,9 @@
                   "class": "col-4 col-md-6 col-sm-12 col-lg-6",
                   "bgColor": "rgb(220, 235, 255)",
 
-                  "apiUrl": "http://localhost:8085/off_highway/dashboard/salesOpportunity",
-                  "prefix": "$"
+                  "apiUrl": "/off_highway/dashboard/salesOpportunity",
+                  "prefix": "$",
+                  "useFormatStat": true
 
                 },
                 {
@@ -152,8 +153,9 @@
                   "bgColor": "rgb(220, 235, 255)",
                   "description": "Current Sale ",
 
-                  "apiUrl": "http://localhost:8085/off_highway/dashboard/salesOpportunity",
-                  "prefix": "$"
+                  "apiUrl": "/off_highway/dashboard/salesOpportunity",
+                  "prefix": "$",
+                  "useFormatStat": true
 
                 }
               ]
@@ -164,33 +166,30 @@
                 {
                   "widgetId": "widget1",
                   "type": "number-stats",
-
                   "parentKey": "salesOpportunity",
-
                   "value": "data",
                   "title": "Opportunity \n($)",
                   "class": "col-4 col-md-6 col-sm-12 col-lg-6",
                   "bgColor": "rgb(220, 235, 255)",
-
-                  "apiUrl": "http://localhost:8085/off_highway/dashboard/salesOpportunity",
+                  "apiUrl": "/off_highway/dashboard/salesOpportunity",
                   "prefix": "$",
-                  "key": "opportunity"
+                  "key": "opportunity",
+                  "useFormatStat": true
 
                 },
                 {
                   "widgetId": "widget2",
                   "type": "number-stats",
-
                   "key": "opportunity%",
                   "parentKey": "salesOpportunity",
-
                   "value": "data",
                   "title": "Opportunity \n (%)",
                   "class": "col-4 col-md-6 col-sm-12 col-lg-6",
                   "bgColor": "rgb(220, 235, 255)",
 
-                  "apiUrl": "http://localhost:8085/off_highway/dashboard/salesOpportunity",
-                  "filterListner": ["widget5"]
+                  "apiUrl": "/off_highway/dashboard/salesOpportunity",
+                  "filterListner": ["widget5"],
+                  "useFormatStat": true
                 }
               ]
             }
@@ -202,7 +201,7 @@
           "title": "Total opportunity Yearly Sales and Percentage change",
           "class": "col-12 col-md-8 col-lg-8",
 
-          "apiUrl": "http://localhost:8085/off_highway/dashboard/totalOpportunity",
+          "apiUrl": "/off_highway/dashboard/totalOpportunity",
           "dataKey": "totalOpportunity",
           "xAxis": "years",
           "barSeries": "priceList",

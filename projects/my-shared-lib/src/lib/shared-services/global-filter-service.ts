@@ -26,4 +26,8 @@ export class GlobalFilterService {
   getCurrentFilters(): any {
     return this.filters;
   }
+  updateAllFilters(newFilters: any): void {
+  this.filters = newFilters;
+  this.filterSubject.next(this.filters);
+}
 }

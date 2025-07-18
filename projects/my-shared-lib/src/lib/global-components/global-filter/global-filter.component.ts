@@ -15,6 +15,7 @@ import { GlobalDropdownComponent } from '../global-dropdown/global-dropdown.comp
 import { MatSliderComponent } from '../mat-slider/mat-slider.component';
 import { elementAt, startWith } from 'rxjs';
 import { MatIcon } from '@angular/material/icon';
+import { GlobalFilterService } from '../../shared-services/global-filter-service';
 
 @Component({
   selector: 'app-global-filter',
@@ -37,7 +38,7 @@ export class GlobalFilterComponent {
   options: any = {};
   filterForm: FormGroup = new FormGroup({});
 
-  constructor(private http: HttpClient, private configService: ConfigService) { }
+  constructor(private http: HttpClient, private configService: ConfigService, private globalFilterService: GlobalFilterService) {}
 
   ngOnInit(): void {
     const { apiUrl } = this.config;
@@ -58,18 +59,20 @@ export class GlobalFilterComponent {
           },
         };
 
-       this.configService.getDropdownOptions(apiUrl, payload).subscribe((res) => {
-          this.filters = this.filters.map((filter: any) => {
-            if (res.hasOwnProperty(filter.key)) {
-              return {
-                ...filter,
-                optionsList: res[filter.key],
-              };
-            }
-            return filter;
+        this.configService
+          .getDropdownOptions(apiUrl, payload)
+          .subscribe((res) => {
+            this.filters = this.filters.map((filter: any) => {
+              if (res.hasOwnProperty(filter.key)) {
+                return {
+                  ...filter,
+                  optionsList: res[filter.key],
+                };
+              }
+              return filter;
+            });
+            this.options = res;
           });
-          this.options = res;
-        });
       });
   }
 
@@ -84,17 +87,23 @@ export class GlobalFilterComponent {
       {
         attributeName: 'latest_shop_order_flag',
         operator: '=',
-        attributeValues: [0],
+        attributeValues: [true],
         logicalOperator: 'AND',
       },
     ];
 
     this.config.content.forEach((elm: any) => {
-      if (!!this.filterForm.value[elm.key] && !elm.isQueryParam && !!this.filterForm.value) {
+      if (
+        !!this.filterForm.value[elm.key] &&
+        !elm.isQueryParam &&
+        !!this.filterForm.value
+      ) {
         where.push({
           attributeName: elm.key,
           operator: '=',
-          attributeValues: Array.isArray(this.filterForm.value[elm.key]) ? this.filterForm.value[elm.key] : [this.filterForm.value[elm.key]],
+          attributeValues: Array.isArray(this.filterForm.value[elm.key])
+            ? this.filterForm.value[elm.key]
+            : [this.filterForm.value[elm.key]],
           logicalOperator: 'AND',
         });
       }
@@ -104,7 +113,15 @@ export class GlobalFilterComponent {
   }
 
   resetButton() {
-   this.filterForm.reset();
-  }
+    this.filterForm.reset();
 
+    // Reset GlobalFilterService state
+    const defaultFilters = {
+      queryParams: {},
+      requestParams: {},
+    };
+
+    // Notify subscribers (like charts and stat cards) of the reset
+    this.globalFilterService.updateAllFilters(defaultFilters);
+  }
 }

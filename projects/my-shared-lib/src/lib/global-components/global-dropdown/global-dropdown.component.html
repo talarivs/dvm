@@ -11,7 +11,7 @@
       </ngx-mat-select-search>
     </mat-option>
 
-    <mat-option *ngFor="let option of filteredOptions" [value]="option">
+    <mat-option *ngFor="let option of filteredOptions" [value]="option" [matTooltip]="option" matTooltipPosition="right">
       {{ option }}
     </mat-option>
   </mat-select>

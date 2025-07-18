@@ -1,6 +1,6 @@
 {
   "filters": {
-    "apiUrl": "http://localhost:8085/off_highway/dashboard/dropdown",
+    "apiUrl": "/off_highway/dashboard/dropdown",
     "content": [
       {
         "name": "Region",
@@ -99,7 +99,8 @@
         "key": "starting_year_for_price_change",
         "options": "data",
         "type": "dropdown",
-        "isQueryParam": true
+        "isQueryParam": true,
+        "method": "get"
       },
 
       {
@@ -112,7 +113,8 @@
         "rangeStart": "rangeStart",
         "rangeEnd": "rangeEnd",
         "type": "slider-range",
-        "isQueryParam": true
+        "isQueryParam": true,
+        "method": "get"
       }
     ]
   },
