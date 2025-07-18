@@ -38,7 +38,7 @@ export class MatSliderComponent implements OnInit {
       return;
     }
 
-    this.configService.getConfig(this.data?.apiUrl).subscribe({
+    this.configService.getConfig(this.data?.apiUrl, null, this.data?.method).subscribe({
       next: (res) => {
         this.min = res?.data?.min;
         this.max = res?.data?.max;
