@@ -90,10 +90,21 @@ export class HorizontalBarChartComponent implements AfterViewInit, OnDestroy {
     const extendLeft = this.data.orientation === 'left';
 
     const option = {
-      tooltip: { trigger: 'axis' },
+      tooltip: {
+        trigger: 'axis',
+        axisPointer: {
+          type: 'shadow'
+        },
+        formatter: (params: any) => {
+          const data = params[0]; // since only one series
+          const category = data?.name || '';
+          const value = this.formatStat(data?.value);
+          return `Engine Model:<strong>${category}</strong><br/>${value}`;
+        }
+      },
       grid: {
-        left: '20px',   // enough space for long y-axis labels
-        right: '20px',  // space to avoid label clipping on bar
+        left: '20px',
+        right: '20px',
         top: '10px',
         bottom: '10px',
         containLabel: true
@@ -102,15 +113,18 @@ export class HorizontalBarChartComponent implements AfterViewInit, OnDestroy {
         type: 'value',
         inverse: extendLeft,
         axisLabel: {
-          formatter: (value: any) => this.formatStat(value)
+          show: false 
+        },
+        splitLine: {
+          show: false
         }
       },
-
       yAxis: {
         type: 'category',
         data: chartData?.category || [],
         axisLabel: {
-          formatter: (value: string) => value.length > 10 ? value.slice(0, 10) + '…' : value
+          formatter: (value: string) =>
+            value.length > 10 ? value.slice(0, 10) + '…' : value
         }
       },
       series: [
@@ -130,7 +144,6 @@ export class HorizontalBarChartComponent implements AfterViewInit, OnDestroy {
               const value = params.value;
               return value < 30 ? '' : this.formatStat(value);
             }
-
           },
           emphasis: {
             label: {
@@ -139,8 +152,8 @@ export class HorizontalBarChartComponent implements AfterViewInit, OnDestroy {
           }
         }
       ]
-
     };
+
 
 
     this.myChart.setOption(option);

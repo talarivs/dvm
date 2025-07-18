@@ -1,4 +1,5 @@
 {
+  "dashboard-name": "Opportunity Overview",
   "filters": {
     "apiUrl": "http://localhost:8085/off_highway/dashboard/dropdown",
     "content": [

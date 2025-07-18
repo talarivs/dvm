@@ -124,7 +124,11 @@ export class TreemapChartComponent implements AfterViewInit, OnDestroy {
           },
           itemStyle: {
             borderColor: '#fff'
-          }
+          },
+          left:0,
+          top: 0,
+          right: 0,
+          bottom: 0
         }
       ]
     };
