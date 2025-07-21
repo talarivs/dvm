@@ -173,7 +173,7 @@ export class DrillDownComponent implements AfterViewInit {
         rowIndex,
         columnProp,
       };
-
+      console.log(this.selectedCell)
       console.log('Selected cell value:', cellValue);
     }
   }

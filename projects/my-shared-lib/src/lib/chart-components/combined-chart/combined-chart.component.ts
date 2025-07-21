@@ -61,46 +61,47 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
         const seriesData = Array.isArray(rawSeries)
           ? rawSeries
           : rawSeries?.value ?? [];
-        uniqueBubbles = [...new Set(seriesData.map((item: any) => item[cfg.bubbleColor]))];
+        uniqueBubbles = [
+          ...new Set(seriesData.map((item: any) => item[cfg.bubbleColor])),
+        ];
         scatterSizes.push(...seriesData.map((d: any) => d.value?.[2] || 0));
       }
     });
 
     const colors = [
-      '#D62728', 
-      '#1F77B4', 
-      '#FF7F0E', 
-      '#2CA02C', 
-      '#9467BD', 
-      '#8C564B', 
-      '#E377C2', 
-      '#7F7F7F', 
-      '#BCBD22', 
-      '#17BECF', 
+      '#D62728',
+      '#1F77B4',
+      '#FF7F0E',
+      '#2CA02C',
+      '#9467BD',
+      '#8C564B',
+      '#E377C2',
+      '#7F7F7F',
+      '#BCBD22',
+      '#17BECF',
 
       '#00429D',
-      '#73A2C6', 
-      '#FDB863', 
-      '#E66101', 
-      '#5E3C99', 
-      '#A6CEE3', 
+      '#73A2C6',
+      '#FDB863',
+      '#E66101',
+      '#5E3C99',
+      '#A6CEE3',
       '#B2DF8A',
-      '#FB9A99', 
+      '#FB9A99',
       '#FDBF6F',
-      '#CAB2D6', 
+      '#CAB2D6',
 
       '#1B9E77',
       '#D95F02',
-      '#7570B3', 
+      '#7570B3',
       '#E7298A',
-      '#66A61E', 
+      '#66A61E',
       '#E6AB02',
       '#A6761D',
-      '#666666', 
-      '#B15928', 
-      '#386CB0'  
+      '#666666',
+      '#B15928',
+      '#386CB0',
     ];
-
 
     const appIdColorMap: any = {};
     uniqueBubbles.forEach((colorKey: any, idx: any) => {
@@ -167,6 +168,17 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
       title: {
         text: 'Comparison View',
         left: 'center',
+        textStyle: {
+          fontSize: 14,
+          fontWeight: 'bold'
+        }
+      },
+      grid: {
+        top: 10,
+        bottom: 10,
+        left: 5,
+        right: 10,
+        containLabel: true,
       },
       // legend: {
       //   show: true,
@@ -219,15 +231,31 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
         type: 'value',
         name: this.data.xAxisLabel,
         nameLocation: 'center',
-        nameGap: 30,
+        nameGap: 20,
         min: 50,
+        axisLabel: {
+          fontSize: 10,
+        },
+        nameTextStyle: {
+          fontSize: 10,
+          fontWeight: 'bold'
+        }
       },
       yAxis: {
         type: 'value',
         name: this.data.yAxisLabel,
-        nameGap: 50,
+        nameGap: 20,
         nameLocation: 'center',
         min: 50,
+        axisLabel: {
+          fontSize: 10
+
+        },
+        nameTextStyle: {
+          fontSize: 10,
+          fontWeight: 'bold'
+
+        }
       },
       series: series,
       dataZoom: [

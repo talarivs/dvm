@@ -29,12 +29,14 @@ export const routes: Routes = [
   {
     path: 'customer-overview',
     component: DashboardComponent,
-    data: { configFile: 'customer-overview.json' }
+    data: { configFile: 'customer-overview.json' },
+    canActivate: [AuthGuard],
   },
     {
     path: 'cspec-bridge',
     component: DashboardComponent,
-    data: { configFile: 'cspec-bridge.json' }
+    data: { configFile: 'cspec-bridge.json' },
+    canActivate: [AuthGuard],
     },
     {
     path: '**',
