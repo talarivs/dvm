@@ -200,7 +200,7 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
           font-family: Arial; font-size: 13px;
           background: white; border-radius: 8px;
         ">
-          <div id="tooltip-chart" style="width: 100%; height: 180px;"></div>
+          <div id="tooltip-chart" style="width: 100%; height: 350px;"></div>
 
           <div style="font-size: 16px; font-weight: bold">${params.data.appId || '-'
             }</div>
@@ -331,7 +331,6 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
           name: '% Change',
           position: 'right',
           min: 0,
-          max: 1.5,
           axisLabel: {
             formatter: '{value} %',
           },

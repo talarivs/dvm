@@ -1,7 +1,7 @@
 {
   "dashboard-name": "Customer Overview",
   "filters": {
-    "apiUrl": "/off_highway/dashboard/drop-down/overview",
+    "apiUrl": "https://dev-off-highway.alpha.simadvisory.com/off_highway/dashboard/drop-down/overview",
     "content": [
       {
         "name": "Region",
@@ -167,7 +167,7 @@
               "width": 50
             },
             {
-              "name": "Price Range",
+              "name": "Price Change",
               "expandabile": false,
               "prop": "priceChange",
               "width": 50
