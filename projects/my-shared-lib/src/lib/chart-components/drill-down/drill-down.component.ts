@@ -16,7 +16,13 @@ import { GlobalFilterService } from '../../shared-services/global-filter-service
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 @Component({
   selector: 'lib-drill-down',
-  imports: [NgxDatatableModule, CommonModule, MatIconModule, MatMenuModule,MatProgressSpinnerModule],
+  imports: [
+    NgxDatatableModule,
+    CommonModule,
+    MatIconModule,
+    MatMenuModule,
+    MatProgressSpinnerModule,
+  ],
   templateUrl: './drill-down.component.html',
   styleUrl: './drill-down.component.scss',
 })
@@ -29,9 +35,9 @@ export class DrillDownComponent implements AfterViewInit {
   private filterSub!: Subscription;
   @ViewChild('treeCell', { static: true }) treeCell!: TemplateRef<any>;
   selectedCell: any;
-  isLoading=true;
-  customerName='';
-  customerSpec='';
+  isLoading = true;
+  customerName = '';
+  customerSpec = '';
   constructor(
     private configService: ConfigService,
     private router: Router,
@@ -55,7 +61,7 @@ export class DrillDownComponent implements AfterViewInit {
         this.showTotalLevels = this.getShowTotalLevels();
         this.flattenTree(this.rawData);
         this.updateVisibleColumns();
-        this.isLoading=false;
+        this.isLoading = false;
       },
       error: () => {},
     });
@@ -125,7 +131,7 @@ export class DrillDownComponent implements AfterViewInit {
           return {
             name: header.name,
             prop: header.prop,
-            width: header.width || undefined
+            width: header.width || undefined,
           };
         }
       })
@@ -168,20 +174,30 @@ export class DrillDownComponent implements AfterViewInit {
   onCellActivate(event: any) {
     if (event.type === 'click') {
       const columnProp = event.column.prop || this.toProp(event.column.name);
-      const cellValue=event.row['name'];
-    if(columnProp=='customerName')
-     {
-      this.customerName=cellValue;
-     }
-     else if(columnProp=='customerSpec')
-     {
-      this.customerSpec=cellValue;
-     }
+      const cellValue = event.row['name'];
+      if (columnProp == 'customerName') {
+        this.customerName = cellValue;
+      } else if (columnProp == 'customerSpec') {
+        this.customerSpec = cellValue;
+      }
     }
   }
-  navigateTo(page: string, row: any): void {
-    this.router.navigate([`/${page}`], {
-      queryParams: { customerName: this.customerName,customerSpec:this.customerSpec}, 
-    });
+
+  // navigateTo(page: string, row: any): void {
+  //   this.router.navigate([`/${page}`], {
+  //     queryParams: { customerName: this.customerName,customerSpec:this.customerSpec},
+  //   });
+  // }
+
+  navigateTo(path: string, row: any): void {
+    const queryParams: any = {};
+
+    if (row?.name) queryParams.customerSpec = row.name;
+
+    const queryString = new URLSearchParams(queryParams).toString();
+    const fullUrl = `${location.origin}/${path}?${queryString}`;
+
+    console.log('Navigating to:', fullUrl);
+    window.open(fullUrl, '_blank');
   }
 }
