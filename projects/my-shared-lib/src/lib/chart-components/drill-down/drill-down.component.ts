@@ -208,12 +208,16 @@ export class DrillDownComponent implements AfterViewInit {
       }
     }
   }
-  navigateTo(page: string, row: any): void {
-    this.router.navigate([`/${page}`], {
-      queryParams: {
-        customerName: this.customerName,
-        customerSpec: this.customerSpec,
-      },
-    });
+ 
+  navigateTo(path: string, row: any): void {
+    const queryParams: any = {};
+
+    if (row?.name) queryParams.customerSpec = row.name;
+
+    const queryString = new URLSearchParams(queryParams).toString();
+    const fullUrl = `${location.origin}/${path}?${queryString}`;
+
+    console.log('Navigating to:', fullUrl);
+    window.open(fullUrl, '_blank');
   }
 }

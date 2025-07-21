@@ -51,16 +51,36 @@ export class GlobalFilterComponent {
       this.filterForm.addControl(item?.key, new FormControl(null));
     });
 
-      const queryParams = this.route.snapshot.queryParams;
-      Object.keys(queryParams).forEach((key) => {
-        if (this.filterForm.contains(key)) {
-          
-          const value = queryParams[key].includes(',')
-            ? queryParams[key].split(',')
-            : [queryParams[key]];
-          this.filterForm.get(key)?.patchValue(value);
-        }
-      });
+       const queryParams = this.route.snapshot.queryParams;
+
+       const paramKeyToFormKeyMap: { [key: string]: string } = {
+         customerSpec: 'customer_spec',
+       };
+
+       Object.keys(queryParams).forEach((paramKey) => {
+         const formKey = paramKeyToFormKeyMap[paramKey];
+         const rawValue = queryParams[paramKey];
+
+         if (formKey && this.filterForm.contains(formKey)) {
+           const isMultiSelect = this.config.content.find(
+             (f: any) => f.key === formKey
+           )?.isMultiSelect;
+
+           const valueArray = Array.isArray(rawValue)
+             ? rawValue
+             : typeof rawValue === 'string' && rawValue.includes(',')
+             ? rawValue.split(',').map(decodeURIComponent)
+             : isMultiSelect
+             ? [rawValue]
+             : rawValue;
+
+           const patchValue = valueArray;
+           this.filterForm.get(formKey)?.patchValue(patchValue);
+         }
+       });
+
+
+
 
     this.filterForm.valueChanges
       .pipe(startWith(this.filterForm.value))
