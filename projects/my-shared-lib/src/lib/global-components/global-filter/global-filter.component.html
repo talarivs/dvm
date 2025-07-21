@@ -16,6 +16,10 @@
                 <app-mat-slider [data]="item">                     
                 </app-mat-slider>
             } 
+             @case ('button') {
+                <app-button [data]="item">                     
+                </app-button>
+            } 
             @default {} 
           }
       </div>

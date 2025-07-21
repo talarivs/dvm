@@ -17,6 +17,7 @@ import { elementAt, startWith } from 'rxjs';
 import { MatIcon } from '@angular/material/icon';
 import { GlobalFilterService } from '../../shared-services/global-filter-service';
 import { ActivatedRoute } from '@angular/router';
+import { ButtonComponent } from "../button/button.component";
 
 @Component({
   selector: 'app-global-filter',
@@ -29,7 +30,8 @@ import { ActivatedRoute } from '@angular/router';
     GlobalDropdownComponent,
     MatSliderComponent,
     MatIcon,
-  ],
+    ButtonComponent
+],
   templateUrl: './global-filter.component.html',
   styleUrl: './global-filter.component.scss',
 })

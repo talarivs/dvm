@@ -39,19 +39,26 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
     }
 
     this.myChart.showLoading();
-
-    this.configService.getConfig(this.data?.apiUrl, filters).subscribe({
-      next: (res) => {
-        this.renderChart(res?.data);
-        this.addResizeListener();
-      },
-      error: () => {
-        this.myChart.showLoading();
-      },
-    });
+    this.configService
+      .getConfig(this.data.apiUrl, {
+        ...filters,
+        useQueryParams: this.data?.useQueryParams || false,
+      })
+      .subscribe({
+        next: (res) => {
+          this.renderChart(
+            res?.data ?? '',
+            filters?.queryParams?.button?.[0] ?? ''
+          );
+          this.addResizeListener();
+        },
+        error: () => {
+          this.myChart.showLoading();
+        },
+      });
   }
 
-  private renderChart(chartData?: any): void {
+  private renderChart(chartData?: any, view = ''): void {
     let config: any;
     let scatterSizes: number[] = [];
     let uniqueBubbles: any;
@@ -164,12 +171,12 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
 
     const option = {
       title: {
-        text: 'Comparison View',
+        text: view,
         left: 'center',
         textStyle: {
           fontSize: 14,
-          fontWeight: 'bold'
-        }
+          fontWeight: 'bold',
+        },
       },
       grid: {
         top: 10,
@@ -202,13 +209,15 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
         ">
           <div id="tooltip-chart" style="width: 100%; height: 350px;"></div>
 
-          <div style="font-size: 16px; font-weight: bold">${params.data.appId || '-'
-            }</div>
+          <div style="font-size: 16px; font-weight: bold">${
+            params.data.appId || '-'
+          }</div>
           <div style="font-size: 12px; color: #666; margin-bottom: 10px;">Application ID</div>
 
           <div style="display: flex; justify-content: space-between; font-weight: bold; font-size: 16px;">
             <div>${params.data.displacement || '-'}</div>
-            <div style="text-align: center;">${params.data.certification || '-'
+            <div style="text-align: center;">${
+              params.data.certification || '-'
             }</div>
             <div>${params.data.volumes || '-'}</div>
             <div>${params.data.impact || '-'}</div>
@@ -236,8 +245,8 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
         },
         nameTextStyle: {
           fontSize: 10,
-          fontWeight: 'bold'
-        }
+          fontWeight: 'bold',
+        },
       },
       yAxis: {
         type: 'value',
@@ -246,14 +255,12 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
         nameLocation: 'center',
         min: 50,
         axisLabel: {
-          fontSize: 10
-
+          fontSize: 10,
         },
         nameTextStyle: {
           fontSize: 10,
-          fontWeight: 'bold'
-
-        }
+          fontWeight: 'bold',
+        },
       },
       series: series,
       dataZoom: [
