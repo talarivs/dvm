@@ -96,10 +96,11 @@ export class TreemapChartComponent implements AfterViewInit, OnDestroy {
           const parentName = path?.[1]?.name || '';
           const childName = params.name || '';
           const value = params.value ?? '';
+          const formattedValue = commaSeparatedValue(value);
           return `
             <b>Segment:</b> ${parentName}<br/>
             <b>Customer Name:</b> ${childName}<br/>
-            <b>Opportunity $:</b> ${value}`;
+            <b>Opportunity $:</b> ${formattedValue}`;
         }
       },
       series: [
@@ -121,7 +122,11 @@ export class TreemapChartComponent implements AfterViewInit, OnDestroy {
               child: { fontSize: 10, padding: [0, 0, 5, 5] }
             }
           },
-          itemStyle: { borderColor: '#fff' }
+          itemStyle: { borderColor: '#fff' },
+          left: 0,
+          top: 0,
+          right: 0,
+          bottom: 0
         }
       ]
     };

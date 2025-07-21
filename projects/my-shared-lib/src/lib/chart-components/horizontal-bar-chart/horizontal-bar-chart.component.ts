@@ -23,18 +23,18 @@ export class HorizontalBarChartComponent implements AfterViewInit, OnDestroy {
     private configService: ConfigService,
     private globalFilterService: GlobalFilterService
   ) {
-   
+
     this.globalFilterService.filter$.subscribe((filters) => {
-  const triggerWidgetId = filters?.widgetId;
-  const listenerIds = this.data?.filterListner || [];
+      const triggerWidgetId = filters?.widgetId;
+      const listenerIds = this.data?.filterListner || [];
 
-  if (triggerWidgetId && !listenerIds.includes(triggerWidgetId)) return;
+      if (triggerWidgetId && !listenerIds.includes(triggerWidgetId)) return;
 
-  const filterKey = this.data?.filterKey || 'category';
-  const selected = filters?.requestParams?.[filterKey]?.[0] || null;
-  this.selectedCategory = selected;
+      const filterKey = this.data?.filterKey || 'category';
+      const selected = filters?.requestParams?.[filterKey]?.[0] || null;
+      this.selectedCategory = selected;
 
-  this.loadAndRenderChart(filters);
+      this.loadAndRenderChart(filters);
 
 
       // if (Object.keys(filters).length !== 0) {
@@ -94,7 +94,7 @@ export class HorizontalBarChartComponent implements AfterViewInit, OnDestroy {
             ? commaSeparatedValue(value)
             : value;
 
-          return `Engine Model:<strong>${category}<br/>opportunity: </strong>${formattedValue}`;
+          return `Engine Model: ${category}<br/>Opportunity: ${formattedValue}`;
         }
 
       },
@@ -125,60 +125,40 @@ export class HorizontalBarChartComponent implements AfterViewInit, OnDestroy {
       },
       series: [
         {
-  type: 'bar',
-  data: chartData?.category.map((cat, index) => {
-    const value = chartData?.value[index];
-    const isSelected = this.selectedCategory === null || this.selectedCategory === cat;
+          type: 'bar',
+          data: chartData?.category.map((cat, index) => {
+            const value = chartData?.value[index];
+            const isSelected = this.selectedCategory === null || this.selectedCategory === cat;
+            const maxVal = Math.max(...chartData?.value || []);
 
-    return {
-      value,
-      itemStyle: {
-        color: isSelected
-          ? this.data.barColor || '#91CC75'
-          : 'rgba(200, 200, 200, 0.3)' // faded
-      },
-      label: {
-        show: true,
-        position: value < 30 ? 'right' : 'insideRight',
-        color: 'black',
-        formatter: () => {
-          return value < 30 ? '' : formatStat(value);
-        }
-      }
-    };
-  }) || []
-},
-      
-  {
-    type: 'bar',
-    data: chartData?.category.map((cat, index) => {
-      const value = chartData?.value[index];
-      const isSelected = this.selectedCategory === null || this.selectedCategory === cat;
+            return {
+              value,
+              itemStyle: {
+                color: isSelected
+                  ? this.data.barColor || '#91CC75'
+                  : 'rgba(200, 200, 200, 0.3)' // faded
+              },
+              label: {
+                show: true,
+                position:
+                  value < maxVal * 0.2
+                    ? (extendLeft ? 'left' : 'right')
+                    : 'insideRight',
+                color: 'black',
+                formatter: () => {
+                  return value < maxVal * 0.2 ? formatStat(value) : formatStat(value);
+                }
+              }
 
-      return {
-        value,
-        itemStyle: {
-          color: isSelected
-            ? this.data.barColor || '#91CC75'
-            : 'rgba(200, 200, 200, 0.3)' // faded color for unselected bars
-        },
-        label: {
-          show: true,
-          position: value < 30 ? 'right' : 'insideRight',
-          color: 'black',
-          formatter: () => {
-            return value < 30 ? '' : formatStat(value);
+            };
+          }) || [],
+          emphasis: {
+            label: {
+              show: true
+            }
           }
-        }
-      };
-    }) || [],
-    emphasis: {
-      label: {
-        show: true
-      }
-    }
-  }
-]
+        },
+      ]
 
     };
 
@@ -188,38 +168,38 @@ export class HorizontalBarChartComponent implements AfterViewInit, OnDestroy {
     setTimeout(() => this.myChart.hideLoading(), 1000);
 
     if (this.data?.triggerFilterEvent) {
-  this.setupChartClickEvent();
-}
+      this.setupChartClickEvent();
+    }
   }
 
 
-private setupChartClickEvent(): void {
-  this.myChart.off('click');
+  private setupChartClickEvent(): void {
+    this.myChart.off('click');
 
-  this.myChart.on('click', (params: any) => {
-    const clickedCategory = params?.name;
-    const filterKey = this.data?.filterKey || 'category';
-    const widgetId = this.data?.widgetId;
+    this.myChart.on('click', (params: any) => {
+      const clickedCategory = params?.name;
+      const filterKey = this.data?.filterKey || 'category';
+      const widgetId = this.data?.widgetId;
 
-    if (!clickedCategory) return;
+      if (!clickedCategory) return;
 
-    //  reset logic
-    if (this.globalFilterService.isSelected(filterKey, clickedCategory)) {
-      this.selectedCategory = null;
-      this.globalFilterService.resetFilterSelection(filterKey);
-    } else {
-      this.selectedCategory = clickedCategory;
-      this.globalFilterService.updateFilterSelection(
-        filterKey,
-        [clickedCategory],
-        false,
-        widgetId
-      );
-    }
+      //  reset logic
+      if (this.globalFilterService.isSelected(filterKey, clickedCategory)) {
+        this.selectedCategory = null;
+        this.globalFilterService.resetFilterSelection(filterKey);
+      } else {
+        this.selectedCategory = clickedCategory;
+        this.globalFilterService.updateFilterSelection(
+          filterKey,
+          [clickedCategory],
+          false,
+          widgetId
+        );
+      }
 
-    this.loadAndRenderChart(this.currentFilters); // Reapply selection
-  });
-}
+      this.loadAndRenderChart(this.currentFilters); // Reapply selection
+    });
+  }
 
 
 
