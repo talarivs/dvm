@@ -13,7 +13,6 @@ import { HorizontalBarChartComponent } from '../chart-components/horizontal-bar-
 import { TreemapChartComponent } from '../chart-components/treemap-chart/treemap-chart.component';
 import { LineColumnChartComponent } from '../chart-components/line-column-chart/line-column-chart.component';
 import { CombinedChartComponent } from '../chart-components/combined-chart/combined-chart.component';
-import { ButtonComponent } from '../chart-components/button/button.component';
 import { MatSliderComponent } from '../global-components/mat-slider/mat-slider.component';
 import { WaterfallStackChartComponent } from '../chart-components/waterfall-stack-chart/waterfall-stack-chart.component';
 
@@ -78,9 +77,6 @@ export class ChartRendererService {
                 break;
              case 'combined-chart':
                 component = CombinedChartComponent;
-                break;  
-            case 'button':
-                component = ButtonComponent;
                 break;  
              case 'waterfall-stack':
                 component = WaterfallStackChartComponent;

@@ -139,7 +139,6 @@ export class ConfigService {
 
   private buildQueryParams(queryParamFilters: any): HttpParams {
     let params = new HttpParams();
-
     for (const key in queryParamFilters) {
       const value = queryParamFilters[key];
 
@@ -150,7 +149,12 @@ export class ConfigService {
         params = params.set('startRange', start.toString());
         console.log('Start Range:', start);
         params = params.set('endRange', end.toString());
-      } else {
+      }
+      else if(key === 'button')
+      {
+        params = params.set(value[0], true);
+      }
+      else {
         params = params.set(key, Array.isArray(value) ? value.join(',') : value);
       }
     }

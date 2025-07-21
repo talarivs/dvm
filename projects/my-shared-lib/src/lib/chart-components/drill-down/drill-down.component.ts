@@ -28,11 +28,18 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 })
 export class DrillDownComponent implements AfterViewInit {
   @Input() data!: any;
+  @Input() set widgetId(val: string) {
+    this._widgetId = val;
+  }
+  get widgetId(): string {
+    return this._widgetId || this.data?.widgetId;
+  }
+  private _widgetId!: string;
+
   flattenedRows: any[] = [];
   visibleColumns: any[] = [];
   rawData: any;
   showTotalLevels: number[] = [];
-  private filterSub!: Subscription;
   @ViewChild('treeCell', { static: true }) treeCell!: TemplateRef<any>;
   selectedCell: any;
   isLoading = true;
@@ -44,9 +51,17 @@ export class DrillDownComponent implements AfterViewInit {
     private globalFilterService: GlobalFilterService
   ) {
     this.globalFilterService.filter$.subscribe((filters) => {
-      if (Object.keys(filters).length !== 0) {
-        this.loadAndRenderChart(filters);
-      }
+      const triggerWidgetId = filters?.widgetId;
+      const listenerIds = this.data?.filterListner || [];
+      const deleteKey: any = this.data?.deleteKey;
+
+      deleteKey?.forEach((key: any) => {
+        if (key in filters.requestParams) {
+          delete filters.requestParams[key];
+        }
+      });
+      if (triggerWidgetId && !listenerIds.includes(triggerWidgetId)) return;
+      this.loadAndRenderChart(filters);
     });
   }
 
@@ -63,7 +78,7 @@ export class DrillDownComponent implements AfterViewInit {
         this.updateVisibleColumns();
         this.isLoading = false;
       },
-      error: () => {},
+      error: () => { },
     });
   }
 
@@ -174,21 +189,26 @@ export class DrillDownComponent implements AfterViewInit {
   onCellActivate(event: any) {
     if (event.type === 'click') {
       const columnProp = event.column.prop || this.toProp(event.column.name);
-      const cellValue = event.row['name'];
       if (columnProp == 'customerName') {
-        this.customerName = cellValue;
       } else if (columnProp == 'customerSpec') {
-        this.customerSpec = cellValue;
+        this.customerName = event.row.parent.parent.name;
+        this.customerSpec = event.row['name'];
+        this.globalFilterService.updateFilterSelection(
+          'id',
+          event.row['id'],
+          false,
+          this.widgetId
+        );
+        this.globalFilterService.updateFilterSelection(
+          'customer_spec',
+          [this.customerSpec],
+          false,
+          this.widgetId
+        );
       }
     }
   }
-
-  // navigateTo(page: string, row: any): void {
-  //   this.router.navigate([`/${page}`], {
-  //     queryParams: { customerName: this.customerName,customerSpec:this.customerSpec},
-  //   });
-  // }
-
+ 
   navigateTo(path: string, row: any): void {
     const queryParams: any = {};
 
