@@ -107,8 +107,6 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
     uniqueBubbles.forEach((colorKey: any, idx: any) => {
       appIdColorMap[colorKey] = colors[idx % colors.length];
     });
-    console.log(appIdColorMap);
-
     const minSizeValue = Math.min(...scatterSizes);
     const maxSizeValue = Math.max(...scatterSizes);
 
