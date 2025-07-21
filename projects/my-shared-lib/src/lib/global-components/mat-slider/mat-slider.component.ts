@@ -6,11 +6,12 @@ import { MatInputModule } from '@angular/material/input';
 import { HttpClient } from '@angular/common/http';
 import { ConfigService } from '../../shared-services/config.service';
 import { GlobalFilterService } from '../../shared-services/global-filter-service';
+import { MatError } from '@angular/material/input';
 
 @Component({
   selector: 'app-mat-slider',
   standalone: true,
-  imports: [CommonModule, MatSliderModule, FormsModule, MatInputModule],
+  imports: [CommonModule, MatSliderModule, FormsModule, MatInputModule,],
   templateUrl: './mat-slider.component.html',
   styleUrl: './mat-slider.component.scss',
 })
@@ -25,6 +26,7 @@ export class MatSliderComponent implements OnInit {
 
   rangeStart!: number;
   rangeEnd!: number;
+   errorMsg: string = '';
 
   constructor(
     private http: HttpClient,
@@ -55,8 +57,18 @@ export class MatSliderComponent implements OnInit {
     });
   }
 
-  onRangeChange() {
-    // Force fixed start value
+   validateAndEmit() {
+    if (this.rangeEnd < this.min || this.rangeEnd > this.max) {
+      this.errorMsg = `Please enter a value between ${this.min} and ${this.max}`;
+      return;
+    }
+    this.errorMsg = '';
+    this.onRangeChange(); // Only emit if valid
+  }
+
+   onRangeChange() {
+    if (this.rangeEnd < this.min || this.rangeEnd > this.max) return; // avoid backend call if invalid
+
     this.valueChange.emit({ start: this.rangeStart, end: this.rangeEnd });
 
     if (this.data && this.data?.key) {
