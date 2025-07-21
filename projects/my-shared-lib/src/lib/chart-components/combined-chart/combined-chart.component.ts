@@ -198,7 +198,7 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
 
           return `
         <div style="
-          width: 420px; padding: 10px;
+          width: 420px; padding: 0px;
           font-family: Arial; font-size: 13px;
           background: white; border-radius: 8px;
         ">

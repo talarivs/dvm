@@ -32,7 +32,7 @@ export class LineColumnChartComponent implements AfterViewInit, OnDestroy {
   }
 
   private loadAndRenderChart(filters?: any): void {
-    const chartDom = document.getElementById(this.data.widgetId);
+    const chartDom = document.getElementById(this.data?.widgetId);
     if (!chartDom) return;
 
     if (!this.myChart) {
