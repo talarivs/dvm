@@ -30,6 +30,8 @@ export class DrillDownComponent implements AfterViewInit {
   @ViewChild('treeCell', { static: true }) treeCell!: TemplateRef<any>;
   selectedCell: any;
   isLoading=true;
+  customerName='';
+  customerSpec='';
   constructor(
     private configService: ConfigService,
     private router: Router,
@@ -165,21 +167,21 @@ export class DrillDownComponent implements AfterViewInit {
   }
   onCellActivate(event: any) {
     if (event.type === 'click') {
-      const rowIndex = event.rowIndex;
       const columnProp = event.column.prop || this.toProp(event.column.name);
-      const cellValue = event.row[columnProp];
-
-      this.selectedCell = {
-        rowIndex,
-        columnProp,
-      };
-      console.log(this.selectedCell)
-      console.log('Selected cell value:', cellValue);
+      const cellValue=event.row['name'];
+    if(columnProp=='customerName')
+     {
+      this.customerName=cellValue;
+     }
+     else if(columnProp=='customerSpec')
+     {
+      this.customerSpec=cellValue;
+     }
     }
   }
   navigateTo(page: string, row: any): void {
     this.router.navigate([`/${page}`], {
-      queryParams: { id: row.id }, // optional
+      queryParams: { customerName: this.customerName,customerSpec:this.customerSpec}, 
     });
   }
 }
