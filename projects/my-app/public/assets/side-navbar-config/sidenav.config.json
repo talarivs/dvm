@@ -1,11 +1,5 @@
 [
   {
-    "name": "Opportunity Simulator",
-    "icon": "analytics",
-    "path": "/opportunity-simulator",
-    "config_path": "assets/dashboard-config/opportunity-simulator-config.json"
-  },
-  {
     "name": "Opportunity Overview",
     "icon": "insights",
     "path": "/opportunity-overview",

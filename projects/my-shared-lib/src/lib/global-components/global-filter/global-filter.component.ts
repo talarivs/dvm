@@ -52,7 +52,6 @@ export class GlobalFilterComponent {
        const queryParams = this.route.snapshot.queryParams;
 
        const paramKeyToFormKeyMap: { [key: string]: string } = {
-         customerName: 'customer_name',
          customerSpec: 'customer_spec',
        };
 

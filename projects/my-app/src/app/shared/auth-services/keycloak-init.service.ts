@@ -30,7 +30,7 @@ export class KeycloakInitService {
         bearerPrefix: 'Bearer',
       });
       if (this.keycloakService.isLoggedIn()) {
-        this.router.navigate(['/opportunity-simulator']);
+        return Promise.resolve();
       }
     } catch (error) {
       console.error('Keycloak initialization failed', error);
