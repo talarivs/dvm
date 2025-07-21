@@ -16,6 +16,7 @@ import { MatSliderComponent } from '../mat-slider/mat-slider.component';
 import { elementAt, startWith } from 'rxjs';
 import { MatIcon } from '@angular/material/icon';
 import { GlobalFilterService } from '../../shared-services/global-filter-service';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-global-filter',
@@ -38,7 +39,7 @@ export class GlobalFilterComponent {
   options: any = {};
   filterForm: FormGroup = new FormGroup({});
 
-  constructor(private http: HttpClient, private configService: ConfigService, private globalFilterService: GlobalFilterService) {}
+  constructor(private http: HttpClient, private configService: ConfigService, private globalFilterService: GlobalFilterService,  private route: ActivatedRoute) {}
 
   ngOnInit(): void {
     const { apiUrl } = this.config;
@@ -47,6 +48,17 @@ export class GlobalFilterComponent {
     this.filters.forEach((item: any) => {
       this.filterForm.addControl(item?.key, new FormControl(null));
     });
+
+      const queryParams = this.route.snapshot.queryParams;
+      Object.keys(queryParams).forEach((key) => {
+        if (this.filterForm.contains(key)) {
+          
+          const value = queryParams[key].includes(',')
+            ? queryParams[key].split(',')
+            : [queryParams[key]];
+          this.filterForm.get(key)?.patchValue(value);
+        }
+      });
 
     this.filterForm.valueChanges
       .pipe(startWith(this.filterForm.value))
