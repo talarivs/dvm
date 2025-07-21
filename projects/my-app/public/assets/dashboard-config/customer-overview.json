@@ -126,7 +126,8 @@
             },
              {
               "type": "scatter",
-              "tooltip": "custom"
+              "tooltip": "custom",
+              "bubbleColor":"appId"
             }
           ]
         },

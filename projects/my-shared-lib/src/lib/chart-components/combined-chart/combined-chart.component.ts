@@ -54,17 +54,59 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
   private renderChart(chartData?: any): void {
     let config: any;
     let scatterSizes: number[] = [];
-
+    let uniqueBubbles: any;
     this.data.chartConfig.forEach((cfg: any, index: number) => {
       if (cfg.type === 'scatter') {
         const rawSeries = chartData[`series${index + 1}`];
         const seriesData = Array.isArray(rawSeries)
           ? rawSeries
           : rawSeries?.value ?? [];
-
+        uniqueBubbles = [...new Set(seriesData.map((item: any) => item[cfg.bubbleColor]))];
         scatterSizes.push(...seriesData.map((d: any) => d.value?.[2] || 0));
       }
     });
+
+    const colors = [
+      '#D62728', 
+      '#1F77B4', 
+      '#FF7F0E', 
+      '#2CA02C', 
+      '#9467BD', 
+      '#8C564B', 
+      '#E377C2', 
+      '#7F7F7F', 
+      '#BCBD22', 
+      '#17BECF', 
+
+      '#00429D',
+      '#73A2C6', 
+      '#FDB863', 
+      '#E66101', 
+      '#5E3C99', 
+      '#A6CEE3', 
+      '#B2DF8A',
+      '#FB9A99', 
+      '#FDBF6F',
+      '#CAB2D6', 
+
+      '#1B9E77',
+      '#D95F02',
+      '#7570B3', 
+      '#E7298A',
+      '#66A61E', 
+      '#E6AB02',
+      '#A6761D',
+      '#666666', 
+      '#B15928', 
+      '#386CB0'  
+    ];
+
+
+    const appIdColorMap: any = {};
+    uniqueBubbles.forEach((colorKey: any, idx: any) => {
+      appIdColorMap[colorKey] = colors[idx % colors.length];
+    });
+    console.log(appIdColorMap);
 
     const minSizeValue = Math.min(...scatterSizes);
     const maxSizeValue = Math.max(...scatterSizes);
@@ -109,11 +151,13 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
             symbolSize: (point: any) =>
               this.normalizeBubbleSize(point[2], minSizeValue, maxSizeValue),
             itemStyle: {
-              color: cfg.scatterColor || 'gray',
               opacity: 0.8,
+              color: (params: any) => {
+                const colorKey = params.data[config.bubbleColor];
+                return appIdColorMap[colorKey] || '#999'; // default gray if missing
+              },
             },
           };
-
         default:
           return {};
       }
@@ -176,24 +220,23 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
         name: this.data.xAxisLabel,
         nameLocation: 'center',
         nameGap: 30,
-        min: 50
+        min: 50,
       },
       yAxis: {
         type: 'value',
         name: this.data.yAxisLabel,
         nameGap: 50,
         nameLocation: 'center',
-        min: 50
-
+        min: 50,
       },
       series: series,
       dataZoom: [
-  {
-    type: 'inside', 
-    xAxisIndex: 0,
-    yAxisIndex: 0,
-  },
-],
+        {
+          type: 'inside',
+          xAxisIndex: 0,
+          yAxisIndex: 0,
+        },
+      ],
     };
 
     this.myChart.setOption(option);
@@ -216,7 +259,6 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
     const scale = (logValue - logMin) / (logMax - logMin);
     return scale * (maxSize - minSize) + minSize;
   }
-
 
   renderTooltipChart(data: any) {
     const container = document.getElementById('tooltip-chart');
@@ -242,10 +284,11 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
       },
       xAxis: {
         type: 'category',
-        data: data.company,
+        data: [data.company],
         axisLabel: {
           interval: 0,
           lineHeight: 16,
+          align: 'center',
         },
       },
       yAxis: [
