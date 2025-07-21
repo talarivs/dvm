@@ -16,7 +16,7 @@
     <mat-spinner diameter="40"></mat-spinner>
   </div>
 
-  <ng-container *ngFor="let header of visibleColumns; let i = index">
+  <!-- <ng-container *ngFor="let header of visibleColumns; let i = index">
     <ngx-datatable-column
       [name]="header.name"
       [prop]="header.prop"
@@ -25,7 +25,7 @@
       [sortable]="true"
     >
     </ngx-datatable-column>
-  </ng-container>
+  </ng-container> -->
   <ng-template #treeCell let-row="row" let-value="value" let-column="column">
     <div
       *ngIf="row.isTotal && row.level === column.levelIndex + 1"

@@ -1,4 +1,5 @@
 {
+  "dashboard-name": "Customer Overview",
   "filters": {
     "apiUrl": "https://dev-off-highway.alpha.simadvisory.com/off_highway/dashboard/dropdown",
     "content": [
@@ -113,7 +114,7 @@
               "type": "line",
               "linecolor": "blue",
               "bgcolor": "rgba(25, 18, 22, 0.2)"
-            },        
+            },
             {
               "type": "line",
               "linecolor": "#0E4B6C",
@@ -124,9 +125,10 @@
               "linecolor": "red",
               "bgcolor": "rgba(150, 50, 100, 0.2)"
             },
-             {
+            {
               "type": "scatter",
-              "tooltip": "custom"
+              "tooltip": "custom",
+              "bubbleColor": "appId"
             }
           ]
         },
@@ -150,7 +152,6 @@
               "showTotal": true,
               "prop": "name",
               "width": 200
-
             },
             {
               "name": "Customer Spec",
@@ -158,7 +159,6 @@
               "showTotal": true,
               "prop": "name",
               "width": 200
-
             },
             {
               "name": "Total Impact",
