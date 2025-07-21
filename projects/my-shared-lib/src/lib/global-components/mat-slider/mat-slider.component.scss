@@ -17,6 +17,19 @@
   gap: 0.1rem;
 }
 
+::ng-deep .mat-form-field-subscript-wrapper {
+  margin-top: 0 !important;
+}
+
+mat-error {
+  font-size: 14px;
+  color: #f44336; // Material red for errors
+  // display: block;
+  margin: 0;
+  text-wrap: nowrap;
+}
+
+
 ::ng-deep .slider-inputs .mat-mdc-form-field-infix {
   padding: 4px 8px !important;
   min-height: 30px;
