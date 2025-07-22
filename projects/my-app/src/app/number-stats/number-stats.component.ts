@@ -39,7 +39,7 @@ export class NumberStatsComponent implements AfterViewInit, OnDestroy {
   loadStat(filters?: any): void {
   this.configService.getConfig(this.data?.apiUrl, filters).subscribe({
     next: (res: any) => {
-      const parent = this.data?.parentKey ? res[this.data.parentKey] : res;
+      const parent = this.data?.parentKey ? res[this.data?.parentKey] : res;
       const rawValue = parent?.[this.data.key];
 
       if (this.data?.useFormatStat) {
