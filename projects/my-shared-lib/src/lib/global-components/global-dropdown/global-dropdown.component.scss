@@ -32,3 +32,6 @@
 ::ng-deep .mat-mdc-text-field-wrapper .mdc-text-field .mdc-text-field--outlined .mdc-text-field--no-label {
   max-width: 80px;
 }
+::ng-deep .mat-mdc-form-field-subscript-wrapper {
+  display: none;
+}

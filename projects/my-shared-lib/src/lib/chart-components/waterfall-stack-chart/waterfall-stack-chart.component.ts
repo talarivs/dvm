@@ -323,18 +323,17 @@ export class WaterfallStackChartComponent {
       switch (cat) {
         case 'PID': {
           const pidValue = apiResponse.base.pid;
-          waterfallData.push([cat, 0, pidValue, 0]);
+          waterfallData.push([cat, 0, pidValue, 2]);
           current = pidValue;
           break;
         }
-
         case 'DBU Cost': {
           const dbuBase = apiResponse.base.dbu_prices.dbu_current_price;
           const dbuDelta =
             apiResponse.base.dbu_prices.dbu_proposed_price - dbuBase;
 
           // stacked bars (reference base + delta)
-          waterfallData.push([cat, 0, dbuBase, 0]);
+          waterfallData.push([cat, 0, dbuBase, 2]);
           waterfallData.push([cat, dbuBase, dbuBase + dbuDelta, 1]);
           current = dbuBase + dbuDelta;
           break;
@@ -346,7 +345,7 @@ export class WaterfallStackChartComponent {
             apiResponse.base.final_prices.proposed_price - finalBase;
 
           // stacked bars
-          waterfallData.push(['Final Prices', 0, finalBase, 0]);
+          waterfallData.push(['Final Prices', 0, finalBase, 2]);
           waterfallData.push([
             'Final Prices',
             finalBase,
@@ -365,8 +364,6 @@ export class WaterfallStackChartComponent {
         }
       }
     }
-
-    console.log(waterfallData);
     const option = {
       tooltip: {
         trigger: 'item',
@@ -391,6 +388,9 @@ export class WaterfallStackChartComponent {
       },
       yAxis: {
         type: 'value',
+        name: 'ESP ($)',
+        nameLocation: 'center',
+        nameGap:50,
         splitLine: { show: true },
       },
       grid: {
@@ -417,7 +417,11 @@ export class WaterfallStackChartComponent {
             const style = api.style();
             if (referenceType === 1) {
               style.fill = '#8EC7FF'; // For stacked bars (e.g., proposed price on top)
-            } else if (barEnd - barStart < 0) {
+            }
+            else if (referenceType === 2) {
+              style.fill = '#D3D3D3'; // For stacked bars (e.g., proposed price on top)
+            }
+            else if (barEnd - barStart < 0) {
               style.fill = '#F44336'; // red
             } else {
               style.fill = '#009B19'; // green
@@ -494,8 +498,11 @@ export class WaterfallStackChartComponent {
             show: true,
             position: 'inside',
             formatter: (params: any) => {
-              const value = params.value[2] - params.value[1]; 
-              return value.toFixed(2);
+              const value = params.value[2] - params.value[1];
+              return value.toLocaleString('en-US', {
+                minimumFractionDigits: value < 100 ? 2 : 0,
+                maximumFractionDigits: value < 100 ? 2 : 0,
+              });
             },
             fontSize: 10,
             fontWeight: 'bold',
@@ -503,46 +510,46 @@ export class WaterfallStackChartComponent {
           },
         },
       ],
-graphic: {
-  elements: [
-    {
-      type: 'group',
-      left: '89%',
-      top: 20,
-      children: [
-        {
-          type: 'rect',
-          shape: {
-            width: 100,
-            height: 50,
-            r: 8, // rounded corners
+      graphic: {
+        elements: [
+          {
+            type: 'group',
+            left: '89%',
+            top: 20,
+            children: [
+              {
+                type: 'rect',
+                shape: {
+                  width: 100,
+                  height: 50,
+                  r: 8, // rounded corners
+                },
+                style: {
+                  fill: '#eaf4ff',
+                  stroke: '#999',
+                  lineWidth: 1,
+                  shadowBlur: 6,
+                  shadowColor: 'rgba(0, 0, 0, 0.15)',
+                  shadowOffsetX: 2,
+                  shadowOffsetY: 2,
+                },
+              },
+              {
+                type: 'text',
+                style: {
+                  text: `Price Change\n${apiResponse.price_change.toFixed(1)}%`,
+                  x: 50,
+                  y: 25,
+                  textAlign: 'center',
+                  textVerticalAlign: 'middle',
+                  font: 'bold 12px sans-serif',
+                  fill: '#333',
+                },
+              },
+            ],
           },
-          style: {
-            fill: '#eaf4ff',
-            stroke: '#999',
-            lineWidth: 1,
-            shadowBlur: 6,
-            shadowColor: 'rgba(0, 0, 0, 0.15)',
-            shadowOffsetX: 2,
-            shadowOffsetY: 2,
-          },
-        },
-        {
-          type: 'text',
-          style: {
-            text: `Price Change\n${apiResponse.price_change.toFixed(2)}%`,
-            x: 50,
-            y: 25,
-            textAlign: 'center',
-            textVerticalAlign: 'middle',
-            font: 'bold 12px sans-serif',
-            fill: '#333',
-          },
-        },
-      ],
-    },
-  ],
-}
+        ],
+      }
 
     };
     this.myChart.setOption(option);
