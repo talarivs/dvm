@@ -18,6 +18,7 @@ export class GlobalFilterService {
   private selectedFilters: { [key: string]: string | null } = {};
 
   filter$ = this.filterSubject.asObservable();
+  activeFilter!: string;
 
   isSelected(key: string, value: string): boolean {
     return this.selectedFilters[key] === value;

@@ -7,7 +7,7 @@
             @case ('dropdown') {
                 <app-global-dropdown
                 [formControlName]="item.key"
-                [options]="item?.options || []"
+                [options]="options[item.key] || []"
                 [data]="item"
                 >
                 </app-global-dropdown>
