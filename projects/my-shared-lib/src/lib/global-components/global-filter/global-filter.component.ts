@@ -17,7 +17,7 @@ import { elementAt, startWith } from 'rxjs';
 import { MatIcon } from '@angular/material/icon';
 import { GlobalFilterService } from '../../shared-services/global-filter-service';
 import { ActivatedRoute } from '@angular/router';
-import { ButtonComponent } from "../button/button.component";
+import { ButtonComponent } from '../button/button.component';
 
 @Component({
   selector: 'app-global-filter',
@@ -56,34 +56,6 @@ export class GlobalFilterComponent {
       this.filterForm.addControl(item?.key, new FormControl(null));
     });
 
-       const queryParams = this.route.snapshot.queryParams;
-
-       const paramKeyToFormKeyMap: { [key: string]: string } = {
-         customerSpec: 'customer_spec',
-       };
-
-    Object.keys(queryParams).forEach((paramKey) => {
-      const formKey = paramKeyToFormKeyMap[paramKey];
-      const rawValue = queryParams[paramKey];
-
-      if (formKey && this.filterForm.contains(formKey)) {
-        const isMultiSelect = this.config.content.find(
-          (f: any) => f.key === formKey
-        )?.isMultiSelect;
-
-        const valueArray = Array.isArray(rawValue)
-          ? rawValue
-          : typeof rawValue === 'string' && rawValue.includes(',')
-          ? rawValue.split(',').map(decodeURIComponent)
-          : isMultiSelect
-          ? [rawValue]
-          : rawValue;
-
-        const patchValue = valueArray;
-        this.filterForm.get(formKey)?.patchValue(patchValue);
-      }
-    });
-
     this.filterForm.valueChanges
       .pipe(startWith(this.filterForm.value))
       .subscribe((val) => {
@@ -114,8 +86,51 @@ export class GlobalFilterComponent {
                 }
               });
             }
-        });
+          });
       });
+
+    const queryParams = this.route?.snapshot?.queryParams;
+
+    const paramKeyToFormKeyMap: { [key: string]: string } = {
+      customerSpec: 'customer_spec',
+    };
+
+    Object.keys(queryParams).forEach((paramKey) => {
+      const formKey = paramKeyToFormKeyMap[paramKey];
+      const rawValue = queryParams[paramKey];
+
+      if (formKey && this.filterForm.contains(formKey)) {
+        const isMultiSelect = this.config.content.find(
+          (f: any) => f.key === formKey
+        )?.isMultiSelect;
+
+        const valueArray = Array.isArray(rawValue)
+          ? rawValue
+          : typeof rawValue === 'string' && rawValue.includes(',')
+          ? rawValue.split(',').map(decodeURIComponent)
+          : isMultiSelect
+          ? [rawValue]
+          : rawValue;
+
+        const patchValue = valueArray;
+
+        setTimeout(() => {
+          
+          this.filterForm.patchValue(
+            {
+              [formKey]: patchValue,
+            },
+            { emitEvent: true }
+          );
+          this.globalFilterService.activeFilter = formKey;
+          this.globalFilterService.updateFilterSelection(
+            formKey,
+            patchValue,
+            this.filters?.find((elm: any) => elm.key === formKey)?.isQueryParam || false
+          );
+        }, 4000);
+      }
+    });
   }
 
   private getWhereCondition() {
@@ -143,7 +158,6 @@ export class GlobalFilterComponent {
         const values = Array.isArray(this.filterForm.value[elm.key])
           ? this.filterForm.value[elm.key]
           : [this.filterForm.value[elm.key]];
-
 
         if (values?.length > 0) {
           where.push({
