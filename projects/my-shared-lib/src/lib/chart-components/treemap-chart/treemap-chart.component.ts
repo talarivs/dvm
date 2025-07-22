@@ -10,7 +10,7 @@ import { DataErrorComponent } from '../../global-components/data-error/data-erro
 @Component({
   selector: 'app-tree-map-chart',
   standalone: true,
-  imports: [CommonModule,DataErrorComponent],
+  imports: [CommonModule, DataErrorComponent],
   templateUrl: './treemap-chart.component.html',
   styleUrl: './treemap-chart.component.scss'
 })
@@ -30,6 +30,8 @@ export class TreemapChartComponent implements AfterViewInit, OnDestroy {
   private selectedCustomer: string | null = null;
   public hasError = false;
   public errorMessage = '';
+  public legendItems: { name: string, color: string }[] = [];
+  public activeLegend: string | null = null;
 
   constructor(
     private configService: ConfigService,
@@ -56,44 +58,44 @@ export class TreemapChartComponent implements AfterViewInit, OnDestroy {
   }
 
   private loadAndRenderChart(filters?: any): void {
-  const chartDom = document.getElementById(this.widgetId);
-  if (!chartDom) return;
+    const chartDom = document.getElementById(this.widgetId);
+    if (!chartDom) return;
 
-  if (!this.myChart) {
-    this.myChart = echarts.init(chartDom);
-  }
-
-  this.myChart.showLoading();
-
-  this.configService.getConfig(this.data?.apiUrl, {
-    ...filters,
-    useQueryParams: this.data?.useQueryParams || false
-  }).subscribe({
-    next: (res) => {
-      const treeData = this.resolvePath(res, this.data.series);
-      this.originalTreemapData = JSON.parse(JSON.stringify(treeData));
-
-      const isEmpty = !treeData || (Array.isArray(treeData) && treeData.length === 0);
-
-      if (isEmpty) {
-        this.hasError = true;
-        this.errorMessage = 'No data found for the selected filters.';
-        this.myChart.clear();
-      } else {
-        this.hasError = false;
-        this.renderChart(treeData);
-      }
-
-      this.myChart.hideLoading();
-    },
-    error: () => {
-      this.hasError = true;
-      this.errorMessage = 'No Data available for the chart.';
-      this.myChart?.clear();
-      this.myChart.hideLoading();
+    if (!this.myChart) {
+      this.myChart = echarts.init(chartDom);
     }
-  });
-}
+
+    this.myChart.showLoading();
+
+    this.configService.getConfig(this.data?.apiUrl, {
+      ...filters,
+      useQueryParams: this.data?.useQueryParams || false
+    }).subscribe({
+      next: (res) => {
+        const treeData = this.resolvePath(res, this.data.series);
+        this.originalTreemapData = JSON.parse(JSON.stringify(treeData));
+
+        const isEmpty = !treeData || (Array.isArray(treeData) && treeData.length === 0);
+
+        if (isEmpty) {
+          this.hasError = true;
+          this.errorMessage = 'No data found for the selected filters.';
+          this.myChart.clear();
+        } else {
+          this.hasError = false;
+          this.renderChart(treeData);
+        }
+
+        this.myChart.hideLoading();
+      },
+      error: () => {
+        this.hasError = true;
+        this.errorMessage = 'No Data available for the chart.';
+        this.myChart?.clear();
+        this.myChart.hideLoading();
+      }
+    });
+  }
 
 
   private renderChart(treeData: any): void {
@@ -107,40 +109,62 @@ export class TreemapChartComponent implements AfterViewInit, OnDestroy {
       }
     });
 
+    const colors = [
+      '#5470c6', '#91cc75', '#fac858', '#ee6666', '#73c0de', '#3ba272', '#fc8452', '#9a60b4', '#2196F3',
+      '#ea7ccc', '#4CAF50', '#FFC107', '#E91E63', '#00BCD4', '#8BC34A', '#FF9800', '#9C27B0', '#009688',
+      '#F44336', '#673AB7', '#CDDC39', '#FF5722', '#607D8B', '#795548', '#03A9F4'
+    ];
+
+
+    treeData.sort((a: { value: number; }, b: { value: number; }) => b.value - a.value);
+    // The rest of the function remains the same
+    this.legendItems = [];
+    treeData.forEach((item: any, index: number) => {
+      const color = colors[index % colors.length];
+      item.itemStyle = {
+        color: color
+      };
+      this.legendItems.push({
+        name: item.name,
+        color: color
+      });
+    });
+
     const option: echarts.EChartsOption = {
-      tooltip: { 
-  trigger: 'item',
-  formatter: (params: any) => {
-    const path = params.treePathInfo;
-    const parentName = path?.[1]?.name || '';
-    const childName = params.name || '';
-    const value = params.value ?? '';
-    const currentSales = params.data?.CurrentSales ?? null;
+      legend: {
+        show: false 
+      },
+      tooltip: {
+        trigger: 'item',
+        formatter: (params: any) => {
+          const path = params.treePathInfo;
+          const parentName = path?.[1]?.name || '';
+          const childName = params.name || '';
+          const value = params.value ?? '';
+          const currentSales = params.data?.CurrentSales ?? null;
 
-    const formattedValue = this.data.useCommaStat
-      ? commaSeparatedValue(value)
-      : value;
+          const formattedValue = this.data.useCommaStat
+            ? commaSeparatedValue(value)
+            : value;
 
-    const formattedSales = this.data.useCommaStat
-      ? commaSeparatedValue(currentSales)
-      : currentSales;
+          const formattedSales = this.data.useCommaStat
+            ? commaSeparatedValue(currentSales)
+            : currentSales;
 
-    const tooltipLabels = this.data.tooltipLabels || {};
-    const parentLabel = tooltipLabels.parent || 'Parent';
-    const childLabel = tooltipLabels.child || 'Child';
-    const valueLabel = tooltipLabels.value || 'Value';
-    const salesLabel = tooltipLabels.sales || 'Current Sales'; // ✅ Configurable
+          const tooltipLabels = this.data.tooltipLabels || {};
+          const parentLabel = tooltipLabels.parent || 'Parent';
+          const childLabel = tooltipLabels.child || 'Child';
+          const valueLabel = tooltipLabels.value || 'Value';
+          const salesLabel = tooltipLabels.sales || 'Current Sales';
 
-    return `
-      ${parentLabel}: ${parentName}<br/>
-      ${childLabel}: ${childName}<br/>
-      ${valueLabel}: ${formattedValue}<br/>
-      ${salesLabel}: ${formattedSales}
-    `;
-  }
-}
-
-      ,
+          return `
+          ${parentLabel}: ${parentName}<br/>
+          ${childLabel}: ${childName}<br/>
+          ${valueLabel}: ${formattedValue}<br/>
+          ${salesLabel}: ${formattedSales}
+        `;
+        }
+      },
       series: [
         {
           type: 'treemap',
@@ -160,14 +184,19 @@ export class TreemapChartComponent implements AfterViewInit, OnDestroy {
               child: { fontSize: 10, padding: [0, 0, 5, 5] }
             }
           },
-          itemStyle: { borderColor: '#fff' },
+          itemStyle: {
+            borderColor: '#fff'
+          },
+          top: 0, 
+          bottom: 0,
           left: 0,
-          top: 0,
-          right: 0,
-          bottom: 0
+          right: 0
         }
       ]
     };
+
+
+
 
     this.myChart.setOption(option);
     setTimeout(() => this.myChart.hideLoading(), 800);
@@ -227,7 +256,10 @@ export class TreemapChartComponent implements AfterViewInit, OnDestroy {
 
   //   this.myChart.setOption({ series: [{ type: 'treemap', data: reset }] });
   // }
+
+
   private resetHighlight(): void {
+    // this.activeLegend = null; // <-- DELETE THIS LINE
     this.selectedCustomer = null;
 
     if (!this.originalTreemapData) {
@@ -244,6 +276,7 @@ export class TreemapChartComponent implements AfterViewInit, OnDestroy {
 
     this.myChart.setOption({ series: [{ type: 'treemap', data: reset }] });
   }
+
 
   private resolvePath(obj: any, path: string): any {
     try {

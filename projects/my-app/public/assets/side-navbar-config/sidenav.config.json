@@ -1,4 +1,5 @@
 [
+  
   {
     "name": "Opportunity Overview",
     "icon": "insights",
@@ -10,5 +11,17 @@
     "icon": "person",
     "path": "/customer-overview",
     "config_path": "assets/dashboard-config/customer-overview.json"
+  },
+  {
+    "name": "Opportunity Simulator",
+    "icon": "analytics",
+    "path": "/opportunity-simulator",
+    "config_path": "assets/dashboard-config/opportunity-simulator-config.json"
+  },
+  {
+    "name": "CSpec Bridge",
+    "icon": "dashboard",
+    "path": "/cspec-bridge",
+    "config_path": "assets/dashboard-config/cspec-bridge.json"
   }
 ]
