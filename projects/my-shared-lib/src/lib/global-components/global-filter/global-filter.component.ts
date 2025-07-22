@@ -164,7 +164,7 @@ export class GlobalFilterComponent {
         if (!!filteredValues?.length) {
           where.push({
             attributeName: elm.key,
-            operator: '=',
+            operator: filteredValues?.length > 1 ? 'IN' : '=',
             attributeValues: filteredValues,
             logicalOperator: 'AND',
           });

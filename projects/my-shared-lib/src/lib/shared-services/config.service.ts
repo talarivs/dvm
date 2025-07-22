@@ -165,7 +165,7 @@ export class ConfigService {
 
       return {
         attributeName: key,
-        operator: '=',
+        operator: updatedValues.length > 1 ? 'IN' : '=', 
         attributeValues: updatedValues,
         logicalOperator: 'AND'
       }; });
