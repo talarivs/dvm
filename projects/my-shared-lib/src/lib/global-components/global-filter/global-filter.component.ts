@@ -159,11 +159,13 @@ export class GlobalFilterComponent {
           ? this.filterForm.value[elm.key]
           : [this.filterForm.value[elm.key]];
 
-        if (values?.length > 0) {
+         const filteredValues = values.filter((v: any) =>  v !== 'all');
+
+        if (!!filteredValues?.length) {
           where.push({
             attributeName: elm.key,
             operator: '=',
-            attributeValues: values,
+            attributeValues: filteredValues,
             logicalOperator: 'AND',
           });
         }

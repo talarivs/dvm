@@ -94,6 +94,47 @@ export class ConfigService {
   //   });
   // }
 
+  // private buildPayload(requestParamFilters: any): any {
+  //   const staticFilters = [
+  //     {
+  //       attributeName: 'customer_name',
+  //       operator: '!=',
+  //       attributeValues: ['NA'],
+  //       logicalOperator: 'AND',
+  //     },
+  //     {
+  //       attributeName: 'latest_shop_order_flag',
+  //       operator: '=',
+  //       attributeValues: [true],
+  //       logicalOperator: 'AND',
+  //     }
+  //   ];
+
+  //   const dynamicFilters = Object.entries(requestParamFilters)
+  //     .filter(([_, value]) => (value !== null && value !== undefined && value !== '0') || (Array.isArray(value) && value?.length > 0))
+  //     .map(([key, value]) => ({
+  //       attributeName: key,
+  //       operator: '=',
+  //       attributeValues: Array.isArray(value) ? value : [value],
+  //       logicalOperator: 'AND'
+  //     }));
+
+  //   if (dynamicFilters.length > 0) {
+  //     dynamicFilters[dynamicFilters.length - 1].logicalOperator = '';
+  //     staticFilters[staticFilters.length - 1].logicalOperator = 'AND';
+  //   } else {
+  //     staticFilters[staticFilters.length - 1].logicalOperator = '';
+  //   }
+
+  //   return {
+  //     filter: {
+  //       where: [...staticFilters, ...dynamicFilters],
+  //       join: {},
+  //       orderBy: {}
+  //     }
+  //   };
+  // }
+
   private buildPayload(requestParamFilters: any): any {
     const staticFilters = [
       {
@@ -111,13 +152,23 @@ export class ConfigService {
     ];
 
     const dynamicFilters = Object.entries(requestParamFilters)
-      .filter(([_, value]) => (value !== null && value !== undefined && value !== '0') || (Array.isArray(value) && value?.length > 0))
-      .map(([key, value]) => ({
+      .filter(([_, value]) => {
+      // Filter out empty, null, or ["All"]
+      if (Array.isArray(value)) {
+        const filteredValue = value.filter(v => v !== 'all');
+        return filteredValue.length > 0;
+      }
+      return value !== null && value !== undefined && value !== '0';
+    })
+    .map(([key, value]) => {
+      const updatedValues = Array.isArray(value) ? value.filter(v => v !== 'all') : [value];
+
+      return {
         attributeName: key,
         operator: '=',
-        attributeValues: Array.isArray(value) ? value : [value],
+        attributeValues: updatedValues,
         logicalOperator: 'AND'
-      }));
+      }; });
 
     if (dynamicFilters.length > 0) {
       dynamicFilters[dynamicFilters.length - 1].logicalOperator = '';
