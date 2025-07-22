@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { AfterViewInit, Component, Input, OnDestroy } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, HostListener, Input, OnDestroy, ViewChild } from '@angular/core';
 import * as echarts from 'echarts';
 import { Subscription } from 'rxjs';
 import { ConfigService } from '../../shared-services/config.service';
@@ -19,6 +19,10 @@ export class TreemapChartComponent implements AfterViewInit, OnDestroy {
   @Input() set widgetId(val: string) {
     this._widgetId = val;
   }
+
+  @ViewChild('legendContainer') private legendContainerRef!: ElementRef<HTMLDivElement>;
+  public showLeftArrow = false;
+  public showRightArrow = false;
   get widgetId(): string {
     return this._widgetId || this.data?.widgetId;
   }
@@ -38,6 +42,12 @@ export class TreemapChartComponent implements AfterViewInit, OnDestroy {
     private globalFilterService: GlobalFilterService
   ) { }
 
+  ngAfterViewChecked(): void {
+    setTimeout(() => this.updateArrowVisibility(), 0);
+  }
+
+
+
   ngAfterViewInit(): void {
     this.loadAndRenderChart();
 
@@ -51,10 +61,37 @@ export class TreemapChartComponent implements AfterViewInit, OnDestroy {
       } else {
         this.resetHighlight();
       }
-
-      // Always re-fetch if filters changed
       this.loadAndRenderChart(filters);
     });
+  }
+
+
+  @HostListener('window:resize')
+  onResize() {
+    this.updateArrowVisibility();
+  }
+
+
+  public scrollLegend(direction: 'left' | 'right'): void {
+    const element = this.legendContainerRef.nativeElement;
+    const scrollAmount = element.clientWidth * 0.8;
+
+    element.scrollBy({
+      left: direction === 'right' ? scrollAmount : -scrollAmount,
+      behavior: 'smooth' 
+    });
+  }
+
+  public updateArrowVisibility(): void {
+    if (!this.legendContainerRef) return;
+
+    const element = this.legendContainerRef.nativeElement;
+    const scrollLeft = element.scrollLeft;
+    const scrollWidth = element.scrollWidth;
+    const clientWidth = element.clientWidth;
+
+    this.showLeftArrow = scrollLeft > 0;
+    this.showRightArrow = scrollWidth - scrollLeft - clientWidth > 1;
   }
 
   private loadAndRenderChart(filters?: any): void {
@@ -132,7 +169,7 @@ export class TreemapChartComponent implements AfterViewInit, OnDestroy {
 
     const option: echarts.EChartsOption = {
       legend: {
-        show: false 
+        show: false
       },
       tooltip: {
         trigger: 'item',
@@ -187,7 +224,7 @@ export class TreemapChartComponent implements AfterViewInit, OnDestroy {
           itemStyle: {
             borderColor: '#fff'
           },
-          top: 0, 
+          top: 0,
           bottom: 0,
           left: 0,
           right: 0
@@ -244,22 +281,7 @@ export class TreemapChartComponent implements AfterViewInit, OnDestroy {
     this.myChart.setOption({ series: [{ type: 'treemap', data: updated }] });
   }
 
-  // private resetHighlight(): void {
-  //   this.selectedCustomer = null;
-
-  //   const reset = JSON.parse(JSON.stringify(this.originalTreemapData));
-  //   reset.forEach((parent: any) => {
-  //     parent.children?.forEach((child: any) => {
-  //       child.itemStyle = { opacity: 1 };
-  //     });
-  //   });
-
-  //   this.myChart.setOption({ series: [{ type: 'treemap', data: reset }] });
-  // }
-
-
   private resetHighlight(): void {
-    // this.activeLegend = null; // <-- DELETE THIS LINE
     this.selectedCustomer = null;
 
     if (!this.originalTreemapData) {
