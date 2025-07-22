@@ -276,6 +276,11 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
     setTimeout(() => {
       this.myChart.hideLoading();
     }, 1000);
+    this.myChart.on('click', (params: any) => {
+      if (params.seriesType === 'scatter') {
+        console.log(params.data)
+      }
+    });
   }
 
   normalizeBubbleSize(

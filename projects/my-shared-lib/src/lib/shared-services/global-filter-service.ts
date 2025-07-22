@@ -15,9 +15,12 @@ export class GlobalFilterService {
     ...this.filters,
     widgetId: null,
   });
+  private currentSelectedFilter = new BehaviorSubject<any>({
+  });
   private selectedFilters: { [key: string]: string | null } = {};
 
   filter$ = this.filterSubject.asObservable();
+  currentFilter$ = this.currentSelectedFilter.asObservable();
 
   isSelected(key: string, value: string): boolean {
     return this.selectedFilters[key] === value;
@@ -34,13 +37,12 @@ export class GlobalFilterService {
     } else {
       this.filters.requestParams[key] = values;
     }
-
     this.widgetId = widgetId || null;
-
     this.filterSubject.next({
       ...this.filters,
       widgetId: this.widgetId,
     });
+     this.currentSelectedFilter.next({key});
   }
 
   resetFilterSelection(key: string, isQueryParam = false): void {

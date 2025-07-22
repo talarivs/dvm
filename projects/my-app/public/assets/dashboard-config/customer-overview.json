@@ -141,33 +141,33 @@
               "expandabile": true,
               "showTotal": false,
               "prop": "name",
-              "width": 300
+              "width": 150
             },
             {
               "name": "Engine Model",
               "expandabile": true,
               "showTotal": true,
-              "prop": "name",
-              "width": 200
+              "prop": "engineModel",
+              "width": 100
             },
             {
               "name": "Customer Spec",
               "expandabile": true,
               "showTotal": true,
-              "prop": "name",
-              "width": 200
+              "prop": "customerSpec",
+              "width": 150
             },
             {
               "name": "Total Impact",
               "expandabile": false,
               "prop": "totalImpact",
-              "width": 50
+              "width": 100
             },
             {
               "name": "Price Change",
               "expandabile": false,
               "prop": "priceChange",
-              "width": 50
+              "width": 100
             }
           ],
           "filterKey": [

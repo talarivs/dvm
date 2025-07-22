@@ -10,8 +10,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 import { ConfigService } from '../../shared-services/config.service';
 import { MatMenuModule } from '@angular/material/menu';
-import { Router } from '@angular/router';
-import { Subscription } from 'rxjs';
+import { combineLatest } from 'rxjs';
 import { GlobalFilterService } from '../../shared-services/global-filter-service';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 @Component({
@@ -28,6 +27,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 })
 export class DrillDownComponent implements AfterViewInit {
   @Input() data!: any;
+  grandTotalRow: any;
   @Input() set widgetId(val: string) {
     this._widgetId = val;
   }
@@ -43,26 +43,31 @@ export class DrillDownComponent implements AfterViewInit {
   @ViewChild('treeCell', { static: true }) treeCell!: TemplateRef<any>;
   selectedCell: any;
   isLoading = true;
-  customerName = '';
   customerSpec = '';
   constructor(
     private configService: ConfigService,
-    private router: Router,
     private globalFilterService: GlobalFilterService
   ) {
-    this.globalFilterService.filter$.subscribe((filters) => {
+    combineLatest([
+      this.globalFilterService.filter$,
+      this.globalFilterService.currentFilter$
+    ]).subscribe(([filters, currentFilter]) => {
+      const deleteKey: any = this.data?.deleteKey;
+      if (currentFilter?.key === 'button' || deleteKey?.includes(currentFilter?.key)) return;
       const triggerWidgetId = filters?.widgetId;
       const listenerIds = this.data?.filterListner || [];
-      const deleteKey: any = this.data?.deleteKey;
 
       deleteKey?.forEach((key: any) => {
         if (key in filters.requestParams) {
           delete filters.requestParams[key];
         }
       });
+
       if (triggerWidgetId && !listenerIds.includes(triggerWidgetId)) return;
+
       this.loadAndRenderChart(filters);
     });
+
   }
 
   ngAfterViewInit(): void {
@@ -74,6 +79,7 @@ export class DrillDownComponent implements AfterViewInit {
       next: (res) => {
         this.rawData = res;
         this.showTotalLevels = this.getShowTotalLevels();
+        this.grandTotalRow = this.createTotalRow(this.rawData, 1, 'Total'); 
         this.flattenTree(this.rawData);
         this.updateVisibleColumns();
         this.isLoading = false;
@@ -106,14 +112,7 @@ export class DrillDownComponent implements AfterViewInit {
         }
       }
     };
-
     traverse(data);
-
-    if (data.length > 0) {
-      const grandTotalRow = this.createTotalRow(data, 1, 'Total');
-      result.push(grandTotalRow);
-    }
-
     this.flattenedRows = result;
   }
 
@@ -134,6 +133,8 @@ export class DrillDownComponent implements AfterViewInit {
             name: header.name,
             cellTemplate: this.treeCell,
             levelIndex: index,
+            prop: header.prop,
+            width: header.width || undefined,
           };
 
           if (!encounteredExpandable || expandedLevels.has(index)) {
@@ -188,10 +189,7 @@ export class DrillDownComponent implements AfterViewInit {
   }
   onCellActivate(event: any) {
     if (event.type === 'click') {
-      const columnProp = event.column.prop || this.toProp(event.column.name);
-      if (columnProp == 'customerName') {
-      } else if (columnProp == 'customerSpec') {
-        this.customerName = event.row.parent.parent.name;
+       if (event.column.name == 'Customer Spec') {
         this.customerSpec = event.row['name'];
         this.globalFilterService.updateFilterSelection(
           'id',
@@ -208,16 +206,11 @@ export class DrillDownComponent implements AfterViewInit {
       }
     }
   }
- 
   navigateTo(path: string, row: any): void {
     const queryParams: any = {};
-
     if (row?.name) queryParams.customerSpec = row.name;
-
     const queryString = new URLSearchParams(queryParams).toString();
     const fullUrl = `${location.origin}/${path}?${queryString}`;
-
-    console.log('Navigating to:', fullUrl);
     window.open(fullUrl, '_blank');
   }
 }
