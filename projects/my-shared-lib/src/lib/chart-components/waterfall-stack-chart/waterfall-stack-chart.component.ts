@@ -388,6 +388,9 @@ export class WaterfallStackChartComponent {
       },
       yAxis: {
         type: 'value',
+        name: 'ESP ($)',
+        nameLocation: 'center',
+        nameGap:50,
         splitLine: { show: true },
       },
       grid: {

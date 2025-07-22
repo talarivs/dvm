@@ -172,7 +172,7 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
       grid: {
         top: 10,
         bottom: 10,
-        left: 5,
+        left: 12,
         right: 10,
         containLabel: true,
       },
@@ -238,7 +238,7 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
         name: this.data.xAxisLabel,
         nameLocation: 'center',
         nameGap: 20,
-        min: 30,
+        min: 50,
         axisLabel: {
           fontSize: 10,
         },
@@ -250,7 +250,7 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
       yAxis: {
         type: 'value',
         name: this.data.yAxisLabel,
-        nameGap: 20,
+        nameGap: 45,
         nameLocation: 'center',
         min: 50,
         axisLabel: {
