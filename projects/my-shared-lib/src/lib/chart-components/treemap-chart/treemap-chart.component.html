@@ -1,4 +1,3 @@
-<!-- treemap-chart.component.html -->
 
 <div class="card mb-5">
   <div class="card-header" style="border-bottom: none;">
@@ -7,20 +6,39 @@
     </div>
   </div>
 
-  <!-- START: ADD THIS CODE for the custom legend -->
-  <div class="custom-legend-container" *ngIf="!hasError && legendItems.length > 0">
+  <div class="legend-wrapper" *ngIf="!hasError && legendItems.length > 0">
+    
+    <button 
+      *ngIf="showLeftArrow" 
+      (click)="scrollLegend('left')" 
+      class="scroll-arrow left">
+      <
+    </button>
+
     <div 
-      *ngFor="let item of legendItems" 
-      class="legend-item">
-      <span class="legend-color-box" [style.background-color]="item.color"></span>
-      <span class="legend-label">{{ item.name }}</span>
+      #legendContainer 
+      class="custom-legend-container" 
+      (scroll)="updateArrowVisibility()">
+      <div 
+        *ngFor="let item of legendItems" 
+        class="legend-item">
+        <span class="legend-color-box" [style.background-color]="item.color"></span>
+        <span class="legend-label">{{ item.name }}</span>
+      </div>
     </div>
+
+    <button 
+      *ngIf="showRightArrow" 
+      (click)="scrollLegend('right')" 
+      class="scroll-arrow right">
+      >
+    </button>
+
   </div>
-  <!-- END: ADD THIS CODE -->
 
   <div class="card-body">
     <ng-container *ngIf="!hasError; else errorBlock">
-      <div [id]="data.widgetId" style="height: 450px;"></div>
+      <div [id]="data.widgetId" style="height: 452px;"></div>
     </ng-container>
 
     <ng-template #errorBlock>
