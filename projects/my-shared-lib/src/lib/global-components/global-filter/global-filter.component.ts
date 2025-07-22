@@ -159,7 +159,7 @@ export class GlobalFilterComponent {
           ? this.filterForm.value[elm.key]
           : [this.filterForm.value[elm.key]];
 
-         const filteredValues = values.filter((v: any) =>  v !== 'all');
+         const filteredValues = values.filter((v: any) =>  v !== 'all' && v !== 'Select All');
 
         if (!!filteredValues?.length) {
           where.push({

@@ -51,11 +51,11 @@ import { MatPseudoCheckboxModule } from '@angular/material/core';
   styleUrl: './global-dropdown.component.scss',
 })
 export class GlobalDropdownComponent
-  implements ControlValueAccessor, OnInit, OnChanges
-{
+  implements ControlValueAccessor, OnInit, OnChanges {
   @Input() data: any;
   @Input() options: any[] = [];
   @Output() filterChanged = new EventEmitter<any>();
+  private suppressSelectionChange = false;
 
   selected: any[] = [];
   searchCtrl = new FormControl('');
@@ -63,14 +63,14 @@ export class GlobalDropdownComponent
 
   selectedDropdownList: { [key: string]: any[] } = {};
 
-  private onChangeFn: (value: any) => void = () => {};
-  private onTouchedFn: () => void = () => {};
+  private onChangeFn: (value: any) => void = () => { };
+  private onTouchedFn: () => void = () => { };
 
   constructor(
     private http: HttpClient,
     private configService: ConfigService,
     private globalFilterService: GlobalFilterService
-  ) {}
+  ) { }
 
   ngOnChanges(changes: SimpleChanges): void {
     if (!!this.data?.apiUrl) {
@@ -110,21 +110,11 @@ export class GlobalDropdownComponent
 
   toggleSelectAll(event: any): void {
     event.stopPropagation();
-    if (this.isAllSelected) {
-      // Deselect all visible options
-      this.selected = this.selected.filter(
-        (opt) => !this.filteredOptions.includes(opt)
-      );
-    } else {
-      // Add all visible (filtered) options, avoid duplicates
-      const allVisible = this.filteredOptions || [];
-      const alreadySelected = this.selected || [];
-      const combined = new Set([...alreadySelected, ...allVisible]);
-      this.selected = Array.from(combined);
-    }
+    this.suppressSelectionChange = true;
 
-    // Patch the model & emit changes
-    this.onChange();
+    setTimeout(() => {
+      this.suppressSelectionChange = false;
+    });
   }
 
   private searchDropOptions() {
@@ -148,18 +138,44 @@ export class GlobalDropdownComponent
       });
   }
 
-  onChange(): void {
+  checkSelectedVal() {
+    const visibleOptions = this.filteredOptions || [];
+    const allVisibleValues = visibleOptions.map((opt) => opt); // If opt is object, map to opt.value or opt[data.key]
+    const alreadySelected = this.selected || [];
+
+    if (this.isAllSelected) {
+      // remove visible options from selected
+      this.selected = this.selected.filter(
+        (sel) => !allVisibleValues.includes(sel)
+      );
+    } else if (alreadySelected[0] !== 'all') {
+      this.selected = [...alreadySelected];
+    } else {
+      // add all visible values
+      const combined = new Set([...alreadySelected, ...allVisibleValues]);
+      this.selected = Array.from(combined);
+    }
+  }
+
+  onChange(event: any): void {
+    this.checkSelectedVal();
+
+    if (this.suppressSelectionChange) return;
     this.onChangeFn(this.selected);
     this.onTouchedFn();
     if (this.data && this.data?.key) {
       this.globalFilterService.activeFilter = this.data?.key;
       this.globalFilterService.updateFilterSelection(
         this.data?.key,
-        this.selected?.filter((elm: any) => elm !== 'all'),
+        this.selected?.filter(
+          (elm: any) => elm !== 'all' && elm !== 'Select All'
+        ),
         this.data?.isQueryParam
       );
     }
-    this.filterChanged.emit(this.selected?.filter((elm: any) => elm !== 'all'));
+    this.filterChanged.emit(
+      this.selected?.filter((elm: any) => elm !== 'all' && elm !== 'Select All')
+    );
   }
 
   writeValue(value: any): void {
@@ -175,5 +191,5 @@ export class GlobalDropdownComponent
     this.onTouchedFn = fn;
   }
 
-  setDisabledState?(isDisabled: boolean): void {}
+  setDisabledState?(isDisabled: boolean): void { }
 }
