@@ -99,14 +99,22 @@ export class HorizontalBarChartComponent implements AfterViewInit, OnDestroy {
 
       },
       grid: {
-        left: '20px',
-        right: '20px',
-        top: '10px',
-        bottom: '10px',
+        left: 40,   
+        right: '10px',
+        top: 5,    
+        bottom: 30,
         containLabel: true
-      },
+      }
+      ,
       xAxis: {
         type: 'value',
+        name: 'Opportunity',
+        nameLocation: 'center',
+        nameGap: 10,
+        nameTextStyle: {
+          fontWeight: 'bold',
+          fontSize: 14
+        },
         inverse: extendLeft,
         axisLabel: {
           show: false
@@ -117,6 +125,13 @@ export class HorizontalBarChartComponent implements AfterViewInit, OnDestroy {
       },
       yAxis: {
         type: 'category',
+        name: 'Engine Model',
+        nameLocation: 'middle',
+        nameGap: 40,
+        nameTextStyle: {
+          fontWeight: 'bold',
+          fontSize: 14
+        },
         data: chartData?.category || [],
         axisLabel: {
           formatter: (value: string) =>

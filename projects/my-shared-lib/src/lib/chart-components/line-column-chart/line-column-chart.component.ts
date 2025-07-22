@@ -4,17 +4,21 @@ import * as echarts from 'echarts';
 import { HttpClient } from '@angular/common/http';
 import { ConfigService } from '../../shared-services/config.service';
 import { GlobalFilterService } from '../../shared-services/global-filter-service';
+import { DataErrorComponent } from '../../global-components/data-error/data-error.component';
 
 @Component({
   selector: 'app-line-column-chart',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, DataErrorComponent],
   templateUrl: './line-column-chart.component.html',
   styleUrl: './line-column-chart.component.scss'
 })
 export class LineColumnChartComponent implements AfterViewInit, OnDestroy {
   @Input() data!: any;
   private myChart!: echarts.ECharts;
+  public hasError = false;
+public errorMessage = '';
+
 
   constructor(
     private configService: ConfigService,
@@ -42,20 +46,37 @@ export class LineColumnChartComponent implements AfterViewInit, OnDestroy {
     this.myChart.showLoading();
 
     this.configService.getConfig(this.data.apiUrl, {
-      ...filters,
-      useQueryParams: this.data?.useQueryParams || false
-    }).subscribe({
-      next: (res) => {
-        const chartData = this.data?.dataKey ? res[this.data.dataKey] : res;
-        this.renderChart(chartData);
-        this.myChart.hideLoading();
-        window.addEventListener('resize', this.resizeChart);
-      },
-      error: (err) => {
-        console.error('Failed to load chart data:', err);
-        this.myChart.hideLoading();
-      }
-    });
+  ...filters,
+  useQueryParams: this.data?.useQueryParams || false
+}).subscribe({
+  next: (res) => {
+    const chartData = this.data?.dataKey ? res[this.data.dataKey] : res;
+
+    // Handle empty or invalid data
+    const isEmpty =
+      !chartData ||
+      !this.resolvePath(chartData, this.data.xAxis)?.length;
+
+    if (isEmpty) {
+      this.hasError = true;
+      this.errorMessage = 'No data found for the selected filters.';
+      this.myChart.clear();
+    } else {
+      this.hasError = false;
+      this.renderChart(chartData);
+    }
+
+    this.myChart.hideLoading();
+    window.addEventListener('resize', this.resizeChart);
+  },
+  error: (err) => {
+    this.hasError = true;
+    this.errorMessage = 'Failed to load chart data. Please try again later.';
+    this.myChart?.clear();
+    this.myChart.hideLoading();
+  }
+});
+
   }
 
   private renderChart(fullData: any): void {
