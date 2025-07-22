@@ -1,19 +1,27 @@
 <div class="filter-container">
   <label class="filter-label">{{ data?.name }}</label>
   <mat-form-field class="custom-filter" appearance="outline">
-    <mat-select [(ngModel)]="selected" (ngModelChange)="onChange()" [multiple]="data?.isMultiSelect" placeholder="All">
-    
-    <mat-option>
-      <ngx-mat-select-search
-        [formControl]="searchCtrl"
-        [placeholderLabel]="'Search...'"
-        noEntriesFoundLabel="No options found">
-      </ngx-mat-select-search>
-    </mat-option>
+    <mat-select [(ngModel)]="selected" (selectionChange)="onChange($event)" [multiple]="data?.isMultiSelect" placeholder="All">
 
-    <mat-option *ngFor="let option of filteredOptions" [value]="option" [matTooltip]="option" matTooltipPosition="right">
-      {{ option }}
-    </mat-option>
-  </mat-select>
-</mat-form-field>
+      <mat-option>
+        <ngx-mat-select-search [formControl]="searchCtrl" [placeholderLabel]="'Search...'"
+          noEntriesFoundLabel="No options found">
+        </ngx-mat-select-search>
+      </mat-option>
+
+      <mat-option 
+        *ngIf="data?.isMultiSelect"
+        value="all"
+        
+        (click)="toggleSelectAll($event)"
+        [disabled]="filteredOptions.length === 0">
+        Select All
+      </mat-option>
+
+      <mat-option *ngFor="let option of filteredOptions" [value]="option" [matTooltip]="option"
+        matTooltipPosition="right">
+        {{ option }}
+      </mat-option>
+    </mat-select>
+  </mat-form-field>
 </div>
