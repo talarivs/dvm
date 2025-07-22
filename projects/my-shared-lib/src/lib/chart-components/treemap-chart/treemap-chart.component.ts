@@ -5,11 +5,12 @@ import { Subscription } from 'rxjs';
 import { ConfigService } from '../../shared-services/config.service';
 import { GlobalFilterService } from '../../shared-services/global-filter-service';
 import { commaSeparatedValue } from '../../utils/format.utils';
+import { DataErrorComponent } from '../../global-components/data-error/data-error.component';
 
 @Component({
   selector: 'app-tree-map-chart',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule,DataErrorComponent],
   templateUrl: './treemap-chart.component.html',
   styleUrl: './treemap-chart.component.scss'
 })
@@ -27,11 +28,13 @@ export class TreemapChartComponent implements AfterViewInit, OnDestroy {
   private filterSub!: Subscription;
   private originalTreemapData: any;
   private selectedCustomer: string | null = null;
+  public hasError = false;
+  public errorMessage = '';
 
   constructor(
     private configService: ConfigService,
     private globalFilterService: GlobalFilterService
-  ) {}
+  ) { }
 
   ngAfterViewInit(): void {
     this.loadAndRenderChart();
@@ -53,29 +56,45 @@ export class TreemapChartComponent implements AfterViewInit, OnDestroy {
   }
 
   private loadAndRenderChart(filters?: any): void {
-    const chartDom = document.getElementById(this.widgetId);
-    if (!chartDom) return;
+  const chartDom = document.getElementById(this.widgetId);
+  if (!chartDom) return;
 
-    if (!this.myChart) {
-      this.myChart = echarts.init(chartDom);
-    }
-
-    this.myChart.showLoading();
-
-    this.configService.getConfig(this.data?.apiUrl, {
-      ...filters,
-      useQueryParams: this.data?.useQueryParams || false
-    }).subscribe({
-      next: (res) => {
-        const treeData = this.resolvePath(res, this.data.series);
-        this.originalTreemapData = JSON.parse(JSON.stringify(treeData));
-        this.renderChart(treeData);
-      },
-      error: () => {
-        this.myChart.hideLoading();
-      }
-    });
+  if (!this.myChart) {
+    this.myChart = echarts.init(chartDom);
   }
+
+  this.myChart.showLoading();
+
+  this.configService.getConfig(this.data?.apiUrl, {
+    ...filters,
+    useQueryParams: this.data?.useQueryParams || false
+  }).subscribe({
+    next: (res) => {
+      const treeData = this.resolvePath(res, this.data.series);
+      this.originalTreemapData = JSON.parse(JSON.stringify(treeData));
+
+      const isEmpty = !treeData || (Array.isArray(treeData) && treeData.length === 0);
+
+      if (isEmpty) {
+        this.hasError = true;
+        this.errorMessage = 'No data found for the selected filters.';
+        this.myChart.clear();
+      } else {
+        this.hasError = false;
+        this.renderChart(treeData);
+      }
+
+      this.myChart.hideLoading();
+    },
+    error: () => {
+      this.hasError = true;
+      this.errorMessage = 'No Data available for the chart.';
+      this.myChart?.clear();
+      this.myChart.hideLoading();
+    }
+  });
+}
+
 
   private renderChart(treeData: any): void {
     // Add parent label logic
@@ -89,20 +108,39 @@ export class TreemapChartComponent implements AfterViewInit, OnDestroy {
     });
 
     const option: echarts.EChartsOption = {
-      tooltip: {
-        trigger: 'item',
-        formatter: (params: any) => {
-          const path = params.treePathInfo;
-          const parentName = path?.[1]?.name || '';
-          const childName = params.name || '';
-          const value = params.value ?? '';
-          const formattedValue = commaSeparatedValue(value);
-          return `
-            <b>Segment:</b> ${parentName}<br/>
-            <b>Customer Name:</b> ${childName}<br/>
-            <b>Opportunity $:</b> ${formattedValue}`;
-        }
-      },
+      tooltip: { 
+  trigger: 'item',
+  formatter: (params: any) => {
+    const path = params.treePathInfo;
+    const parentName = path?.[1]?.name || '';
+    const childName = params.name || '';
+    const value = params.value ?? '';
+    const currentSales = params.data?.CurrentSales ?? null;
+
+    const formattedValue = this.data.useCommaStat
+      ? commaSeparatedValue(value)
+      : value;
+
+    const formattedSales = this.data.useCommaStat
+      ? commaSeparatedValue(currentSales)
+      : currentSales;
+
+    const tooltipLabels = this.data.tooltipLabels || {};
+    const parentLabel = tooltipLabels.parent || 'Parent';
+    const childLabel = tooltipLabels.child || 'Child';
+    const valueLabel = tooltipLabels.value || 'Value';
+    const salesLabel = tooltipLabels.sales || 'Current Sales'; // ✅ Configurable
+
+    return `
+      ${parentLabel}: ${parentName}<br/>
+      ${childLabel}: ${childName}<br/>
+      ${valueLabel}: ${formattedValue}<br/>
+      ${salesLabel}: ${formattedSales}
+    `;
+  }
+}
+
+      ,
       series: [
         {
           type: 'treemap',
@@ -193,8 +231,8 @@ export class TreemapChartComponent implements AfterViewInit, OnDestroy {
     this.selectedCustomer = null;
 
     if (!this.originalTreemapData) {
-        console.error('originalTreemapData is undefined');
-        return;
+      console.error('originalTreemapData is undefined');
+      return;
     }
 
     const reset = structuredClone(this.originalTreemapData);

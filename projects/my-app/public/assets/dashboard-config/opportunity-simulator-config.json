@@ -193,7 +193,7 @@
           "barSeries": "priceList",
           "lineSeries": "percentage",
           "seriesNames": [
-            "Projected Engine System Sales",
+            "Projected Engine System Sales $",
             "Opportunity %"
           ],
           "yAxisNames": [

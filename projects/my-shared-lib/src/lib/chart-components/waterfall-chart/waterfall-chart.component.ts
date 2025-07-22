@@ -3,10 +3,11 @@ import * as echarts from 'echarts';
 import { Subscription } from 'rxjs';
 import { ConfigService } from '../../shared-services/config.service';
 import { GlobalFilterService } from '../../shared-services/global-filter-service';
+import { DataErrorComponent } from '../../global-components/data-error/data-error.component';
 
 @Component({
   selector: 'app-waterfall-chart',
-  imports: [],
+  imports: [DataErrorComponent],
   templateUrl: './waterfall-chart.component.html',
   styleUrl: './waterfall-chart.component.scss'
 })
@@ -15,6 +16,8 @@ export class WaterfallChartComponent implements AfterViewInit, OnDestroy {
   private myChart!: echarts.ECharts;
   private subscription!: Subscription;
   private resizeHandler = () => this.myChart?.resize();
+  public hasError = false;
+  public errorMessage = '';
 
   constructor(
     private configService: ConfigService,
@@ -33,25 +36,42 @@ export class WaterfallChartComponent implements AfterViewInit, OnDestroy {
   }
 
   private loadAndRenderChart(filters?: any): void {
-    const chartDom = document.getElementById(this.data.widgetId);
-    if (!chartDom) return;
+  const chartDom = document.getElementById(this.data.widgetId);
+  if (!chartDom) return;
 
-    if (!this.myChart) {
-      this.myChart = echarts.init(chartDom);
-    }
-
-    this.myChart.showLoading();
-
-    this.configService.getConfig(this.data.apiUrl, filters).subscribe({
-      next: (res) => {
-        this.renderChart(res?.data);
-        this.addResizeListener();
-      },
-      error: () => {
-        this.myChart.showLoading();
-      }
-    });
+  if (!this.myChart) {
+    this.myChart = echarts.init(chartDom);
   }
+
+  this.myChart.showLoading();
+
+  this.configService.getConfig(this.data.apiUrl, filters).subscribe({
+    next: (res) => {
+      const chartData = res?.data;
+
+      const isEmpty = !chartData || (Array.isArray(chartData) && chartData.length === 0);
+
+      if (isEmpty) {
+        this.hasError = true;
+        this.errorMessage = 'No data found for the selected filters.';
+        this.myChart.clear();
+      } else {
+        this.hasError = false;
+        this.renderChart(chartData);
+        this.addResizeListener();
+      }
+
+      this.myChart.hideLoading();
+    },
+    error: (err) => {
+      this.hasError = true;
+      this.errorMessage = err?.error?.message || 'No data available for the chart.';
+      this.myChart?.clear();
+      this.myChart.hideLoading();
+    }
+  });
+}
+
 
   private renderChart(chartData?: { category: string[]; series: any[] }): void {
 
