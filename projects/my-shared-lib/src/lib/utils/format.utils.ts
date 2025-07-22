@@ -32,3 +32,17 @@ export function commaSeparatedValue(value: any): string {
 
   return numericValue.toLocaleString('en-US');
 }
+
+export function roundToNearestInteger(value: number): number {
+  return Math.round(value);
+}
+
+export function formatDecimalWithCommas(value: number | string): string {
+  const num = typeof value === 'number' ? value : parseFloat(value);
+  if (isNaN(num)) return '-';
+
+  const [intPart, decimalPart] = num.toString().split('.');
+  const withCommas = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+
+  return decimalPart ? `${withCommas}.${decimalPart.slice(0, 2)}` : withCommas;
+}

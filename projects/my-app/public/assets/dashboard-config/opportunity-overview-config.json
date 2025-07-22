@@ -46,8 +46,8 @@
       },
       {
         "name": "Customer Type",
-        "key": "line_selection_by_customer_type",
-        "options": "line_selection_by_customer_type",
+        "key": "dropdown_customer_category_filter",
+        "options": "dropdown_customer_category_filter",
         "type": "dropdown",
         "isMultiSelect": true
       },
@@ -66,7 +66,6 @@
         "isMultiSelect": true
       },
       {
-
         "name": "Customer Spec",
         "key": "customer_spec",
         "options": "customer_spec",
@@ -97,8 +96,18 @@
           "useQueryParams": true,
           "useCommaStat": true,
           "triggerFilterEvent": true,
-          "filterKey": ["application_id"],
-          "filterListner": ["widget6","widget7"]
+          "filterKey": [
+            "application_id"
+          ],
+          "filterListner": [
+            "widget6",
+            "widget7"
+          ],
+          "tooltipLabels": {
+            "parent": "Segment",
+            "child": "Customer Name",
+            "value": "Opportunity $"
+          }
         },
         {
           "widgetId": "widget2",
@@ -119,7 +128,11 @@
                   "apiUrl": "/api/v1/grouped-dropdown/financial-summary",
                   "prefix": "$",
                   "useFormatStat": true,
-                   "filterListner": ["widget1","widget6","widget7"]
+                  "filterListner": [
+                    "widget1",
+                    "widget6",
+                    "widget7"
+                  ]
                 },
                 {
                   "widgetId": "widget4",
@@ -134,7 +147,11 @@
                   "apiUrl": "/api/v1/grouped-dropdown/financial-summary",
                   "prefix": "$",
                   "useFormatStat": true,
-                   "filterListner": ["widget1","widget6","widget7"]
+                  "filterListner": [
+                    "widget1",
+                    "widget6",
+                    "widget7"
+                  ]
                 },
                 {
                   "widgetId": "widget5",
@@ -148,7 +165,11 @@
                   "description": "Current Sale ",
                   "apiUrl": "/api/v1/grouped-dropdown/financial-summary",
                   "useFormatStat": true,
-                  "filterListner": ["widget1","widget6","widget7"]
+                  "filterListner": [
+                    "widget1",
+                    "widget6",
+                    "widget7"
+                  ]
                 }
               ]
             },
@@ -173,8 +194,15 @@
                   "useFormatStat": true,
                   "useCommaStat": true,
                   "filterKey": "engine_model_1",
-                  "filterListner": ["widget1","widget7"],
-                  "triggerFilterEvent": true
+                  "filterListner": [
+                    "widget1",
+                    "widget7"
+                  ],
+                  "triggerFilterEvent": true,
+                  "tooltipLabels": {
+                    "category": "Engine Model",
+                    "value": "Opportunity $"
+                  }
                 },
                 {
                   "widgetId": "widget7",
@@ -191,8 +219,15 @@
                   "useFormatStat": true,
                   "useCommaStat": true,
                   "filterKey": "engine_model_1",
-                  "filterListner": ["widget1","widget6"],
-                  "triggerFilterEvent": true
+                  "filterListner": [
+                    "widget1",
+                    "widget6"
+                  ],
+                  "triggerFilterEvent": true,
+                  "tooltipLabels": {
+                    "category": "Engine Model",
+                    "value": "Sales $"
+                  }
                 }
               ]
             }

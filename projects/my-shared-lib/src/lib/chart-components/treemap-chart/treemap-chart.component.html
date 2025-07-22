@@ -1,10 +1,16 @@
 <div class="card mb-5">
-  <div class="card-header" style="border-bottom: none; margin: 0;">
-    <div class="card-title d-flex flex-column  align-items-center margin-bottom-0">
-      <h4 style="margin: 0;">{{data.title}}</h4>
+  <div class="card-header" style="border-bottom: none;">
+    <div class="card-title d-flex flex-column align-items-center">
+      <h4 style="margin: 0;">{{ data.title }}</h4>
     </div>
   </div>
   <div class="card-body">
-    <div id="{{data.widgetId}}" style="width: 100%;height: 450px;"></div>
+    <ng-container *ngIf="!hasError; else errorBlock">
+      <div [id]="data.widgetId" style="height: 450px;"></div>
+    </ng-container>
+
+    <ng-template #errorBlock>
+      <app-data-error [message]="errorMessage" />
+    </ng-template>
   </div>
 </div>

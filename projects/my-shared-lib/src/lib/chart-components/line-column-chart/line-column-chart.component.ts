@@ -5,6 +5,8 @@ import { HttpClient } from '@angular/common/http';
 import { ConfigService } from '../../shared-services/config.service';
 import { GlobalFilterService } from '../../shared-services/global-filter-service';
 import { DataErrorComponent } from '../../global-components/data-error/data-error.component';
+import { roundToNearestInteger } from '../../utils/format.utils';
+import { formatDecimalWithCommas } from '../../utils/format.utils';
 
 @Component({
   selector: 'app-line-column-chart',
@@ -17,7 +19,7 @@ export class LineColumnChartComponent implements AfterViewInit, OnDestroy {
   @Input() data!: any;
   private myChart!: echarts.ECharts;
   public hasError = false;
-public errorMessage = '';
+  public errorMessage = '';
 
 
   constructor(
@@ -46,36 +48,36 @@ public errorMessage = '';
     this.myChart.showLoading();
 
     this.configService.getConfig(this.data.apiUrl, {
-  ...filters,
-  useQueryParams: this.data?.useQueryParams || false
-}).subscribe({
-  next: (res) => {
-    const chartData = this.data?.dataKey ? res[this.data.dataKey] : res;
+      ...filters,
+      useQueryParams: this.data?.useQueryParams || false
+    }).subscribe({
+      next: (res) => {
+        const chartData = this.data?.dataKey ? res[this.data.dataKey] : res;
 
-    // Handle empty or invalid data
-    const isEmpty =
-      !chartData ||
-      !this.resolvePath(chartData, this.data.xAxis)?.length;
+        // Handle empty or invalid data
+        const isEmpty =
+          !chartData ||
+          !this.resolvePath(chartData, this.data.xAxis)?.length;
 
-    if (isEmpty) {
-      this.hasError = true;
-      this.errorMessage = 'No data found for the selected filters.';
-      this.myChart.clear();
-    } else {
-      this.hasError = false;
-      this.renderChart(chartData);
-    }
+        if (isEmpty) {
+          this.hasError = true;
+          this.errorMessage = 'No data found for the selected filters.';
+          this.myChart.clear();
+        } else {
+          this.hasError = false;
+          this.renderChart(chartData);
+        }
 
-    this.myChart.hideLoading();
-    window.addEventListener('resize', this.resizeChart);
-  },
-  error: (err) => {
-    this.hasError = true;
-    this.errorMessage = 'Failed to load chart data. Please try again later.';
-    this.myChart?.clear();
-    this.myChart.hideLoading();
-  }
-});
+        this.myChart.hideLoading();
+        window.addEventListener('resize', this.resizeChart);
+      },
+      error: (err) => {
+        this.hasError = true;
+        this.errorMessage = 'No Data available for the chart.';
+        this.myChart?.clear();
+        this.myChart.hideLoading();
+      }
+    });
 
   }
 
@@ -100,7 +102,14 @@ public errorMessage = '';
     const option: echarts.EChartsOption = {
       tooltip: {
         trigger: 'axis',
-        axisPointer: { type: 'shadow' }
+        axisPointer: { type: 'shadow' },
+        formatter: ((params: any[]) => {
+          const items = (params as any[]).map(p => {
+            const formattedValue = `${formatDecimalWithCommas(p.value)}`;
+            return `${p.seriesName}: ${formattedValue}`;
+          });
+          return items.join('<br/>');
+        }) as echarts.TooltipComponentOption['formatter']
       },
       legend: {
         data: this.data.seriesNames || []
@@ -108,8 +117,8 @@ public errorMessage = '';
       xAxis: {
         type: 'category',
         data: xAxisData,
-        splitLine: { show: false }, 
-        axisLine: { show: true },   
+        splitLine: { show: false },
+        axisLine: { show: true },
         axisTick: { show: true }
       },
       yAxis: [
@@ -117,7 +126,7 @@ public errorMessage = '';
           type: 'value',
           name: this.data.yAxisNames?.[0] || 'Default Left Axis',
           position: 'left',
-          splitLine: { show: false }, 
+          splitLine: { show: false },
           axisLine: { show: true },
           axisTick: { show: true }
         },
@@ -126,22 +135,26 @@ public errorMessage = '';
           name: this.data.yAxisNames?.[1] || 'Default Right Axis',
           position: 'right',
           max: rightAxisMax,
-          splitLine: { show: false }, 
+          splitLine: { show: false },
           axisLine: { show: true },
-          axisTick: { show: true }
+          axisTick: { show: true },
+          axisLabel: {
+            formatter: (value: number) => `${Math.round(value)}`
+          }
         }
+
       ],
       series: [
         {
           name: this.data.seriesNames?.[0] || 'Bar Series',
           type: 'bar',
           yAxisIndex: 0,
-          data: barData.map((v: any) => (v / 1000).toFixed(2)),
+          data: barData.map((v: any) => +v),
           itemStyle: { color: this.data.barColor || '#87CEFA' },
           label: {
             show: true,
             position: 'top',
-            formatter: (params: any) => `$${(+params.value * 1000).toLocaleString()}`
+            formatter: (params: any) => `$${roundToNearestInteger(+params.value).toLocaleString()}`
           },
           barWidth: '40%'
         },
