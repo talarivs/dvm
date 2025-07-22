@@ -162,7 +162,7 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
 
     const option = {
       title: {
-        text: view,
+        text: view || 'Comparison View',
         left: 'center',
         textStyle: {
           fontSize: 14,

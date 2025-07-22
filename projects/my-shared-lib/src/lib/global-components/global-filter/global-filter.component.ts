@@ -115,7 +115,6 @@ export class GlobalFilterComponent {
         const patchValue = valueArray;
 
         setTimeout(() => {
-          
           this.filterForm.patchValue(
             {
               [formKey]: patchValue,
@@ -126,7 +125,8 @@ export class GlobalFilterComponent {
           this.globalFilterService.updateFilterSelection(
             formKey,
             patchValue,
-            this.filters?.find((elm: any) => elm.key === formKey)?.isQueryParam || false
+            this.filters?.find((elm: any) => elm.key === formKey)
+              ?.isQueryParam || false
           );
         }, 4000);
       }
@@ -159,7 +159,9 @@ export class GlobalFilterComponent {
           ? this.filterForm.value[elm.key]
           : [this.filterForm.value[elm.key]];
 
-         const filteredValues = values.filter((v: any) =>  v !== 'all' && v !== 'Select All');
+        const filteredValues = values.filter(
+          (v: any) => v !== 'all' && v !== 'Select All'
+        );
 
         if (!!filteredValues?.length) {
           where.push({
@@ -187,5 +189,9 @@ export class GlobalFilterComponent {
 
     // Notify subscribers (like charts and stat cards) of the reset
     this.globalFilterService.updateAllFilters(defaultFilters);
+  }
+  selectedKey: string = '';
+  onButtonSelectionChange(key: string) {
+    this.selectedKey = key;
   }
 }
