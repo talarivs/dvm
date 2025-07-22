@@ -62,7 +62,7 @@ export class TreemapChartComponent implements AfterViewInit, OnDestroy {
 
     this.myChart.showLoading();
 
-    this.configService.getConfig(this.data.apiUrl, {
+    this.configService.getConfig(this.data?.apiUrl, {
       ...filters,
       useQueryParams: this.data?.useQueryParams || false
     }).subscribe({
@@ -177,10 +177,27 @@ export class TreemapChartComponent implements AfterViewInit, OnDestroy {
     this.myChart.setOption({ series: [{ type: 'treemap', data: updated }] });
   }
 
+  // private resetHighlight(): void {
+  //   this.selectedCustomer = null;
+
+  //   const reset = JSON.parse(JSON.stringify(this.originalTreemapData));
+  //   reset.forEach((parent: any) => {
+  //     parent.children?.forEach((child: any) => {
+  //       child.itemStyle = { opacity: 1 };
+  //     });
+  //   });
+
+  //   this.myChart.setOption({ series: [{ type: 'treemap', data: reset }] });
+  // }
   private resetHighlight(): void {
     this.selectedCustomer = null;
 
-    const reset = JSON.parse(JSON.stringify(this.originalTreemapData));
+    if (!this.originalTreemapData) {
+        console.error('originalTreemapData is undefined');
+        return;
+    }
+
+    const reset = structuredClone(this.originalTreemapData);
     reset.forEach((parent: any) => {
       parent.children?.forEach((child: any) => {
         child.itemStyle = { opacity: 1 };

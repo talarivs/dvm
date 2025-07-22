@@ -1,6 +1,7 @@
 {
+  "dashboard-name": "Customer Overview",
   "filters": {
-    "apiUrl": "https://dev-off-highway.alpha.simadvisory.com/off_highway/dashboard/dropdown",
+    "apiUrl": "https://dev-off-highway.alpha.simadvisory.com/off_highway/dashboard/drop-down/overview",
     "content": [
       {
         "name": "Region",
@@ -70,27 +71,22 @@
         "options": "aex_24_23",
         "type": "dropdown",
         "isMultiSelect": true
+      },
+      {
+        "key": "ComparisonView",
+        "label": "Comparison View",
+        "type": "button",
+        "isQueryParam": true
+      },
+      {
+        "key": "FilteredView",
+        "label": "Filtered View",
+        "type": "button",
+        "isQueryParam": true
       }
     ]
   },
   "pageContent": [
-    {
-      "id": "row1",
-      "columns": [
-        {
-          "widgetId": "widget1-1",
-          "type": "button",
-          "name": "Comparison View",
-          "class": "col-12 col-md-6 col-sm-12 col-lg-2"
-        },
-        {
-          "widgetId": "widget1-2",
-          "type": "button",
-          "name": "Filtered View",
-          "class": "col-12 col-md-6 col-sm-12 col-lg-2"
-        }
-      ]
-    },
     {
       "id": "row2",
       "title": "",
@@ -113,7 +109,7 @@
               "type": "line",
               "linecolor": "blue",
               "bgcolor": "rgba(25, 18, 22, 0.2)"
-            },        
+            },
             {
               "type": "line",
               "linecolor": "#0E4B6C",
@@ -124,11 +120,14 @@
               "linecolor": "red",
               "bgcolor": "rgba(150, 50, 100, 0.2)"
             },
-             {
+            {
               "type": "scatter",
-              "tooltip": "custom"
+              "tooltip": "custom",
+              "bubbleColor": "appId"
             }
-          ]
+          ],
+          "useQueryParams": true,
+          "triggerFilterEvent": true
         },
         {
           "widgetId": "widget2-2",
@@ -150,7 +149,6 @@
               "showTotal": true,
               "prop": "name",
               "width": 200
-
             },
             {
               "name": "Customer Spec",
@@ -158,7 +156,6 @@
               "showTotal": true,
               "prop": "name",
               "width": 200
-
             },
             {
               "name": "Total Impact",
@@ -167,11 +164,23 @@
               "width": 50
             },
             {
-              "name": "Price Range",
+              "name": "Price Change",
               "expandabile": false,
               "prop": "priceChange",
               "width": 50
             }
+          ],
+          "filterKey": [
+            "customer_spec",
+            "id"
+          ],
+          "filterListner": [
+            "widget2-1"
+          ],
+          "triggerOnParamChange": false,
+          "deleteKey": [
+            "customer_spec",
+            "id"
           ]
         }
       ]

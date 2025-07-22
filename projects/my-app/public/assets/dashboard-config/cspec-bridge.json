@@ -1,4 +1,5 @@
 {
+  "dashboard-name": "CSpec Bridge",
   "filters": {
     "apiUrl": "https://dev-off-highway.alpha.simadvisory.com/off_highway/dashboard/dropdown",
     "content": [

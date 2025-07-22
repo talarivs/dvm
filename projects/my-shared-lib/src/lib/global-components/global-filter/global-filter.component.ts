@@ -16,6 +16,8 @@ import { MatSliderComponent } from '../mat-slider/mat-slider.component';
 import { elementAt, startWith } from 'rxjs';
 import { MatIcon } from '@angular/material/icon';
 import { GlobalFilterService } from '../../shared-services/global-filter-service';
+import { ActivatedRoute } from '@angular/router';
+import { ButtonComponent } from "../button/button.component";
 
 @Component({
   selector: 'app-global-filter',
@@ -28,7 +30,8 @@ import { GlobalFilterService } from '../../shared-services/global-filter-service
     GlobalDropdownComponent,
     MatSliderComponent,
     MatIcon,
-  ],
+    ButtonComponent
+],
   templateUrl: './global-filter.component.html',
   styleUrl: './global-filter.component.scss',
 })
@@ -38,7 +41,7 @@ export class GlobalFilterComponent {
   options: any = {};
   filterForm: FormGroup = new FormGroup({});
 
-  constructor(private http: HttpClient, private configService: ConfigService, private globalFilterService: GlobalFilterService) {}
+  constructor(private http: HttpClient, private configService: ConfigService, private globalFilterService: GlobalFilterService,  private route: ActivatedRoute) {}
 
   ngOnInit(): void {
     const { apiUrl } = this.config;
@@ -47,6 +50,37 @@ export class GlobalFilterComponent {
     this.filters.forEach((item: any) => {
       this.filterForm.addControl(item?.key, new FormControl(null));
     });
+
+       const queryParams = this.route.snapshot.queryParams;
+
+       const paramKeyToFormKeyMap: { [key: string]: string } = {
+         customerSpec: 'customer_spec',
+       };
+
+       Object.keys(queryParams).forEach((paramKey) => {
+         const formKey = paramKeyToFormKeyMap[paramKey];
+         const rawValue = queryParams[paramKey];
+
+         if (formKey && this.filterForm.contains(formKey)) {
+           const isMultiSelect = this.config.content.find(
+             (f: any) => f.key === formKey
+           )?.isMultiSelect;
+
+           const valueArray = Array.isArray(rawValue)
+             ? rawValue
+             : typeof rawValue === 'string' && rawValue.includes(',')
+             ? rawValue.split(',').map(decodeURIComponent)
+             : isMultiSelect
+             ? [rawValue]
+             : rawValue;
+
+           const patchValue = valueArray;
+           this.filterForm.get(formKey)?.patchValue(patchValue);
+         }
+       });
+
+
+
 
     this.filterForm.valueChanges
       .pipe(startWith(this.filterForm.value))

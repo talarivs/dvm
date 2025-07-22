@@ -16,29 +16,52 @@ import { GlobalFilterService } from '../../shared-services/global-filter-service
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 @Component({
   selector: 'lib-drill-down',
-  imports: [NgxDatatableModule, CommonModule, MatIconModule, MatMenuModule,MatProgressSpinnerModule],
+  imports: [
+    NgxDatatableModule,
+    CommonModule,
+    MatIconModule,
+    MatMenuModule,
+    MatProgressSpinnerModule,
+  ],
   templateUrl: './drill-down.component.html',
   styleUrl: './drill-down.component.scss',
 })
 export class DrillDownComponent implements AfterViewInit {
   @Input() data!: any;
+  @Input() set widgetId(val: string) {
+    this._widgetId = val;
+  }
+  get widgetId(): string {
+    return this._widgetId || this.data?.widgetId;
+  }
+  private _widgetId!: string;
+
   flattenedRows: any[] = [];
   visibleColumns: any[] = [];
   rawData: any;
   showTotalLevels: number[] = [];
-  private filterSub!: Subscription;
   @ViewChild('treeCell', { static: true }) treeCell!: TemplateRef<any>;
   selectedCell: any;
-  isLoading=true;
+  isLoading = true;
+  customerName = '';
+  customerSpec = '';
   constructor(
     private configService: ConfigService,
     private router: Router,
     private globalFilterService: GlobalFilterService
   ) {
     this.globalFilterService.filter$.subscribe((filters) => {
-      if (Object.keys(filters).length !== 0) {
-        this.loadAndRenderChart(filters);
-      }
+      const triggerWidgetId = filters?.widgetId;
+      const listenerIds = this.data?.filterListner || [];
+      const deleteKey: any = this.data?.deleteKey;
+
+      deleteKey?.forEach((key: any) => {
+        if (key in filters.requestParams) {
+          delete filters.requestParams[key];
+        }
+      });
+      if (triggerWidgetId && !listenerIds.includes(triggerWidgetId)) return;
+      this.loadAndRenderChart(filters);
     });
   }
 
@@ -47,15 +70,15 @@ export class DrillDownComponent implements AfterViewInit {
   }
 
   private loadAndRenderChart(filters?: any): void {
-    this.configService.getConfig(this.data.apiUrl, filters).subscribe({
+    this.configService.getConfig(this.data?.apiUrl, filters).subscribe({
       next: (res) => {
         this.rawData = res;
         this.showTotalLevels = this.getShowTotalLevels();
         this.flattenTree(this.rawData);
         this.updateVisibleColumns();
-        this.isLoading=false;
+        this.isLoading = false;
       },
-      error: () => {},
+      error: () => { },
     });
   }
 
@@ -123,7 +146,7 @@ export class DrillDownComponent implements AfterViewInit {
           return {
             name: header.name,
             prop: header.prop,
-            width: header.width || undefined
+            width: header.width || undefined,
           };
         }
       })
@@ -165,21 +188,36 @@ export class DrillDownComponent implements AfterViewInit {
   }
   onCellActivate(event: any) {
     if (event.type === 'click') {
-      const rowIndex = event.rowIndex;
       const columnProp = event.column.prop || this.toProp(event.column.name);
-      const cellValue = event.row[columnProp];
-
-      this.selectedCell = {
-        rowIndex,
-        columnProp,
-      };
-
-      console.log('Selected cell value:', cellValue);
+      if (columnProp == 'customerName') {
+      } else if (columnProp == 'customerSpec') {
+        this.customerName = event.row.parent.parent.name;
+        this.customerSpec = event.row['name'];
+        this.globalFilterService.updateFilterSelection(
+          'id',
+          event.row['id'],
+          false,
+          this.widgetId
+        );
+        this.globalFilterService.updateFilterSelection(
+          'customer_spec',
+          [this.customerSpec],
+          false,
+          this.widgetId
+        );
+      }
     }
   }
-  navigateTo(page: string, row: any): void {
-    this.router.navigate([`/${page}`], {
-      queryParams: { id: row.id }, // optional
-    });
+ 
+  navigateTo(path: string, row: any): void {
+    const queryParams: any = {};
+
+    if (row?.name) queryParams.customerSpec = row.name;
+
+    const queryString = new URLSearchParams(queryParams).toString();
+    const fullUrl = `${location.origin}/${path}?${queryString}`;
+
+    console.log('Navigating to:', fullUrl);
+    window.open(fullUrl, '_blank');
   }
 }
