@@ -84,7 +84,7 @@
           "type": "waterfall-stack",
           "title": "Proposed ESP",
           "class": "col-12 col-md-10 col-sm-12 col-lg-12",
-          "apiUrl": "http://localhost:8085/off_highway/dashboard/totalBreakdown",
+          "apiUrl": "https://dev-off-highway.alpha.simadvisory.com/off_highway/dashboard/totalBreakdown",
           "categories": [
             "PID",
             "ACO",
