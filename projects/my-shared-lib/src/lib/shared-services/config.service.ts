@@ -111,7 +111,7 @@ export class ConfigService {
     ];
 
     const dynamicFilters = Object.entries(requestParamFilters)
-      .filter(([_, value]) => value !== null && value !== undefined && value !== '')
+      .filter(([_, value]) => (value !== null && value !== undefined && value !== '0') || (Array.isArray(value) && value?.length > 0))
       .map(([key, value]) => ({
         attributeName: key,
         operator: '=',

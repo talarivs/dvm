@@ -107,13 +107,14 @@ export class GlobalFilterComponent {
               }
               return filter;
             });
-            Object.entries(res).map(([key, value]) => {
-              if (this.globalFilterService.activeFilter !== key) {
-                this.options[key] = value;
-              }
-            });
-            console.log(this.options);
-          });
+            if (!!res) {
+              Object.entries(res)?.map(([key, value]) => {
+                if (this.globalFilterService.activeFilter !== key) {
+                  this.options[key] = value;
+                }
+              });
+            }
+        });
       });
   }
 
@@ -143,7 +144,8 @@ export class GlobalFilterComponent {
           ? this.filterForm.value[elm.key]
           : [this.filterForm.value[elm.key]];
 
-        if (values.length > 0) {
+
+        if (values?.length > 0) {
           where.push({
             attributeName: elm.key,
             operator: '=',

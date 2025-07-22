@@ -72,7 +72,7 @@ export class GlobalDropdownComponent
     if (!!this.data?.apiUrl) {
       this.configService.getConfig(this.data?.apiUrl, null, this.data?.method).subscribe({
         next: (res) => {
-        this.options = res || [];
+        this.options = res?.data || [];
         this.filteredOptions = this.options;
         this.data.optionsList = this.options;
         },
@@ -112,7 +112,7 @@ export class GlobalDropdownComponent
     this.onChangeFn(this.selected);
     this.onTouchedFn();
     if (this.data && this.data?.key) {
-      this.globalFilterService.activeFilter = this.data.key;
+      this.globalFilterService.activeFilter = this.data?.key;
       this.globalFilterService.updateFilterSelection(
         this.data?.key,
         this.selected,
