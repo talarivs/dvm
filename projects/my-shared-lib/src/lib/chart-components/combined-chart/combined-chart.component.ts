@@ -61,59 +61,31 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
   private renderChart(chartData?: any, view = ''): void {
     let config: any;
     let scatterSizes: number[] = [];
-    let uniqueBubbles: any;
+    // let uniqueBubbles: any;
     this.data.chartConfig.forEach((cfg: any, index: number) => {
       if (cfg.type === 'scatter') {
         const rawSeries = chartData[`series${index + 1}`];
         const seriesData = Array.isArray(rawSeries)
           ? rawSeries
           : rawSeries?.value ?? [];
-        uniqueBubbles = [
-          ...new Set(seriesData.map((item: any) => item[cfg.bubbleColor])),
-        ];
+        // uniqueBubbles = [
+        //   ...new Set(seriesData.map((item: any) => item[cfg.bubbleColor])),
+        // ];
         scatterSizes.push(...seriesData.map((d: any) => d.value?.[2] || 0));
       }
     });
 
-    const colors = [
-      '#D62728',
-      '#1F77B4',
-      '#FF7F0E',
-      '#2CA02C',
-      '#9467BD',
-      '#8C564B',
-      '#E377C2',
-      '#7F7F7F',
-      '#BCBD22',
-      '#17BECF',
+    const colors: any = {
+      Default: '#424242',
+      Special: '#00578A',
+      Large: '#DA281C',
+      'EBU Direct': '#738B1F',
+    };
 
-      '#00429D',
-      '#73A2C6',
-      '#FDB863',
-      '#E66101',
-      '#5E3C99',
-      '#A6CEE3',
-      '#B2DF8A',
-      '#FB9A99',
-      '#FDBF6F',
-      '#CAB2D6',
-
-      '#1B9E77',
-      '#D95F02',
-      '#7570B3',
-      '#E7298A',
-      '#66A61E',
-      '#E6AB02',
-      '#A6761D',
-      '#666666',
-      '#B15928',
-      '#386CB0',
-    ];
-
-    const appIdColorMap: any = {};
-    uniqueBubbles.forEach((colorKey: any, idx: any) => {
-      appIdColorMap[colorKey] = colors[idx % colors.length];
-    });
+    // const appIdColorMap: any = {};
+    // uniqueBubbles.forEach((colorKey: any, idx: any) => {
+    //   appIdColorMap[colorKey] = colors[idx % colors.length];
+    // });
     const minSizeValue = Math.min(...scatterSizes);
     const maxSizeValue = Math.max(...scatterSizes);
 
@@ -157,11 +129,30 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
             symbolSize: (point: any) =>
               this.normalizeBubbleSize(point[2], minSizeValue, maxSizeValue),
             itemStyle: {
-              opacity: 0.8,
+              opacity: 0.9,
               color: (params: any) => {
                 const colorKey = params.data[config.bubbleColor];
-                return appIdColorMap[colorKey] || '#999'; // default gray if missing
+                const baseColor = colors[colorKey] || '#999';
+
+                return {
+                  type: 'radial',
+                  x: 0.4, // center of gradient
+                  y: 0.3,
+                  r: 1,
+                  colorStops: [
+                    {
+                      offset: 0,
+                      color: '#fff', // highlight at center (can also use tiny lighten of baseColor)
+                    },
+                    {
+                      offset: 1,
+                      color: baseColor, // main color on edges
+                    },
+                  ],
+                };
               },
+              shadowBlur: 10,
+              shadowColor: 'rgba(0, 0, 0, 0.3)',
             },
           };
         default:
@@ -187,7 +178,7 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
       },
       // legend: {
       //   show: true,
-      //   top: 60,
+      //   top: 5,
       // },
 
       tooltip: {
@@ -219,9 +210,17 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
             <div style="text-align: center;">${
               params.data.certification || '-'
             }</div>
-            <div>${params.data.volumes || '-'}</div>
-            <div>${params.data.impact || '-'}</div>
-          </div>
+            <div>
+  ${
+    params.data.impact != null
+      ? Number(params.data.impact).toLocaleString('en-US', {
+          minimumFractionDigits: 0,
+          maximumFractionDigits: 0,
+        })
+      : '-'
+  }
+</div>       
+              </div>
 
           <div style="display: flex; justify-content: space-between; font-size: 12px; color: #666;">
             <div>Displacement</div>
@@ -239,7 +238,7 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
         name: this.data.xAxisLabel,
         nameLocation: 'center',
         nameGap: 20,
-        min: 50,
+        min: 30,
         axisLabel: {
           fontSize: 10,
         },
@@ -278,7 +277,7 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
     }, 1000);
     this.myChart.on('click', (params: any) => {
       if (params.seriesType === 'scatter') {
-        console.log(params.data)
+        console.log(params.data);
       }
     });
   }
@@ -287,15 +286,19 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
     value: number,
     minValue: number,
     maxValue: number,
-    minSize = 1,
-    maxSize = 12
+    minSize = 5,
+    maxSize = 40,
+    scaleExponent = 0.5 // 0.5 = square root, <1 flattens, >1 exaggerates
   ): number {
     if (!value || maxValue === minValue) return (minSize + maxSize) / 2;
-    const logMin = Math.log(minValue + 1);
-    const logMax = Math.log(maxValue + 1);
-    const logValue = Math.log(value + 1);
-    const scale = (logValue - logMin) / (logMax - logMin);
-    return scale * (maxSize - minSize) + minSize;
+
+    // Normalize value between 0 and 1
+    const normalized = (value - minValue) / (maxValue - minValue);
+
+    // Apply exponent to control visual spacing
+    const scaled = Math.pow(normalized, scaleExponent);
+
+    return scaled * (maxSize - minSize) + minSize;
   }
 
   renderTooltipChart(data: any) {
@@ -317,7 +320,7 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
       //   },
       // },
       legend: {
-        data: ['Min Price', 'Max Price', 'Price Change %'],
+        data: ['Current Price', 'Proposed Price', 'Price Change %'],
         top: 0,
       },
       xAxis: {
@@ -350,7 +353,7 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
       ],
       series: [
         {
-          name: 'Min Price',
+          name: 'Current Price',
           type: 'bar',
           data: [data.minPrice],
           barWidth: 40,
@@ -368,7 +371,7 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
           },
         },
         {
-          name: 'Max Price',
+          name: 'Proposed Price',
           type: 'bar',
           data: [data.maxPrice],
           barWidth: 40,

@@ -40,7 +40,12 @@ export class DrillDownComponent implements AfterViewInit {
   visibleColumns: any[] = [];
   rawData: any;
   showTotalLevels: number[] = [];
+
   @ViewChild('treeCell', { static: true }) treeCell!: TemplateRef<any>;
+  @ViewChild('percentageCell', { static: true })
+  percentageCell!: TemplateRef<any>;
+  @ViewChild('numberCell', { static: true }) numberCell!: TemplateRef<any>;
+
   selectedCell: any;
   isLoading = true;
   customerSpec = '';
@@ -50,10 +55,14 @@ export class DrillDownComponent implements AfterViewInit {
   ) {
     combineLatest([
       this.globalFilterService.filter$,
-      this.globalFilterService.currentFilter$
+      this.globalFilterService.currentFilter$,
     ]).subscribe(([filters, currentFilter]) => {
       const deleteKey: any = this.data?.deleteKey;
-      if (currentFilter?.key === 'button' || deleteKey?.includes(currentFilter?.key)) return;
+      if (
+        currentFilter?.key === 'button' ||
+        deleteKey?.includes(currentFilter?.key)
+      )
+        return;
       const triggerWidgetId = filters?.widgetId;
       const listenerIds = this.data?.filterListner || [];
 
@@ -67,7 +76,6 @@ export class DrillDownComponent implements AfterViewInit {
 
       this.loadAndRenderChart(filters);
     });
-
   }
 
   ngAfterViewInit(): void {
@@ -79,12 +87,12 @@ export class DrillDownComponent implements AfterViewInit {
       next: (res) => {
         this.rawData = res;
         this.showTotalLevels = this.getShowTotalLevels();
-        this.grandTotalRow = this.createTotalRow(this.rawData, 1, 'Total'); 
+        this.grandTotalRow = this.createTotalRow(this.rawData, 1, 'Total');
         this.flattenTree(this.rawData);
         this.updateVisibleColumns();
         this.isLoading = false;
       },
-      error: () => { },
+      error: () => {},
     });
   }
 
@@ -124,32 +132,26 @@ export class DrillDownComponent implements AfterViewInit {
       }
     });
 
-    let encounteredExpandable = false;
-
     this.visibleColumns = this.data.headers
       .map((header: any, index: number) => {
-        if (header.expandabile) {
-          const column: any = {
-            name: header.name,
-            cellTemplate: this.treeCell,
-            levelIndex: index,
-            prop: header.prop,
-            width: header.width || undefined,
-          };
+        const column: any = {
+          name: header.name,
+          prop: header.prop,
+          width: header.width || undefined,
+        };
 
-          if (!encounteredExpandable || expandedLevels.has(index)) {
-            encounteredExpandable = true;
-            return column;
-          } else {
-            return null;
-          }
-        } else {
-          return {
-            name: header.name,
-            prop: header.prop,
-            width: header.width || undefined,
-          };
+        if (header.expandabile) {
+          column.cellTemplate = this.treeCell;
+          column.levelIndex = index;
         }
+
+        if (header.type === 'percentage') {
+          column.cellTemplate = this.percentageCell;
+        } else if (header.type === 'number') {
+          column.cellTemplate = this.numberCell;
+        }
+
+        return column;
       })
       .filter(Boolean);
   }
@@ -189,7 +191,7 @@ export class DrillDownComponent implements AfterViewInit {
   }
   onCellActivate(event: any) {
     if (event.type === 'click') {
-       if (event.column.name == 'Customer Spec') {
+      if (event.column.name == 'Customer Spec') {
         this.customerSpec = event.row['name'];
         this.globalFilterService.updateFilterSelection(
           'id',
