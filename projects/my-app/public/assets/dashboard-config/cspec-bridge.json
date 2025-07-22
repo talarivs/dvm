@@ -46,8 +46,8 @@
       },
       {
         "name": "Customer Type",
-        "key": "line_selection_by_customer_type",
-        "options": "line_selection_by_customer_type",
+        "key": "dropdown_customer_category_filter",
+        "options": "dropdown_customer_category_filter",
         "type": "dropdown",
         "isMultiSelect": true
       },
@@ -84,7 +84,7 @@
           "type": "waterfall-stack",
           "title": "Proposed ESP",
           "class": "col-12 col-md-10 col-sm-12 col-lg-12",
-          "apiUrl": "http://localhost:8085/off_highway/dashboard/totalBreakdown",
+          "apiUrl": "/off_highway/dashboard/totalBreakdown",
           "categories": [
             "PID",
             "ACO",

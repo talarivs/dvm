@@ -47,8 +47,8 @@
       },
       {
         "name": "Customer Type",
-        "key": "line_selection_by_customer_type",
-        "options": "line_selection_by_customer_type",
+        "key": "dropdown_customer_category_filter",
+        "options": "dropdown_customer_category_filter",
         "type": "dropdown",
         "isMultiSelect": true
       },
