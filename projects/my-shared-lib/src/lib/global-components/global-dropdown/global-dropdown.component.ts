@@ -51,7 +51,8 @@ import { MatPseudoCheckboxModule } from '@angular/material/core';
   styleUrl: './global-dropdown.component.scss',
 })
 export class GlobalDropdownComponent
-  implements ControlValueAccessor, OnInit, OnChanges {
+  implements ControlValueAccessor, OnInit, OnChanges
+{
   @Input() data: any;
   @Input() options: any[] = [];
   @Output() filterChanged = new EventEmitter<any>();
@@ -63,14 +64,14 @@ export class GlobalDropdownComponent
 
   selectedDropdownList: { [key: string]: any[] } = {};
 
-  private onChangeFn: (value: any) => void = () => { };
-  private onTouchedFn: () => void = () => { };
+  private onChangeFn: (value: any) => void = () => {};
+  private onTouchedFn: () => void = () => {};
 
   constructor(
     private http: HttpClient,
     private configService: ConfigService,
     private globalFilterService: GlobalFilterService
-  ) { }
+  ) {}
 
   ngOnChanges(changes: SimpleChanges): void {
     if (!!this.data?.apiUrl) {
@@ -138,27 +139,24 @@ export class GlobalDropdownComponent
       });
   }
 
-  checkSelectedVal() {
+  checkSelectedVal(event: any) {
     const visibleOptions = this.filteredOptions || [];
     const allVisibleValues = visibleOptions.map((opt) => opt); // If opt is object, map to opt.value or opt[data.key]
     const alreadySelected = this.selected || [];
-
-    if (this.isAllSelected) {
-      // remove visible options from selected
-      this.selected = this.selected.filter(
-        (sel) => !allVisibleValues.includes(sel)
-      );
-    } else if (alreadySelected[0] !== 'all') {
-      this.selected = [...alreadySelected];
+    if (this.data?.isMultiSelect) {
+      if (!event.includes('all')) {
+        // remove visible options from selected
+        this.selected = this.selected?.filter((elm: any) => elm !== 'all')?.length === this.filteredOptions?.length ? [] : [...event];
+      } else {
+        this.selected = ['all', ...this.filteredOptions];
+      }
     } else {
-      // add all visible values
-      const combined = new Set([...alreadySelected, ...allVisibleValues]);
-      this.selected = Array.from(combined);
+      this.selected = event;
     }
   }
 
   onChange(event: any): void {
-    this.checkSelectedVal();
+    this.checkSelectedVal(event);
 
     if (this.suppressSelectionChange) return;
     this.onChangeFn(this.selected);
@@ -167,14 +165,16 @@ export class GlobalDropdownComponent
       this.globalFilterService.activeFilter = this.data?.key;
       this.globalFilterService.updateFilterSelection(
         this.data?.key,
-        this.selected?.filter(
+        this.data.isMultiSelect ? this.selected?.filter(
           (elm: any) => elm !== 'all' && elm !== 'Select All'
-        ),
+        ): [this.selected],
         this.data?.isQueryParam
       );
     }
     this.filterChanged.emit(
-      this.selected?.filter((elm: any) => elm !== 'all' && elm !== 'Select All')
+      this.data.isMultiSelect ? this.selected?.filter(
+          (elm: any) => elm !== 'all' && elm !== 'Select All'
+        ): [this.selected]
     );
   }
 
@@ -191,5 +191,5 @@ export class GlobalDropdownComponent
     this.onTouchedFn = fn;
   }
 
-  setDisabledState?(isDisabled: boolean): void { }
+  setDisabledState?(isDisabled: boolean): void {}
 }

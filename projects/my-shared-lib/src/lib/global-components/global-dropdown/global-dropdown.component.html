@@ -1,7 +1,7 @@
 <div class="filter-container">
   <label class="filter-label">{{ data?.name }}</label>
   <mat-form-field class="custom-filter" appearance="outline">
-    <mat-select [(ngModel)]="selected" (selectionChange)="onChange($event)" [multiple]="data?.isMultiSelect" placeholder="All">
+    <mat-select [(ngModel)]="selected" (ngModelChange)="onChange($event)" [multiple]="data?.isMultiSelect" placeholder="All">
 
       <mat-option>
         <ngx-mat-select-search [formControl]="searchCtrl" [placeholderLabel]="'Search...'"
@@ -12,9 +12,8 @@
       <mat-option 
         *ngIf="data?.isMultiSelect"
         value="all"
-        
         (click)="toggleSelectAll($event)"
-        [disabled]="filteredOptions.length === 0">
+        [disabled]="filteredOptions.length <= 1">
         Select All
       </mat-option>
 
