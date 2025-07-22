@@ -108,28 +108,38 @@ export class TreemapChartComponent implements AfterViewInit, OnDestroy {
     });
 
     const option: echarts.EChartsOption = {
-      tooltip: {
-        trigger: 'item',
-        formatter: (params: any) => {
-          const path = params.treePathInfo;
-          const parentName = path?.[1]?.name || '';
-          const childName = params.name || '';
-          const value = params.value ?? '';
-          const formattedValue = this.data.useCommaStat
-            ? commaSeparatedValue(value)
-            : value;
+      tooltip: { 
+  trigger: 'item',
+  formatter: (params: any) => {
+    const path = params.treePathInfo;
+    const parentName = path?.[1]?.name || '';
+    const childName = params.name || '';
+    const value = params.value ?? '';
+    const currentSales = params.data?.CurrentSales ?? null;
 
-          const tooltipLabels = this.data.tooltipLabels || {};
-          const parentLabel = tooltipLabels.parent || 'Parent';
-          const childLabel = tooltipLabels.child || 'Child';
-          const valueLabel = tooltipLabels.value || 'Value';
+    const formattedValue = this.data.useCommaStat
+      ? commaSeparatedValue(value)
+      : value;
 
-          return `
+    const formattedSales = this.data.useCommaStat
+      ? commaSeparatedValue(currentSales)
+      : currentSales;
+
+    const tooltipLabels = this.data.tooltipLabels || {};
+    const parentLabel = tooltipLabels.parent || 'Parent';
+    const childLabel = tooltipLabels.child || 'Child';
+    const valueLabel = tooltipLabels.value || 'Value';
+    const salesLabel = tooltipLabels.sales || 'Current Sales'; // ✅ Configurable
+
+    return `
       ${parentLabel}: ${parentName}<br/>
       ${childLabel}: ${childName}<br/>
-      ${valueLabel}: ${formattedValue}`;
-        }
-      }
+      ${valueLabel}: ${formattedValue}<br/>
+      ${salesLabel}: ${formattedSales}
+    `;
+  }
+}
+
       ,
       series: [
         {

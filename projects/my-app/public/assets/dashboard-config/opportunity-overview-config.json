@@ -106,7 +106,8 @@
           "tooltipLabels": {
             "parent": "Segment",
             "child": "Customer Name",
-            "value": "Opportunity $"
+            "value": "Opportunity $",
+            "sales": "Current Engine System Sales $"
           }
         },
         {
