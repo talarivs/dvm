@@ -72,17 +72,14 @@ export class GlobalDropdownComponent
     if (!!this.data?.apiUrl) {
       this.configService.getConfig(this.data?.apiUrl, null, this.data?.method).subscribe({
         next: (res) => {
-        const key = this.data.options;
-        const optionValues = res[key] || [];
-
-        this.options = optionValues;
-          this.filteredOptions = this.options;
+        this.options = res?.data || [];
+        this.filteredOptions = this.options;
         this.data.optionsList = this.options;
         },
         error: (err) => console.error(err),
       });
     } else {
-      this.filteredOptions = this.data?.optionsList || [];
+        this.filteredOptions = this.options || [];
     }
   }
 
@@ -97,7 +94,7 @@ export class GlobalDropdownComponent
         startWith(''),
         map((searchText) => {
           const lower = (searchText || '').toLowerCase();
-          return this.data?.optionsList?.filter((opt: any) => {
+          return this.options?.filter((opt: any) => {
             const valueToCheck =
               typeof opt === 'string'
                 ? opt
@@ -114,8 +111,8 @@ export class GlobalDropdownComponent
   onChange(): void {
     this.onChangeFn(this.selected);
     this.onTouchedFn();
-
     if (this.data && this.data?.key) {
+      this.globalFilterService.activeFilter = this.data?.key;
       this.globalFilterService.updateFilterSelection(
         this.data?.key,
         this.selected,
