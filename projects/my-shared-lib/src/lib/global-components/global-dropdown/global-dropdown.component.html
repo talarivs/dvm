@@ -1,35 +1,38 @@
 <div class="filters-row" style="display: flex; flex-wrap: wrap; gap: 16px">
   <div class="filter-container">
     <label class="filter-label">{{ data?.name }}</label>
-    <ng-select
-      [items]="filteredOptions"
-      [multiple]="data?.isMultiSelect"
-      [closeOnSelect]="false"
-      [(ngModel)]="selected"
-      [searchable]="true"
-      [clearable]="true"
-      [placeholder]="'All'"
-      (change)="onChange($event)"
-    >
+    <ng-select [items]="filteredOptions" [multiple]="data?.isMultiSelect" [closeOnSelect]="false" [(ngModel)]="selected"
+      [searchable]="true" [clearable]="true" [placeholder]="'All'" (change)="onChange($event)">
       <ng-template ng-header-tmp>
         <div class="custom-option" *ngIf="data?.isMultiSelect">
-          <input
-            type="checkbox"
-            id="select-all"
-            [checked]="isAllSelected"
-            (change)="toggleSelectAll($event)"
-          />
+          <input type="checkbox" id="select-all" [checked]="isAllSelected" (change)="toggleSelectAll($event)" />
           <label for="select-all">&nbsp;Select All</label>
         </div>
       </ng-template>
 
       <ng-template ng-option-tmp let-item="item" let-index="index">
-        <input
-          id="item-{{ index }}"
-          type="checkbox"
-          [checked]="isItemSelected(item)"
-        />
+        <input id="item-{{ index }}" type="checkbox" [checked]="isItemSelected(item)" />
         {{ item }}
+      </ng-template>
+
+      <!-- <ng-template ng-multi-label-tmp let-items="items">
+        <span *ngFor="let item of items.slice(0, 3); let i = index">
+          {{ item }}<span *ngIf="i < 2 && i < items.length - 1">, </span>
+        </span>
+        <span *ngIf="items?.length > 3"> +{{ items.length - 3 }} more </span>
+      </ng-template> -->
+      <ng-template ng-multi-label-tmp let-items="items" let-clear="clear">
+        <div class="custom-multi-label-wrapper">
+          <ng-container *ngFor="let item of items.slice(0, 2)">
+            <span class="tag-chip">
+              {{ item }}
+              <span class="tag-clear" (click)="clear(item)">×</span>
+            </span>
+          </ng-container>
+          <span class="tag-summary" *ngIf="items.length > 2">
+            +{{ items.length - 2 }} more
+          </span>
+        </div>
       </ng-template>
     </ng-select>
   </div>

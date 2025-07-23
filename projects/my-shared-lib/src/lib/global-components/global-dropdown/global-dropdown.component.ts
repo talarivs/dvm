@@ -143,7 +143,6 @@ export class GlobalDropdownComponent
     }, 0);
   }
 
-  
   onChange(event: any): void {
     if (this.suppressSelectionChange) return;
     this.onChangeFn(this.selected);
@@ -163,6 +162,11 @@ export class GlobalDropdownComponent
     }
 
     this.filterChanged.emit(valueToEmit);
+  }
+
+  removeSelected(item: any): void {
+    this.selected = this.selected.filter((i) => i !== item);
+    this.onChange(this.selected); // emit the change
   }
 
   writeValue(value: any): void {
