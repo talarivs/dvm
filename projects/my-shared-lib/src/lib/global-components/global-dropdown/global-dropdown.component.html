@@ -1,19 +1,36 @@
-<div class="filter-container">
-  <label class="filter-label">{{ data?.name }}</label>
-  <mat-form-field class="custom-filter" appearance="outline">
-    <mat-select [(ngModel)]="selected" (ngModelChange)="onChange()" [multiple]="data?.isMultiSelect" placeholder="All">
-    
-    <mat-option>
-      <ngx-mat-select-search
-        [formControl]="searchCtrl"
-        [placeholderLabel]="'Search...'"
-        noEntriesFoundLabel="No options found">
-      </ngx-mat-select-search>
-    </mat-option>
+<div class="filters-row" style="display: flex; flex-wrap: wrap; gap: 16px">
+  <div class="filter-container">
+    <label class="filter-label">{{ data?.name }}</label>
+    <ng-select
+      [items]="filteredOptions"
+      [multiple]="data?.isMultiSelect"
+      [closeOnSelect]="false"
+      [(ngModel)]="selected"
+      [searchable]="true"
+      [clearable]="true"
+      [placeholder]="'All'"
+      (change)="onChange($event)"
+    >
+      <ng-template ng-header-tmp>
+        <div class="custom-option" *ngIf="data?.isMultiSelect">
+          <input
+            type="checkbox"
+            id="select-all"
+            [checked]="isAllSelected"
+            (change)="toggleSelectAll($event)"
+          />
+          <label for="select-all">&nbsp;Select All</label>
+        </div>
+      </ng-template>
 
-    <mat-option *ngFor="let option of filteredOptions" [value]="option" [matTooltip]="option" matTooltipPosition="right">
-      {{ option }}
-    </mat-option>
-  </mat-select>
-</mat-form-field>
+      <ng-template ng-option-tmp let-item="item" let-index="index">
+        <input
+          id="item-{{ index }}"
+          type="checkbox"
+          [checked]="isItemSelected(item)"
+        />
+        {{ item }}
+      </ng-template>
+    </ng-select>
+  </div>
 </div>

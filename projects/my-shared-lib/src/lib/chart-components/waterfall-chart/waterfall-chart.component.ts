@@ -4,10 +4,11 @@ import { Subscription } from 'rxjs';
 import { ConfigService } from '../../shared-services/config.service';
 import { GlobalFilterService } from '../../shared-services/global-filter-service';
 import { DataErrorComponent } from '../../global-components/data-error/data-error.component';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-waterfall-chart',
-  imports: [DataErrorComponent],
+  imports: [DataErrorComponent,CommonModule],
   templateUrl: './waterfall-chart.component.html',
   styleUrl: './waterfall-chart.component.scss'
 })

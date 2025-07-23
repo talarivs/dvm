@@ -2,7 +2,7 @@
   display: flex;
   flex-direction: column;
   margin: 0 0px 0px 0;
-  max-width: 180px;
+  min-width: 180px;
 }
 
 .filter-label {
@@ -10,25 +10,4 @@
   font-weight: 600;
   margin-bottom: 2px;
   padding-left: 4px;
-}
-.custom-filter mat-form-field {
-  // width: 80px;
-  height: 36px;
-  margin: 0;
-  gap: 0.1rem;
-}
-
-::ng-deep .custom-filter .mat-mdc-form-field-infix {
-  padding: 4px 8px !important;
-  min-height: 30px;
-  //  max-width: 80px;
-}
-
-::ng-deep .custom-filter input.mat-input-element {
-  padding: 2px 6px !important;
-  font-size: 14px;
-}
-
-::ng-deep .mat-mdc-text-field-wrapper .mdc-text-field .mdc-text-field--outlined .mdc-text-field--no-label {
-  max-width: 80px;
 }

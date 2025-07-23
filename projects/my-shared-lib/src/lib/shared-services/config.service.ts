@@ -14,6 +14,7 @@ export class ConfigService {
     return this.http.get(`/assets/dashboard-config/${configFileName}`);
   }
 
+
   private buildPayload(requestParamFilters: any, dashboardName?: string): any {
     let staticFilters: string | any[] = [];
 
@@ -43,14 +44,25 @@ export class ConfigService {
       ];
     }
 
+
     const dynamicFilters = Object.entries(requestParamFilters)
-      .filter(([_, value]) => (value !== null && value !== undefined && value !== '0') || (Array.isArray(value) && value?.length > 0))
-      .map(([key, value]) => ({
+      .filter(([_, value]) => {
+      // Filter out empty, null, or ["All"]
+      if (Array.isArray(value)) {
+        const filteredValue = value.filter(v => v !== null);
+        return filteredValue.length > 0;
+      }
+      return value !== null && value !== undefined && value !== '0';
+    })
+    .map(([key, value]) => {
+      const updatedValues = Array.isArray(value) ? value.filter(v => v !== null) : [value];
+
+      return {
         attributeName: key,
-        operator: '=',
-        attributeValues: Array.isArray(value) ? value : [value],
+        operator: updatedValues.length > 1 ? 'IN' : '=', 
+        attributeValues: updatedValues,
         logicalOperator: 'AND'
-      }));
+      }; });
 
     // Handle logical operators
     if (dynamicFilters.length > 0) {

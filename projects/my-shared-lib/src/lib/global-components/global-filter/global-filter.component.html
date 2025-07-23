@@ -17,8 +17,13 @@
                 </app-mat-slider>
             } 
              @case ('button') {
-                <app-button [data]="item">                     
-                </app-button>
+       <app-button
+  [data]="item"
+  [selectedKey]="selectedKey"
+  (selectionChange)="onButtonSelectionChange($event)">
+</app-button>
+
+
             } 
             @default {} 
           }

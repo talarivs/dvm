@@ -10,8 +10,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 import { ConfigService } from '../../shared-services/config.service';
 import { MatMenuModule } from '@angular/material/menu';
-import { Router } from '@angular/router';
-import { Subscription } from 'rxjs';
+import { combineLatest, Subscription } from 'rxjs';
 import { GlobalFilterService } from '../../shared-services/global-filter-service';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 @Component({
@@ -28,6 +27,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 })
 export class DrillDownComponent implements AfterViewInit {
   @Input() data!: any;
+  grandTotalRow: any;
   @Input() set widgetId(val: string) {
     this._widgetId = val;
   }
@@ -40,40 +40,41 @@ export class DrillDownComponent implements AfterViewInit {
   visibleColumns: any[] = [];
   rawData: any;
   showTotalLevels: number[] = [];
+  private filterSub!: Subscription;
+
   @ViewChild('treeCell', { static: true }) treeCell!: TemplateRef<any>;
+  @ViewChild('percentageCell', { static: true })
+  percentageCell!: TemplateRef<any>;
+  @ViewChild('numberCell', { static: true }) numberCell!: TemplateRef<any>;
+
   selectedCell: any;
   isLoading = true;
-  customerName = '';
   customerSpec = '';
   constructor(
     private configService: ConfigService,
-    private router: Router,
     private globalFilterService: GlobalFilterService
   ) {
-    this.globalFilterService.filter$.subscribe((filters) => {
-      const triggerWidgetId = filters?.widgetId;
-      const listenerIds = this.data?.filterListner || [];
-      const deleteKey: any = this.data?.deleteKey;
 
-      deleteKey?.forEach((key: any) => {
-        if (key in filters.requestParams) {
-          delete filters.requestParams[key];
-        }
-      });
-      if (triggerWidgetId && !listenerIds.includes(triggerWidgetId)) return;
-      this.loadAndRenderChart(filters);
-    });
   }
 
   ngAfterViewInit(): void {
-    this.loadAndRenderChart();
+
+    this.filterSub = combineLatest([
+      this.globalFilterService.currentFilter$,
+      this.globalFilterService.filter$
+    ]).subscribe(([currentFilter, filters]: [any, any]) => {
+      if (currentFilter?.key === 'button') return;
+      if (filters?.widgetId === this.widgetId) return;
+      this.loadAndRenderChart(filters);
+    });
   }
 
   private loadAndRenderChart(filters?: any): void {
     this.configService.getConfig(this.data?.apiUrl, filters).subscribe({
       next: (res) => {
-        this.rawData = res;
+        this.rawData = res.Data;
         this.showTotalLevels = this.getShowTotalLevels();
+        this.grandTotalRow = this.setTotal(res.Total, 1);
         this.flattenTree(this.rawData);
         this.updateVisibleColumns();
         this.isLoading = false;
@@ -106,14 +107,7 @@ export class DrillDownComponent implements AfterViewInit {
         }
       }
     };
-
     traverse(data);
-
-    if (data.length > 0) {
-      const grandTotalRow = this.createTotalRow(data, 1, 'Total');
-      result.push(grandTotalRow);
-    }
-
     this.flattenedRows = result;
   }
 
@@ -125,30 +119,26 @@ export class DrillDownComponent implements AfterViewInit {
       }
     });
 
-    let encounteredExpandable = false;
-
     this.visibleColumns = this.data.headers
       .map((header: any, index: number) => {
-        if (header.expandabile) {
-          const column: any = {
-            name: header.name,
-            cellTemplate: this.treeCell,
-            levelIndex: index,
-          };
+        const column: any = {
+          name: header.name,
+          prop: header.prop,
+          width: header.width || undefined,
+        };
 
-          if (!encounteredExpandable || expandedLevels.has(index)) {
-            encounteredExpandable = true;
-            return column;
-          } else {
-            return null;
-          }
-        } else {
-          return {
-            name: header.name,
-            prop: header.prop,
-            width: header.width || undefined,
-          };
+        if (header.expandabile) {
+          column.cellTemplate = this.treeCell;
+          column.levelIndex = index;
         }
+
+        if (header.type === 'percentage') {
+          column.cellTemplate = this.percentageCell;
+        } else if (header.type === 'number') {
+          column.cellTemplate = this.numberCell;
+        }
+
+        return column;
       })
       .filter(Boolean);
   }
@@ -170,9 +160,39 @@ export class DrillDownComponent implements AfterViewInit {
         0
       );
     });
-
+    console.log(totalRow)
     return totalRow;
   }
+
+setTotal(total: any[], level: number): any {
+  const totalRow: any = {
+    name: 'Total',
+    level,
+    isTotal: true,
+  };
+
+  const numericHeaders = this.data.headers.filter(
+    (h: any) => !h.expandabile && !h.showTotal
+  );
+
+  numericHeaders.forEach((h: any) => {
+    const prop = this.toProp(h.name);
+    const value = total[prop];
+
+    if (value != null && !isNaN(value)) {
+      if (h.type === 'number') {
+        totalRow[prop] = value.toFixed();
+      } else if (h.type === 'percentage') {
+        totalRow[prop] = value.toFixed(1) + '%';
+      } else {
+        totalRow[prop] = value; 
+      }
+    } else {
+      totalRow[prop] = '-'; 
+    }
+  });
+  return totalRow;
+}
 
   getShowTotalLevels(): number[] {
     return this.data?.headers
@@ -188,10 +208,13 @@ export class DrillDownComponent implements AfterViewInit {
   }
   onCellActivate(event: any) {
     if (event.type === 'click') {
-      const columnProp = event.column.prop || this.toProp(event.column.name);
-      if (columnProp == 'customerName') {
-      } else if (columnProp == 'customerSpec') {
-        this.customerName = event.row.parent.parent.name;
+      if (event.column.name == 'Customer Spec') {
+        //    if (this.customerSpec ===  event.row['name']) {
+        //   this.globalFilterService.resetFilterSelection('id');
+        //   this.globalFilterService.resetFilterSelection('customer_spec');
+        //   this.customerSpec = '';
+        //   return;
+        // }
         this.customerSpec = event.row['name'];
         this.globalFilterService.updateFilterSelection(
           'id',
@@ -208,16 +231,11 @@ export class DrillDownComponent implements AfterViewInit {
       }
     }
   }
- 
   navigateTo(path: string, row: any): void {
     const queryParams: any = {};
-
     if (row?.name) queryParams.customerSpec = row.name;
-
     const queryString = new URLSearchParams(queryParams).toString();
     const fullUrl = `${location.origin}/${path}?${queryString}`;
-
-    console.log('Navigating to:', fullUrl);
     window.open(fullUrl, '_blank');
   }
 }

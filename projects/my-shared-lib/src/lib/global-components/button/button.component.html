@@ -1,1 +1,6 @@
-<button class="btn" (click)="onClick(data.key)">{{data.label}}</button>
+<button
+  class="btn"
+  [ngClass]="{ 'btn-selected': isSelected() }"
+  (click)="onClick(data.key)">
+  {{ data.label }}
+</button>

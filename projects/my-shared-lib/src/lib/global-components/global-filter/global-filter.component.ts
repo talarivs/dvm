@@ -13,11 +13,11 @@ import { ConfigService } from '../../shared-services/config.service';
 import { HttpClient } from '@angular/common/http';
 import { GlobalDropdownComponent } from '../global-dropdown/global-dropdown.component';
 import { MatSliderComponent } from '../mat-slider/mat-slider.component';
-import { elementAt, startWith } from 'rxjs';
+import { elementAt, OperatorFunction, startWith } from 'rxjs';
 import { MatIcon } from '@angular/material/icon';
 import { GlobalFilterService } from '../../shared-services/global-filter-service';
 import { ActivatedRoute } from '@angular/router';
-import { ButtonComponent } from "../button/button.component";
+import { ButtonComponent } from '../button/button.component';
 
 @Component({
   selector: 'app-global-filter',
@@ -40,6 +40,7 @@ export class GlobalFilterComponent {
   filters!: any[];
   options: any = {};
   filterForm: FormGroup = new FormGroup({});
+  selectedKey: string = '';
 
   constructor(
     private http: HttpClient,
@@ -51,42 +52,20 @@ export class GlobalFilterComponent {
   ngOnInit(): void {
     const { apiUrl } = this.config;
     this.filters = this.config?.content || [];
-
+    const queryParams = this.route?.snapshot?.queryParams;
+    
     this.filters.forEach((item: any) => {
       this.filterForm.addControl(item?.key, new FormControl(null));
     });
 
-       const queryParams = this.route.snapshot.queryParams;
-
-       const paramKeyToFormKeyMap: { [key: string]: string } = {
-         customerSpec: 'customer_spec',
-       };
-
-    Object.keys(queryParams).forEach((paramKey) => {
-      const formKey = paramKeyToFormKeyMap[paramKey];
-      const rawValue = queryParams[paramKey];
-
-      if (formKey && this.filterForm.contains(formKey)) {
-        const isMultiSelect = this.config.content.find(
-          (f: any) => f.key === formKey
-        )?.isMultiSelect;
-
-        const valueArray = Array.isArray(rawValue)
-          ? rawValue
-          : typeof rawValue === 'string' && rawValue.includes(',')
-          ? rawValue.split(',').map(decodeURIComponent)
-          : isMultiSelect
-          ? [rawValue]
-          : rawValue;
-
-        const patchValue = valueArray;
-        this.filterForm.get(formKey)?.patchValue(patchValue);
-      }
-    });
-
-    this.filterForm.valueChanges
-      .pipe(startWith(this.filterForm.value))
-      .subscribe((val) => {
+    let valueChange$  = this.filterForm.valueChanges;
+    console.log(Object.keys(queryParams)?.length);
+    if (!Object.keys(queryParams)?.length) {
+      valueChange$ = this.filterForm.valueChanges.pipe(
+        startWith(this.filterForm.value)
+      );
+    }
+    valueChange$.subscribe((val) => {
         const payload = {
           filter: {
             where: this.getWhereCondition(),
@@ -114,8 +93,46 @@ export class GlobalFilterComponent {
                 }
               });
             }
-        });
+          });
       });
+
+    const paramKeyToFormKeyMap: { [key: string]: string } = {
+      customerSpec: 'customer_spec',
+    };
+
+    Object.keys(queryParams).forEach((paramKey) => {
+      const formKey = paramKeyToFormKeyMap[paramKey];
+      const rawValue = queryParams[paramKey];
+
+      if (formKey && this.filterForm.contains(formKey)) {
+        const isMultiSelect = this.config.content.find(
+          (f: any) => f.key === formKey
+        )?.isMultiSelect;
+
+        const valueArray = Array.isArray(rawValue)
+          ? rawValue
+          : typeof rawValue === 'string' && rawValue.includes(',')
+          ? rawValue.split(',').map(decodeURIComponent)
+          : isMultiSelect
+          ? [rawValue]
+          : rawValue;
+
+        const patchValue = valueArray;
+          
+        this.filterForm.patchValue(
+          {
+            [formKey]: patchValue,
+          },
+          { emitEvent: true }
+        );
+        // this.globalFilterService.activeFilter = formKey;
+        this.globalFilterService.updateFilterSelection(
+          formKey,
+          patchValue,
+          this.filters?.find((elm: any) => elm.key === formKey)?.isQueryParam || false
+        );
+      }
+    });
   }
 
   private getWhereCondition() {
@@ -144,12 +161,13 @@ export class GlobalFilterComponent {
           ? this.filterForm.value[elm.key]
           : [this.filterForm.value[elm.key]];
 
+         const filteredValues = values.filter((v: any) =>  v !== null);
 
-        if (values?.length > 0) {
+        if (!!filteredValues?.length) {
           where.push({
             attributeName: elm.key,
-            operator: '=',
-            attributeValues: values,
+            operator: filteredValues?.length > 1 ? 'IN' : '=',
+            attributeValues: filteredValues,
             logicalOperator: 'AND',
           });
         }
@@ -162,6 +180,7 @@ export class GlobalFilterComponent {
 
   resetButton() {
     this.filterForm.reset();
+    this.selectedKey= '';
 
     // Reset GlobalFilterService state
     const defaultFilters = {
@@ -171,5 +190,8 @@ export class GlobalFilterComponent {
 
     // Notify subscribers (like charts and stat cards) of the reset
     this.globalFilterService.updateAllFilters(defaultFilters);
+  }
+  onButtonSelectionChange(key: string) {
+    this.selectedKey = key;
   }
 }
