@@ -11,6 +11,16 @@
   margin-bottom: 2px;
   padding-left: 4px;
 }
+
+::ng-deep .ng-select .ng-select-container {
+  // width: 180px !important;
+  max-width: 600px !important;
+  min-width: 250px;
+}
+
+::ng-deep .ng-select.ng-select-multiple .ng-select-container .ng-value-container {
+  flex-wrap: nowrap !important;
+}
 ::ng-deep .ng-select-container {
  display: flex;
   align-items: center;
