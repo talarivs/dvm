@@ -2,8 +2,6 @@ import { AfterViewInit, Component, Input, OnDestroy } from '@angular/core';
 import * as echarts from 'echarts';
 import { ConfigService } from '../../shared-services/config.service';
 import { GlobalFilterService } from '../../shared-services/global-filter-service';
-import { min } from 'rxjs';
-import { ActivatedRoute } from '@angular/router';
 import { Subscription } from 'rxjs';
 
 @Component({
@@ -16,9 +14,6 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
   @Input() data!: any;
   private myChart!: echarts.ECharts;
   private resizeHandler = () => this.myChart?.resize();
-  private dashboardName = '';
-
-
   filter: any;
   @Input() set widgetId(val: string) {
     this._widgetId = val;
@@ -28,34 +23,19 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
   }
   private _widgetId!: string;
   private filterSub!: Subscription;
-
   constructor(
     private configService: ConfigService,
-    private globalFilterService: GlobalFilterService,
-    private route: ActivatedRoute,
+    private globalFilterService: GlobalFilterService
   ) {
-
-    this.globalFilterService.filter$.subscribe((filters) => {
-      if (Object.keys(filters).length !== 0) {
-        this.loadAndRenderChart({
-          ...filters,
-          dashboardName: this.dashboardName,
-        });
-      }
-    });
-
   }
 
   ngAfterViewInit(): void {
-    const rootRoute = this.route.snapshot.pathFromRoot;
-    const routeWithPath = rootRoute.find(r => r.routeConfig?.path);
-    this.dashboardName = routeWithPath?.routeConfig?.path || '';
-
-    this.loadAndRenderChart({ dashboardName: this.dashboardName });
-
+    this.filterSub = this.globalFilterService.filter$.subscribe((filters: any) => {
+      if (filters?.widgetId === this.widgetId) return;
+      this.filter = filters;
+      this.loadAndRenderChart(filters);
+    });
   }
-
-
 
   private loadAndRenderChart(filters?: any): void {
     const chartDom = document.getElementById(this.data?.widgetId);
@@ -69,7 +49,6 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
     this.configService
       .getConfig(this.data.apiUrl, {
         ...filters,
-
         useQueryParams: this.data?.useQueryParams || false,
       })
       .subscribe({

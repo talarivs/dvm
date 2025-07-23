@@ -5,7 +5,6 @@ import { ConfigService } from '../../shared-services/config.service';
 import { GlobalFilterService } from '../../shared-services/global-filter-service';
 import { formatStat, commaSeparatedValue, formatDecimalWithCommas } from '../../utils/format.utils';
 import { DataErrorComponent } from '../../global-components/data-error/data-error.component';
-import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-horizontal-bar-chart',
@@ -22,13 +21,13 @@ export class HorizontalBarChartComponent implements AfterViewInit, OnDestroy {
   private selectedCategory: string | null = null;
   public hasError = false;
   public errorMessage = '';
-  private dashboardName = '';
+
 
   constructor(
     private configService: ConfigService,
-    private globalFilterService: GlobalFilterService,
-    private route: ActivatedRoute,
+    private globalFilterService: GlobalFilterService
   ) {
+
     this.globalFilterService.filter$.subscribe((filters) => {
       const triggerWidgetId = filters?.widgetId;
       const listenerIds = this.data?.filterListner || [];
@@ -40,14 +39,15 @@ export class HorizontalBarChartComponent implements AfterViewInit, OnDestroy {
       this.selectedCategory = selected;
 
       this.loadAndRenderChart(filters);
+
+
+      // if (Object.keys(filters).length !== 0) {
+      //   this.loadAndRenderChart(filters);
+      // }
     });
   }
 
   ngAfterViewInit(): void {
-    const rootRoute = this.route.snapshot.pathFromRoot;
-    const routeWithPath = rootRoute.find(r => r.routeConfig?.path);
-    this.dashboardName = routeWithPath?.routeConfig?.path || '';
-
     this.loadAndRenderChart();
   }
 
@@ -64,7 +64,6 @@ export class HorizontalBarChartComponent implements AfterViewInit, OnDestroy {
 
     this.configService.getConfig(this.data.apiUrl, {
       ...filters,
-      dashboardName: this.dashboardName, // include dashboard name
       useQueryParams: this.data?.useQueryParams || false
     }).subscribe({
       next: (res) => {
@@ -83,7 +82,7 @@ export class HorizontalBarChartComponent implements AfterViewInit, OnDestroy {
 
         this.myChart.hideLoading();
       },
-      error: () => {
+      error: (err) => {
         this.hasError = true;
         this.errorMessage = 'No Data available for the chart.';
         this.myChart.clear();
@@ -91,6 +90,9 @@ export class HorizontalBarChartComponent implements AfterViewInit, OnDestroy {
       }
     });
   }
+
+
+
 
   private renderChart(chartData?: { category: string[]; value: number[] }): void {
     if (!this.data) return;
@@ -119,7 +121,7 @@ export class HorizontalBarChartComponent implements AfterViewInit, OnDestroy {
       },
       grid: {
         left: 40,
-        right: '40px',
+        right: '10px',
         top: 5,
         bottom: 10,
         containLabel: true
@@ -127,8 +129,12 @@ export class HorizontalBarChartComponent implements AfterViewInit, OnDestroy {
       xAxis: {
         type: 'value',
         inverse: extendLeft,
-        axisLabel: { show: false },
-        splitLine: { show: false }
+        axisLabel: {
+          show: false
+        },
+        splitLine: {
+          show: false
+        }
       },
       yAxis: {
         type: 'category',
@@ -151,13 +157,14 @@ export class HorizontalBarChartComponent implements AfterViewInit, OnDestroy {
           data: chartData?.category.map((cat, index) => {
             const value = chartData?.value[index];
             const isSelected = this.selectedCategory === null || this.selectedCategory === cat;
+            const maxVal = Math.max(...chartData?.value || []);
 
             return {
               value,
               itemStyle: {
                 color: isSelected
                   ? this.data.barColor || '#91CC75'
-                  : 'rgba(200, 200, 200, 0.3)'
+                  : 'rgba(200, 200, 200, 0.3)' 
               },
               label: {
                 show: true,
@@ -172,12 +179,14 @@ export class HorizontalBarChartComponent implements AfterViewInit, OnDestroy {
             };
           }) || [],
           emphasis: {
-            label: { show: true }
+            label: {
+              show: true
+            }
           }
-        }
+        },
       ]
-    };
 
+    };
     this.myChart.setOption(option);
     setTimeout(() => this.myChart.hideLoading(), 1000);
 
@@ -185,6 +194,7 @@ export class HorizontalBarChartComponent implements AfterViewInit, OnDestroy {
       this.setupChartClickEvent();
     }
   }
+
 
   private setupChartClickEvent(): void {
     this.myChart.off('click');
@@ -196,6 +206,7 @@ export class HorizontalBarChartComponent implements AfterViewInit, OnDestroy {
 
       if (!clickedCategory) return;
 
+      //  reset logic
       if (this.globalFilterService.isSelected(filterKey, clickedCategory)) {
         this.selectedCategory = null;
         this.globalFilterService.resetFilterSelection(filterKey);
@@ -209,9 +220,13 @@ export class HorizontalBarChartComponent implements AfterViewInit, OnDestroy {
         );
       }
 
-      this.loadAndRenderChart(this.currentFilters);
+      this.loadAndRenderChart(this.currentFilters); // Reapply selection
     });
   }
+
+
+
+
 
   private addResizeListener(): void {
     window.addEventListener('resize', this.handleResize);
