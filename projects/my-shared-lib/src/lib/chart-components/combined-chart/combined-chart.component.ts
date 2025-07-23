@@ -299,9 +299,11 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
       this.myChart.hideLoading();
     }, 1000);
 
+    this.myChart.off('click');
 
     this.myChart.on('click', (params: any) => {
       if (params.seriesType === 'scatter') {
+        console.log(params)
         if (this.filter.queryParams?.button && this.filter.queryParams?.button[0] == 'FilteredView') {
           this.globalFilterService.resetFilterSelection('uid_seg_data_link');
           this.globalFilterService.updateFilterSelection('id', [params.data.id], false, this.widgetId);
