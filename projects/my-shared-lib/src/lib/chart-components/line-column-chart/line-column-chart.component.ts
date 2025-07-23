@@ -133,6 +133,7 @@ export class LineColumnChartComponent implements AfterViewInit, OnDestroy {
           type: 'value',
           name: this.data.yAxisNames?.[0] || 'Default Left Axis',
           position: 'left',
+          // min: -3000, 
           splitLine: { show: false },
           axisLine: { show: true },
           axisTick: { show: true }
@@ -141,6 +142,7 @@ export class LineColumnChartComponent implements AfterViewInit, OnDestroy {
           type: 'value',
           name: this.data.yAxisNames?.[1] || 'Default Right Axis',
           position: 'right',
+          min: -5, 
           max: rightAxisMax,
           splitLine: { show: false },
           axisLine: { show: true },
@@ -149,8 +151,8 @@ export class LineColumnChartComponent implements AfterViewInit, OnDestroy {
             formatter: (value: number) => `${Math.round(value)}`
           }
         }
-
       ],
+
       series: [
         {
           name: this.data.seriesNames?.[0] || 'Bar Series',
