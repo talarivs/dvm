@@ -22,7 +22,8 @@
         "name": "Engine-Model",
         "key": "engine_model_1",
         "options": "engine_model_1",
-        "type": "dropdown"
+        "type": "dropdown",
+        "isMultiSelect": true
       },
       {
         "name": "Certification",
