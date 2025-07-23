@@ -88,11 +88,11 @@
   },
   "pageContent": [
     {
-      "id": "row2",
+      "id": "row1",
       "title": "",
       "columns": [
         {
-          "widgetId": "widget2-1",
+          "widgetId": "widget1-1",
           "type": "combined-chart",
           "title": "Opprtunity by Segment and Customer",
           "class": "col-12 col-md-10 col-sm-12 col-lg-6",
@@ -102,40 +102,46 @@
           "chartConfig": [
             {
               "type": "line",
-              "linecolor": "black",
-              "bgcolor": "rgba(25, 18, 22, 0.2)",
-              "name": ""
+              "linecolor": "#424242",
+              "bgcolor": "rgba(66, 66, 66, 0.2)",
+              "name": "NA Proposed Baseline Curve"
             },
             {
               "type": "line",
-              "linecolor": "blue",
-              "bgcolor": "rgba(25, 18, 22, 0.2)",
-              "name": ""
+              "linecolor": "#00578A",
+              "bgcolor": "rgba(0, 87, 138, 0.2)",
+              "name": "NA DN Baseline"
             },
             {
               "type": "line",
-              "linecolor": "#0E4B6C",
-              "bgcolor": "rgba(14, 75, 108, 0.2)",
-              "name": ""
+              "linecolor": "#DA281C",
+              "bgcolor": "rgba(218, 40, 28, 0.2)",
+              "name": "Special Baseline"
             },
             {
               "type": "line",
-              "linecolor": "red",
-              "bgcolor": "rgba(150, 50, 100, 0.2)",
-              "name": ""
+              "linecolor": "#738B1F",
+              "bgcolor": "rgba(115, 139, 31, 0.2)",
+              "name": "Strategic Baseline"
             },
             {
               "type": "scatter",
               "tooltip": "custom",
               "bubbleColor": "dropdown_customer_category_filter",
-              "name": ""
+              "name": "Customer Type"
             }
           ],
           "useQueryParams": true,
-          "triggerFilterEvent": true
+          "filterKey": [
+            "id",
+            "uid_seg_data_link"
+          ],
+          "filterListner": [
+            "widget1-2"
+          ]
         },
         {
-          "widgetId": "widget2-2",
+          "widgetId": "widget1-2",
           "type": "drill-down",
           "title": "Opprtunity by Segment and Customer",
           "class": "col-12 col-md-10 col-sm-12 col-lg-6",
@@ -182,12 +188,7 @@
             "id"
           ],
           "filterListner": [
-            "widget2-1"
-          ],
-          "triggerOnParamChange": false,
-          "deleteKey": [
-            "customer_spec",
-            "id"
+            "widget1-1"
           ]
         }
       ]

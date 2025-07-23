@@ -2,7 +2,7 @@ import { AfterViewInit, Component, Input, OnDestroy } from '@angular/core';
 import * as echarts from 'echarts';
 import { ConfigService } from '../../shared-services/config.service';
 import { GlobalFilterService } from '../../shared-services/global-filter-service';
-import { min } from 'rxjs';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'lib-combined-chart',
@@ -14,20 +14,27 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
   @Input() data!: any;
   private myChart!: echarts.ECharts;
   private resizeHandler = () => this.myChart?.resize();
-
+  filter: any;
+  @Input() set widgetId(val: string) {
+    this._widgetId = val;
+  }
+  get widgetId(): string {
+    return this._widgetId || this.data?.widgetId;
+  }
+  private _widgetId!: string;
+  private filterSub!: Subscription;
   constructor(
     private configService: ConfigService,
     private globalFilterService: GlobalFilterService
   ) {
-    this.globalFilterService.filter$.subscribe((filters) => {
-      if (Object.keys(filters).length !== 0) {
-        this.loadAndRenderChart(filters);
-      }
-    });
   }
 
   ngAfterViewInit(): void {
-    this.loadAndRenderChart();
+    this.filterSub = this.globalFilterService.filter$.subscribe((filters: any) => {
+      if (filters?.widgetId === this.widgetId) return;
+      this.filter = filters;
+      this.loadAndRenderChart(filters);
+    });
   }
 
   private loadAndRenderChart(filters?: any): void {
@@ -151,8 +158,6 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
                   ],
                 };
               },
-              shadowBlur: 10,
-              shadowColor: 'rgba(0, 0, 0, 0.3)',
             },
           };
         default:
@@ -164,22 +169,31 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
       title: {
         text: view || 'Comparison View',
         left: 'center',
+        top:1,
         textStyle: {
           fontSize: 14,
           fontWeight: 'bold',
         },
       },
       grid: {
-        top: 10,
+        top: 40,
         bottom: 10,
         left: 12,
         right: 10,
         containLabel: true,
       },
-      // legend: {
-      //   show: true,
-      //   top: 5,
-      // },
+      legend: {
+        show: true,
+        type: 'scroll',
+        // orient: 'vertical',
+        right: 0,
+        // left: 0,
+        top: 20,
+        bottom: 0,
+        textStyle: {
+          fontSize: 9,
+        }
+      },
 
       tooltip: {
         position: 'right',
@@ -200,25 +214,24 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
         ">
           <div id="tooltip-chart" style="width: 100%; height: 350px;"></div>
 
-          <div style="font-size: 16px; font-weight: bold">${
-            params.data.appId || '-'
-          }</div>
+          <div style="font-size: 16px; font-weight: bold">${params.data.appId || '-'
+            }</div>
           <div style="font-size: 12px; color: #666; margin-bottom: 10px;">Application ID</div>
 
           <div style="display: flex; justify-content: space-between; font-weight: bold; font-size: 16px;">
             <div>${params.data.displacement || '-'}</div>
-            <div style="text-align: center;">${
-              params.data.certification || '-'
+            <div style="text-align: center;">${params.data.certification || '-'
+            }</div>
+             <div style="text-align: center;">${params.data.volumes || '-'
             }</div>
             <div>
-  ${
-    params.data.impact != null
-      ? Number(params.data.impact).toLocaleString('en-US', {
-          minimumFractionDigits: 0,
-          maximumFractionDigits: 0,
-        })
-      : '-'
-  }
+  ${params.data.impact != null
+              ? Number(params.data.impact).toLocaleString('en-US', {
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0,
+              })
+              : '-'
+            }
 </div>       
               </div>
 
@@ -246,6 +259,11 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
           fontSize: 10,
           fontWeight: 'bold',
         },
+        splitLine: {
+          lineStyle: {
+            type: 'dotted',
+          }
+        }
       },
       yAxis: {
         type: 'value',
@@ -260,6 +278,11 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
           fontSize: 10,
           fontWeight: 'bold',
         },
+        splitLine: {
+          lineStyle: {
+            type: 'dotted',
+          }
+        }
       },
       series: series,
       dataZoom: [
@@ -275,11 +298,21 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
     setTimeout(() => {
       this.myChart.hideLoading();
     }, 1000);
+
+
     this.myChart.on('click', (params: any) => {
       if (params.seriesType === 'scatter') {
-        console.log(params.data);
+        if (this.filter.queryParams?.button && this.filter.queryParams?.button[0] == 'FilteredView') {
+          this.globalFilterService.resetFilterSelection('uid_seg_data_link');
+          this.globalFilterService.updateFilterSelection('id', [params.data.id], false, this.widgetId);
+        }
+        else {
+          this.globalFilterService.resetFilterSelection('id');
+          this.globalFilterService.updateFilterSelection('uid_seg_data_link', [params.data.uid_seg_data_link], false, this.widgetId);
+        }
       }
     });
+
   }
 
   normalizeBubbleSize(
@@ -340,6 +373,9 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
           axisLabel: {
             formatter: (v: any) => (v >= 1000 ? v / 1000 + 'K' : v),
           },
+          splitLine: {
+            show: false,
+          },
         },
         {
           type: 'value',
@@ -348,6 +384,9 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
           min: 0,
           axisLabel: {
             formatter: '{value} %',
+          },
+          splitLine: {
+            show: false,
           },
         },
       ],
