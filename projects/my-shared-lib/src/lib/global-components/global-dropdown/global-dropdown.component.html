@@ -24,10 +24,12 @@
       <ng-template ng-multi-label-tmp let-items="items" let-clear="clear">
         <div class="custom-multi-label-wrapper">
           <ng-container *ngFor="let item of items.slice(0, 2)">
-            <span class="tag-chip">
-              {{ item }}
-              <span class="tag-clear" (click)="clear(item)">×</span>
-            </span>
+            <div class="ng-value">
+              <span class="ng-value-icon left" (click)="clear(item)">×</span>
+              <span class="ng-value-label">
+                {{ item }}
+              </span>
+            </div>
           </ng-container>
           <span class="tag-summary" *ngIf="items.length > 2">
             +{{ items.length - 2 }} more
