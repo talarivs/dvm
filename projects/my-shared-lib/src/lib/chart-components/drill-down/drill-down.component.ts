@@ -101,7 +101,7 @@ export class DrillDownComponent implements AfterViewInit {
 
           const level = node.children[0]?.level;
           if (this.showTotalLevels.includes(level)) {
-            const totalRow = this.createTotalRow(node.children, level, `Total`);
+            const totalRow = this.setTotal(node, level);
             result.push(totalRow);
           }
         }
@@ -111,88 +111,72 @@ export class DrillDownComponent implements AfterViewInit {
     this.flattenedRows = result;
   }
 
-  updateVisibleColumns(): void {
-    const expandedLevels = new Set<number>();
-    this.flattenedRows.forEach((row) => {
-      if (row.expanded) {
-        expandedLevels.add(row.level);
+updateVisibleColumns(): void {
+  const expandedLevels = new Set<number>();
+  this.flattenedRows.forEach((row) => {
+    if (row.expanded) {
+      expandedLevels.add(row.level);
+    }
+  });
+
+  this.visibleColumns = this.data.headers
+    .map((header: any, index: number) => {
+      if (header.expandabile && index > 0 && !expandedLevels.has(index)) {
+        return null;
       }
-    });
 
-    this.visibleColumns = this.data.headers
-      .map((header: any, index: number) => {
-        const column: any = {
-          name: header.name,
-          prop: header.prop,
-          width: header.width || undefined,
-        };
+      const column: any = {
+        name: header.name,
+        prop: header.prop,
+        width: header.width || undefined,
+        type: header.type || undefined,
+      };
 
-        if (header.expandabile) {
-          column.cellTemplate = this.treeCell;
-          column.levelIndex = index;
-        }
+      if (header.expandabile) {
+        column.cellTemplate = this.treeCell;
+        column.levelIndex = index;
+      }
 
-        if (header.type === 'percentage') {
-          column.cellTemplate = this.percentageCell;
-        } else if (header.type === 'number') {
-          column.cellTemplate = this.numberCell;
-        }
+      if (header.type === 'percentage') {
+        column.cellTemplate = this.percentageCell;
+      } else if (header.type === 'number') {
+        column.cellTemplate = this.numberCell;
+      }
 
-        return column;
-      })
-      .filter(Boolean);
-  }
+      return column;
+    })
+    .filter(Boolean);
+}
 
-  createTotalRow(children: any[], level: number, label: string): any {
+  setTotal(total: any[], level: number): any {
     const totalRow: any = {
       name: 'Total',
       level,
       isTotal: true,
     };
 
-    const numericFields = this.data.headers
-      .filter((h: any) => !h.expandabile && !h.showTotal)
-      .map((h: any) => this.toProp(h.name));
+    const numericHeaders = this.data.headers.filter(
+      (h: any) => !h.expandabile && !h.showTotal
+    );
 
-    numericFields.forEach((field: any) => {
-      totalRow[field] = children.reduce(
-        (acc, child) => acc + (child[field] || 0),
-        0
-      );
+    numericHeaders.forEach((h: any) => {
+      const prop = h.prop;
+      const value = total[prop];
+
+      if (value != null && !isNaN(value)) {
+        if (h.type === 'number') {
+          totalRow[prop] = value.toFixed();
+        } else if (h.type === 'percentage') {
+          totalRow[prop] = value.toFixed(1);
+        } else {
+          totalRow[prop] = value;
+        }
+      } else {
+        totalRow[prop] = '-';
+      }
     });
-    console.log(totalRow)
     return totalRow;
   }
-
-setTotal(total: any[], level: number): any {
-  const totalRow: any = {
-    name: 'Total',
-    level,
-    isTotal: true,
-  };
-
-  const numericHeaders = this.data.headers.filter(
-    (h: any) => !h.expandabile && !h.showTotal
-  );
-
-  numericHeaders.forEach((h: any) => {
-    const prop = this.toProp(h.name);
-    const value = total[prop];
-
-    if (value != null && !isNaN(value)) {
-      if (h.type === 'number') {
-        totalRow[prop] = value.toFixed();
-      } else if (h.type === 'percentage') {
-        totalRow[prop] = value.toFixed(1) + '%';
-      } else {
-        totalRow[prop] = value; 
-      }
-    } else {
-      totalRow[prop] = '-'; 
-    }
-  });
-  return totalRow;
-}
 
   getShowTotalLevels(): number[] {
     return this.data?.headers
