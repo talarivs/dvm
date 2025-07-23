@@ -19,7 +19,7 @@
             col.prop === 'name' && col.levelIndex===0
               ?  'Total'
               : (col.prop && col.prop !== 'name' && grandTotalRow?.[col.prop] !== undefined
-                  ? (grandTotalRow[col.prop] | number: '1.2-2')
+                  ? (grandTotalRow[col.prop])
                   : '')
               }}
             </strong>
@@ -37,9 +37,7 @@
 </ng-template>
 <ng-template #numberCell let-value="value">
   {{
-    value > 100
-      ? (value | number:'1.0-0')  
-      : (value | number:'1.2-2')
+      (value | number:'1.0-0')  
   }}
 </ng-template>
   <ng-template #treeCell let-row="row" let-value="value" let-column="column">

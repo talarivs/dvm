@@ -40,6 +40,7 @@ export class GlobalFilterComponent {
   filters!: any[];
   options: any = {};
   filterForm: FormGroup = new FormGroup({});
+  selectedKey: string = '';
 
   constructor(
     private http: HttpClient,
@@ -179,6 +180,7 @@ export class GlobalFilterComponent {
 
   resetButton() {
     this.filterForm.reset();
+    this.selectedKey= '';
 
     // Reset GlobalFilterService state
     const defaultFilters = {
@@ -188,5 +190,8 @@ export class GlobalFilterComponent {
 
     // Notify subscribers (like charts and stat cards) of the reset
     this.globalFilterService.updateAllFilters(defaultFilters);
+  }
+  onButtonSelectionChange(key: string) {
+    this.selectedKey = key;
   }
 }

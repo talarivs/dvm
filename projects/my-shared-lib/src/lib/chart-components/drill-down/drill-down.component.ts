@@ -10,7 +10,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 import { ConfigService } from '../../shared-services/config.service';
 import { MatMenuModule } from '@angular/material/menu';
-import { combineLatest } from 'rxjs';
+import { combineLatest, Subscription } from 'rxjs';
 import { GlobalFilterService } from '../../shared-services/global-filter-service';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 @Component({
@@ -40,6 +40,7 @@ export class DrillDownComponent implements AfterViewInit {
   visibleColumns: any[] = [];
   rawData: any;
   showTotalLevels: number[] = [];
+  private filterSub!: Subscription;
 
   @ViewChild('treeCell', { static: true }) treeCell!: TemplateRef<any>;
   @ViewChild('percentageCell', { static: true })
@@ -53,46 +54,32 @@ export class DrillDownComponent implements AfterViewInit {
     private configService: ConfigService,
     private globalFilterService: GlobalFilterService
   ) {
-    combineLatest([
-      this.globalFilterService.filter$,
-      this.globalFilterService.currentFilter$,
-    ]).subscribe(([filters, currentFilter]) => {
-      const deleteKey: any = this.data?.deleteKey;
-      if (
-        currentFilter?.key === 'button' ||
-        deleteKey?.includes(currentFilter?.key)
-      )
-        return;
-      const triggerWidgetId = filters?.widgetId;
-      const listenerIds = this.data?.filterListner || [];
 
-      deleteKey?.forEach((key: any) => {
-        if (key in filters.requestParams) {
-          delete filters.requestParams[key];
-        }
-      });
-
-      if (triggerWidgetId && !listenerIds.includes(triggerWidgetId)) return;
-
-      this.loadAndRenderChart(filters);
-    });
   }
 
   ngAfterViewInit(): void {
-    this.loadAndRenderChart();
+
+    this.filterSub = combineLatest([
+      this.globalFilterService.currentFilter$,
+      this.globalFilterService.filter$
+    ]).subscribe(([currentFilter, filters]: [any, any]) => {
+      if (currentFilter?.key === 'button') return;
+      if (filters?.widgetId === this.widgetId) return;
+      this.loadAndRenderChart(filters);
+    });
   }
 
   private loadAndRenderChart(filters?: any): void {
     this.configService.getConfig(this.data?.apiUrl, filters).subscribe({
       next: (res) => {
-        this.rawData = res;
+        this.rawData = res.Data;
         this.showTotalLevels = this.getShowTotalLevels();
-        this.grandTotalRow = this.createTotalRow(this.rawData, 1, 'Total');
+        this.grandTotalRow = this.setTotal(res.Total, 1);
         this.flattenTree(this.rawData);
         this.updateVisibleColumns();
         this.isLoading = false;
       },
-      error: () => {},
+      error: () => { },
     });
   }
 
@@ -173,9 +160,39 @@ export class DrillDownComponent implements AfterViewInit {
         0
       );
     });
-
+    console.log(totalRow)
     return totalRow;
   }
+
+setTotal(total: any[], level: number): any {
+  const totalRow: any = {
+    name: 'Total',
+    level,
+    isTotal: true,
+  };
+
+  const numericHeaders = this.data.headers.filter(
+    (h: any) => !h.expandabile && !h.showTotal
+  );
+
+  numericHeaders.forEach((h: any) => {
+    const prop = this.toProp(h.name);
+    const value = total[prop];
+
+    if (value != null && !isNaN(value)) {
+      if (h.type === 'number') {
+        totalRow[prop] = value.toFixed();
+      } else if (h.type === 'percentage') {
+        totalRow[prop] = value.toFixed(1) + '%';
+      } else {
+        totalRow[prop] = value; 
+      }
+    } else {
+      totalRow[prop] = '-'; 
+    }
+  });
+  return totalRow;
+}
 
   getShowTotalLevels(): number[] {
     return this.data?.headers
@@ -192,6 +209,12 @@ export class DrillDownComponent implements AfterViewInit {
   onCellActivate(event: any) {
     if (event.type === 'click') {
       if (event.column.name == 'Customer Spec') {
+        //    if (this.customerSpec ===  event.row['name']) {
+        //   this.globalFilterService.resetFilterSelection('id');
+        //   this.globalFilterService.resetFilterSelection('customer_spec');
+        //   this.customerSpec = '';
+        //   return;
+        // }
         this.customerSpec = event.row['name'];
         this.globalFilterService.updateFilterSelection(
           'id',
