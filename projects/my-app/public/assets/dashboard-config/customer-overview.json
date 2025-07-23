@@ -104,25 +104,25 @@
             {
               "type": "line",
               "linecolor": "#424242",
-              "bgcolor": "rgba(66, 66, 66, 0.2)",
+              "bgcolor": "rgba(66, 66, 66, 0.1)",
               "name": "NA Proposed Baseline Curve"
             },
             {
               "type": "line",
               "linecolor": "#00578A",
-              "bgcolor": "rgba(0, 87, 138, 0.2)",
+              "bgcolor": "rgba(0, 87, 138, 0.1)",
               "name": "NA DN Baseline"
             },
             {
               "type": "line",
               "linecolor": "#DA281C",
-              "bgcolor": "rgba(218, 40, 28, 0.2)",
+              "bgcolor": "rgba(218, 40, 28, 0.1)",
               "name": "Special Baseline"
             },
             {
               "type": "line",
               "linecolor": "#738B1F",
-              "bgcolor": "rgba(115, 139, 31, 0.2)",
+              "bgcolor": "rgba(115, 139, 31, 0.1)",
               "name": "Strategic Baseline"
             },
             {
