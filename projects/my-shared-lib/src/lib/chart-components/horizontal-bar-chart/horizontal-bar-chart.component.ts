@@ -3,7 +3,7 @@ import { AfterViewInit, Component, Input, OnDestroy } from '@angular/core';
 import * as echarts from 'echarts';
 import { ConfigService } from '../../shared-services/config.service';
 import { GlobalFilterService } from '../../shared-services/global-filter-service';
-import { formatStat, commaSeparatedValue } from '../../utils/format.utils';
+import { formatStat, commaSeparatedValue, formatDecimalWithCommas } from '../../utils/format.utils';
 import { DataErrorComponent } from '../../global-components/data-error/data-error.component';
 
 @Component({
@@ -51,45 +51,45 @@ export class HorizontalBarChartComponent implements AfterViewInit, OnDestroy {
     this.loadAndRenderChart();
   }
 
- private loadAndRenderChart(filters?: any): void {
-  this.currentFilters = filters;
-  const chartDom = document.getElementById(this.data?.widgetId);
-  if (!chartDom) return;
+  private loadAndRenderChart(filters?: any): void {
+    this.currentFilters = filters;
+    const chartDom = document.getElementById(this.data?.widgetId);
+    if (!chartDom) return;
 
-  if (!this.myChart) {
-    this.myChart = echarts.init(chartDom);
-  }
-
-  this.myChart.showLoading();
-
-  this.configService.getConfig(this.data.apiUrl, {
-    ...filters,
-    useQueryParams: this.data?.useQueryParams || false
-  }).subscribe({
-    next: (res) => {
-      const chartData = res?.data;
-
-      const isEmpty = !chartData || (Array.isArray(chartData) && chartData.length === 0);
-      if (isEmpty) {
-        this.hasError = true;
-        this.errorMessage = 'No data available for the selected filters.';
-        this.myChart.clear();
-      } else {
-        this.hasError = false;
-        this.renderChart(chartData);
-        this.addResizeListener();
-      }
-
-      this.myChart.hideLoading();
-    },
-    error: (err) => {
-      this.hasError = true;
-      this.errorMessage = 'No Data available for the chart.';
-      this.myChart.clear();
-      this.myChart.hideLoading();
+    if (!this.myChart) {
+      this.myChart = echarts.init(chartDom);
     }
-  });
-}
+
+    this.myChart.showLoading();
+
+    this.configService.getConfig(this.data.apiUrl, {
+      ...filters,
+      useQueryParams: this.data?.useQueryParams || false
+    }).subscribe({
+      next: (res) => {
+        const chartData = res?.data;
+
+        const isEmpty = !chartData || (Array.isArray(chartData) && chartData.length === 0);
+        if (isEmpty) {
+          this.hasError = true;
+          this.errorMessage = 'No data available for the selected filters.';
+          this.myChart.clear();
+        } else {
+          this.hasError = false;
+          this.renderChart(chartData);
+          this.addResizeListener();
+        }
+
+        this.myChart.hideLoading();
+      },
+      error: (err) => {
+        this.hasError = true;
+        this.errorMessage = 'No Data available for the chart.';
+        this.myChart.clear();
+        this.myChart.hideLoading();
+      }
+    });
+  }
 
 
 
@@ -113,7 +113,7 @@ export class HorizontalBarChartComponent implements AfterViewInit, OnDestroy {
           const valueLabel = tooltipLabels.value || 'Value';
 
           const formattedValue = this.data?.useCommaStat
-            ? commaSeparatedValue(value)
+            ? formatDecimalWithCommas(value)
             : value;
 
           return `${categoryLabel}: ${category}<br/>${valueLabel}: ${formattedValue}`;
@@ -123,18 +123,11 @@ export class HorizontalBarChartComponent implements AfterViewInit, OnDestroy {
         left: 40,
         right: '10px',
         top: 5,
-        bottom: 30,
+        bottom: 10,
         containLabel: true
       },
       xAxis: {
         type: 'value',
-        name: 'Opportunity',
-        nameLocation: 'center',
-        nameGap: 10,
-        nameTextStyle: {
-          fontWeight: 'bold',
-          fontSize: 14
-        },
         inverse: extendLeft,
         axisLabel: {
           show: false
@@ -147,7 +140,7 @@ export class HorizontalBarChartComponent implements AfterViewInit, OnDestroy {
         type: 'category',
         name: 'Engine Model',
         nameLocation: 'middle',
-        nameGap: 40,
+        nameGap: 50,
         nameTextStyle: {
           fontWeight: 'bold',
           fontSize: 14
@@ -171,20 +164,18 @@ export class HorizontalBarChartComponent implements AfterViewInit, OnDestroy {
               itemStyle: {
                 color: isSelected
                   ? this.data.barColor || '#91CC75'
-                  : 'rgba(200, 200, 200, 0.3)' // faded
+                  : 'rgba(200, 200, 200, 0.3)' 
               },
               label: {
                 show: true,
-                position:
-                  value < maxVal * 0.2
-                    ? (extendLeft ? 'left' : 'right')
-                    : 'insideRight',
+                offset: [2, 6],
+                position: (params: any) => {
+                  const val = params.value;
+                  return val < 0 ? 'insideLeft' : 'insideRight';
+                },
                 color: 'black',
-                formatter: () => {
-                  return value < maxVal * 0.2 ? formatStat(value) : formatStat(value);
-                }
+                formatter: ({ value }: any) => formatStat(value)
               }
-
             };
           }) || [],
           emphasis: {
@@ -196,9 +187,6 @@ export class HorizontalBarChartComponent implements AfterViewInit, OnDestroy {
       ]
 
     };
-
-
-
     this.myChart.setOption(option);
     setTimeout(() => this.myChart.hideLoading(), 1000);
 

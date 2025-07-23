@@ -1,8 +1,18 @@
-export function formatStat(value: any, prefix: string = ''): string {
+export function formatStat(
+  value: any,
+  key: string = '',
+  prefix: string = ''
+): string {
   if (value === null || value === undefined || value === '') return '-';
 
   const numericValue = Number(value);
   if (isNaN(numericValue)) return '-';
+
+  const isPercentage = key.includes('%');
+
+  if (isPercentage) {
+    return `${numericValue.toFixed(1)}${prefix}`;
+  }
 
   const absValue = Math.abs(numericValue);
   let formattedValue = '';
@@ -24,6 +34,7 @@ export function formatStat(value: any, prefix: string = ''): string {
   return `${prefix}${formattedValue}${suffix}`;
 }
 
+
 export function commaSeparatedValue(value: any): string {
   if (value === null || value === undefined || value === '') return '-';
 
@@ -38,11 +49,10 @@ export function roundToNearestInteger(value: number): number {
 }
 
 export function formatDecimalWithCommas(value: number | string): string {
-  const num = typeof value === 'number' ? value : parseFloat(value);
+  const num = typeof value === 'number' ? value : parseFloat(value as string);
   if (isNaN(num)) return '-';
 
-  const [intPart, decimalPart] = num.toString().split('.');
-  const withCommas = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-
-  return decimalPart ? `${withCommas}.${decimalPart.slice(0, 2)}` : withCommas;
+  // Always round to the nearest whole number and add commas
+  return Math.round(num).toLocaleString('en-US');
 }
+

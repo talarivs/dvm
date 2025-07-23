@@ -7,6 +7,7 @@ import { GlobalFilterService } from '../../shared-services/global-filter-service
 import { DataErrorComponent } from '../../global-components/data-error/data-error.component';
 import { roundToNearestInteger } from '../../utils/format.utils';
 import { formatDecimalWithCommas } from '../../utils/format.utils';
+import { formatStat } from '../../utils/format.utils';
 
 @Component({
   selector: 'app-line-column-chart',
@@ -104,10 +105,16 @@ export class LineColumnChartComponent implements AfterViewInit, OnDestroy {
         trigger: 'axis',
         axisPointer: { type: 'shadow' },
         formatter: ((params: any[]) => {
-          const items = (params as any[]).map(p => {
-            const formattedValue = `${formatDecimalWithCommas(p.value)}`;
+          const items = params.map(p => {
+            const isPercentage = p.seriesName.includes('%');
+            // Use formatStat with '%' key only if it's a percentage
+            const formattedValue = isPercentage
+              ? formatStat(p.value, '%')
+              : formatDecimalWithCommas(p.value);
+
             return `${p.seriesName}: ${formattedValue}`;
           });
+
           return items.join('<br/>');
         }) as echarts.TooltipComponentOption['formatter']
       },
@@ -179,7 +186,9 @@ export class LineColumnChartComponent implements AfterViewInit, OnDestroy {
             padding: [2, 4],
             borderRadius: 4,
             color: this.data.lineColor || '#004d00',
-            formatter: '{c}%'
+            formatter: (params: any) => {
+              return formatStat(params.value, '%'); // Pass '%' in key to trigger 1 decimal + %
+            }
           }
         }
       ]
