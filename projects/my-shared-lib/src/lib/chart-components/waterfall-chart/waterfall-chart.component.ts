@@ -63,9 +63,9 @@ export class WaterfallChartComponent implements AfterViewInit, OnDestroy {
 
       this.myChart.hideLoading();
     },
-    error: (err) => {
+    error: () => {
       this.hasError = true;
-      this.errorMessage = err?.error?.message || 'No data available for the chart.';
+      this.errorMessage = 'No data available for the chart.';
       this.myChart?.clear();
       this.myChart.hideLoading();
     }

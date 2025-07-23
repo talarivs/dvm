@@ -3,7 +3,7 @@ import { AfterViewInit, Component, Input, OnDestroy } from '@angular/core';
 import * as echarts from 'echarts';
 import { ConfigService } from '../../shared-services/config.service';
 import { GlobalFilterService } from '../../shared-services/global-filter-service';
-import { formatStat, commaSeparatedValue } from '../../utils/format.utils';
+import { formatStat, commaSeparatedValue, formatDecimalWithCommas } from '../../utils/format.utils';
 import { DataErrorComponent } from '../../global-components/data-error/data-error.component';
 
 @Component({
@@ -113,7 +113,7 @@ export class HorizontalBarChartComponent implements AfterViewInit, OnDestroy {
           const valueLabel = tooltipLabels.value || 'Value';
 
           const formattedValue = this.data?.useCommaStat
-            ? commaSeparatedValue(value)
+            ? formatDecimalWithCommas(value)
             : value;
 
           return `${categoryLabel}: ${category}<br/>${valueLabel}: ${formattedValue}`;

@@ -4,7 +4,7 @@ import * as echarts from 'echarts';
 import { Subscription } from 'rxjs';
 import { ConfigService } from '../../shared-services/config.service';
 import { GlobalFilterService } from '../../shared-services/global-filter-service';
-import { commaSeparatedValue } from '../../utils/format.utils';
+import { commaSeparatedValue, formatDecimalWithCommas } from '../../utils/format.utils';
 import { DataErrorComponent } from '../../global-components/data-error/data-error.component';
 
 @Component({
@@ -181,11 +181,11 @@ export class TreemapChartComponent implements AfterViewInit, OnDestroy {
           const currentSales = params.data?.CurrentSales ?? null;
 
           const formattedValue = this.data.useCommaStat
-            ? commaSeparatedValue(value)
+            ? formatDecimalWithCommas(value)
             : value;
 
           const formattedSales = this.data.useCommaStat
-            ? commaSeparatedValue(currentSales)
+            ? formatDecimalWithCommas(currentSales)
             : currentSales;
 
           const tooltipLabels = this.data.tooltipLabels || {};
