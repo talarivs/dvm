@@ -140,7 +140,7 @@ export class HorizontalBarChartComponent implements AfterViewInit, OnDestroy {
         type: 'category',
         name: 'Engine Model',
         nameLocation: 'middle',
-        nameGap: 40,
+        nameGap: 50,
         nameTextStyle: {
           fontWeight: 'bold',
           fontSize: 14
@@ -164,20 +164,18 @@ export class HorizontalBarChartComponent implements AfterViewInit, OnDestroy {
               itemStyle: {
                 color: isSelected
                   ? this.data.barColor || '#91CC75'
-                  : 'rgba(200, 200, 200, 0.3)' // faded
+                  : 'rgba(200, 200, 200, 0.3)' 
               },
               label: {
                 show: true,
-                position:
-                  value < maxVal * 0.2
-                    ? (extendLeft ? 'left' : 'right')
-                    : 'insideRight',
+                offset: [2, 6],
+                position: (params: any) => {
+                  const val = params.value;
+                  return val < 0 ? 'insideLeft' : 'insideRight';
+                },
                 color: 'black',
-                formatter: () => {
-                  return value < maxVal * 0.2 ? formatStat(value) : formatStat(value);
-                }
+                formatter: ({ value }: any) => formatStat(value)
               }
-
             };
           }) || [],
           emphasis: {
@@ -189,9 +187,6 @@ export class HorizontalBarChartComponent implements AfterViewInit, OnDestroy {
       ]
 
     };
-
-
-
     this.myChart.setOption(option);
     setTimeout(() => this.myChart.hideLoading(), 1000);
 
