@@ -9,8 +9,9 @@ export function formatStat(
   if (isNaN(numericValue)) return '-';
 
   const isPercentage = key.includes('%');
+
   if (isPercentage) {
-    return `${numericValue.toFixed(1)}${prefix}`; // Keep 1 decimal for %
+    return `${numericValue.toFixed(1)}${prefix}`;
   }
 
   const absValue = Math.abs(numericValue);
@@ -18,21 +19,20 @@ export function formatStat(
   let suffix = '';
 
   if (absValue >= 1e9) {
-    formattedValue = Math.round(numericValue / 1e9).toString();
+    formattedValue = (numericValue / 1e9).toFixed(2);
     suffix = 'B';
   } else if (absValue >= 1e6) {
-    formattedValue = Math.round(numericValue / 1e6).toString();
+    formattedValue = (numericValue / 1e6).toFixed(2);
     suffix = 'M';
   } else if (absValue >= 1e3) {
-    formattedValue = Math.round(numericValue / 1e3).toString();
+    formattedValue = (numericValue / 1e3).toFixed(2);
     suffix = 'K';
   } else {
-    formattedValue = Math.round(numericValue).toString();
+    formattedValue = numericValue.toFixed(2);
   }
 
   return `${prefix}${formattedValue}${suffix}`;
 }
-
 
 
 export function commaSeparatedValue(value: any): string {
