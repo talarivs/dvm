@@ -51,45 +51,45 @@ export class HorizontalBarChartComponent implements AfterViewInit, OnDestroy {
     this.loadAndRenderChart();
   }
 
- private loadAndRenderChart(filters?: any): void {
-  this.currentFilters = filters;
-  const chartDom = document.getElementById(this.data?.widgetId);
-  if (!chartDom) return;
+  private loadAndRenderChart(filters?: any): void {
+    this.currentFilters = filters;
+    const chartDom = document.getElementById(this.data?.widgetId);
+    if (!chartDom) return;
 
-  if (!this.myChart) {
-    this.myChart = echarts.init(chartDom);
-  }
-
-  this.myChart.showLoading();
-
-  this.configService.getConfig(this.data.apiUrl, {
-    ...filters,
-    useQueryParams: this.data?.useQueryParams || false
-  }).subscribe({
-    next: (res) => {
-      const chartData = res?.data;
-
-      const isEmpty = !chartData || (Array.isArray(chartData) && chartData.length === 0);
-      if (isEmpty) {
-        this.hasError = true;
-        this.errorMessage = 'No data available for the selected filters.';
-        this.myChart.clear();
-      } else {
-        this.hasError = false;
-        this.renderChart(chartData);
-        this.addResizeListener();
-      }
-
-      this.myChart.hideLoading();
-    },
-    error: (err) => {
-      this.hasError = true;
-      this.errorMessage = 'No Data available for the chart.';
-      this.myChart.clear();
-      this.myChart.hideLoading();
+    if (!this.myChart) {
+      this.myChart = echarts.init(chartDom);
     }
-  });
-}
+
+    this.myChart.showLoading();
+
+    this.configService.getConfig(this.data.apiUrl, {
+      ...filters,
+      useQueryParams: this.data?.useQueryParams || false
+    }).subscribe({
+      next: (res) => {
+        const chartData = res?.data;
+
+        const isEmpty = !chartData || (Array.isArray(chartData) && chartData.length === 0);
+        if (isEmpty) {
+          this.hasError = true;
+          this.errorMessage = 'No data available for the selected filters.';
+          this.myChart.clear();
+        } else {
+          this.hasError = false;
+          this.renderChart(chartData);
+          this.addResizeListener();
+        }
+
+        this.myChart.hideLoading();
+      },
+      error: (err) => {
+        this.hasError = true;
+        this.errorMessage = 'No Data available for the chart.';
+        this.myChart.clear();
+        this.myChart.hideLoading();
+      }
+    });
+  }
 
 
 
@@ -123,18 +123,11 @@ export class HorizontalBarChartComponent implements AfterViewInit, OnDestroy {
         left: 40,
         right: '10px',
         top: 5,
-        bottom: 30,
+        bottom: 10,
         containLabel: true
       },
       xAxis: {
         type: 'value',
-        name: 'Opportunity',
-        nameLocation: 'center',
-        nameGap: 10,
-        nameTextStyle: {
-          fontWeight: 'bold',
-          fontSize: 14
-        },
         inverse: extendLeft,
         axisLabel: {
           show: false
