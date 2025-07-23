@@ -155,13 +155,13 @@ export class ConfigService {
       .filter(([_, value]) => {
       // Filter out empty, null, or ["All"]
       if (Array.isArray(value)) {
-        const filteredValue = value.filter(v => v?.toLowerCase?.() !== 'all' && v !== 'Select All');
+        const filteredValue = value.filter(v => v !== null);
         return filteredValue.length > 0;
       }
       return value !== null && value !== undefined && value !== '0';
     })
     .map(([key, value]) => {
-      const updatedValues = Array.isArray(value) ? value.filter(v => v !== 'all' && v !== 'Select All') : [value];
+      const updatedValues = Array.isArray(value) ? value.filter(v => v !== null) : [value];
 
       return {
         attributeName: key,

@@ -15,6 +15,7 @@ import {
   FormControl,
   FormsModule,
   NG_VALUE_ACCESSOR,
+  NgSelectOption,
   ReactiveFormsModule,
 } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -26,6 +27,12 @@ import { map, startWith } from 'rxjs';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatCheckbox, MatCheckboxModule } from '@angular/material/checkbox';
 import { MatPseudoCheckboxModule } from '@angular/material/core';
+import {
+  NgOptgroupTemplateDirective,
+  NgOptionTemplateDirective,
+  NgSelectComponent,
+  NgSelectModule,
+} from '@ng-select/ng-select';
 
 @Component({
   selector: 'app-global-dropdown',
@@ -39,6 +46,10 @@ import { MatPseudoCheckboxModule } from '@angular/material/core';
     MatTooltipModule,
     MatCheckboxModule,
     MatPseudoCheckboxModule,
+    NgSelectComponent,
+    FormsModule,
+    NgOptionTemplateDirective,
+    NgSelectModule,
   ],
   providers: [
     {
@@ -51,7 +62,7 @@ import { MatPseudoCheckboxModule } from '@angular/material/core';
   styleUrl: './global-dropdown.component.scss',
 })
 export class GlobalDropdownComponent
-  implements ControlValueAccessor, OnInit, OnChanges
+  implements ControlValueAccessor, OnChanges
 {
   @Input() data: any;
   @Input() options: any[] = [];
@@ -90,92 +101,68 @@ export class GlobalDropdownComponent
     }
   }
 
-  ngOnInit(): void {
-    this.searchDropOptions();
-  }
-
   get isAllSelected(): boolean {
     return (
-      !!this.selected.length &&
-      this.filteredOptions.every((opt) => this.selected.includes(opt))
+      this.filteredOptions?.length > 0 &&
+      this.selected?.length === this.filteredOptions.length
     );
   }
 
-  isIndeterminate() {
-    return (
-      this.selected.length &&
-      !this.isAllSelected &&
-      this.filteredOptions.some((opt) => this.selected.includes(opt))
-    );
+  isItemSelected(item: any): boolean {
+    return this.selected?.includes(item);
   }
 
   toggleSelectAll(event: any): void {
-    event.stopPropagation();
+    const isChecked = event?.target?.checked;
+
+    // Prevent triggering onChange again
     this.suppressSelectionChange = true;
+    this.selected = isChecked ? [...this.filteredOptions] : [];
 
-    setTimeout(() => {
-      this.suppressSelectionChange = false;
-    });
-  }
-
-  private searchDropOptions() {
-    // Search functionality
-    this.searchCtrl.valueChanges
-      .pipe(
-        startWith(''),
-        map((searchText) => {
-          const lower = (searchText || '').toLowerCase();
-          return this.options?.filter((opt: any) => {
-            const valueToCheck =
-              typeof opt === 'string'
-                ? opt
-                : (opt.name || opt.value || '').toString();
-            return valueToCheck.toLowerCase().includes(lower);
-          });
-        })
-      )
-      .subscribe((filtered) => {
-        this.filteredOptions = filtered;
-      });
-  }
-
-  checkSelectedVal(event: any) {
-    const visibleOptions = this.filteredOptions || [];
-    const allVisibleValues = visibleOptions.map((opt) => opt); // If opt is object, map to opt.value or opt[data.key]
-    const alreadySelected = this.selected || [];
-    if (this.data?.isMultiSelect) {
-      if (!event.includes('all')) {
-        // remove visible options from selected
-        this.selected = this.selected?.filter((elm: any) => elm !== 'all')?.length === this.filteredOptions?.length ? [] : [...event];
-      } else {
-        this.selected = ['all', ...this.filteredOptions];
-      }
-    } else {
-      this.selected = event;
-    }
-  }
-
-  onChange(event: any): void {
-    this.checkSelectedVal(event);
-
-    if (this.suppressSelectionChange) return;
+    // Emit manually once
     this.onChangeFn(this.selected);
     this.onTouchedFn();
-    if (this.data && this.data?.key) {
-      this.globalFilterService.activeFilter = this.data?.key;
+
+    const valueToEmit = this.data?.isMultiSelect
+      ? this.selected
+      : [this.selected];
+
+    if (this.data?.key) {
+      this.globalFilterService.activeFilter = this.data.key;
       this.globalFilterService.updateFilterSelection(
-        this.data?.key,
-        this.data.isMultiSelect ? this.selected?.filter(
-          (elm: any) => elm !== 'all' && elm !== 'Select All'
-        ): [this.selected],
+        this.data.key,
+        valueToEmit,
         this.data?.isQueryParam
       );
     }
-    this.filterChanged.emit(
-      this.data.isMultiSelect ? this.selected?.filter(
-          (elm: any) => elm !== 'all' && elm !== 'Select All'
-        ): [this.selected]
-    );
+
+    this.filterChanged.emit(valueToEmit);
+
+    setTimeout(() => {
+      this.suppressSelectionChange = false;
+    }, 0);
+  }
+
+  
+  onChange(event: any): void {
+    if (this.suppressSelectionChange) return;
+    this.onChangeFn(this.selected);
+    this.onTouchedFn();
+
+    const valueToEmit = this.data?.isMultiSelect
+      ? this.selected
+      : [this.selected];
+
+    if (this.data?.key) {
+      this.globalFilterService.activeFilter = this.data?.key;
+      this.globalFilterService.updateFilterSelection(
+        this.data?.key,
+        valueToEmit,
+        this.data?.isQueryParam
+      );
+    }
+
+    this.filterChanged.emit(valueToEmit);
   }
 
   writeValue(value: any): void {
