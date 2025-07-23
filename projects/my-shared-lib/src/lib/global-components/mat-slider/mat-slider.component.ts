@@ -26,7 +26,7 @@ export class MatSliderComponent implements OnInit {
 
   rangeStart!: number;
   rangeEnd!: number;
-   errorMsg: string = '';
+  errorMsg: string = '';
 
   constructor(
     private http: HttpClient,
@@ -57,21 +57,40 @@ export class MatSliderComponent implements OnInit {
     });
   }
 
-   validateAndEmit() {
-    if (this.rangeEnd < this.min || this.rangeEnd > this.max) {
-      this.errorMsg = `Please enter a value between ${this.min} and ${this.max}`;
+  validateAndEmit() {
+    const value = Number(this.rangeEnd);
+
+    if (
+      value === null ||
+      value === undefined ||
+      isNaN(value) ||
+      value <= this.min || // Exclude min
+      value > this.max
+    ) {
+      this.errorMsg = `Please enter a value between ${this.min + 1} and ${this.max}`;
       return;
     }
+
     this.errorMsg = '';
-    this.onRangeChange(); // Only emit if valid
+    this.onRangeChange();
   }
 
-   onRangeChange() {
-    if (this.rangeEnd < this.min || this.rangeEnd > this.max) return; // avoid backend call if invalid
+  onRangeChange() {
+    const value = Number(this.rangeEnd);
+
+    if (
+      value === null ||
+      value === undefined ||
+      isNaN(value) ||
+      value <= this.min || // Exclude min
+      value > this.max
+    ) {
+      return;
+    }
 
     this.valueChange.emit({ start: this.rangeStart, end: this.rangeEnd });
 
-    if (this.data && this.data?.key) {
+    if (this.data?.key) {
       this.globalFilterService.updateFilterSelection(
         this.data.key,
         [this.rangeStart, this.rangeEnd],

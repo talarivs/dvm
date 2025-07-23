@@ -2,7 +2,7 @@
   <!-- Make Top Toolbar Fixed -->
   <mat-toolbar color="primary" class="d-flex justify-content-between align-items-center px-3 custom-toolbar-shadow"
     style="position: fixed; top: 0; left: 0; right: 0; z-index: 1001;">
-    <span class="fw-bold fs-5">SPRICED</span>
+    <span class="fw-bold fs-5">OFF HIGHWAY</span>
 
    
     <div class="d-flex align-items-center gap-3">
@@ -30,7 +30,7 @@
       <div>
         <mat-nav-list>
           <a mat-list-item *ngFor="let item of menuItems" class="menuItems flex items-center text-white block px-4"
-            [routerLink]="item.path" [ngClass]="{'justify-center': isCollapsed}" [matTooltip]="item.name">
+            [routerLink]="item.path" [ngClass]="{'justify-center': isCollapsed}" [matTooltip]="item.name" [matTooltipPosition]="'right'">
             <mat-icon class="pt-2" [ngClass]="{'mr-0': isCollapsed}">{{ item.icon }}</mat-icon>
             <span style="padding-left: 20px; font-weight: 500;" [ngClass]="{'hidden': isCollapsed}">{{ item.name
               }}</span>

@@ -43,7 +43,12 @@ export class NumberStatsComponent implements AfterViewInit, OnDestroy {
       const rawValue = parent?.[this.data.key];
 
       if (this.data?.useFormatStat) {
-        this.stat = formatStat(rawValue, this.data?.prefix || '');
+        this.stat = this.stat = formatStat(
+  rawValue,
+  this.data?.key || '',
+  this.data?.prefix || ''
+);
+;
       } else {
         this.stat = rawValue;
       }
