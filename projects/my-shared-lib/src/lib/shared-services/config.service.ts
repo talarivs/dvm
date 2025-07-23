@@ -17,13 +17,12 @@ export class ConfigService {
   private buildPayload(requestParamFilters: any, dashboardName?: string): any {
     let staticFilters: string | any[] = [];
 
-    // Apply conditional static filters based on dashboard
     if (dashboardName === 'customer-overview') {
       staticFilters = [
         {
-          attributeName: 'latest_shop_order_flag',
-          operator: '=',
-          attributeValues: [true],
+          attributeName: 'customer_name',
+          operator: '!=',
+          attributeValues: ['NA'],
           logicalOperator: 'AND',
         }
       ];
@@ -71,8 +70,6 @@ export class ConfigService {
       }
     };
   }
-
-
 
   private buildQueryParams(queryParamFilters: any): HttpParams {
     let params = new HttpParams();

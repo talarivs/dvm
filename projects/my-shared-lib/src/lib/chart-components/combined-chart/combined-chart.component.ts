@@ -3,6 +3,7 @@ import * as echarts from 'echarts';
 import { ConfigService } from '../../shared-services/config.service';
 import { GlobalFilterService } from '../../shared-services/global-filter-service';
 import { min } from 'rxjs';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'lib-combined-chart',
@@ -14,20 +15,31 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
   @Input() data!: any;
   private myChart!: echarts.ECharts;
   private resizeHandler = () => this.myChart?.resize();
+  private dashboardName = '';
+
 
   constructor(
     private configService: ConfigService,
-    private globalFilterService: GlobalFilterService
+    private globalFilterService: GlobalFilterService,
+    private route: ActivatedRoute,
   ) {
     this.globalFilterService.filter$.subscribe((filters) => {
       if (Object.keys(filters).length !== 0) {
-        this.loadAndRenderChart(filters);
+        this.loadAndRenderChart({
+          ...filters,
+          dashboardName: this.dashboardName,
+        });
       }
     });
+
   }
 
   ngAfterViewInit(): void {
-    this.loadAndRenderChart();
+    const rootRoute = this.route.snapshot.pathFromRoot;
+    const routeWithPath = rootRoute.find(r => r.routeConfig?.path);
+    this.dashboardName = routeWithPath?.routeConfig?.path || '';
+
+    this.loadAndRenderChart({ dashboardName: this.dashboardName });
   }
 
   private loadAndRenderChart(filters?: any): void {
@@ -42,6 +54,7 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
     this.configService
       .getConfig(this.data.apiUrl, {
         ...filters,
+
         useQueryParams: this.data?.useQueryParams || false,
       })
       .subscribe({
@@ -209,15 +222,13 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
         ">
           <div id="tooltip-chart" style="width: 100%; height: 350px;"></div>
 
-          <div style="font-size: 16px; font-weight: bold">${
-            params.data.appId || '-'
-          }</div>
+          <div style="font-size: 16px; font-weight: bold">${params.data.appId || '-'
+            }</div>
           <div style="font-size: 12px; color: #666; margin-bottom: 10px;">Application ID</div>
 
           <div style="display: flex; justify-content: space-between; font-weight: bold; font-size: 16px;">
             <div>${params.data.displacement || '-'}</div>
-            <div style="text-align: center;">${
-              params.data.certification || '-'
+            <div style="text-align: center;">${params.data.certification || '-'
             }</div>
             <div>${params.data.volumes || '-'}</div>
             <div>${params.data.impact || '-'}</div>
