@@ -6,6 +6,7 @@ import { ConfigService } from '../../shared-services/config.service';
 import { GlobalFilterService } from '../../shared-services/global-filter-service';
 import { commaSeparatedValue, formatDecimalWithCommas } from '../../utils/format.utils';
 import { DataErrorComponent } from '../../global-components/data-error/data-error.component';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-tree-map-chart',
@@ -38,6 +39,7 @@ export class TreemapChartComponent implements AfterViewInit, OnDestroy {
   public activeLegend: string | null = null;
 
   constructor(
+    private route: ActivatedRoute,
     private configService: ConfigService,
     private globalFilterService: GlobalFilterService
   ) { }
@@ -47,23 +49,28 @@ export class TreemapChartComponent implements AfterViewInit, OnDestroy {
   }
 
 
-
   ngAfterViewInit(): void {
-    this.loadAndRenderChart();
+  const dashboardRoute = this.route.snapshot.routeConfig?.path;
 
-    this.filterSub = this.globalFilterService.filter$.subscribe((filters: any) => {
-      if (filters?.widgetId === this.widgetId) return;
+  this.loadAndRenderChart({ dashboardName: dashboardRoute });
 
-      const customer = filters?.requestParams?.['customer_name']?.[0];
+  this.filterSub = this.globalFilterService.filter$.subscribe((filters: any) => {
+    if (filters?.widgetId === this.widgetId) return;
 
-      if (customer) {
-        this.highlightNode(customer);
-      } else {
-        this.resetHighlight();
-      }
-      this.loadAndRenderChart(filters);
+    const customer = filters?.requestParams?.['customer_name']?.[0];
+
+    if (customer) {
+      this.highlightNode(customer);
+    } else {
+      this.resetHighlight();
+    }
+
+    this.loadAndRenderChart({
+      ...filters,
+      dashboardName: dashboardRoute
     });
-  }
+  });
+}
 
 
   @HostListener('window:resize')
