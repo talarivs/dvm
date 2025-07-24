@@ -121,7 +121,6 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
 
         case 'scatter':
           const colorGroups = [...new Set(data.map((item: any) => item[cfg.bubbleColor]))];
-          console.log(config)
           return colorGroups.map((groupName: any) => {
             const groupData = data.filter((d: any) => d[cfg.bubbleColor] === groupName);
             const baseColor = config.colors[groupName] || '#999';

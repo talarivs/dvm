@@ -38,7 +38,14 @@
   <ng-template #numberCell let-value="value">
     {{ value | number : "1.0-0" }}
   </ng-template>
-  <ng-template #treeCell let-row="row" let-value="value" let-column="column">
+  <ng-template
+    #treeCell
+    let-row="row"
+    let-rowIndex="rowIndex"
+    let-columnIndex="columnIndex"
+    let-value="value"
+    let-column="column"
+  >
     <div
       *ngIf="row.isTotal && row.level === column.levelIndex + 1"
       style="font-weight: bold; color: #444"
@@ -53,9 +60,9 @@
       <div
         style="display: flex; align-items: center; gap: 4px; cursor: pointer"
       >
-            <mat-icon
-          (click)="toggleExpand(row); $event.stopPropagation()"        
-            *ngIf="row.children?.length"
+        <mat-icon
+          (click)="toggleExpand(row); $event.stopPropagation()"
+          *ngIf="row.children?.length"
           style="
             font-size: 18px;
             line-height: 1;
