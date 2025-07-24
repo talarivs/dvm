@@ -15,6 +15,7 @@ import { LineColumnChartComponent } from '../chart-components/line-column-chart/
 import { CombinedChartComponent } from '../chart-components/combined-chart/combined-chart.component';
 import { MatSliderComponent } from '../global-components/mat-slider/mat-slider.component';
 import { WaterfallStackChartComponent } from '../chart-components/waterfall-stack-chart/waterfall-stack-chart.component';
+import { InputBoxComponent } from '../global-components/input-box/input-box.component';
 
 
 @Injectable({
@@ -75,12 +76,15 @@ export class ChartRendererService {
             case 'slider':
                 component = MatSliderComponent;
                 break;
-             case 'combined-chart':
+            case 'combined-chart':
                 component = CombinedChartComponent;
                 break;  
-             case 'waterfall-stack':
+            case 'waterfall-stack':
                 component = WaterfallStackChartComponent;
-                break;                  
+                break;     
+            case 'input-box':
+                component = InputBoxComponent;
+                break;               
             default:
                 console.error(`Unknown chart type: ${type}`);
                 return;

@@ -1,5 +1,4 @@
 {
-  
   "dashboard-name": "Opportunity Simulator",
   "filters": {
     "apiUrl": "/off_highway/dashboard/dropdown",
@@ -22,8 +21,7 @@
         "name": "Engine-Model",
         "key": "engine_model_1",
         "options": "engine_model_1",
-        "type": "dropdown",
-        "isMultiSelect": true
+        "type": "dropdown"
       },
       {
         "name": "Certification",
@@ -100,7 +98,6 @@
   },
   "pageContent": [
     {
-
       "id": "row1",
       "columns": [
         {
@@ -113,10 +110,8 @@
                 {
                   "widgetId": "widget1",
                   "type": "number-stats",
-
                   "key": "engineSystemSales",
                   "parentKey": "salesOpportunity",
-
                   "value": "data",
                   "title": "Engine System Sales (2024)",
                   "class": "col-4 col-md-6 col-sm-12 col-lg-6",
@@ -125,15 +120,12 @@
                   "apiUrl": "/off_highway/dashboard/salesOpportunity",
                   "prefix": "$",
                   "useFormatStat": true
-
                 },
                 {
                   "widgetId": "widget2",
                   "type": "number-stats",
-
                   "key": "proposedEngineSystemSales",
                   "parentKey": "salesOpportunity",
-
                   "value": "data",
                   "title": "Proposed Engine System Sales",
                   "class": "col-4 col-md-6 col-sm-12 col-lg-6",
@@ -143,7 +135,6 @@
                   "apiUrl": "/off_highway/dashboard/salesOpportunity",
                   "prefix": "$",
                   "useFormatStat": true
-
                 }
               ]
             },
@@ -162,7 +153,6 @@
                   "prefix": "$",
                   "key": "opportunity",
                   "useFormatStat": true
-
                 },
                 {
                   "widgetId": "widget2",
@@ -177,6 +167,18 @@
                   "apiUrl": "/off_highway/dashboard/salesOpportunity",
                   "filterListner": ["widget5"],
                   "useFormatStat": true
+                }
+              ]
+            },
+            {
+              "id": "row4",
+              "columns": [
+                {
+                  "widgetId": "widget6",
+                  "type": "input-box",
+                  "class": "col-4 col-md-6 col-sm-12 col-lg-12",
+                  "label": "Filter by Customer",
+                  "placeholder": "Type a customer name..."
                 }
               ]
             }
@@ -208,4 +210,3 @@
     }
   ]
 }
-
