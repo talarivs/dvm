@@ -56,6 +56,7 @@ export class DashboardComponent implements OnInit {
 
   ngOnDestroy() {
     this.subscriptions.unsubscribe();
+    this.globalFilterService.clearAllFilters();
     this.globalFilterService.activeFilter = null;
   }
 }
