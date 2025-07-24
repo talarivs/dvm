@@ -52,7 +52,7 @@ export class DrillDownComponent implements AfterViewInit {
   customerName: any = [];
   engineModel: any = [];
   customerSpec: any = [];
-  ids:any=[];
+  ids: any = [];
   constructor(
     private configService: ConfigService,
     private globalFilterService: GlobalFilterService
@@ -64,12 +64,11 @@ export class DrillDownComponent implements AfterViewInit {
     this.engineModel = [];
     this.customerName = [];
     this.customerSpec = [];
-    this.ids=[];
+    this.ids = [];
     this.filterSub = combineLatest([
       this.globalFilterService.currentFilter$,
       this.globalFilterService.filter$
     ]).subscribe(([currentFilter, filters]: [any, any]) => {
-      console.log(currentFilter.key)
       if (currentFilter?.key === 'button') return;
       if (filters?.widgetId === this.widgetId) return;
       this.loadAndRenderChart(filters);
@@ -197,13 +196,23 @@ export class DrillDownComponent implements AfterViewInit {
     const header = this.data.headers.find((h: any) => h.name === name);
     return header?.prop;
   }
+  // activeCell: { rowIndex: number; cellIndex: number } | null = null;
   onCellActivate(event: any) {
     if (event.type === 'click') {
+      //  const row = event.row;
+      //   const rowIndex = this.flattenedRows.findIndex(r => r === row);
+
+      //   this.activeCell = {
+      //     rowIndex,
+      //     cellIndex: event.cellIndex   
+      //   };
+
+
       if (event.column.name == 'Customer Name') {
-        this.customerName.push(event.row['name'])
+        // this.customerName.push(event.row['name'])
         this.globalFilterService.updateFilterSelection(
           'customer_name',
-          this.customerName,
+          event.row['name'],
           false,
           this.widgetId
         );
@@ -211,10 +220,10 @@ export class DrillDownComponent implements AfterViewInit {
 
 
       if (event.column.name == 'Engine Model') {
-        this.engineModel.push(event.row['name']);
+        // this.engineModel.push(event.row['name']);
         this.globalFilterService.updateFilterSelection(
           'engine_model_1',
-          this.engineModel,
+          event.row['name'],
           false,
           this.widgetId
         );
@@ -228,17 +237,17 @@ export class DrillDownComponent implements AfterViewInit {
         //   this.customerSpec = '';
         //   return;
         // }
-        this.customerSpec.push(event.row['name']);
-        this.customerSpec.push(event.row['id']);
+        // this.customerSpec.push(event.row['name']);
+        // this.customerSpec.push(event.row['id']);
         this.globalFilterService.updateFilterSelection(
           'id',
-          this.ids,
+          event.row['id'],
           false,
           this.widgetId
         );
         this.globalFilterService.updateFilterSelection(
           'customer_spec',
-          this.customerSpec,
+          event.row['name'],
           false,
           this.widgetId
         );
