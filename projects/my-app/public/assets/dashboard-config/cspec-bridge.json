@@ -63,7 +63,8 @@
         "key": "customer_spec",
         "options": "customer_spec",
         "type": "dropdown",
-        "isMultiSelect": false
+        "isMultiSelect": false,
+        "isfirtOptionDefault": true
       },
       {
         "name": "AEX",
