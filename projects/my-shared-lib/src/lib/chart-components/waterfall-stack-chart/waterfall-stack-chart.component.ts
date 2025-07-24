@@ -160,7 +160,6 @@ export class WaterfallStackChartComponent {
       grid: {
         left: '3%',
         right: '3%',
-        bottom: '3%',
         containLabel: true,
       },
       series: [
@@ -301,9 +300,24 @@ export class WaterfallStackChartComponent {
             y: 1,
           },
           data: [
-            ['DBU Cost', apiResponse.base.dbu_prices.dbu_proposed_price, apiResponse.base.dbu_prices.dbu_proposed_price.toFixed()],
-            ['Final Prices', apiResponse.base.final_prices.proposed_price, apiResponse.base.final_prices.proposed_price.toFixed()]
+            [
+              'DBU Cost',
+              apiResponse.base.dbu_prices.dbu_proposed_price,
+              Number(apiResponse.base.dbu_prices.dbu_proposed_price).toLocaleString('en-US', {
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0,
+              })
+            ],
+            [
+              'Final Prices',
+              apiResponse.base.final_prices.proposed_price,
+              Number(apiResponse.base.final_prices.proposed_price).toLocaleString('en-US', {
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0,
+              })
+            ]
           ]
+
         }
 
       ],
@@ -312,13 +326,13 @@ export class WaterfallStackChartComponent {
           {
             type: 'group',
             left: '89%',
-            top: 20,
+            top: 0,
             children: [
               {
                 type: 'rect',
                 shape: {
                   width: 100,
-                  height: 50,
+                  height: 42,
                   r: 8, // rounded corners
                 },
                 style: {
