@@ -41,6 +41,7 @@ export class GlobalFilterComponent {
   options: any = {};
   filterForm: FormGroup = new FormGroup({});
   selectedKey: string = '';
+  private defaultAppliedKeys = new Set<string>();
 
   constructor(
     private http: HttpClient,
@@ -66,35 +67,60 @@ export class GlobalFilterComponent {
       );
     }
     valueChange$.subscribe((val) => {
-        const payload = {
-          filter: {
-            where: this.getWhereCondition(),
-            join: {},
-            orderBy: {},
-          },
-        };
+      const payload = {
+        filter: {
+          where: this.getWhereCondition(),
+          join: {},
+          orderBy: {},
+        },
+      };
 
-        this.configService
-          .getDropdownOptions(apiUrl, payload)
-          .subscribe((res) => {
-            this.filters = this.filters.map((filter: any) => {
-              if (res.hasOwnProperty(filter.key)) {
-                return {
-                  ...filter,
-                  optionsList: res[filter.key],
-                };
+      this.configService
+        .getDropdownOptions(apiUrl, payload)
+        .subscribe((res) => {
+          this.filters = this.filters.map((filter: any) => {
+            if (res.hasOwnProperty(filter.key)) {
+              const options = res[filter.key];
+
+              const control = this.filterForm.get(filter.key);
+              const hasQueryParam = !!queryParams?.[filter.key];
+              const currentVal = control?.value;
+
+              const isEmptyValue =
+                currentVal === null ||
+                (Array.isArray(currentVal) && currentVal.length === 0);
+
+              if (
+                !!filter?.isfirstOptionDefault &&
+                !hasQueryParam &&
+                isEmptyValue &&
+                (!currentVal ||
+                  (Array.isArray(currentVal) && currentVal?.length === 0)) &&
+                Array.isArray(options) &&
+                options?.length > 0 &&
+                !this.defaultAppliedKeys.has(filter.key)
+              ) {
+                const defaultOption = options[0];
+                control?.setValue(defaultOption, { emitEvent: false });
+                this.defaultAppliedKeys.add(filter.key);
               }
-              return filter;
-            });
-            if (!!res) {
-              Object.entries(res)?.map(([key, value]) => {
-                if (this.globalFilterService.activeFilter !== key) {
-                  this.options[key] = value;
-                }
-              });
+
+              return {
+                ...filter,
+                optionsList: res[filter.key],
+              };
             }
+            return filter;
           });
-      });
+          if (!!res) {
+            Object.entries(res)?.map(([key, value]) => {
+              if (this.globalFilterService.activeFilter !== key) {
+                this.options[key] = value;
+              }
+            });
+          }
+        });
+    });
 
     const paramKeyToFormKeyMap: { [key: string]: string } = {
       customerSpec: 'customer_spec',
@@ -118,7 +144,7 @@ export class GlobalFilterComponent {
           : rawValue;
 
         const patchValue = valueArray;
-          
+
         this.filterForm.patchValue(
           {
             [formKey]: patchValue,
@@ -129,7 +155,8 @@ export class GlobalFilterComponent {
         this.globalFilterService.updateFilterSelection(
           formKey,
           patchValue,
-          this.filters?.find((elm: any) => elm.key === formKey)?.isQueryParam || false
+          this.filters?.find((elm: any) => elm.key === formKey)?.isQueryParam ||
+            false
         );
       }
     });
@@ -161,7 +188,7 @@ export class GlobalFilterComponent {
           ? this.filterForm.value[elm.key]
           : [this.filterForm.value[elm.key]];
 
-         const filteredValues = values.filter((v: any) =>  v !== null);
+        const filteredValues = values.filter((v: any) => v !== null);
 
         if (!!filteredValues?.length) {
           where.push({
@@ -180,7 +207,7 @@ export class GlobalFilterComponent {
 
   resetButton() {
     this.filterForm.reset();
-    this.selectedKey= '';
+    this.selectedKey = '';
 
     // Reset GlobalFilterService state
     const defaultFilters = {
