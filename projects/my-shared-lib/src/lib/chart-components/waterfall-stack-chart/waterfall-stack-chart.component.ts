@@ -1,6 +1,6 @@
 import { Component, Input } from '@angular/core';
 import * as echarts from 'echarts';
-import { Subscription } from 'rxjs';
+import { Subject, Subscription, takeUntil } from 'rxjs';
 import { ConfigService } from '../../shared-services/config.service';
 import { GlobalFilterService } from '../../shared-services/global-filter-service';
 
@@ -14,21 +14,24 @@ export class WaterfallStackChartComponent {
   @Input() data!: any;
   private myChart!: echarts.ECharts;
   private subscription!: Subscription;
+  private unSubscribe$: Subject<void> = new Subject();
+
   private resizeHandler = () => this.myChart?.resize();
 
   constructor(
     private configService: ConfigService,
     private globalFilterService: GlobalFilterService
-  ) {
-    this.globalFilterService.filter$.subscribe((filters) => {
-      if (Object.keys(filters).length !== 0) {
-        this.loadAndRenderChart(filters);
-      }
-    });
-  }
+  ) {}
 
   ngAfterViewInit(): void {
-    this.loadAndRenderChart();
+    this.globalFilterService.filter$
+      .pipe(takeUntil(this.unSubscribe$))
+      .subscribe((filters) => {
+        this.loadAndRenderChart(filters);
+        // if (Object.keys(filters).length !== 0) {
+        //   this.loadAndRenderChart(filters);
+        // }
+      });
   }
 
   private loadAndRenderChart(filters?: any): void {
@@ -40,7 +43,9 @@ export class WaterfallStackChartComponent {
     }
 
     this.myChart.showLoading();
-    this.configService.getConfig(this.data.apiUrl, filters).subscribe({
+    this.configService.getConfig(this.data.apiUrl, filters)
+    .pipe(takeUntil(this.unSubscribe$))
+    .subscribe({
       next: (res) => {
         this.renderChart(res);
         this.addResizeListener();
@@ -133,8 +138,9 @@ export class WaterfallStackChartComponent {
         trigger: 'item',
         formatter: (params: any) => {
           const diff = params.data[2] - params.data[1];
-          return `${params.data[0]}<br/>Value: ${diff === 0 ? 0 : diff.toLocaleString()
-            }`;
+          return `${params.data[0]}<br/>Value: ${
+            diff === 0 ? 0 : diff.toLocaleString()
+          }`;
         },
         backgroundColor: '#fafcfe',
       },
@@ -180,11 +186,9 @@ export class WaterfallStackChartComponent {
             const style = api.style();
             if (referenceType === 1) {
               style.fill = '#8EC7FF'; // For stacked bars (e.g., proposed price on top)
-            }
-            else if (referenceType === 2) {
+            } else if (referenceType === 2) {
               style.fill = '#D3D3D3'; // For stacked bars (e.g., proposed price on top)
-            }
-            else if (barEnd - barStart < 0) {
+            } else if (barEnd - barStart < 0) {
               style.fill = '#F44336'; // red
             } else {
               style.fill = '#009B19'; // green
@@ -205,10 +209,14 @@ export class WaterfallStackChartComponent {
             });
 
             // Add proposed price label on top
-            if (referenceType === 1 && (barName === 'DBU Cost' || barName === 'Final Prices')) {
-              const proposedPrice = barName === 'DBU Cost'
-                ? apiResponse.base.dbu_prices.dbu_proposed_price
-                : apiResponse.base.final_prices.proposed_price;
+            if (
+              referenceType === 1 &&
+              (barName === 'DBU Cost' || barName === 'Final Prices')
+            ) {
+              const proposedPrice =
+                barName === 'DBU Cost'
+                  ? apiResponse.base.dbu_prices.dbu_proposed_price
+                  : apiResponse.base.final_prices.proposed_price;
 
               shapes.push({
                 type: 'text',
@@ -226,10 +234,14 @@ export class WaterfallStackChartComponent {
             }
 
             // Add current price label inside the base bar (only for the reference base part)
-            if (referenceType === 0 && (barName === 'DBU Cost' || barName === 'Final Prices')) {
-              const currentPrice = barName === 'DBU Cost'
-                ? apiResponse.base.dbu_prices.dbu_current_price
-                : apiResponse.base.final_prices.current_price;
+            if (
+              referenceType === 0 &&
+              (barName === 'DBU Cost' || barName === 'Final Prices')
+            ) {
+              const currentPrice =
+                barName === 'DBU Cost'
+                  ? apiResponse.base.dbu_prices.dbu_current_price
+                  : apiResponse.base.final_prices.current_price;
 
               shapes.push({
                 type: 'text',
@@ -360,8 +372,7 @@ export class WaterfallStackChartComponent {
             ],
           },
         ],
-      }
-
+      },
     };
     this.myChart.setOption(option);
     setTimeout(() => {
@@ -378,6 +389,8 @@ export class WaterfallStackChartComponent {
   };
 
   ngOnDestroy(): void {
+    this.unSubscribe$.next();
+    this.unSubscribe$.complete();
     window.removeEventListener('resize', this.handleResize);
     this.myChart?.dispose();
   }

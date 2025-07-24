@@ -5,6 +5,7 @@ import { ConfigService } from '../../shared-services/config.service';
 import { GlobalFilterService } from '../../shared-services/global-filter-service';
 import { formatStat, commaSeparatedValue, formatDecimalWithCommas } from '../../utils/format.utils';
 import { DataErrorComponent } from '../../global-components/data-error/data-error.component';
+import { Subject, takeUntil } from 'rxjs';
 
 @Component({
   selector: 'app-horizontal-bar-chart',
@@ -21,14 +22,17 @@ export class HorizontalBarChartComponent implements AfterViewInit, OnDestroy {
   private selectedCategory: string | null = null;
   public hasError = false;
   public errorMessage = '';
-
+  private unSubscribe$: Subject<void> = new Subject();
 
   constructor(
     private configService: ConfigService,
     private globalFilterService: GlobalFilterService
-  ) {
+  ) { }
 
-    this.globalFilterService.filter$.subscribe((filters) => {
+  ngAfterViewInit(): void {    
+    this.globalFilterService.filter$
+    .pipe(takeUntil(this.unSubscribe$))
+    .subscribe((filters) => {
       const triggerWidgetId = filters?.widgetId;
       const listenerIds = this.data?.filterListner || [];
 
@@ -47,10 +51,6 @@ export class HorizontalBarChartComponent implements AfterViewInit, OnDestroy {
     });
   }
 
-  ngAfterViewInit(): void {
-    this.loadAndRenderChart();
-  }
-
   private loadAndRenderChart(filters?: any): void {
     this.currentFilters = filters;
     const chartDom = document.getElementById(this.data?.widgetId);
@@ -65,7 +65,9 @@ export class HorizontalBarChartComponent implements AfterViewInit, OnDestroy {
     this.configService.getConfig(this.data.apiUrl, {
       ...filters,
       useQueryParams: this.data?.useQueryParams || false
-    }).subscribe({
+    })
+    .pipe(takeUntil(this.unSubscribe$))
+    .subscribe({
       next: (res) => {
         const chartData = res?.data;
 
@@ -237,6 +239,8 @@ export class HorizontalBarChartComponent implements AfterViewInit, OnDestroy {
   };
 
   ngOnDestroy(): void {
+    this.unSubscribe$.next();
+    this.unSubscribe$.complete();
     window.removeEventListener('resize', this.handleResize);
     this.myChart?.dispose();
   }

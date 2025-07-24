@@ -8,6 +8,7 @@ import { DataErrorComponent } from '../../global-components/data-error/data-erro
 import { roundToNearestInteger } from '../../utils/format.utils';
 import { formatDecimalWithCommas } from '../../utils/format.utils';
 import { formatStat } from '../../utils/format.utils';
+import { Subject, takeUntil } from 'rxjs';
 
 @Component({
   selector: 'app-line-column-chart',
@@ -21,21 +22,18 @@ export class LineColumnChartComponent implements AfterViewInit, OnDestroy {
   private myChart!: echarts.ECharts;
   public hasError = false;
   public errorMessage = '';
-
+  private unSubscribe$: Subject<void> = new Subject();
 
   constructor(
     private configService: ConfigService,
     private globalFilterService: GlobalFilterService
-  ) {
-    this.globalFilterService.filter$.subscribe((filters) => {
-      if (Object.keys(filters).length > 0) {
-        this.loadAndRenderChart(filters);
-      }
-    });
-  }
+  ) { }
 
   ngAfterViewInit(): void {
-    this.loadAndRenderChart(); // Initial load without filters
+    this.globalFilterService.filter$
+      .pipe(
+        takeUntil(this.unSubscribe$),
+      ).subscribe((filters) => this.loadAndRenderChart(filters));
   }
 
   private loadAndRenderChart(filters?: any): void {
@@ -45,13 +43,14 @@ export class LineColumnChartComponent implements AfterViewInit, OnDestroy {
     if (!this.myChart) {
       this.myChart = echarts.init(chartDom);
     }
-
     this.myChart.showLoading();
 
     this.configService.getConfig(this.data.apiUrl, {
       ...filters,
       useQueryParams: this.data?.useQueryParams || false
-    }).subscribe({
+    })
+    .pipe(takeUntil(this.unSubscribe$))
+    .subscribe({
       next: (res) => {
         const chartData = this.data?.dataKey ? res[this.data.dataKey] : res;
 
@@ -213,6 +212,8 @@ export class LineColumnChartComponent implements AfterViewInit, OnDestroy {
   };
 
   ngOnDestroy(): void {
+    this.unSubscribe$.next();
+    this.unSubscribe$.complete();
     this.myChart?.dispose();
     window.removeEventListener('resize', this.resizeChart);
   }
