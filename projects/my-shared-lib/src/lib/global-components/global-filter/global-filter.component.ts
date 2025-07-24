@@ -41,6 +41,7 @@ export class GlobalFilterComponent {
   options: any = {};
   filterForm: FormGroup = new FormGroup({});
   selectedKey: string = '';
+  private defaultAppliedKeys = new Set<string>();
 
   constructor(
     private http: HttpClient,
@@ -85,16 +86,23 @@ export class GlobalFilterComponent {
               const hasQueryParam = !!queryParams?.[filter.key];
               const currentVal = control?.value;
 
+              const isEmptyValue =
+                currentVal === null ||
+                (Array.isArray(currentVal) && currentVal.length === 0);
+
               if (
-                !!filter?.isfirtOptionDefault &&
+                !!filter?.isfirstOptionDefault &&
                 !hasQueryParam &&
+                isEmptyValue &&
                 (!currentVal ||
                   (Array.isArray(currentVal) && currentVal?.length === 0)) &&
                 Array.isArray(options) &&
-                options?.length > 0
+                options?.length > 0 &&
+                !this.defaultAppliedKeys.has(filter.key)
               ) {
                 const defaultOption = options[0];
                 control?.setValue(defaultOption, { emitEvent: false });
+                this.defaultAppliedKeys.add(filter.key);
               }
 
               return {
