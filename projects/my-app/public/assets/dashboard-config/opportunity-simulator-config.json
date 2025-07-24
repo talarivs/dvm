@@ -169,18 +169,6 @@
                   "useFormatStat": true
                 }
               ]
-            },
-            {
-              "id": "row4",
-              "columns": [
-                {
-                  "widgetId": "widget6",
-                  "type": "input-box",
-                  "class": "col-4 col-md-6 col-sm-12 col-lg-12",
-                  "label": "Filter by Customer",
-                  "placeholder": "Type a customer name..."
-                }
-              ]
             }
           ]
         },
@@ -195,6 +183,7 @@
           "xAxis": "years",
           "barSeries": "priceList",
           "lineSeries": "percentage",
+          "editableLineValues": true,  
           "seriesNames": [
             "Projected Engine System Sales $",
             "Opportunity %"
