@@ -81,14 +81,6 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
         scatterSizes.push(...seriesData.map((d: any) => d.value?.[2] || 0));
       }
     });
-
-    const colors: any = {
-      Default: '#424242',
-      Special: '#00578A',
-      Large: '#DA281C',
-      'EBU Direct': '#738B1F',
-    };
-
     // const appIdColorMap: any = {};
     // uniqueBubbles.forEach((colorKey: any, idx: any) => {
     //   appIdColorMap[colorKey] = colors[idx % colors.length];
@@ -128,20 +120,21 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
           };
 
         case 'scatter':
-          return {
-            name,
-            type: 'scatter',
-            data: data,
-            z: 10,
-            symbolSize: (point: any) =>
-              this.normalizeBubbleSize(point[2], minSizeValue, maxSizeValue),
-            itemStyle: {
-              opacity: 0.9,
-              color: (params: any) => {
-                const colorKey = params.data[config.bubbleColor];
-                const baseColor = colors[colorKey] || '#999';
-
-                return {
+          const colorGroups = [...new Set(data.map((item: any) => item[cfg.bubbleColor]))];
+          console.log(config)
+          return colorGroups.map((groupName: any) => {
+            const groupData = data.filter((d: any) => d[cfg.bubbleColor] === groupName);
+            const baseColor = config.colors[groupName] || '#999';
+            return {
+              name: groupName,
+              type: 'scatter',
+              data: groupData,
+              z: 10,
+              symbolSize: (point: any) =>
+                this.normalizeBubbleSize(point[2], minSizeValue, maxSizeValue),
+              itemStyle: {
+                opacity: 0.9,
+                color: {
                   type: 'radial',
                   x: 0.4,
                   y: 0.3,
@@ -156,10 +149,11 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
                       color: baseColor,
                     },
                   ],
-                };
+                },
               },
-            },
-          };
+            };
+          });
+
         default:
           return {};
       }
@@ -169,7 +163,7 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
       title: {
         text: view || 'Filtered View',
         left: 'center',
-        top: 1,
+        top: 20,
         textStyle: {
           fontSize: 14,
           fontWeight: 'bold',
@@ -188,10 +182,10 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
         // orient: 'vertical',
         right: 0,
         // left: 0,
-        top: 20,
-        bottom: 0,
+        // top: 20,
+        // bottom: 40,
         textStyle: {
-          fontSize: 9,
+          fontSize: 11,
         }
       },
 
@@ -290,7 +284,7 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
           }
         }
       },
-      series: series,
+      series: series.flat(),
       dataZoom: [
         {
           type: 'inside',

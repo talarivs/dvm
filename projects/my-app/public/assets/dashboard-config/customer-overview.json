@@ -129,7 +129,13 @@
               "type": "scatter",
               "tooltip": "custom",
               "bubbleColor": "dropdown_customer_category_filter",
-              "name": "Customer Type"
+              "name": "Customer Type",
+              "colors": {
+                "Default": "#424242",
+                "Special": "#00578A",
+                "Large": "#DA281C",
+                "EBU Direct": "#738B1F"
+              }
             }
           ],
           "useQueryParams": true,
