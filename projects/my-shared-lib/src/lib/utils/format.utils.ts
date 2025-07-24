@@ -10,8 +10,8 @@ export function formatStat(
 
   const isPercentage = key.includes('%');
 
-  if (isPercentage) {
-    return `${numericValue.toFixed(1)}${prefix}`;
+   if (isPercentage) {
+    return `${numericValue.toFixed(1)}${prefix}`; // Keep 1 decimal for %
   }
 
   const absValue = Math.abs(numericValue);
@@ -19,16 +19,16 @@ export function formatStat(
   let suffix = '';
 
   if (absValue >= 1e9) {
-    formattedValue = (numericValue / 1e9).toFixed(2);
+    formattedValue = Math.round(numericValue / 1e9).toString();
     suffix = 'B';
   } else if (absValue >= 1e6) {
-    formattedValue = (numericValue / 1e6).toFixed(2);
+    formattedValue = Math.round(numericValue / 1e6).toString();
     suffix = 'M';
   } else if (absValue >= 1e3) {
-    formattedValue = (numericValue / 1e3).toFixed(2);
+    formattedValue = Math.round(numericValue / 1e3).toString();
     suffix = 'K';
   } else {
-    formattedValue = numericValue.toFixed(2);
+    formattedValue = Math.round(numericValue).toString();
   }
 
   return `${prefix}${formattedValue}${suffix}`;

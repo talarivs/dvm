@@ -141,6 +141,7 @@ export class LineColumnChartComponent implements AfterViewInit, OnDestroy {
           type: 'value',
           name: this.data.yAxisNames?.[1] || 'Default Right Axis',
           position: 'right',
+          min: -5,
           max: rightAxisMax,
           splitLine: { show: false },
           axisLine: { show: true },
