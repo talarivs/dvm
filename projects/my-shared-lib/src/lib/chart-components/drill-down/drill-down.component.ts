@@ -196,18 +196,19 @@ export class DrillDownComponent implements AfterViewInit {
     const header = this.data.headers.find((h: any) => h.name === name);
     return header?.prop;
   }
-  // activeCell: { rowIndex: number; cellIndex: number } | null = null;
+
+  highlightedCells = new Set<string>()
+  onCellClick(rowIdx: number, column: any): void {
+    const cellId = `${rowIdx}-${column.prop}`;
+    // if (this.highlightedCells.has(cellId)) {
+      this.highlightedCells.delete(cellId);
+    // } else {
+    //   this.highlightedCells.add(cellId);
+    // }
+  }
+
   onCellActivate(event: any) {
     if (event.type === 'click') {
-      //  const row = event.row;
-      //   const rowIndex = this.flattenedRows.findIndex(r => r === row);
-
-      //   this.activeCell = {
-      //     rowIndex,
-      //     cellIndex: event.cellIndex   
-      //   };
-
-
       if (event.column.name == 'Customer Name') {
         // this.customerName.push(event.row['name'])
         this.globalFilterService.updateFilterSelection(

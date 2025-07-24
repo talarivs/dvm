@@ -41,7 +41,7 @@
   <ng-template
     #treeCell
     let-row="row"
-    let-rowIndex="rowIndex"
+    let-rowIdx="rowIndex"
     let-columnIndex="columnIndex"
     let-value="value"
     let-column="column"
@@ -56,6 +56,10 @@
     <div
       *ngIf="!row.isTotal && row.level === column.levelIndex + 1"
       style="display: flex; align-items: center; justify-content: space-between"
+       [ngClass]="{
+      'highlight-cell': highlightedCells.has(rowIdx + '-' + column.prop)
+    }"
+      (click)="onCellClick(rowIdx, column)"
     >
       <div
         style="display: flex; align-items: center; gap: 4px; cursor: pointer"
