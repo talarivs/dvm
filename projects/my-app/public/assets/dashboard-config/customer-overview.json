@@ -99,7 +99,7 @@
           "class": "col-12 col-md-10 col-sm-12 col-lg-6",
           "apiUrl": "https://dev-off-highway.alpha.simadvisory.com/api/v1/price-performance/data",
           "xAxisLabel": "HP",
-          "yAxisLabel": "ESP",
+          "yAxisLabel": "ESP(in Ks)",
           "chartConfig": [
             {
               "type": "line",

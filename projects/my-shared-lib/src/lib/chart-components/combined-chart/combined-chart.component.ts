@@ -143,13 +143,13 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
 
                 return {
                   type: 'radial',
-                  x: 0.4, 
+                  x: 0.4,
                   y: 0.3,
                   r: 1,
                   colorStops: [
                     {
                       offset: 0,
-                      color:this.lightenColor(baseColor, 50), 
+                      color: this.lightenColor(baseColor, 50),
                     },
                     {
                       offset: 1,
@@ -167,9 +167,9 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
 
     const option = {
       title: {
-        text: view || 'Comparison View',
+        text: view || 'Filtered View',
         left: 'center',
-        top:1,
+        top: 1,
         textStyle: {
           fontSize: 14,
           fontWeight: 'bold',
@@ -268,11 +268,17 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
       yAxis: {
         type: 'value',
         name: this.data.yAxisLabel,
-        nameGap: 45,
+        nameGap: 30,
         nameLocation: 'center',
         min: 50,
         axisLabel: {
           fontSize: 10,
+          formatter: (value: number) => {
+            if (value >= 1000) {
+              return (value / 1000).toFixed(1).replace(/\.0$/, '') + 'K';
+            }
+            return value;
+          },
         },
         nameTextStyle: {
           fontSize: 10,

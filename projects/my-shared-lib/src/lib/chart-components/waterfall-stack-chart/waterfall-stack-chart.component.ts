@@ -154,7 +154,7 @@ export class WaterfallStackChartComponent {
         type: 'value',
         name: 'ESP ($)',
         nameLocation: 'center',
-        nameGap:50,
+        nameGap: 50,
         splitLine: { show: true },
       },
       grid: {
@@ -264,8 +264,8 @@ export class WaterfallStackChartComponent {
             formatter: (params: any) => {
               const value = params.value[2] - params.value[1];
               return value.toLocaleString('en-US', {
-                minimumFractionDigits:  0,
-                maximumFractionDigits:  0,
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0,
               });
             },
             fontSize: 10,
@@ -273,6 +273,39 @@ export class WaterfallStackChartComponent {
             color: '#000',
           },
         },
+        {
+          type: 'custom',
+          renderItem: function (params: any, api: any) {
+            const categoryName = api.value(0);
+            const value = api.value(1);
+            const labelText = api.value(2);
+
+            const coord = api.coord([categoryName, value]);
+
+            return {
+              type: 'text',
+              style: {
+                text: labelText,
+                x: coord[0],
+                y: coord[1] - 10,
+                textAlign: 'center',
+                textVerticalAlign: 'bottom',
+                fontSize: 12,
+                fontWeight: 'bold',
+                fill: '#000',
+              },
+            };
+          },
+          encode: {
+            x: 0,
+            y: 1,
+          },
+          data: [
+            ['DBU Cost', apiResponse.base.dbu_prices.dbu_proposed_price, apiResponse.base.dbu_prices.dbu_proposed_price.toFixed()],
+            ['Final Prices', apiResponse.base.final_prices.proposed_price, apiResponse.base.final_prices.proposed_price.toFixed()]
+          ]
+        }
+
       ],
       graphic: {
         elements: [

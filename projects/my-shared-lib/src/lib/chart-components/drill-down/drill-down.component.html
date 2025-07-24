@@ -53,9 +53,9 @@
       <div
         style="display: flex; align-items: center; gap: 4px; cursor: pointer"
       >
-        <mat-icon
-          (click)="row.children ? toggleExpand(row) : null"
-          *ngIf="row.children?.length"
+            <mat-icon
+          (click)="toggleExpand(row); $event.stopPropagation()"        
+            *ngIf="row.children?.length"
           style="
             font-size: 18px;
             line-height: 1;

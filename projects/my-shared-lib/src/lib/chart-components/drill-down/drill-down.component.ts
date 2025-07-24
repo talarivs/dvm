@@ -49,7 +49,10 @@ export class DrillDownComponent implements AfterViewInit {
 
   selectedCell: any;
   isLoading = true;
-  customerSpec = '';
+  customerName: any = [];
+  engineModel: any = [];
+  customerSpec: any = [];
+  ids:any=[];
   constructor(
     private configService: ConfigService,
     private globalFilterService: GlobalFilterService
@@ -58,11 +61,15 @@ export class DrillDownComponent implements AfterViewInit {
   }
 
   ngAfterViewInit(): void {
-
+    this.engineModel = [];
+    this.customerName = [];
+    this.customerSpec = [];
+    this.ids=[];
     this.filterSub = combineLatest([
       this.globalFilterService.currentFilter$,
       this.globalFilterService.filter$
     ]).subscribe(([currentFilter, filters]: [any, any]) => {
+      console.log(currentFilter.key)
       if (currentFilter?.key === 'button') return;
       if (filters?.widgetId === this.widgetId) return;
       this.loadAndRenderChart(filters);
@@ -111,42 +118,42 @@ export class DrillDownComponent implements AfterViewInit {
     this.flattenedRows = result;
   }
 
-updateVisibleColumns(): void {
-  const expandedLevels = new Set<number>();
-  this.flattenedRows.forEach((row) => {
-    if (row.expanded) {
-      expandedLevels.add(row.level);
-    }
-  });
-
-  this.visibleColumns = this.data.headers
-    .map((header: any, index: number) => {
-      if (header.expandabile && index > 0 && !expandedLevels.has(index)) {
-        return null;
+  updateVisibleColumns(): void {
+    const expandedLevels = new Set<number>();
+    this.flattenedRows.forEach((row) => {
+      if (row.expanded) {
+        expandedLevels.add(row.level);
       }
+    });
 
-      const column: any = {
-        name: header.name,
-        prop: header.prop,
-        width: header.width || undefined,
-        type: header.type || undefined,
-      };
+    this.visibleColumns = this.data.headers
+      .map((header: any, index: number) => {
+        if (header.expandabile && index > 0 && !expandedLevels.has(index)) {
+          return null;
+        }
 
-      if (header.expandabile) {
-        column.cellTemplate = this.treeCell;
-        column.levelIndex = index;
-      }
+        const column: any = {
+          name: header.name,
+          prop: header.prop,
+          width: header.width || undefined,
+          type: header.type || undefined,
+        };
 
-      if (header.type === 'percentage') {
-        column.cellTemplate = this.percentageCell;
-      } else if (header.type === 'number') {
-        column.cellTemplate = this.numberCell;
-      }
+        if (header.expandabile) {
+          column.cellTemplate = this.treeCell;
+          column.levelIndex = index;
+        }
 
-      return column;
-    })
-    .filter(Boolean);
-}
+        if (header.type === 'percentage') {
+          column.cellTemplate = this.percentageCell;
+        } else if (header.type === 'number') {
+          column.cellTemplate = this.numberCell;
+        }
+
+        return column;
+      })
+      .filter(Boolean);
+  }
 
   setTotal(total: any[], level: number): any {
     const totalRow: any = {
@@ -192,6 +199,28 @@ updateVisibleColumns(): void {
   }
   onCellActivate(event: any) {
     if (event.type === 'click') {
+      if (event.column.name == 'Customer Name') {
+        this.customerName.push(event.row['name'])
+        this.globalFilterService.updateFilterSelection(
+          'customer_name',
+          this.customerName,
+          false,
+          this.widgetId
+        );
+      }
+
+
+      if (event.column.name == 'Engine Model') {
+        this.engineModel.push(event.row['name']);
+        this.globalFilterService.updateFilterSelection(
+          'engine_model_1',
+          this.engineModel,
+          false,
+          this.widgetId
+        );
+      }
+
+
       if (event.column.name == 'Customer Spec') {
         //    if (this.customerSpec ===  event.row['name']) {
         //   this.globalFilterService.resetFilterSelection('id');
@@ -199,20 +228,22 @@ updateVisibleColumns(): void {
         //   this.customerSpec = '';
         //   return;
         // }
-        this.customerSpec = event.row['name'];
+        this.customerSpec.push(event.row['name']);
+        this.customerSpec.push(event.row['id']);
         this.globalFilterService.updateFilterSelection(
           'id',
-          event.row['id'],
+          this.ids,
           false,
           this.widgetId
         );
         this.globalFilterService.updateFilterSelection(
           'customer_spec',
-          [this.customerSpec],
+          this.customerSpec,
           false,
           this.widgetId
         );
       }
+
     }
   }
   navigateTo(path: string, row: any): void {
