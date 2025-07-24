@@ -130,6 +130,7 @@
                   "apiUrl": "/api/v1/grouped-dropdown/financial-summary",
                   "prefix": "$",
                   "useFormatStat": true,
+                  "useQueryParams": true,
                   "filterListner": [
                     "widget1",
                     "widget6",
@@ -149,6 +150,7 @@
                   "apiUrl": "/api/v1/grouped-dropdown/financial-summary",
                   "prefix": "$",
                   "useFormatStat": true,
+                  "useQueryParams": true,
                   "filterListner": [
                     "widget1",
                     "widget6",
@@ -167,6 +169,7 @@
                   "description": "Current Sale ",
                   "apiUrl": "/api/v1/grouped-dropdown/financial-summary",
                   "useFormatStat": true,
+                  "useQueryParams": true,
                   "filterListner": [
                     "widget1",
                     "widget6",
