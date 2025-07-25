@@ -104,6 +104,18 @@ export class GlobalFilterComponent {
               ) {
                 const defaultOption = options[0];
                 control?.setValue(defaultOption, { emitEvent: false });
+                this.defaultAppliedKeys.add(filter?.key);
+              } else if (
+                Array.isArray(options) &&
+                options?.length === 1 &&
+                !hasQueryParam &&
+                isEmptyValue &&
+                !this.defaultAppliedKeys.has(filter.key)
+              ) {
+                const defaultValue = filter?.isMultiSelect
+                  ? [options[0]]
+                  : options[0];
+                control?.setValue(defaultValue, { emitEvent: false });
                 this.defaultAppliedKeys.add(filter.key);
               }
 
@@ -201,10 +213,10 @@ export class GlobalFilterComponent {
     }
 
     // Dynamic form filters
-    const dynamicFilters = this.config.content
+    const dynamicFilters = this.config?.content
       .filter((elm: any) => {
         const val = this.filterForm.value[elm.key];
-      return val !== null && val !== undefined && !elm.isQueryParam;
+      return val !== null && val !== undefined && !elm?.isQueryParam;
       })
       .map((elm: any) => {
         const rawVal = this.filterForm.value[elm.key];
@@ -218,8 +230,8 @@ export class GlobalFilterComponent {
       }
 
         return {
-          attributeName: elm.key,
-          operator: values.length > 1 ? 'IN' : '=',
+          attributeName: elm?.key,
+          operator: values?.length > 1 ? 'IN' : '=',
           attributeValues: values,
           logicalOperator: 'AND',
         };
