@@ -116,16 +116,6 @@ export class ConfigService {
   }
 
 
-  // getConfig(url: string, filters?: any, method = 'post'): Observable<any> {
-  //   const useQueryParams = filters?.useQueryParams === true;
-  //   if (filters && 'useQueryParams' in filters) {
-  //     delete filters.useQueryParams;
-  //   }
-  //   const payload = this.buildPayload(filters?.requestParams || {});
-  //   const queryParams = useQueryParams ? this.buildQueryParams(filters?.queryParams || {}) : new HttpParams();
-
-  //   return method === 'post' ? this.http.post<any>(url, payload, { params: queryParams }) : this.http.get(url, { params: queryParams });
-  // }
   getConfig(url: string, filters?: any, method = 'post'): Observable<any> {
   const useQueryParams = filters?.useQueryParams === true;
 
