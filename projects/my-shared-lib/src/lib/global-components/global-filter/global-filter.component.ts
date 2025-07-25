@@ -16,7 +16,7 @@ import { MatSliderComponent } from '../mat-slider/mat-slider.component';
 import { elementAt, OperatorFunction, startWith } from 'rxjs';
 import { MatIcon } from '@angular/material/icon';
 import { GlobalFilterService } from '../../shared-services/global-filter-service';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { ButtonComponent } from '../button/button.component';
 
 @Component({
@@ -47,19 +47,20 @@ export class GlobalFilterComponent {
     private http: HttpClient,
     private configService: ConfigService,
     private globalFilterService: GlobalFilterService,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private router: Router
   ) {}
 
   ngOnInit(): void {
     const { apiUrl } = this.config;
     this.filters = this.config?.content || [];
     const queryParams = this.route?.snapshot?.queryParams;
-    
+
     this.filters.forEach((item: any) => {
       this.filterForm.addControl(item?.key, new FormControl(null));
     });
 
-    let valueChange$  = this.filterForm.valueChanges;
+    let valueChange$ = this.filterForm.valueChanges;
     console.log(Object.keys(queryParams)?.length);
     if (!Object.keys(queryParams)?.length) {
       valueChange$ = this.filterForm.valueChanges.pipe(
@@ -162,47 +163,71 @@ export class GlobalFilterComponent {
     });
   }
 
-  private getWhereCondition() {
-    const where: any[] = [
-      {
-        attributeName: 'customer_name',
-        operator: '!=',
-        attributeValues: ['NA'],
-        logicalOperator: 'AND',
-      },
-      {
-        attributeName: 'latest_shop_order_flag',
-        operator: '=',
-        attributeValues: [true],
-        logicalOperator: 'AND',
-      },
-    ];
+  private getWhereCondition(): any[] {
+    const currentPath = this.router.url.split('?')[0]; // Remove query params
+    const dashboardName = currentPath.startsWith('/')
+      ? currentPath.substring(1)
+      : currentPath;
 
-    this.config.content.forEach((elm: any) => {
-      if (
-        !!this.filterForm.value[elm.key] &&
-        !elm.isQueryParam &&
-        !!this.filterForm.value
-      ) {
-        const values = Array.isArray(this.filterForm.value[elm.key])
-          ? this.filterForm.value[elm.key]
-          : [this.filterForm.value[elm.key]];
+    let staticFilters: any[] = [];
 
-        const filteredValues = values.filter((v: any) => v !== null);
+    // Apply filters based on dashboard
+    if (dashboardName === 'customer-overview') {
+      staticFilters = [
+        {
+          attributeName: 'customer_name',
+          operator: '!=',
+          attributeValues: ['NA'],
+          logicalOperator: 'AND',
+        },
+      ];
+    } else if (dashboardName !== 'opportunity-overview') {
+      staticFilters = [
+        {
+          attributeName: 'customer_name',
+          operator: '!=',
+          attributeValues: ['NA'],
+          logicalOperator: 'AND',
+        },
+        {
+          attributeName: 'latest_shop_order_flag',
+          operator: '=',
+          attributeValues: [true],
+          logicalOperator: 'AND',
+        },
+      ];
+    }
 
-        if (!!filteredValues?.length) {
-          where.push({
-            attributeName: elm.key,
-            operator: filteredValues?.length > 1 ? 'IN' : '=',
-            attributeValues: filteredValues,
-            logicalOperator: 'AND',
-          });
-        }
-      }
-    });
+    // Dynamic form filters
+    const dynamicFilters = this.config.content
+      .filter((elm: any) => {
+        const val = this.filterForm.value[elm.key];
+        return val !== null && !elm.isQueryParam;
+      })
+      .map((elm: any) => {
+        const rawVal = this.filterForm.value[elm.key];
+        const values = Array.isArray(rawVal)
+          ? rawVal.filter((v) => v !== null)
+          : [rawVal];
+        return {
+          attributeName: elm.key,
+          operator: values.length > 1 ? 'IN' : '=',
+          attributeValues: values,
+          logicalOperator: 'AND',
+        };
+      });
 
-    where[where.length - 1].logicalOperator = '';
-    return where;
+    // Handle logicalOperator chaining
+    if (dynamicFilters.length > 0) {
+      dynamicFilters[dynamicFilters.length - 1].logicalOperator = '';
+      if (staticFilters.length > 0)
+        staticFilters[staticFilters.length - 1].logicalOperator = 'AND';
+    } else {
+      if (staticFilters.length > 0)
+        staticFilters[staticFilters.length - 1].logicalOperator = '';
+    }
+
+    return [...staticFilters, ...dynamicFilters];
   }
 
   resetButton() {
