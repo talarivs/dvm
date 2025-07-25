@@ -2,7 +2,7 @@ import { AfterViewInit, Component, Input, OnDestroy } from '@angular/core';
 import * as echarts from 'echarts';
 import { ConfigService } from '../../shared-services/config.service';
 import { GlobalFilterService } from '../../shared-services/global-filter-service';
-import { Subscription } from 'rxjs';
+import { Subject, Subscription, takeUntil } from 'rxjs';
 
 @Component({
   selector: 'lib-combined-chart',
@@ -14,6 +14,7 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
   @Input() data!: any;
   private myChart!: echarts.ECharts;
   private resizeHandler = () => this.myChart?.resize();
+  private unSubscribe$: Subject<void> = new Subject();
   filter: any;
   @Input() set widgetId(val: string) {
     this._widgetId = val;
@@ -26,15 +27,16 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
   constructor(
     private configService: ConfigService,
     private globalFilterService: GlobalFilterService
-  ) {
-  }
+  ) { }
 
   ngAfterViewInit(): void {
-    this.filterSub = this.globalFilterService.filter$.subscribe((filters: any) => {
-      if (filters?.widgetId === this.widgetId) return;
-      this.filter = filters;
-      this.loadAndRenderChart(filters);
-    });
+    this.filterSub = this.globalFilterService.filter$
+      .pipe(takeUntil(this.unSubscribe$))
+      .subscribe((filters: any) => {
+        if (filters?.widgetId === this.widgetId) return;
+        this.filter = filters;
+        this.loadAndRenderChart(filters);
+      });
   }
 
   private loadAndRenderChart(filters?: any): void {
@@ -51,6 +53,7 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
         ...filters,
         useQueryParams: this.data?.useQueryParams || false,
       })
+      .pipe(takeUntil(this.unSubscribe$))
       .subscribe({
         next: (res) => {
           this.renderChart(
@@ -481,6 +484,8 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
   };
 
   ngOnDestroy(): void {
+    this.unSubscribe$.next();
+    this.unSubscribe$.complete();
     window.removeEventListener('resize', this.resizeHandler);
     this.myChart?.dispose();
   }

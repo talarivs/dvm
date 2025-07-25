@@ -67,4 +67,9 @@ export class GlobalFilterService {
     this.filters = newFilters;
     this.filterSubject.next(this.filters);
   }
+
+  clearAllFilters() {
+    this.selectedFilters = {};
+    this.filterSubject.next({ queryParams: {}, requestParams: {}, widgetId: null });
+  }
 }
