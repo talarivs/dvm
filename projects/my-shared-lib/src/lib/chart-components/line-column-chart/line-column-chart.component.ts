@@ -19,10 +19,12 @@ export class LineColumnChartComponent implements AfterViewInit, OnDestroy {
   private myChart!: echarts.ECharts;
   public hasError = false;
   public errorMessage = '';
-  private unSubscribe$: Subject<void> = new Subject();  private currentInput: HTMLInputElement | null = null;
+  private unSubscribe$: Subject<void> = new Subject();
+  private currentInput: HTMLInputElement | null = null;
   private currentDataIndex: number | null = null;
   private chartData: any = null;
   private editable: boolean[] = [];
+  private currentFilters: any = {}; // Store current filters for reuse
 
   constructor(
     private configService: ConfigService,
@@ -32,9 +34,8 @@ export class LineColumnChartComponent implements AfterViewInit, OnDestroy {
 
   ngAfterViewInit(): void {
     this.globalFilterService.filter$
-      .pipe(
-        takeUntil(this.unSubscribe$),
-      ).subscribe((filters) => this.loadAndRenderChart(filters));
+      .pipe(takeUntil(this.unSubscribe$))
+      .subscribe((filters) => this.loadAndRenderChart(filters));
   }
 
   private loadAndRenderChart(filters?: any): void {
@@ -46,42 +47,45 @@ export class LineColumnChartComponent implements AfterViewInit, OnDestroy {
     }
     this.myChart.showLoading();
 
-    this.configService.getConfig(this.data.apiUrl, {
+    // Store filters for reuse in handleLabelClick
+    this.currentFilters = {
       ...filters,
       useQueryParams: this.data?.useQueryParams || false
-    })
-    .pipe(takeUntil(this.unSubscribe$))
-    .subscribe({
-      next: (res) => {
-        this.chartData = this.data?.dataKey ? res[this.data.dataKey] : res;
+    };
 
-        // Store editable array
-        this.editable = this.resolvePath(this.chartData, 'editable') || [];
+    this.configService.getConfig(this.data.apiUrl, this.currentFilters)
+      .pipe(takeUntil(this.unSubscribe$))
+      .subscribe({
+        next: (res) => {
+          this.chartData = this.data?.dataKey ? res[this.data.dataKey] : res;
 
-        // Handle empty or invalid data
-        const isEmpty =
-          !this.chartData ||
-          !this.resolvePath(this.chartData, this.data.xAxis)?.length;
+          // Store editable array
+          this.editable = this.resolvePath(this.chartData, 'editable') || [];
 
-        if (isEmpty) {
+          // Handle empty or invalid data
+          const isEmpty =
+            !this.chartData ||
+            !this.resolvePath(this.chartData, this.data.xAxis)?.length;
+
+          if (isEmpty) {
+            this.hasError = true;
+            this.errorMessage = 'No data found for the selected filters.';
+            this.myChart.clear();
+          } else {
+            this.hasError = false;
+            this.renderChart(this.chartData);
+          }
+
+          this.myChart.hideLoading();
+          window.addEventListener('resize', this.resizeChart);
+        },
+        error: (err) => {
           this.hasError = true;
-          this.errorMessage = 'No data found for the selected filters.';
-          this.myChart.clear();
-        } else {
-          this.hasError = false;
-          this.renderChart(this.chartData);
+          this.errorMessage = 'No Data available for the chart.';
+          this.myChart?.clear();
+          this.myChart.hideLoading();
         }
-
-        this.myChart.hideLoading();
-        window.addEventListener('resize', this.resizeChart);
-      },
-      error: (err) => {
-        this.hasError = true;
-        this.errorMessage = 'No Data available for the chart.';
-        this.myChart?.clear();
-        this.myChart.hideLoading();
-      }
-    });
+      });
   }
 
   private renderChart(fullData: any): void {
@@ -201,7 +205,7 @@ export class LineColumnChartComponent implements AfterViewInit, OnDestroy {
     }
   }
 
-  private handleLabelClick(params: any): void {
+ private handleLabelClick(params: any): void {
   console.log('Handle Label Click:', {
     editableLineValues: this.data.editableLineValues,
     editable: this.editable[params.dataIndex],
@@ -209,6 +213,7 @@ export class LineColumnChartComponent implements AfterViewInit, OnDestroy {
     dataIndex: params.dataIndex
   });
 
+  // Only allow editing if editableLineValues is true and the data point is editable
   if (!this.data.editableLineValues || !this.editable[params.dataIndex] || this.currentInput) {
     console.warn('Editing blocked:', {
       editableLineValues: this.data.editableLineValues,
@@ -239,7 +244,9 @@ export class LineColumnChartComponent implements AfterViewInit, OnDestroy {
   this.renderer.setStyle(this.currentInput, 'width', '60px');
   this.renderer.setStyle(this.currentInput, 'padding', '2px');
   this.renderer.setStyle(this.currentInput, 'font-size', '12px');
-  this.renderer.setAttribute(this.currentInput, 'value', params.value.toString());
+  // Round the raw API response value to 2 decimal places for the input box
+  const roundedValue = Number(params.value).toFixed(1);
+  this.renderer.setAttribute(this.currentInput, 'value', roundedValue);
 
   // Append input to chart container
   this.renderer.appendChild(chartDom, this.currentInput);
@@ -247,40 +254,66 @@ export class LineColumnChartComponent implements AfterViewInit, OnDestroy {
     this.currentInput.focus();
   }
 
-  // Store current data index
+  // Store current data index and original value
   this.currentDataIndex = params.dataIndex;
+  const originalValue = parseFloat(roundedValue); // Store the original rounded value
 
   // Handle input submission
   const saveValue = () => {
     if (this.currentInput && this.currentDataIndex !== null) {
       const newValue = parseFloat(this.currentInput.value);
-      if (!isNaN(newValue)) {
+      if (!isNaN(newValue) && newValue !== originalValue) { // Only proceed if value has changed
         // Create barValues with only the edited bar
         const barValues: { [key: string]: number } = {};
         barValues[`bar${this.currentDataIndex}`] = newValue;
 
-        // Prepare query parameters with only the edited bar
-        const queryParams = barValues;
-        console.log('Sending Query Params:', queryParams); // Debug: Log query params
+        // Filter out existing bar parameters (bar1, bar2, bar3) from currentFilters
+        const nonBarParams = Object.keys(this.currentFilters.queryParams || {})
+          .filter(key => !key.startsWith('bar'))
+          .reduce((obj: any, key) => {
+            obj[key] = this.currentFilters.queryParams[key];
+            return obj;
+          }, {});
+
+        // Combine non-bar query parameters with the edited bar
+        const queryParams = {
+          ...nonBarParams,
+          ...barValues
+        };
+
+        // Prepare filters object for ConfigService
+        const filters = {
+          queryParams,
+          useQueryParams: true,
+          requestParams: this.currentFilters.requestParams || {}
+        };
+        console.log('Sending Filters:', filters);
 
         // Make API call to update data
-        this.configService.getConfig(this.data.apiUrl, queryParams).subscribe({
-          next: (res) => {
-            console.log('Update API Response:', res);
-            this.chartData = this.data?.dataKey ? res[this.data.dataKey] : res;
-            this.editable = this.resolvePath(this.chartData, 'editable') || [];
-            this.renderChart(this.chartData); // Re-render chart with updated data
-            this.removeInput();
-          },
-          error: (err) => {
-            console.error('Failed to update chart data:', err);
-            this.hasError = true;
-            this.errorMessage = 'Failed to update value. Please try again.';
-            this.removeInput();
-          }
-        });
+        this.configService.getConfig(this.data.apiUrl, filters)
+          .pipe(takeUntil(this.unSubscribe$))
+          .subscribe({
+            next: (res) => {
+              console.log('Update API Response:', res);
+              this.chartData = this.data?.dataKey ? res[this.data.dataKey] : res;
+              this.editable = this.resolvePath(this.chartData, 'editable') || [];
+              this.currentFilters.queryParams = queryParams; // Update stored filters
+              this.renderChart(this.chartData);
+              this.removeInput();
+            },
+            error: (err) => {
+              console.error('Failed to update chart data:', err);
+              this.hasError = true;
+              this.errorMessage = 'Failed to update value. Please try again.';
+              this.removeInput();
+            }
+          });
       } else {
-        console.warn('Invalid input value:', this.currentInput.value);
+        if (isNaN(newValue)) {
+          console.warn('Invalid input value:', this.currentInput.value);
+        } else {
+          console.log('No change in value, skipping API call:', { originalValue, newValue });
+        }
         this.removeInput();
       }
     }

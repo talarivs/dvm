@@ -181,7 +181,7 @@
           "type": "line-column-chart",
           "title": "Total opportunity Yearly Sales and Percentage change",
           "class": "col-12 col-md-8 col-lg-8",
-          "apiUrl": "/off_highway/dashboard/totalOpportunity",
+          "apiUrl": "/off_highway/dashboard/totalOpportunity/cagr",
           "dataKey": "totalOpportunity",
           "xAxis": "years",
           "barSeries": "priceList",
