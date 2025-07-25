@@ -21,7 +21,8 @@
         "name": "Engine-Model",
         "key": "engine_model_1",
         "options": "engine_model_1",
-        "type": "dropdown"
+        "type": "dropdown",
+        "isMultiSelect": true
       },
       {
         "name": "Certification",
@@ -147,6 +148,7 @@
                   "value": "data",
                   "title": "Opportunity \n($)",
                   "class": "col-4 col-md-6 col-sm-12 col-lg-6",
+
                   "bgColor": "rgb(240, 240, 240)",
                   "apiUrl": "/off_highway/dashboard/salesOpportunity",
                   "prefix": "$",
@@ -161,11 +163,13 @@
                   "value": "data",
                   "title": "Opportunity \n (%)",
                   "class": "col-4 col-md-6 col-sm-12 col-lg-6",
+
                   "bgColor": "rgb(240, 240, 240)",
                   "apiUrl": "/off_highway/dashboard/salesOpportunity",
                   "filterListner": [
                     "widget5"
                   ],
+
                   "useFormatStat": true
                 }
               ]
