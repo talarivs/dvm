@@ -11,7 +11,7 @@ import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { NgxEchartsModule } from 'ngx-echarts';
 import { KeycloakInitService } from './shared/auth-services/keycloak-init.service';
 import { KeycloakService } from 'keycloak-angular';
-import { JsonHeadersInterceptor } from './interceptors/json-headers.interceptor';
+import { authHeadersInterceptor } from './interceptors/auth-headers.interceptor';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -20,7 +20,7 @@ export const appConfig: ApplicationConfig = {
       NgxEchartsModule.forRoot({ echarts: () => import('echarts') })
     ),
     provideRouter(routes),
-    provideHttpClient(withInterceptors([JsonHeadersInterceptor])),
+    provideHttpClient(withInterceptors([authHeadersInterceptor])),
     {
       provide: APP_INITIALIZER,
       useFactory: (KeycloakInitService: KeycloakInitService) => () =>

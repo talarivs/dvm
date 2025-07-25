@@ -1,13 +1,10 @@
 import { CommonModule } from '@angular/common';
-import { AfterViewInit, Component, Input, OnDestroy } from '@angular/core';
+import { AfterViewInit, Component, Input, OnDestroy, Renderer2 } from '@angular/core';
 import * as echarts from 'echarts';
-import { HttpClient } from '@angular/common/http';
 import { ConfigService } from '../../shared-services/config.service';
 import { GlobalFilterService } from '../../shared-services/global-filter-service';
 import { DataErrorComponent } from '../../global-components/data-error/data-error.component';
-import { roundToNearestInteger } from '../../utils/format.utils';
-import { formatDecimalWithCommas } from '../../utils/format.utils';
-import { formatStat } from '../../utils/format.utils';
+import { roundToNearestInteger, formatDecimalWithCommas, formatStat } from '../../utils/format.utils';
 import { Subject, takeUntil } from 'rxjs';
 
 @Component({
@@ -23,17 +20,22 @@ export class LineColumnChartComponent implements AfterViewInit, OnDestroy {
   public hasError = false;
   public errorMessage = '';
   private unSubscribe$: Subject<void> = new Subject();
+  private currentInput: HTMLInputElement | null = null;
+  private currentDataIndex: number | null = null;
+  private chartData: any = null;
+  private editable: boolean[] = [];
+  private currentFilters: any = {}; // Store current filters for reuse
 
   constructor(
     private configService: ConfigService,
-    private globalFilterService: GlobalFilterService
+    private globalFilterService: GlobalFilterService,
+    private renderer: Renderer2
   ) { }
 
   ngAfterViewInit(): void {
     this.globalFilterService.filter$
-      .pipe(
-        takeUntil(this.unSubscribe$),
-      ).subscribe((filters) => this.loadAndRenderChart(filters));
+      .pipe(takeUntil(this.unSubscribe$))
+      .subscribe((filters) => this.loadAndRenderChart(filters));
   }
 
   private loadAndRenderChart(filters?: any): void {
@@ -45,40 +47,45 @@ export class LineColumnChartComponent implements AfterViewInit, OnDestroy {
     }
     this.myChart.showLoading();
 
-    this.configService.getConfig(this.data.apiUrl, {
+    // Store filters for reuse in handleLabelClick
+    this.currentFilters = {
       ...filters,
       useQueryParams: this.data?.useQueryParams || false
-    })
-    .pipe(takeUntil(this.unSubscribe$))
-    .subscribe({
-      next: (res) => {
-        const chartData = this.data?.dataKey ? res[this.data.dataKey] : res;
+    };
 
-        // Handle empty or invalid data
-        const isEmpty =
-          !chartData ||
-          !this.resolvePath(chartData, this.data.xAxis)?.length;
+    this.configService.getConfig(this.data.apiUrl, this.currentFilters)
+      .pipe(takeUntil(this.unSubscribe$))
+      .subscribe({
+        next: (res) => {
+          this.chartData = this.data?.dataKey ? res[this.data.dataKey] : res;
 
-        if (isEmpty) {
+          // Store editable array
+          this.editable = this.resolvePath(this.chartData, 'editable') || [];
+
+          // Handle empty or invalid data
+          const isEmpty =
+            !this.chartData ||
+            !this.resolvePath(this.chartData, this.data.xAxis)?.length;
+
+          if (isEmpty) {
+            this.hasError = true;
+            this.errorMessage = 'No data found for the selected filters.';
+            this.myChart.clear();
+          } else {
+            this.hasError = false;
+            this.renderChart(this.chartData);
+          }
+
+          this.myChart.hideLoading();
+          window.addEventListener('resize', this.resizeChart);
+        },
+        error: (err) => {
           this.hasError = true;
-          this.errorMessage = 'No data found for the selected filters.';
-          this.myChart.clear();
-        } else {
-          this.hasError = false;
-          this.renderChart(chartData);
+          this.errorMessage = 'No Data available for the chart.';
+          this.myChart?.clear();
+          this.myChart.hideLoading();
         }
-
-        this.myChart.hideLoading();
-        window.addEventListener('resize', this.resizeChart);
-      },
-      error: (err) => {
-        this.hasError = true;
-        this.errorMessage = 'No Data available for the chart.';
-        this.myChart?.clear();
-        this.myChart.hideLoading();
-      }
-    });
-
+      });
   }
 
   private renderChart(fullData: any): void {
@@ -97,7 +104,7 @@ export class LineColumnChartComponent implements AfterViewInit, OnDestroy {
     const rawBarData = barData.map((v: any) => +v);
     const maxBarValue = Math.max(...rawBarData);
     const scaledBarMax = maxBarValue / 1000;
-    const rightAxisMax = scaledBarMax * 2; // double the scaled bar max
+    const rightAxisMax = scaledBarMax * 2;
 
     const option: echarts.EChartsOption = {
       tooltip: {
@@ -106,14 +113,11 @@ export class LineColumnChartComponent implements AfterViewInit, OnDestroy {
         formatter: ((params: any[]) => {
           const items = params.map(p => {
             const isPercentage = p.seriesName.includes('%');
-            // Use formatStat with '%' key only if it's a percentage
             const formattedValue = isPercentage
               ? formatStat(p.value, '%')
               : formatDecimalWithCommas(p.value);
-
             return `${p.seriesName}: ${formattedValue}`;
           });
-
           return items.join('<br/>');
         }) as echarts.TooltipComponentOption['formatter']
       },
@@ -149,7 +153,6 @@ export class LineColumnChartComponent implements AfterViewInit, OnDestroy {
             formatter: (value: number) => `${Math.round(value)}`
           }
         }
-
       ],
       series: [
         {
@@ -186,17 +189,154 @@ export class LineColumnChartComponent implements AfterViewInit, OnDestroy {
             padding: [2, 4],
             borderRadius: 4,
             color: this.data.lineColor || '#004d00',
-            formatter: (params: any) => {
-              return formatStat(params.value, '%'); // Pass '%' in key to trigger 1 decimal + %
-            }
+            formatter: (params: any) => formatStat(params.value, '%')
           }
         }
       ]
     };
 
     this.myChart.setOption(option);
+
+    // Add click event for editable line series only if editableLineValues is true
+    if (this.data.editableLineValues) {
+      this.myChart.on('click', { seriesIndex: 1 }, (params: any) => {
+        this.handleLabelClick(params);
+      });
+    }
   }
 
+ private handleLabelClick(params: any): void {
+  console.log('Handle Label Click:', {
+    editableLineValues: this.data.editableLineValues,
+    editable: this.editable[params.dataIndex],
+    currentInput: !!this.currentInput,
+    dataIndex: params.dataIndex
+  });
+
+  // Only allow editing if editableLineValues is true and the data point is editable
+  if (!this.data.editableLineValues || !this.editable[params.dataIndex] || this.currentInput) {
+    console.warn('Editing blocked:', {
+      editableLineValues: this.data.editableLineValues,
+      editable: this.editable[params.dataIndex],
+      currentInput: !!this.currentInput
+    });
+    return;
+  }
+
+  const chartDom = document.getElementById(this.data?.widgetId);
+  if (!chartDom) {
+    console.error('Chart DOM not found');
+    return;
+  }
+
+  const pointInPixel = this.myChart.convertToPixel({ seriesIndex: 1 }, [params.dataIndex, params.value]);
+  if (!pointInPixel) {
+    console.error('Failed to convert to pixel coordinates');
+    return;
+  }
+
+  // Create input element
+  this.currentInput = this.renderer.createElement('input');
+  this.renderer.setAttribute(this.currentInput, 'type', 'number');
+  this.renderer.setStyle(this.currentInput, 'position', 'absolute');
+  this.renderer.setStyle(this.currentInput, 'left', `${pointInPixel[0] - 30}px`);
+  this.renderer.setStyle(this.currentInput, 'top', `${pointInPixel[1] - 40}px`);
+  this.renderer.setStyle(this.currentInput, 'width', '60px');
+  this.renderer.setStyle(this.currentInput, 'padding', '2px');
+  this.renderer.setStyle(this.currentInput, 'font-size', '12px');
+  // Round the raw API response value to 2 decimal places for the input box
+  const roundedValue = Number(params.value).toFixed(1);
+  this.renderer.setAttribute(this.currentInput, 'value', roundedValue);
+
+  // Append input to chart container
+  this.renderer.appendChild(chartDom, this.currentInput);
+  if (this.currentInput) {
+    this.currentInput.focus();
+  }
+
+  // Store current data index and original value
+  this.currentDataIndex = params.dataIndex;
+  const originalValue = parseFloat(roundedValue); // Store the original rounded value
+
+  // Handle input submission
+  const saveValue = () => {
+    if (this.currentInput && this.currentDataIndex !== null) {
+      const newValue = parseFloat(this.currentInput.value);
+      if (!isNaN(newValue) && newValue !== originalValue) { // Only proceed if value has changed
+        // Create barValues with only the edited bar
+        const barValues: { [key: string]: number } = {};
+        barValues[`bar${this.currentDataIndex}`] = newValue;
+
+        // Filter out existing bar parameters (bar1, bar2, bar3) from currentFilters
+        const nonBarParams = Object.keys(this.currentFilters.queryParams || {})
+          .filter(key => !key.startsWith('bar'))
+          .reduce((obj: any, key) => {
+            obj[key] = this.currentFilters.queryParams[key];
+            return obj;
+          }, {});
+
+        // Combine non-bar query parameters with the edited bar
+        const queryParams = {
+          ...nonBarParams,
+          ...barValues
+        };
+
+        // Prepare filters object for ConfigService
+        const filters = {
+          queryParams,
+          useQueryParams: true,
+          requestParams: this.currentFilters.requestParams || {}
+        };
+        console.log('Sending Filters:', filters);
+
+        // Make API call to update data
+        this.configService.getConfig(this.data.apiUrl, filters)
+          .pipe(takeUntil(this.unSubscribe$))
+          .subscribe({
+            next: (res) => {
+              console.log('Update API Response:', res);
+              this.chartData = this.data?.dataKey ? res[this.data.dataKey] : res;
+              this.editable = this.resolvePath(this.chartData, 'editable') || [];
+              this.currentFilters.queryParams = queryParams; // Update stored filters
+              this.renderChart(this.chartData);
+              this.removeInput();
+            },
+            error: (err) => {
+              console.error('Failed to update chart data:', err);
+              this.hasError = true;
+              this.errorMessage = 'Failed to update value. Please try again.';
+              this.removeInput();
+            }
+          });
+      } else {
+        if (isNaN(newValue)) {
+          console.warn('Invalid input value:', this.currentInput.value);
+        } else {
+          console.log('No change in value, skipping API call:', { originalValue, newValue });
+        }
+        this.removeInput();
+      }
+    }
+  };
+
+  // Listen for blur and Enter key
+  this.renderer.listen(this.currentInput, 'blur', saveValue);
+  this.renderer.listen(this.currentInput, 'keydown', (event: KeyboardEvent) => {
+    if (event.key === 'Enter') {
+      saveValue();
+    } else if (event.key === 'Escape') {
+      this.removeInput();
+    }
+  });
+}
+
+  private removeInput(): void {
+    if (this.currentInput) {
+      this.renderer.removeChild(this.currentInput.parentNode, this.currentInput);
+      this.currentInput = null;
+      this.currentDataIndex = null;
+    }
+  }
 
   private resolvePath(obj: any, path: string): any {
     try {
@@ -216,5 +356,6 @@ export class LineColumnChartComponent implements AfterViewInit, OnDestroy {
     this.unSubscribe$.complete();
     this.myChart?.dispose();
     window.removeEventListener('resize', this.resizeChart);
+    this.removeInput();
   }
 }

@@ -123,7 +123,7 @@ export class HorizontalBarChartComponent implements AfterViewInit, OnDestroy {
       },
       grid: {
         left: 40,
-        right: '10px',
+        right: '40px',
         top: 5,
         bottom: 10,
         containLabel: true
@@ -172,7 +172,7 @@ export class HorizontalBarChartComponent implements AfterViewInit, OnDestroy {
                 show: true,
                 offset: [2, 6],
                 position: (params: any) => {
-                  const val = params.value;
+  const val = params.value;
                   return val < 0 ? 'insideLeft' : 'insideRight';
                 },
                 color: 'black',
