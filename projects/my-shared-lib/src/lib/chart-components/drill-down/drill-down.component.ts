@@ -116,6 +116,35 @@ export class DrillDownComponent implements AfterViewInit {
     traverse(data);
     this.flattenedRows = result;
   }
+onSort(event: any): void {
+  const sortProp = event.sorts[0].prop;
+  const dir = event.sorts[0].dir; // 'asc' or 'desc'
+  this.sortTree(this.rawData, sortProp, dir);
+  this.flattenTree(this.rawData);
+}
+sortTree(data: any[], prop: string, dir: 'asc' | 'desc'): void {
+  data.sort((a, b) => {
+    const valA = a[prop];
+    const valB = b[prop];
+
+    if (valA == null) return 1;
+    if (valB == null) return -1;
+
+    if (typeof valA === 'string') {
+      return dir === 'asc'
+        ? valA.localeCompare(valB)
+        : valB.localeCompare(valA);
+    }
+
+    return dir === 'asc' ? valA - valB : valB - valA;
+  });
+
+  for (const item of data) {
+    if (item.children) {
+      this.sortTree(item.children, prop, dir);
+    }
+  }
+}
 
   updateVisibleColumns(): void {
     const expandedLevels = new Set<number>();
@@ -196,18 +225,19 @@ export class DrillDownComponent implements AfterViewInit {
     const header = this.data.headers.find((h: any) => h.name === name);
     return header?.prop;
   }
-  // activeCell: { rowIndex: number; cellIndex: number } | null = null;
+
+  highlightedCells = new Set<string>()
+  onCellClick(rowIdx: number, column: any): void {
+    const cellId = `${rowIdx}-${column.prop}`;
+    // if (this.highlightedCells.has(cellId)) {
+      this.highlightedCells.delete(cellId);
+    // } else {
+    //   this.highlightedCells.add(cellId);
+    // }
+  }
+
   onCellActivate(event: any) {
     if (event.type === 'click') {
-      //  const row = event.row;
-      //   const rowIndex = this.flattenedRows.findIndex(r => r === row);
-
-      //   this.activeCell = {
-      //     rowIndex,
-      //     cellIndex: event.cellIndex   
-      //   };
-
-
       if (event.column.name == 'Customer Name') {
         // this.customerName.push(event.row['name'])
         this.globalFilterService.updateFilterSelection(

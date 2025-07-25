@@ -305,13 +305,13 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
 
     this.myChart.on('click', (params: any) => {
       if (params.seriesType === 'scatter') {
-        if (this.filter.queryParams?.button && this.filter.queryParams?.button[0] == 'FilteredView') {
-          this.globalFilterService.resetFilterSelection('uid_seg_data_link');
-          this.globalFilterService.updateFilterSelection('id', [params.data.id], false, this.widgetId);
-        }
-        else {
+        if (this.filter.queryParams?.button && this.filter.queryParams?.button[0] == 'ComparisonView') {
           this.globalFilterService.resetFilterSelection('id');
           this.globalFilterService.updateFilterSelection('uid_seg_data_link', [params.data.uid_seg_data_link], false, this.widgetId);
+        }
+        else {
+          this.globalFilterService.resetFilterSelection('uid_seg_data_link');
+          this.globalFilterService.updateFilterSelection('id', [params.data.id], false, this.widgetId);
         }
       }
     });
