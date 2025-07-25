@@ -28,6 +28,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 export class DrillDownComponent implements AfterViewInit {
   @Input() data!: any;
   grandTotalRow: any;
+  filter: any;
   @Input() set widgetId(val: string) {
     this._widgetId = val;
   }
@@ -69,8 +70,10 @@ export class DrillDownComponent implements AfterViewInit {
       this.globalFilterService.currentFilter$,
       this.globalFilterService.filter$
     ]).subscribe(([currentFilter, filters]: [any, any]) => {
+      this.filter = filters;
       if (currentFilter?.key === 'button') return;
       if (filters?.widgetId === this.widgetId) return;
+      this.isLoading = true;
       this.loadAndRenderChart(filters);
     });
   }
@@ -88,7 +91,6 @@ export class DrillDownComponent implements AfterViewInit {
       error: () => { },
     });
   }
-
   toggleExpand(row: any): void {
     row.expanded = !row.expanded;
     this.flattenTree(this.rawData);
@@ -116,35 +118,35 @@ export class DrillDownComponent implements AfterViewInit {
     traverse(data);
     this.flattenedRows = result;
   }
-onSort(event: any): void {
-  const sortProp = event.sorts[0].prop;
-  const dir = event.sorts[0].dir; // 'asc' or 'desc'
-  this.sortTree(this.rawData, sortProp, dir);
-  this.flattenTree(this.rawData);
-}
-sortTree(data: any[], prop: string, dir: 'asc' | 'desc'): void {
-  data.sort((a, b) => {
-    const valA = a[prop];
-    const valB = b[prop];
+  onSort(event: any): void {
+    const sortProp = event.sorts[0].prop;
+    const dir = event.sorts[0].dir; // 'asc' or 'desc'
+    this.sortTree(this.rawData, sortProp, dir);
+    this.flattenTree(this.rawData);
+  }
+  sortTree(data: any[], prop: string, dir: 'asc' | 'desc'): void {
+    data.sort((a, b) => {
+      const valA = a[prop];
+      const valB = b[prop];
 
-    if (valA == null) return 1;
-    if (valB == null) return -1;
+      if (valA == null) return 1;
+      if (valB == null) return -1;
 
-    if (typeof valA === 'string') {
-      return dir === 'asc'
-        ? valA.localeCompare(valB)
-        : valB.localeCompare(valA);
-    }
+      if (typeof valA === 'string') {
+        return dir === 'asc'
+          ? valA.localeCompare(valB)
+          : valB.localeCompare(valA);
+      }
 
-    return dir === 'asc' ? valA - valB : valB - valA;
-  });
+      return dir === 'asc' ? valA - valB : valB - valA;
+    });
 
-  for (const item of data) {
-    if (item.children) {
-      this.sortTree(item.children, prop, dir);
+    for (const item of data) {
+      if (item.children) {
+        this.sortTree(item.children, prop, dir);
+      }
     }
   }
-}
 
   updateVisibleColumns(): void {
     const expandedLevels = new Set<number>();
@@ -226,55 +228,52 @@ sortTree(data: any[], prop: string, dir: 'asc' | 'desc'): void {
     return header?.prop;
   }
 
-  highlightedCells = new Set<string>()
+  highlightedCells = ''
   onCellClick(rowIdx: number, column: any): void {
-    const cellId = `${rowIdx}-${column.prop}`;
-    // if (this.highlightedCells.has(cellId)) {
-      this.highlightedCells.delete(cellId);
-    // } else {
-    //   this.highlightedCells.add(cellId);
-    // }
+    if (column.name == 'Customer Spec') {
+      const cellId = `${rowIdx}-${column.prop}`;
+      // if (this.highlightedCells.has(cellId)) {
+      // this.highlightedCells.delete(cellId);
+      // } else {
+      this.highlightedCells = cellId;
+      // }
+    }
   }
 
   onCellActivate(event: any) {
     if (event.type === 'click') {
-      if (event.column.name == 'Customer Name') {
-        // this.customerName.push(event.row['name'])
-        this.globalFilterService.updateFilterSelection(
-          'customer_name',
-          event.row['name'],
-          false,
-          this.widgetId
-        );
-      }
-
-
-      if (event.column.name == 'Engine Model') {
-        // this.engineModel.push(event.row['name']);
-        this.globalFilterService.updateFilterSelection(
-          'engine_model_1',
-          event.row['name'],
-          false,
-          this.widgetId
-        );
-      }
-
-
+      // if (event.column.name == 'Customer Name') {
+      //   this.globalFilterService.updateFilterSelection(
+      //     'customer_name',
+      //     event.row['name'],
+      //     false,
+      //     this.widgetId
+      //   );
+      // }
+      // if (event.column.name == 'Engine Model') {
+      //   this.globalFilterService.updateFilterSelection(
+      //     'engine_model_1',
+      //     event.row['name'],
+      //     false,
+      //     this.widgetId
+      //   );
+      // }
       if (event.column.name == 'Customer Spec') {
-        //    if (this.customerSpec ===  event.row['name']) {
-        //   this.globalFilterService.resetFilterSelection('id');
-        //   this.globalFilterService.resetFilterSelection('customer_spec');
-        //   this.customerSpec = '';
-        //   return;
-        // }
-        // this.customerSpec.push(event.row['name']);
-        // this.customerSpec.push(event.row['id']);
-        this.globalFilterService.updateFilterSelection(
-          'id',
-          event.row['id'],
-          false,
-          this.widgetId
-        );
+        // if (this.filter.queryParams?.button && this.filter.queryParams?.button[0] == 'FilteredView') {
+      //     this.globalFilterService.updateFilterSelection(
+      //       'id',
+      //       event.row['id'],
+      //       false,
+      //       this.widgetId
+      //     );
+      //     this.globalFilterService.updateFilterSelection(
+      //       'customer_spec',
+      //       event.row['name'],
+      //       false,
+      //       this.widgetId
+      //     );
+      //   }
+      // else {
         this.globalFilterService.updateFilterSelection(
           'customer_spec',
           event.row['name'],
@@ -282,8 +281,8 @@ sortTree(data: any[], prop: string, dir: 'asc' | 'desc'): void {
           this.widgetId
         );
       }
-
-    }
+    // }
+  }
   }
   navigateTo(path: string, row: any): void {
     const queryParams: any = {};

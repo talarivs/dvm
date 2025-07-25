@@ -59,7 +59,7 @@
       *ngIf="!row.isTotal && row.level === column.levelIndex + 1"
       style="display: flex; align-items: center; justify-content: space-between"
        [ngClass]="{
-      'highlight-cell': highlightedCells.has(rowIdx + '-' + column.prop)
+      'highlight-cell': highlightedCells==rowIdx + '-' + column.prop
     }"
       (click)="onCellClick(rowIdx, column)"
     >
