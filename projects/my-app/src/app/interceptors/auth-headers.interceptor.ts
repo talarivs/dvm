@@ -11,7 +11,7 @@ export const authHeadersInterceptor: HttpInterceptorFn = (req, next) => {
     Accept: 'application/json',
   };
 
-  if (token) {
+  if (req.url.includes('/off_highway/dashboard/totalOpportunity/cagr') && token) {
     headers['Authorization'] = `Bearer ${token}`;
   }
 
