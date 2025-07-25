@@ -116,8 +116,7 @@
                   "value": "data",
                   "title": "Engine System Sales (2024)",
                   "class": "col-4 col-md-6 col-sm-12 col-lg-6",
-                  "bgColor": "rgb(220, 235, 255)",
-
+                  "bgColor": "rgb(240, 240, 240)",
                   "apiUrl": "/off_highway/dashboard/salesOpportunity",
                   "prefix": "$",
                   "useFormatStat": true
@@ -130,9 +129,8 @@
                   "value": "data",
                   "title": "Proposed Engine System Sales",
                   "class": "col-4 col-md-6 col-sm-12 col-lg-6",
-                  "bgColor": "rgb(220, 235, 255)",
+                  "bgColor": "rgb(240, 240, 240)",
                   "description": "Current Sale ",
-
                   "apiUrl": "/off_highway/dashboard/salesOpportunity",
                   "prefix": "$",
                   "useFormatStat": true
@@ -149,7 +147,7 @@
                   "value": "data",
                   "title": "Opportunity \n($)",
                   "class": "col-4 col-md-6 col-sm-12 col-lg-6",
-                  "bgColor": "rgb(220, 235, 255)",
+                  "bgColor": "rgb(240, 240, 240)",
                   "apiUrl": "/off_highway/dashboard/salesOpportunity",
                   "prefix": "$",
                   "key": "opportunity",
@@ -163,10 +161,11 @@
                   "value": "data",
                   "title": "Opportunity \n (%)",
                   "class": "col-4 col-md-6 col-sm-12 col-lg-6",
-                  "bgColor": "rgb(220, 235, 255)",
-
+                  "bgColor": "rgb(240, 240, 240)",
                   "apiUrl": "/off_highway/dashboard/salesOpportunity",
-                  "filterListner": ["widget5"],
+                  "filterListner": [
+                    "widget5"
+                  ],
                   "useFormatStat": true
                 }
               ]
@@ -178,13 +177,12 @@
           "type": "line-column-chart",
           "title": "Total opportunity Yearly Sales and Percentage change",
           "class": "col-12 col-md-8 col-lg-8",
-
           "apiUrl": "/off_highway/dashboard/totalOpportunity",
           "dataKey": "totalOpportunity",
           "xAxis": "years",
           "barSeries": "priceList",
           "lineSeries": "percentage",
-          "editableLineValues": true,  
+		      "editableLineValues": true,  
           "seriesNames": [
             "Projected Engine System Sales $",
             "Opportunity %"
