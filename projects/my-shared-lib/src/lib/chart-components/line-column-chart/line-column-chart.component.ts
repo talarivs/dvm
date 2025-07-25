@@ -5,6 +5,7 @@ import { ConfigService } from '../../shared-services/config.service';
 import { GlobalFilterService } from '../../shared-services/global-filter-service';
 import { DataErrorComponent } from '../../global-components/data-error/data-error.component';
 import { roundToNearestInteger, formatDecimalWithCommas, formatStat } from '../../utils/format.utils';
+import { Subject, takeUntil } from 'rxjs';
 
 @Component({
   selector: 'app-line-column-chart',
@@ -18,7 +19,7 @@ export class LineColumnChartComponent implements AfterViewInit, OnDestroy {
   private myChart!: echarts.ECharts;
   public hasError = false;
   public errorMessage = '';
-  private currentInput: HTMLInputElement | null = null;
+  private unSubscribe$: Subject<void> = new Subject();  private currentInput: HTMLInputElement | null = null;
   private currentDataIndex: number | null = null;
   private chartData: any = null;
   private editable: boolean[] = [];
@@ -27,16 +28,13 @@ export class LineColumnChartComponent implements AfterViewInit, OnDestroy {
     private configService: ConfigService,
     private globalFilterService: GlobalFilterService,
     private renderer: Renderer2
-  ) {
-    this.globalFilterService.filter$.subscribe((filters) => {
-      if (Object.keys(filters).length > 0) {
-        this.loadAndRenderChart(filters);
-      }
-    });
-  }
+  ) { }
 
   ngAfterViewInit(): void {
-    this.loadAndRenderChart(); 
+    this.globalFilterService.filter$
+      .pipe(
+        takeUntil(this.unSubscribe$),
+      ).subscribe((filters) => this.loadAndRenderChart(filters));
   }
 
   private loadAndRenderChart(filters?: any): void {
@@ -46,13 +44,14 @@ export class LineColumnChartComponent implements AfterViewInit, OnDestroy {
     if (!this.myChart) {
       this.myChart = echarts.init(chartDom);
     }
-
     this.myChart.showLoading();
 
     this.configService.getConfig(this.data.apiUrl, {
       ...filters,
       useQueryParams: this.data?.useQueryParams || false
-    }).subscribe({
+    })
+    .pipe(takeUntil(this.unSubscribe$))
+    .subscribe({
       next: (res) => {
         this.chartData = this.data?.dataKey ? res[this.data.dataKey] : res;
 
@@ -320,6 +319,8 @@ export class LineColumnChartComponent implements AfterViewInit, OnDestroy {
   };
 
   ngOnDestroy(): void {
+    this.unSubscribe$.next();
+    this.unSubscribe$.complete();
     this.myChart?.dispose();
     window.removeEventListener('resize', this.resizeChart);
     this.removeInput();

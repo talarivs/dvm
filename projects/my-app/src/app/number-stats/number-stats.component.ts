@@ -3,7 +3,7 @@ import { AfterViewInit, Component, Input, OnDestroy } from '@angular/core';
 import { ConfigService } from '../../../../my-shared-lib/src/lib/shared-services/config.service';
 import { GlobalFilterService } from '../../../../my-shared-lib/src/lib/shared-services/global-filter-service';
 import { Subscription } from 'rxjs';
-import  { formatStat } from '../../../../my-shared-lib/src/lib/utils/format.utils';
+import { formatStat } from '../../../../my-shared-lib/src/lib/utils/format.utils';
 
 @Component({
   selector: 'app-number-stats',
@@ -37,27 +37,23 @@ export class NumberStatsComponent implements AfterViewInit, OnDestroy {
 
 
   loadStat(filters?: any): void {
-  this.configService.getConfig(this.data?.apiUrl, filters).subscribe({
-    next: (res: any) => {
-      const parent = this.data?.parentKey ? res[this.data?.parentKey] : res;
-      const rawValue = parent?.[this.data.key];
+    this.configService.getConfig(this.data?.apiUrl, {
+      ...filters,
+      useQueryParams: this.data?.useQueryParams || false
+    }).subscribe({
+      next: (res: any) => {
+        const parent = this.data?.parentKey ? res[this.data?.parentKey] : res;
+        const rawValue = parent?.[this.data.key];
 
-      if (this.data?.useFormatStat) {
-        this.stat = this.stat = formatStat(
-  rawValue,
-  this.data?.key || '',
-  this.data?.prefix || ''
-);
-;
-      } else {
-        this.stat = rawValue;
+        this.stat = this.data?.useFormatStat
+          ? formatStat(rawValue, this.data?.key || '', this.data?.prefix || '')
+          : rawValue;
+      },
+      error: (err) => {
+        console.error("Error loading stat:", err);
       }
-    },
-    error: (err) => {
-      console.error("Error loading stat:", err);
-    },
-  });
-}
+    });
+  }
 
   ngOnDestroy(): void {
     this.filterSub?.unsubscribe();

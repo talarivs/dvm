@@ -2,7 +2,7 @@ import { AfterViewInit, Component, Input, OnDestroy } from '@angular/core';
 import * as echarts from 'echarts';
 import { ConfigService } from '../../shared-services/config.service';
 import { GlobalFilterService } from '../../shared-services/global-filter-service';
-import { Subscription } from 'rxjs';
+import { Subject, Subscription, takeUntil } from 'rxjs';
 
 @Component({
   selector: 'lib-combined-chart',
@@ -14,6 +14,7 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
   @Input() data!: any;
   private myChart!: echarts.ECharts;
   private resizeHandler = () => this.myChart?.resize();
+  private unSubscribe$: Subject<void> = new Subject();
   filter: any;
   @Input() set widgetId(val: string) {
     this._widgetId = val;
@@ -26,15 +27,16 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
   constructor(
     private configService: ConfigService,
     private globalFilterService: GlobalFilterService
-  ) {
-  }
+  ) { }
 
   ngAfterViewInit(): void {
-    this.filterSub = this.globalFilterService.filter$.subscribe((filters: any) => {
-      if (filters?.widgetId === this.widgetId) return;
-      this.filter = filters;
-      this.loadAndRenderChart(filters);
-    });
+    this.filterSub = this.globalFilterService.filter$
+      .pipe(takeUntil(this.unSubscribe$))
+      .subscribe((filters: any) => {
+        if (filters?.widgetId === this.widgetId) return;
+        this.filter = filters;
+        this.loadAndRenderChart(filters);
+      });
   }
 
   private loadAndRenderChart(filters?: any): void {
@@ -51,6 +53,7 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
         ...filters,
         useQueryParams: this.data?.useQueryParams || false,
       })
+      .pipe(takeUntil(this.unSubscribe$))
       .subscribe({
         next: (res) => {
           this.renderChart(
@@ -81,14 +84,6 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
         scatterSizes.push(...seriesData.map((d: any) => d.value?.[2] || 0));
       }
     });
-
-    const colors: any = {
-      Default: '#424242',
-      Special: '#00578A',
-      Large: '#DA281C',
-      'EBU Direct': '#738B1F',
-    };
-
     // const appIdColorMap: any = {};
     // uniqueBubbles.forEach((colorKey: any, idx: any) => {
     //   appIdColorMap[colorKey] = colors[idx % colors.length];
@@ -128,38 +123,39 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
           };
 
         case 'scatter':
-          return {
-            name,
-            type: 'scatter',
-            data: data,
-            z: 10,
-            symbolSize: (point: any) =>
-              this.normalizeBubbleSize(point[2], minSizeValue, maxSizeValue),
-            itemStyle: {
-              opacity: 0.9,
-              color: (params: any) => {
-                const colorKey = params.data[config.bubbleColor];
-                const baseColor = colors[colorKey] || '#999';
-
-                return {
+          const colorGroups = [...new Set(data.map((item: any) => item[cfg.bubbleColor]))];
+          return colorGroups.map((groupName: any) => {
+            const groupData = data.filter((d: any) => d[cfg.bubbleColor] === groupName);
+            const baseColor = config.colors[groupName] || '#999';
+            return {
+              name: groupName,
+              type: 'scatter',
+              data: groupData,
+              z: 10,
+              symbolSize: (point: any) =>
+                this.normalizeBubbleSize(point[2], minSizeValue, maxSizeValue),
+              itemStyle: {
+                opacity: 0.9,
+                color: {
                   type: 'radial',
-                  x: 0.4, 
+                  x: 0.4,
                   y: 0.3,
                   r: 1,
                   colorStops: [
                     {
                       offset: 0,
-                      color:this.lightenColor(baseColor, 50), 
+                      color: this.lightenColor(baseColor, 50),
                     },
                     {
                       offset: 1,
                       color: baseColor,
                     },
                   ],
-                };
+                },
               },
-            },
-          };
+            };
+          });
+
         default:
           return {};
       }
@@ -167,9 +163,9 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
 
     const option = {
       title: {
-        text: view || 'Comparison View',
+        text: view || 'Filtered View',
         left: 'center',
-        top:1,
+        top: 20,
         textStyle: {
           fontSize: 14,
           fontWeight: 'bold',
@@ -188,10 +184,10 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
         // orient: 'vertical',
         right: 0,
         // left: 0,
-        top: 20,
-        bottom: 0,
+        // top: 20,
+        // bottom: 40,
         textStyle: {
-          fontSize: 9,
+          fontSize: 11,
         }
       },
 
@@ -268,11 +264,17 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
       yAxis: {
         type: 'value',
         name: this.data.yAxisLabel,
-        nameGap: 45,
+        nameGap: 30,
         nameLocation: 'center',
         min: 50,
         axisLabel: {
           fontSize: 10,
+          formatter: (value: number) => {
+            if (value >= 1000) {
+              return (value / 1000).toFixed(1).replace(/\.0$/, '') + 'K';
+            }
+            return value;
+          },
         },
         nameTextStyle: {
           fontSize: 10,
@@ -284,7 +286,7 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
           }
         }
       },
-      series: series,
+      series: series.flat(),
       dataZoom: [
         {
           type: 'inside',
@@ -303,13 +305,13 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
 
     this.myChart.on('click', (params: any) => {
       if (params.seriesType === 'scatter') {
-        if (this.filter.queryParams?.button && this.filter.queryParams?.button[0] == 'FilteredView') {
-          this.globalFilterService.resetFilterSelection('uid_seg_data_link');
-          this.globalFilterService.updateFilterSelection('id', [params.data.id], false, this.widgetId);
-        }
-        else {
+        if (this.filter.queryParams?.button && this.filter.queryParams?.button[0] == 'ComparisonView') {
           this.globalFilterService.resetFilterSelection('id');
           this.globalFilterService.updateFilterSelection('uid_seg_data_link', [params.data.uid_seg_data_link], false, this.widgetId);
+        }
+        else {
+          this.globalFilterService.resetFilterSelection('uid_seg_data_link');
+          this.globalFilterService.updateFilterSelection('id', [params.data.id], false, this.widgetId);
         }
       }
     });
@@ -482,6 +484,8 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
   };
 
   ngOnDestroy(): void {
+    this.unSubscribe$.next();
+    this.unSubscribe$.complete();
     window.removeEventListener('resize', this.resizeHandler);
     this.myChart?.dispose();
   }

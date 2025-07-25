@@ -21,7 +21,7 @@ export class GlobalFilterService {
 
   filter$ = this.filterSubject.asObservable();
   currentFilter$ = this.currentSelectedFilter.asObservable();
-  activeFilter!: string;
+  activeFilter!: any;
 
   isSelected(key: string, value: string): boolean {
     return this.selectedFilters[key] === value;
@@ -66,5 +66,10 @@ export class GlobalFilterService {
   updateAllFilters(newFilters: any): void {
     this.filters = newFilters;
     this.filterSubject.next(this.filters);
+  }
+
+  clearAllFilters() {
+    this.selectedFilters = {};
+    this.filterSubject.next({ queryParams: {}, requestParams: {}, widgetId: null });
   }
 }

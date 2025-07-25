@@ -49,7 +49,10 @@ export class DrillDownComponent implements AfterViewInit {
 
   selectedCell: any;
   isLoading = true;
-  customerSpec = '';
+  customerName: any = [];
+  engineModel: any = [];
+  customerSpec: any = [];
+  ids: any = [];
   constructor(
     private configService: ConfigService,
     private globalFilterService: GlobalFilterService
@@ -58,7 +61,10 @@ export class DrillDownComponent implements AfterViewInit {
   }
 
   ngAfterViewInit(): void {
-
+    this.engineModel = [];
+    this.customerName = [];
+    this.customerSpec = [];
+    this.ids = [];
     this.filterSub = combineLatest([
       this.globalFilterService.currentFilter$,
       this.globalFilterService.filter$
@@ -110,43 +116,72 @@ export class DrillDownComponent implements AfterViewInit {
     traverse(data);
     this.flattenedRows = result;
   }
+onSort(event: any): void {
+  const sortProp = event.sorts[0].prop;
+  const dir = event.sorts[0].dir; // 'asc' or 'desc'
+  this.sortTree(this.rawData, sortProp, dir);
+  this.flattenTree(this.rawData);
+}
+sortTree(data: any[], prop: string, dir: 'asc' | 'desc'): void {
+  data.sort((a, b) => {
+    const valA = a[prop];
+    const valB = b[prop];
 
-updateVisibleColumns(): void {
-  const expandedLevels = new Set<number>();
-  this.flattenedRows.forEach((row) => {
-    if (row.expanded) {
-      expandedLevels.add(row.level);
+    if (valA == null) return 1;
+    if (valB == null) return -1;
+
+    if (typeof valA === 'string') {
+      return dir === 'asc'
+        ? valA.localeCompare(valB)
+        : valB.localeCompare(valA);
     }
+
+    return dir === 'asc' ? valA - valB : valB - valA;
   });
 
-  this.visibleColumns = this.data.headers
-    .map((header: any, index: number) => {
-      if (header.expandabile && index > 0 && !expandedLevels.has(index)) {
-        return null;
-      }
-
-      const column: any = {
-        name: header.name,
-        prop: header.prop,
-        width: header.width || undefined,
-        type: header.type || undefined,
-      };
-
-      if (header.expandabile) {
-        column.cellTemplate = this.treeCell;
-        column.levelIndex = index;
-      }
-
-      if (header.type === 'percentage') {
-        column.cellTemplate = this.percentageCell;
-      } else if (header.type === 'number') {
-        column.cellTemplate = this.numberCell;
-      }
-
-      return column;
-    })
-    .filter(Boolean);
+  for (const item of data) {
+    if (item.children) {
+      this.sortTree(item.children, prop, dir);
+    }
+  }
 }
+
+  updateVisibleColumns(): void {
+    const expandedLevels = new Set<number>();
+    this.flattenedRows.forEach((row) => {
+      if (row.expanded) {
+        expandedLevels.add(row.level);
+      }
+    });
+
+    this.visibleColumns = this.data.headers
+      .map((header: any, index: number) => {
+        if (header.expandabile && index > 0 && !expandedLevels.has(index)) {
+          return null;
+        }
+
+        const column: any = {
+          name: header.name,
+          prop: header.prop,
+          width: header.width || undefined,
+          type: header.type || undefined,
+        };
+
+        if (header.expandabile) {
+          column.cellTemplate = this.treeCell;
+          column.levelIndex = index;
+        }
+
+        if (header.type === 'percentage') {
+          column.cellTemplate = this.percentageCell;
+        } else if (header.type === 'number') {
+          column.cellTemplate = this.numberCell;
+        }
+
+        return column;
+      })
+      .filter(Boolean);
+  }
 
   setTotal(total: any[], level: number): any {
     const totalRow: any = {
@@ -190,8 +225,41 @@ updateVisibleColumns(): void {
     const header = this.data.headers.find((h: any) => h.name === name);
     return header?.prop;
   }
+
+  highlightedCells = new Set<string>()
+  onCellClick(rowIdx: number, column: any): void {
+    const cellId = `${rowIdx}-${column.prop}`;
+    // if (this.highlightedCells.has(cellId)) {
+      this.highlightedCells.delete(cellId);
+    // } else {
+    //   this.highlightedCells.add(cellId);
+    // }
+  }
+
   onCellActivate(event: any) {
     if (event.type === 'click') {
+      if (event.column.name == 'Customer Name') {
+        // this.customerName.push(event.row['name'])
+        this.globalFilterService.updateFilterSelection(
+          'customer_name',
+          event.row['name'],
+          false,
+          this.widgetId
+        );
+      }
+
+
+      if (event.column.name == 'Engine Model') {
+        // this.engineModel.push(event.row['name']);
+        this.globalFilterService.updateFilterSelection(
+          'engine_model_1',
+          event.row['name'],
+          false,
+          this.widgetId
+        );
+      }
+
+
       if (event.column.name == 'Customer Spec') {
         //    if (this.customerSpec ===  event.row['name']) {
         //   this.globalFilterService.resetFilterSelection('id');
@@ -199,7 +267,8 @@ updateVisibleColumns(): void {
         //   this.customerSpec = '';
         //   return;
         // }
-        this.customerSpec = event.row['name'];
+        // this.customerSpec.push(event.row['name']);
+        // this.customerSpec.push(event.row['id']);
         this.globalFilterService.updateFilterSelection(
           'id',
           event.row['id'],
@@ -208,11 +277,12 @@ updateVisibleColumns(): void {
         );
         this.globalFilterService.updateFilterSelection(
           'customer_spec',
-          [this.customerSpec],
+          event.row['name'],
           false,
           this.widgetId
         );
       }
+
     }
   }
   navigateTo(path: string, row: any): void {

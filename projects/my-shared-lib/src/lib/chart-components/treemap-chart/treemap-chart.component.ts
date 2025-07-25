@@ -1,10 +1,21 @@
 import { CommonModule } from '@angular/common';
-import { AfterViewInit, Component, ElementRef, HostListener, Input, OnDestroy, ViewChild } from '@angular/core';
+import {
+  AfterViewInit,
+  Component,
+  ElementRef,
+  HostListener,
+  Input,
+  OnDestroy,
+  ViewChild,
+} from '@angular/core';
 import * as echarts from 'echarts';
-import { Subscription } from 'rxjs';
+import { Subject, Subscription, takeUntil } from 'rxjs';
 import { ConfigService } from '../../shared-services/config.service';
 import { GlobalFilterService } from '../../shared-services/global-filter-service';
-import { commaSeparatedValue, formatDecimalWithCommas } from '../../utils/format.utils';
+import {
+  commaSeparatedValue,
+  formatDecimalWithCommas,
+} from '../../utils/format.utils';
 import { DataErrorComponent } from '../../global-components/data-error/data-error.component';
 
 @Component({
@@ -12,7 +23,7 @@ import { DataErrorComponent } from '../../global-components/data-error/data-erro
   standalone: true,
   imports: [CommonModule, DataErrorComponent],
   templateUrl: './treemap-chart.component.html',
-  styleUrl: './treemap-chart.component.scss'
+  styleUrl: './treemap-chart.component.scss',
 })
 export class TreemapChartComponent implements AfterViewInit, OnDestroy {
   @Input() data!: any;
@@ -20,9 +31,12 @@ export class TreemapChartComponent implements AfterViewInit, OnDestroy {
     this._widgetId = val;
   }
 
-  @ViewChild('legendContainer') private legendContainerRef!: ElementRef<HTMLDivElement>;
+  @ViewChild('legendContainer')
+  private legendContainerRef!: ElementRef<HTMLDivElement>;
   public showLeftArrow = false;
   public showRightArrow = false;
+  private unSubscribe$: Subject<void> = new Subject();
+
   get widgetId(): string {
     return this._widgetId || this.data?.widgetId;
   }
@@ -34,43 +48,39 @@ export class TreemapChartComponent implements AfterViewInit, OnDestroy {
   private selectedCustomer: string | null = null;
   public hasError = false;
   public errorMessage = '';
-  public legendItems: { name: string, color: string }[] = [];
+  public legendItems: { name: string; color: string }[] = [];
   public activeLegend: string | null = null;
 
   constructor(
     private configService: ConfigService,
     private globalFilterService: GlobalFilterService
-  ) { }
+  ) {}
 
   ngAfterViewChecked(): void {
     setTimeout(() => this.updateArrowVisibility(), 0);
   }
 
-
-
   ngAfterViewInit(): void {
-    this.loadAndRenderChart();
+    this.filterSub = this.globalFilterService.filter$
+      .pipe(takeUntil(this.unSubscribe$))
+      .subscribe((filters) => {
+        if (filters?.widgetId === this.widgetId) return;
 
-    this.filterSub = this.globalFilterService.filter$.subscribe((filters: any) => {
-      if (filters?.widgetId === this.widgetId) return;
+        const customer = filters?.requestParams?.['customer_name']?.[0];
 
-      const customer = filters?.requestParams?.['customer_name']?.[0];
-
-      if (customer) {
-        this.highlightNode(customer);
-      } else {
-        this.resetHighlight();
-      }
-      this.loadAndRenderChart(filters);
-    });
+        if (customer) {
+          this.highlightNode(customer);
+        } else {
+          this.resetHighlight();
+        }
+        this.loadAndRenderChart(filters);
+      });
   }
-
 
   @HostListener('window:resize')
   onResize() {
     this.updateArrowVisibility();
   }
-
 
   public scrollLegend(direction: 'left' | 'right'): void {
     const element = this.legendContainerRef.nativeElement;
@@ -78,7 +88,7 @@ export class TreemapChartComponent implements AfterViewInit, OnDestroy {
 
     element.scrollBy({
       left: direction === 'right' ? scrollAmount : -scrollAmount,
-      behavior: 'smooth' 
+      behavior: 'smooth',
     });
   }
 
@@ -104,42 +114,46 @@ export class TreemapChartComponent implements AfterViewInit, OnDestroy {
 
     this.myChart.showLoading();
 
-    this.configService.getConfig(this.data?.apiUrl, {
-      ...filters,
-      useQueryParams: this.data?.useQueryParams || false
-    }).subscribe({
-      next: (res) => {
-        const treeData = this.resolvePath(res, this.data.series);
-        this.originalTreemapData = JSON.parse(JSON.stringify(treeData));
+    this.configService
+      .getConfig(this.data?.apiUrl, {
+        ...filters,
+        useQueryParams: this.data?.useQueryParams || false,
+      })
+      .pipe(takeUntil(this.unSubscribe$))
+      .subscribe({
+        next: (res) => {
+          const treeData = this.resolvePath(res, this.data.series);
+          this.originalTreemapData = JSON.parse(JSON.stringify(treeData));
 
-        const isEmpty = !treeData || (Array.isArray(treeData) && treeData.length === 0);
+          const isEmpty =
+            !treeData || (Array.isArray(treeData) && treeData.length === 0);
 
-        if (isEmpty) {
+          if (isEmpty) {
+            this.hasError = true;
+            this.errorMessage = 'No data found for the selected filters.';
+            this.myChart.clear();
+          } else {
+            this.hasError = false;
+            this.renderChart(treeData);
+          }
+
+          this.myChart.hideLoading();
+        },
+        error: () => {
           this.hasError = true;
-          this.errorMessage = 'No data found for the selected filters.';
-          this.myChart.clear();
-        } else {
-          this.hasError = false;
-          this.renderChart(treeData);
-        }
-
-        this.myChart.hideLoading();
-      },
-      error: () => {
-        this.hasError = true;
-        this.errorMessage = 'No Data available for the chart.';
-        this.myChart?.clear();
-        this.myChart.hideLoading();
-      }
-    });
+          this.errorMessage = 'No Data available for the chart.';
+          this.myChart?.clear();
+          this.myChart.hideLoading();
+        },
+      });
   }
-
 
   private renderChart(treeData: any): void {
     // Add parent label logic
     treeData.forEach((parent: any) => {
-      const maxChild = parent.children?.reduce((a: any, b: any) =>
-        a.value > b.value ? a : b, {}
+      const maxChild = parent.children?.reduce(
+        (a: any, b: any) => (a.value > b.value ? a : b),
+        {}
       );
       if (maxChild) {
         maxChild.upperLabel = parent.name;
@@ -147,29 +161,52 @@ export class TreemapChartComponent implements AfterViewInit, OnDestroy {
     });
 
     const colors = [
-      '#5470c6', '#91cc75', '#fac858', '#ee6666', '#73c0de', '#3ba272', '#fc8452', '#9a60b4', '#2196F3',
-      '#ea7ccc', '#4CAF50', '#FFC107', '#E91E63', '#00BCD4', '#8BC34A', '#FF9800', '#9C27B0', '#009688',
-      '#F44336', '#673AB7', '#CDDC39', '#FF5722', '#607D8B', '#795548', '#03A9F4'
+      '#5470c6',
+      '#91cc75',
+      '#fac858',
+      '#ee6666',
+      '#73c0de',
+      '#3ba272',
+      '#fc8452',
+      '#9a60b4',
+      '#2196F3',
+      '#ea7ccc',
+      '#4CAF50',
+      '#FFC107',
+      '#E91E63',
+      '#00BCD4',
+      '#8BC34A',
+      '#FF9800',
+      '#9C27B0',
+      '#009688',
+      '#F44336',
+      '#673AB7',
+      '#CDDC39',
+      '#FF5722',
+      '#607D8B',
+      '#795548',
+      '#03A9F4',
     ];
 
-
-    treeData.sort((a: { value: number; }, b: { value: number; }) => b.value - a.value);
+    treeData.sort(
+      (a: { value: number }, b: { value: number }) => b.value - a.value
+    );
     // The rest of the function remains the same
     this.legendItems = [];
     treeData.forEach((item: any, index: number) => {
       const color = colors[index % colors.length];
       item.itemStyle = {
-        color: color
+        color: color,
       };
       this.legendItems.push({
         name: item.name,
-        color: color
+        color: color,
       });
     });
 
     const option: echarts.EChartsOption = {
       legend: {
-        show: false
+        show: false,
       },
       tooltip: {
         trigger: 'item',
@@ -200,7 +237,7 @@ export class TreemapChartComponent implements AfterViewInit, OnDestroy {
           ${valueLabel}: ${formattedValue}<br/>
           ${salesLabel}: ${formattedSales}
         `;
-        }
+        },
       },
       series: [
         {
@@ -217,23 +254,24 @@ export class TreemapChartComponent implements AfterViewInit, OnDestroy {
               return `{child|${name}}`;
             },
             rich: {
-              parent: { fontSize: 12, fontWeight: 'bold', padding: [0, 0, 0, 5] },
-              child: { fontSize: 10, padding: [0, 0, 5, 5] }
-            }
+              parent: {
+                fontSize: 12,
+                fontWeight: 'bold',
+                padding: [0, 0, 0, 5],
+              },
+              child: { fontSize: 10, padding: [0, 0, 5, 5] },
+            },
           },
           itemStyle: {
-            borderColor: '#fff'
+            borderColor: '#fff',
           },
           top: 0,
           bottom: 0,
           left: 0,
-          right: 0
-        }
-      ]
+          right: 0,
+        },
+      ],
     };
-
-
-
 
     this.myChart.setOption(option);
     setTimeout(() => this.myChart.hideLoading(), 800);
@@ -264,8 +302,18 @@ export class TreemapChartComponent implements AfterViewInit, OnDestroy {
       this.selectedCustomer = customer;
       this.highlightNode(customer);
 
-      this.globalFilterService.updateFilterSelection('application_id', [segment], false, this.widgetId);
-      this.globalFilterService.updateFilterSelection('customer_name', [customer], false, this.widgetId);
+      this.globalFilterService.updateFilterSelection(
+        'application_id',
+        [segment],
+        false,
+        this.widgetId
+      );
+      this.globalFilterService.updateFilterSelection(
+        'customer_name',
+        [customer],
+        false,
+        this.widgetId
+      );
     });
   }
 
@@ -299,7 +347,6 @@ export class TreemapChartComponent implements AfterViewInit, OnDestroy {
     this.myChart.setOption({ series: [{ type: 'treemap', data: reset }] });
   }
 
-
   private resolvePath(obj: any, path: string): any {
     try {
       return path.split('.').reduce((acc, part) => acc && acc[part], obj);
@@ -309,6 +356,8 @@ export class TreemapChartComponent implements AfterViewInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    this.unSubscribe$.next();
+    this.unSubscribe$.complete();
     this.filterSub?.unsubscribe();
     this.myChart?.dispose();
   }
