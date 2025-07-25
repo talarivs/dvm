@@ -21,6 +21,7 @@ import { ButtonComponent } from '../button/button.component';
 
 @Component({
   selector: 'app-global-filter',
+  standalone: true,
   imports: [
     CommonModule,
     MatFormFieldModule,
@@ -89,7 +90,7 @@ export class GlobalFilterComponent {
 
               const isEmptyValue =
                 currentVal === null ||
-                (Array.isArray(currentVal) && currentVal.length === 0);
+                (Array.isArray(currentVal) && currentVal?.length === 0);
 
               if (
                 !!filter?.isfirstOptionDefault &&
@@ -99,7 +100,7 @@ export class GlobalFilterComponent {
                   (Array.isArray(currentVal) && currentVal?.length === 0)) &&
                 Array.isArray(options) &&
                 options?.length > 0 &&
-                !this.defaultAppliedKeys.has(filter.key)
+                !this.defaultAppliedKeys.has(filter?.key)
               ) {
                 const defaultOption = options[0];
                 control?.setValue(defaultOption, { emitEvent: false });
@@ -123,6 +124,7 @@ export class GlobalFilterComponent {
         });
     });
 
+    //  Handle query param
     const paramKeyToFormKeyMap: { [key: string]: string } = {
       customerSpec: 'customer_spec',
     };
@@ -202,20 +204,27 @@ export class GlobalFilterComponent {
     const dynamicFilters = this.config.content
       .filter((elm: any) => {
         const val = this.filterForm.value[elm.key];
-        return val !== null && !elm.isQueryParam;
+      return val !== null && val !== undefined && !elm.isQueryParam;
       })
       .map((elm: any) => {
         const rawVal = this.filterForm.value[elm.key];
         const values = Array.isArray(rawVal)
-          ? rawVal.filter((v) => v !== null)
+          ? rawVal.filter((v: any) => v !== null)
           : [rawVal];
+
+      // Skip filters with empty values
+      if (!values?.length || values.every((v) => v === null || v === '')) {
+        return null;
+      }
+
         return {
           attributeName: elm.key,
           operator: values.length > 1 ? 'IN' : '=',
           attributeValues: values,
           logicalOperator: 'AND',
         };
-      });
+      })
+    .filter(Boolean); // Remove nulls from the result
 
     // Handle logicalOperator chaining
     if (dynamicFilters.length > 0) {
