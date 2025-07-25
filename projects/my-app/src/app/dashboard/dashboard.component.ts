@@ -6,19 +6,27 @@ import { ChartRendererService } from '../../../../my-shared-lib/src/lib/shared-s
 import { ActivatedRoute } from '@angular/router';
 import { ConfigService } from '../../../../my-shared-lib/src/lib/shared-services/config.service';
 import { GlobalFilterComponent } from '../../../../my-shared-lib/src/lib/global-components/global-filter/global-filter.component';
+import { Subscription } from 'rxjs';
+import { GlobalFilterService } from '../../../../my-shared-lib/src/lib/shared-services/global-filter-service';
 
 @Component({
   selector: 'app-dashboard',
-  imports: [HttpClientModule, WidgetRendererComponent, CommonModule,GlobalFilterComponent ],
+  imports: [
+    HttpClientModule,
+    WidgetRendererComponent,
+    CommonModule,
+    GlobalFilterComponent,
+  ],
   standalone: true,
   templateUrl: './dashboard.component.html',
-  styleUrl: './dashboard.component.scss'
+  styleUrl: './dashboard.component.scss',
 })
 export class DashboardComponent implements OnInit {
   configurations: any = {};
   dashboardType: any;
   @ViewChildren('chartContainer', { read: ViewContainerRef })
   chartContainers!: QueryList<ViewContainerRef>;
+  private subscriptions = new Subscription();
 
   globalDropdownConfig: any;
   selectedYear: number = 2024;
@@ -26,11 +34,11 @@ export class DashboardComponent implements OnInit {
 
   constructor(
     public configService: ConfigService,
-     private route: ActivatedRoute
-  ) { }
+    private route: ActivatedRoute,
+    private globalFilterService: GlobalFilterService
+  ) {}
 
   ngOnInit() {
-
     const data = this.route.snapshot.data;
     if (data['configFile']) {
       this.configFileName = data['configFile'];
@@ -40,7 +48,15 @@ export class DashboardComponent implements OnInit {
   }
 
   loadCharts() {
-    this.configService.getDashboardConfig(this.configFileName).subscribe((response) => this.configurations = response);
+    const configSub = this.configService
+      .getDashboardConfig(this.configFileName)
+      .subscribe((response) => (this.configurations = response));
+    this.subscriptions.add(configSub);
   }
 
+  ngOnDestroy() {
+    this.subscriptions.unsubscribe();
+    this.globalFilterService.clearAllFilters();
+    this.globalFilterService.activeFilter = null;
+  }
 }

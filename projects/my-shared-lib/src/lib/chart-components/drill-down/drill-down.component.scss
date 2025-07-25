@@ -98,7 +98,6 @@
   height:61vh !important;
   overflow-y: scroll;
 }
-
 .table-wrapper {
   position: relative;
 }
@@ -134,4 +133,6 @@
     width: 100%;
 }
 
-
+::ng-deep .highlight-cell {
+  background-color: #dbeeff !important;
+}
