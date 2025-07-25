@@ -116,6 +116,35 @@ export class DrillDownComponent implements AfterViewInit {
     traverse(data);
     this.flattenedRows = result;
   }
+onSort(event: any): void {
+  const sortProp = event.sorts[0].prop;
+  const dir = event.sorts[0].dir; // 'asc' or 'desc'
+  this.sortTree(this.rawData, sortProp, dir);
+  this.flattenTree(this.rawData);
+}
+sortTree(data: any[], prop: string, dir: 'asc' | 'desc'): void {
+  data.sort((a, b) => {
+    const valA = a[prop];
+    const valB = b[prop];
+
+    if (valA == null) return 1;
+    if (valB == null) return -1;
+
+    if (typeof valA === 'string') {
+      return dir === 'asc'
+        ? valA.localeCompare(valB)
+        : valB.localeCompare(valA);
+    }
+
+    return dir === 'asc' ? valA - valB : valB - valA;
+  });
+
+  for (const item of data) {
+    if (item.children) {
+      this.sortTree(item.children, prop, dir);
+    }
+  }
+}
 
   updateVisibleColumns(): void {
     const expandedLevels = new Set<number>();

@@ -165,14 +165,14 @@
               "name": "Engine Model",
               "expandabile": true,
               "showTotal": true,
-              "prop": "engineModel",
+              "prop": "name",
               "width": 85
             },
             {
               "name": "Customer Spec",
               "expandabile": true,
               "showTotal": true,
-              "prop": "customerSpec",
+              "prop": "name",
               "width": 120
             },
             {
