@@ -53,7 +53,6 @@ export class GlobalFilterService {
     } else {
       delete this.filters.requestParams[key];
     }
-
     this.filterSubject.next({
       ...this.filters,
       widgetId: this.widgetId,
@@ -66,6 +65,7 @@ export class GlobalFilterService {
   updateAllFilters(newFilters: any): void {
     this.filters = newFilters;
     this.filterSubject.next(this.filters);
+    this.currentSelectedFilter.next({});
   }
 
   clearAllFilters() {

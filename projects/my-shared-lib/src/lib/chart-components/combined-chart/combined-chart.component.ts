@@ -24,6 +24,9 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
   }
   private _widgetId!: string;
   private filterSub!: Subscription;
+  private selectedBubbleIndex: number | null = null;
+  private selectedDataIndex: number | null = null;
+
   constructor(
     private configService: ConfigService,
     private globalFilterService: GlobalFilterService
@@ -40,6 +43,11 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
   }
 
   private loadAndRenderChart(filters?: any): void {
+    this.filter.queryParams = this.filter.queryParams ? this.filter.queryParams : {
+      "button": [
+        "FilteredView"
+      ]
+    }
     const chartDom = document.getElementById(this.data?.widgetId);
     if (!chartDom) return;
 
@@ -104,6 +112,9 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
             name,
             type: 'line',
             data,
+            itemStyle: {
+              color: cfg.linecolor,
+            },
             lineStyle: {
               color: cfg.linecolor || 'black',
               width: 2,
@@ -123,19 +134,38 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
           };
 
         case 'scatter':
-          const colorGroups = [...new Set(data.map((item: any) => item[cfg.bubbleColor]))];
-          return colorGroups.map((groupName: any) => {
-            const groupData = data.filter((d: any) => d[cfg.bubbleColor] === groupName);
+          const allGroupNames = Object.keys(config.colors); // or use config.expectedGroups if that's preferred
+          const actualGroups = [...new Set(data.map((item: any) => item[cfg.bubbleColor]))];
+
+          return allGroupNames.map((groupName: string) => {
+            const groupData = actualGroups.includes(groupName)
+              ? data.filter((d: any) => d[cfg.bubbleColor] === groupName)
+              : [];
+
             const baseColor = config.colors[groupName] || '#999';
+
             return {
               name: groupName,
               type: 'scatter',
               data: groupData,
               z: 10,
+              selectedMode: 'single',
+              select: {
+                itemStyle: {
+                  "borderWidth": 2,
+                  "borderColor": "black"
+                }
+              },
+              "emphasis": {
+                "itemStyle": {
+                  "borderWidth": 2,
+                  "borderColor": "black"
+                }
+              },
               symbolSize: (point: any) =>
-                this.normalizeBubbleSize(point[2], minSizeValue, maxSizeValue),
+                groupData.length ? this.normalizeBubbleSize(point[2], minSizeValue, maxSizeValue) : 0,
               itemStyle: {
-                opacity: 0.9,
+                opacity: groupData.length ? 0.9 : 0,
                 color: {
                   type: 'radial',
                   x: 0.4,
@@ -160,7 +190,6 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
           return {};
       }
     });
-
     const option = {
       title: {
         text: view || 'Filtered View',
@@ -305,17 +334,53 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
 
     this.myChart.on('click', (params: any) => {
       if (params.seriesType === 'scatter') {
-        if (this.filter.queryParams?.button && this.filter.queryParams?.button[0] == 'ComparisonView') {
+        const { seriesIndex, dataIndex } = params;
+
+        // Unhighlight previously selected bubble
+        if (this.selectedBubbleIndex !== null && this.selectedDataIndex !== null) {
+          this.myChart.dispatchAction({
+            type: 'unselect',
+            seriesIndex: this.selectedBubbleIndex,
+            dataIndex: this.selectedDataIndex,
+          });
+        }
+
+        // Highlight the current clicked bubble
+        this.myChart.dispatchAction({
+          type: 'select',
+          seriesIndex,
+          dataIndex,
+        });
+
+        // Save selection
+        this.selectedBubbleIndex = seriesIndex;
+        this.selectedDataIndex = dataIndex;
+
+        // Filtering logic
+        if (this.filter?.queryParams?.button?.[0] === 'ComparisonView') {
           this.globalFilterService.resetFilterSelection('id');
-          this.globalFilterService.updateFilterSelection('uid_seg_data_link', [params.data.uid_seg_data_link], false, this.widgetId);
-        }
-        else {
+          this.globalFilterService.resetFilterSelection('customer_spec');
+          this.globalFilterService.updateFilterSelection(
+            'uid_seg_data_link',
+            [params.data.uid_seg_data_link],
+            false,
+            this.widgetId
+          );
+        } else {
           this.globalFilterService.resetFilterSelection('uid_seg_data_link');
-          this.globalFilterService.updateFilterSelection('id', [params.data.id], false, this.widgetId);
+          this.globalFilterService.resetFilterSelection('customer_spec');
+          this.globalFilterService.updateFilterSelection(
+            'id',
+            [params.data.id],
+            false,
+            this.widgetId
+          );
         }
+
+        // Optional: if you want to drilldown
+        // this.setDrilldown?.(params.data.name);
       }
     });
-
   }
 
   private lightenColor(hex: string, percent: number) {
