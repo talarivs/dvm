@@ -190,6 +190,7 @@
               "type": "percentage"
             }
           ],
+          "useQueryParams": true,
           "filterKey": [
             "customer_spec",
             "id"
