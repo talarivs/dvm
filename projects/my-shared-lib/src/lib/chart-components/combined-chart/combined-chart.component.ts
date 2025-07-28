@@ -43,11 +43,6 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
   }
 
   private loadAndRenderChart(filters?: any): void {
-    this.filter.queryParams = this.filter.queryParams ? this.filter.queryParams : {
-      "button": [
-        "FilteredView"
-      ]
-    }
     const chartDom = document.getElementById(this.data?.widgetId);
     if (!chartDom) return;
 
@@ -192,8 +187,9 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
     });
     const option = {
       title: {
-        text: view || 'Filtered View',
-        left: 'center',
+        text: view
+          ? view.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase()).trim()
+          : 'Filtered View', left: 'center',
         top: 20,
         textStyle: {
           fontSize: 14,
@@ -325,6 +321,16 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
       ],
     };
 
+    if (this.selectedBubbleIndex !== null && this.selectedDataIndex !== null) {
+      this.myChart.dispatchAction({
+        type: 'unselect',
+        seriesIndex: this.selectedBubbleIndex,
+        dataIndex: this.selectedDataIndex,
+      });
+      this.selectedBubbleIndex = null;
+      this.selectedDataIndex = null;
+    }
+
     this.myChart.setOption(option);
     setTimeout(() => {
       this.myChart.hideLoading();
@@ -355,28 +361,19 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
         // Save selection
         this.selectedBubbleIndex = seriesIndex;
         this.selectedDataIndex = dataIndex;
-
         // Filtering logic
-        if (this.filter?.queryParams?.button?.[0] === 'ComparisonView') {
-          this.globalFilterService.resetFilterSelection('id');
-          this.globalFilterService.resetFilterSelection('customer_spec');
-          this.globalFilterService.updateFilterSelection(
-            'uid_seg_data_link',
-            [params.data.uid_seg_data_link],
-            false,
-            this.widgetId
-          );
-        } else {
-          this.globalFilterService.resetFilterSelection('uid_seg_data_link');
-          this.globalFilterService.resetFilterSelection('customer_spec');
-          this.globalFilterService.updateFilterSelection(
-            'id',
-            [params.data.id],
-            false,
-            this.widgetId
-          );
-        }
-
+        this.globalFilterService.updateFilterSelection(
+          'customer_spec',
+          [params.data.customer_spec],
+          false,
+          this.widgetId
+        );
+        this.globalFilterService.updateFilterSelection(
+          'id',
+          [params.data.id],
+          false,
+          this.widgetId
+        );
         // Optional: if you want to drilldown
         // this.setDrilldown?.(params.data.name);
       }
