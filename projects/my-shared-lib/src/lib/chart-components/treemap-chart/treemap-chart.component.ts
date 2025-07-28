@@ -129,13 +129,17 @@ export class TreemapChartComponent implements AfterViewInit, OnDestroy {
             !treeData || (Array.isArray(treeData) && treeData.length === 0);
 
           if (isEmpty) {
-            this.hasError = true;
-            this.errorMessage = 'No data found for the selected filters.';
-            this.myChart.clear();
-          } else {
-            this.hasError = false;
-            this.renderChart(treeData);
-          }
+  this.hasError = true;
+  this.errorMessage = 'No data found for the selected filters.';
+  this.myChart.clear();
+} else if (this.hasOnlyNonPositiveValues(treeData)) {
+  this.hasError = true;
+  this.errorMessage = 'Data (-ve or zero) is not appropriate for chart.';
+  this.myChart.clear();
+} else {
+  this.hasError = false;
+  this.renderChart(treeData);
+}
 
           this.myChart.hideLoading();
         },
@@ -280,6 +284,25 @@ export class TreemapChartComponent implements AfterViewInit, OnDestroy {
       this.setupChartClickEvent();
     }
   }
+
+  private hasOnlyNonPositiveValues(treeData: any[]): boolean {
+  const allValues: number[] = [];
+
+  const traverse = (nodes: any[]) => {
+    for (const node of nodes) {
+      if (typeof node.value === 'number') {
+        allValues.push(node.value);
+      }
+      if (node.children) {
+        traverse(node.children);
+      }
+    }
+  };
+
+  traverse(treeData);
+  return allValues.length > 0 && allValues.every(val => val <= 0);
+}
+
 
   private setupChartClickEvent(): void {
     this.myChart.off('click');
