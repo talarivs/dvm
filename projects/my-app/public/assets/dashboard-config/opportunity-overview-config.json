@@ -79,7 +79,8 @@
         "options": "data",
         "type": "dropdown",
         "isQueryParam": true,
-        "method": "get"
+        "method": "get",
+        "isfirstOptionDefault": true
       }
     ]
   },

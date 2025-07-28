@@ -13,7 +13,7 @@ import { ConfigService } from '../../shared-services/config.service';
 import { HttpClient } from '@angular/common/http';
 import { GlobalDropdownComponent } from '../global-dropdown/global-dropdown.component';
 import { MatSliderComponent } from '../mat-slider/mat-slider.component';
-import { elementAt, OperatorFunction, startWith } from 'rxjs';
+import { debounceTime, distinctUntilChanged, elementAt, OperatorFunction, startWith } from 'rxjs';
 import { MatIcon } from '@angular/material/icon';
 import { GlobalFilterService } from '../../shared-services/global-filter-service';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -68,7 +68,11 @@ export class GlobalFilterComponent {
         startWith(this.filterForm.value)
       );
     }
-    valueChange$.subscribe((val) => {
+    valueChange$
+    .pipe(
+      debounceTime(200), // avoid back-to-back calls
+      distinctUntilChanged((prev, curr) => JSON.stringify(prev) === JSON.stringify(curr))
+    ).subscribe((val) => {
       const payload = {
         filter: {
           where: this.getWhereCondition(),
