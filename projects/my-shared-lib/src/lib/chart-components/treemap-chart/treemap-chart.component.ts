@@ -333,7 +333,6 @@ export class TreemapChartComponent implements AfterViewInit, OnDestroy {
     this.selectedCustomer = null;
 
     if (!this.originalTreemapData) {
-      console.error('originalTreemapData is undefined');
       return;
     }
 
