@@ -43,7 +43,7 @@ export class DashboardComponent implements OnInit {
     if (data['configFile']) {
       this.configFileName = data['configFile'];
     }
-
+    this.globalFilterService.resetFilterSelection('customer_spec');
     this.loadCharts();
   }
 

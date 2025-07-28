@@ -13,7 +13,7 @@ import { ConfigService } from '../../shared-services/config.service';
 import { HttpClient } from '@angular/common/http';
 import { GlobalDropdownComponent } from '../global-dropdown/global-dropdown.component';
 import { MatSliderComponent } from '../mat-slider/mat-slider.component';
-import { elementAt, OperatorFunction, startWith } from 'rxjs';
+import { debounceTime, distinctUntilChanged, elementAt, OperatorFunction, startWith } from 'rxjs';
 import { MatIcon } from '@angular/material/icon';
 import { GlobalFilterService } from '../../shared-services/global-filter-service';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -68,73 +68,86 @@ export class GlobalFilterComponent {
         startWith(this.filterForm.value)
       );
     }
-    valueChange$.subscribe((val) => {
-      const payload = {
-        filter: {
-          where: this.getWhereCondition(),
-          join: {},
-          orderBy: {},
-        },
-      };
+    valueChange$
+      .pipe(
+        debounceTime(200), // avoid back-to-back calls
+        distinctUntilChanged((prev, curr) => JSON.stringify(prev) === JSON.stringify(curr))
+      ).subscribe((val) => {
+        const payload = {
+          filter: {
+            where: this.getWhereCondition(),
+            join: {},
+            orderBy: {},
+          },
+        };
 
-      this.configService
-        .getDropdownOptions(apiUrl, payload)
-        .subscribe((res) => {
-          this.filters = this.filters.map((filter: any) => {
-            if (res.hasOwnProperty(filter.key)) {
-              const options = res[filter.key];
+        this.configService
+          .getDropdownOptions(apiUrl, payload)
+          .subscribe((res) => {
+            this.filters = this.filters.map((filter: any) => {
+              if (res.hasOwnProperty(filter.key)) {
+                const options = res[filter.key];
 
-              const control = this.filterForm.get(filter.key);
-              const hasQueryParam = !!queryParams?.[filter.key];
-              const currentVal = control?.value;
+                const control = this.filterForm.get(filter.key);
+                const hasQueryParam = !!queryParams?.[filter.key];
+                const currentVal = control?.value;
 
-              const isEmptyValue =
-                currentVal === null ||
-                (Array.isArray(currentVal) && currentVal?.length === 0);
+                const isEmptyValue =
+                  currentVal === null ||
+                  (Array.isArray(currentVal) && currentVal?.length === 0);
 
-              if (
-                !!filter?.isfirstOptionDefault &&
-                !hasQueryParam &&
-                isEmptyValue &&
-                (!currentVal ||
-                  (Array.isArray(currentVal) && currentVal?.length === 0)) &&
-                Array.isArray(options) &&
-                options?.length > 0 &&
-                !this.defaultAppliedKeys.has(filter?.key)
-              ) {
-                const defaultOption = options[0];
-                control?.setValue(defaultOption, { emitEvent: false });
-                this.defaultAppliedKeys.add(filter?.key);
-              } else if (
-                Array.isArray(options) &&
-                options?.length === 1 &&
-                !hasQueryParam &&
-                isEmptyValue &&
-                !this.defaultAppliedKeys.has(filter.key)
-              ) {
-                const defaultValue = filter?.isMultiSelect
-                  ? [options[0]]
-                  : options[0];
-                control?.setValue(defaultValue, { emitEvent: false });
-                this.defaultAppliedKeys.add(filter.key);
+                if (
+                  !!filter?.isfirstOptionDefault &&
+                  !hasQueryParam &&
+                  isEmptyValue &&
+                  (!currentVal ||
+                    (Array.isArray(currentVal) && currentVal?.length === 0)) &&
+                  Array.isArray(options) &&
+                  options?.length > 0 &&
+                  !this.defaultAppliedKeys.has(filter?.key)
+                ) {
+                  const defaultOption = options[0];
+                  control?.setValue(defaultOption, { emitEvent: false });
+                  this.defaultAppliedKeys.add(filter?.key);
+                  this.globalFilterService.updateFilterSelection(
+                    filter?.key,
+                    defaultOption,
+                    filter?.isQueryParam || false
+                  );
+
+                }
+
+
+                else if (
+                  Array.isArray(options) &&
+                  options?.length === 1 &&
+                  !hasQueryParam &&
+                  isEmptyValue &&
+                  !this.defaultAppliedKeys.has(filter.key)
+                ) {
+                  const defaultValue = filter?.isMultiSelect
+                    ? [options[0]]
+                    : options[0];
+                  control?.setValue(defaultValue, { emitEvent: false });
+                  this.defaultAppliedKeys.add(filter.key);
+                }
+
+                return {
+                  ...filter,
+                  optionsList: res[filter.key],
+                };
               }
-
-              return {
-                ...filter,
-                optionsList: res[filter.key],
-              };
-            }
-            return filter;
-          });
-          if (!!res) {
-            Object.entries(res)?.map(([key, value]) => {
-              if (this.globalFilterService.activeFilter !== key) {
-                this.options[key] = value;
-              }
+              return filter;
             });
-          }
-        });
-    });
+            if (!!res) {
+              Object.entries(res)?.map(([key, value]) => {
+                if (this.globalFilterService.activeFilter !== key) {
+                  this.options[key] = value;
+                }
+              });
+            }
+          });
+      });
 
     //  Handle query param
     const paramKeyToFormKeyMap: { [key: string]: string } = {
@@ -153,10 +166,10 @@ export class GlobalFilterComponent {
         const valueArray = Array.isArray(rawValue)
           ? rawValue
           : typeof rawValue === 'string' && rawValue.includes(',')
-          ? rawValue.split(',').map(decodeURIComponent)
-          : isMultiSelect
-          ? [rawValue]
-          : rawValue;
+            ? rawValue.split(',').map(decodeURIComponent)
+            : isMultiSelect
+              ? [rawValue]
+              : rawValue;
 
         const patchValue = valueArray;
 
@@ -171,7 +184,7 @@ export class GlobalFilterComponent {
           formKey,
           patchValue,
           this.filters?.find((elm: any) => elm.key === formKey)?.isQueryParam ||
-            false
+          false
         );
       }
     });
@@ -216,7 +229,7 @@ export class GlobalFilterComponent {
     const dynamicFilters = this.config?.content
       .filter((elm: any) => {
         const val = this.filterForm.value[elm.key];
-      return val !== null && val !== undefined && !elm?.isQueryParam;
+        return val !== null && val !== undefined && !elm?.isQueryParam;
       })
       .map((elm: any) => {
         const rawVal = this.filterForm.value[elm.key];
@@ -224,10 +237,10 @@ export class GlobalFilterComponent {
           ? rawVal.filter((v: any) => v !== null)
           : [rawVal];
 
-      // Skip filters with empty values
-      if (!values?.length || values.every((v) => v === null || v === '')) {
-        return null;
-      }
+        // Skip filters with empty values
+        if (!values?.length || values.every((v) => v === null || v === '')) {
+          return null;
+        }
 
         return {
           attributeName: elm?.key,
@@ -236,7 +249,7 @@ export class GlobalFilterComponent {
           logicalOperator: 'AND',
         };
       })
-    .filter(Boolean); // Remove nulls from the result
+      .filter(Boolean); // Remove nulls from the result
 
     // Handle logicalOperator chaining
     if (dynamicFilters.length > 0) {

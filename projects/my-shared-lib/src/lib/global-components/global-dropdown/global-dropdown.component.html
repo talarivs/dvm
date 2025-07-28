@@ -11,8 +11,10 @@
       </ng-template>
 
       <ng-template ng-option-tmp let-item="item" let-index="index">
-        <input id="item-{{ index }}" type="checkbox" [checked]="isItemSelected(item)" />
-        {{ item }}
+        <div [title]="item">
+          <input id="item-{{ index }}" type="checkbox" [checked]="isItemSelected(item)" />
+          {{ item }}
+        </div>
       </ng-template>
 
       <!-- <ng-template ng-multi-label-tmp let-items="items">
