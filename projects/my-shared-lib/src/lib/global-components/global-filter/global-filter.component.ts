@@ -61,6 +61,40 @@ export class GlobalFilterComponent {
       this.filterForm.addControl(item?.key, new FormControl(null));
     });
 
+  //  Pre-fetch all static filters and apply defaults
+  this.filters.forEach((filter, index) => {
+    if (
+      filter.options === 'data' &&
+      filter.apiUrl?.startsWith('assets/')
+    ) {
+      this.http.get(filter.apiUrl).subscribe((staticRes: any) => {
+        const options = staticRes?.data || [];
+        this.filters[index].optionsList = options;
+        this.options[filter.key] = options;
+
+        const control = this.filterForm.get(filter.key);
+        const hasQueryParam = !!queryParams?.[filter.key];
+        const currentVal = control?.value;
+        const isEmptyValue =
+          currentVal === null || (Array.isArray(currentVal) && currentVal.length === 0);
+
+        const shouldApplyDefault =
+          !hasQueryParam &&
+          isEmptyValue &&
+          options.length > 0 &&
+          !this.defaultAppliedKeys.has(filter.key) &&
+          filter?.isfirstOptionDefault;
+
+        if (shouldApplyDefault) {
+          const defaultValue = filter.isMultiSelect ? [options[0]] : options[0];
+          control?.setValue(defaultValue, { emitEvent: false });
+          this.defaultAppliedKeys.add(filter.key);
+        }
+      });
+    }
+  });
+
+  // Listen to valueChanges AFTER local dropdowns are pre-loaded
     let valueChange$ = this.filterForm.valueChanges;
     console.log(Object.keys(queryParams)?.length);
     if (!Object.keys(queryParams)?.length) {
@@ -106,19 +140,10 @@ export class GlobalFilterComponent {
                   options?.length > 0 &&
                   !this.defaultAppliedKeys.has(filter?.key)
                 ) {
-                  const defaultOption = options[0];
+                  const defaultOption = filter.isMultiSelect ? [options[0]] : options[0];
                   control?.setValue(defaultOption, { emitEvent: false });
                   this.defaultAppliedKeys.add(filter?.key);
-                  this.globalFilterService.updateFilterSelection(
-                    filter?.key,
-                    defaultOption,
-                    filter?.isQueryParam || false
-                  );
-
-                }
-
-
-                else if (
+            } else if (
                   Array.isArray(options) &&
                   options?.length === 1 &&
                   !hasQueryParam &&
@@ -134,7 +159,7 @@ export class GlobalFilterComponent {
 
                 return {
                   ...filter,
-                  optionsList: res[filter.key],
+                  optionsList: options,
                 };
               }
               return filter;
