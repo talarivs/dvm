@@ -1,0 +1,6 @@
+{
+  "label": "Select Region",
+  "options": ["Asia", "Europe", "US"],
+  "default": "Asia",
+  "type": "radio-selection"
+}

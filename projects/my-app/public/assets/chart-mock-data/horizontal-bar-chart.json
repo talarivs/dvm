@@ -1,0 +1,18 @@
+{
+  "chartDataByDepartment": {
+    "General": {
+      "apiUrl": "assets/data/horizontal-bar-chart-config.json",
+      "xAxis": "data.value",                 
+      "yAxis": {
+        "type": "category",
+        "dataKey": "data.category"         
+      },
+      "series": [
+        {
+          "type": "bar",
+          "dataKey": "data.value"
+        }
+      ]
+    }
+  }
+}

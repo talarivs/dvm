@@ -1,0 +1,20 @@
+{
+  "modes": [
+    {
+      "type": "year",
+      "label": "Year",
+      "controlType": "dropdown",
+      "options": [2023, 2024, 2025],
+      "default": 2023
+    },
+    {
+      "type": "region",
+      "label": "Region",
+      "controlType": "radio",
+      "options": ["Asia", "Europe", "US"],
+      "default": "Asia"
+    }
+  ]
+}
+
+

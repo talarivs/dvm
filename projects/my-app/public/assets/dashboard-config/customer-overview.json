@@ -1,0 +1,205 @@
+{
+  "dashboard-name": "Customer Overview",
+  "filters": {
+    "apiUrl": "https://dev-off-highway.alpha.simadvisory.com/off_highway/dashboard/drop-down/overview",
+    "content": [
+      {
+        "name": "Region",
+        "key": "region",
+        "options": "region",
+        "type": "dropdown",
+        "isMultiSelect": true
+      },
+      {
+        "name": "DBU/EBU Direct",
+        "key": "dbu_ebu_direct",
+        "options": "dbu_ebu_direct",
+        "type": "dropdown",
+        "isMultiSelect": true
+      },
+      {
+        "name": "Engine-Model",
+        "key": "engine_model_1",
+        "options": "engine_model_1",
+        "type": "dropdown",
+        "isMultiSelect": true
+      },
+      {
+        "name": "Certification",
+        "key": "cert_ps",
+        "options": "cert_ps",
+        "type": "dropdown",
+        "isMultiSelect": true
+      },
+      {
+        "name": "Segment",
+        "key": "application_id",
+        "options": "application_id",
+        "type": "dropdown",
+        "isMultiSelect": true
+      },
+      {
+        "name": "Sub-Segment",
+        "key": "sub_segment",
+        "options": "sub_segment",
+        "type": "dropdown",
+        "isMultiSelect": true
+      },
+      {
+        "name": "Customer Type",
+        "key": "dropdown_customer_category_filter",
+        "options": "dropdown_customer_category_filter",
+        "type": "dropdown",
+        "isMultiSelect": true
+      },
+      {
+        "name": "Customer Name",
+        "key": "customer_name",
+        "options": "customer_name",
+        "type": "dropdown",
+        "isMultiSelect": true
+      },
+      {
+        "name": "Customer Spec",
+        "key": "customer_spec",
+        "options": "customer_spec",
+        "type": "dropdown",
+        "isMultiSelect": false
+      },
+      {
+        "name": "AEX",
+        "key": "aex_24_23",
+        "options": "aex_24_23",
+        "type": "dropdown",
+        "isMultiSelect": true
+      },
+      {
+        "key": "ComparisonView",
+        "label": "Comparison View",
+        "type": "button",
+        "isQueryParam": true
+      },
+      {
+        "key": "FilteredView",
+        "label": "Filtered View",
+        "type": "button",
+        "isQueryParam": true
+      }
+    ]
+  },
+  "pageContent": [
+    {
+      "id": "row1",
+      "title": "",
+      "columns": [
+        {
+          "widgetId": "widget1-1",
+          "type": "combined-chart",
+          "title": "Opprtunity by Segment and Customer",
+          "class": "col-12 col-md-10 col-sm-12 col-lg-6",
+          "apiUrl": "https://dev-off-highway.alpha.simadvisory.com/api/v1/price-performance/data",
+          "xAxisLabel": "HP",
+          "yAxisLabel": "ESP(in Ks)",
+          "chartConfig": [
+            {
+              "type": "line",
+              "linecolor": "#424242",
+              "bgcolor": "rgba(66, 66, 66, 0.1)",
+              "name": "NA Proposed Baseline Curve"
+            },
+            {
+              "type": "line",
+              "linecolor": "#00578A",
+              "bgcolor": "rgba(0, 87, 138, 0.1)",
+              "name": "NA DN Baseline"
+            },
+            {
+              "type": "line",
+              "linecolor": "#DA281C",
+              "bgcolor": "rgba(218, 40, 28, 0.1)",
+              "name": "Special Baseline"
+            },
+            {
+              "type": "line",
+              "linecolor": "#738B1F",
+              "bgcolor": "rgba(115, 139, 31, 0.1)",
+              "name": "Strategic Baseline"
+            },
+            {
+              "type": "scatter",
+              "tooltip": "custom",
+              "bubbleColor": "dropdown_customer_category_filter",
+              "name": "Customer Type",
+              "colors": {
+                "Default": "#424242",
+                "Special": "#00578A",
+                "Large": "#DA281C",
+                "EBU Direct": "#738B1F"
+              }
+            }
+          ],
+          "useQueryParams": true,
+          "filterKey": [
+            "id",
+            "uid_seg_data_link"
+          ],
+          "filterListner": [
+            "widget1-2"
+          ]
+        },
+        {
+          "widgetId": "widget1-2",
+          "type": "drill-down",
+          "title": "Opprtunity by Segment and Customer",
+          "class": "col-12 col-md-10 col-sm-12 col-lg-6",
+          "apiUrl": "https://dev-off-highway.alpha.simadvisory.com/off_highway/dashboard/impactCustomer",
+          "headers": [
+            {
+              "name": "Customer Name",
+              "expandabile": true,
+              "showTotal": false,
+              "prop": "name",
+              "width": 220
+            },
+            {
+              "name": "Engine Model",
+              "expandabile": true,
+              "showTotal": true,
+              "prop": "name",
+              "width": 85
+            },
+            {
+              "name": "Customer Spec",
+              "expandabile": true,
+              "showTotal": true,
+              "prop": "name",
+              "width": 120
+            },
+            {
+              "name": "Total Impact",
+              "expandabile": false,
+              "prop": "totalImpact",
+              "width": 85,
+              "type": "number"
+            },
+            {
+              "name": "Price Change",
+              "expandabile": false,
+              "prop": "priceChange",
+              "width": 85,
+              "type": "percentage"
+            }
+          ],
+          "useQueryParams": true,
+          "filterKey": [
+            "customer_spec",
+            "id"
+          ],
+          "filterListner": [
+            "widget1-1"
+          ]
+        }
+      ]
+    }
+  ]
+}
