@@ -140,7 +140,7 @@ export class GlobalFilterComponent {
                   options?.length > 0 &&
                   !this.defaultAppliedKeys.has(filter?.key)
                 ) {
-                  const defaultOption = filter.isMultiSelect ? [options[0]] : options[0];
+                  const defaultOption = filter?.isMultiSelect ? [options[0]] : options[0];
                   control?.setValue(defaultOption, { emitEvent: false });
                   this.defaultAppliedKeys.add(filter?.key);
             } 
