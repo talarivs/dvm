@@ -70,7 +70,8 @@
         "name": "Customer Spec",
         "key": "customer_spec",
         "options": "customer_spec",
-        "type": "dropdown"
+        "type": "dropdown",
+        "isMultiSelect": false
       },
       {
         "apiUrl": "assets/dropdown-filtering-configs/pricing-strategy-config.json",
