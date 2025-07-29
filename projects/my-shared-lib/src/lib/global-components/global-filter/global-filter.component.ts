@@ -64,16 +64,16 @@ export class GlobalFilterComponent {
   //  Pre-fetch all static filters and apply defaults
   this.filters.forEach((filter, index) => {
     if (
-      filter.options === 'data' &&
-      filter.apiUrl?.startsWith('assets/')
+      filter?.options === 'data' &&
+      filter?.apiUrl?.startsWith('assets/')
     ) {
-      this.http.get(filter.apiUrl).subscribe((staticRes: any) => {
+      this.http.get(filter?.apiUrl).subscribe((staticRes: any) => {
         const options = staticRes?.data || [];
         this.filters[index].optionsList = options;
-        this.options[filter.key] = options;
+        this.options[filter?.key] = options;
 
-        const control = this.filterForm.get(filter.key);
-        const hasQueryParam = !!queryParams?.[filter.key];
+        const control = this.filterForm.get(filter?.key);
+        const hasQueryParam = !!queryParams?.[filter?.key];
         const currentVal = control?.value;
         const isEmptyValue =
           currentVal === null || (Array.isArray(currentVal) && currentVal.length === 0);
@@ -88,7 +88,7 @@ export class GlobalFilterComponent {
         if (shouldApplyDefault) {
           const defaultValue = filter.isMultiSelect ? [options[0]] : options[0];
           control?.setValue(defaultValue, { emitEvent: false });
-          this.defaultAppliedKeys.add(filter.key);
+          this.defaultAppliedKeys.add(filter?.key);
         }
       });
     }
@@ -154,7 +154,7 @@ export class GlobalFilterComponent {
                     ? [options[0]]
                     : options[0];
                   control?.setValue(defaultValue, { emitEvent: false });
-                  this.defaultAppliedKeys.add(filter.key);
+                  this.defaultAppliedKeys.add(filter?.key);
                 }
 
                 return {
