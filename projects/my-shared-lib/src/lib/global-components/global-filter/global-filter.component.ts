@@ -143,19 +143,20 @@ export class GlobalFilterComponent {
                   const defaultOption = filter.isMultiSelect ? [options[0]] : options[0];
                   control?.setValue(defaultOption, { emitEvent: false });
                   this.defaultAppliedKeys.add(filter?.key);
-            } else if (
-                  Array.isArray(options) &&
-                  options?.length === 1 &&
-                  !hasQueryParam &&
-                  isEmptyValue &&
-                  !this.defaultAppliedKeys.has(filter.key)
-                ) {
-                  const defaultValue = filter?.isMultiSelect
-                    ? [options[0]]
-                    : options[0];
-                  control?.setValue(defaultValue, { emitEvent: false });
-                  this.defaultAppliedKeys.add(filter?.key);
-                }
+            } 
+            // else if (
+            //       Array.isArray(options) &&
+            //       options?.length === 1 &&
+            //       !hasQueryParam &&
+            //       isEmptyValue &&
+            //       !this.defaultAppliedKeys.has(filter.key)
+            //     ) {
+            //       const defaultValue = filter?.isMultiSelect
+            //         ? [options[0]]
+            //         : options[0];
+            //       control?.setValue(defaultValue, { emitEvent: false });
+            //       this.defaultAppliedKeys.add(filter?.key);
+            //     }
 
                 return {
                   ...filter,
