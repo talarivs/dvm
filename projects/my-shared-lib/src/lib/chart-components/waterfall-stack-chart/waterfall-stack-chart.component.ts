@@ -21,7 +21,7 @@ export class WaterfallStackChartComponent {
   constructor(
     private configService: ConfigService,
     private globalFilterService: GlobalFilterService
-  ) {}
+  ) { }
 
   ngAfterViewInit(): void {
     this.globalFilterService.filter$
@@ -44,16 +44,16 @@ export class WaterfallStackChartComponent {
 
     this.myChart.showLoading();
     this.configService.getConfig(this.data.apiUrl, filters)
-    .pipe(takeUntil(this.unSubscribe$))
-    .subscribe({
-      next: (res) => {
-        this.renderChart(res);
-        this.addResizeListener();
-      },
-      error: () => {
-        this.myChart.showLoading();
-      },
-    });
+      .pipe(takeUntil(this.unSubscribe$))
+      .subscribe({
+        next: (res) => {
+          this.renderChart(res);
+          this.addResizeListener();
+        },
+        error: () => {
+          this.myChart.showLoading();
+        },
+      });
   }
 
   private renderChart(chartData?: { category: string[]; series: any[] }): void {
@@ -133,14 +133,16 @@ export class WaterfallStackChartComponent {
         }
       }
     }
+
+    const dbuTotal = apiResponse.base.dbu_prices.dbu_proposed_price <= apiResponse.base.dbu_prices.dbu_current_price ? apiResponse.base.dbu_prices.dbu_current_price : apiResponse.base.dbu_prices.dbu_proposed_price;
+    const finalTotal = apiResponse.base.final_prices.proposed_price<= apiResponse.base.final_prices.current_price ? apiResponse.base.final_prices.current_price : apiResponse.base.final_prices.proposed_price;
     const option = {
       tooltip: {
         trigger: 'item',
         formatter: (params: any) => {
           const diff = params.data[2] - params.data[1];
-          return `${params.data[0]}<br/>Value: ${
-            diff === 0 ? 0 : diff.toLocaleString()
-          }`;
+          return `${params.data[0]}<br/>Value: ${diff === 0 ? 0 : diff.toLocaleString()
+            }`;
         },
         backgroundColor: '#fafcfe',
       },
@@ -208,56 +210,6 @@ export class WaterfallStackChartComponent {
               style,
             });
 
-            // Add proposed price label on top
-            if (
-              referenceType === 1 &&
-              (barName === 'DBU Cost' || barName === 'Final Prices')
-            ) {
-              const proposedPrice =
-                barName === 'DBU Cost'
-                  ? apiResponse.base.dbu_prices.dbu_proposed_price
-                  : apiResponse.base.final_prices.proposed_price;
-
-              shapes.push({
-                type: 'text',
-                style: {
-                  text: proposedPrice.toFixed(),
-                  x: endCoord[0],
-                  y: endCoord[1] - 10,
-                  textAlign: 'center',
-                  textVerticalAlign: 'bottom',
-                  fontSize: 12,
-                  fontWeight: 'bold',
-                  fill: '#000',
-                },
-              });
-            }
-
-            // Add current price label inside the base bar (only for the reference base part)
-            if (
-              referenceType === 0 &&
-              (barName === 'DBU Cost' || barName === 'Final Prices')
-            ) {
-              const currentPrice =
-                barName === 'DBU Cost'
-                  ? apiResponse.base.dbu_prices.dbu_current_price
-                  : apiResponse.base.final_prices.current_price;
-
-              shapes.push({
-                type: 'text',
-                style: {
-                  text: currentPrice.toFixed(),
-                  x: endCoord[0],
-                  y: (endCoord[1] + startCoord[1]) / 2,
-                  textAlign: 'center',
-                  textVerticalAlign: 'middle',
-                  fontSize: 12,
-                  fontWeight: 'bold',
-                  fill: '#000',
-                },
-              });
-            }
-
             return {
               type: 'group',
               children: shapes,
@@ -314,7 +266,7 @@ export class WaterfallStackChartComponent {
           data: [
             [
               'DBU Cost',
-              apiResponse.base.dbu_prices.dbu_proposed_price,
+              dbuTotal,
               Number(apiResponse.base.dbu_prices.dbu_proposed_price).toLocaleString('en-US', {
                 minimumFractionDigits: 0,
                 maximumFractionDigits: 0,
@@ -322,7 +274,7 @@ export class WaterfallStackChartComponent {
             ],
             [
               'Final Prices',
-              apiResponse.base.final_prices.proposed_price,
+              finalTotal,
               Number(apiResponse.base.final_prices.proposed_price).toLocaleString('en-US', {
                 minimumFractionDigits: 0,
                 maximumFractionDigits: 0,
