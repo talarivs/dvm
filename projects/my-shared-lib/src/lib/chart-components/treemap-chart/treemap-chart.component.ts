@@ -135,7 +135,7 @@ export class TreemapChartComponent implements AfterViewInit, OnDestroy {
 } else if (this.hasOnlyNonPositiveValues(treeData)) {
   this.hasError = true;
   this.errorMessage = 'Data (-ve or zero) is not appropriate for chart.';
-  this.myChart.clear();
+  // this.myChart.clear();
 } else {
   this.hasError = false;
   this.renderChart(treeData);
