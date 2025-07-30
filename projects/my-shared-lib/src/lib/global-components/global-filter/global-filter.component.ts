@@ -13,7 +13,13 @@ import { ConfigService } from '../../shared-services/config.service';
 import { HttpClient } from '@angular/common/http';
 import { GlobalDropdownComponent } from '../global-dropdown/global-dropdown.component';
 import { MatSliderComponent } from '../mat-slider/mat-slider.component';
-import { debounceTime, distinctUntilChanged, elementAt, OperatorFunction, startWith } from 'rxjs';
+import {
+  debounceTime,
+  distinctUntilChanged,
+  elementAt,
+  OperatorFunction,
+  startWith,
+} from 'rxjs';
 import { MatIcon } from '@angular/material/icon';
 import { GlobalFilterService } from '../../shared-services/global-filter-service';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -61,52 +67,58 @@ export class GlobalFilterComponent {
       this.filterForm.addControl(item?.key, new FormControl(null));
     });
 
-  //  Pre-fetch all static filters and apply defaults
-  this.filters.forEach((filter, index) => {
-    if (
-      filter?.options === 'data' &&
-      filter?.apiUrl?.startsWith('assets/')
-    ) {
-      this.http.get(filter?.apiUrl).subscribe((staticRes: any) => {
-        const options = staticRes?.data || [];
-        this.filters[index].optionsList = options;
-        this.options[filter?.key] = options;
+    //  Pre-fetch all static filters and apply defaults
+    this.filters.forEach((filter, index) => {
+      if (filter?.options === 'data' && filter?.apiUrl?.startsWith('assets/')) {
+        this.http.get(filter?.apiUrl).subscribe((staticRes: any) => {
+          const options = staticRes?.data || [];
+          this.filters[index].optionsList = options;
+          this.options[filter?.key] = options;
 
-        const control = this.filterForm.get(filter?.key);
-        const hasQueryParam = !!queryParams?.[filter?.key];
-        const currentVal = control?.value;
-        const isEmptyValue =
-          currentVal === null || (Array.isArray(currentVal) && currentVal.length === 0);
+          const control = this.filterForm.get(filter?.key);
+          const hasQueryParam = !!queryParams?.[filter?.key];
+          const currentVal = control?.value;
+          const isEmptyValue =
+            currentVal === null ||
+            (Array.isArray(currentVal) && currentVal.length === 0);
 
-        const shouldApplyDefault =
-          !hasQueryParam &&
-          isEmptyValue &&
-          options.length > 0 &&
-          !this.defaultAppliedKeys.has(filter.key) &&
-          filter?.isfirstOptionDefault;
+          const shouldApplyDefault =
+            !hasQueryParam &&
+            isEmptyValue &&
+            options.length > 0 &&
+            !this.defaultAppliedKeys.has(filter.key) &&
+            filter?.isfirstOptionDefault;
 
-        if (shouldApplyDefault) {
-          const defaultValue = filter.isMultiSelect ? [options[0]] : options[0];
-          control?.setValue(defaultValue, { emitEvent: false });
-          this.defaultAppliedKeys.add(filter?.key);
-        }
-      });
-    }
-  });
+          if (shouldApplyDefault) {
+            const defaultValue = filter.isMultiSelect
+              ? [options[0]]
+              : options[0];
+            control?.setValue(defaultValue, { emitEvent: false });
+            this.defaultAppliedKeys.add(filter?.key);
+          }
+        });
+      }
+    });
 
-  // Listen to valueChanges AFTER local dropdowns are pre-loaded
-    let valueChange$ = this.filterForm.valueChanges;
+    // Listen to valueChanges AFTER local dropdowns are pre-loaded
+    let valueChange$ = this.filterForm.valueChanges.pipe(
+      debounceTime(200), // avoid back-to-back calls
+      distinctUntilChanged(
+        (prev, curr) => JSON.stringify(prev) === JSON.stringify(curr)
+      )
+    );
     console.log(Object.keys(queryParams)?.length);
     if (!Object.keys(queryParams)?.length) {
       valueChange$ = this.filterForm.valueChanges.pipe(
-        startWith(this.filterForm.value)
+        startWith(this.filterForm.value),
+        debounceTime(200), // avoid back-to-back calls
+        distinctUntilChanged(
+          (prev, curr) => JSON.stringify(prev) === JSON.stringify(curr)
+        )
       );
     }
     valueChange$
-      .pipe(
-        debounceTime(200), // avoid back-to-back calls
-        distinctUntilChanged((prev, curr) => JSON.stringify(prev) === JSON.stringify(curr))
-      ).subscribe((val) => {
+      .subscribe((val) => {
         const payload = {
           filter: {
             where: this.getWhereCondition(),
@@ -140,23 +152,25 @@ export class GlobalFilterComponent {
                   options?.length > 0 &&
                   !this.defaultAppliedKeys.has(filter?.key)
                 ) {
-                  const defaultOption = filter?.isMultiSelect ? [options[0]] : options[0];
+                  const defaultOption = filter?.isMultiSelect
+                    ? [options[0]]
+                    : options[0];
                   control?.setValue(defaultOption, { emitEvent: false });
                   this.defaultAppliedKeys.add(filter?.key);
-            } 
-            // else if (
-            //       Array.isArray(options) &&
-            //       options?.length === 1 &&
-            //       !hasQueryParam &&
-            //       isEmptyValue &&
-            //       !this.defaultAppliedKeys.has(filter.key)
-            //     ) {
-            //       const defaultValue = filter?.isMultiSelect
-            //         ? [options[0]]
-            //         : options[0];
-            //       control?.setValue(defaultValue, { emitEvent: false });
-            //       this.defaultAppliedKeys.add(filter?.key);
-            //     }
+                }
+                // else if (
+                //       Array.isArray(options) &&
+                //       options?.length === 1 &&
+                //       !hasQueryParam &&
+                //       isEmptyValue &&
+                //       !this.defaultAppliedKeys.has(filter.key)
+                //     ) {
+                //       const defaultValue = filter?.isMultiSelect
+                //         ? [options[0]]
+                //         : options[0];
+                //       control?.setValue(defaultValue, { emitEvent: false });
+                //       this.defaultAppliedKeys.add(filter?.key);
+                //     }
 
                 return {
                   ...filter,
@@ -180,40 +194,46 @@ export class GlobalFilterComponent {
       customerSpec: 'customer_spec',
     };
 
-    Object.keys(queryParams).forEach((paramKey) => {
-      const formKey = paramKeyToFormKeyMap[paramKey];
-      const rawValue = queryParams[paramKey];
+    if (!!Object.keys(queryParams)?.length) {
+      Object.keys(queryParams).forEach((paramKey) => {
+        const formKey = paramKeyToFormKeyMap[paramKey];
+        const rawValue = queryParams[paramKey];
 
-      if (formKey && this.filterForm.contains(formKey)) {
-        const isMultiSelect = this.config.content.find(
-          (f: any) => f.key === formKey
-        )?.isMultiSelect;
+        if (formKey && this.filterForm.contains(formKey)) {
+          const isMultiSelect = this.config.content.find(
+            (f: any) => f.key === formKey
+          )?.isMultiSelect;
 
-        const valueArray = Array.isArray(rawValue)
-          ? rawValue
-          : typeof rawValue === 'string' && rawValue.includes(',')
+          const valueArray = Array.isArray(rawValue)
+            ? rawValue
+            : typeof rawValue === 'string' && rawValue.includes(',')
             ? rawValue.split(',').map(decodeURIComponent)
             : isMultiSelect
-              ? [rawValue]
-              : rawValue;
+            ? [rawValue]
+            : rawValue;
 
-        const patchValue = valueArray;
+          const patchValue = valueArray;
 
-        this.filterForm.patchValue(
-          {
-            [formKey]: patchValue,
-          },
-          { emitEvent: true }
-        );
-        // this.globalFilterService.activeFilter = formKey;
-        this.globalFilterService.updateFilterSelection(
-          formKey,
-          patchValue,
-          this.filters?.find((elm: any) => elm.key === formKey)?.isQueryParam ||
-          false
-        );
-      }
-    });
+          this.filterForm.patchValue(
+            {
+              [formKey]: patchValue,
+            },
+            { emitEvent: true }
+          );
+          // this.globalFilterService.activeFilter = formKey;
+          this.globalFilterService.updateFilterSelection(
+            formKey,
+            patchValue,
+            this.filters?.find((elm: any) => elm.key === formKey)?.isQueryParam ||
+              false
+          );
+        }
+      });
+    } else {
+      setTimeout(() => {
+        this.globalFilterService.initialTrigger();
+      }, 200);
+    }
   }
 
   private getWhereCondition(): any[] {
@@ -298,6 +318,7 @@ export class GlobalFilterComponent {
     const defaultFilters = {
       queryParams: {},
       requestParams: {},
+      widgetId: null
     };
 
     // Notify subscribers (like charts and stat cards) of the reset
