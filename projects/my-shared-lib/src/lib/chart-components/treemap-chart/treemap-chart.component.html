@@ -37,12 +37,14 @@
   </div>
 
   <div class="card-body">
-    <ng-container *ngIf="!hasError; else errorBlock">
-      <div [id]="data.widgetId" style="height: 452px;"></div>
-    </ng-container>
+    <div [class.hidden]="hasError" >
+  <div [id]="data.widgetId" style="height: 452px;"></div>
+</div>
 
-    <ng-template #errorBlock>
-      <app-data-error [message]="errorMessage" />
-    </ng-template>
   </div>
+  
+<ng-template [ngIf]="hasError">
+  <app-data-error [message]="errorMessage" />
+</ng-template>
+
 </div>
