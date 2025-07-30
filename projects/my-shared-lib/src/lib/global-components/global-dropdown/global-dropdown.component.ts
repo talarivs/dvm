@@ -164,6 +164,30 @@ export class GlobalDropdownComponent
     this.filterChanged.emit(valueToEmit);
   }
 
+  onItemClick(item: any): void {
+    if (!this.data?.isMultiSelect) {
+      if (this.selected === item) {
+        // Unselect if same item clicked again
+         this.selected = [];
+        this.onChangeFn(this.selected);
+        this.onTouchedFn();
+
+        const valueToEmit = [this.selected];
+
+        if (this.data?.key) {
+          this.globalFilterService.activeFilter = this.data?.key;
+          this.globalFilterService.updateFilterSelection(
+            this.data.key,
+            valueToEmit,
+            this.data?.isQueryParam
+          );
+        }
+
+        this.filterChanged.emit(valueToEmit);
+      }
+    }
+  }
+
   removeSelected(item: any): void {
     this.selected = this.selected.filter((i) => i !== item);
     this.onChange(this.selected); // emit the change
