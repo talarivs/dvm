@@ -203,25 +203,18 @@ export class EditableTableComponent {
       }
     });
 
-    const submitUrl = this.data?.submitApiUrl;
-    if (!submitUrl) {
-      console.error('Submit API URL not defined in config.');
-      return;
-    }
-
     this.configService
-      .getConfig(submitUrl, {
+      .getConfig(this.data.submitApiUrl, { // Use submitApiUrl
         queryParams,
         useQueryParams: true,
       })
       .pipe(takeUntil(this.unSubscribe$))
       .subscribe({
         next: (res: any) => {
-          console.log('Submit success:', res);
-          // Optionally update the form or show a message
+          this.updateFormWithApiResponse(res);
+          this.globalFilterService.updateFilterSelection('widgetId', [this.widgetId], true);
         },
         error: (err) => {
-          console.error('Submit error:', err);
         },
       });
   }
