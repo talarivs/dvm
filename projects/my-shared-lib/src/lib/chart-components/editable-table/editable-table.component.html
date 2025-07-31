@@ -1,12 +1,7 @@
 <div class="chart-and-inputs">
-  <!-- Chart Section -->
   <div class="chart-wrapper">
-    <!-- Your chart component goes here -->
   </div>
-
-  <!-- Inputs aligned dynamically with yearRange -->
   <div class="aligned-inputs">
-    <!-- Labels -->
     <div class="label-col">
       <div class="row-label">Opportunity %</div>
       <div class="row-label">Yearly Sales ($)</div>
@@ -17,34 +12,16 @@
     <div class="input-cols">
       <div class="input-col" *ngFor="let year of yearRange">
         <!-- Opportunity % -->
-        <!-- <input
-          type="number"
-          [formControl]="getControl('opportunity_' + year)"
-          placeholder="Opportunity %"
-        /> -->
-
-        <input
-  type="number"
-  [formControl]="getControl('opportunity_' + year)"
-  (change)="onOpportunityChange(year)"
-  (keydown.enter)="onOpportunityChange(year)"
-/>
+        <input type="number" [formControl]="getControl('opportunity_' + year)" (change)="onOpportunityChange(year)"
+          (keydown.enter)="onOpportunityChange(year)" />
 
 
         <!-- Yearly Sales (disabled input) -->
-        <input
-          type="text"
-          [value]="formatDecimalWithCommas(getControl('sales_' + year).value)"
-          disabled
-          placeholder="Yearly Sales"
-        />
+        <input type="text" [value]="formatDecimalWithCommas(getControl('sales_' + year).value)" disabled
+          placeholder="Yearly Sales" />
 
         <!-- Notes -->
-        <input
-          type="text"
-          [formControl]="getControl('notes_' + year)"
-          placeholder="Notes"
-        />
+        <input type="text" [formControl]="getControl('notes_' + year)" placeholder="Notes" />
       </div>
     </div>
 
