@@ -1,7 +1,7 @@
 {
   "dashboard-name": "Opportunity Simulator",
   "filters": {
-    "apiUrl": "/off_highway/dashboard/dropdown",
+    "apiUrl": "https://dev-off-highway.alpha.simadvisory.com/off_highway/dashboard/drop-down/overview",
     "content": [
       {
         "name": "Region",
