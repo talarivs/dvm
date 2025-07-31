@@ -1,0 +1,23 @@
+{
+  "data": [
+    {
+      "optionName": "Option A",
+      "currentPrice": 100,
+      "proposedPrice": 120,
+      "difference": 20
+    },
+    {
+      "optionName": "Option B",
+      "currentPrice": 150,
+      "proposedPrice": 140,
+      "difference": -10
+    },
+   {
+      "optionName": "Option c",
+      "currentPrice": 150,
+      "proposedPrice": 140,
+      "difference": -10
+    }
+
+  ]
+}

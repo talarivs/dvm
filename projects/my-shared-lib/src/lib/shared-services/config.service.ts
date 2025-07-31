@@ -141,4 +141,8 @@ export class ConfigService {
   getDropdownOptions(url: string, payload: any): Observable<any> {
     return this.http.post(url, payload);
   }
+
+  getData(url: string) {
+    return this.http.get(url)
+  }
 }

@@ -102,6 +102,31 @@
           ]
         }
       ]
+    },
+
+    {
+      "id": "row3",
+      "title": "",
+      "columns": [
+        {
+          "widgetId": "widget4",
+          "type": "table",
+          "class": "col-12 col-md-10 col-sm-12 col-lg-12",
+          "title": "",
+          "apiUrl": "assets/table-config/table-data-config.json",
+          "data": "data",
+          "headerColumns": [
+            { "key": "optionName", "label": "Option Name" },
+            { "key": "currentPrice", "label": "Current Price" },
+            { "key": "proposedPrice", "label": "Proposed Price" },
+            { "key": "difference", "label": "Difference" }
+          ]
+           
+        }
+      ]
     }
+
+
+    
   ]
 }
