@@ -44,12 +44,11 @@ import { ButtonComponent } from '../button/button.component';
 })
 export class GlobalFilterComponent {
   @Input() config!: any;
-  filters: any[] = [];
+  filters!: any[];
   options: any = {};
   filterForm: FormGroup = new FormGroup({});
   selectedKey: string = '';
   private defaultAppliedKeys = new Set<string>();
-  private autoPatchedKeys = new Set<string>();
 
   constructor(
     private http: HttpClient,
@@ -87,6 +86,7 @@ export class GlobalFilterComponent {
             !hasQueryParam &&
             isEmptyValue &&
             options.length > 0 &&
+            !this.defaultAppliedKeys.has(filter.key) &&
             filter?.isfirstOptionDefault;
 
           if (shouldApplyDefault) {
@@ -94,7 +94,7 @@ export class GlobalFilterComponent {
               ? [options[0]]
               : options[0];
             control?.setValue(defaultValue, { emitEvent: false });
-            this.autoPatchedKeys.add(filter?.key);
+            this.defaultAppliedKeys.add(filter?.key);
           }
         });
       }
@@ -107,12 +107,6 @@ export class GlobalFilterComponent {
         (prev, curr) => JSON.stringify(prev) === JSON.stringify(curr)
       )
     );
-
-    this.filterForm.get('customer_spec')?.valueChanges.subscribe((val) => {
-      if (val !== null && val !== undefined && val !== '') {
-        this.autoPatchedKeys.delete('customer_spec');
-      }
-    });
     console.log(Object.keys(queryParams)?.length);
     if (!Object.keys(queryParams)?.length) {
       valueChange$ = this.filterForm.valueChanges.pipe(
@@ -144,42 +138,39 @@ export class GlobalFilterComponent {
                 const hasQueryParam = !!queryParams?.[filter.key];
                 const currentVal = control?.value;
 
-            // Always auto-select first for customer_spec
-            if (filter?.key === 'customer_spec' && options?.length > 0) {
-              const currentVal = control?.value;
-              const isEmptyValue =
-                currentVal === null ||
-                (Array.isArray(currentVal) && currentVal.length === 0) ||
-                currentVal === '';
+                const isEmptyValue =
+                  currentVal === null ||
+                  (Array.isArray(currentVal) && currentVal?.length === 0);
 
-              if (isEmptyValue || this.autoPatchedKeys.has(filter?.key)) {
-                const defaultValue = filter.isMultiSelect
-                  ? [options[0]]
-                  : options[0];
-                control?.setValue(defaultValue, { emitEvent: false });
-                this.autoPatchedKeys.add(filter?.key);
-              }
-            } else {
-              // Default logic for other filters (only once)
-              const isEmptyValue =
-                currentVal === null ||
-                (Array.isArray(currentVal) && currentVal?.length === 0);
-
-              if (
-                !!filter?.isfirstOptionDefault &&
-                !hasQueryParam &&
-                isEmptyValue &&
-                options?.length > 0 &&
-                !this.defaultAppliedKeys.has(filter?.key)
-              ) {
-                const defaultOption = filter?.isMultiSelect
-                  ? [options[0]]
-                  : options[0];
-                control?.setValue(defaultOption, { emitEvent: false });
-                this.defaultAppliedKeys.add(filter?.key);
-                this.autoPatchedKeys.add(filter?.key);
-              }
-            }
+                if (
+                  !!filter?.isfirstOptionDefault &&
+                  !hasQueryParam &&
+                  isEmptyValue &&
+                  (!currentVal ||
+                    (Array.isArray(currentVal) && currentVal?.length === 0)) &&
+                  Array.isArray(options) &&
+                  options?.length > 0 &&
+                  !this.defaultAppliedKeys.has(filter?.key)
+                ) {
+                  const defaultOption = filter?.isMultiSelect
+                    ? [options[0]]
+                    : options[0];
+                  control?.setValue(defaultOption, { emitEvent: false });
+                  this.defaultAppliedKeys.add(filter?.key);
+                }
+                // else if (
+                //       Array.isArray(options) &&
+                //       options?.length === 1 &&
+                //       !hasQueryParam &&
+                //       isEmptyValue &&
+                //       !this.defaultAppliedKeys.has(filter.key)
+                //     ) {
+                //       const defaultValue = filter?.isMultiSelect
+                //         ? [options[0]]
+                //         : options[0];
+                //       control?.setValue(defaultValue, { emitEvent: false });
+                //       this.defaultAppliedKeys.add(filter?.key);
+                //     }
 
                 return {
                   ...filter,
@@ -188,10 +179,8 @@ export class GlobalFilterComponent {
               }
               return filter;
             });
-
-        // Update shared options
             if (!!res) {
-              Object.entries(res).forEach(([key, value]) => {
+              Object.entries(res)?.map(([key, value]) => {
                 if (this.globalFilterService.activeFilter !== key) {
                   this.options[key] = value;
                 }
@@ -200,7 +189,7 @@ export class GlobalFilterComponent {
           });
       });
 
-    // Map query params  to form keys
+    //  Handle query param
     const paramKeyToFormKeyMap: { [key: string]: string } = {
       customerSpec: 'customer_spec',
     };
@@ -286,7 +275,7 @@ export class GlobalFilterComponent {
     const dynamicFilters = this.config?.content
       .filter((elm: any) => {
         const val = this.filterForm.value[elm.key];
-        return (val !== null && val !== undefined && !elm?.isQueryParam &&  !this.autoPatchedKeys.has(elm?.key) );
+        return val !== null && val !== undefined && !elm?.isQueryParam;
       })
       .map((elm: any) => {
         const rawVal = this.filterForm.value[elm.key];
@@ -324,7 +313,6 @@ export class GlobalFilterComponent {
   resetButton() {
     this.filterForm.reset();
     this.selectedKey = '';
-    this.autoPatchedKeys.clear();
 
     // Reset GlobalFilterService state
     const defaultFilters = {
