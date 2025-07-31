@@ -1,26 +1,54 @@
 <div class="chart-and-inputs">
   <!-- Chart Section -->
   <div class="chart-wrapper">
-    <!-- Your chart component here -->
+    <!-- Your chart component goes here -->
   </div>
 
   <!-- Inputs aligned dynamically with yearRange -->
   <div class="aligned-inputs">
+    <!-- Labels -->
     <div class="label-col">
       <div class="row-label">Opportunity %</div>
       <div class="row-label">Yearly Sales ($)</div>
       <div class="row-label">Notes</div>
     </div>
 
+    <!-- Year-wise Input Columns -->
     <div class="input-cols">
-      <!-- Dynamically render a column for each year -->
       <div class="input-col" *ngFor="let year of yearRange">
-        <input type="number"  />
-        <input type="text" disabled />
-        <input type="text"  />
+        <!-- Opportunity % -->
+        <!-- <input
+          type="number"
+          [formControl]="getControl('opportunity_' + year)"
+          placeholder="Opportunity %"
+        /> -->
+
+        <input
+  type="number"
+  [formControl]="getControl('opportunity_' + year)"
+  (change)="onOpportunityChange(year)"
+  (keydown.enter)="onOpportunityChange(year)"
+/>
+
+
+        <!-- Yearly Sales (disabled input) -->
+        <input
+          type="text"
+          [value]="formatDecimalWithCommas(getControl('sales_' + year).value)"
+          disabled
+          placeholder="Yearly Sales"
+        />
+
+        <!-- Notes -->
+        <input
+          type="text"
+          [formControl]="getControl('notes_' + year)"
+          placeholder="Notes"
+        />
       </div>
     </div>
 
+    <!-- Buttons -->
     <div class="button-col">
       <button class="recalculate" (click)="onRecalculate()">Validate</button>
       <button class="submit" (click)="onSubmit()">Submit</button>

@@ -8,6 +8,7 @@ import { ConfigService } from '../../shared-services/config.service';
 import { Subject, takeUntil } from 'rxjs';
 import { GlobalFilterService } from '../../shared-services/global-filter-service';
 import { ButtonComponent } from '../../global-components/button/button.component';
+import { formatDecimalWithCommas } from '../../utils/format.utils';
 
 @Component({
   selector: 'app-editable-table',
@@ -42,7 +43,9 @@ export class EditableTableComponent {
   baseYear = 2025;
   yearRange: number[] = [2026, 2027, 2028]; // default
   inputsVisible = false;
+  editedPercentage: { [barKey: string]: number } = {};
   private unSubscribe$ = new Subject<void>();
+  public formatDecimalWithCommas = formatDecimalWithCommas;
 
   constructor(
     private fb: FormBuilder,
@@ -81,20 +84,17 @@ export class EditableTableComponent {
     this.isLoading = true;
 
     const sliderRange = filters?.queryParams?.['slider_range'];
-
-    console.log('[Fetch Data] Raw slider_range from queryParams:', sliderRange);
-
     if (Array.isArray(sliderRange) && sliderRange.length === 2) {
       const startOffset = sliderRange[0];
       const endOffset = sliderRange[1];
 
-      // console.log(`[Fetch Data] Parsed slider rangeStart: ${startOffset}, rangeEnd: ${endOffset}`);
       this.generateYearRange(startOffset, endOffset);
       this.inputsVisible = true;
     } else {
-      console.warn('[Fetch Data] slider_range is not a valid 2-element array');
       this.inputsVisible = false;
     }
+    const queryParams = { ...this.editedPercentage };
+
 
     this.configService
       .getConfig(this.data.apiUrl, {
@@ -105,14 +105,44 @@ export class EditableTableComponent {
       .subscribe({
         next: (res: any) => {
           console.log('[Fetch Data] Config API response:', res);
+          const percentage = res?.totalOpportunity?.percentage || [];
+          const priceList = res?.totalOpportunity?.priceList || [];
+
+          this.yearRange.forEach((year, index) => {
+            const opportunityKey = `opportunity_${year}`;
+            const salesKey = `sales_${year}`;
+            const notesKey = `notes_${year}`;
+
+            // Add control if not present
+            if (!this.form.contains(opportunityKey)) {
+              this.form.addControl(opportunityKey, new FormControl(''));
+            }
+            if (!this.form.contains(salesKey)) {
+              this.form.addControl(salesKey, new FormControl({ value: '', disabled: true }));
+            }
+            if (!this.form.contains(notesKey)) {
+              this.form.addControl(notesKey, new FormControl(''));
+            }
+
+            // Set values
+            this.form.get(opportunityKey)?.setValue(percentage[year - this.baseYear] ?? '');
+            this.form.get(salesKey)?.setValue(priceList[year - this.baseYear] ?? '');
+          });
+
+
           this.isLoading = false;
         },
         error: (err) => {
           console.error('[Fetch Data] Config API error:', err);
           this.isLoading = false;
-        },
+        }
       });
   }
+
+  getControl(name: string): FormControl {
+    return this.form.get(name) as FormControl;
+  }
+
 
 
 
@@ -126,6 +156,45 @@ export class EditableTableComponent {
 
     console.log('[Year Range] Updated yearRange:', this.yearRange);
   }
+
+  onOpportunityChange(year: number): void {
+  const controlName = `opportunity_${year}`;
+  const value = this.form.get(controlName)?.value;
+
+  if (value === '' || value === null || isNaN(value)) return;
+
+  const barKey = `bar${year - this.baseYear}`; // e.g., 2026 - 2025 = 1 → bar1
+  this.editedPercentage[barKey] = value;
+
+  // Build query params
+  const queryParams: any = {};
+  Object.entries(this.editedPercentage).forEach(([key, val]) => {
+    queryParams[key] = val;
+  });
+
+  // Trigger API call
+  this.configService
+    .getConfig(this.data.apiUrl, {
+      queryParams,
+      useQueryParams: true,
+    })
+    .pipe(takeUntil(this.unSubscribe$))
+    .subscribe({
+      next: (res: any) => {
+        console.log(`[Updated API] Response after editing ${barKey}:`, res);
+
+        const priceList = res?.totalOpportunity?.priceList || [];
+        const salesKey = `sales_${year}`;
+        this.form.get(salesKey)?.setValue(priceList[year - this.baseYear] ?? '');
+      },
+      error: (err) => {
+        console.error('[Updated API] Error:', err);
+      },
+    });
+}
+
+
+
 
 
   onSubmit() {
