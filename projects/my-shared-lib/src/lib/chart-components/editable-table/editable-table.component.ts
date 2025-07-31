@@ -193,7 +193,42 @@ export class EditableTableComponent {
   }
 
   onSubmit() {
+    const queryParams: any = {};
+    this.yearRange.forEach(year => {
+      const controlName = `opportunity_${year}`;
+      const value = this.form.get(controlName)?.value;
+      if (value !== '' && value !== null && !isNaN(value)) {
+        const barKey = `bar${year - this.baseYear}`;
+        queryParams[barKey] = value;
+      }
+    });
+
+    const submitUrl = this.data?.submitApiUrl;
+    if (!submitUrl) {
+      console.error('Submit API URL not defined in config.');
+      return;
+    }
+
+    this.configService
+      .getConfig(submitUrl, {
+        queryParams,
+        useQueryParams: true,
+      })
+      .pipe(takeUntil(this.unSubscribe$))
+      .subscribe({
+        next: (res: any) => {
+          console.log('Submit success:', res);
+          // Optionally update the form or show a message
+        },
+        error: (err) => {
+          console.error('Submit error:', err);
+        },
+      });
   }
+
+
+
+
 
   onCancel() {
     this.form.reset();
