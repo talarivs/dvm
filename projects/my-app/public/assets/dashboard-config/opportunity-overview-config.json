@@ -1,7 +1,7 @@
 {
   "dashboard-name": "Opportunity Overview",
   "filters": {
-    "apiUrl": "/off_highway/dashboard/drop-down/overview",
+    "apiUrl": "https://dev-off-highway.alpha.simadvisory.com/off_highway/dashboard/drop-down/overview",
     "content": [
       {
         "name": "Region",
@@ -71,7 +71,9 @@
         "key": "customer_spec",
         "options": "customer_spec",
         "type": "dropdown",
-        "isMultiSelect": false
+        "isMultiSelect": false,
+        "isfirstOptionDefault": true
+
       },
       {
         "apiUrl": "assets/dropdown-filtering-configs/pricing-strategy-config.json",
