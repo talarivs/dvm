@@ -4,7 +4,7 @@
     <!-- Your chart component here -->
   </div>
 
-  <!-- Inputs aligned with 2026, 2027, 2028 -->
+  <!-- Inputs aligned dynamically with yearRange -->
   <div class="aligned-inputs">
     <div class="label-col">
       <div class="row-label">Opportunity %</div>
@@ -13,28 +13,18 @@
     </div>
 
     <div class="input-cols">
-      <!-- Skip 2025: start with 2026 -->
-      <div class="input-col">
-        <input type="text" />
-        <input type="text" />
-        <input type="text" />
-      </div>
-      <div class="input-col">
-        <input type="text" />
-        <input type="text" />
-        <input type="text" />
-      </div>
-      <div class="input-col">
-        <input type="text" />
-        <input type="text" />
-        <input type="text" />
+      <!-- Dynamically render a column for each year -->
+      <div class="input-col" *ngFor="let year of yearRange">
+        <input type="number"  />
+        <input type="text" disabled />
+        <input type="text"  />
       </div>
     </div>
 
     <div class="button-col">
-      <button class="recalculate">Validate</button>
-      <button class="submit">Submit</button>
-      <button class="cancel">Cancel</button>
+      <button class="recalculate" (click)="onRecalculate()">Validate</button>
+      <button class="submit" (click)="onSubmit()">Submit</button>
+      <button class="cancel" (click)="onCancel()">Cancel</button>
     </div>
   </div>
 </div>
