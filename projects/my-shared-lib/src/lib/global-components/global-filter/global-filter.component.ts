@@ -145,55 +145,49 @@ export class GlobalFilterComponent {
                 const currentVal = control?.value;
 
             // Always auto-select first for customer_spec
-            if (filter?.key === 'customer_spec' && options?.length > 0 && !!filter?.isfirstOptionDefault) {
-              const currentVal = control?.value;
-              const isEmptyValue =
-                currentVal === null ||
-                (Array.isArray(currentVal) && currentVal.length === 0) ||
-                currentVal === '';
+            if (options?.length > 0 && !!filter?.isfirstOptionDefault) {
+          
+              const isEmptyValue = !currentVal || (Array.isArray(currentVal) && !currentVal?.length) ;
 
               if (isEmptyValue || this.autoPatchedKeys.has(filter?.key)) {
-                const defaultValue = filter.isMultiSelect
-                  ? [options[0]]
-                  : options[0];
-                control?.setValue(defaultValue, { emitEvent: false });
+                const defaultValue = filter.isMultiSelect ? [options[0]] : options[0];
+                control?.setValue(defaultValue, { emitEvent: true });
+                 this.globalFilterService.updateFilterSelection(
+                  filter?.key,
+                  defaultValue,
+                  this.filters?.find((elm: any) => elm.key === filter?.key)?.isQueryParam ||
+                    false
+                );
                 this.autoPatchedKeys.add(filter?.key);
               }
-            } else {
-              // Default logic for other filters (only once)
-                const isEmptyValue =
-                  currentVal === null ||
-                  (Array.isArray(currentVal) && currentVal?.length === 0);
+            } 
+            // else {
+            //   // Default logic for other filters (only once)
+            //   const isEmptyValue =
+            //     currentVal === null ||
+            //     (Array.isArray(currentVal) && currentVal?.length === 0);
 
-                if (
-                  !!filter?.isfirstOptionDefault &&
-                  !hasQueryParam &&
-                  isEmptyValue &&
-                  options?.length > 0 &&
-                  !this.defaultAppliedKeys.has(filter?.key)
-                ) {
-                  const defaultOption = filter?.isMultiSelect
-                    ? [options[0]]
-                    : options[0];
-                  control?.setValue(defaultOption, { emitEvent: false });
-                  this.defaultAppliedKeys.add(filter?.key);
-                  this.autoPatchedKeys.add(filter?.key);
-
-                }
-                }
-                // else if (
-                //       Array.isArray(options) &&
-                //       options?.length === 1 &&
-                //       !hasQueryParam &&
-                //       isEmptyValue &&
-                //       !this.defaultAppliedKeys.has(filter.key)
-                //     ) {
-                //       const defaultValue = filter?.isMultiSelect
-                //         ? [options[0]]
-                //         : options[0];
-                //       control?.setValue(defaultValue, { emitEvent: false });
-                //       this.defaultAppliedKeys.add(filter?.key);
-                //     }
+            //   if (
+            //     !!filter?.isfirstOptionDefault &&
+            //     !hasQueryParam &&
+            //     isEmptyValue &&
+            //     options?.length > 0 &&
+            //     !this.defaultAppliedKeys.has(filter?.key)
+            //   ) {
+            //     const defaultOption = filter?.isMultiSelect
+            //       ? [options[0]]
+            //       : options[0];
+            //     control?.setValue(defaultOption, { emitEvent: false });
+            //      this.globalFilterService.updateFilterSelection(
+            //       filter?.key,
+            //       defaultOption,
+            //       this.filters?.find((elm: any) => elm.key === filter?.key)?.isQueryParam ||
+            //         false
+            //     );
+            //     this.defaultAppliedKeys.add(filter?.key);
+            //     this.autoPatchedKeys.add(filter?.key);
+            //   }
+            // }
 
                 return {
                   ...filter,
@@ -246,6 +240,7 @@ export class GlobalFilterComponent {
             { emitEvent: true }
           );
           // this.globalFilterService.activeFilter = formKey;
+          this.filterForm.updateValueAndValidity({ emitEvent: true });
           this.globalFilterService.updateFilterSelection(
             formKey,
             patchValue,
@@ -300,8 +295,7 @@ export class GlobalFilterComponent {
     const dynamicFilters = this.config?.content
       .filter((elm: any) => {
         const val = this.filterForm.value[elm.key];
-        const isAutoPatchedPricingStrategy =  elm?.key === 'pricing_strategy' && this.autoPatchedKeys.has(elm.key);
-        return (val !== null && val !== undefined && !elm?.isQueryParam && !isAutoPatchedPricingStrategy);
+        return (val !== null && val !== undefined && !elm?.isQueryParam &&  !this.autoPatchedKeys.has(elm?.key) );
       })
       .map((elm: any) => {
         const rawVal = this.filterForm.value[elm.key];
