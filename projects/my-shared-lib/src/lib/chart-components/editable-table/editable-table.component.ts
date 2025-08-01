@@ -48,6 +48,7 @@ export class EditableTableComponent {
   yearRange: number[] = [2026, 2027, 2028];
   inputsVisible = false;
   editedPercentage: { [barKey: string]: number } = {};
+  editedNotes: { [noteKey: string]: string } = {};
   private unSubscribe$ = new Subject<void>();
   public formatDecimalWithCommas = formatDecimalWithCommas;
   private currentFilters: any = {};
@@ -61,26 +62,26 @@ export class EditableTableComponent {
   }
 
   ngOnInit(): void {
-  this.initForm();
+    this.initForm();
 
-  this.globalFilterService.filter$
-    .pipe(takeUntil(this.unSubscribe$))
-    .subscribe((filters: any) => {
-      this.currentFilters = filters;
+    this.globalFilterService.filter$
+      .pipe(takeUntil(this.unSubscribe$))
+      .subscribe((filters: any) => {
+        this.currentFilters = filters;
 
-    
-      const isSelfUpdate = filters?.widgetId === this.widgetId;
-      const isSliderFilter = filters?.queryParams?.slider_range;
-      console.log('EditableTableComponent filters:', isSliderFilter);
 
-      if (isSelfUpdate && !isSliderFilter) {
-        return;
-      }
+        const isSelfUpdate = filters?.widgetId === this.widgetId;
+        const isSliderFilter = filters?.queryParams?.slider_range;
+        console.log('EditableTableComponent filters:', isSliderFilter);
 
- 
-      this.fetchData(filters);
-    });
-}
+        if (isSelfUpdate && !isSliderFilter) {
+          return;
+        }
+
+
+        this.fetchData(filters);
+      });
+  }
 
 
   initForm(): void {
@@ -91,76 +92,74 @@ export class EditableTableComponent {
     }
   }
 
-fetchData(filters: any) {
+  fetchData(filters: any) {
+    this.isLoading = true;
+    this.clearMessages();
+
+    const sliderRange = filters?.queryParams?.['slider_range'];
 
 
-  this.isLoading = true;
-  this.clearMessages();
+    if (Array.isArray(sliderRange) && sliderRange.length === 2) {
+      const startOffset = sliderRange[0];
+      const endOffset = sliderRange[1];
+      this.generateYearRange(startOffset, endOffset);
+      this.inputsVisible = true;
+    } else {
+      this.inputsVisible = false;
+    }
 
-  const sliderRange = filters?.queryParams?.['slider_range'];
+    // Strip widgetId from queryParams but keep the rest
+    const { widgetId, ...queryParamsWithoutWidget } = filters?.queryParams || {};
+    const finalPayload = {
+      ...filters,
+      queryParams: queryParamsWithoutWidget,
+      useQueryParams: this.data?.useQueryParams || false,
+    };
 
-
-  if (Array.isArray(sliderRange) && sliderRange.length === 2) {
-    const startOffset = sliderRange[0];
-    const endOffset = sliderRange[1];
-    this.generateYearRange(startOffset, endOffset);
-    this.inputsVisible = true;
-  } else {
-    this.inputsVisible = false;
+    this.configService
+      .getConfig(this.data.apiUrl, finalPayload)
+      .pipe(takeUntil(this.unSubscribe$))
+      .subscribe({
+        next: (res: any) => {
+          this.updateFormWithApiResponse(res);
+          this.isLoading = false;
+        },
+        error: (err) => {
+          this.isLoading = false;
+          this.errorMessage = 'Failed to fetch data.';
+          setTimeout(() => this.clearMessages(), 3000);
+        },
+      });
   }
 
-  // Strip widgetId from queryParams but keep the rest
-  const { widgetId, ...queryParamsWithoutWidget } = filters?.queryParams || {};
-  const finalPayload = {
-    ...filters,
-    queryParams: queryParamsWithoutWidget,
-    useQueryParams: this.data?.useQueryParams || false,
-  };
 
-  this.configService
-    .getConfig(this.data.apiUrl, finalPayload)
-    .pipe(takeUntil(this.unSubscribe$))
-    .subscribe({
-      next: (res: any) => {
-        this.updateFormWithApiResponse(res);
-        this.isLoading = false;
-      },
-      error: (err) => {
-        this.isLoading = false;
-        this.errorMessage = 'Failed to fetch data.';
-        setTimeout(() => this.clearMessages(), 3000);
-      },
+
+  private updateFormWithApiResponse(res: any) {
+    const percentage = res?.totalOpportunity?.percentage || [];
+    const priceList = res?.totalOpportunity?.priceList || [];
+    const notesList = res?.totalOpportunity?.notesList || [];
+
+    this.yearRange.forEach((year, index) => {
+      const opportunityKey = `opportunity_${year}`;
+      const salesKey = `sales_${year}`;
+      const notesKey = `notes_${year}`;
+
+      if (!this.form.contains(opportunityKey)) {
+        this.form.addControl(opportunityKey, new FormControl(''));
+      }
+      if (!this.form.contains(salesKey)) {
+        this.form.addControl(salesKey, new FormControl({ value: '', disabled: true }));
+      }
+      if (!this.form.contains(notesKey)) {
+        this.form.addControl(notesKey, new FormControl(''));
+      }
+
+
+      this.form.get(opportunityKey)?.setValue(percentage[year - this.baseYear] ?? '');
+      this.form.get(salesKey)?.setValue(priceList[year - this.baseYear] ?? '');
+      this.form.get(notesKey)?.setValue(notesList[year - this.baseYear] ?? '');
     });
-}
-
-
-
- private updateFormWithApiResponse(res: any) {
-  const percentage = res?.totalOpportunity?.percentage || [];
-  const priceList = res?.totalOpportunity?.priceList || [];
-  const notesList = res?.totalOpportunity?.notesList || [];
-
-  this.yearRange.forEach((year, index) => {
-    const opportunityKey = `opportunity_${year}`;
-    const salesKey = `sales_${year}`;
-    const notesKey = `notes_${year}`;
-
-    if (!this.form.contains(opportunityKey)) {
-      this.form.addControl(opportunityKey, new FormControl(''));
-    }
-    if (!this.form.contains(salesKey)) {
-      this.form.addControl(salesKey, new FormControl({ value: '', disabled: true }));
-    }
-    if (!this.form.contains(notesKey)) {
-      this.form.addControl(notesKey, new FormControl(''));
-    }
-
-    
-    this.form.get(opportunityKey)?.setValue(percentage[year - this.baseYear] ?? '');
-    this.form.get(salesKey)?.setValue(priceList[year - this.baseYear] ?? '');
-    this.form.get(notesKey)?.setValue(notesList[year - this.baseYear] ?? '');
-  });
-}
+  }
 
 
 
@@ -177,43 +176,73 @@ fetchData(filters: any) {
     }
   }
 
-  onOpportunityChange(year: number): void {
-    this.isValidationSuccessful = false;
-    const controlName = `opportunity_${year}`;
-    const value = this.form.get(controlName)?.value;
+ onOpportunityChange(year: number): void {
+  this.isValidationSuccessful = false;
 
-    if (value === '' || value === null || isNaN(value)) return;
+  const opportunityControlName = `opportunity_${year}`;
+  const opportunityValue = this.form.get(opportunityControlName)?.value;
 
-    const barKey = `bar${year - this.baseYear}`;
-    this.editedPercentage[barKey] = value;
+  console.log(`[onOpportunityChange] Opportunity Value for ${year}:`, opportunityValue);
 
-    const cleanQueryParams = { ...this.currentFilters.queryParams };
-    delete cleanQueryParams.barValues;
-    delete cleanQueryParams.widgetId;
-    const queryParams = { ...cleanQueryParams, ...this.editedPercentage };
-
-    this.configService
-      .getConfig(this.data.apiUrl, {
-        ...this.currentFilters,
-        queryParams,
-        useQueryParams: true,
-      })
-      .pipe(takeUntil(this.unSubscribe$))
-      .subscribe({
-        next: (res: any) => {
-          this.updateFormWithApiResponse(res);
-        },
-        error: (err) => {},
-      });
+  if (opportunityValue === '' || opportunityValue === null || isNaN(opportunityValue)) {
+    console.warn(`[onOpportunityChange] Invalid opportunity value, skipping API call.`);
+    return;
   }
+
+  // Add just the changed opportunity%
+  const barKey = `bar${year - this.baseYear}`;
+  this.editedPercentage[barKey] = opportunityValue;
+
+  // Rebuild editedNotes with all non-empty notes from the form
+  this.editedNotes = {}; // Clear previous state to avoid stale data
+  this.yearRange.forEach((yr) => {
+    const noteControl = this.form.get(`notes_${yr}`);
+    const noteValue = noteControl?.value;
+    const noteKey = `note${yr - this.baseYear}`;
+    if (noteValue && noteValue.trim() !== '') {
+      this.editedNotes[noteKey] = noteValue;
+      console.log(`[onOpportunityChange] Collected Note for ${yr}: ${noteKey} =`, noteValue);
+    }
+  });
+
+  const cleanQueryParams = { ...this.currentFilters.queryParams };
+  delete cleanQueryParams.barValues;
+  delete cleanQueryParams.widgetId;
+
+  const queryParams = {
+    ...cleanQueryParams,
+    ...this.editedPercentage,
+    ...this.editedNotes
+  };
+
+  console.log(`[onOpportunityChange] Final queryParams to be sent:`, queryParams);
+
+  this.configService
+    .getConfig(this.data.apiUrl, {
+      ...this.currentFilters,
+      queryParams,
+      useQueryParams: true,
+    })
+    .pipe(takeUntil(this.unSubscribe$))
+    .subscribe({
+      next: (res: any) => {
+        console.log(`[onOpportunityChange] API success`, res);
+        this.updateFormWithApiResponse(res);
+      },
+      error: (err) => {
+        console.error(`[onOpportunityChange] API error`, err);
+      },
+    });
+}
+
 
   onOpportunityEnter(year: number, event: Event) {
     this.onOpportunityChange(year);
     (event.target as HTMLElement).blur();
   }
 
-   onEnter(year: number, event: Event) {
-   
+  onEnter(year: number, event: Event) {
+
     (event.target as HTMLElement).blur();
   }
   handleAction(actionKey: string) {
@@ -292,23 +321,35 @@ fetchData(filters: any) {
     this.fetchData(this.currentFilters);
   }
 
- onRecalculate() {
+  onRecalculate() {
   this.lastAction = 'recalculate';
   this.clearMessages();
   this.isLoading = true;
 
   const newBarValues: any = {};
-  this.yearRange.forEach(year => {
-    const controlName = `opportunity_${year}`;
-    const value = this.form.get(controlName)?.value;
-    if (value !== '' && value !== null && !isNaN(value)) {
+
+  this.yearRange.forEach((year) => {
+    const opportunityControlName = `opportunity_${year}`;
+    const opportunityValue = this.form.get(opportunityControlName)?.value;
+
+    if (opportunityValue !== '' && opportunityValue !== null && !isNaN(opportunityValue)) {
       const barKey = `bar${year - this.baseYear}`;
-      newBarValues[barKey] = value;
+      newBarValues[barKey] = opportunityValue;
+    }
+
+    
+    const notesControlName = `notes_${year}`;
+    const notesValue = this.form.get(notesControlName)?.value;
+    if (notesValue !== '' && notesValue !== null) {
+      const noteKey = `note${year - this.baseYear}`;
+      newBarValues[noteKey] = notesValue;
     }
   });
 
   const cleanQueryParams = { ...this.currentFilters.queryParams };
   delete cleanQueryParams.barValues;
+  delete cleanQueryParams.widgetId; // Optional: remove if widgetId isn't needed
+
   const queryParams = { ...cleanQueryParams, ...newBarValues };
 
   this.configService
@@ -326,7 +367,7 @@ fetchData(filters: any) {
         const validationError = res?.totalOpportunity?.validationError;
 
         if (validationError) {
-          this.errorMessage = "Validation failed. Please try again.";
+          this.errorMessage = 'Validation failed. Please try again.';
           this.isValidationSuccessful = false;
         } else {
           this.successMessage = 'Validation successful!';
@@ -335,14 +376,15 @@ fetchData(filters: any) {
 
         setTimeout(() => this.clearMessages(), 5000);
       },
-      error: (err) => {
+      error: () => {
         this.isLoading = false;
         this.errorMessage = 'Validation failed. Please try again.';
         this.isValidationSuccessful = false;
         setTimeout(() => this.clearMessages(), 5000);
-      }
+      },
     });
 }
+
 
 
 
