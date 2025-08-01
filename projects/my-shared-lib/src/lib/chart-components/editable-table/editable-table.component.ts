@@ -39,13 +39,15 @@ export class EditableTableComponent {
 
   form: FormGroup;
   isLoading = false;
+  lastAction: string | null = null; // Track last action
 
   baseYear = 2025;
-  yearRange: number[] = [2026, 2027, 2028]; // default
+  yearRange: number[] = [2026, 2027, 2028];
   inputsVisible = false;
   editedPercentage: { [barKey: string]: number } = {};
   private unSubscribe$ = new Subject<void>();
   public formatDecimalWithCommas = formatDecimalWithCommas;
+  private currentFilters: any = {};
 
   constructor(
     private fb: FormBuilder,
@@ -61,10 +63,13 @@ export class EditableTableComponent {
     this.globalFilterService.filter$
       .pipe(takeUntil(this.unSubscribe$))
       .subscribe((filters: any) => {
-        if (filters?.widgetId === this.widgetId) {
+        this.currentFilters = filters;
+        if (filters?.queryParams?.barValues) {
           return;
         }
-
+        if (filters?.widgetId === this.widgetId || filters?.widgetId === 'widget5') {
+          return;
+        }
         this.fetchData(filters);
       });
   }
@@ -84,27 +89,35 @@ export class EditableTableComponent {
     if (Array.isArray(sliderRange) && sliderRange.length === 2) {
       const startOffset = sliderRange[0];
       const endOffset = sliderRange[1];
-
       this.generateYearRange(startOffset, endOffset);
       this.inputsVisible = true;
     } else {
       this.inputsVisible = false;
     }
 
+    const cleanFilters = { ...filters };
+    if (cleanFilters.queryParams) {
+      const { widgetId, ...restQueryParams } = cleanFilters.queryParams;
+      cleanFilters.queryParams = restQueryParams;
+    }
+
     this.configService
       .getConfig(this.data.apiUrl, {
-        ...filters,
+        ...cleanFilters,
         useQueryParams: this.data?.useQueryParams || false,
       })
       .pipe(takeUntil(this.unSubscribe$))
       .subscribe({
         next: (res: any) => {
-          this.updateFormWithApiResponse(res);
+          // Only update form if last action is not 'submit'
+          if (this.lastAction !== 'submit') {
+            this.updateFormWithApiResponse(res);
+          }
           this.isLoading = false;
         },
         error: (err) => {
           this.isLoading = false;
-        }
+        },
       });
   }
 
@@ -154,13 +167,14 @@ export class EditableTableComponent {
     const barKey = `bar${year - this.baseYear}`;
     this.editedPercentage[barKey] = value;
 
-    const queryParams: any = {};
-    Object.entries(this.editedPercentage).forEach(([key, val]) => {
-      queryParams[key] = val;
-    });
+    const cleanQueryParams = { ...this.currentFilters.queryParams };
+    delete cleanQueryParams.barValues;
+    delete cleanQueryParams.widgetId;
+    const queryParams = { ...cleanQueryParams, ...this.editedPercentage };
 
     this.configService
       .getConfig(this.data.apiUrl, {
+        ...this.currentFilters,
         queryParams,
         useQueryParams: true,
       })
@@ -169,8 +183,7 @@ export class EditableTableComponent {
         next: (res: any) => {
           this.updateFormWithApiResponse(res);
         },
-        error: (err) => {
-        },
+        error: (err) => {},
       });
   }
 
@@ -193,18 +206,25 @@ export class EditableTableComponent {
   }
 
   onSubmit() {
-    const queryParams: any = {};
-    this.yearRange.forEach(year => {
+    this.lastAction = 'submit'; // Set last action to submit
+    const newBarValues: any = {};
+    this.yearRange.forEach((year) => {
       const controlName = `opportunity_${year}`;
       const value = this.form.get(controlName)?.value;
       if (value !== '' && value !== null && !isNaN(value)) {
         const barKey = `bar${year - this.baseYear}`;
-        queryParams[barKey] = value;
+        newBarValues[barKey] = value;
       }
     });
 
+    const cleanQueryParams = { ...this.currentFilters.queryParams };
+    delete cleanQueryParams.barValues;
+    delete cleanQueryParams.widgetId;
+    const queryParams = { ...cleanQueryParams, ...newBarValues };
+
     this.configService
-      .getConfig(this.data.submitApiUrl, { // Use submitApiUrl
+      .getConfig(this.data.submitApiUrl, {
+        ...this.currentFilters,
         queryParams,
         useQueryParams: true,
       })
@@ -213,33 +233,37 @@ export class EditableTableComponent {
         next: (res: any) => {
           this.updateFormWithApiResponse(res);
           this.globalFilterService.updateFilterSelection('widgetId', [this.widgetId], true);
+          this.editedPercentage = {};
         },
-        error: (err) => {
-        },
+        error: (err) => {},
       });
   }
 
-
-
-
-
   onCancel() {
+    this.lastAction = null; // Reset last action
     this.form.reset();
+    this.editedPercentage = {};
   }
 
   onRecalculate() {
-    const queryParams: any = {};
+    this.lastAction = 'recalculate'; // Set last action to recalculate
+    const newBarValues: any = {};
     this.yearRange.forEach(year => {
       const controlName = `opportunity_${year}`;
       const value = this.form.get(controlName)?.value;
       if (value !== '' && value !== null && !isNaN(value)) {
         const barKey = `bar${year - this.baseYear}`;
-        queryParams[barKey] = value;
+        newBarValues[barKey] = value;
       }
     });
 
+    const cleanQueryParams = { ...this.currentFilters.queryParams };
+    delete cleanQueryParams.barValues;
+    const queryParams = { ...cleanQueryParams, ...newBarValues };
+
     this.configService
       .getConfig(this.data.apiUrl, {
+        ...this.currentFilters,
         queryParams,
         useQueryParams: true,
       })
@@ -248,8 +272,7 @@ export class EditableTableComponent {
         next: (res: any) => {
           this.updateFormWithApiResponse(res);
         },
-        error: (err) => {
-        },
+        error: (err) => {},
       });
   }
 
