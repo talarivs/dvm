@@ -190,8 +190,10 @@
                   "widgetId": "widget5",
                   "type": "line-column-chart",
                   "title": "Total opportunity Yearly Sales and Percentage change",
+
                   "class": "col-12 col-md-8 col-lg-12",
                   "apiUrl": "https://dev-off-highway.alpha.simadvisory.com/off_highway/dashboard/totalOpportunity/cagr",
+
                   "dataKey": "totalOpportunity",
                   "xAxis": "years",
                   "barSeries": "priceList",
@@ -221,8 +223,11 @@
                   "type": "editable-table",
                   "title": "Opportunity Simulator Table",
                   "class": "col-12 col-md-12 col-sm-12 col-lg-12",
+
+
                   "apiUrl": "https://dev-off-highway.alpha.simadvisory.com/off_highway/dashboard/totalOpportunity/validate",
-                  "submitApiUrl": "/off_highway/dashboard/totalOpportunity/cagr",
+                  "submitApiUrl": "https://dev-off-highway.alpha.simadvisory.com/off_highway/dashboard/totalOpportunity/cagr",
+
                   "useQueryParams": true,
                   "filterListner": [
                     "widget5"

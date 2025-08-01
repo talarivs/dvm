@@ -135,11 +135,12 @@ fetchData(filters: any) {
 
 
 
-  private updateFormWithApiResponse(res: any) {
+ private updateFormWithApiResponse(res: any) {
   const percentage = res?.totalOpportunity?.percentage || [];
   const priceList = res?.totalOpportunity?.priceList || [];
+  const notesList = res?.totalOpportunity?.notesList || [];
 
-  this.yearRange.forEach((year) => {
+  this.yearRange.forEach((year, index) => {
     const opportunityKey = `opportunity_${year}`;
     const salesKey = `sales_${year}`;
     const notesKey = `notes_${year}`;
@@ -157,8 +158,10 @@ fetchData(filters: any) {
     
     this.form.get(opportunityKey)?.setValue(percentage[year - this.baseYear] ?? '');
     this.form.get(salesKey)?.setValue(priceList[year - this.baseYear] ?? '');
+    this.form.get(notesKey)?.setValue(notesList[year - this.baseYear] ?? '');
   });
 }
+
 
 
   getControl(name: string): FormControl {
@@ -289,48 +292,57 @@ fetchData(filters: any) {
     this.fetchData(this.currentFilters);
   }
 
-  onRecalculate() {
-    this.lastAction = 'recalculate';
-    this.clearMessages();
-    this.isLoading = true;
-  
-    const newBarValues: any = {};
-    this.yearRange.forEach(year => {
-      const controlName = `opportunity_${year}`;
-      const value = this.form.get(controlName)?.value;
-      if (value !== '' && value !== null && !isNaN(value)) {
-        const barKey = `bar${year - this.baseYear}`;
-        newBarValues[barKey] = value;
-      }
-    });
-  
-    const cleanQueryParams = { ...this.currentFilters.queryParams };
-    delete cleanQueryParams.barValues;
-    const queryParams = { ...cleanQueryParams, ...newBarValues };
-  
-    this.configService
-      .getConfig(this.data.apiUrl, {
-        ...this.currentFilters,
-        queryParams,
-        useQueryParams: true,
-      })
-      .pipe(takeUntil(this.unSubscribe$))
-      .subscribe({
-        next: (res: any) => {
-          this.updateFormWithApiResponse(res);
-          this.isLoading = false;
+ onRecalculate() {
+  this.lastAction = 'recalculate';
+  this.clearMessages();
+  this.isLoading = true;
+
+  const newBarValues: any = {};
+  this.yearRange.forEach(year => {
+    const controlName = `opportunity_${year}`;
+    const value = this.form.get(controlName)?.value;
+    if (value !== '' && value !== null && !isNaN(value)) {
+      const barKey = `bar${year - this.baseYear}`;
+      newBarValues[barKey] = value;
+    }
+  });
+
+  const cleanQueryParams = { ...this.currentFilters.queryParams };
+  delete cleanQueryParams.barValues;
+  const queryParams = { ...cleanQueryParams, ...newBarValues };
+
+  this.configService
+    .getConfig(this.data.apiUrl, {
+      ...this.currentFilters,
+      queryParams,
+      useQueryParams: true,
+    })
+    .pipe(takeUntil(this.unSubscribe$))
+    .subscribe({
+      next: (res: any) => {
+        this.updateFormWithApiResponse(res);
+        this.isLoading = false;
+
+        const validationError = res?.totalOpportunity?.validationError;
+
+        if (validationError) {
+          this.errorMessage = "Validation failed. Please try again.";
+          this.isValidationSuccessful = false;
+        } else {
           this.successMessage = 'Validation successful!';
           this.isValidationSuccessful = true;
-          setTimeout(() => this.clearMessages(), 5000);
-        },
-        error: (err) => {
-          this.isLoading = false;
-          this.errorMessage = 'Validation failed. Please try again.';
-          this.isValidationSuccessful = false;
-          setTimeout(() => this.clearMessages(), 5000);
-        },
-      });
-  }
+        }
+
+        setTimeout(() => this.clearMessages(), 5000);
+      },
+      error: (err) => {
+        this.isLoading = false;
+        this.errorMessage = 'Validation failed. Please try again.';
+        this.isValidationSuccessful = false;
+        setTimeout(() => this.clearMessages(), 5000);
+      }
+    });
+}
 
 
 
