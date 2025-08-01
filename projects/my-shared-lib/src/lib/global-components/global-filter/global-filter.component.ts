@@ -300,7 +300,8 @@ export class GlobalFilterComponent {
     const dynamicFilters = this.config?.content
       .filter((elm: any) => {
         const val = this.filterForm.value[elm.key];
-        return (val !== null && val !== undefined && !elm?.isQueryParam && !this.autoPatchedKeys.has(elm?.key) );
+        const isAutoPatchedPricingStrategy =  elm?.key === 'pricing_strategy' && this.autoPatchedKeys.has(elm.key);
+        return (val !== null && val !== undefined && !elm?.isQueryParam && !isAutoPatchedPricingStrategy);
       })
       .map((elm: any) => {
         const rawVal = this.filterForm.value[elm.key];
