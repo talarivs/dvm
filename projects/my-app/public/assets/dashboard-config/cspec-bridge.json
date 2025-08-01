@@ -116,10 +116,10 @@
           "apiUrl": "assets/table-config/table-data-config.json",
           "data": "data",
           "headerColumns": [
-            { "key": "optionName", "label": "Option Name" },
-            { "key": "currentPrice", "label": "Current Price" },
-            { "key": "proposedPrice", "label": "Proposed Price" },
-            { "key": "difference", "label": "Difference" }
+            { "key": "option_name", "label": "Option Name" },
+            { "key": "current_option_price", "label": "Current Price ($)" },
+            { "key": "proposed_option_price", "label": "Proposed Price ($)" },
+            { "key": "difference", "label": "Difference ($)" }
           ]
            
         }

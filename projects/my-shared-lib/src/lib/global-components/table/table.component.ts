@@ -46,9 +46,20 @@ export class TableComponent implements OnInit {
 
     this.configService.getData(this.data?.apiUrl).subscribe({
       next: (res: any) => {
-        this.dataSource = res.data || [];
+        let tableData = res.data || [];
 
-        this.displayedColumns = this.data?.headerColumns?.map((col: any) => col.key) || [];
+        // Compute difference if not already present
+        tableData = tableData.map((row: any) => ({
+          ...row,
+          difference: row.proposed_option_price - row.current_option_price,
+        }));
+
+        // Sort by difference in descending order
+        tableData.sort((a: any, b: any) => b.difference - a.difference);
+        this.dataSource = tableData;
+
+        this.displayedColumns =
+          this.data?.headerColumns?.map((col: any) => col.key) || [];
         this.columnLabels = Object.fromEntries(
           this.data?.headerColumns?.map((col: any) => [col.key, col.label]) || []
         );
