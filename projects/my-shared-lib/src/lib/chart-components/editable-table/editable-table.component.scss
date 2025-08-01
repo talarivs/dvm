@@ -119,3 +119,42 @@
   font-weight: bold;
   margin-left: 10px;
 }
+
+.status-container {
+  margin-top: 16px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.success-message,
+.error-message {
+  position: relative;
+  padding: 10px 32px 10px 16px;
+  border-radius: 4px;
+  font-weight: 500;
+  font-size: 14px;
+  max-width: 400px;
+}
+
+.success-message {
+  background-color: #e6ffed;
+  color: #2b7a0b;
+}
+
+.error-message {
+  background-color: #ffe6e6;
+  color: #c62828;
+}
+
+.close-btn {
+  position: absolute;
+  top: 4px;
+  right: 8px;
+  background: transparent;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: inherit;
+}

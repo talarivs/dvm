@@ -272,12 +272,12 @@ fetchData(filters: any) {
           this.isLoading = false;
           this.successMessage = 'Submit successful!';
           this.isValidationSuccessful = false;
-          setTimeout(() => this.clearMessages(), 3000);
+          setTimeout(() => this.clearMessages(), 5000);
         },
         error: (err) => {
           this.isLoading = false;
           this.errorMessage = 'Submit failed. Please try again.';
-          setTimeout(() => this.clearMessages(), 3000);
+          setTimeout(() => this.clearMessages(), 5000);
         },
       });
   }
@@ -321,19 +321,20 @@ fetchData(filters: any) {
           this.isLoading = false;
           this.successMessage = 'Validation successful!';
           this.isValidationSuccessful = true;
-          setTimeout(() => this.clearMessages(), 3000);
+          setTimeout(() => this.clearMessages(), 5000);
         },
         error: (err) => {
           this.isLoading = false;
           this.errorMessage = 'Validation failed. Please try again.';
           this.isValidationSuccessful = false;
-          setTimeout(() => this.clearMessages(), 3000);
+          setTimeout(() => this.clearMessages(), 5000);
         },
       });
   }
 
 
-  private clearMessages() {
+
+  clearMessages() {
     this.successMessage = null;
     this.errorMessage = null;
   }
