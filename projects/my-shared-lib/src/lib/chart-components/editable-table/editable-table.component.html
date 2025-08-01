@@ -13,7 +13,7 @@
       <div class="input-col" *ngFor="let year of yearRange">
         <!-- Opportunity % -->
         <input type="number" [formControl]="getControl('opportunity_' + year)" (change)="onOpportunityChange(year)"
-          (keydown.enter)="onEnter(year, $event)" />
+          (keydown.enter)="onOpportunityEnter(year, $event)" />
 
 
         <!-- Yearly Sales (disabled input) -->
@@ -21,7 +21,7 @@
           placeholder="Yearly Sales" />
 
         <!-- Notes -->
-        <input type="text" [formControl]="getControl('notes_' + year)" placeholder="Notes" />
+        <input type="text" [formControl]="getControl('notes_' + year)" placeholder="Notes" (keydown.enter)="onEnter(year, $event)"/>
       </div>
     </div>
 

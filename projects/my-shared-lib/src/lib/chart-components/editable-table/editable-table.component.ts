@@ -194,11 +194,15 @@ export class EditableTableComponent {
       });
   }
 
-  onEnter(year: number, event: Event) {
+  onOpportunityEnter(year: number, event: Event) {
     this.onOpportunityChange(year);
     (event.target as HTMLElement).blur();
   }
 
+   onEnter(year: number, event: Event) {
+   
+    (event.target as HTMLElement).blur();
+  }
   handleAction(actionKey: string) {
     switch (actionKey) {
       case 'recalculate':
@@ -228,6 +232,13 @@ export class EditableTableComponent {
       if (value !== '' && value !== null && !isNaN(value)) {
         const barKey = `bar${year - this.baseYear}`;
         newBarValues[barKey] = value;
+      }
+
+      const notesControlName = `notes_${year}`;
+      const notesValue = this.form.get(notesControlName)?.value;
+      if (notesValue !== '' && notesValue !== null) {
+        const noteKey = `note${year - this.baseYear}`;
+        newBarValues[noteKey] = notesValue;
       }
     });
 
