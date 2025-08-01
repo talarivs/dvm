@@ -67,6 +67,11 @@
   opacity: 0.85;
 }
 
+.button-col button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
 .button-col .recalculate {
   background-color: #B90E0A;
 }
@@ -92,4 +97,25 @@
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+.status-container {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin-top: 10px;
+  height: 30px; /* To prevent layout shift */
+  width: 100%;
+}
+
+.success-message {
+  color: green;
+  font-weight: bold;
+  margin-left: 10px;
+}
+
+.error-message {
+  color: red;
+  font-weight: bold;
+  margin-left: 10px;
 }

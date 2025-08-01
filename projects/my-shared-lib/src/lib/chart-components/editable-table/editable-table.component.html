@@ -13,7 +13,7 @@
       <div class="input-col" *ngFor="let year of yearRange">
         <!-- Opportunity % -->
         <input type="number" [formControl]="getControl('opportunity_' + year)" (change)="onOpportunityChange(year)"
-          (keydown.enter)="onOpportunityChange(year)" />
+          (keydown.enter)="onEnter(year, $event)" />
 
 
         <!-- Yearly Sales (disabled input) -->
@@ -27,9 +27,16 @@
 
     <!-- Buttons -->
     <div class="button-col">
-      <button class="recalculate" (click)="onRecalculate()">Validate</button>
-      <button class="submit" (click)="onSubmit()">Submit</button>
+      <button class="recalculate" (click)="onRecalculate()" [disabled]="isLoading">Validate</button>
+      <button class="submit" (click)="onSubmit()" [disabled]="!isValidationSuccessful || isLoading">Submit</button>
       <button class="cancel" (click)="onCancel()">Cancel</button>
     </div>
+  </div>
+
+  <!-- Loader and Messages -->
+  <div class="status-container">
+    <mat-progress-spinner *ngIf="isLoading" mode="indeterminate" [diameter]="30"></mat-progress-spinner>
+    <div *ngIf="successMessage" class="success-message">{{ successMessage }}</div>
+    <div *ngIf="errorMessage" class="error-message">{{ errorMessage }}</div>
   </div>
 </div>

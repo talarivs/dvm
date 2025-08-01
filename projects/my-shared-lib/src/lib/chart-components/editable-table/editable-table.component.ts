@@ -40,6 +40,9 @@ export class EditableTableComponent {
   form: FormGroup;
   isLoading = false;
   lastAction: string | null = null; // Track last action
+  successMessage: string | null = null;
+  errorMessage: string | null = null;
+  isValidationSuccessful = false;
 
   baseYear = 2025;
   yearRange: number[] = [2026, 2027, 2028];
@@ -84,6 +87,7 @@ export class EditableTableComponent {
 
   fetchData(filters: any) {
     this.isLoading = true;
+    this.clearMessages();
 
     const sliderRange = filters?.queryParams?.['slider_range'];
     if (Array.isArray(sliderRange) && sliderRange.length === 2) {
@@ -117,6 +121,8 @@ export class EditableTableComponent {
         },
         error: (err) => {
           this.isLoading = false;
+          this.errorMessage = 'Failed to fetch data.';
+          setTimeout(() => this.clearMessages(), 3000);
         },
       });
   }
@@ -159,6 +165,7 @@ export class EditableTableComponent {
   }
 
   onOpportunityChange(year: number): void {
+    this.isValidationSuccessful = false;
     const controlName = `opportunity_${year}`;
     const value = this.form.get(controlName)?.value;
 
@@ -187,6 +194,11 @@ export class EditableTableComponent {
       });
   }
 
+  onEnter(year: number, event: Event) {
+    this.onOpportunityChange(year);
+    (event.target as HTMLElement).blur();
+  }
+
   handleAction(actionKey: string) {
     switch (actionKey) {
       case 'recalculate':
@@ -207,6 +219,8 @@ export class EditableTableComponent {
 
   onSubmit() {
     this.lastAction = 'submit'; // Set last action to submit
+    this.clearMessages();
+    this.isLoading = true;
     const newBarValues: any = {};
     this.yearRange.forEach((year) => {
       const controlName = `opportunity_${year}`;
@@ -234,19 +248,30 @@ export class EditableTableComponent {
           this.updateFormWithApiResponse(res);
           this.globalFilterService.updateFilterSelection('widgetId', [this.widgetId], true);
           this.editedPercentage = {};
+          this.isLoading = false;
+          this.successMessage = 'Submit successful!';
+          this.isValidationSuccessful = false;
+          setTimeout(() => this.clearMessages(), 3000);
         },
-        error: (err) => {},
+        error: (err) => {
+          this.isLoading = false;
+          this.errorMessage = 'Submit failed. Please try again.';
+          setTimeout(() => this.clearMessages(), 3000);
+        },
       });
   }
 
   onCancel() {
     this.lastAction = null; // Reset last action
-    this.form.reset();
     this.editedPercentage = {};
+    this.isValidationSuccessful = false;
+    this.fetchData(this.currentFilters);
   }
 
   onRecalculate() {
     this.lastAction = 'recalculate'; // Set last action to recalculate
+    this.clearMessages();
+    this.isLoading = true;
     const newBarValues: any = {};
     this.yearRange.forEach(year => {
       const controlName = `opportunity_${year}`;
@@ -271,9 +296,23 @@ export class EditableTableComponent {
       .subscribe({
         next: (res: any) => {
           this.updateFormWithApiResponse(res);
+          this.isLoading = false;
+          this.successMessage = 'Validation successful!';
+          this.isValidationSuccessful = true;
+          setTimeout(() => this.clearMessages(), 3000);
         },
-        error: (err) => {},
+        error: (err) => {
+          this.isLoading = false;
+          this.errorMessage = 'Validation failed. Please try again.';
+          this.isValidationSuccessful = false;
+          setTimeout(() => this.clearMessages(), 3000);
+        },
       });
+  }
+
+  private clearMessages() {
+    this.successMessage = null;
+    this.errorMessage = null;
   }
 
   ngOnDestroy(): void {
