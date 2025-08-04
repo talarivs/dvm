@@ -338,7 +338,7 @@ export class GlobalFilterComponent {
         };
     this.globalFilterService.downloadExcel(url,payload).subscribe({
       next: (blob: Blob) => {
-        saveAs(blob, 'customerOverview.xlsx');
+        saveAs(blob, 'customer_overview.xlsx');
       },
       error: (err) => {
         console.error('Download failed', err);
