@@ -29,6 +29,7 @@ export class DrillDownComponent implements AfterViewInit {
   @Input() data!: any;
   grandTotalRow: any;
   filter: any;
+  previouSelection = '';
   @Input() set widgetId(val: string) {
     this._widgetId = val;
   }
@@ -53,7 +54,7 @@ export class DrillDownComponent implements AfterViewInit {
   isLoading = true;
   customerName: any = [];
   engineModel: any = [];
-  customerSpec: any = [];
+  customerSpec = '';
   ids: any = [];
   private unSubscribe$: Subject<void> = new Subject();
   constructor(
@@ -66,7 +67,7 @@ export class DrillDownComponent implements AfterViewInit {
   ngAfterViewInit(): void {
     this.engineModel = [];
     this.customerName = [];
-    this.customerSpec = [];
+    this.customerSpec = '';
     this.ids = [];
     this.highlightedCells = [];
     this.table.recalculate();
@@ -238,17 +239,28 @@ export class DrillDownComponent implements AfterViewInit {
   highlightedCells: any = []
   onCellClick(rowIdx: number, column: any): void {
     const cellId = `${rowIdx}-${column.prop}` // ✅ Use backticks for template string
+    const index = this.highlightedCells.indexOf(cellId);
 
     if (column.name === 'Customer Spec') {
-      // Remove all existing selections for 'Customer Spec'
+      this.previouSelection = column.name;
+      // Remove all existing selections
       this.highlightedCells = this.highlightedCells.filter(
         (id: any) => !id.endsWith(`-${column.prop}`)
       );
       // Add the new one
-      this.highlightedCells.push(cellId);
+      if (index > -1) {
+        this.highlightedCells.splice(index, 1);
+      } else {
+        this.highlightedCells.push(cellId);
+      }
     } else {
+      if (this.previouSelection == 'Customer Spec') {
+        this.highlightedCells = this.highlightedCells.filter(
+          (id: any) => !id.endsWith(`-${column.prop}`)
+        );
+      }
+      this.previouSelection = column.name;
       // Toggle selection for other columns
-      const index = this.highlightedCells.indexOf(cellId);
       if (index > -1) {
         this.highlightedCells.splice(index, 1);
       } else {
@@ -270,7 +282,6 @@ export class DrillDownComponent implements AfterViewInit {
         } else {
           this.customerName.push(selectedName);
         }
-        console.log(this.customerName)
         this.globalFilterService.deleteKey('id');
         this.globalFilterService.deleteKey('customer_spec');
         this.globalFilterService.updateFilterSelection(
@@ -301,20 +312,32 @@ export class DrillDownComponent implements AfterViewInit {
       if (event.column.name == 'Customer Spec') {
         this.globalFilterService.deleteKey('customer_name')
         this.globalFilterService.deleteKey('engine_model_1')
-        this.globalFilterService.updateFilterSelection(
-          'id',
-          event.row['id'],
-          false,
-          this.widgetId,
-          false
-        );
-        this.globalFilterService.updateFilterSelection(
-          'customer_spec',
-          event.row['name'],
-          false,
-          this.widgetId,
-          true
-        );
+
+        console.log(this.customerSpec, event.row['name'])
+        if (this.customerSpec != event.row['name']) {
+          this.customerSpec = event.row['name'];
+
+          console.log("if")
+          this.globalFilterService.updateFilterSelection(
+            'id',
+            event.row['id'],
+            false,
+            this.widgetId,
+            false
+          );
+          this.globalFilterService.updateFilterSelection(
+            'customer_spec',
+            event.row['name'],
+            false,
+            this.widgetId,
+            true
+          );
+        }
+        else {
+          this.customerSpec = '';
+          this.globalFilterService.deleteKey('customer_spec')
+          this.globalFilterService.resetFilterSelection('id')
+        }
       }
     }
   }
