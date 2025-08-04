@@ -30,21 +30,28 @@ export class GlobalFilterService {
     key: string,
     values: any[],
     isQueryParam = false,
-    widgetId?: string
+    widgetId?: string,
+    emit: boolean = true
   ): void {
     this.selectedFilters[key] = values?.[0] || null;
+
     if (isQueryParam) {
       this.filters.queryParams[key] = values;
     } else {
       this.filters.requestParams[key] = values;
     }
+
     this.widgetId = widgetId || null;
-    this.filterSubject.next({
-      ...this.filters,
-      widgetId: this.widgetId,
-    });
-     this.currentSelectedFilter.next({key});
+
+    if (emit) {
+      this.filterSubject.next({
+        ...this.filters,
+        widgetId: this.widgetId,
+      });
+      this.currentSelectedFilter.next({ key });
+    }
   }
+
 
   resetFilterSelection(key: string, isQueryParam = false): void {
     delete this.selectedFilters[key];
@@ -57,6 +64,15 @@ export class GlobalFilterService {
       ...this.filters,
       widgetId: this.widgetId,
     });
+  }
+
+  deleteKey(key: string, isQueryParam = false): void {
+    delete this.selectedFilters[key];
+    if (isQueryParam) {
+      delete this.filters.queryParams[key];
+    } else {
+      delete this.filters.requestParams[key];
+    }
   }
 
   getCurrentFilters(): any {

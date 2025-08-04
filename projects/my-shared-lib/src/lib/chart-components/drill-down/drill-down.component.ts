@@ -47,6 +47,7 @@ export class DrillDownComponent implements AfterViewInit {
   @ViewChild('percentageCell', { static: true })
   percentageCell!: TemplateRef<any>;
   @ViewChild('numberCell', { static: true }) numberCell!: TemplateRef<any>;
+  @ViewChild('table') table: any;
 
   selectedCell: any;
   isLoading = true;
@@ -67,16 +68,16 @@ export class DrillDownComponent implements AfterViewInit {
     this.customerName = [];
     this.customerSpec = [];
     this.ids = [];
-    this.filterSub = combineLatest([
-      this.globalFilterService.currentFilter$,
-      this.globalFilterService.filter$
-    ]).subscribe(([currentFilter, filters]: [any, any]) => {
-      this.filter = filters;
-      // if (currentFilter?.key === 'button') return;
-      if (filters?.widgetId === this.widgetId) return;
-      this.isLoading = true;
-      this.loadAndRenderChart(filters);
-    });
+    this.highlightedCells = [];
+    this.table.recalculate();
+    this.filterSub = this.globalFilterService.filter$
+      .pipe(takeUntil(this.unSubscribe$))
+      .subscribe((filters: any) => {
+        this.filter = filters;
+        if (filters?.widgetId === this.widgetId) return;
+        this.isLoading = true;
+        this.loadAndRenderChart(filters);
+      });
   }
 
   private loadAndRenderChart(filters?: any): void {
@@ -234,67 +235,87 @@ export class DrillDownComponent implements AfterViewInit {
     return header?.prop;
   }
 
-  highlightedCells = ''
+  highlightedCells: any = []
   onCellClick(rowIdx: number, column: any): void {
-    //   if (column.name == 'Customer Spec') {
-    //     const cellId = `${rowIdx}-${column.prop}`;
-    //     // if (this.highlightedCells.has(cellId)) {
-    //     // this.highlightedCells.delete(cellId);
-    //     // } else {
-    //     this.highlightedCells = cellId;
-    //     // }
-    //   }
+    const cellId = `${rowIdx}-${column.prop}` // ✅ Use backticks for template string
+
+    if (column.name === 'Customer Spec') {
+      // Remove all existing selections for 'Customer Spec'
+      this.highlightedCells = this.highlightedCells.filter(
+        (id: any) => !id.endsWith(`-${column.prop}`)
+      );
+      // Add the new one
+      this.highlightedCells.push(cellId);
+    } else {
+      // Toggle selection for other columns
+      const index = this.highlightedCells.indexOf(cellId);
+      if (index > -1) {
+        this.highlightedCells.splice(index, 1);
+      } else {
+        this.highlightedCells.push(cellId);
+      }
+    }
   }
+
+
 
   onCellActivate(event: any) {
     if (event.type === 'click') {
-      // if (event.column.name == 'Customer Name') {
-      //   this.globalFilterService.updateFilterSelection(
-      //     'customer_name',
-      //     event.row['name'],
-      //     false,
-      //     this.widgetId
-      //   );
-      // }
-      // if (event.column.name == 'Engine Model') {
-      //   this.globalFilterService.updateFilterSelection(
-      //     'engine_model_1',
-      //     event.row['name'],
-      //     false,
-      //     this.widgetId
-      //   );
-      // }
+      if (event.column.name == 'Customer Name') {
+        const selectedName = event.row['name'];
+        const index = this.customerName.indexOf(selectedName);
+
+        if (index > -1) {
+          this.customerName.splice(index, 1);
+        } else {
+          this.customerName.push(selectedName);
+        }
+        console.log(this.customerName)
+        this.globalFilterService.deleteKey('id');
+        this.globalFilterService.deleteKey('customer_spec');
+        this.globalFilterService.updateFilterSelection(
+          'customer_name',
+          this.customerName,
+          false,
+          this.widgetId
+        );
+      }
+      if (event.column.name == 'Engine Model') {
+        const selectedName = event.row['name'];
+        const index = this.engineModel.indexOf(selectedName);
+
+        if (index > -1) {
+          this.engineModel.splice(index, 1);
+        } else {
+          this.engineModel.push(selectedName);
+        }
+        this.globalFilterService.deleteKey('id')
+        this.globalFilterService.deleteKey('customer_spec')
+        this.globalFilterService.updateFilterSelection(
+          'engine_model_1',
+          this.engineModel,
+          false,
+          this.widgetId
+        );
+      }
       if (event.column.name == 'Customer Spec') {
-        // if (this.filter.queryParams?.button && this.filter.queryParams?.button[0] == 'FilteredView') {
-        //     this.globalFilterService.updateFilterSelection(
-        //       'id',
-        //       event.row['id'],
-        //       false,
-        //       this.widgetId
-        //     );
-        //     this.globalFilterService.updateFilterSelection(
-        //       'customer_spec',
-        //       event.row['name'],
-        //       false,
-        //       this.widgetId
-        //     );
-        //   }
-        // else {
+        this.globalFilterService.deleteKey('customer_name')
+        this.globalFilterService.deleteKey('engine_model_1')
         this.globalFilterService.updateFilterSelection(
           'id',
           event.row['id'],
           false,
-          this.widgetId
+          this.widgetId,
+          false
         );
         this.globalFilterService.updateFilterSelection(
           'customer_spec',
           event.row['name'],
           false,
-          this.widgetId
+          this.widgetId,
+          true
         );
       }
-      // }
-      // }
     }
   }
   navigateTo(path: string, row: any): void {
