@@ -1,5 +1,6 @@
+import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Subject } from 'rxjs';
+import { Observable, Subject } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
@@ -9,7 +10,7 @@ export class GlobalFilterService {
     queryParams: {},
     requestParams: {},
   };
-
+  constructor(private http: HttpClient) { }
   private widgetId: string | null = null;
   private filterSubject = new Subject<any>();
   private currentSelectedFilter = new Subject<any>();
@@ -39,7 +40,7 @@ export class GlobalFilterService {
       ...this.filters,
       widgetId: this.widgetId,
     });
-     this.currentSelectedFilter.next({key});
+    this.currentSelectedFilter.next({ key });
   }
 
   resetFilterSelection(key: string, isQueryParam = false): void {
@@ -72,5 +73,10 @@ export class GlobalFilterService {
 
   initialTrigger() {
     this.filterSubject.next({ queryParams: {}, requestParams: {}, widgetId: null });
+  }
+  downloadExcel(apiUrl: string, filterPayload: any): Observable<Blob> {
+    return this.http.post(apiUrl,filterPayload, {
+      responseType: 'blob'
+    });
   }
 }
