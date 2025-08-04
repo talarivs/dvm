@@ -282,6 +282,7 @@ export class GlobalFilterComponent {
     const dynamicFilters = this.config?.content
       .filter((elm: any) => {
         const val = this.filterForm.value[elm.key];
+        if (elm?.key === 'customer_spec') return false;
         return (val !== null && val !== undefined && !elm?.isQueryParam &&  !this.autoPatchedKeys.has(elm?.key) );
       })
       .map((elm: any) => {
