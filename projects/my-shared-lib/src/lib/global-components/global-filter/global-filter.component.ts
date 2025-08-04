@@ -24,6 +24,7 @@ import { MatIcon } from '@angular/material/icon';
 import { GlobalFilterService } from '../../shared-services/global-filter-service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ButtonComponent } from '../button/button.component';
+import { saveAs } from 'file-saver';
 
 @Component({
   selector: 'app-global-filter',
@@ -56,7 +57,7 @@ export class GlobalFilterComponent {
     private globalFilterService: GlobalFilterService,
     private route: ActivatedRoute,
     private router: Router
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     const { apiUrl } = this.config;
@@ -207,10 +208,10 @@ export class GlobalFilterComponent {
           const valueArray = Array.isArray(rawValue)
             ? rawValue
             : typeof rawValue === 'string' && rawValue.includes(',')
-            ? rawValue.split(',').map(decodeURIComponent)
-            : isMultiSelect
-            ? [rawValue]
-            : rawValue;
+              ? rawValue.split(',').map(decodeURIComponent)
+              : isMultiSelect
+                ? [rawValue]
+                : rawValue;
 
           const patchValue = valueArray;
 
@@ -225,7 +226,7 @@ export class GlobalFilterComponent {
             formKey,
             patchValue,
             this.filters?.find((elm: any) => elm.key === formKey)?.isQueryParam ||
-              false
+            false
           );
         }
       });
@@ -326,5 +327,22 @@ export class GlobalFilterComponent {
   }
   onButtonSelectionChange(key: string) {
     this.selectedKey = key;
+  }
+  download(url: string) {
+    const payload = {
+          filter: {
+            where: this.getWhereCondition(),
+            join: {},
+            orderBy: {},
+          },
+        };
+    this.globalFilterService.downloadExcel(url,payload).subscribe({
+      next: (blob: Blob) => {
+        saveAs(blob, 'customerOverview.xlsx');
+      },
+      error: (err) => {
+        console.error('Download failed', err);
+      }
+    });
   }
 }
