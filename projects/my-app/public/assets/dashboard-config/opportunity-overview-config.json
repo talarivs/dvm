@@ -71,8 +71,7 @@
         "key": "customer_spec",
         "options": "customer_spec",
         "type": "dropdown",
-        "isMultiSelect": false,
-        "isfirstOptionDefault": true
+        "isMultiSelect": false
 
       },
       {
