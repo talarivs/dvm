@@ -55,7 +55,7 @@ export class DrillDownComponent implements AfterViewInit {
   customerName: any = [];
   engineModel: any = [];
   customerSpec = '';
-  ids: any = [];
+  ids = '';
   private unSubscribe$: Subject<void> = new Subject();
   constructor(
     private configService: ConfigService,
@@ -65,11 +65,6 @@ export class DrillDownComponent implements AfterViewInit {
   }
 
   ngAfterViewInit(): void {
-    this.engineModel = [];
-    this.customerName = [];
-    this.customerSpec = '';
-    this.ids = [];
-    this.highlightedCells = [];
     this.table.recalculate();
     this.filterSub = this.globalFilterService.filter$
       .pipe(takeUntil(this.unSubscribe$))
@@ -82,6 +77,11 @@ export class DrillDownComponent implements AfterViewInit {
   }
 
   private loadAndRenderChart(filters?: any): void {
+    this.highlightedCells = []
+    this.engineModel = [];
+    this.customerName = [];
+    this.customerSpec = '';
+    this.ids = '';
     this.configService.getConfig(this.data.apiUrl, {
       ...this.filter,
       useQueryParams: this.data?.useQueryParams || false,
@@ -316,8 +316,6 @@ export class DrillDownComponent implements AfterViewInit {
         console.log(this.customerSpec, event.row['name'])
         if (this.customerSpec != event.row['name']) {
           this.customerSpec = event.row['name'];
-
-          console.log("if")
           this.globalFilterService.updateFilterSelection(
             'id',
             event.row['id'],
