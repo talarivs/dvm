@@ -12,7 +12,10 @@
 
       <ng-template ng-option-tmp let-item="item" let-index="index">
         <div [title]="item" (click)="onItemClick(item)">
-          <input id="item-{{ index }}" type="checkbox" [checked]="isItemSelected(item)" />
+          <input id="item-{{ index }}" type="checkbox" [checked]="isItemSelected(item)"
+          [matTooltip]="item"
+    matTooltipPosition="right"
+     />
           {{ item }}
         </div>
       </ng-template>

@@ -91,13 +91,13 @@ export class WaterfallStackChartComponent {
     for (const cat of categories) {
       switch (cat) {
         case 'PID': {
-          const pidValue = apiResponse.base.pid;
+          const pidValue = apiResponse?.base?.pid;
           waterfallData.push([cat, 0, pidValue, 2]);
           current = pidValue;
           break;
         }
         case 'DBU Cost': {
-          const dbuBase = apiResponse.base.dbu_prices.dbu_current_price;
+          const dbuBase = apiResponse?.base.dbu_prices?.dbu_current_price;
           const dbuDelta =
             apiResponse.base.dbu_prices.dbu_proposed_price - dbuBase;
 
@@ -109,7 +109,7 @@ export class WaterfallStackChartComponent {
         }
 
         case 'Final Prices': {
-          const finalBase = apiResponse.base.final_prices.current_price;
+          const finalBase = apiResponse?.base.final_prices?.current_price;
           const finalDelta =
             apiResponse.base.final_prices.proposed_price - finalBase;
 

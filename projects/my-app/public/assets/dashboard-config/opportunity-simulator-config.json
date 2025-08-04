@@ -1,7 +1,9 @@
 {
   "dashboard-name": "Opportunity Simulator",
   "filters": {
+
     "apiUrl": "https://dev-off-highway.alpha.simadvisory.com/off_highway/dashboard/drop-down/overview",
+
     "content": [
       {
         "name": "Region",
@@ -104,6 +106,7 @@
       "columns": [
         {
           "widgetId": "widget1",
+          "class": "col-4",
           "rows": [
             {
               "id": "row2",
@@ -116,9 +119,9 @@
                   "parentKey": "salesOpportunity",
                   "value": "data",
                   "title": "Engine System Sales (2024)",
-                  "class": "col-4 col-md-6 col-sm-12 col-lg-6",
+                  "class": "col-12 col-md-12 col-sm-12 col-lg-6",
                   "bgColor": "rgb(240, 240, 240)",
-                  "apiUrl": "/off_highway/dashboard/salesOpportunity",
+                  "apiUrl": "https://dev-off-highway.alpha.simadvisory.com/off_highway/dashboard/salesOpportunity",
                   "prefix": "$",
                   "useFormatStat": true
                 },
@@ -129,10 +132,10 @@
                   "parentKey": "salesOpportunity",
                   "value": "data",
                   "title": "Proposed Engine System Sales",
-                  "class": "col-4 col-md-6 col-sm-12 col-lg-6",
+                  "class": "col-6 col-md-12 col-sm-12 col-lg-6",
                   "bgColor": "rgb(240, 240, 240)",
                   "description": "Current Sale ",
-                  "apiUrl": "/off_highway/dashboard/salesOpportunity",
+                  "apiUrl": "https://dev-off-highway.alpha.simadvisory.com/off_highway/dashboard/salesOpportunity",
                   "prefix": "$",
                   "useFormatStat": true
                 }
@@ -142,34 +145,34 @@
               "id": "row3",
               "columns": [
                 {
+                  "id": "row1",
                   "widgetId": "widget1",
                   "type": "number-stats",
                   "parentKey": "salesOpportunity",
                   "value": "data",
                   "title": "Opportunity \n($)",
-                  "class": "col-4 col-md-6 col-sm-12 col-lg-6",
-
+                  "class": "col-6 col-md-12 col-sm-12 col-lg-6",
                   "bgColor": "rgb(240, 240, 240)",
-                  "apiUrl": "/off_highway/dashboard/salesOpportunity",
+                  "apiUrl": "https://dev-off-highway.alpha.simadvisory.com/off_highway/dashboard/salesOpportunity",
                   "prefix": "$",
                   "key": "opportunity",
                   "useFormatStat": true
                 },
                 {
+                  "id": "row2",
                   "widgetId": "widget2",
                   "type": "number-stats",
                   "key": "opportunity%",
                   "parentKey": "salesOpportunity",
                   "value": "data",
                   "title": "Opportunity \n (%)",
-                  "class": "col-4 col-md-6 col-sm-12 col-lg-6",
-
+                  "class": "col-6 col-md-12 col-sm-12 col-lg-6",
                   "bgColor": "rgb(240, 240, 240)",
-                  "apiUrl": "/off_highway/dashboard/salesOpportunity",
+                  "apiUrl": "https://dev-off-highway.alpha.simadvisory.com/off_highway/dashboard/salesOpportunity",
                   "filterListner": [
                     "widget5"
                   ],
-
+    
                   "useFormatStat": true
                 }
               ]
@@ -177,26 +180,122 @@
           ]
         },
         {
-          "widgetId": "widget5",
-          "type": "line-column-chart",
-          "title": "Total opportunity Yearly Sales and Percentage change",
-          "class": "col-12 col-md-8 col-lg-8",
-          "apiUrl": "/off_highway/dashboard/totalOpportunity/cagr",
-          "dataKey": "totalOpportunity",
-          "xAxis": "years",
-          "barSeries": "priceList",
-          "lineSeries": "percentage",
-		      "editableLineValues": true,  
-          "seriesNames": [
-            "Projected Engine System Sales $",
-            "Opportunity %"
-          ],
-          "yAxisNames": [
-            "Yearly Sales ($)",
-            "Yearly Price Change Percent"
-          ],
-          "useQueryParams": true,
-          "triggerFilterEvent": true
+          "widgetId": "widget2",
+          "class": "col-8",
+          "rows": [
+            {
+              "id": "rowchart",
+              "columns": [
+                {
+                  "widgetId": "widget5",
+                  "type": "line-column-chart",
+                  "title": "Total opportunity Yearly Sales and Percentage change",
+
+                  "class": "col-12 col-md-8 col-lg-12",
+                  "apiUrl": "https://dev-off-highway.alpha.simadvisory.com/off_highway/dashboard/totalOpportunity/cagr",
+
+                  "dataKey": "totalOpportunity",
+                  "xAxis": "years",
+                  "barSeries": "priceList",
+                  "lineSeries": "percentage",
+                  "editableLineValues": false,
+                   "filterListner": [
+                    "widget6"
+                  ],
+                  "seriesNames": [
+                    "Projected Engine System Sales $",
+                    "Opportunity %"
+                  ],
+                  "yAxisNames": [
+                    "Yearly Sales ($)",
+                    "Yearly Price Change Percent"
+                  ],
+                  "useQueryParams": true,
+                  "triggerFilterEvent": true
+                }
+              ]
+            },
+            {
+              "id": "rowEditableTable",
+              "columns": [
+                {
+                  "widgetId": "widget6",
+                  "type": "editable-table",
+                  "title": "Opportunity Simulator Table",
+                  "class": "col-12 col-md-12 col-sm-12 col-lg-12",
+
+
+                  "apiUrl": "https://dev-off-highway.alpha.simadvisory.com/off_highway/dashboard/totalOpportunity/validate",
+                  "submitApiUrl": "https://dev-off-highway.alpha.simadvisory.com/off_highway/dashboard/totalOpportunity/cagr",
+
+                  "useQueryParams": true,
+                  "filterListner": [
+                    "widget5"
+                  ],
+                  "fields": [
+                    {
+                      "label": "Opportunity %",
+                      "key": "opportunity_percent",
+                      "type": "number",
+                      "default": 10
+                    },
+                    {
+                      "label": "Yearly Sales ($)",
+                      "key": "yearly_sales",
+                      "type": "number",
+                      "default": 100000
+                    },
+                    {
+                      "label": "Notes",
+                      "key": "notes",
+                      "type": "text",
+                      "default": ""
+                    }
+                  ],
+                  "actions": [
+                    {
+                      "key": "recalculate",
+                      "label": "Validate",
+                      "type": "button"
+                    },
+                    {
+                      "key": "submit",
+                      "label": "Submit",
+                      "type": "button"
+                    },
+                    {
+                      "key": "cancel",
+                      "label": "Cancel",
+                      "type": "button"
+                    }
+                  ],
+                  "buttons": [
+                    {
+                      "key": "viewType",
+                      "type": "button-group",
+                      "options": [
+                        {
+                          "key": "validate",
+                          "label": "Validate",
+                          "isQueryParam": true
+                        },
+                        {
+                          "key": "submit",
+                          "label": "Submit",
+                          "isQueryParam": true
+                        },
+                        {
+                          "key": "cancel",
+                          "label": "Cancel",
+                          "isQueryParam": true
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
         }
       ]
     }

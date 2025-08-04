@@ -84,6 +84,12 @@
         "label": "Filtered View",
         "type": "button",
         "isQueryParam": true
+      },
+      {
+        "key": "download",
+        "label": "downlaod",
+        "type": "icon",
+        "apiUrl":"https://dev-off-highway.alpha.simadvisory.com/off_highway/dashboard/downloadOption?key=excel"
       }
     ]
   },
