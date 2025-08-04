@@ -7,7 +7,6 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { ConfigService } from '../../shared-services/config.service';
 import { Subject, takeUntil } from 'rxjs';
 import { GlobalFilterService } from '../../shared-services/global-filter-service';
-import { ButtonComponent } from '../../global-components/button/button.component';
 import { formatDecimalWithCommas } from '../../utils/format.utils';
 
 @Component({
@@ -19,7 +18,6 @@ import { formatDecimalWithCommas } from '../../utils/format.utils';
     FormsModule,
     MatButtonModule,
     MatInputModule,
-    ButtonComponent,
     MatProgressSpinnerModule
   ],
   templateUrl: './editable-table.component.html',
@@ -77,8 +75,6 @@ export class EditableTableComponent {
         if (isSelfUpdate && !isSliderFilter) {
           return;
         }
-
-
         this.fetchData(filters);
       });
   }
@@ -115,9 +111,8 @@ export class EditableTableComponent {
       queryParams: queryParamsWithoutWidget,
       useQueryParams: this.data?.useQueryParams || false,
     };
-
     this.configService
-      .getConfig(this.data.apiUrl, finalPayload)
+      .getConfig(this.data.submitApiUrl, finalPayload)
       .pipe(takeUntil(this.unSubscribe$))
       .subscribe({
         next: (res: any) => {
@@ -153,8 +148,6 @@ export class EditableTableComponent {
       if (!this.form.contains(notesKey)) {
         this.form.addControl(notesKey, new FormControl(''));
       }
-
-
       this.form.get(opportunityKey)?.setValue(percentage[year - this.baseYear] ?? '');
       this.form.get(salesKey)?.setValue(priceList[year - this.baseYear] ?? '');
       this.form.get(notesKey)?.setValue(notesList[year - this.baseYear] ?? '');
