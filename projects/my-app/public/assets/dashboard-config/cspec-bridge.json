@@ -1,7 +1,7 @@
 {
   "dashboard-name": "CSpec Bridge",
   "filters": {
-    "apiUrl": "https://dev-off-highway.alpha.simadvisory.com/off_highway/dashboard/drop-down/overview",
+    "apiUrl": "/off_highway/dashboard/drop-down/overview",
     "content": [
       {
         "name": "Region",
@@ -87,7 +87,7 @@
           "title": "Proposed ESP",
           "class": "col-12 col-md-10 col-sm-12 col-lg-12",
 
-          "apiUrl": "https://dev-off-highway.alpha.simadvisory.com/off_highway/dashboard/totalBreakdown",
+          "apiUrl": "/off_highway/dashboard/totalBreakdown",
 
           "categories": [
             "PID",
