@@ -1,5 +1,8 @@
 <div class="card mb-5">
   <div class="card-body">
+    <div class="table-spinner-overlay" *ngIf="isLoading">
+    <mat-spinner diameter="40"></mat-spinner>
+  </div>
     <table mat-table [dataSource]="dataSource" class="mat-elevation-z8" *ngIf="dataSource?.length">
       <ng-container *ngFor="let column of displayedColumns" [matColumnDef]="column">
         <th class="tableheader" mat-header-cell *matHeaderCellDef> {{ columnLabels[column] }} </th>
