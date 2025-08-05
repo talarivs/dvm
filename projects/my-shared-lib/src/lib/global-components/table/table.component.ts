@@ -22,16 +22,22 @@ export class TableComponent implements AfterViewInit {
   columnLabels: { [key: string]: string } = {};
   dataSource: any[] = [];
   private unSubscribe$: Subject<void> = new Subject();
+  @Input() set widgetId(val: string) {
+    this._widgetId = val;
+  }
+  get widgetId(): string {
+    return this._widgetId || this.data?.widgetId;
+  }
+  private _widgetId!: string;
 
-  constructor(    
-      private configService: ConfigService,
-      private globalFilterService: GlobalFilterService
-    ) {}
-
+  constructor(
+    private configService: ConfigService,
+    private globalFilterService: GlobalFilterService
+  ) {}
 
   ngAfterViewInit(): void {
     //  this.loadAndRenderChart();
-     this.globalFilterService.filter$
+    this.globalFilterService.filter$
       .pipe(takeUntil(this.unSubscribe$))
       .subscribe((filters: any) => {
         this.filter = filters;
@@ -39,83 +45,38 @@ export class TableComponent implements AfterViewInit {
         this.isLoading = true;
         this.loadAndRenderChart(filters);
       });
-    }
+  }
 
   private loadAndRenderChart(filters?: any): void {
-    // const payload = this.buildPayload();
 
     this.configService
-      .getConfig(this.data.apiUrl, filters)
+      .getConfig(this.data.apiUrl, filters, 'post', true)
       .pipe(takeUntil(this.unSubscribe$))
       .subscribe({
         next: (res: any) => {
-           let tableData = res?.options || [];
+          let tableData = res?.options || [];
           this.isLoading = false;
           // Compute difference if not already present
-        tableData = tableData.map((row: any) => ({
-          ...row,
-          difference: row.proposed_option_price - row.current_option_price,
-        }));
+          tableData = tableData.map((row: any) => ({
+            ...row,
+            difference: Number((row.proposed_option_price - row.current_option_price).toFixed(3)),
+          }));
 
-        // Sort by difference in descending order
-        tableData.sort((a: any, b: any) => b.difference - a.difference);
-        this.dataSource = tableData;
+          // Sort by difference in descending order
+          tableData.sort((a: any, b: any) => b.difference - a.difference);
+          this.dataSource = tableData;
 
-        this.displayedColumns =
-          this.data?.headerColumns?.map((col: any) => col.key) || [];
-        this.columnLabels = Object.fromEntries(
-          this.data?.headerColumns?.map((col: any) => [col.key, col.label]) ||
-[]
-        );
+          this.displayedColumns =
+            this.data?.headerColumns?.map((col: any) => col.key) || [];
+          this.columnLabels = Object.fromEntries(
+            this.data?.headerColumns?.map((col: any) => [col.key, col.label]) ||
+              []
+          );
         },
         error: (err) => {
           this.isLoading = false;
           console.error('Error loading table data', err);
         },
       });
-  }
-  private buildPayload(): any {
-    const defaultWhere = [
-      // {
-      // Customer Name : 'NA',
-      // Latest Shop Order flag : 'True',
-      // Customer spec : ' ',
-        
-      // },
-      // {
-      //   attributeName: 'latest_shop_order_flag',
-      //   operator: '=',
-      //   attributeValues: [true],
-      //   logicalOperator: 'AND',
-      // },
-      // {
-      //   attributeName: 'customer_spec',
-      //   operator: '!=',
-      //   attributeValues: [''],
-      //   logicalOperator: '',
-      // },
-    ];
-
-    const userFilter = this.filter;
-    if (
-      userFilter?.selectedKey &&
-      userFilter?.selectedValue &&
-      userFilter?.selectedValue.length > 0
-    ) {
-      defaultWhere.push({
-        attributeName: userFilter.selectedKey,
-        operator: '=',
-        attributeValues: [userFilter.selectedValue],
-        logicalOperator: 'AND',
-      });
-    }
-
-    return {
-      filter: {
-        where: defaultWhere,
-        join: {},
-        orderBy: {},
-      },
-    };
   }
 }
