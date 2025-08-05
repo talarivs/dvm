@@ -3,6 +3,7 @@ import {
   AfterViewInit,
   Component,
   Input,
+  OnDestroy,
   TemplateRef,
   ViewChild,
 } from '@angular/core';
@@ -25,7 +26,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
   templateUrl: './drill-down.component.html',
   styleUrl: './drill-down.component.scss',
 })
-export class DrillDownComponent implements AfterViewInit {
+export class DrillDownComponent implements AfterViewInit, OnDestroy {
   @Input() data!: any;
   grandTotalRow: any;
   filter: any;
@@ -345,6 +346,11 @@ export class DrillDownComponent implements AfterViewInit {
     const queryString = new URLSearchParams(queryParams).toString();
     const fullUrl = `${location.origin}/${path}?${queryString}`;
     window.open(fullUrl, '_blank');
+  }
+
+  ngOnDestroy(): void {
+    this.unSubscribe$.next();
+    this.unSubscribe$.complete();
   }
 }
 

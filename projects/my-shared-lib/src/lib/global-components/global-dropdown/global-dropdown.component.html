@@ -11,21 +11,18 @@
       </ng-template>
 
       <ng-template ng-option-tmp let-item="item" let-index="index">
-        <div [title]="item">
-          <input id="item-{{ index }}" type="checkbox" [checked]="isItemSelected(item)" />
+        <div [title]="item" (click)="onItemClick(item)">
+          <input id="item-{{ index }}" type="checkbox" [checked]="isItemSelected(item)"
+          [matTooltip]="item"
+    matTooltipPosition="right"
+     />
           {{ item }}
         </div>
       </ng-template>
 
-      <!-- <ng-template ng-multi-label-tmp let-items="items">
-        <span *ngFor="let item of items.slice(0, 3); let i = index">
-          {{ item }}<span *ngIf="i < 2 && i < items.length - 1">, </span>
-        </span>
-        <span *ngIf="items?.length > 3"> +{{ items.length - 3 }} more </span>
-      </ng-template> -->
       <ng-template ng-multi-label-tmp let-items="items" let-clear="clear">
         <div class="custom-multi-label-wrapper">
-          <ng-container *ngIf="items.length > 0">
+          <ng-container *ngIf="items?.length > 0">
             <div class="ng-value">
               <span class="ng-value-icon left" (click)="clear(items[0])">×</span>
               <span class="ng-value-label">
@@ -33,7 +30,7 @@
               </span>
             </div>
           </ng-container>
-          <span class="tag-summary" *ngIf="items.length > 1">
+          <span class="tag-summary" *ngIf="items?.length > 1">
             +{{ items.length - 1 }} more
           </span>
         </div>

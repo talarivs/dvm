@@ -1,5 +1,6 @@
+import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { BehaviorSubject } from 'rxjs';
+import { Observable, Subject } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
@@ -9,14 +10,10 @@ export class GlobalFilterService {
     queryParams: {},
     requestParams: {},
   };
-
+  constructor(private http: HttpClient) { }
   private widgetId: string | null = null;
-  private filterSubject = new BehaviorSubject<any>({
-    ...this.filters,
-    widgetId: null,
-  });
-  private currentSelectedFilter = new BehaviorSubject<any>({
-  });
+  private filterSubject = new Subject<any>();
+  private currentSelectedFilter = new Subject<any>();
   private selectedFilters: { [key: string]: string | null } = {};
 
   filter$ = this.filterSubject.asObservable();
@@ -42,14 +39,11 @@ export class GlobalFilterService {
     }
 
     this.widgetId = widgetId || null;
-
-    if (emit) {
-      this.filterSubject.next({
-        ...this.filters,
-        widgetId: this.widgetId,
-      });
-      this.currentSelectedFilter.next({ key });
-    }
+    this.filterSubject.next({
+      ...this.filters,
+      widgetId: this.widgetId,
+    });
+    this.currentSelectedFilter.next({ key });
   }
 
 
@@ -85,7 +79,17 @@ export class GlobalFilterService {
   }
 
   clearAllFilters() {
-    this.selectedFilters = {};
     this.filterSubject.next({ queryParams: {}, requestParams: {}, widgetId: null });
+    this.selectedFilters = {};
+    this.currentSelectedFilter.next('');
+  }
+
+  initialTrigger() {
+    this.filterSubject.next({ queryParams: {}, requestParams: {}, widgetId: null });
+  }
+  downloadExcel(apiUrl: string, filterPayload: any): Observable<Blob> {
+    return this.http.post(apiUrl,filterPayload, {
+      responseType: 'blob'
+    });
   }
 }

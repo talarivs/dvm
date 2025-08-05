@@ -1,7 +1,7 @@
 {
   "dashboard-name": "CSpec Bridge",
   "filters": {
-    "apiUrl": "https://dev-off-highway.alpha.simadvisory.com/off_highway/dashboard/dropdown",
+    "apiUrl": "https://dev-off-highway.alpha.simadvisory.com/off_highway/dashboard/drop-down/overview",
     "content": [
       {
         "name": "Region",
@@ -21,7 +21,8 @@
         "name": "Engine-Model",
         "key": "engine_model_1",
         "options": "engine_model_1",
-        "type": "dropdown"
+        "type": "dropdown",
+        "isMultiSelect": true
       },
       {
         "name": "Certification",

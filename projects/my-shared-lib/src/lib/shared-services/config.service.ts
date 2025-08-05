@@ -1,7 +1,6 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { BehaviorSubject, forkJoin, Observable, of } from 'rxjs';
-import { QuadBubbleChartComponent } from '../chart-components/quad-bubble-chart/quad-bubble-chart.component';
+import { Observable } from 'rxjs';
 import { Router } from '@angular/router';
 
 
@@ -51,15 +50,16 @@ export class ConfigService {
     }
 
     const dynamicFilters = Object.entries(requestParamFilters)
-      .filter(([_, value]) => {
-        if (Array.isArray(value)) {
-          const filteredValue = value.filter(v => v !== null);
-          return filteredValue.length > 0;
-        }
-        return value !== null && value !== undefined && value !== '0';
-      })
       .map(([key, value]) => {
-        const updatedValues = Array.isArray(value) ? value.filter(v => v !== null) : [value];
+        const rawValues = Array.isArray(value) ? value.flat(Infinity) : [value]; // recursively flatten the array to any depth eg. [[[]]].
+        const updatedValues = rawValues.filter(v =>
+          v !== null &&
+          v !== undefined &&
+          v !== '' &&
+          !(Array.isArray(v) && v.length === 0)
+        );
+
+      if (updatedValues?.length === 0) return null;
 
         return {
           attributeName: key,
@@ -67,16 +67,19 @@ export class ConfigService {
           attributeValues: updatedValues,
           logicalOperator: 'AND'
         };
-      });
+      })
+    .filter((filter): filter is NonNullable<typeof filter> => filter !== null); //emoves null entries from the array.
 
     // Adjust logicalOperator handling
     if (dynamicFilters.length > 0) {
       dynamicFilters[dynamicFilters.length - 1].logicalOperator = '';
-      if (staticFilters.length > 0)
+      if (staticFilters.length > 0) {
         staticFilters[staticFilters.length - 1].logicalOperator = 'AND';
+      }
     } else {
-      if (staticFilters.length > 0)
+      if (staticFilters.length > 0) {
         staticFilters[staticFilters.length - 1].logicalOperator = '';
+      }
     }
 
     return {

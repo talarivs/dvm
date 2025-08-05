@@ -43,6 +43,13 @@ export class DashboardComponent implements OnInit {
     if (data['configFile']) {
       this.configFileName = data['configFile'];
     }
+    this.globalFilterService.updateAllFilters({
+      queryParams: {},
+      requestParams: {},
+      widgetId: null,
+    });
+    this.globalFilterService.activeFilter = null;
+
     this.globalFilterService.resetFilterSelection('customer_spec');
     this.loadCharts();
   }
