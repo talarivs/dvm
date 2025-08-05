@@ -24,6 +24,7 @@ import { MatIcon } from '@angular/material/icon';
 import { GlobalFilterService } from '../../shared-services/global-filter-service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ButtonComponent } from '../button/button.component';
+import saveAs from 'file-saver';
 
 @Component({
   selector: 'app-global-filter',
