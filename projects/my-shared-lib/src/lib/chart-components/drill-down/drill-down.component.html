@@ -38,8 +38,7 @@
 
     <div *ngIf="!row.isTotal && row.level === column.levelIndex + 1"
       style="display: flex; align-items: center; justify-content: space-between"
-      [ngClass]="{ 'highlight-cell': highlightedCells.includes(rowIndex + '-' + column.prop) }"
-      (click)="onCellClick(rowIndex , column)">
+      [ngClass]="{ 'highlight-cell': highlightedCells.includes(rowIndex + '-' + column.prop) }">
       <div style="display: flex; align-items: center; gap: 4px; cursor: pointer">
         <mat-icon (click)="toggleExpand(row); $event.stopPropagation()" *ngIf="row.children?.length" style="
             font-size: 18px;
