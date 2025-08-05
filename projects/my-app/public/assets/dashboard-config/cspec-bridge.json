@@ -85,8 +85,7 @@
           "widgetId": "widget2-1",
           "type": "waterfall-stack",
           "title": "Proposed ESP",
-          "class": "col-12 col-md-10 col-sm-12 col-lg-12",
-
+          "class": "col-12 col-md-6 col-sm-12 col-lg-6",
           "apiUrl": "https://dev-off-highway.alpha.simadvisory.com/off_highway/dashboard/totalBreakdown",
 
           "categories": [
@@ -104,9 +103,9 @@
         },
 
         {
-          "widgetId": "widget4",
+          "widgetId": "widgetTable",
           "type": "table",
-          "class": "col-12 col-md-10 col-sm-12 col-lg-12",
+          "class": "col-12 col-md-6 col-sm-12 col-lg-6",
           "title": "cspec-table",
           "apiUrl": "http://localhost:8085/off_highway/dashboard/customerSpec",
           "headerColumns": [
