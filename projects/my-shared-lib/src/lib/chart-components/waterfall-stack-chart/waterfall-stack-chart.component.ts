@@ -149,15 +149,19 @@ export class WaterfallStackChartComponent {
       dataset: {
         source: waterfallData,
       },
-      xAxis: {
-        type: 'category',
-        axisLabel: {
-          fontSize: 11,
-          color: '#000',
-        },
-        axisLine: { show: false },
-        axisTick: { show: false },
-      },
+    xAxis: {
+  type: 'category',
+  axisLabel: {
+    fontSize: 10,
+    color: '#000',
+    formatter: function (value: string) {
+      return value.split(' ').join('\n');
+    },
+  },
+  axisLine: { show: false },
+  axisTick: { show: false },
+},
+
       yAxis: {
         type: 'value',
         name: 'ESP ($)',
@@ -166,8 +170,8 @@ export class WaterfallStackChartComponent {
         splitLine: { show: true },
       },
       grid: {
-        left: '3%',
-        right: '3%',
+        right: '5%',
+        left:'4%',
         containLabel: true,
       },
       series: [
@@ -181,7 +185,7 @@ export class WaterfallStackChartComponent {
 
             const startCoord = api.coord([barName, barStart]);
             const endCoord = api.coord([barName, barEnd]);
-            const barWidth = 50;
+            const barWidth = 40;
             let height = startCoord[1] - endCoord[1];
             height = Math.abs(height) < 3 && height !== 0 ? 3 : height;
 
@@ -289,7 +293,7 @@ export class WaterfallStackChartComponent {
         elements: [
           {
             type: 'group',
-            left: '89%',
+            right: '0%',
             top: 0,
             children: [
               {
