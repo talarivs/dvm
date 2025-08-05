@@ -50,6 +50,7 @@ export class GlobalFilterComponent {
   filterForm: FormGroup = new FormGroup({});
   selectedKey: string = '';
   private defaultAppliedKeys = new Set<string>();
+  private manualSelection: Set<string> = new Set();
   private autoPatchedKeys = new Set<string>();
 
   constructor(
@@ -89,6 +90,7 @@ export class GlobalFilterComponent {
             !hasQueryParam &&
             isEmptyValue &&
             options.length > 0 &&
+            !this.defaultAppliedKeys.has(filter.key) &&
             filter?.isfirstOptionDefault;
 
           if (shouldApplyDefault) {
@@ -96,7 +98,7 @@ export class GlobalFilterComponent {
               ? [options[0]]
               : options[0];
             control?.setValue(defaultValue, { emitEvent: false });
-            this.autoPatchedKeys.add(filter?.key);
+            this.defaultAppliedKeys.add(filter?.key);
           }
         });
       }
@@ -110,9 +112,10 @@ export class GlobalFilterComponent {
       )
     );
 
-    //  handling for customer_spec change
+    //  handling for customer_spec change on manual selection
     this.filterForm.get('customer_spec')?.valueChanges.subscribe((val) => {
       if (val !== null && val !== undefined && val !== '') {
+        //  this.manualSelection.add('customer_spec');
         this.autoPatchedKeys.delete('customer_spec');
       }
     });
@@ -166,8 +169,27 @@ export class GlobalFilterComponent {
                 );
                 this.autoPatchedKeys.add(filter?.key);
               }
+
+
+
+              
+            if (options?.length && !this.autoPatchedKeys.has('customer_spec') &&  !!queryParams?.[filter?.key]) {
+                const defaultValue = filter?.isMultiSelect ? [options[0]] : options[0];
+                // control?.setValue(defaultValue, { emitEvent: false });
+
+                  this.globalFilterService.updateFilterSelection(
+                    filter.key,
+                    currentVal,
+                    this.filters.find((elm: any) => elm.key === filter.key)
+                      ?.isQueryParam || false
+                  );
+
+                  this.autoPatchedKeys.add('customer_spec');
+                }
             }
 
+
+            
                 return {
                   ...filter,
                   optionsList: options,
@@ -190,7 +212,7 @@ export class GlobalFilterComponent {
 
     // Map query params to form controls
     const paramKeyToFormKeyMap: { [key: string]: string } = {
-      customerSpec: 'customer_spec',
+      customer_spec: 'customer_spec',
     };
 
     if (!!Object.keys(queryParams)?.length) {
@@ -282,7 +304,7 @@ export class GlobalFilterComponent {
     // Dynamic form filters
     const dynamicFilters = this.config?.content
       .filter((elm: any) => {
-        const val = this.filterForm.value[elm.key];
+        const val = this.filterForm.value[elm?.key];
         if (elm?.key === 'customer_spec') return false;
         return (val !== null && val !== undefined && !elm?.isQueryParam &&  !this.autoPatchedKeys.has(elm?.key) );
       })
@@ -325,7 +347,7 @@ export class GlobalFilterComponent {
     this.filterForm.reset();
     this.selectedKey = '';
     this.autoPatchedKeys.clear();
-
+    this.manualSelection.clear();
     // Reset GlobalFilterService state
     const defaultFilters = {
       queryParams: {},
@@ -339,7 +361,7 @@ export class GlobalFilterComponent {
   onButtonSelectionChange(key: string) {
     this.selectedKey = key;
   }
-  download(url: string) {
+   download(url: string) {
     const payload = {
           filter: {
             where: this.getWhereCondition(),
@@ -349,7 +371,7 @@ export class GlobalFilterComponent {
         };
     this.globalFilterService.downloadExcel(url,payload).subscribe({
       next: (blob: Blob) => {
-        saveAs(blob, 'customer_overview.xlsx');
+        saveAs(blob, 'customerOverview.xlsx');
       },
       error: (err) => {
         console.error('Download failed', err);
