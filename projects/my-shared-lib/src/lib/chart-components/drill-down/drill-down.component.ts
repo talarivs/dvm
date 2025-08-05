@@ -239,95 +239,131 @@ export class DrillDownComponent implements AfterViewInit, OnDestroy {
     return header?.prop;
   }
 
-  buildKey(row: any): string {
-    const names = [];
-    let current = row;
-    while (current) {
-      names.unshift(current.name);
-      current = current.parent;
-    }
-    return names.join('|');  // e.g., SWINGMASTER CORP|B6.7|H4-256-160
-  }
-  toggleSet(set: Set<string>, key: string): void {
-    set.has(key) ? set.delete(key) : set.add(key);
-  }
+toggleSet(set: Set<string>, key: string): void {
+  if (set.has(key)) set.delete(key);
+  else set.add(key);
+}
 
-  setKey(set: Set<string>, key: string, condition: boolean): void {
-    if (condition) set.add(key);
-    else set.delete(key);
-  }
+setKey(set: Set<string>, key: string, condition: boolean): void {
+  if (condition) set.add(key);
+  else set.delete(key);
+}
 
-  toggleArray(arr: string[], value: string): void {
-    const index = arr.indexOf(value);
-    if (index > -1) arr.splice(index, 1);
-    else arr.push(value);
-  }
+toggleArray(arr: string[], value: string): void {
+  const index = arr.indexOf(value);
+  if (index > -1) arr.splice(index, 1);
+  else arr.push(value);
+}
 
+setArray(arr: string[], value: string, add: boolean): void {
+  const index = arr.indexOf(value);
+  if (add && index === -1) arr.push(value);
+  else if (!add && index > -1) arr.splice(index, 1);
+}
 
-  onCellActivate(event: any) {
-    if (event.type !== 'click') return;
+buildKey(row: any): string {
+  const parts = [];
+  if (row.parent?.parent) parts.push(row.parent.parent.name); // Customer
+  if (row.parent && row.level >= 2) parts.push(row.parent.name); // Engine Model
+  parts.push(row.name); // Current row
+  return parts.join('|');
+}
 
-    const columnName = event.column.name;
-    const row = event.row;
-    const key = this.buildKey(row);
-    if (columnName === 'Customer Name' && row.level === 1) {
-      this.toggleSet(this.customerNameKeys, key);
+onCellActivate(event: any) {
+  if (event.type !== 'click') return;
 
-      (row.children || []).forEach((em: any) => {
-        const emKey = `${key}|${em.name}`;
-        this.toggleSet(this.engineModelKeys, emKey);
+  const columnName = event.column.name;
+  const row = event.row;
+  const key = this.buildKey(row);
 
-        (em.children || []).forEach((spec: any) => {
-          const specKey = `${emKey}|${spec.name}`;
-          this.toggleSet(this.customerSpecKeys, specKey);
-          this.toggleArray(this.customerSpec, spec.name);
-        });
+  // --- CUSTOMER NAME LEVEL ---
+  if (columnName === 'Customer Name' && row.level === 1) {
+    const ems = row.children || [];
+
+    // Collect all Customer Spec keys under this Customer Name
+    const allSpecKeys: string[] = [];
+    ems.forEach((em: any) => {
+      const emKey = `${key}|${em.name}`;
+      (em.children || []).forEach((spec: any) => {
+        allSpecKeys.push(`${emKey}|${spec.name}`);
       });
-    }
+    });
 
-    if (columnName === 'Engine Model' && row.level === 2) {
-      this.toggleSet(this.engineModelKeys, key);
-
-      (row.children || []).forEach((spec: any) => {
-        const specKey = `${key}|${spec.name}`;
-        this.toggleSet(this.customerSpecKeys, specKey);
-        this.toggleArray(this.customerSpec, spec.name);
-      });
-
-      const parentKey = this.buildKey(row.parent);
-      const allEMSelected = row.parent.children.every((em: any) =>
-        this.engineModelKeys.has(`${parentKey}|${em.name}`)
-      );
-      this.setKey(this.customerNameKeys, parentKey, allEMSelected);
-    }
-
-    if (columnName === 'Customer Spec' && row.level === 3) {
-      this.toggleSet(this.customerSpecKeys, key);
-      this.toggleArray(this.customerSpec, row.name);
-
-      const emKey = this.buildKey(row.parent);
-      const allSpecsSelected = row.parent.children.every((spec: any) =>
-        this.customerSpecKeys.has(`${emKey}|${spec.name}`)
-      );
-      this.setKey(this.engineModelKeys, emKey, allSpecsSelected);
-
-      const custKey = this.buildKey(row.parent?.parent);
-      const allEMSelected = row.parent.parent.children.every((em: any) =>
-        this.engineModelKeys.has(`${custKey}|${em.name}`)
-      );
-      this.setKey(this.customerNameKeys, custKey, allEMSelected);
-    }
-
-    this.updateHighlightedCells();
-
-    this.globalFilterService.updateFilterSelection(
-      'customer_spec',
-      this.customerSpec,
-      false,
-      this.widgetId,
-      true
+    // If all specs selected -> deselect, else select all
+    const allSelected = allSpecKeys.every((specKey) =>
+      this.customerSpecKeys.has(specKey)
     );
+
+    this.setKey(this.customerNameKeys, key, !allSelected);
+
+    ems.forEach((em: any) => {
+      const emKey = `${key}|${em.name}`;
+      this.setKey(this.engineModelKeys, emKey, !allSelected);
+      (em.children || []).forEach((spec: any) => {
+        const specKey = `${emKey}|${spec.name}`;
+        this.setKey(this.customerSpecKeys, specKey, !allSelected);
+        this.setArray(this.customerSpec, spec.name, !allSelected);
+      });
+    });
   }
+
+  // --- ENGINE MODEL LEVEL ---
+  if (columnName === 'Engine Model' && row.level === 2) {
+    const specs = row.children || [];
+    const specKeys = specs.map((s: any) => `${key}|${s.name}`);
+
+    // If all specs selected -> deselect, else select all
+    const allSelected = specKeys.every((k: string) =>
+      this.customerSpecKeys.has(k)
+    );
+
+    this.setKey(this.engineModelKeys, key, !allSelected);
+
+    specKeys.forEach((specKey: string, i: number) => {
+      this.setKey(this.customerSpecKeys, specKey, !allSelected);
+      this.setArray(this.customerSpec, specs[i].name, !allSelected);
+    });
+
+    // Update Customer Name selection based on all Engine Models
+    const parentKey = this.buildKey(row.parent);
+    const allEMSelected = row.parent.children.every((em: any) =>
+      this.engineModelKeys.has(`${parentKey}|${em.name}`)
+    );
+    this.setKey(this.customerNameKeys, parentKey, allEMSelected);
+  }
+
+  // --- CUSTOMER SPEC LEVEL ---
+  if (columnName === 'Customer Spec' && row.level === 3) {
+    this.toggleSet(this.customerSpecKeys, key);
+    this.toggleArray(this.customerSpec, row.name);
+
+    const emKey = this.buildKey(row.parent);
+    const allSpecsSelected = row.parent.children.every((spec: any) =>
+      this.customerSpecKeys.has(`${emKey}|${spec.name}`)
+    );
+    this.setKey(this.engineModelKeys, emKey, allSpecsSelected);
+
+    const custKey = this.buildKey(row.parent?.parent);
+    const allEMSelected = row.parent.parent.children.every((em: any) =>
+      this.engineModelKeys.has(`${custKey}|${em.name}`)
+    );
+    this.setKey(this.customerNameKeys, custKey, allEMSelected);
+  }
+
+  // Refresh visual highlights
+  this.updateHighlightedCells();
+
+  // Update global filter for customer spec
+  this.globalFilterService.updateFilterSelection(
+    'customer_spec',
+    this.customerSpec,
+    false,
+    this.widgetId,
+    true
+  );
+}
+
+
 
 
   updateHighlightedCells(): void {
