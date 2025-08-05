@@ -11,7 +11,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 import { ConfigService } from '../../shared-services/config.service';
 import { MatMenuModule } from '@angular/material/menu';
-import { combineLatest, Subject, Subscription, takeUntil } from 'rxjs';
+import { Subject, Subscription, takeUntil } from 'rxjs';
 import { GlobalFilterService } from '../../shared-services/global-filter-service';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 @Component({
@@ -30,6 +30,7 @@ export class DrillDownComponent implements AfterViewInit, OnDestroy {
   @Input() data!: any;
   grandTotalRow: any;
   filter: any;
+  previouSelection = '';
   @Input() set widgetId(val: string) {
     this._widgetId = val;
   }
@@ -48,13 +49,15 @@ export class DrillDownComponent implements AfterViewInit, OnDestroy {
   @ViewChild('percentageCell', { static: true })
   percentageCell!: TemplateRef<any>;
   @ViewChild('numberCell', { static: true }) numberCell!: TemplateRef<any>;
+  @ViewChild('table') table: any;
 
   selectedCell: any;
   isLoading = true;
-  customerName: any = [];
-  engineModel: any = [];
+  highlightedCells: any = []
   customerSpec: any = [];
-  ids: any = [];
+  customerNameKeys: Set<string> = new Set();
+  engineModelKeys: Set<string> = new Set();
+  customerSpecKeys: Set<string> = new Set();
   private unSubscribe$: Subject<void> = new Subject();
   constructor(
     private configService: ConfigService,
@@ -64,11 +67,8 @@ export class DrillDownComponent implements AfterViewInit, OnDestroy {
   }
 
   ngAfterViewInit(): void {
-    this.engineModel = [];
-    this.customerName = [];
-    this.customerSpec = [];
-    this.ids = [];
-    this.globalFilterService.filter$
+    this.table.recalculate();
+    this.filterSub = this.globalFilterService.filter$
       .pipe(takeUntil(this.unSubscribe$))
       .subscribe((filters: any) => {
         this.filter = filters;
@@ -79,6 +79,11 @@ export class DrillDownComponent implements AfterViewInit, OnDestroy {
   }
 
   private loadAndRenderChart(filters?: any): void {
+    this.highlightedCells = [];
+    this.customerSpec = [];
+    this.customerNameKeys.clear();
+    this.engineModelKeys.clear();
+    this.customerSpecKeys.clear();
     this.configService.getConfig(this.data.apiUrl, {
       ...this.filter,
       useQueryParams: this.data?.useQueryParams || false,
@@ -100,6 +105,7 @@ export class DrillDownComponent implements AfterViewInit, OnDestroy {
     row.expanded = !row.expanded;
     this.flattenTree(this.rawData);
     this.updateVisibleColumns();
+    this.updateHighlightedCells();
   }
 
   flattenTree(data: any[]): void {
@@ -233,69 +239,113 @@ export class DrillDownComponent implements AfterViewInit, OnDestroy {
     return header?.prop;
   }
 
-  highlightedCells = ''
-  onCellClick(rowIdx: number, column: any): void {
-    //   if (column.name == 'Customer Spec') {
-    //     const cellId = `${rowIdx}-${column.prop}`;
-    //     // if (this.highlightedCells.has(cellId)) {
-    //     // this.highlightedCells.delete(cellId);
-    //     // } else {
-    //     this.highlightedCells = cellId;
-    //     // }
-    //   }
+  buildKey(row: any): string {
+    const names = [];
+    let current = row;
+    while (current) {
+      names.unshift(current.name);
+      current = current.parent;
+    }
+    return names.join('|');  // e.g., SWINGMASTER CORP|B6.7|H4-256-160
+  }
+  toggleSet(set: Set<string>, key: string): void {
+    set.has(key) ? set.delete(key) : set.add(key);
   }
 
-  onCellActivate(event: any) {
-    if (event.type === 'click') {
-      // if (event.column.name == 'Customer Name') {
-      //   this.globalFilterService.updateFilterSelection(
-      //     'customer_name',
-      //     event.row['name'],
-      //     false,
-      //     this.widgetId
-      //   );
-      // }
-      // if (event.column.name == 'Engine Model') {
-      //   this.globalFilterService.updateFilterSelection(
-      //     'engine_model_1',
-      //     event.row['name'],
-      //     false,
-      //     this.widgetId
-      //   );
-      // }
-      if (event.column.name == 'Customer Spec') {
-        // if (this.filter.queryParams?.button && this.filter.queryParams?.button[0] == 'FilteredView') {
-        //     this.globalFilterService.updateFilterSelection(
-        //       'id',
-        //       event.row['id'],
-        //       false,
-        //       this.widgetId
-        //     );
-        //     this.globalFilterService.updateFilterSelection(
-        //       'customer_spec',
-        //       event.row['name'],
-        //       false,
-        //       this.widgetId
-        //     );
-        //   }
-        // else {
-        this.globalFilterService.updateFilterSelection(
-          'id',
-          event.row['id'],
-          false,
-          this.widgetId
-        );
-        this.globalFilterService.updateFilterSelection(
-          'customer_spec',
-          event.row['name'],
-          false,
-          this.widgetId
-        );
-      }
-      // }
-      // }
-    }
+  setKey(set: Set<string>, key: string, condition: boolean): void {
+    if (condition) set.add(key);
+    else set.delete(key);
   }
+
+  toggleArray(arr: string[], value: string): void {
+    const index = arr.indexOf(value);
+    if (index > -1) arr.splice(index, 1);
+    else arr.push(value);
+  }
+
+
+  onCellActivate(event: any) {
+    if (event.type !== 'click') return;
+
+    const columnName = event.column.name;
+    const row = event.row;
+    const key = this.buildKey(row);
+    if (columnName === 'Customer Name' && row.level === 1) {
+      this.toggleSet(this.customerNameKeys, key);
+
+      (row.children || []).forEach((em: any) => {
+        const emKey = `${key}|${em.name}`;
+        this.toggleSet(this.engineModelKeys, emKey);
+
+        (em.children || []).forEach((spec: any) => {
+          const specKey = `${emKey}|${spec.name}`;
+          this.toggleSet(this.customerSpecKeys, specKey);
+          this.toggleArray(this.customerSpec, spec.name);
+        });
+      });
+    }
+
+    if (columnName === 'Engine Model' && row.level === 2) {
+      this.toggleSet(this.engineModelKeys, key);
+
+      (row.children || []).forEach((spec: any) => {
+        const specKey = `${key}|${spec.name}`;
+        this.toggleSet(this.customerSpecKeys, specKey);
+        this.toggleArray(this.customerSpec, spec.name);
+      });
+
+      const parentKey = this.buildKey(row.parent);
+      const allEMSelected = row.parent.children.every((em: any) =>
+        this.engineModelKeys.has(`${parentKey}|${em.name}`)
+      );
+      this.setKey(this.customerNameKeys, parentKey, allEMSelected);
+    }
+
+    if (columnName === 'Customer Spec' && row.level === 3) {
+      this.toggleSet(this.customerSpecKeys, key);
+      this.toggleArray(this.customerSpec, row.name);
+
+      const emKey = this.buildKey(row.parent);
+      const allSpecsSelected = row.parent.children.every((spec: any) =>
+        this.customerSpecKeys.has(`${emKey}|${spec.name}`)
+      );
+      this.setKey(this.engineModelKeys, emKey, allSpecsSelected);
+
+      const custKey = this.buildKey(row.parent?.parent);
+      const allEMSelected = row.parent.parent.children.every((em: any) =>
+        this.engineModelKeys.has(`${custKey}|${em.name}`)
+      );
+      this.setKey(this.customerNameKeys, custKey, allEMSelected);
+    }
+
+    this.updateHighlightedCells();
+
+    this.globalFilterService.updateFilterSelection(
+      'customer_spec',
+      this.customerSpec,
+      false,
+      this.widgetId,
+      true
+    );
+  }
+
+
+  updateHighlightedCells(): void {
+    this.highlightedCells = [];
+    this.flattenedRows.forEach((row, idx) => {
+      const key = this.buildKey(row);
+      if (
+        (row.level === 1 && this.customerNameKeys.has(key)) ||
+        (row.level === 2 && this.engineModelKeys.has(key)) ||
+        (row.level === 3 && this.customerSpecKeys.has(key))
+      ) {
+        this.highlightedCells.push(`${idx}-name`);
+      }
+    });
+  }
+
+
+
   navigateTo(path: string, row: any): void {
     const queryParams: any = {};
     if (row?.name) queryParams.customer_spec = row.name;

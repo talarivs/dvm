@@ -366,16 +366,16 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
           'customer_spec',
           [params.data.customer_spec],
           false,
-          this.widgetId
+          this.widgetId,
+          false
         );
         this.globalFilterService.updateFilterSelection(
           'id',
           [params.data.id],
           false,
-          this.widgetId
+          this.widgetId,
+          true
         );
-        // Optional: if you want to drilldown
-        // this.setDrilldown?.(params.data.name);
       }
     });
   }
