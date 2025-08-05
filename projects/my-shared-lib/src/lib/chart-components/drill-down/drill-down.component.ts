@@ -298,7 +298,7 @@ export class DrillDownComponent implements AfterViewInit, OnDestroy {
   }
   navigateTo(path: string, row: any): void {
     const queryParams: any = {};
-    if (row?.name) queryParams.customerSpec = row.name;
+    if (row?.name) queryParams.customer_spec = row.name;
     const queryString = new URLSearchParams(queryParams).toString();
     const fullUrl = `${location.origin}/${path}?${queryString}`;
     window.open(fullUrl, '_blank');

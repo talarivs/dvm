@@ -126,7 +126,7 @@ export class WaterfallStackChartComponent {
 
         default: {
           const key = labelToSeriesKey[cat];
-          const value = apiResponse.series[key] || 0;
+          const value = apiResponse?.series[key] || 0;
           const next = current + value;
           waterfallData.push([cat, current, next, 0]);
           current = next;
