@@ -2,7 +2,7 @@
   "dashboard-name": "Opportunity Simulator",
   "filters": {
 
-    "apiUrl": "https://dev-off-highway.alpha.simadvisory.com/off_highway/dashboard/drop-down/overview",
+    "apiUrl": "/off_highway/dashboard/drop-down/overview",
 
     "content": [
       {
@@ -121,7 +121,7 @@
                   "title": "Engine System Sales (2024)",
                   "class": "col-12 col-md-12 col-sm-12 col-lg-6",
                   "bgColor": "rgb(240, 240, 240)",
-                  "apiUrl": "https://dev-off-highway.alpha.simadvisory.com/off_highway/dashboard/salesOpportunity",
+                  "apiUrl": "/off_highway/dashboard/salesOpportunity",
                   "prefix": "$",
                   "useFormatStat": true
                 },
@@ -135,7 +135,7 @@
                   "class": "col-6 col-md-12 col-sm-12 col-lg-6",
                   "bgColor": "rgb(240, 240, 240)",
                   "description": "Current Sale ",
-                  "apiUrl": "https://dev-off-highway.alpha.simadvisory.com/off_highway/dashboard/salesOpportunity",
+                  "apiUrl": "/off_highway/dashboard/salesOpportunity",
                   "prefix": "$",
                   "useFormatStat": true
                 }
@@ -153,7 +153,7 @@
                   "title": "Opportunity \n($)",
                   "class": "col-6 col-md-12 col-sm-12 col-lg-6",
                   "bgColor": "rgb(240, 240, 240)",
-                  "apiUrl": "https://dev-off-highway.alpha.simadvisory.com/off_highway/dashboard/salesOpportunity",
+                  "apiUrl": "/off_highway/dashboard/salesOpportunity",
                   "prefix": "$",
                   "key": "opportunity",
                   "useFormatStat": true
@@ -168,7 +168,7 @@
                   "title": "Opportunity \n (%)",
                   "class": "col-6 col-md-12 col-sm-12 col-lg-6",
                   "bgColor": "rgb(240, 240, 240)",
-                  "apiUrl": "https://dev-off-highway.alpha.simadvisory.com/off_highway/dashboard/salesOpportunity",
+                  "apiUrl": "/off_highway/dashboard/salesOpportunity",
                   "filterListner": [
                     "widget5"
                   ],
@@ -192,7 +192,7 @@
                   "title": "Total opportunity Yearly Sales and Percentage change",
 
                   "class": "col-12 col-md-8 col-lg-12",
-                  "apiUrl": "https://dev-off-highway.alpha.simadvisory.com/off_highway/dashboard/totalOpportunity/cagr",
+                  "apiUrl": "/off_highway/dashboard/totalOpportunity/cagr",
 
                   "dataKey": "totalOpportunity",
                   "xAxis": "years",
@@ -225,8 +225,8 @@
                   "class": "col-12 col-md-12 col-sm-12 col-lg-12",
 
 
-                  "apiUrl": "https://dev-off-highway.alpha.simadvisory.com/off_highway/dashboard/totalOpportunity/validate",
-                  "submitApiUrl": "https://dev-off-highway.alpha.simadvisory.com/off_highway/dashboard/totalOpportunity/cagr",
+                  "apiUrl": "/off_highway/dashboard/totalOpportunity/validate",
+                  "submitApiUrl": "/off_highway/dashboard/totalOpportunity/cagr",
 
                   "useQueryParams": true,
                   "filterListner": [

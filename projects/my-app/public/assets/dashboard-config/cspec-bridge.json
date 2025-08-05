@@ -1,7 +1,7 @@
 {
   "dashboard-name": "CSpec Bridge",
   "filters": {
-    "apiUrl": "https://dev-off-highway.alpha.simadvisory.com/off_highway/dashboard/drop-down/overview",
+    "apiUrl": "/off_highway/dashboard/drop-down/overview",
     "content": [
       {
         "name": "Region",
@@ -107,7 +107,7 @@
           "type": "table",
           "class": "col-12 col-md-5 col-sm-12 col-lg-5",
           "title": "cspec-table",
-          "apiUrl": "http://localhost:8085/off_highway/dashboard/customerSpec",
+          "apiUrl": "/off_highway/dashboard/customerSpec",
           "headerColumns": [
             { "key": "option_name", "label": "Option Name" },
             { "key": "current_option_price", "label": "Current Price ($)" },
