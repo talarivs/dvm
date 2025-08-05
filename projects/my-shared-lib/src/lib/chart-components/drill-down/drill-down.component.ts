@@ -55,8 +55,9 @@ export class DrillDownComponent implements AfterViewInit, OnDestroy {
   isLoading = true;
   customerName: any = [];
   engineModel: any = [];
-  customerSpec = '';
-  ids = '';
+  customerSpec: any = [];
+  highlightedCells: any = []
+
   private unSubscribe$: Subject<void> = new Subject();
   constructor(
     private configService: ConfigService,
@@ -81,8 +82,7 @@ export class DrillDownComponent implements AfterViewInit, OnDestroy {
     this.highlightedCells = []
     this.engineModel = [];
     this.customerName = [];
-    this.customerSpec = '';
-    this.ids = '';
+    this.customerSpec = [];
     this.configService.getConfig(this.data.apiUrl, {
       ...this.filter,
       useQueryParams: this.data?.useQueryParams || false,
@@ -237,109 +237,103 @@ export class DrillDownComponent implements AfterViewInit, OnDestroy {
     return header?.prop;
   }
 
-  highlightedCells: any = []
-  onCellClick(rowIdx: number, column: any): void {
-    const cellId = `${rowIdx}-${column.prop}` // ✅ Use backticks for template string
-    const index = this.highlightedCells.indexOf(cellId);
+  
+highlightedLogicalMap = new Set<string>(); // stores all selected logical cellIds
 
-    if (column.name === 'Customer Spec') {
-      this.previouSelection = column.name;
-      // Remove all existing selections
-      this.highlightedCells = this.highlightedCells.filter(
-        (id: any) => !id.endsWith(`-${column.prop}`)
-      );
-      // Add the new one
-      if (index > -1) {
-        this.highlightedCells.splice(index, 1);
-      } else {
-        this.highlightedCells.push(cellId);
-      }
+onCellClick(rowIdx: number, column: any): void {
+  const cellId = `${rowIdx}-${column.prop}`;
+  const row = this.flattenedRows[rowIdx];
+  const isCustomerLevel = column.name === 'Customer Name' && row.level === 1;
+
+  const toggleLogicalHighlight = (id: string) => {
+    if (this.highlightedLogicalMap.has(id)) {
+      this.highlightedLogicalMap.delete(id);
     } else {
-      if (this.previouSelection == 'Customer Spec') {
-        this.highlightedCells = this.highlightedCells.filter(
-          (id: any) => !id.endsWith(`-${column.prop}`)
-        );
-      }
-      this.previouSelection = column.name;
-      // Toggle selection for other columns
-      if (index > -1) {
-        this.highlightedCells.splice(index, 1);
-      } else {
-        this.highlightedCells.push(cellId);
+      this.highlightedLogicalMap.add(id);
+    }
+  };
+
+  toggleLogicalHighlight(cellId);
+
+  if (isCustomerLevel) {
+    for (let i = rowIdx + 1; i < this.flattenedRows.length; i++) {
+      const child = this.flattenedRows[i];
+      if (child.level === row.level) break;
+
+      if (child.level === 2 || child.level === 3) {
+        const childId = `${i}-name`;
+        toggleLogicalHighlight(childId);
       }
     }
   }
+  // Recalculate visible highlighted cells
+  this.highlightedCells = this.flattenedRows.map((row, i) => {
+    const id = `${i}-name`;
+    return this.highlightedLogicalMap.has(id) ? id : null;
+  }).filter(Boolean);
+}
 
+onCellActivate(event: any) {
+  if (event.type !== 'click') return;
 
+  const columnName = event.column.name;
 
-  onCellActivate(event: any) {
-    if (event.type === 'click') {
-      if (event.column.name == 'Customer Name') {
-        const selectedName = event.row['name'];
-        const index = this.customerName.indexOf(selectedName);
+  // Handle Customer Name or Engine Model columns
+  if (['Customer Name', 'Engine Model'].includes(columnName)) {
+    const childNames =
+      columnName === 'Customer Name'
+        ? event.row.children
+            ?.flatMap((item: any) => item.children || [])
+            .map((child: any) => child.name) || []
+        : event.row.children?.map((child: any) => child.name) || [];
 
-        if (index > -1) {
-          this.customerName.splice(index, 1);
-        } else {
-          this.customerName.push(selectedName);
-        }
-        this.globalFilterService.deleteKey('id');
-        this.globalFilterService.deleteKey('customer_spec');
-        this.globalFilterService.updateFilterSelection(
-          'customer_name',
-          this.customerName,
-          false,
-          this.widgetId
-        );
-      }
-      if (event.column.name == 'Engine Model') {
-        const selectedName = event.row['name'];
-        const index = this.engineModel.indexOf(selectedName);
+    const anyChildExists = childNames.some((name: any) =>
+      this.customerSpec.includes(name)
+    );
 
-        if (index > -1) {
-          this.engineModel.splice(index, 1);
-        } else {
-          this.engineModel.push(selectedName);
-        }
-        this.globalFilterService.deleteKey('id')
-        this.globalFilterService.deleteKey('customer_spec')
-        this.globalFilterService.updateFilterSelection(
-          'engine_model_1',
-          this.engineModel,
-          false,
-          this.widgetId
-        );
-      }
-      if (event.column.name == 'Customer Spec') {
-        this.globalFilterService.deleteKey('customer_name')
-        this.globalFilterService.deleteKey('engine_model_1')
-
-        console.log(this.customerSpec, event.row['name'])
-        if (this.customerSpec != event.row['name']) {
-          this.customerSpec = event.row['name'];
-          this.globalFilterService.updateFilterSelection(
-            'id',
-            event.row['id'],
-            false,
-            this.widgetId,
-            false
-          );
-          this.globalFilterService.updateFilterSelection(
-            'customer_spec',
-            event.row['name'],
-            false,
-            this.widgetId,
-            true
-          );
-        }
-        else {
-          this.customerSpec = '';
-          this.globalFilterService.deleteKey('customer_spec')
-          this.globalFilterService.resetFilterSelection('id')
-        }
-      }
+    if (anyChildExists) {
+      this.customerSpec = this.customerSpec.filter(
+        (name: any) => !childNames.includes(name)
+      );
+    } else {
+      const uniqueToAdd = childNames.filter(
+        (name: any) => !this.customerSpec.includes(name)
+      );
+      this.customerSpec.push(...uniqueToAdd);
     }
+
+    this.globalFilterService.updateFilterSelection(
+      'customer_spec',
+      this.customerSpec,
+      false,
+      this.widgetId,
+      true
+    );
   }
+
+  // Handle Customer Spec column
+  if (columnName === 'Customer Spec') {
+    const selectedName = event.row.name;
+    const index = this.customerSpec.indexOf(selectedName);
+
+    if (index > -1) {
+      this.customerSpec.splice(index, 1);
+    } else {
+      this.customerSpec.push(selectedName);
+    }
+
+    this.globalFilterService.updateFilterSelection(
+      'customer_spec',
+      this.customerSpec,
+      false,
+      this.widgetId,
+      true
+    );
+  }
+}
+
+
+
   navigateTo(path: string, row: any): void {
     const queryParams: any = {};
     if (row?.name) queryParams.customerSpec = row.name;

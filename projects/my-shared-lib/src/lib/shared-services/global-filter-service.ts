@@ -29,7 +29,7 @@ export class GlobalFilterService {
     isQueryParam = false,
     widgetId?: string,
     emit: boolean = true
-  ): void {
+    ): void {
     this.selectedFilters[key] = values?.[0] || null;
 
     if (isQueryParam) {
@@ -37,13 +37,14 @@ export class GlobalFilterService {
     } else {
       this.filters.requestParams[key] = values;
     }
-
     this.widgetId = widgetId || null;
+    if (emit) {
     this.filterSubject.next({
       ...this.filters,
       widgetId: this.widgetId,
     });
     this.currentSelectedFilter.next({ key });
+  }
   }
 
 
