@@ -119,7 +119,7 @@ export class ConfigService {
   }
 
 
-  getConfig(url: string, filters?: any, method = 'post'): Observable<any> {
+  getConfig(url: string, filters?: any, method = 'post', isTable = false): Observable<any> {
   const useQueryParams = filters?.useQueryParams === true;
 
   if (filters && 'useQueryParams' in filters) {
@@ -131,6 +131,10 @@ export class ConfigService {
     ? this.buildQueryParams(filters?.queryParams || {})
     : new HttpParams();
 
+  if (!!isTable) {
+    payload.filter.where = payload.filter.where.filter((elm: any) => elm.attributeName === 'customer_spec');
+  }
+
   return method === 'post'
     ? this.http.post<any>(url, payload, { params: queryParams })
     : this.http.get(url, { params: queryParams });
@@ -140,5 +144,9 @@ export class ConfigService {
 
   getDropdownOptions(url: string, payload: any): Observable<any> {
     return this.http.post(url, payload);
+  }
+
+  getData(url: string) {
+    return this.http.get(url)
   }
 }

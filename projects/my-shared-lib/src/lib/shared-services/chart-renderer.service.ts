@@ -16,6 +16,7 @@ import { CombinedChartComponent } from '../chart-components/combined-chart/combi
 import { MatSliderComponent } from '../global-components/mat-slider/mat-slider.component';
 import { WaterfallStackChartComponent } from '../chart-components/waterfall-stack-chart/waterfall-stack-chart.component';
 import { InputBoxComponent } from '../global-components/input-box/input-box.component';
+import { TableComponent } from '../global-components/table/table.component';
 import { EditableTableComponent } from '../chart-components/editable-table/editable-table.component';
 
 
@@ -89,6 +90,9 @@ export class ChartRendererService {
             case 'editable-table':
                 component = EditableTableComponent;
                 break;
+             case 'table':
+                component = TableComponent;
+                break; 
             default:
                 console.error(`Unknown chart type: ${type}`);
                 return;

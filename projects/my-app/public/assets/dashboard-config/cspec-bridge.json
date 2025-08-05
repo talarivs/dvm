@@ -85,9 +85,8 @@
           "widgetId": "widget2-1",
           "type": "waterfall-stack",
           "title": "Proposed ESP",
-          "class": "col-12 col-md-10 col-sm-12 col-lg-12",
-
-          "apiUrl": "/off_highway/dashboard/totalBreakdown",
+          "class": "col-12 col-md-7 col-sm-12 col-lg-7",
+          "apiUrl": "https://dev-off-highway.alpha.simadvisory.com/off_highway/dashboard/totalBreakdown",
 
           "categories": [
             "PID",
@@ -101,8 +100,26 @@
             "DBU Imp",
             "Final Prices"
           ]
+        },
+
+        {
+          "widgetId": "widgetTable",
+          "type": "table",
+          "class": "col-12 col-md-5 col-sm-12 col-lg-5",
+          "title": "cspec-table",
+          "apiUrl": "/off_highway/dashboard/customerSpec",
+          "headerColumns": [
+            { "key": "option_name", "label": "Option Name" },
+            { "key": "current_option_price", "label": "Current Price ($)" },
+            { "key": "proposed_option_price", "label": "Proposed Price ($)" },
+            { "key": "difference", "label": "Difference ($)" }
+          ]
+           
         }
       ]
     }
+
+
+    
   ]
 }

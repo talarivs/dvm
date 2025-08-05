@@ -24,7 +24,6 @@ import { MatIcon } from '@angular/material/icon';
 import { GlobalFilterService } from '../../shared-services/global-filter-service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ButtonComponent } from '../button/button.component';
-import { saveAs } from 'file-saver';
 
 @Component({
   selector: 'app-global-filter',
@@ -45,7 +44,7 @@ import { saveAs } from 'file-saver';
 })
 export class GlobalFilterComponent {
   @Input() config!: any;
-  filters: any[] = [];
+  filters!: any[];
   options: any = {};
   filterForm: FormGroup = new FormGroup({});
   selectedKey: string = '';
@@ -59,19 +58,18 @@ export class GlobalFilterComponent {
     private globalFilterService: GlobalFilterService,
     private route: ActivatedRoute,
     private router: Router
-  ) { }
+  ) {}
 
   ngOnInit(): void {
     const { apiUrl } = this.config;
     this.filters = this.config?.content || [];
     const queryParams = this.route?.snapshot?.queryParams;
 
-  // Add  forms controls
     this.filters.forEach((item: any) => {
       this.filterForm.addControl(item?.key, new FormControl(null));
     });
 
-    // Load static dropdown filters
+    //  Pre-fetch all static filters and apply defaults
     this.filters.forEach((filter, index) => {
       if (filter?.options === 'data' && filter?.apiUrl?.startsWith('assets/')) {
         this.http.get(filter?.apiUrl).subscribe((staticRes: any) => {
@@ -94,7 +92,7 @@ export class GlobalFilterComponent {
             filter?.isfirstOptionDefault;
 
           if (shouldApplyDefault) {
-            const defaultValue = filter?.isMultiSelect
+            const defaultValue = filter.isMultiSelect
               ? [options[0]]
               : options[0];
             control?.setValue(defaultValue, { emitEvent: false });
@@ -104,7 +102,7 @@ export class GlobalFilterComponent {
       }
     });
 
-    // Initial valueChanges observable Listen to valueChanges AFTER local dropdowns are pre-loaded
+    // Listen to valueChanges AFTER local dropdowns are pre-loaded
     let valueChange$ = this.filterForm.valueChanges.pipe(
       debounceTime(200), // avoid back-to-back calls
       distinctUntilChanged(
@@ -124,17 +122,14 @@ export class GlobalFilterComponent {
     if (!Object.keys(queryParams)?.length) {
       valueChange$ = this.filterForm.valueChanges.pipe(
         startWith(this.filterForm.value),
-        debounceTime(200),
+        debounceTime(200), // avoid back-to-back calls
         distinctUntilChanged(
           (prev, curr) => JSON.stringify(prev) === JSON.stringify(curr)
         )
       );
     }
-
-    // Subscribe to valueChanges to fetch updated dropdowns
     valueChange$
       .subscribe((val) => {
-      setTimeout(() => {
         const payload = {
           filter: {
             where: this.getWhereCondition(),
@@ -151,11 +146,12 @@ export class GlobalFilterComponent {
                 const options = res[filter.key];
 
                 const control = this.filterForm.get(filter.key);
-
+                const hasQueryParam = !!queryParams?.[filter.key];
                 const currentVal = control?.value;
 
-              const isEmptyValue =
-                !currentVal || (Array.isArray(currentVal) && !currentVal?.length);
+                const isEmptyValue =
+                  currentVal === null ||
+                  (Array.isArray(currentVal) && currentVal?.length === 0);
 
             if (options?.length > 0 && !!filter?.isfirstOptionDefault) {
               if (isEmptyValue || this.autoPatchedKeys.has(filter?.key)) {
@@ -197,20 +193,17 @@ export class GlobalFilterComponent {
               }
               return filter;
             });
-
-        // Update shared options
             if (!!res) {
-              Object.entries(res).forEach(([key, value]) => {
+              Object.entries(res)?.map(([key, value]) => {
                 if (this.globalFilterService.activeFilter !== key) {
                   this.options[key] = value;
                 }
               });
             }
           });
-        }, 200);
       });
 
-    // Map query params to form controls
+    //  Handle query param
     const paramKeyToFormKeyMap: { [key: string]: string } = {
       customer_spec: 'customer_spec',
     };
@@ -228,37 +221,28 @@ export class GlobalFilterComponent {
           const valueArray = Array.isArray(rawValue)
             ? rawValue
             : typeof rawValue === 'string' && rawValue.includes(',')
-              ? rawValue.split(',').map(decodeURIComponent)
-              : isMultiSelect
-                ? [rawValue]
-                : rawValue;
+            ? rawValue.split(',').map(decodeURIComponent)
+            : isMultiSelect
+            ? [rawValue]
+            : rawValue;
+
+          const patchValue = valueArray;
 
           this.filterForm.patchValue(
             {
-              [formKey]: valueArray,
+              [formKey]: patchValue,
             },
             { emitEvent: true }
           );
           // this.globalFilterService.activeFilter = formKey;
-          this.filterForm.updateValueAndValidity({ emitEvent: true });
           this.globalFilterService.updateFilterSelection(
             formKey,
-            valueArray,
+            patchValue,
             this.filters?.find((elm: any) => elm.key === formKey)?.isQueryParam ||
-             false
+              false
           );
         }
       });
-
-      //  Manual trigger to ensure chart API fires even if valueChanges doesn't
-      setTimeout(() => {
-        const filters = this.globalFilterService.getCurrentFilters();
-        this.globalFilterService.updateAllFilters({
-          queryParams: filters.queryParams,
-          requestParams: filters.requestParams,
-          widgetId: null,
-        });
-      }, 300);
     } else {
       setTimeout(() => {
         this.globalFilterService.initialTrigger();
@@ -316,8 +300,6 @@ export class GlobalFilterComponent {
 
         // Skip filters with empty values
         if (!values?.length || values.every((v) => v === null || v === '')) {
-             // ALSO delete from GlobalFilterService requestParams to avoid stale state
-           this.globalFilterService.resetFilterSelection(elm.key);
           return null;
         }
 
