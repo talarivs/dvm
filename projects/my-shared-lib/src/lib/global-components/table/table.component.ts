@@ -75,7 +75,7 @@ export class TableComponent implements AfterViewInit {
         },
         error: (err) => {
           this.isLoading = false;
-          console.error('Error loading table data', err);
+          // console.error('Error loading table data', err);
         },
       });
   }
