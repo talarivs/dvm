@@ -1,40 +1,47 @@
 .chart-and-inputs {
   display: flex;
   flex-direction: column;
-  align-items: end;
-//   margin-top: 20px;
 }
 
 .aligned-inputs {
   display: flex;
-  justify-content: flex-end;
-  gap: 40px;
-//   margin-top: 10px;
 }
 
 .label-col {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
   font-weight: bold;
+  gap: 13%;
 }
 
 .input-cols {
-  display: flex;
-  gap: 70px;
+  display: grid;
+  width: 73%;
+  gap: 2%;
 }
 
 .input-col {
   display: flex;
   flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: fadeSlideIn 0.5s ease-out forwards;
   gap: 15px;
 }
 
-.input-col input {
-  width: 100px;
+.input-col input,
+.input-col textarea {
+  width: 70%;
   padding: 6px;
   border-radius: 4px;
   border: 1px solid #ccc;
+  text-align: center;
+}
+
+.input-col textarea {
+  text-align: left;
 }
 
 .button-group {
@@ -45,11 +52,10 @@
 
 
 .button-col {
-  width: 110px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  margin-left: auto;
+  gap: 10%;
+  justify-content: center;
 }
 
 .button-col button {
@@ -83,14 +89,6 @@
 .button-col .cancel {
   background-color: #B90E0A;
 }
-.input-col {
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-  opacity: 0;
-  transform: translateY(10px);
-  animation: fadeSlideIn 0.5s ease-out forwards;
-}
 
 @keyframes fadeSlideIn {
   to {
@@ -104,7 +102,8 @@
   align-items: center;
   justify-content: flex-end;
   margin-top: 10px;
-  height: 30px; /* To prevent layout shift */
+  height: 30px;
+  /* To prevent layout shift */
   width: 100%;
 }
 
