@@ -6,40 +6,18 @@ import { AuthGuard } from './shared/guards/auth.guard';
 export const routes: Routes = [
   {
     path: '',
-    redirectTo: 'opportunity-overview',
+    redirectTo: 'example-dashboard',
     pathMatch: 'full',
   },
   {
-    path: 'opportunity-simulator',
+    path: 'example-dashboard',
     component: DashboardComponent,
     canActivate: [AuthGuard],
-    data: { configFile: 'opportunity-simulator-config.json' },
+    data: { configFile: 'example.json' },
   },
-  {
-    path: 'opportunity-overview',
-    component: DashboardComponent,
-    canActivate: [AuthGuard],
-    data: { configFile: 'opportunity-overview-config.json' },
-  },
-  {
-    path: 'sales-overview',
-    component: BarChartComponent,
-    canActivate: [AuthGuard],
-  },
-  {
-    path: 'customer-overview',
-    component: DashboardComponent,
-    data: { configFile: 'customer-overview.json' },
-    canActivate: [AuthGuard],
-  },
-    {
-    path: 'cspec-bridge',
-    component: DashboardComponent,
-    data: { configFile: 'cspec-bridge.json' },
-    canActivate: [AuthGuard],
-    },
+  
     {
     path: '**',
-    redirectTo: 'opportunity-overview',
+    redirectTo: 'example-dashboard',
   },
 ];

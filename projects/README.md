@@ -1,175 +1,185 @@
 # Generic Angular Visualization Framework
 
-## 1. Overview
+**Version: 2.0**
 
-This repository serves as a generic and powerful base branch for building configuration-driven data visualization dashboards. It provides a rich set of reusable components, services, and a flexible architecture designed to accelerate the development of new projects.
+## 1. Philosophy: Configuration Over Code
 
-The core philosophy is to define the entire application structure—dashboards, widgets, filters, and data sources—through simple JSON configuration files, minimizing the need for custom code for new implementations.
+Welcome to the Generic Visualization Framework. The fundamental goal of this starter project is to empower developers to build rich, interactive data visualization dashboards with minimal new code.
 
----
-
-## 2. Core Features
-
-*   **Configuration-Driven UI**: Define dashboard layouts, widget types, and data bindings entirely through JSON.
-*   **Dynamic Widget Rendering**: A powerful renderer dynamically loads and places components (charts, tables, etc.) based on your configuration.
-*   **Rich Component Library**: Includes a wide array of pre-built and generic chart components (Bar, Line, Pie, Treemap, etc.) and global UI elements (Dropdowns, Sliders, Buttons).
-*   **Centralized State Management**: The `GlobalFilterService` manages the state of all filters, allowing components to react seamlessly to changes.
-*   **Generic Data Service**: The `ConfigService` can fetch data from any API endpoint, making it easy to connect your widgets to different data sources.
-*   **Authentication Ready**: Comes with a pre-configured authentication guard and HTTP interceptor (using Keycloak as an example) to secure your application.
+You do **not** need to build the application from the ground up. This repository provides a pre-built shell (`my-app`) that is dynamically driven by a series of JSON configuration files. Your primary role will be to **define the what, not the how**. You will define what dashboards, widgets, and filters to display, and the framework will handle the rest.
 
 ---
 
-## 3. Getting Started with a New Project
+## 2. How to Start a New Project: A Step-by-Step Guide
 
-Follow these steps to bootstrap a new application from this generic base.
+Follow these steps to bootstrap your new application.
 
-**Step 1: Create Your Project Branch**
+### Step 1: Create Your Project Branch
 
-Create a new branch from `generic-base`. This ensures your new project inherits the entire generic framework without affecting the base.
+All new projects must start from the `generic-base` branch.
 
 ```bash
-# Make sure you are on the generic-base branch
+# Ensure you are on the latest version of the generic base
 git checkout generic-base
+git pull
 
-# Create a new branch for your project
+# Create a new branch for your application
 git checkout -b <your-new-project-name>
 ```
 
-**Step 2: Install Dependencies**
+### Step 2: Install Dependencies
 
 ```bash
 npm install
 ```
 
-**Step 3: Define Your Configurations**
+### Step 3: Define Your Application via JSON Configuration
 
-This is the most critical step. Your application is defined by the JSON files you create in the `my-app/public/assets/` directory. You will need to create configurations for your dashboards, widgets, and filters.
+This is the most important step. Your entire application is defined by the JSON files you create within the `my-app/public/assets/` directory. You will find example files there to get you started.
 
-*   **Dashboard Layouts**: Define the structure of your pages.
-*   **Widget Configurations**: Define the behavior and data source for each chart or table.
-*   **Filter Configurations**: Define the global filters available in your application.
+**A. Configure Your Dashboard Layouts**
 
-*(See the "Core Concepts" section below for detailed examples of these files.)*
+A dashboard is a collection of widgets. You define this collection in a layout file.
 
-**Step 4: Run the Application**
+*   **Location**: `my-app/public/assets/dashboard-config/`
+*   **Action**: Create a new JSON file (e.g., `example.json`) that lists the widgets you want to display on this page.
 
-Once your configurations are in place, you can run the application.
-
-```bash
-ng serve
-```
-
-Your application will render dynamically based on the JSON files you provided.
-
----
-
-## 4. Core Concepts: The Configuration-Driven Approach
-
-The framework is designed around three main types of configuration files.
-
-### A. Dashboard Layout Configuration
-
-This file defines which widgets appear on a specific dashboard page and their layout. It is typically an array of widget configurations.
-
-**Example: `my-dashboard-layout.json`**
+*Example: `opportunity-overview.json`*
 ```json
 [
   {
     "widgetId": "widget1",
     "component": "bar-chart",
-    "configUrl": "/assets/charts-config/my-bar-chart-config.json"
+    "configUrl": "/assets/charts-config/sales-by-region-bar.json"
   },
   {
     "widgetId": "widget2",
     "component": "pie-chart",
-    "configUrl": "/assets/charts-config/my-pie-chart-config.json"
+    "configUrl": "/assets/charts-config/deal-status-pie.json"
   },
   {
     "widgetId": "widget3",
     "component": "table",
-    "configUrl": "/assets/charts-config/my-table-config.json"
+    "configUrl": "/assets/charts-config/recent-activity-table.json"
   }
 ]
 ```
 
-### B. Widget Configuration
+**B. Configure Your Widgets**
 
-Each widget has its own configuration file that specifies its title, the API endpoint to fetch data from, and other component-specific properties.
+Each widget (a chart, a table, etc.) needs its own configuration file.
 
-**Example: `my-bar-chart-config.json`**
+*Example: *
 ```json
 {
   "title": "Sales by Region",
-  "apiUrl": "/api/data/sales-by-region",
+  "type":"line-column-chart",
+  "apiUrl": "/api/v1/data/sales-by-region",
   "useQueryParams": true,
-  "seriesNames": ["Actual Sales", "Target Sales"],
-  "yAxisNames": ["Sales (USD)", "Target (USD)"],
-  "barColor": "#5470c6",
-  "lineColor": "#91cc75",
+  "seriesNames": ["Sales", "Target"],
   "xAxis": "data.regions",
-  "barSeries": "data.sales",
-  "lineSeries": "data.targets"
+  "barSeries": "data.salesData",
+  "lineSeries": "data.targetData"
 }
 ```
 
-### C. Global Filter Configuration
+**C. Configure Your Global Filters**
 
-This file defines the filters (like dropdowns) that will be available to the user. The `GlobalFilterService` will manage their state.
-
-**Example: `global-filters.json`**
+*Example: *
 ```json
-[
+{
+  "key": "region",
+  "label": "Region",
+  "component": "global-dropdown",
+  "apiUrl": "/api/v1/filters/regions"
+}
+```
+****Now your json file is completed 
+
+### Step 4: Configure the Routes
+
+Tell the application which dashboard layout to load for a specific URL.
+
+*   **Location**: `my-app/src/app/app.routes.ts`
+*   **Action**: Update the routes array to point to your new dashboard configurations.
+
+```typescript
+export const routes: Routes = [
   {
-    "key": "region",
-    "label": "Region",
-    "component": "global-dropdown",
-    "apiUrl": "/api/filters/regions",
-    "default": "All"
+    path: 'example-dashboard',
+    component: DashboardComponent,
+    canActivate: [AuthGuard],
+    data: { configFile: 'example.json' },
   },
+  // Add other routes here
+  { path: '', redirectTo: '/opportunity-overview', pathMatch: 'full' }
+];
+```
+
+### Step 5: Configure It in the sidenav.config.json
+
+To navigate to the particular dashboard easily.
+
+*   **Location**: `my-app/public/assets/side-navbar-config/sidenav.config.json`
+*   **Action**: Update the sidenav array to point to your new dashboard configurations.
+
+```Json
+[
+  
   {
-    "key": "year",
-    "label": "Year",
-    "component": "global-dropdown",
-    "options": ["2023", "2024", "2025"],
-    "default": "2025"
+    "name": "Example Dashboard",
+    "icon": "dashboard",
+    "path": "example-dashboard",
+    "config_path": "assets/dashboard-config/example.json"
   }
 ]
 ```
 
+### Step 5: Run Your Application
+
+```bash
+ng serve
+```
+
+Your application will now be running, displaying the dashboards and widgets you defined in your configuration files.
+
 ---
 
+## 3. How to Use Shared Components
+
+The power of this framework comes from its rich, generic component library located in `my-shared-lib`. You almost never need to use these components directly in your HTML. Instead, you specify them in your **dashboard layout configuration**.
+
+**To use a chart component:**
+
+1.  In your `dashboard-config/example.json` file, add a new widget entry.
+2.  Set the `"component"` property to the selector of the chart you want to use (e.g., `"bar-chart"`, `"pie-chart"`, `"table"`).
+3.  Create a corresponding widget configuration file and link it in the `"configUrl"` property.
+
+The `widget-renderer` will automatically find and render the correct component for you.
+
+### Available Chart & Global Components
+
+| Component Selector     | Description                               |
+| ---------------------- | ----------------------------------------- |
+| `bar-chart`            | A standard bar chart.                     |
+| `pie-chart`            | A standard pie chart.                     |
+| `line-column-chart`    | A combination line and column chart.      |
+| `treemap-chart`        | A hierarchical treemap chart.             |
+| `table`                | A generic, read-only data table.          |
+| `editable-table`       | A table with in-line editing capabilities.|
+| `global-dropdown`      | A standard dropdown filter.               |
+| `mat-slider`           | A material design range slider.           |
+| *(...and many more)*   |                                           |
 
 
-## 6. Available Generic Components & Services
+---
 
-### Core Services (`my-shared-lib/src/lib/shared-services/`)
+## 4. Authentication
 
-*   **`ConfigService`**: Fetches data and configuration files.
-*   **`GlobalFilterService`**: Manages the state of all global filters.
-*   **`ChartRendererService`**: Dynamically loads and renders components.
+The framework includes a ready-to-use authentication system.
 
-### Chart Components (`my-shared-lib/src/lib/chart-components/`)
+*   **`AuthGuard`**: Protects your routes. Simply add `canActivate: [AuthGuard]` to any route in `app.routes.ts` to make it secure.
+*   **`AuthHeadersInterceptor`**: Automatically attaches authentication tokens to all outgoing API requests made by the `ConfigService`.
+*   **Configuration**: Your authentication provider details (e.g., Keycloak URL, realm, clientId) should be set in the environment files (`my-app/src/environments/`).
 
-*   `app-bar-chart`
-*   `app-bubble-chart`
-*   `app-combined-chart`
-*   `app-drill-down`
-*   `app-editable-table`
-*   `app-horizontal-bar-chart`
-*   `app-line-chart`
-*   `app-line-column-chart`
-*   `app-pie-chart`
-*   `app-quad-bubble-chart`
-*   `app-stacked-area-chart`
-*   `app-table`
-*   `app-treemap-chart`
-*   `app-waterfall-chart`
-
-### Global Components (`my-shared-lib/src/lib/global-components/`)
-
-*   `app-button`
-*   `app-data-error`
-*   `app-global-dropdown`
-*   `app-global-filter`
-*   `app-input-box`
-*   `app-mat-slider`
+By following this guide, you can leverage the full power of the generic framework to build and deploy sophisticated data visualization applications quickly and efficiently.
