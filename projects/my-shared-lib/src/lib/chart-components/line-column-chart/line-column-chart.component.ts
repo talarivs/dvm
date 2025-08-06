@@ -39,50 +39,50 @@ export class LineColumnChartComponent implements AfterViewInit, OnDestroy {
   }
 
   private loadAndRenderChart(filters?: any): void {
-  const chartDom = document.getElementById(this.data?.widgetId);
-  if (!chartDom) return;
+    const chartDom = document.getElementById(this.data?.widgetId);
+    if (!chartDom) return;
 
-  if (!this.myChart) {
-    this.myChart = echarts.init(chartDom);
-  }
-  this.myChart.showLoading();
+    if (!this.myChart) {
+      this.myChart = echarts.init(chartDom);
+    }
+    this.myChart.showLoading();
 
-  this.currentFilters = { ...filters, useQueryParams: this.data?.useQueryParams || false };
+    this.currentFilters = { ...filters, useQueryParams: this.data?.useQueryParams || false };
 
-  this.configService.getConfig(this.data.apiUrl, this.currentFilters)
-    .pipe(takeUntil(this.unSubscribe$))
-    .subscribe({
-      next: (res) => {
-        this.chartData = this.data?.dataKey ? res[this.data.dataKey] : res;
+    this.configService.getConfig(this.data.apiUrl, this.currentFilters)
+      .pipe(takeUntil(this.unSubscribe$))
+      .subscribe({
+        next: (res) => {
+          this.chartData = this.data?.dataKey ? res[this.data.dataKey] : res;
 
-        // Store editable array
-        this.editable = this.resolvePath(this.chartData, 'editable') || [];
+          // Store editable array
+          this.editable = this.resolvePath(this.chartData, 'editable') || [];
 
-        // Handle empty or invalid data
-        const isEmpty =
-          !this.chartData ||
-          !this.resolvePath(this.chartData, this.data.xAxis)?.length;
+          // Handle empty or invalid data
+          const isEmpty =
+            !this.chartData ||
+            !this.resolvePath(this.chartData, this.data.xAxis)?.length;
 
-        if (isEmpty) {
+          if (isEmpty) {
+            this.hasError = true;
+            this.errorMessage = 'No data found for the selected filters.';
+            this.myChart.clear();
+          } else {
+            this.hasError = false;
+            this.renderChart(this.chartData);
+          }
+
+          this.myChart.hideLoading();
+          window.addEventListener('resize', this.resizeChart);
+        },
+        error: (err) => {
           this.hasError = true;
-          this.errorMessage = 'No data found for the selected filters.';
-          this.myChart.clear();
-        } else {
-          this.hasError = false;
-          this.renderChart(this.chartData);
+          this.errorMessage = 'No Data available for the chart.';
+          this.myChart?.clear();
+          this.myChart.hideLoading();
         }
-
-        this.myChart.hideLoading();
-        window.addEventListener('resize', this.resizeChart);
-      },
-      error: (err) => {
-        this.hasError = true;
-        this.errorMessage = 'No Data available for the chart.';
-        this.myChart?.clear();
-        this.myChart.hideLoading();
-      }
-    });
-}
+      });
+  }
 
   private renderChart(fullData: any): void {
     if (!fullData) return;
@@ -101,6 +101,7 @@ export class LineColumnChartComponent implements AfterViewInit, OnDestroy {
     const maxBarValue = Math.max(...rawBarData);
     const scaledBarMax = maxBarValue / 1000;
     const rightAxisMax = scaledBarMax * 2;
+    const yAxisRightMin = this.data?.yAxisConfig?.right?.min ?? null;
 
     const option: echarts.EChartsOption = {
       tooltip: {
@@ -138,13 +139,13 @@ export class LineColumnChartComponent implements AfterViewInit, OnDestroy {
         },
         {
           type: 'value',
-          name: this.data.yAxisNames?.[1] || 'Default Right Axis',
+          name: this.data.yAxisNames?.[1] || 'Right Axis',
           position: 'right',
-          min: -5,
-          max: rightAxisMax,
-          splitLine: { show: false },
+          min: yAxisRightMin,
+          max: rightAxisMax, 
           axisLine: { show: true },
           axisTick: { show: true },
+          splitLine: { show: false },
           axisLabel: {
             formatter: (value: number) => `${Math.round(value)}`
           }

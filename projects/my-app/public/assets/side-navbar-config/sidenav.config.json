@@ -5,5 +5,11 @@
     "icon": "dashboard",
     "path": "example-dashboard",
     "config_path": "assets/dashboard-config/example.json"
+  },
+  {
+    "name": "Opportunity Overview",
+    "icon": "timeline",
+    "path": "opportunity-overview",
+    "config_path": "assets/dashboard-config/opprtunity-overview.json"
   }
 ]

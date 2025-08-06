@@ -15,6 +15,12 @@ export const routes: Routes = [
     canActivate: [AuthGuard],
     data: { configFile: 'example.json' },
   },
+  {
+    path: 'opportunity-overview',
+    component: DashboardComponent,
+    canActivate: [AuthGuard],
+    data: { configFile: 'opprtunity-overview.json' },
+  },
   
     {
     path: '**',
