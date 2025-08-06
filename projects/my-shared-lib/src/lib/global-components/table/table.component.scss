@@ -1,3 +1,7 @@
+.table-wrapper {
+  height: 100%;
+  width: 100%;
+}
 .tableheader {
   font-size: 14px;
   background: black !important;
@@ -17,10 +21,13 @@
 
 .table-spinner-overlay {
   position: absolute;
+  right: 0;
   top: 0;
+  bottom: 0;
   left: 0;
   height: 100%;
   width: 100%;
+  margin: auto;
   background: rgba(255, 255, 255, 0.6);
   display: flex;
   align-items: center;

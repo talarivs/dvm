@@ -1,4 +1,4 @@
-<div class="card mb-5">
+<div class="card mb-5 table-wrapper">
     <div class="table-spinner-overlay" *ngIf="isLoading">
       <mat-spinner diameter="40"></mat-spinner>
     </div>
@@ -16,6 +16,4 @@
         }"></tr>
       </table>
     </div>
-
-    <p *ngIf="!dataSource?.length">No data available.</p>
   </div>
