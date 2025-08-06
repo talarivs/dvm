@@ -39,50 +39,73 @@ export class LineColumnChartComponent implements AfterViewInit, OnDestroy {
   }
 
   private loadAndRenderChart(filters?: any): void {
-    const chartDom = document.getElementById(this.data?.widgetId);
-    if (!chartDom) return;
+  const chartDom = document.getElementById(this.data?.widgetId);
+  if (!chartDom) return;
 
-    if (!this.myChart) {
-      this.myChart = echarts.init(chartDom);
-    }
-    this.myChart.showLoading();
-
-    this.currentFilters = { ...filters, useQueryParams: this.data?.useQueryParams || false };
-
-    this.configService.getConfig(this.data.apiUrl, this.currentFilters)
-      .pipe(takeUntil(this.unSubscribe$))
-      .subscribe({
-        next: (res) => {
-          this.chartData = this.data?.dataKey ? res[this.data.dataKey] : res;
-
-          // Store editable array
-          this.editable = this.resolvePath(this.chartData, 'editable') || [];
-
-          // Handle empty or invalid data
-          const isEmpty =
-            !this.chartData ||
-            !this.resolvePath(this.chartData, this.data.xAxis)?.length;
-
-          if (isEmpty) {
-            this.hasError = true;
-            this.errorMessage = 'No data found for the selected filters.';
-            this.myChart.clear();
-          } else {
-            this.hasError = false;
-            this.renderChart(this.chartData);
-          }
-
-          this.myChart.hideLoading();
-          window.addEventListener('resize', this.resizeChart);
-        },
-        error: (err) => {
-          this.hasError = true;
-          this.errorMessage = 'No Data available for the chart.';
-          this.myChart?.clear();
-          this.myChart.hideLoading();
-        }
-      });
+  if (!this.myChart) {
+    this.myChart = echarts.init(chartDom);
   }
+  this.myChart.showLoading();
+
+  // Store filters for reuse in handleLabelClick, preserve original filters
+  this.currentFilters = { ...filters, useQueryParams: this.data?.useQueryParams || false };
+
+  // Add customer_spec from dropdown to requestParams
+  const selectedFilters = this.globalFilterService.getCurrentFilters();
+
+  let customerSpecValue = selectedFilters.requestParams?.customer_spec || selectedFilters.queryParams?.customer_spec;
+
+
+  // Fallback to ensure customer_spec is set if configured as default
+  if (!customerSpecValue && this.data && this.data.config && this.data.config.content) {
+    const customerSpecConfig = this.data.config.content.find((item: any) => item.key === 'customer_spec');
+    if (customerSpecConfig?.isfirstOptionDefault && selectedFilters.options?.['customer_spec']?.length > 0) {
+      customerSpecValue = selectedFilters.options['customer_spec'][0];
+   
+    }
+  }
+
+  if (customerSpecValue) {
+    this.currentFilters.requestParams = {
+      ...this.currentFilters.requestParams,
+      customer_spec: customerSpecValue
+    };
+  }
+
+  this.configService.getConfig(this.data.apiUrl, this.currentFilters)
+    .pipe(takeUntil(this.unSubscribe$))
+    .subscribe({
+      next: (res) => {
+        this.chartData = this.data?.dataKey ? res[this.data.dataKey] : res;
+
+        // Store editable array
+        this.editable = this.resolvePath(this.chartData, 'editable') || [];
+
+        // Handle empty or invalid data
+        const isEmpty =
+          !this.chartData ||
+          !this.resolvePath(this.chartData, this.data.xAxis)?.length;
+
+        if (isEmpty) {
+          this.hasError = true;
+          this.errorMessage = 'No data found for the selected filters.';
+          this.myChart.clear();
+        } else {
+          this.hasError = false;
+          this.renderChart(this.chartData);
+        }
+
+        this.myChart.hideLoading();
+        window.addEventListener('resize', this.resizeChart);
+      },
+      error: (err) => {
+        this.hasError = true;
+        this.errorMessage = 'No Data available for the chart.';
+        this.myChart?.clear();
+        this.myChart.hideLoading();
+      }
+    });
+}
 
   private renderChart(fullData: any): void {
     if (!fullData) return;
@@ -101,7 +124,6 @@ export class LineColumnChartComponent implements AfterViewInit, OnDestroy {
     const maxBarValue = Math.max(...rawBarData);
     const scaledBarMax = maxBarValue / 1000;
     const rightAxisMax = scaledBarMax * 2;
-    const yAxisRightMin = this.data?.yAxisConfig?.right?.min ?? null;
 
     const option: echarts.EChartsOption = {
       tooltip: {
@@ -139,13 +161,13 @@ export class LineColumnChartComponent implements AfterViewInit, OnDestroy {
         },
         {
           type: 'value',
-          name: this.data.yAxisNames?.[1] || 'Right Axis',
+          name: this.data.yAxisNames?.[1] || 'Default Right Axis',
           position: 'right',
-          min: yAxisRightMin,
-          max: rightAxisMax, 
+          min: -5,
+          max: rightAxisMax,
+          splitLine: { show: false },
           axisLine: { show: true },
           axisTick: { show: true },
-          splitLine: { show: false },
           axisLabel: {
             formatter: (value: number) => `${Math.round(value)}`
           }
@@ -264,15 +286,30 @@ export class LineColumnChartComponent implements AfterViewInit, OnDestroy {
           const barValues: { [key: string]: number } = {};
           barValues[`bar${this.currentDataIndex}`] = newValue;
 
+          // Filter out existing bar parameters (bar1, bar2, bar3) from currentFilters
+          const nonBarParams = Object.keys(this.currentFilters.queryParams || {})
+            .filter(key => !key.startsWith('bar'))
+            .reduce((obj: any, key) => {
+              obj[key] = this.currentFilters.queryParams[key];
+              return obj;
+            }, {});
+
+          // Combine non-bar query parameters with the edited bar
           const queryParams = {
-            ...this.currentFilters.queryParams,
+            ...nonBarParams,
             ...barValues
           };
 
+          // Add customer_spec from dropdown to requestParams
+          const selectedFilters = this.globalFilterService.getCurrentFilters();
+          const customerSpecValue = selectedFilters.requestParams?.customer_spec || selectedFilters.queryParams?.customer_spec;
+          const requestParams = customerSpecValue ? { customer_spec: customerSpecValue } : this.currentFilters.requestParams || {};
+
           // Prepare filters object for ConfigService
           const filters = {
-            ...this.currentFilters,
             queryParams,
+            useQueryParams: true,
+            requestParams
           };
           console.log('Sending Filters:', filters);
 

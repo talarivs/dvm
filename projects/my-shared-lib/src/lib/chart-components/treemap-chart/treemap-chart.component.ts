@@ -66,11 +66,10 @@ export class TreemapChartComponent implements AfterViewInit, OnDestroy {
       .subscribe((filters) => {
         if (filters?.widgetId === this.widgetId) return;
 
-        const highlightKey = this.data.highlightKey;
-        const highlightValue = filters?.requestParams?.[highlightKey]?.[0];
+        const customer = filters?.requestParams?.['customer_name']?.[0];
 
-        if (highlightValue) {
-          this.highlightNode(highlightValue);
+        if (customer) {
+          this.highlightNode(customer);
         } else {
           this.resetHighlight();
         }
@@ -314,15 +313,11 @@ export class TreemapChartComponent implements AfterViewInit, OnDestroy {
 
       if (!segment || !customer) return;
 
-      const filterKeys = this.data.filterKeys || {};
-      const segmentKey = filterKeys.segment || 'segment';
-      const customerKey = filterKeys.customer || 'customer';
-
       // toggle logic if clicked again on same, reset
       if (this.selectedCustomer === customer) {
         this.resetHighlight();
-        this.globalFilterService.resetFilterSelection(segmentKey);
-        this.globalFilterService.resetFilterSelection(customerKey);
+        this.globalFilterService.resetFilterSelection('application_id');
+        this.globalFilterService.resetFilterSelection('customer_name');
         this.selectedCustomer = null;
         return;
       }
@@ -331,13 +326,13 @@ export class TreemapChartComponent implements AfterViewInit, OnDestroy {
       this.highlightNode(customer);
 
       this.globalFilterService.updateFilterSelection(
-        segmentKey,
+        'application_id',
         [segment],
         false,
         this.widgetId
       );
       this.globalFilterService.updateFilterSelection(
-        customerKey,
+        'customer_name',
         [customer],
         false,
         this.widgetId

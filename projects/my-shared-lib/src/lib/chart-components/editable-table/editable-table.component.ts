@@ -66,7 +66,13 @@ export class EditableTableComponent {
       .pipe(takeUntil(this.unSubscribe$))
       .subscribe((filters: any) => {
         this.currentFilters = filters;
-        if (filters?.widgetId === this.widgetId) {
+
+
+        const isSelfUpdate = filters?.widgetId === this.widgetId;
+        const isSliderFilter = filters?.queryParams?.slider_range;
+        console.log('EditableTableComponent filters:', isSliderFilter);
+
+        if (isSelfUpdate && !isSliderFilter) {
           return;
         }
         this.fetchData(filters);
@@ -243,7 +249,8 @@ export class EditableTableComponent {
       case 'cancel':
         this.onCancel();
         break;
-      default:
+      case 'ComparisonView':
+      case 'FilteredView':
         this.globalFilterService.updateFilterSelection('viewType', [actionKey], true);
         break;
     }
