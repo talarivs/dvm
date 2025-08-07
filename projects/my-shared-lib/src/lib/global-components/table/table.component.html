@@ -3,8 +3,8 @@
       <mat-spinner diameter="40"></mat-spinner>
     </div>
 
-    <div class="table-container" *ngIf="dataSource?.length">
-      <table mat-table [dataSource]="dataSource">
+    <div  [ngClass]="!data?.isPagination ? 'table-container' : ''" *ngIf="!!dataSource?.length">
+      <table mat-table [dataSource]="data?.isPagination ? pagedData : dataSource">
         <ng-container *ngFor="let column of displayedColumns" [matColumnDef]="column">
           <th class="tableheader" mat-header-cell *matHeaderCellDef> {{ columnLabels[column] }} </th>
           <td class="tablebody" mat-cell *matCellDef="let row"> {{ row[column] }} </td>
@@ -15,5 +15,8 @@
           'common-background': row.common_non_common_uid_segment_desc === 'Common'
         }"></tr>
       </table>
+      @if (!!data?.isPagination && !!dataSource.length ) {
+        <app-paginator (pageChange)="onPageChange($event)" #paginatorComp></app-paginator>
+      }
     </div>
   </div>

@@ -113,7 +113,8 @@
             { "key": "current_option_price", "label": "Current Price ($)" },
             { "key": "proposed_option_price", "label": "Proposed Price ($)" },
             { "key": "difference", "label": "Difference ($)" }
-          ]
+          ],
+          "isPagination": true
            
         }
       ]
