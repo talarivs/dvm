@@ -211,7 +211,8 @@
                     "Yearly Price Change Percent"
                   ],
                   "useQueryParams": true,
-                  "triggerFilterEvent": true
+                  "triggerFilterEvent": true,
+                  "sendAllOptionsField": ["customer_spec"]
                 }
               ]
             },
