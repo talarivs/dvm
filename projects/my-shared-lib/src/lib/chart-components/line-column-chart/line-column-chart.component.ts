@@ -72,6 +72,57 @@ export class LineColumnChartComponent implements AfterViewInit, OnDestroy {
     };
   }
 
+
+
+
+// added logic for submit button on chart api trigger send alloptions list in Payload
+
+// preserve existing filters
+this.currentFilters = { ...filters, useQueryParams: this.data?.useQueryParams || false };
+
+// check if this chart call was triggered by some widget
+const triggeredWidgetId = this.currentFilters?.queryParams?.widgetId;
+const filterListeners: string[] = this.data?.filterListner || [];
+
+//  check if triggeredWidgetId matches any listener
+const isTriggeredByListener = (() => {
+  if (!triggeredWidgetId || !filterListeners?.length) return false;
+  if (Array.isArray(triggeredWidgetId)) {
+    return triggeredWidgetId.some((id: string) => filterListeners.includes(id));
+  }
+  return filterListeners.includes(triggeredWidgetId);
+})();
+
+// If widget config asked to "send all options" and the call was triggered by a listener
+if (isTriggeredByListener && Array.isArray(this.data?.sendAllOptionsField)) {
+  this.data?.sendAllOptionsField.forEach((field: string) => {
+    // get list from global dropdown
+    const allOptions = this.globalFilterService.dropdownOptions?.[field] || selectedFilters?.options?.[field];
+
+    if (Array.isArray(allOptions) && !!allOptions.length) {
+      const normalized = allOptions.map((opt: any) => {
+        if (opt == null) return opt;
+        return (typeof opt === 'object') ? (opt.value ?? opt.key ?? opt.id ?? opt) : opt;
+      });
+
+      this.currentFilters.requestParams = {
+        ...(this.currentFilters.requestParams || {}),
+        [field]: normalized
+      };
+    }
+  });
+} 
+else {
+  //  use currently selected single value existing behavior
+  const customerSpecValue = selectedFilters.requestParams?.customer_spec || selectedFilters.queryParams?.customer_spec;
+  if (customerSpecValue) {
+    this.currentFilters.requestParams = {
+      ...(this.currentFilters.requestParams || {}),
+      customer_spec: customerSpecValue
+    };
+  }
+}
+
   this.configService.getConfig(this.data.apiUrl, this.currentFilters)
     .pipe(takeUntil(this.unSubscribe$))
     .subscribe({

@@ -201,6 +201,8 @@ export class GlobalFilterComponent {
                 }
               });
             }
+
+            this.globalFilterService.dropdownOptions = this.options;
           });
       });
 
