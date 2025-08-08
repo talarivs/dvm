@@ -37,6 +37,8 @@ export class TableComponent implements AfterViewInit {
   }
   private _widgetId!: string;
   pagedData: any[] = [];
+  private originalDataSource: any[] = [];
+  activeLegend: string | null = null;
 
   private pageSize: number = 8;
   private pageIndex: number = 0;
@@ -77,7 +79,8 @@ export class TableComponent implements AfterViewInit {
 
           // Sort by difference in descending order
           tableData.sort((a: any, b: any) => b.difference - a.difference);
-          this.dataSource = tableData;
+          this.originalDataSource = tableData;
+          this.dataSource = [...this.originalDataSource];
           if (!!this.data?.isPagination) {
             this.setPagedData();
           }
@@ -117,6 +120,39 @@ export class TableComponent implements AfterViewInit {
     const endIndex = startIndex + (this.pageSize || 10);
     this.pagedData = this.dataSource.slice(startIndex, endIndex);
   }
+
+  filterByLegend(legendType: string | null): void {
+  console.log('Clicked legendType:', legendType);
+  console.log('Active legend before click:', this.activeLegend);
+
+  if (this.activeLegend === legendType) {
+    console.log('Same legend clicked again. Resetting filter.');
+    this.activeLegend = null;
+    this.dataSource = [...this.originalDataSource];
+  } else {
+    this.activeLegend = legendType;
+    if (legendType) {
+      console.log('Filtering data for legendType:', legendType);
+      const filteredData = this.originalDataSource.filter(
+  (row) =>
+    (row.common_non_common_uid_segment_desc || '').trim().toLowerCase() ===
+    (legendType || '').trim().toLowerCase()
+);
+
+      console.log('Filtered data:', filteredData);
+      this.dataSource = filteredData;
+    } else {
+      console.log('LegendType is null, resetting dataSource to original.');
+      this.dataSource = [...this.originalDataSource];
+    }
+  }
+
+  console.log('DataSource after filtering:', this.dataSource);
+  this.pageIndex = 0;
+  this.setPagedData();
+  this.paginatorComp?.updatePagination(this.dataSource.length, this.pageIndex);
+}
+
 
   ngOnDestroy(): void {
     this.unSubscribe$.next();

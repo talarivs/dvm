@@ -61,7 +61,7 @@ export class WaterfallStackChartComponent {
 
     const categories = [
       'PID',
-      'ACO',
+      'TO',
       'EBU Disc',
       'CES DN',
       'CES Disc',
@@ -74,7 +74,7 @@ export class WaterfallStackChartComponent {
 
     // map category labels to series keys
     const labelToSeriesKey: Record<string, string> = {
-      ACO: 'aco',
+      'TO': 'aco',
       'EBU Disc': 'ebu_disc',
       'CES DN': 'ces_dn',
       'CES Disc': 'ces_disc',
@@ -294,7 +294,7 @@ export class WaterfallStackChartComponent {
           {
             type: 'group',
             right: '0%',
-            top: 0,
+            top: '0%',
             children: [
               {
                 type: 'rect',
