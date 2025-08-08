@@ -228,42 +228,41 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
           }, 0);
 
           return `
-        <div style="
-          width: 420px; padding: 0px;
-          font-family: Arial; font-size: 13px;
-          background: white; border-radius: 8px;
-        ">
-          <div id="tooltip-chart" style="width: 100%; height: 350px;"></div>
+  <div style="
+    width: 420px; padding: 0px;
+    font-family: Arial; font-size: 13px;
+    background: white; border-radius: 8px;
+  ">
+    <div id="tooltip-chart" style="width: 100%; height: 350px;"></div>
 
-          <div style="font-size: 16px; font-weight: bold">${params.data.appId || '-'
-            }</div>
-          <div style="font-size: 12px; color: #666; margin-bottom: 10px;">Application ID</div>
-
-          <div style="display: flex; justify-content: space-between; font-weight: bold; font-size: 16px;">
-            <div>${params.data.displacement || '-'}</div>
-            <div style="text-align: center;">${params.data.certification || '-'
-            }</div>
-             <div style="text-align: center;">${params.data.volumes || '-'
-            }</div>
-            <div>
-  ${params.data.impact != null
+    <!-- Values Row -->
+    <div style="display: flex; justify-content: space-between; font-weight: bold; font-size: 16px; margin-top: 8px;">
+      <div>${params.data.appId || '-'}</div>
+      <div>${params.data.displacement || '-'}</div>
+      <div>${params.data.certification || '-'}</div>
+      <div>${params.data.volumes || '-'}</div>
+      <div>
+        ${params.data.impact != null
               ? Number(params.data.impact).toLocaleString('en-US', {
                 minimumFractionDigits: 0,
                 maximumFractionDigits: 0,
               })
               : '-'
             }
-</div>       
-              </div>
+      </div>
+    </div>
 
-          <div style="display: flex; justify-content: space-between; font-size: 12px; color: #666;">
-            <div>Displacement</div>
-            <div>Certification</div>
-            <div>Volumes (2024)</div>
-            <div>Total Impact</div>
-          </div>
-        </div>
-      `;
+    <!-- Labels Row -->
+    <div style="display: flex; justify-content: space-between; font-size: 12px; color: #666;">
+      <div>Application ID</div>
+      <div>Displacement</div>
+      <div>Certification</div>
+      <div>Volumes (2024)</div>
+      <div>Total Impact</div>
+    </div>
+  </div>
+`;
+
         },
       },
 
@@ -437,8 +436,12 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
       //   },
       // },
       legend: {
-        data: ['Current Price', 'Proposed Price', 'Price Change %'],
+        data: ['Current Spec Price', 'Recommended Spec Price', 'Price Change %'],
         top: 0,
+        left: 2,
+        textStyle: {
+          fontSize: 10, // optional: adjust size if needed
+        },
       },
       xAxis: {
         type: 'category',
@@ -476,7 +479,7 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
       ],
       series: [
         {
-          name: 'Current Price',
+          name: 'Current Spec Price',
           type: 'bar',
           data: [data.minPrice],
           barWidth: 40,
@@ -486,7 +489,7 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
           label: {
             show: true,
             position: 'top',
-            formatter: (val: any) => `${(val.value / 1000).toFixed(1)}K`,
+             formatter: (val: any) => `${Math.round(val.value)}`,
             backgroundColor: '#ccc',
             borderRadius: 4,
             padding: [2, 6],
@@ -494,7 +497,7 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
           },
         },
         {
-          name: 'Proposed Price',
+          name: 'Recommended Spec Price',
           type: 'bar',
           data: [data.maxPrice],
           barWidth: 40,
@@ -505,7 +508,7 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
           label: {
             show: true,
             position: 'top',
-            formatter: (val: any) => `${(val.value / 1000).toFixed(1)}K`,
+             formatter: (val: any) => `${Math.round(val.value)}`,
             backgroundColor: '#ccc',
             borderRadius: 4,
             padding: [2, 6],

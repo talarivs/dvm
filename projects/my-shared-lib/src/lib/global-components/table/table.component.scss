@@ -1,5 +1,5 @@
 .table-wrapper {
-  height: 93%;
+  height: 87%;
   width: 100%;
 }
 .tableheader {
@@ -17,6 +17,10 @@
 }
 .common-background {
   background-color: #DCEAF7;
+}
+
+.non-common-background {
+  background-color: #f2f2f2;
 }
 
 .table-spinner-overlay {
@@ -39,4 +43,30 @@
   max-height: 65vh;
   overflow-y: scroll;
   overflow-x: hidden;
+}
+
+.legend-container {
+  display: flex;
+  justify-content: flex-end;
+  padding-right: 1rem;
+  gap: 1rem;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  padding: 5px;
+  border-radius: 5px;
+}
+
+.legend-item.active {
+  background-color: #e0e0e0;
+}
+
+.legend-color-box {
+  width: 15px;
+  height: 15px;
+  margin-right: 5px;
+  border: 1px solid #ccc;
 }

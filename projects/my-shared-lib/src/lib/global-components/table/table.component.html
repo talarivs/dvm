@@ -1,7 +1,22 @@
-<div class="card mb-5 table-wrapper">
+
+
+
+
+<div class="legend-container" *ngIf="!!dataSource?.length">
+      <div class="legend-item" (click)="filterByLegend('Common')" [class.active]="activeLegend === 'Common'">
+        <div class="legend-color-box" style="background-color: #DCEAF7;"></div>
+        <span>Common</span>
+      </div>
+      <div class="legend-item" (click)="filterByLegend('Non-Common')" [class.active]="activeLegend === 'Non Common'">
+        <div class="legend-color-box" style="background-color: #f2f2f2;"></div>
+        <span>Non Common</span>
+      </div>
+    </div><div class="card mb-5 table-wrapper">
     <div class="table-spinner-overlay" *ngIf="isLoading">
       <mat-spinner diameter="40"></mat-spinner>
     </div>
+
+    
 
     <div  [ngClass]="!data?.isPagination ? 'table-container' : ''" *ngIf="!!dataSource?.length">
       <table mat-table [dataSource]="data?.isPagination ? pagedData : dataSource">
@@ -12,7 +27,8 @@
 
         <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
         <tr mat-row *matRowDef="let row; columns: displayedColumns;" [ngClass]="{
-          'common-background': row.common_non_common_uid_segment_desc === 'Common'
+          'common-background': row.common_non_common_uid_segment_desc === 'Common',
+          'non-common-background': row.common_non_common_uid_segment_desc === 'Non Common'
         }"></tr>
       </table>
       @if (!!data?.isPagination && !!dataSource.length ) {
