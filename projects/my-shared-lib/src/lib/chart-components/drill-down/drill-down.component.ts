@@ -382,9 +382,17 @@ onCellActivate(event: any) {
 
 
 
-  navigateTo(path: string, row: any): void {
+  navigateToCspecbridge(path: string, row: any): void {
     const queryParams: any = {};
     if (row?.name) queryParams.customer_spec = row.name;
+    const queryString = new URLSearchParams(queryParams).toString();
+    const fullUrl = `${location.origin}/${path}?${queryString}`;
+    window.open(fullUrl, '_blank');
+  }
+
+  navigateToOpportunitySimulator(path: string, row: any): void {
+    const queryParams: any = {};
+    if (row?.name) queryParams.customer_name = row.name;
     const queryString = new URLSearchParams(queryParams).toString();
     const fullUrl = `${location.origin}/${path}?${queryString}`;
     window.open(fullUrl, '_blank');

@@ -170,7 +170,7 @@ export class GlobalFilterComponent {
 
 
               
-            if (options?.length && !this.autoPatchedKeys.has('customer_spec') &&  !!queryParams?.[filter?.key]) {
+            if (options?.length && !this.autoPatchedKeys.has(filter?.key) &&  !!queryParams?.[filter?.key]) {
                 const defaultValue = filter?.isMultiSelect ? [options[0]] : options[0];
                 // control?.setValue(defaultValue, { emitEvent: false });
 
@@ -209,6 +209,7 @@ export class GlobalFilterComponent {
     //  Handle query param
     const paramKeyToFormKeyMap: { [key: string]: string } = {
       customer_spec: 'customer_spec',
+      customer_name: 'customer_name'
     };
 
     if (!!Object.keys(queryParams)?.length) {
@@ -253,6 +254,12 @@ export class GlobalFilterComponent {
     }
   }
 
+    // helper function to check query params 
+    private isQueryParamValue(key: string, value: any): boolean {
+      const paramValue = this.route.snapshot.queryParamMap.get(key);
+      return paramValue !== null && paramValue == value;
+    }
+
   private getWhereCondition(): any[] {
     const currentPath = this.router.url.split('?')[0]; // Remove query params
     const dashboardName = currentPath.startsWith('/')
@@ -292,7 +299,10 @@ export class GlobalFilterComponent {
     const dynamicFilters = this.config?.content
       .filter((elm: any) => {
         const val = this.filterForm.value[elm?.key];
-        if (elm?.key === 'customer_spec') return false;
+        if ((elm?.key === 'customer_spec' || elm?.key === 'customer_name') &&  this.isQueryParamValue(elm?.key, val) ) {
+          return false; // skip in payload  only if the value came from query params and retains the full option list 
+        }
+
         return (val !== null && val !== undefined && !elm?.isQueryParam &&  !this.autoPatchedKeys.has(elm?.key) );
       })
       .map((elm: any) => {
