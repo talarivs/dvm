@@ -330,49 +330,29 @@ export class EditableTableComponent {
     this.editedPercentage = {};
     this.isValidationSuccessful = false;
 
-    const cleanQueryParams = { ...this.currentFilters.queryParams };
-    delete cleanQueryParams.barValues;
-    delete cleanQueryParams.widgetId;
+  // Clone current filters
+  const resetFilters = { ...this.currentFilters };
 
-    const updatedRequestParams = { ...(this.currentFilters.requestParams || {}) };
-
-    if (Array.isArray(this.data?.sendAllOptionsField)) {
-      this.data.sendAllOptionsField.forEach((fieldKey: string) => {
-        const fullOptionList = this.globalFilterService.dropdownOptions?.[fieldKey] || [];
-        if (!!fullOptionList.length) {
-          //  If field is in sendAllOptionsField, send in payload (requestParams) not queryParams
-          updatedRequestParams[fieldKey] = fullOptionList;
-          //  Remove from queryParams if it exists
-          delete cleanQueryParams[fieldKey];
-        }
-      });
-    }
-
-    const queryParams = {
-      ...cleanQueryParams,
+  //  Add query param: reset=reset
+  resetFilters.queryParams = {
+    ...(resetFilters.queryParams || {}),
       reset: 'reset'
     };
 
-    this.isLoading = true;
-    this.configService
-      .getConfig(this.data.apiUrl, {
-        queryParams,
-        requestParams: updatedRequestParams,
-        useQueryParams: true,
-      })
-      .pipe(takeUntil(this.unSubscribe$))
-      .subscribe({
-        next: (res: any) => {
-          this.updateFormWithApiResponse(res);
-          this.isLoading = false;
-        },
-        error: () => {
-          this.isLoading = false;
-          this.errorMessage = 'Reset failed. Please try again.';
-          setTimeout(() => this.clearMessages(), 5000);
-        },
-      });
+  //Add full list for each field in sendAllOptionsField
+  if (this.data?.sendAllOptionsField?.length) {
+    this.data.sendAllOptionsField.forEach((fieldKey: string) => {
+      if (this.globalFilterService.dropdownOptions?.[fieldKey]) {
+        resetFilters.requestParams = {
+          ...(resetFilters.requestParams || {}),
+          [fieldKey]: this.globalFilterService.dropdownOptions[fieldKey]
+        };
+      }
+    });
   }
+  this.fetchData(resetFilters);
+}
+
 
 
 
