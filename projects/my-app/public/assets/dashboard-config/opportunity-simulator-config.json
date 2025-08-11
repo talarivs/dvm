@@ -230,6 +230,7 @@
                   "submitApiUrl": "/off_highway/dashboard/totalOpportunity/cagr",
 
                   "useQueryParams": true,
+                  "sendAllOptionsField": ["customer_spec"],
                   "filterListner": [
                     "widget5"
                   ],

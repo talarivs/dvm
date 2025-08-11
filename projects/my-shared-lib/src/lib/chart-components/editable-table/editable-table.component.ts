@@ -257,6 +257,9 @@ export class EditableTableComponent {
       case 'cancel':
         this.onCancel();
         break;
+      case 'reset':
+        this.onReset();
+      break;
       case 'ComparisonView':
       case 'FilteredView':
         this.globalFilterService.updateFilterSelection('viewType', [actionKey], true);
@@ -321,6 +324,57 @@ export class EditableTableComponent {
     this.isValidationSuccessful = false;
     this.fetchData(this.currentFilters);
   }
+
+  onReset() {
+    this.lastAction = 'reset';
+    this.editedPercentage = {};
+    this.isValidationSuccessful = false;
+
+    const cleanQueryParams = { ...this.currentFilters.queryParams };
+    delete cleanQueryParams.barValues;
+    delete cleanQueryParams.widgetId;
+
+    const updatedRequestParams = { ...(this.currentFilters.requestParams || {}) };
+
+    if (Array.isArray(this.data?.sendAllOptionsField)) {
+      this.data.sendAllOptionsField.forEach((fieldKey: string) => {
+        const fullOptionList = this.globalFilterService.dropdownOptions?.[fieldKey] || [];
+        if (!!fullOptionList.length) {
+          //  If field is in sendAllOptionsField, send in payload (requestParams) not queryParams
+          updatedRequestParams[fieldKey] = fullOptionList;
+          //  Remove from queryParams if it exists
+          delete cleanQueryParams[fieldKey];
+        }
+      });
+    }
+
+    const queryParams = {
+      ...cleanQueryParams,
+      reset: 'reset'
+    };
+
+    this.isLoading = true;
+    this.configService
+      .getConfig(this.data.apiUrl, {
+        queryParams,
+        requestParams: updatedRequestParams,
+        useQueryParams: true,
+      })
+      .pipe(takeUntil(this.unSubscribe$))
+      .subscribe({
+        next: (res: any) => {
+          this.updateFormWithApiResponse(res);
+          this.isLoading = false;
+        },
+        error: () => {
+          this.isLoading = false;
+          this.errorMessage = 'Reset failed. Please try again.';
+          setTimeout(() => this.clearMessages(), 5000);
+        },
+      });
+  }
+
+
 
   onRecalculate() {
     this.lastAction = 'recalculate';
