@@ -22,8 +22,11 @@ export class ConfigService {
     const dashboardName = currentPath.startsWith('/') ? currentPath.substring(1) : currentPath;
 
     let staticFilters: any[] = [];
+    const customerNameValue = requestParamFilters?.['customer_name'];
 
     if (dashboardName === 'customer-overview') {
+      // added condition to filter out default customername in payload if customer name is selected 
+      if (!customerNameValue && (!Array.isArray(customerNameValue) || customerNameValue.length > 0)) {
       staticFilters = [
         {
           attributeName: 'customer_name',
@@ -32,7 +35,9 @@ export class ConfigService {
           logicalOperator: 'AND',
         },
       ];
+    }
     } else if (dashboardName !== 'opportunity-overview') {
+      if (!customerNameValue && (!Array.isArray(customerNameValue) || customerNameValue.length > 0)) {
       staticFilters = [
         {
           attributeName: 'customer_name',
@@ -47,6 +52,7 @@ export class ConfigService {
           logicalOperator: 'AND',
         },
       ];
+    }
     }
 
     const dynamicFilters = Object.entries(requestParamFilters)
