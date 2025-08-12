@@ -59,15 +59,15 @@
         "key": "customer_name",
         "options": "customer_name",
         "type": "dropdown",
-        "isMultiSelect": true
+        "isMultiSelect": true,
+        "isfirstOptionDefault": true
       },
       {
         "name": "Customer Spec",
         "key": "customer_spec",
         "options": "customer_spec",
         "type": "dropdown",
-        "isMultiSelect": false,
-        "isfirstOptionDefault": true
+        "isMultiSelect": true
       },
       {
         "name": "AEX",
@@ -211,8 +211,7 @@
                     "Yearly Price Change Percent"
                   ],
                   "useQueryParams": true,
-                  "triggerFilterEvent": true,
-                  "sendAllOptionsField": ["customer_spec"]
+                  "triggerFilterEvent": true
                 }
               ]
             },
@@ -230,7 +229,6 @@
                   "submitApiUrl": "/off_highway/dashboard/totalOpportunity/cagr",
 
                   "useQueryParams": true,
-                  "sendAllOptionsField": ["customer_spec"],
                   "filterListner": [
                     "widget5"
                   ],

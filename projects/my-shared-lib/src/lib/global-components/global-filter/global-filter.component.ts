@@ -118,6 +118,12 @@ export class GlobalFilterComponent {
         this.autoPatchedKeys.delete('customer_spec');
       }
     });
+      //  handling for customer_name change on manual selection
+    this.filterForm.get('customer_name')?.valueChanges.subscribe((val) => {
+      if (val !== null && val !== undefined && val !== '') {
+        this.autoPatchedKeys.delete('customer_name');
+      }
+    });
 
     // If no queryParams, auto-trigger with startWith
     if (!Object.keys(queryParams)?.length) {
@@ -267,9 +273,11 @@ export class GlobalFilterComponent {
       : currentPath;
 
     let staticFilters: any[] = [];
-
+    const customerNameValue = this.filterForm.value['customer_name'];
     // Apply filters based on dashboard
     if (dashboardName === 'customer-overview') {
+      // added condition to filter out default customername in payload if customer name is selected 
+      if (!customerNameValue || (Array.isArray(customerNameValue) && customerNameValue?.length === 0)) {
       staticFilters = [
         {
           attributeName: 'customer_name',
@@ -278,7 +286,9 @@ export class GlobalFilterComponent {
           logicalOperator: 'AND',
         },
       ];
+    } 
     } else if (dashboardName !== 'opportunity-overview') {
+       if (!customerNameValue || (Array.isArray(customerNameValue) && customerNameValue?.length === 0)) {
       staticFilters = [
         {
           attributeName: 'customer_name',
@@ -293,6 +303,7 @@ export class GlobalFilterComponent {
           logicalOperator: 'AND',
         },
       ];
+    }
     }
 
     // Dynamic form filters
