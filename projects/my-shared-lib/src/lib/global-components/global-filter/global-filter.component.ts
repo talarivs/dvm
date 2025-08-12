@@ -209,6 +209,29 @@ export class GlobalFilterComponent {
             }
 
             this.globalFilterService.dropdownOptions = this.options;
+
+            // added logic to update the  customer name list as per customer spec selection 
+
+              const latestCustomerNames = this.globalFilterService.dropdownOptions['customer_name'] || [];
+              const currentCustomerNames = this.filterForm.get('customer_name')?.value || [];
+
+              const validSelection = Array.isArray(currentCustomerNames)
+                  ? currentCustomerNames.filter((name: string) =>
+                    latestCustomerNames.includes(name)
+                  )
+                : latestCustomerNames.includes(currentCustomerNames)
+                ? currentCustomerNames
+                : null;
+
+              if ( JSON.stringify(validSelection) !== JSON.stringify(currentCustomerNames)) {
+                this.filterForm.get('customer_name')?.setValue(validSelection, { emitEvent: true });
+                this.globalFilterService.updateFilterSelection(
+                'customer_name',
+                validSelection,
+                this.filters?.find(elm => elm.key === 'customer_name')?.isQueryParam || false
+              );
+              
+              }
           });
       });
 
