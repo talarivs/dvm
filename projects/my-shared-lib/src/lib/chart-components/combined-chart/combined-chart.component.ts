@@ -229,7 +229,7 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
 
           return `
   <div style="
-    width: 420px; padding: 0px;
+    width: 600px; padding: 0px;
     font-family: Arial; font-size: 13px;
     background: white; border-radius: 8px;
   ">
@@ -428,114 +428,161 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
 
     const chart = echarts.init(container);
 
+
     const option = {
-      // tooltip: {
-      //   trigger: 'axis',
-      //   axisPointer: {
-      //     type: 'shadow',
-      //   },
-      // },
       legend: {
-        data: ['Current Spec Price', 'Recommended Spec Price', 'Price Change %'],
+        data: [
+          'Current ESP', 'Proposed ESP', 'ESP Price Change %',
+          'Current Spec Price', 'Proposed Spec Price', 'Spec Price Change %'
+        ],
         top: 0,
         left: 2,
-        textStyle: {
-          fontSize: 10, // optional: adjust size if needed
-        },
+        textStyle: { fontSize: 10 }
+      },
+      grid: {
+        top: 80,
+        containLabel: true,
       },
       xAxis: {
-        type: 'category',
-        data: [data.company],
-        axisLabel: {
-          interval: 0,
-          lineHeight: 16,
-          align: 'center',
-        },
+        type: 'value',
+        min: 1,
+        max: 4.5,
+        splitLine: { show: false },
+        axisLabel: { show: false },
+        name: data.company,
+        nameLocation: 'middle',
+        nameGap: 30,
+        nameTextStyle: {
+          fontSize: 14,
+          fontWeight: 'bold'
+        }
       },
       yAxis: [
         {
           type: 'value',
           name: 'Prices',
           position: 'left',
-          axisLabel: {
-            formatter: (v: any) => (v >= 1000 ? v / 1000 + 'K' : v),
-          },
-          splitLine: {
-            show: false,
-          },
+          splitLine: { show: false },
+          axisLabel: { formatter: (v: number) => (v >= 1000 ? v / 1000 + 'K' : v) },
+
         },
         {
           type: 'value',
           name: '% Change',
           position: 'right',
           min: 0,
-          axisLabel: {
-            formatter: '{value} %',
-          },
-          splitLine: {
-            show: false,
-          },
-        },
+          axisLabel: { formatter: '{value} %' },
+          splitLine: { show: false },
+          label: {
+            show: true,
+            formatter: (params: any) => `${Number(params.value).toFixed(1)}%`,
+            position: 'top', fontSize: 10, backgroundColor: '#ccc',
+            borderRadius: 4,
+            padding: [2, 6],
+          }
+        }
       ],
       series: [
+        // Group 1
+        {
+          name: 'Current ESP',
+          type: 'bar',
+          barWidth: 50,
+          data: [[2, data.minPrice]],
+          itemStyle: { color: '#1E90FF' },
+           barGap: 0,
+          label: {
+            show: true, position: 'top',
+            formatter: (params: any) => `${Math.round(params.value[1])}`,
+            fontSize: 10, backgroundColor: '#ccc',
+            borderRadius: 4,
+            padding: [2, 6],
+          }
+
+        },
+        {
+          name: 'Proposed ESP',
+          type: 'bar',
+          barWidth: 50,
+           barGap: 0,
+          data: [[2, data.maxPrice]],
+          itemStyle: { color: '#00008B' },
+          label: {
+            show: true, position: 'top',
+            formatter: (params: any) => `${Math.round(params.value[1])}`,
+            fontSize: 10, backgroundColor: '#ccc',
+            borderRadius: 4,
+            padding: [2, 6],
+          }
+
+        },
+        {
+          name: 'ESP Price Change %',
+          type: 'scatter',
+          yAxisIndex: 1,
+          data: [[1.66, data.priceChange]],
+          symbolSize: 20,
+          itemStyle: { color: '#ff5722' },
+          label: {
+            show: true,
+            formatter: (params: any) => `${Number(params.value[1]).toFixed(1)}%`,
+            position: 'top', fontSize: 10, backgroundColor: '#ccc',
+            borderRadius: 4,
+            padding: [2, 6],
+          }
+        },
+
+        // Group 2
         {
           name: 'Current Spec Price',
           type: 'bar',
-          data: [data.minPrice],
           barWidth: 40,
-          itemStyle: {
-            color: '#1E90FF',
-          },
+           barGap: 0,
+          data: [[3, data.post_discount_with_dbu_margin_current_esp_pi_to_aft]],
+          itemStyle: { color: '#BFC59B' },
           label: {
-            show: true,
-            position: 'top',
-             formatter: (val: any) => `${Math.round(val.value)}`,
-            backgroundColor: '#ccc',
+            show: true, position: 'top',
+            formatter: (params: any) => `${Math.round(params.value[1])}`,
+            fontSize: 10, backgroundColor: '#ccc',
             borderRadius: 4,
             padding: [2, 6],
-            fontSize: 10,
-          },
+          }
+
         },
         {
-          name: 'Recommended Spec Price',
+          name: 'Proposed Spec Price',
           type: 'bar',
-          data: [data.maxPrice],
           barWidth: 40,
-          barGap: '-1%',
-          itemStyle: {
-            color: '#00008B',
-          },
+           barGap: 0,
+          data: [[3, data.proposed_spec_price]],
+          itemStyle: { color: '#595F37' },
           label: {
-            show: true,
-            position: 'top',
-             formatter: (val: any) => `${Math.round(val.value)}`,
-            backgroundColor: '#ccc',
+            show: true, position: 'top',
+            formatter: (params: any) => `${Math.round(params.value[1])}`,
+            fontSize: 10, backgroundColor: '#ccc',
             borderRadius: 4,
             padding: [2, 6],
-            fontSize: 10,
-          },
+          }
+
         },
         {
-          name: 'Price Change %',
+          name: 'Spec Price Change %',
           type: 'scatter',
           yAxisIndex: 1,
-          data: [data.priceChange],
-          symbolSize: 14,
-          itemStyle: {
-            color: '#ff5722',
-          },
+          data: [[3.45, data.price_change_2]],
+          symbolSize: 20,
+          itemStyle: { color: '#ff5722' },
           label: {
             show: true,
-            formatter: '{c}%',
-            position: 'top',
-            backgroundColor: '#ccc',
+            formatter: (params: any) => `${Number(params.value[1]).toFixed(1)}%`,
+            position: 'top', fontSize: 10, backgroundColor: '#ccc',
             borderRadius: 4,
             padding: [2, 6],
-            fontSize: 10,
-          },
-        },
-      ],
+          }
+        }
+      ]
     };
+
 
     chart.setOption(option);
   }
