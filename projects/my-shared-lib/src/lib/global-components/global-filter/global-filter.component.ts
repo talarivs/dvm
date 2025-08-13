@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, Input } from '@angular/core';
+import { Component, Input, QueryList, ViewChildren } from '@angular/core';
 import {
   FormsModule,
   ReactiveFormsModule,
@@ -52,14 +52,14 @@ export class GlobalFilterComponent {
   private defaultAppliedKeys = new Set<string>();
   private manualSelection: Set<string> = new Set();
   private autoPatchedKeys = new Set<string>();
-
+  @ViewChildren(MatSliderComponent) sliders!: QueryList<MatSliderComponent>;
   constructor(
     private http: HttpClient,
     private configService: ConfigService,
     private globalFilterService: GlobalFilterService,
     private route: ActivatedRoute,
     private router: Router
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     const { apiUrl } = this.config;
@@ -118,7 +118,7 @@ export class GlobalFilterComponent {
         this.autoPatchedKeys.delete('customer_spec');
       }
     });
-      //  handling for customer_name change on manual selection
+    //  handling for customer_name change on manual selection
     this.filterForm.get('customer_name')?.valueChanges.subscribe((val) => {
       if (val !== null && val !== undefined && val !== '') {
         this.autoPatchedKeys.delete('customer_name');
@@ -160,39 +160,39 @@ export class GlobalFilterComponent {
                   currentVal === null ||
                   (Array.isArray(currentVal) && currentVal?.length === 0);
 
-            if (options?.length > 0 && !!filter?.isfirstOptionDefault) {
-              if (isEmptyValue || this.autoPatchedKeys.has(filter?.key)) {
-                const defaultValue = filter.isMultiSelect ? [options[0]] : options[0];
-                control?.setValue(defaultValue, { emitEvent: true });
+                if (options?.length > 0 && !!filter?.isfirstOptionDefault) {
+                  if (isEmptyValue || this.autoPatchedKeys.has(filter?.key)) {
+                    const defaultValue = filter.isMultiSelect ? [options[0]] : options[0];
+                    control?.setValue(defaultValue, { emitEvent: true });
 
-                this.globalFilterService.updateFilterSelection(
-                  filter?.key,
-                  defaultValue,
-                  this.filters?.find((elm: any) => elm.key === filter?.key)?.isQueryParam || false
-                );
-                this.autoPatchedKeys.add(filter?.key);
-              }
+                    this.globalFilterService.updateFilterSelection(
+                      filter?.key,
+                      defaultValue,
+                      this.filters?.find((elm: any) => elm.key === filter?.key)?.isQueryParam || false
+                    );
+                    this.autoPatchedKeys.add(filter?.key);
+                  }
 
 
 
-              
-            if (options?.length && !this.autoPatchedKeys.has(filter?.key) &&  !!queryParams?.[filter?.key]) {
-                const defaultValue = filter?.isMultiSelect ? [options[0]] : options[0];
-                // control?.setValue(defaultValue, { emitEvent: false });
 
-                  this.globalFilterService.updateFilterSelection(
-                    filter.key,
-                    currentVal,
-                    this.filters.find((elm: any) => elm.key === filter.key)
-                      ?.isQueryParam || false
-                  );
+                  if (options?.length && !this.autoPatchedKeys.has(filter?.key) && !!queryParams?.[filter?.key]) {
+                    const defaultValue = filter?.isMultiSelect ? [options[0]] : options[0];
+                    // control?.setValue(defaultValue, { emitEvent: false });
 
-                  this.autoPatchedKeys.add('customer_spec');
+                    this.globalFilterService.updateFilterSelection(
+                      filter.key,
+                      currentVal,
+                      this.filters.find((elm: any) => elm.key === filter.key)
+                        ?.isQueryParam || false
+                    );
+
+                    this.autoPatchedKeys.add('customer_spec');
+                  }
                 }
-            }
 
 
-            
+
                 return {
                   ...filter,
                   optionsList: options,
@@ -212,26 +212,26 @@ export class GlobalFilterComponent {
 
             // added logic to update the  customer name list as per customer spec selection 
 
-              const latestCustomerNames = this.globalFilterService.dropdownOptions['customer_name'] || [];
-              const currentCustomerNames = this.filterForm.get('customer_name')?.value || [];
+            const latestCustomerNames = this.globalFilterService.dropdownOptions['customer_name'] || [];
+            const currentCustomerNames = this.filterForm.get('customer_name')?.value || [];
 
-              const validSelection = Array.isArray(currentCustomerNames)
-                  ? currentCustomerNames.filter((name: string) =>
-                    latestCustomerNames.includes(name)
-                  )
-                : latestCustomerNames.includes(currentCustomerNames)
+            const validSelection = Array.isArray(currentCustomerNames)
+              ? currentCustomerNames.filter((name: string) =>
+                latestCustomerNames.includes(name)
+              )
+              : latestCustomerNames.includes(currentCustomerNames)
                 ? currentCustomerNames
                 : null;
 
-              if ( JSON.stringify(validSelection) !== JSON.stringify(currentCustomerNames)) {
-                this.filterForm.get('customer_name')?.setValue(validSelection, { emitEvent: true });
-                this.globalFilterService.updateFilterSelection(
+            if (JSON.stringify(validSelection) !== JSON.stringify(currentCustomerNames)) {
+              this.filterForm.get('customer_name')?.setValue(validSelection, { emitEvent: true });
+              this.globalFilterService.updateFilterSelection(
                 'customer_name',
                 validSelection,
                 this.filters?.find(elm => elm.key === 'customer_name')?.isQueryParam || false
               );
-              
-              }
+
+            }
           });
       });
 
@@ -254,10 +254,10 @@ export class GlobalFilterComponent {
           const valueArray = Array.isArray(rawValue)
             ? rawValue
             : typeof rawValue === 'string' && rawValue.includes(',')
-            ? rawValue.split(',').map(decodeURIComponent)
-            : isMultiSelect
-            ? [rawValue]
-            : rawValue;
+              ? rawValue.split(',').map(decodeURIComponent)
+              : isMultiSelect
+                ? [rawValue]
+                : rawValue;
 
           const patchValue = valueArray;
 
@@ -272,7 +272,7 @@ export class GlobalFilterComponent {
             formKey,
             patchValue,
             this.filters?.find((elm: any) => elm.key === formKey)?.isQueryParam ||
-              false
+            false
           );
         }
       });
@@ -283,11 +283,11 @@ export class GlobalFilterComponent {
     }
   }
 
-    // helper function to check query params 
-    private isQueryParamValue(key: string, value: any): boolean {
-      const paramValue = this.route.snapshot.queryParamMap.get(key);
-      return paramValue !== null && paramValue == value;
-    }
+  // helper function to check query params 
+  private isQueryParamValue(key: string, value: any): boolean {
+    const paramValue = this.route.snapshot.queryParamMap.get(key);
+    return paramValue !== null && paramValue == value;
+  }
 
   private getWhereCondition(): any[] {
     const currentPath = this.router.url.split('?')[0]; // Remove query params
@@ -301,43 +301,43 @@ export class GlobalFilterComponent {
     if (dashboardName === 'customer-overview') {
       // added condition to filter out default customername in payload if customer name is selected 
       if (!customerNameValue || (Array.isArray(customerNameValue) && customerNameValue?.length === 0)) {
-      staticFilters = [
-        {
-          attributeName: 'customer_name',
-          operator: '!=',
-          attributeValues: ['NA'],
-          logicalOperator: 'AND',
-        },
-      ];
-    } 
+        staticFilters = [
+          {
+            attributeName: 'customer_name',
+            operator: '!=',
+            attributeValues: ['NA'],
+            logicalOperator: 'AND',
+          },
+        ];
+      }
     } else if (dashboardName !== 'opportunity-overview') {
-       if (!customerNameValue || (Array.isArray(customerNameValue) && customerNameValue?.length === 0)) {
-      staticFilters = [
-        {
-          attributeName: 'customer_name',
-          operator: '!=',
-          attributeValues: ['NA'],
-          logicalOperator: 'AND',
-        },
-        {
-          attributeName: 'latest_shop_order_flag',
-          operator: '=',
-          attributeValues: [true],
-          logicalOperator: 'AND',
-        },
-      ];
-    }
+      if (!customerNameValue || (Array.isArray(customerNameValue) && customerNameValue?.length === 0)) {
+        staticFilters = [
+          {
+            attributeName: 'customer_name',
+            operator: '!=',
+            attributeValues: ['NA'],
+            logicalOperator: 'AND',
+          },
+          {
+            attributeName: 'latest_shop_order_flag',
+            operator: '=',
+            attributeValues: [true],
+            logicalOperator: 'AND',
+          },
+        ];
+      }
     }
 
     // Dynamic form filters
     const dynamicFilters = this.config?.content
       .filter((elm: any) => {
         const val = this.filterForm.value[elm?.key];
-        if ((elm?.key === 'customer_spec' || elm?.key === 'customer_name') &&  this.isQueryParamValue(elm?.key, val) ) {
+        if ((elm?.key === 'customer_spec' || elm?.key === 'customer_name') && this.isQueryParamValue(elm?.key, val)) {
           return false; // skip in payload  only if the value came from query params and retains the full option list 
         }
 
-        return (val !== null && val !== undefined && !elm?.isQueryParam &&  !this.autoPatchedKeys.has(elm?.key) );
+        return (val !== null && val !== undefined && !elm?.isQueryParam && !this.autoPatchedKeys.has(elm?.key));
       })
       .map((elm: any) => {
         const rawVal = this.filterForm.value[elm.key];
@@ -383,22 +383,22 @@ export class GlobalFilterComponent {
       requestParams: {},
       widgetId: null
     };
-
+    this.sliders.forEach(slider => slider.reset());
     // Notify subscribers (like charts and stat cards) of the reset
     this.globalFilterService.updateAllFilters(defaultFilters);
   }
   onButtonSelectionChange(key: string) {
     this.selectedKey = key;
   }
-   download(url: string) {
+  download(url: string) {
     const payload = {
-          filter: {
-            where: this.getWhereCondition(),
-            join: {},
-            orderBy: {},
-          },
-        };
-    this.globalFilterService.downloadExcel(url,payload).subscribe({
+      filter: {
+        where: this.getWhereCondition(),
+        join: {},
+        orderBy: {},
+      },
+    };
+    this.globalFilterService.downloadExcel(url, payload).subscribe({
       next: (blob: Blob) => {
         saveAs(blob, 'customerOverview.xlsx');
       },
