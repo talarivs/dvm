@@ -28,11 +28,14 @@ export class MatSliderComponent implements OnInit {
   rangeEnd!: number;
   errorMsg: string = '';
 
+  initialRangeStart!: number;
+  initialRangeEnd!: number;
+
   constructor(
     private http: HttpClient,
     private configService: ConfigService,
     private globalFilterService: GlobalFilterService
-  ) {}
+  ) { }
 
   ngOnInit() {
     if (!this.data) {
@@ -50,12 +53,23 @@ export class MatSliderComponent implements OnInit {
         // Take rangeStart from config and fix it
         this.rangeStart = res?.data?.rangeStart ?? this.min;
         this.rangeEnd = res?.data?.rangeEnd ?? this.max;
+
+        this.initialRangeStart = this.rangeStart;
+        this.initialRangeEnd = this.rangeEnd;
       },
       error: (err) => {
         console.error(err);
       },
     });
   }
+
+
+reset() {
+  this.rangeStart = this.initialRangeStart;
+  this.rangeEnd = this.initialRangeEnd;
+  this.errorMsg = '';
+  this.onRangeChange();
+}
 
   validateAndEmit() {
     const value = Number(this.rangeEnd);
