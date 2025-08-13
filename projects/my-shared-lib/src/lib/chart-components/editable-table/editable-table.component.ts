@@ -350,6 +350,37 @@ export class EditableTableComponent {
       }
     });
   }
+
+  // added logic to reset the chart values on reset click 
+  this.isLoading = true;
+
+  this.configService
+    .getConfig(this.data.submitApiUrl, {
+      ...resetFilters,
+      useQueryParams: true,
+    })
+    .pipe(takeUntil(this.unSubscribe$))
+    .subscribe({
+      next: (res: any) => {
+        this.updateFormWithApiResponse(res);
+
+        //  refresh chart
+        this.globalFilterService.updateFilterSelection(
+          'widgetId',
+          [this.widgetId],
+          true
+        );
+
+        this.isLoading = false;
+        this.successMessage = 'Reset successful!';
+        setTimeout(() => this.clearMessages(), 5000);
+      },
+      error: (err) => {
+        this.isLoading = false;
+        this.errorMessage = 'Reset failed. Please try again.';
+        setTimeout(() => this.clearMessages(), 5000);
+      },
+    });
   this.fetchData(resetFilters);
 }
 
