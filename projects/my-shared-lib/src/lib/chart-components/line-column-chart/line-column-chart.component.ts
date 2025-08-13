@@ -5,7 +5,7 @@ import { ConfigService } from '../../shared-services/config.service';
 import { GlobalFilterService } from '../../shared-services/global-filter-service';
 import { DataErrorComponent } from '../../global-components/data-error/data-error.component';
 import { roundToNearestInteger, formatDecimalWithCommas, formatStat } from '../../utils/format.utils';
-import { Subject, takeUntil } from 'rxjs';
+import { Subject, switchMap, takeUntil } from 'rxjs';
 
 @Component({
   selector: 'app-line-column-chart',
@@ -34,11 +34,44 @@ export class LineColumnChartComponent implements AfterViewInit, OnDestroy {
 
   ngAfterViewInit(): void {
     this.globalFilterService.filter$
-      .pipe(takeUntil(this.unSubscribe$))
-      .subscribe((filters) => this.loadAndRenderChart(filters));
+      .pipe(
+        takeUntil(this.unSubscribe$),
+        switchMap((filters) => this.loadAndRenderChart(filters))
+      )
+      .subscribe({
+      next: (res: any) => {
+        this.chartData = this.data?.dataKey ? res[this.data.dataKey] : res;
+
+        // Store editable array
+        this.editable = this.resolvePath(this.chartData, 'editable') || [];
+
+        // Handle empty or invalid data
+        const isEmpty =
+          !this.chartData ||
+          !this.resolvePath(this.chartData, this.data.xAxis)?.length;
+
+        if (isEmpty) {
+          this.hasError = true;
+          this.errorMessage = 'No data found for the selected filters.';
+          this.myChart.clear();
+        } else {
+          this.hasError = false;
+          this.renderChart(this.chartData);
+        }
+
+        this.myChart.hideLoading();
+        window.addEventListener('resize', this.resizeChart);
+      },
+      error: (err) => {
+        this.hasError = true;
+        this.errorMessage = 'No Data available for the chart.';
+        this.myChart?.clear();
+        this.myChart.hideLoading();
+      }
+    });
   }
 
-  private loadAndRenderChart(filters?: any): void {
+  private loadAndRenderChart(filters?: any): any {
   const chartDom = document.getElementById(this.data?.widgetId);
   if (!chartDom) return;
 
@@ -123,39 +156,8 @@ else {
   }
 }
 
-  this.configService.getConfig(this.data.apiUrl, this.currentFilters)
+  return this.configService.getConfig(this.data.apiUrl, this.currentFilters)
     .pipe(takeUntil(this.unSubscribe$))
-    .subscribe({
-      next: (res) => {
-        this.chartData = this.data?.dataKey ? res[this.data.dataKey] : res;
-
-        // Store editable array
-        this.editable = this.resolvePath(this.chartData, 'editable') || [];
-
-        // Handle empty or invalid data
-        const isEmpty =
-          !this.chartData ||
-          !this.resolvePath(this.chartData, this.data.xAxis)?.length;
-
-        if (isEmpty) {
-          this.hasError = true;
-          this.errorMessage = 'No data found for the selected filters.';
-          this.myChart.clear();
-        } else {
-          this.hasError = false;
-          this.renderChart(this.chartData);
-        }
-
-        this.myChart.hideLoading();
-        window.addEventListener('resize', this.resizeChart);
-      },
-      error: (err) => {
-        this.hasError = true;
-        this.errorMessage = 'No Data available for the chart.';
-        this.myChart?.clear();
-        this.myChart.hideLoading();
-      }
-    });
 }
 
   private renderChart(fullData: any): void {
