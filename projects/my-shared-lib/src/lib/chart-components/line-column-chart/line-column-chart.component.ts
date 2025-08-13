@@ -173,10 +173,13 @@ else {
     }
 
     // Compute max bar value from original data (before scaling)
-    const rawBarData = barData.map((v: any) => +v);
-    const maxBarValue = Math.max(...rawBarData);
-    const scaledBarMax = maxBarValue / 1000;
-    const rightAxisMax = scaledBarMax * 2;
+    // const rawBarData = barData.map((v: any) => +v);
+    // const maxBarValue = Math.max(...rawBarData);
+    // const scaledBarMax = maxBarValue / 1000;
+    // const rightAxisMax = scaledBarMax * 2;
+
+    const maxBarValue = Math.max(...lineData);
+    const rightAxisMax = maxBarValue * 3;
 
     const option: echarts.EChartsOption = {
       tooltip: {
