@@ -139,6 +139,10 @@ export class ConfigService {
 
   if (!!isTable) {
     payload.filter.where = payload.filter.where.filter((elm: any) => elm.attributeName === 'customer_spec');
+  
+    if (payload?.filter?.where?.length === 1) {
+      payload.filter.where[0].logicalOperator = '';
+    }
   }
 
   return method === 'post'
