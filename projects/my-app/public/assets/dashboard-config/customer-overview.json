@@ -109,15 +109,10 @@
           "chartConfig": [
             {
               "type": "line",
-              "linecolor": "#DA281C",
-              "bgcolor": "rgba(218, 40, 28, 0.1)",
-              "name": "Large "
-            },
-            {
-              "type": "line",
-              "linecolor": "#00578A",
-              "bgcolor": "rgba(0, 87, 138, 0.1)",
-              "name": "Special "
+              "linecolor": "#12239E",
+              "bgcolor": "rgba(18, 35, 158, 0.1)",
+              "name": "Global Baseline"
+
             },
             {
               "type": "line",
@@ -127,9 +122,16 @@
             },
             {
               "type": "line",
-              "linecolor": "#12239E",
-              "bgcolor": "rgba(18, 35, 158, 0.1)",
-              "name": "Global Baseline"
+              "linecolor": "#00578A",
+              "bgcolor": "rgba(0, 87, 138, 0.1)",
+              "name": "Special "
+            },
+            {
+              "type": "line",
+              "linecolor": "#DA281C",
+              "bgcolor": "rgba(218, 40, 28, 0.1)",
+              "name": "Large "
+
             },
             {
               "type": "scatter",
