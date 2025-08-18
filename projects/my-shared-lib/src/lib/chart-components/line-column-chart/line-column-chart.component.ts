@@ -5,7 +5,7 @@ import { ConfigService } from '../../shared-services/config.service';
 import { GlobalFilterService } from '../../shared-services/global-filter-service';
 import { DataErrorComponent } from '../../global-components/data-error/data-error.component';
 import { roundToNearestInteger, formatDecimalWithCommas, formatStat } from '../../utils/format.utils';
-import { Subject, switchMap, takeUntil } from 'rxjs';
+import { debounceTime, distinctUntilChanged, Subject, switchMap, takeUntil } from 'rxjs';
 
 @Component({
   selector: 'app-line-column-chart',
@@ -36,6 +36,7 @@ export class LineColumnChartComponent implements AfterViewInit, OnDestroy {
     this.globalFilterService.filter$
       .pipe(
         takeUntil(this.unSubscribe$),
+        debounceTime(2000), // small delay to batch rapid updates
         switchMap((filters) => this.loadAndRenderChart(filters))
       )
       .subscribe({
