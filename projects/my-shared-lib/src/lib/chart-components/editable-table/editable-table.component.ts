@@ -5,7 +5,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatInputModule } from '@angular/material/input';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { ConfigService } from '../../shared-services/config.service';
-import { Subject, takeUntil } from 'rxjs';
+import { debounceTime, Subject, switchMap, takeUntil } from 'rxjs';
 import { GlobalFilterService } from '../../shared-services/global-filter-service';
 import { formatDecimalWithCommas } from '../../utils/format.utils';
 
@@ -64,8 +64,9 @@ export class EditableTableComponent {
     this.initForm();
 
     this.globalFilterService.filter$
-      .pipe(takeUntil(this.unSubscribe$))
-      .subscribe((filters: any) => {
+      .pipe(takeUntil(this.unSubscribe$),
+      debounceTime(1500),
+      switchMap((filters) => {
         this.currentFilters = filters;
 
 
@@ -76,7 +77,21 @@ export class EditableTableComponent {
         if (isSelfUpdate && !isSliderFilter) {
           return;
         }
-        this.fetchData(filters);
+       return this.fetchData(filters);
+          
+      })
+    )
+
+      .subscribe({
+        next: (res: any) => {
+          this.updateFormWithApiResponse(res);
+          this.isLoading = false;
+        },
+        error: (err) => {
+          this.isLoading = false;
+          this.errorMessage = 'Failed to fetch data.';
+          setTimeout(() => this.clearMessages(), 3000);
+        },
       });
   }
 
@@ -89,7 +104,7 @@ export class EditableTableComponent {
     }
   }
 
-  fetchData(filters: any) {
+  fetchData(filters: any): any {
     this.isLoading = true;
     this.clearMessages();
 
@@ -112,20 +127,8 @@ export class EditableTableComponent {
       queryParams: queryParamsWithoutWidget,
       useQueryParams: this.data?.useQueryParams || false,
     };
-    this.configService
-      .getConfig(this.data.submitApiUrl, finalPayload)
+    return this.configService.getConfig(this.data.submitApiUrl, finalPayload)
       .pipe(takeUntil(this.unSubscribe$))
-      .subscribe({
-        next: (res: any) => {
-          this.updateFormWithApiResponse(res);
-          this.isLoading = false;
-        },
-        error: (err) => {
-          this.isLoading = false;
-          this.errorMessage = 'Failed to fetch data.';
-          setTimeout(() => this.clearMessages(), 3000);
-        },
-      });
   }
 
 
