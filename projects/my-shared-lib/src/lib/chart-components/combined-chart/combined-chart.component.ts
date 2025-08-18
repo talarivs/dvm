@@ -3,6 +3,7 @@ import * as echarts from 'echarts';
 import { ConfigService } from '../../shared-services/config.service';
 import { GlobalFilterService } from '../../shared-services/global-filter-service';
 import { Subject, Subscription, takeUntil } from 'rxjs';
+import {formatStatOneDecimal} from '../../utils/format.utils';
 
 @Component({
   selector: 'lib-combined-chart',
@@ -427,6 +428,7 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
     }
 
     const chart = echarts.init(container);
+    const maxChange = Math.max(data.priceChange, data.price_change_2);
 
 
     const option = {
@@ -471,6 +473,7 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
           name: '% Change',
           position: 'right',
           min: 0,
+          max: Math.ceil(maxChange * 1.8) || 10,
           axisLabel: { formatter: '{value} %' },
           splitLine: { show: false },
           label: {
@@ -488,12 +491,13 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
           name: 'Current ESP',
           type: 'bar',
           barWidth: 50,
-          data: [[2, data.minPrice]],
+          data: [[2.4, data.minPrice]],
           itemStyle: { color: '#1E90FF' },
            barGap: 0,
           label: {
             show: true, position: 'top',
-            formatter: (params: any) => `${Math.round(params.value[1])}`,
+            // formatter: (params: any) => `${Math.round(params.value[1])}`,
+            formatter: (params: any) => formatStatOneDecimal(params.value[1]), 
             fontSize: 10, backgroundColor: '#ccc',
             borderRadius: 4,
             padding: [2, 6],
@@ -505,11 +509,11 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
           type: 'bar',
           barWidth: 50,
            barGap: 0,
-          data: [[2, data.maxPrice]],
+          data: [[2.4, data.maxPrice]],
           itemStyle: { color: '#00008B' },
           label: {
             show: true, position: 'top',
-            formatter: (params: any) => `${Math.round(params.value[1])}`,
+            formatter: (params: any) => formatStatOneDecimal(params.value[1]), 
             fontSize: 10, backgroundColor: '#ccc',
             borderRadius: 4,
             padding: [2, 6],
@@ -520,7 +524,7 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
           name: 'ESP Price Change %',
           type: 'scatter',
           yAxisIndex: 1,
-          data: [[1.66, data.priceChange]],
+          data: [[2.07, data.priceChange]],
           symbolSize: 20,
           itemStyle: { color: '#ff5722' },
           label: {
@@ -542,7 +546,7 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
           itemStyle: { color: '#BFC59B' },
           label: {
             show: true, position: 'top',
-            formatter: (params: any) => `${Math.round(params.value[1])}`,
+            formatter: (params: any) => formatStatOneDecimal(params.value[1]), 
             fontSize: 10, backgroundColor: '#ccc',
             borderRadius: 4,
             padding: [2, 6],
@@ -558,7 +562,7 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
           itemStyle: { color: '#595F37' },
           label: {
             show: true, position: 'top',
-            formatter: (params: any) => `${Math.round(params.value[1])}`,
+            formatter: (params: any) => formatStatOneDecimal(params.value[1]), 
             fontSize: 10, backgroundColor: '#ccc',
             borderRadius: 4,
             padding: [2, 6],
@@ -569,9 +573,9 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
           name: 'Spec Price Change %',
           type: 'scatter',
           yAxisIndex: 1,
-          data: [[3.45, data.price_change_2]],
+          data: [[3.43, data.price_change_2]],
           symbolSize: 20,
-          itemStyle: { color: '#ff5722' },
+          itemStyle: { color: '#FCD12A' },
           label: {
             show: true,
             formatter: (params: any) => `${Number(params.value[1]).toFixed(1)}%`,

@@ -34,6 +34,43 @@ export function formatStat(
   return `${prefix}${formattedValue}${suffix}`;
 }
 
+export function formatStatOneDecimal(
+  value: any,
+  key: string = '',
+  prefix: string = ''
+): string {
+  if (value === null || value === undefined || value === '') return '-';
+
+  const numericValue = Number(value);
+  if (isNaN(numericValue)) return '-';
+
+  const isPercentage = key.includes('%');
+
+  if (isPercentage) {
+    return `${numericValue.toFixed(1)}${prefix}`; // Keep 1 decimal for %
+  }
+
+  const absValue = Math.abs(numericValue);
+  let formattedValue = '';
+  let suffix = '';
+
+  if (absValue >= 1e9) {
+    formattedValue = (numericValue / 1e9).toFixed(1);
+    suffix = 'B';
+  } else if (absValue >= 1e6) {
+    formattedValue = (numericValue / 1e6).toFixed(1);
+    suffix = 'M';
+  } else if (absValue >= 1e3) {
+    formattedValue = (numericValue / 1e3).toFixed(1);
+    suffix = 'K';
+  } else {
+    formattedValue = numericValue.toFixed(1);
+  }
+
+  return `${prefix}${formattedValue}${suffix}`;
+}
+
+
 
 export function commaSeparatedValue(value: any): string {
   if (value === null || value === undefined || value === '') return '-';
