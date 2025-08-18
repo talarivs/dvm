@@ -3,6 +3,7 @@ import * as echarts from 'echarts';
 import { ConfigService } from '../../shared-services/config.service';
 import { GlobalFilterService } from '../../shared-services/global-filter-service';
 import { Subject, Subscription, takeUntil } from 'rxjs';
+import { formatStatOneDecimal } from '../../utils/format.utils';
 
 @Component({
   selector: 'lib-combined-chart',
@@ -235,32 +236,31 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
   ">
     <div id="tooltip-chart" style="width: 100%; height: 350px;"></div>
 
-    <!-- Values Row -->
-    <div style="display: flex; justify-content: space-between; font-weight: bold; font-size: 16px; margin-top: 8px;">
-      <div>${params.data.appId || '-'}</div>
-      <div>${params.data.displacement || '-'}</div>
-      <div>${params.data.certification || '-'}</div>
-      <div>${params.data.volumes || '-'}</div>
-      <div>
-        ${params.data.impact != null
+   <!-- Values Row -->
+<div style="display: flex; font-weight: bold; font-size: 16px; margin-top: 8px; text-align: center;">
+  <div style="flex: 1;">${params.data.appId || '-'}</div>
+  <div style="flex: 1;">${params.data.displacement || '-'}</div>
+  <div style="flex: 1;">${params.data.certification || '-'}</div>
+  <div style="flex: 1;">${params.data.volumes || '-'}</div>
+  <div style="flex: 1;">
+    ${params.data.impact != null
               ? Number(params.data.impact).toLocaleString('en-US', {
                 minimumFractionDigits: 0,
                 maximumFractionDigits: 0,
               })
-              : '-'
-            }
-      </div>
-    </div>
-
-    <!-- Labels Row -->
-    <div style="display: flex; justify-content: space-between; font-size: 12px; color: #666;">
-      <div>Application ID</div>
-      <div>Displacement</div>
-      <div>Certification</div>
-      <div>Volumes (2024)</div>
-      <div>Total Impact</div>
-    </div>
+              : '-'}
   </div>
+</div>
+
+<!-- Labels Row -->
+<div style="display: flex; font-size: 12px; color: #666; text-align: center;">
+  <div style="flex: 1;">Application ID</div>
+  <div style="flex: 1;">Displacement</div>
+  <div style="flex: 1;">Certification</div>
+  <div style="flex: 1;">Volumes (2024)</div>
+  <div style="flex: 1;">Total Impact</div>
+</div>
+
 `;
 
         },
@@ -427,6 +427,7 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
     }
 
     const chart = echarts.init(container);
+    const maxChange = Math.max(data.priceChange, data.price_change_2);
 
 
     const option = {
@@ -471,6 +472,7 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
           name: '% Change',
           position: 'right',
           min: 0,
+          max: Math.ceil(maxChange * 1.8) || 10,
           axisLabel: { formatter: '{value} %' },
           splitLine: { show: false },
           label: {
@@ -488,12 +490,13 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
           name: 'Current ESP',
           type: 'bar',
           barWidth: 50,
-          data: [[2, data.minPrice]],
+          data: [[2.4, data.minPrice]],
           itemStyle: { color: '#1E90FF' },
-           barGap: 0,
+          barGap: 0,
           label: {
             show: true, position: 'top',
-            formatter: (params: any) => `${Math.round(params.value[1])}`,
+            // formatter: (params: any) => `${Math.round(params.value[1])}`,
+            formatter: (params: any) => formatStatOneDecimal(params.value[1]),
             fontSize: 10, backgroundColor: '#ccc',
             borderRadius: 4,
             padding: [2, 6],
@@ -504,12 +507,12 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
           name: 'Proposed ESP',
           type: 'bar',
           barWidth: 50,
-           barGap: 0,
-          data: [[2, data.maxPrice]],
+          barGap: 0,
+          data: [[2.4, data.maxPrice]],
           itemStyle: { color: '#00008B' },
           label: {
             show: true, position: 'top',
-            formatter: (params: any) => `${Math.round(params.value[1])}`,
+            formatter: (params: any) => formatStatOneDecimal(params.value[1]),
             fontSize: 10, backgroundColor: '#ccc',
             borderRadius: 4,
             padding: [2, 6],
@@ -520,7 +523,7 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
           name: 'ESP Price Change %',
           type: 'scatter',
           yAxisIndex: 1,
-          data: [[1.66, data.priceChange]],
+          data: [[2.07, data.priceChange]],
           symbolSize: 20,
           itemStyle: { color: '#ff5722' },
           label: {
@@ -537,12 +540,12 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
           name: 'Current Spec Price',
           type: 'bar',
           barWidth: 40,
-           barGap: 0,
+          barGap: 0,
           data: [[3, data.post_discount_with_dbu_margin_current_esp_pi_to_aft]],
           itemStyle: { color: '#BFC59B' },
           label: {
             show: true, position: 'top',
-            formatter: (params: any) => `${Math.round(params.value[1])}`,
+            formatter: (params: any) => formatStatOneDecimal(params.value[1]),
             fontSize: 10, backgroundColor: '#ccc',
             borderRadius: 4,
             padding: [2, 6],
@@ -553,12 +556,12 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
           name: 'Proposed Spec Price',
           type: 'bar',
           barWidth: 40,
-           barGap: 0,
+          barGap: 0,
           data: [[3, data.proposed_spec_price]],
           itemStyle: { color: '#595F37' },
           label: {
             show: true, position: 'top',
-            formatter: (params: any) => `${Math.round(params.value[1])}`,
+            formatter: (params: any) => formatStatOneDecimal(params.value[1]),
             fontSize: 10, backgroundColor: '#ccc',
             borderRadius: 4,
             padding: [2, 6],
@@ -569,9 +572,9 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
           name: 'Spec Price Change %',
           type: 'scatter',
           yAxisIndex: 1,
-          data: [[3.45, data.price_change_2]],
+          data: [[3.43, data.price_change_2]],
           symbolSize: 20,
-          itemStyle: { color: '#ff5722' },
+          itemStyle: { color: '#FCD12A' },
           label: {
             show: true,
             formatter: (params: any) => `${Number(params.value[1]).toFixed(1)}%`,
