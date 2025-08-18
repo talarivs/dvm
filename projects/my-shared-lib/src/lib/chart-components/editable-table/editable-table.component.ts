@@ -4,6 +4,7 @@ import { FormBuilder, FormControl, FormGroup, FormsModule, ReactiveFormsModule }
 import { MatButtonModule } from '@angular/material/button';
 import { MatInputModule } from '@angular/material/input';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatTooltipModule } from '@angular/material/tooltip';
 import { ConfigService } from '../../shared-services/config.service';
 import { Subject, takeUntil } from 'rxjs';
 import { GlobalFilterService } from '../../shared-services/global-filter-service';
@@ -18,7 +19,8 @@ import { formatDecimalWithCommas } from '../../utils/format.utils';
     FormsModule,
     MatButtonModule,
     MatInputModule,
-    MatProgressSpinnerModule
+    MatProgressSpinnerModule,
+    MatTooltipModule
   ],
   templateUrl: './editable-table.component.html',
   styleUrl: './editable-table.component.scss'
