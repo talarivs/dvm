@@ -1,6 +1,6 @@
 import { Component, Input } from '@angular/core';
 import * as echarts from 'echarts';
-import { Subject, Subscription, takeUntil } from 'rxjs';
+import { debounceTime, distinctUntilChanged, Subject, Subscription, switchMap, takeUntil } from 'rxjs';
 import { ConfigService } from '../../shared-services/config.service';
 import { GlobalFilterService } from '../../shared-services/global-filter-service';
 
@@ -25,16 +25,23 @@ export class WaterfallStackChartComponent {
 
   ngAfterViewInit(): void {
     this.globalFilterService.filter$
-      .pipe(takeUntil(this.unSubscribe$))
-      .subscribe((filters) => {
-        this.loadAndRenderChart(filters);
-        // if (Object.keys(filters).length !== 0) {
-        //   this.loadAndRenderChart(filters);
-        // }
+      .pipe(
+      takeUntil(this.unSubscribe$),
+      debounceTime(2000), // small delay to batch rapid updates
+      switchMap((filters) => this.loadAndRenderChart(filters))
+    )
+         .subscribe({
+        next: (res:any) => {
+          this.renderChart(res);
+          this.addResizeListener();
+        },
+        error: () => {
+          this.myChart.showLoading();
+        },
       });
   }
 
-  private loadAndRenderChart(filters?: any): void {
+  private loadAndRenderChart(filters?: any): any {
     const chartDom = document.getElementById(this.data?.widgetId);
     if (!chartDom) return;
 
@@ -43,17 +50,8 @@ export class WaterfallStackChartComponent {
     }
 
     this.myChart.showLoading();
-    this.configService.getConfig(this.data.apiUrl, filters)
+    return this.configService.getConfig(this.data.apiUrl, filters)
       .pipe(takeUntil(this.unSubscribe$))
-      .subscribe({
-        next: (res) => {
-          this.renderChart(res);
-          this.addResizeListener();
-        },
-        error: () => {
-          this.myChart.showLoading();
-        },
-      });
   }
 
   private renderChart(chartData?: { category: string[]; series: any[] }): void {
