@@ -35,7 +35,7 @@
     </div>
      <!-- Action Buttons -->
   <div class="button-col">
-    <button class="recalculate" (click)="onRecalculate()" [disabled]="isLoading" matTooltip="Check if the calculated final price exceeds the actual final price." matTooltipPosition="above">Validate</button>
+    <button class="recalculate" (click)="onRecalculate()" [disabled]="isLoading" matTooltip="Check if the calculated final price exceeds the actual final price." matTooltipPosition="left">Validate</button>
     <button class="submit" (click)="onSubmit()" [disabled]="!isValidationSuccessful || isLoading" matTooltip="Save the updated Opportunity % changes." matTooltipPosition="left">Submit</button>
     <button class="cancel" (click)="onCancel()" matTooltip="Discard any unsubmitted Opportunity % changes." matTooltipPosition="left">Cancel</button>
     <button class="cancel" (click)="onReset()" matTooltip="Revert Opportunity % changes to their original values." matTooltipPosition="left">Reset</button>
