@@ -163,7 +163,7 @@ export class GlobalFilterComponent {
                 if (options?.length > 0 && !!filter?.isfirstOptionDefault) {
                   if (isEmptyValue || this.autoPatchedKeys.has(filter?.key)) {
                     const defaultValue = filter.isMultiSelect ? [options[0]] : options[0];
-                    control?.setValue(defaultValue, { emitEvent: true });
+                    control?.setValue(defaultValue, { emitEvent: false });
 
                     this.globalFilterService.updateFilterSelection(
                       filter?.key,
