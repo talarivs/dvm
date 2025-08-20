@@ -37,7 +37,6 @@ export class EditableTableComponent {
   }
 
   private _widgetId!: string;
-
   form: FormGroup;
   isLoading = false;
   lastAction: string | null = null; // Track last action
@@ -45,7 +44,6 @@ export class EditableTableComponent {
   errorMessage: string | null = null;
   isValidationSuccessful = false;
   areActionsDisabled = false;
-
   baseYear = 2025;
   yearRange: number[] = [2026, 2027, 2028];
   inputsVisible = false;
@@ -66,17 +64,13 @@ export class EditableTableComponent {
 
   ngOnInit(): void {
     this.initForm();
-
     this.globalFilterService.filter$
       .pipe(takeUntil(this.unSubscribe$))
       .subscribe((filters: any) => {
         this.currentFilters = filters;
-
-
         const isSelfUpdate = filters?.widgetId === this.widgetId;
         const isSliderFilter = filters?.queryParams?.slider_range;
-        console.log('EditableTableComponent filters:', isSliderFilter);
-
+        // console.log('EditableTableComponent filters:', isSliderFilter);
         if (isSelfUpdate && !isSliderFilter) {
           return;
         }
@@ -96,9 +90,7 @@ export class EditableTableComponent {
   fetchData(filters: any) {
     this.isLoading = true;
     this.clearMessages();
-
     const sliderRange = filters?.queryParams?.['slider_range'];
-
     if (Array.isArray(sliderRange) && sliderRange.length === 2) {
       const startOffset = sliderRange[0];
       const endOffset = sliderRange[1];
@@ -136,8 +128,6 @@ export class EditableTableComponent {
         },
       });
   }
-
-
 
   private updateFormWithApiResponse(res: any) {
     const percentage = res?.totalOpportunity?.percentage || [];
@@ -181,8 +171,6 @@ export class EditableTableComponent {
       }
     });
   }
-
-
 
   getControl(name: string): FormControl {
     return this.form.get(name) as FormControl;
@@ -292,7 +280,7 @@ export class EditableTableComponent {
   }
 
   onSubmit() {
-    this.lastAction = 'submit'; // Set last action to submit
+    this.lastAction = 'submit';
     this.clearMessages();
     this.isLoading = true;
     const newBarValues: any = {};
@@ -343,7 +331,7 @@ export class EditableTableComponent {
   }
 
   onCancel() {
-    this.lastAction = null; // Reset last action
+    this.lastAction = null; 
     this.editedPercentage = {};
     this.lastEditedYear = null;
     this.isValidationSuccessful = false;
@@ -480,9 +468,6 @@ export class EditableTableComponent {
         },
       });
   }
-
-
-
 
   clearMessages() {
     this.successMessage = null;
