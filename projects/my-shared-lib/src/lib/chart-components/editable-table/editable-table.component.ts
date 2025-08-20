@@ -44,6 +44,7 @@ export class EditableTableComponent {
   successMessage: string | null = null;
   errorMessage: string | null = null;
   isValidationSuccessful = false;
+  areActionsDisabled = false;
 
   baseYear = 2025;
   yearRange: number[] = [2026, 2027, 2028];
@@ -53,6 +54,7 @@ export class EditableTableComponent {
   private unSubscribe$ = new Subject<void>();
   public formatDecimalWithCommas = formatDecimalWithCommas;
   private currentFilters: any = {};
+  private lastEditedYear: string | null = null;
 
   constructor(
     private fb: FormBuilder,
@@ -97,14 +99,19 @@ export class EditableTableComponent {
 
     const sliderRange = filters?.queryParams?.['slider_range'];
 
-
     if (Array.isArray(sliderRange) && sliderRange.length === 2) {
       const startOffset = sliderRange[0];
       const endOffset = sliderRange[1];
       this.generateYearRange(startOffset, endOffset);
       this.inputsVisible = true;
+      if (endOffset === 1) {
+        this.areActionsDisabled = true;
+      } else {
+        this.areActionsDisabled = false;
+      }
     } else {
       this.inputsVisible = false;
+      this.areActionsDisabled = false;
     }
 
     // Strip widgetId from queryParams but keep the rest
@@ -136,6 +143,7 @@ export class EditableTableComponent {
     const percentage = res?.totalOpportunity?.percentage || [];
     const priceList = res?.totalOpportunity?.priceList || [];
     const notesList = res?.totalOpportunity?.notesList || [];
+    const editable = res?.totalOpportunity?.editable || [];
     this.years=res?.totalOpportunity?.years;
     this.yearRange.forEach((year, index) => {
       const opportunityKey = `opportunity_${year}`;
@@ -161,6 +169,16 @@ export class EditableTableComponent {
       this.form.get(opportunityKey)?.setValue(formattedValue);
       this.form.get(salesKey)?.setValue(priceList[year - this.baseYear] ?? '');
       this.form.get(notesKey)?.setValue(notesList[year - this.baseYear] ?? '');
+      
+      const isEditable = editable[year - this.baseYear] !== false;
+
+      if (isEditable) {
+        this.form.get(opportunityKey)?.enable();
+        this.form.get(notesKey)?.enable();
+      } else {
+        this.form.get(opportunityKey)?.disable();
+        this.form.get(notesKey)?.disable();
+      }
     });
   }
 
@@ -194,6 +212,9 @@ export class EditableTableComponent {
 
     // Add just the changed opportunity%
     const barKey = `bar${year - this.baseYear}`;
+    const editedKey = `${year - this.baseYear}`;
+    this.lastEditedYear = editedKey;
+    // console.log("editedkey year=",editedKey)
     this.editedPercentage[barKey] = opportunityValue;
 
     // Rebuild editedNotes with all non-empty notes from the form
@@ -214,6 +235,7 @@ export class EditableTableComponent {
 
     const queryParams = {
       ...cleanQueryParams,
+      editedYear: editedKey,
       ...this.editedPercentage,
       ...this.editedNotes
     };
@@ -323,6 +345,7 @@ export class EditableTableComponent {
   onCancel() {
     this.lastAction = null; // Reset last action
     this.editedPercentage = {};
+    this.lastEditedYear = null;
     this.isValidationSuccessful = false;
     this.fetchData(this.currentFilters);
   }
@@ -330,6 +353,7 @@ export class EditableTableComponent {
   onReset() {
     this.lastAction = 'reset';
     this.editedPercentage = {};
+    this.lastEditedYear = null;
     this.isValidationSuccessful = false;
 
   // Clone current filters
@@ -390,6 +414,7 @@ export class EditableTableComponent {
 
 
   onRecalculate() {
+    // console.log('Recalculate clicked');
     this.lastAction = 'recalculate';
     this.clearMessages();
     this.isLoading = true;
@@ -418,7 +443,10 @@ export class EditableTableComponent {
     delete cleanQueryParams.barValues;
     delete cleanQueryParams.widgetId; // Optional: remove if widgetId isn't needed
 
-    const queryParams = { ...cleanQueryParams, ...newBarValues };
+    const queryParams: any = { ...cleanQueryParams, ...newBarValues };
+    if (this.lastEditedYear) {
+      queryParams.editedYear = this.lastEditedYear;
+    }
 
     this.configService
       .getConfig(this.data.apiUrl, {
