@@ -45,7 +45,7 @@ export class EditableTableComponent {
   isValidationSuccessful = false;
   areActionsDisabled = false;
   baseYear = 2025;
-  yearRange: number[] = [2026, 2027, 2028];
+  yearRange: number[] = [2026, 2027, 2028, 2029, 2030];
   inputsVisible = false;
   editedPercentage: { [barKey: string]: number } = {};
   editedNotes: { [noteKey: string]: string } = {};
