@@ -70,7 +70,6 @@ export class EditableTableComponent {
         this.currentFilters = filters;
         const isSelfUpdate = filters?.widgetId === this.widgetId;
         const isSliderFilter = filters?.queryParams?.slider_range;
-        // console.log('EditableTableComponent filters:', isSliderFilter);
         if (isSelfUpdate && !isSliderFilter) {
           return;
         }
@@ -191,10 +190,10 @@ export class EditableTableComponent {
     const opportunityControlName = `opportunity_${year}`;
     const opportunityValue = this.form.get(opportunityControlName)?.value;
 
-    console.log(`[onOpportunityChange] Opportunity Value for ${year}:`, opportunityValue);
+    // console.log(`[onOpportunityChange] Opportunity Value for ${year}:`, opportunityValue);
 
     if (opportunityValue === '' || opportunityValue === null || isNaN(opportunityValue)) {
-      console.warn(`[onOpportunityChange] Invalid opportunity value, skipping API call.`);
+      // console.warn(`[onOpportunityChange] Invalid opportunity value, skipping API call.`);
       return;
     }
 
@@ -202,7 +201,6 @@ export class EditableTableComponent {
     const barKey = `bar${year - this.baseYear}`;
     const editedKey = `${year - this.baseYear}`;
     this.lastEditedYear = editedKey;
-    // console.log("editedkey year=",editedKey)
     this.editedPercentage[barKey] = opportunityValue;
 
     // Rebuild editedNotes with all non-empty notes from the form
@@ -213,7 +211,6 @@ export class EditableTableComponent {
       const noteKey = `note${yr - this.baseYear}`;
       if (noteValue && noteValue.trim() !== '') {
         this.editedNotes[noteKey] = noteValue;
-        console.log(`[onOpportunityChange] Collected Note for ${yr}: ${noteKey} =`, noteValue);
       }
     });
 
@@ -228,8 +225,6 @@ export class EditableTableComponent {
       ...this.editedNotes
     };
 
-    console.log(`[onOpportunityChange] Final queryParams to be sent:`, queryParams);
-
     this.configService
       .getConfig(this.data.apiUrl, {
         ...this.currentFilters,
@@ -239,11 +234,9 @@ export class EditableTableComponent {
       .pipe(takeUntil(this.unSubscribe$))
       .subscribe({
         next: (res: any) => {
-          console.log(`[onOpportunityChange] API success`, res);
           this.updateFormWithApiResponse(res);
         },
         error: (err) => {
-          console.error(`[onOpportunityChange] API error`, err);
         },
       });
   }
@@ -402,7 +395,6 @@ export class EditableTableComponent {
 
 
   onRecalculate() {
-    // console.log('Recalculate clicked');
     this.lastAction = 'recalculate';
     this.clearMessages();
     this.isLoading = true;
