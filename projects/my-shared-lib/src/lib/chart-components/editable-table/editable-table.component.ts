@@ -42,7 +42,7 @@ export class EditableTableComponent {
   lastAction: string | null = null; // Track last action
   successMessage: string | null = null;
   errorMessage: string | null = null;
-  isValidationSuccessful = false;
+  // isValidationSuccessful = false;
   areActionsDisabled = false;
   baseYear = 2025;
   yearRange: number[] = [2026, 2027, 2028, 2029, 2030];
@@ -53,6 +53,7 @@ export class EditableTableComponent {
   public formatDecimalWithCommas = formatDecimalWithCommas;
   private currentFilters: any = {};
   private lastEditedYear: string | null = null;
+  private originalPercentages: { [key: string]: number } = {};
 
   constructor(
     private fb: FormBuilder,
@@ -150,6 +151,10 @@ export class EditableTableComponent {
       }
       const rawValue = percentage[year - this.baseYear];
 
+      if (rawValue !== null && rawValue !== undefined && !isNaN(rawValue)) {
+        this.originalPercentages[opportunityKey] = rawValue;
+      }
+
       const formattedValue =
         rawValue !== null && rawValue !== undefined && !isNaN(rawValue)
           ? parseFloat(rawValue).toFixed(1)
@@ -185,7 +190,7 @@ export class EditableTableComponent {
   }
 
   onOpportunityChange(year: number): void {
-    this.isValidationSuccessful = false;
+    // this.isValidationSuccessful = false;
 
     const opportunityControlName = `opportunity_${year}`;
     const opportunityValue = this.form.get(opportunityControlName)?.value;
@@ -282,7 +287,7 @@ export class EditableTableComponent {
       const value = this.form.get(controlName)?.value;
       if (value !== '' && value !== null && !isNaN(value)) {
         const barKey = `bar${year - this.baseYear}`;
-        newBarValues[barKey] = value;
+        newBarValues[barKey] = this.originalPercentages[controlName] ?? value;
       }
 
       const notesControlName = `notes_${year}`;
@@ -312,7 +317,7 @@ export class EditableTableComponent {
           this.editedPercentage = {};
           this.isLoading = false;
           this.successMessage = 'Submit successful!';
-          this.isValidationSuccessful = false;
+          // this.isValidationSuccessful = false;
           setTimeout(() => this.clearMessages(), 5000);
         },
         error: (err) => {
@@ -327,7 +332,7 @@ export class EditableTableComponent {
     this.lastAction = null; 
     this.editedPercentage = {};
     this.lastEditedYear = null;
-    this.isValidationSuccessful = false;
+    // this.isValidationSuccessful = false;
     this.fetchData(this.currentFilters);
   }
 
@@ -335,7 +340,7 @@ export class EditableTableComponent {
     this.lastAction = 'reset';
     this.editedPercentage = {};
     this.lastEditedYear = null;
-    this.isValidationSuccessful = false;
+    // this.isValidationSuccessful = false;
 
   // Clone current filters
   const resetFilters = { ...this.currentFilters };
@@ -444,10 +449,10 @@ export class EditableTableComponent {
 
           if (validationError) {
             this.errorMessage = 'Validation failed. Please try again.';
-            this.isValidationSuccessful = false;
+            // this.isValidationSuccessful = false;
           } else {
             this.successMessage = 'Validation successful!';
-            this.isValidationSuccessful = true;
+            // this.isValidationSuccessful = true;
           }
 
           setTimeout(() => this.clearMessages(), 5000);
@@ -455,7 +460,7 @@ export class EditableTableComponent {
         error: () => {
           this.isLoading = false;
           this.errorMessage = 'Validation failed. Please try again.';
-          this.isValidationSuccessful = false;
+          // this.isValidationSuccessful = false;
           setTimeout(() => this.clearMessages(), 5000);
         },
       });
