@@ -102,137 +102,135 @@
   },
   "pageContent": [
     {
-      "id": "row1",
-      "columns": [
+  "id": "row1",
+  "columns": [
+    {
+      "widgetId": "widget1",
+      "class": "col-2",
+      "rows": [
         {
-          "widgetId": "widget1",
-          "class": "col-4",
-          "rows": [
+          "id": "row2",
+          "title": "Sales Opportunity",
+          "columns": [
             {
-              "id": "row2",
-              "title": "Sales Opportunity",
-              "columns": [
-                {
-                  "widgetId": "widget1",
-                  "type": "number-stats",
-                  "key": "engineSystemSales",
-                  "parentKey": "salesOpportunity",
-                  "value": "data",
-                  "title": "Engine System Sales (2024)",
-                  "class": "col-12 col-md-12 col-sm-12 col-lg-6",
-                  "bgColor": "rgb(240, 240, 240)",
+              "widgetId": "widget1",
+              "type": "number-stats",
+              "key": "engineSystemSales",
+              "parentKey": "salesOpportunity",
+              "value": "data",
+              "title": "Engine System Sales (2024)",
+              "class": "col-12",
+              "bgColor": "rgb(240, 240, 240)",
                   "apiUrl": "/off_highway/dashboard/salesOpportunity",
-                  "prefix": "$",
-                  "useFormatStat": true
-                },
-                {
-                  "widgetId": "widget2",
-                  "type": "number-stats",
-                  "key": "proposedEngineSystemSales",
-                  "parentKey": "salesOpportunity",
-                  "value": "data",
-                  "title": "Proposed Engine System Sales",
-                  "class": "col-6 col-md-12 col-sm-12 col-lg-6",
-                  "bgColor": "rgb(240, 240, 240)",
-                  "description": "Current Sale ",
-                  "apiUrl": "/off_highway/dashboard/salesOpportunity",
-                  "prefix": "$",
-                  "useFormatStat": true
-                }
-              ]
-            },
-            {
-              "id": "row3",
-              "columns": [
-                {
-                  "id": "row1",
-                  "widgetId": "widget1",
-                  "type": "number-stats",
-                  "parentKey": "salesOpportunity",
-                  "value": "data",
-                  "title": "Opportunity \n($)",
-                  "class": "col-6 col-md-12 col-sm-12 col-lg-6",
-                  "bgColor": "rgb(240, 240, 240)",
-                  "apiUrl": "/off_highway/dashboard/salesOpportunity",
-                  "prefix": "$",
-                  "key": "opportunity",
-                  "useFormatStat": true
-                },
-                {
-                  "id": "row2",
-                  "widgetId": "widget2",
-                  "type": "number-stats",
-                  "key": "opportunity%",
-                  "parentKey": "salesOpportunity",
-                  "value": "data",
-                  "title": "Opportunity \n (%)",
-                  "class": "col-6 col-md-12 col-sm-12 col-lg-6",
-                  "bgColor": "rgb(240, 240, 240)",
-                  "apiUrl": "/off_highway/dashboard/salesOpportunity",
-                  "filterListner": [
-                    "widget5"
-                  ],
-    
-                  "useFormatStat": true
-                }
-              ]
+              "prefix": "$",
+              "useFormatStat": true,
+              "titleClass": "text-center"
             }
           ]
         },
         {
-          "widgetId": "widget2",
-          "class": "col-8",
-          "rows": [
+          "id": "row3",
+          "columns": [
             {
-              "id": "rowchart",
-              "columns": [
-                {
-                  "widgetId": "widget5",
-                  "type": "line-column-chart",
-                  "title": "Total opportunity Yearly Sales and Percentage change",
-
-                  "class": "col-12 col-md-8 col-lg-12",
-                  "apiUrl": "/off_highway/dashboard/totalOpportunity/cagr",
-
-                  "dataKey": "totalOpportunity",
-                  "xAxis": "years",
-                  "barSeries": "priceList",
-                  "lineSeries": "percentage",
-                  "editableLineValues": false,
-                   "filterListner": [
-                    "widget6"
-                  ],
-                  "seriesNames": [
-                    "Engine System Sales $",
-                    "Opportunity %"
-                  ],
-                  "yAxisNames": [
-                    "Yearly Sales ($)",
-                    "Yearly Price Change Percent"
-                  ],
-                  "useQueryParams": true,
-                  "triggerFilterEvent": true
-                }
-              ]
-            },
+              "widgetId": "widget2",
+              "type": "number-stats",
+              "key": "proposedEngineSystemSales",
+              "parentKey": "salesOpportunity",
+              "value": "data",
+              "title": "Proposed Engine System Sales",
+              "class": "col-12",
+              "bgColor": "rgb(240, 240, 240)",
+                  "description": "Current Sale ",
+                  "apiUrl": "/off_highway/dashboard/salesOpportunity",
+              "prefix": "$",
+                  "useFormatStat": true
+            }
+          ]
+        },
+        {
+          "id": "row4",
+          "columns": [
             {
-              "id": "rowEditableTable",
-              "columns": [
-                {
-                  "widgetId": "widget6",
-                  "type": "editable-table",
-                  "title": "Opportunity Simulator Table",
-                  "class": "col-12 col-md-12 col-sm-12 col-lg-12",
-
-
-                  "apiUrl": "/off_highway/dashboard/totalOpportunity/validate",
-                  "submitApiUrl": "/off_highway/dashboard/totalOpportunity/cagr",
-
-                  "useQueryParams": true,
-                  "filterListner": [
-                    "widget5"
-                  ],
-                  "fields": [
+              "widgetId": "widget3",
+              "type": "number-stats",
+              "key": "opportunity",
+              "parentKey": "salesOpportunity",
+              "value": "data",
+              "title": "Opportunity \n ($)",
+              "class": "col-12",
+              "bgColor": "rgb(240, 240, 240)",
+                  "apiUrl": "/off_highway/dashboard/salesOpportunity",
+              "prefix": "$",
+              "useFormatStat": true,
+              "titleClass": "text-center"
+            }
+          ]
+        },
+        {
+          "id": "row5",
+          "columns": [
+            {
+              "widgetId": "widget4",
+              "type": "number-stats",
+              "key": "opportunity%",
+              "parentKey": "salesOpportunity",
+              "value": "data",
+              "title": "Opportunity \n(%)",
+              "class": "col-12",
+              "bgColor": "rgb(240, 240, 240)",
+              "apiUrl": "/off_highway/dashboard/salesOpportunity",
+              "useFormatStat": true,
+              "titleClass": "text-center"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "widgetId": "widget2",
+      "class": "col-10",
+      "rows": [
+        {
+          "id": "rowchart",
+          "columns": [
+            {
+              "widgetId": "widget5",
+              "type": "line-column-chart",
+              "title": "Total opportunity Yearly Sales and Percentage change",
+              "class": "col-12",
+              "apiUrl": "/off_highway/dashboard/totalOpportunity/cagr",
+              "dataKey": "totalOpportunity",
+              "xAxis": "years",
+              "barSeries": "priceList",
+              "lineSeries": "percentage",
+              "editableLineValues": false,
+              "filterListner": ["widget6"],
+              "seriesNames": [
+                "Engine System Sales $",
+                "Opportunity %"
+              ],
+              "yAxisNames": [
+                "Yearly Sales ($)",
+                "Yearly Price Change Percent"
+              ],
+              "useQueryParams": true,
+              "triggerFilterEvent": true
+            }
+          ]
+        },
+        {
+          "id": "rowEditableTable",
+          "columns": [
+            {
+              "widgetId": "widget6",
+              "type": "editable-table",
+              "title": "Opportunity Simulator Table",
+              "class": "col-12",
+              "apiUrl": "/off_highway/dashboard/totalOpportunity/validate",
+              "submitApiUrl": "/off_highway/dashboard/totalOpportunity/cagr",
+              "useQueryParams": true,
+              "filterListner": ["widget5"],
+              "fields": [
                     {
                       "label": "Opportunity %",
                       "key": "opportunity_percent",
@@ -251,8 +249,8 @@
                       "type": "text",
                       "default": ""
                     }
-                  ],
-                  "actions": [
+              ],
+              "actions": [
                     {
                       "key": "recalculate",
                       "label": "Validate",
