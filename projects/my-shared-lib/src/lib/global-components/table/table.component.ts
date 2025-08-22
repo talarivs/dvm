@@ -4,7 +4,7 @@ import { ConfigService } from '../../shared-services/config.service';
 import { CommonModule } from '@angular/common';
 import { GlobalFilterService } from '../../shared-services/global-filter-service';
 import { takeUntil } from 'rxjs/internal/operators/takeUntil';
-import { Subject } from 'rxjs';
+import { debounceTime, Subject, switchMap, tap } from 'rxjs';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { PaginatorComponent } from '../paginator/paginator.component';
 import { PageEvent } from '@angular/material/paginator';
@@ -53,20 +53,13 @@ export class TableComponent implements AfterViewInit {
   ngAfterViewInit(): void {
     //  this.loadAndRenderChart();
     this.globalFilterService.filter$
-      .pipe(takeUntil(this.unSubscribe$))
-      .subscribe((filters: any) => {
-        this.filter = filters;
-        // if (filters?.widgetId === this.widgetId) return;
-        this.isLoading = true;
-        this.loadAndRenderChart(filters);
-      });
-  }
-
-  private loadAndRenderChart(filters?: any): void {
-
-    this.configService
-      .getConfig(this.data.apiUrl, filters, 'post', true)
-      .pipe(takeUntil(this.unSubscribe$))
+      .pipe(takeUntil(this.unSubscribe$),
+      debounceTime(2000),
+        tap(() => {
+          this.isLoading = true; // Start loader
+        }),
+        switchMap((filters) => this.loadAndRenderChart(filters))
+      )
       .subscribe({
         next: (res: any) => {
           let tableData = res?.options || [];
@@ -107,6 +100,12 @@ export class TableComponent implements AfterViewInit {
           console.error('Error loading table data', err);
         },
       });
+  }
+
+  private loadAndRenderChart(filters?: any): any {
+    return this.configService
+      .getConfig(this.data.apiUrl, filters, 'post', true)
+      .pipe(takeUntil(this.unSubscribe$));
   }
 
   onPageChange(event: PageEvent) {

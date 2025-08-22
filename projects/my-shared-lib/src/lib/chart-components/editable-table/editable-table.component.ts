@@ -6,7 +6,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { ConfigService } from '../../shared-services/config.service';
-import { Subject, takeUntil } from 'rxjs';
+import { debounceTime, Subject, switchMap, takeUntil } from 'rxjs';
 import { GlobalFilterService } from '../../shared-services/global-filter-service';
 import { formatDecimalWithCommas } from '../../utils/format.utils';
 
@@ -66,15 +66,30 @@ export class EditableTableComponent {
   ngOnInit(): void {
     this.initForm();
     this.globalFilterService.filter$
-      .pipe(takeUntil(this.unSubscribe$))
-      .subscribe((filters: any) => {
+      .pipe(takeUntil(this.unSubscribe$),
+      debounceTime(1500),
+      switchMap((filters) => {
         this.currentFilters = filters;
         const isSelfUpdate = filters?.widgetId === this.widgetId;
         const isSliderFilter = filters?.queryParams?.slider_range;
         if (isSelfUpdate && !isSliderFilter) {
           return;
         }
-        this.fetchData(filters);
+       return this.fetchData(filters);
+          
+      })
+    )
+
+      .subscribe({
+        next: (res: any) => {
+          this.updateFormWithApiResponse(res);
+          this.isLoading = false;
+        },
+        error: (err) => {
+          this.isLoading = false;
+          this.errorMessage = 'Failed to fetch data.';
+          setTimeout(() => this.clearMessages(), 3000);
+        },
       });
   }
 
@@ -87,7 +102,7 @@ export class EditableTableComponent {
     }
   }
 
-  fetchData(filters: any) {
+  fetchData(filters: any): any {
     this.isLoading = true;
     this.clearMessages();
     const sliderRange = filters?.queryParams?.['slider_range'];
@@ -113,20 +128,8 @@ export class EditableTableComponent {
       queryParams: queryParamsWithoutWidget,
       useQueryParams: this.data?.useQueryParams || false,
     };
-    this.configService
-      .getConfig(this.data.submitApiUrl, finalPayload)
+    return this.configService.getConfig(this.data.submitApiUrl, finalPayload)
       .pipe(takeUntil(this.unSubscribe$))
-      .subscribe({
-        next: (res: any) => {
-          this.updateFormWithApiResponse(res);
-          this.isLoading = false;
-        },
-        error: (err) => {
-          this.isLoading = false;
-          this.errorMessage = 'Failed to fetch data.';
-          setTimeout(() => this.clearMessages(), 3000);
-        },
-      });
   }
 
   private updateFormWithApiResponse(res: any) {

@@ -20,16 +20,16 @@
         <div><strong>{{years[i+1]}}</strong></div>
 
         <!-- Opportunity % -->
-        <input type="number" [formControl]="getControl('opportunity_' + year)" (change)="onOpportunityChange(year)"
+        <input  *ngIf="form.get('opportunity_' + year)" type="number" [formControl]="getControl('opportunity_' + year)" (change)="onOpportunityChange(year)"
           (keydown.enter)="onOpportunityEnter(year, $event)" />
 
         <!-- Yearly Sales -->
-        <input type="text"
+        <input  *ngIf="form.get('sales_' + year)" type="text"
           [value]="getControl('sales_' + year) ? formatDecimalWithCommas(getControl('sales_' + year).value) : ''"
           disabled placeholder="Yearly Sales" />
 
         <!-- Notes -->
-        <textarea [formControl]="getControl('notes_' + year)" placeholder="Notes"
+        <textarea *ngIf="form.get('notes_' + year)" [formControl]="getControl('notes_' + year)" placeholder="Notes"
           (keydown.enter)="onEnter(year, $event)"></textarea>
       </div>
     </div>

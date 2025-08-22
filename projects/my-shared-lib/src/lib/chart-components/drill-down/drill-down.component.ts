@@ -11,7 +11,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 import { ConfigService } from '../../shared-services/config.service';
 import { MatMenuModule } from '@angular/material/menu';
-import { Subject, Subscription, takeUntil } from 'rxjs';
+import { debounceTime, Subject, Subscription, switchMap, takeUntil } from 'rxjs';
 import { GlobalFilterService } from '../../shared-services/global-filter-service';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 @Component({
@@ -68,27 +68,18 @@ export class DrillDownComponent implements AfterViewInit, OnDestroy {
 
   ngAfterViewInit(): void {
     this.table.recalculate();
-    this.filterSub = this.globalFilterService.filter$
-      .pipe(takeUntil(this.unSubscribe$))
-      .subscribe((filters: any) => {
+    this.globalFilterService.filter$
+      .pipe(takeUntil(this.unSubscribe$),
+       debounceTime(2000), // small delay to batch rapid updates
+      switchMap((filters) => {
         this.filter = filters;
         if (filters?.widgetId === this.widgetId) return;
         this.isLoading = true;
-        this.loadAndRenderChart(filters);
-      });
-  }
+       return this.loadAndRenderChart(filters)
+      })
 
-  private loadAndRenderChart(filters?: any): void {
-    this.highlightedCells = [];
-    this.customerSpec = [];
-    this.customerNameKeys.clear();
-    this.engineModelKeys.clear();
-    this.customerSpecKeys.clear();
-    this.configService.getConfig(this.data.apiUrl, {
-      ...this.filter,
-      useQueryParams: this.data?.useQueryParams || false,
-    })
-      .pipe(takeUntil(this.unSubscribe$))
+      )
+
       .subscribe({
         next: (res: any) => {
           this.rawData = res.Data;
@@ -100,6 +91,19 @@ export class DrillDownComponent implements AfterViewInit, OnDestroy {
         },
         error: () => { },
       });
+  }
+
+  private loadAndRenderChart(filters?: any): any {
+    this.highlightedCells = [];
+    this.customerSpec = [];
+    this.customerNameKeys.clear();
+    this.engineModelKeys.clear();
+    this.customerSpecKeys.clear();
+   return this.configService.getConfig(this.data.apiUrl, {
+      ...this.filter,
+      useQueryParams: this.data?.useQueryParams || false,
+    })
+      .pipe(takeUntil(this.unSubscribe$))
   }
   toggleExpand(row: any): void {
     row.expanded = !row.expanded;
