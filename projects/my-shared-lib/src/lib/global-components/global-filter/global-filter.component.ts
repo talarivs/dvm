@@ -386,7 +386,31 @@ export class GlobalFilterComponent {
     this.sliders.forEach(slider => slider.reset());
     // Notify subscribers (like charts and stat cards) of the reset
     this.globalFilterService.updateAllFilters(defaultFilters);
+  
+    this.refreshDropdownOptions();
   }
+
+  // helper function to refresh dropdown on reset 
+
+  private refreshDropdownOptions() {
+    const { apiUrl } = this.config;
+    const payload = { filter: { where: [], join: {}, orderBy: {} } };
+
+    this.configService.getDropdownOptions(apiUrl, payload).subscribe((res) => {
+      this.filters = this.filters.map((filter: any) => {
+        if (res.hasOwnProperty(filter.key)) {
+          const options = res[filter.key];
+          this.options[filter.key] = options;
+          return { ...filter, optionsList: options };
+        }
+        return filter;
+      });
+      this.globalFilterService.dropdownOptions = this.options;
+    });
+  }
+
+
+
   onButtonSelectionChange(key: string) {
     this.selectedKey = key;
   }
