@@ -166,12 +166,11 @@ export class EditableTableComponent {
       
       const isEditable = editable[year - this.baseYear] !== false;
 
+      this.form.get(notesKey)?.enable();
       if (isEditable) {
         this.form.get(opportunityKey)?.enable();
-        this.form.get(notesKey)?.enable();
       } else {
         this.form.get(opportunityKey)?.disable();
-        this.form.get(notesKey)?.disable();
       }
     });
   }
