@@ -134,7 +134,7 @@ export class TableComponent implements AfterViewInit {
       console.log('Filtering data for legendType:', legendType);
       const filteredData = this.originalDataSource.filter(
   (row) =>
-    (row.common_non_common_uid_segment_desc || '').trim().toLowerCase() ===
+    (row.option_impact_drivers || '').trim().toLowerCase() ===
     (legendType || '').trim().toLowerCase()
 );
 
