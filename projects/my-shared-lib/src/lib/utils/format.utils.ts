@@ -93,3 +93,13 @@ export function formatDecimalWithCommas(value: number | string): string {
   return Math.round(num).toLocaleString('en-US');
 }
 
+export function oneDecimalWithCommas(value: number | string): string {
+  const num = typeof value === 'number' ? value : parseFloat(value as string);
+  if (isNaN(num)) return '-';
+
+  return num.toLocaleString('en-US', {
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1,
+  });
+}
+
