@@ -3,6 +3,7 @@ import * as echarts from 'echarts';
 import { debounceTime, distinctUntilChanged, Subject, Subscription, switchMap, takeUntil } from 'rxjs';
 import { ConfigService } from '../../shared-services/config.service';
 import { GlobalFilterService } from '../../shared-services/global-filter-service';
+import { formatDecimalWithCommas, formatStatOneDecimal, oneDecimalWithCommas } from '../../utils/format.utils';
 
 @Component({
   selector: 'lib-waterfall-stack-chart',
@@ -138,9 +139,29 @@ export class WaterfallStackChartComponent {
       tooltip: {
         trigger: 'item',
         formatter: (params: any) => {
-          const diff = params.data[2] - params.data[1];
-          return `${params.data[0]}<br/>Value: ${diff === 0 ? 0 : diff.toLocaleString()
-            }`;
+          if (params.componentType !== 'series' || !Array.isArray(params.value)) {
+            return '';
+          }
+
+          // For the main waterfall bars
+          if (params.seriesIndex === 0) {
+            if (params.value.length < 3) {
+              return '';
+            }
+            const diff = params.value[2] - params.value[1];
+            return `${params.value[0]}<br/>Value: ${oneDecimalWithCommas(diff)}`;
+          }
+
+          // For the top labels on 'DBU Cost' and 'DBU Out'
+          if (params.seriesIndex === 1) {
+            if (params.value.length < 4) {
+              return '';
+            }
+            const value = params.value[3]; // Raw value passed in data
+            return `${params.value[0]}<br/>Value: ${oneDecimalWithCommas(value)}`;
+          }
+
+          return '';
         },
         backgroundColor: '#fafcfe',
       },
@@ -228,10 +249,12 @@ export class WaterfallStackChartComponent {
             position: 'inside',
             formatter: (params: any) => {
               const value = params.value[2] - params.value[1];
-              return value.toLocaleString('en-US', {
-                minimumFractionDigits: 0,
-                maximumFractionDigits: 0,
-              });
+              // return value.toLocaleString('en-US', {
+              //   minimumFractionDigits: 0,
+              //   maximumFractionDigits: 0,
+              // });
+              return formatStatOneDecimal(value);
+
             },
             fontSize: 10,
             fontWeight: 'bold',
@@ -269,18 +292,14 @@ export class WaterfallStackChartComponent {
             [
               'DBU Cost',
               dbuTotal,
-              Number(apiResponse.base.dbu_prices.dbu_proposed_price).toLocaleString('en-US', {
-                minimumFractionDigits: 0,
-                maximumFractionDigits: 0,
-              })
+              formatStatOneDecimal(apiResponse.base.dbu_prices.dbu_proposed_price),
+              apiResponse.base.dbu_prices.dbu_proposed_price
             ],
             [
               'DBU Out',
               finalTotal,
-              Number(apiResponse.base.final_prices.proposed_price).toLocaleString('en-US', {
-                minimumFractionDigits: 0,
-                maximumFractionDigits: 0,
-              })
+              formatStatOneDecimal(apiResponse.base.final_prices.proposed_price),
+              apiResponse.base.final_prices.proposed_price
             ]
           ]
 
