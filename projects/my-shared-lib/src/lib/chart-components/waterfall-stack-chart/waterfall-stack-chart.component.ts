@@ -26,11 +26,11 @@ export class WaterfallStackChartComponent {
   ngAfterViewInit(): void {
     this.globalFilterService.filter$
       .pipe(
-      takeUntil(this.unSubscribe$),
-      debounceTime(2000), // small delay to batch rapid updates
-      switchMap((filters) => this.loadAndRenderChart(filters))
-    )
-         .subscribe({
+        takeUntil(this.unSubscribe$),
+        debounceTime(2000), // small delay to batch rapid updates
+        switchMap((filters) => this.loadAndRenderChart(filters))
+      )
+      .subscribe({
         next: (res:any) => {
           this.renderChart(res);
           this.addResizeListener();
@@ -67,7 +67,7 @@ export class WaterfallStackChartComponent {
       'DBU Cost',
       'DBU Mar',
       'DBU Imp',
-      'Final Prices',
+      'DBU Out',
     ];
 
     // map category labels to series keys
@@ -106,15 +106,15 @@ export class WaterfallStackChartComponent {
           break;
         }
 
-        case 'Final Prices': {
+        case 'DBU Out': {
           const finalBase = apiResponse?.base.final_prices?.current_price;
           const finalDelta =
             apiResponse.base.final_prices.proposed_price - finalBase;
 
           // stacked bars
-          waterfallData.push(['Final Prices', 0, finalBase, 2]);
+          waterfallData.push(['DBU Out', 0, finalBase, 2]);
           waterfallData.push([
-            'Final Prices',
+            'DBU Out',
             finalBase,
             finalBase + finalDelta,
             1,
@@ -133,7 +133,7 @@ export class WaterfallStackChartComponent {
     }
 
     const dbuTotal = apiResponse.base.dbu_prices.dbu_proposed_price <= apiResponse.base.dbu_prices.dbu_current_price ? apiResponse.base.dbu_prices.dbu_current_price : apiResponse.base.dbu_prices.dbu_proposed_price;
-    const finalTotal = apiResponse.base.final_prices.proposed_price<= apiResponse.base.final_prices.current_price ? apiResponse.base.final_prices.current_price : apiResponse.base.final_prices.proposed_price;
+    const finalTotal = apiResponse.base.final_prices.proposed_price <= apiResponse.base.final_prices.current_price ? apiResponse.base.final_prices.current_price : apiResponse.base.final_prices.proposed_price;
     const option = {
       tooltip: {
         trigger: 'item',
@@ -147,18 +147,18 @@ export class WaterfallStackChartComponent {
       dataset: {
         source: waterfallData,
       },
-    xAxis: {
-  type: 'category',
-  axisLabel: {
-    fontSize: 10,
-    color: '#000',
-    formatter: function (value: string) {
-      return value.split(' ').join('\n');
-    },
-  },
-  axisLine: { show: false },
-  axisTick: { show: false },
-},
+      xAxis: {
+        type: 'category',
+        axisLabel: {
+          fontSize: 10,
+          color: '#000',
+          formatter: function (value: string) {
+            return value.split(' ').join('\n');
+          },
+        },
+        axisLine: { show: false },
+        axisTick: { show: false },
+      },
 
       yAxis: {
         type: 'value',
@@ -169,7 +169,7 @@ export class WaterfallStackChartComponent {
       },
       grid: {
         right: '5%',
-        left:'4%',
+        left: '4%',
         containLabel: true,
       },
       series: [
@@ -275,7 +275,7 @@ export class WaterfallStackChartComponent {
               })
             ],
             [
-              'Final Prices',
+              'DBU Out',
               finalTotal,
               Number(apiResponse.base.final_prices.proposed_price).toLocaleString('en-US', {
                 minimumFractionDigits: 0,
