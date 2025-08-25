@@ -387,7 +387,7 @@ export class GlobalFilterComponent {
     // Notify subscribers (like charts and stat cards) of the reset
     this.globalFilterService.updateAllFilters(defaultFilters);
 
-    //  API call again to refresh dropdowns list on reset
+    //  API call again to refresh dropdowns list ui on reset
     const payload = {
       filter: {
         where: this.getWhereCondition(),
