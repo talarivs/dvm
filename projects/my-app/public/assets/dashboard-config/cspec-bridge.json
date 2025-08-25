@@ -98,7 +98,7 @@
             "DBU Cost",
             "DBU Mar",
             "DBU Imp",
-            "Final Prices"
+            "DBU Out"
           ]
         },
 
@@ -112,7 +112,10 @@
             { "key": "option_name", "label": "Option Name" },
             { "key": "current_option_price", "label": "Current Price ($)" },
             { "key": "proposed_option_price", "label": "Proposed Price ($)" },
-            { "key": "difference", "label": "Difference ($)" }
+            { "key": "difference", "label": "Difference ($)" },
+            { "key": "current_markup", "label": "Current Markup ($)" },
+            { "key": "proposed_markup", "label": "Proposed Markup ($)" }
+
           ],
           "isPagination": true
            
