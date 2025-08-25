@@ -212,26 +212,26 @@ export class GlobalFilterComponent {
 
             // added logic to update the  customer name list as per customer spec selection 
 
-            const latestCustomerNames = this.globalFilterService.dropdownOptions['customer_name'] || [];
-            const currentCustomerNames = this.filterForm.get('customer_name')?.value || [];
+            // const latestCustomerNames = this.globalFilterService.dropdownOptions['customer_name'] || [];
+            // const currentCustomerNames = this.filterForm.get('customer_name')?.value || [];
 
-            const validSelection = Array.isArray(currentCustomerNames)
-              ? currentCustomerNames.filter((name: string) =>
-                latestCustomerNames.includes(name)
-              )
-              : latestCustomerNames.includes(currentCustomerNames)
-                ? currentCustomerNames
-                : null;
+            // const validSelection = Array.isArray(currentCustomerNames)
+            //   ? currentCustomerNames.filter((name: string) =>
+            //     latestCustomerNames.includes(name)
+            //   )
+            //   : latestCustomerNames.includes(currentCustomerNames)
+            //     ? currentCustomerNames
+            //     : null;
 
-            if (JSON.stringify(validSelection) !== JSON.stringify(currentCustomerNames)) {
-              this.filterForm.get('customer_name')?.setValue(validSelection, { emitEvent: true });
-              this.globalFilterService.updateFilterSelection(
-                'customer_name',
-                validSelection,
-                this.filters?.find(elm => elm.key === 'customer_name')?.isQueryParam || false
-              );
+            // if (JSON.stringify(validSelection) !== JSON.stringify(currentCustomerNames)) {
+            //   this.filterForm.get('customer_name')?.setValue(validSelection, { emitEvent: false });
+            //   this.globalFilterService.updateFilterSelection(
+            //     'customer_name',
+            //     validSelection,
+            //     this.filters?.find(elm => elm.key === 'customer_name')?.isQueryParam || false
+            //   );
 
-            }
+            // }
           });
       });
 
@@ -386,7 +386,35 @@ export class GlobalFilterComponent {
     this.sliders.forEach(slider => slider.reset());
     // Notify subscribers (like charts and stat cards) of the reset
     this.globalFilterService.updateAllFilters(defaultFilters);
+
+    //  API call again to refresh dropdowns list ui on reset
+    const payload = {
+      filter: {
+        where: this.getWhereCondition(),
+        join: {},
+        orderBy: {},
+      },
+    };
+
+    this.configService
+      .getDropdownOptions(this.config.apiUrl, payload)
+      .subscribe((res) => {
+        this.filters = this.filters.map((filter: any) => {
+          if (res.hasOwnProperty(filter.key)) {
+            return {
+              ...filter,
+              optionsList: res[filter.key], //refresh UI dropdown list
+            };
+          }
+          return filter;
+        });
+        this.options = { ...this.options, ...res };
+        this.globalFilterService.dropdownOptions = this.options;
+      });
   }
+
+
+
   onButtonSelectionChange(key: string) {
     this.selectedKey = key;
   }
