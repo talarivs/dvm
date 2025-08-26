@@ -36,7 +36,7 @@ export class ConfigService {
         },
       ];
     }
-    } else if (dashboardName !== 'opportunity-overview') {
+    } else if (dashboardName !== 'opportunity-overview' && dashboardName !== 'cspec-bridge') {
       if (!customerNameValue && (!Array.isArray(customerNameValue) || customerNameValue.length > 0)) {
       staticFilters = [
         {
@@ -58,12 +58,16 @@ export class ConfigService {
     const dynamicFilters = Object.entries(requestParamFilters)
       .map(([key, value]) => {
         const rawValues = Array.isArray(value) ? value.flat(Infinity) : [value]; // recursively flatten the array to any depth eg. [[[]]].
-        const updatedValues = rawValues.filter(v =>
+        let updatedValues = rawValues.filter(v =>
           v !== null &&
           v !== undefined &&
           v !== '' &&
           !(Array.isArray(v) && v.length === 0)
         );
+
+        if (key === 'customer_name') {
+          updatedValues = updatedValues.filter(v => v !== 'NA');
+        }
 
       if (updatedValues?.length === 0) return null;
 
@@ -138,7 +142,7 @@ export class ConfigService {
     : new HttpParams();
 
   if (!!isTable) {
-    payload.filter.where = payload.filter.where.filter((elm: any) => elm.attributeName === 'customer_spec');
+    payload.filter.where = payload.filter.where.filter((elm: any) => elm.attributeName === 'customer_spec' || elm.attributeName === 'customer_name');
   
     if (payload?.filter?.where?.length === 1) {
       payload.filter.where[0].logicalOperator = '';
