@@ -52,6 +52,7 @@ export class GlobalFilterComponent {
   private defaultAppliedKeys = new Set<string>();
   private manualSelection: Set<string> = new Set();
   private autoPatchedKeys = new Set<string>();
+ fullCustomerNameList: string[] = [];
   @ViewChildren(MatSliderComponent) sliders!: QueryList<MatSliderComponent>;
   constructor(
     private http: HttpClient,
@@ -329,7 +330,7 @@ export class GlobalFilterComponent {
     const dynamicFilters = this.config?.content
       .filter((elm: any) => {
         const val = this.filterForm.value[elm?.key];
-        if ((elm?.key === 'customer_spec' || elm?.key === 'customer_name') && this.isQueryParamValue(elm?.key, val)) {
+        if ((elm?.key === 'customer_spec') && this.isQueryParamValue(elm?.key, val)) {
           return false; // skip in payload  only if the value came from query params and retains the full option list 
         }
 
