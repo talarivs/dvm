@@ -209,6 +209,7 @@ export class GlobalFilterComponent {
 
             // added logic to update the  customer name list as per customer spec selection 
 
+            // commneted for later use 
             // const latestCustomerNames = this.globalFilterService.dropdownOptions['customer_name'] || [];
             // const currentCustomerNames = this.filterForm.get('customer_name')?.value || [];
 
