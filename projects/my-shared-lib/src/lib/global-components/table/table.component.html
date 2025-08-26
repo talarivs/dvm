@@ -7,7 +7,7 @@
         <div class="legend-color-box" style="background-color: #DCEAF7;"></div>
         <span>Impact drivers</span>
       </div>
-      <div class="legend-item" (click)="filterByLegend('Non Impact drivers')" [class.active]="activeLegend === 'Non Impact drivers'">
+      <div class="legend-item" (click)="filterByLegend('Non-Impact drivers')" [class.active]="activeLegend === 'Non-Impact drivers'">
         <div class="legend-color-box" style="background-color: #f2f2f2;"></div>
         <span>Non Impact drivers</span>
       </div>
@@ -28,7 +28,7 @@
         <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
         <tr mat-row *matRowDef="let row; columns: displayedColumns;" [ngClass]="{
           'common-background': row.option_impact_drivers === 'Impact drivers',
-          'non-common-background': row.option_impact_drivers === 'Non Impact drivers'
+          'non-common-background': row.option_impact_drivers === 'Non-Impact drivers'
         }"></tr>
       </table>
       @if (!!data?.isPagination && !!dataSource.length ) {
