@@ -23,5 +23,11 @@
     "icon": "dashboard",
     "path": "/cspec-bridge",
     "config_path": "assets/dashboard-config/cspec-bridge.json"
+  },
+  {
+    "name": "CSpec Sales Bridge",
+    "icon": "dashboard",
+    "path": "/cspec-sales-bridge",
+    "config_path": "assets/dashboard-config/cspec-sales-bridge.json"
   }
 ]

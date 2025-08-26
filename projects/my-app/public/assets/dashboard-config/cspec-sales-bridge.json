@@ -1,0 +1,126 @@
+{
+  "dashboard-name": "CSpec Bridge",
+  "filters": {
+    "apiUrl": "/off_highway/dashboard/drop-down/overview",
+    "content": [
+      {
+        "name": "Region",
+        "key": "region",
+        "options": "region",
+        "type": "dropdown",
+        "isMultiSelect": true
+      },
+      {
+        "name": "DBU/EBU Direct",
+        "key": "dbu_ebu_direct",
+        "options": "dbu_ebu_direct",
+        "type": "dropdown",
+        "isMultiSelect": true
+      },
+      {
+        "name": "Engine-Model",
+        "key": "engine_model_1",
+        "options": "engine_model_1",
+        "type": "dropdown",
+        "isMultiSelect": true
+      },
+      {
+        "name": "Certification",
+        "key": "cert_ps",
+        "options": "cert_ps",
+        "type": "dropdown",
+        "isMultiSelect": true
+      },
+      {
+        "name": "Segment",
+        "key": "application_id",
+        "options": "application_id",
+        "type": "dropdown",
+        "isMultiSelect": true
+      },
+      {
+        "name": "Sub-Segment",
+        "key": "sub_segment",
+        "options": "sub_segment",
+        "type": "dropdown",
+        "isMultiSelect": true
+      },
+      {
+        "name": "Customer Type",
+        "key": "dropdown_customer_category_filter",
+        "options": "dropdown_customer_category_filter",
+        "type": "dropdown",
+        "isMultiSelect": true
+      },
+      {
+        "name": "Customer Name",
+        "key": "customer_name",
+        "options": "customer_name",
+        "type": "dropdown",
+        "isMultiSelect": true,
+        "isfirstOptionDefault": true
+      },
+      {
+        "name": "Customer Spec",
+        "key": "customer_spec",
+        "options": "customer_spec",
+        "type": "dropdown",
+        "isMultiSelect": true
+      },
+      {
+        "name": "AEX",
+        "key": "aex_24_23",
+        "options": "aex_24_23",
+        "type": "dropdown",
+        "isMultiSelect": true
+      }
+    ]
+  },
+  "pageContent": [
+    {
+      "id": "row2",
+      "title": "",
+      "columns": [
+        {
+          "widgetId": "widget2-1",
+          "type": "waterfall-stack",
+          "title": "Proposed ESP",
+          "class": "col-12 col-md-7 col-sm-12 col-lg-6",
+          "apiUrl": "/off_highway/dashboard/totalBreakdown",
+
+          "categories": [
+            "PID",
+            "ACO",
+            "EBU Disc",
+            "CES DN",
+            "CES Disc",
+            "EBU + CES Imp",
+            "DBU Cost",
+            "DBU Mar",
+            "DBU Imp",
+            "DBU Out"
+          ]
+        },
+
+        {
+          "widgetId": "widgetTable",
+          "type": "table",
+          "class": "col-12 col-md-5 col-sm-12 col-lg-6",
+          "title": "cspec-table",
+          "apiUrl": "/off_highway/dashboard/customerSpec",
+          "headerColumns": [
+            { "key": "option_name", "label": "Option Name" },
+            { "key": "current_option_price", "label": "Current Price ($)" },
+            { "key": "proposed_option_price", "label": "Proposed Price ($)" },
+            { "key": "difference", "label": "Difference ($)" },
+            { "key": "current_markup", "label": "Current Markup ($)" },
+            { "key": "proposed_markup", "label": "Proposed Markup ($)" }
+
+          ],
+          "isPagination": true
+           
+        }
+      ]
+    }
+  ]
+}
