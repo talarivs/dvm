@@ -18,6 +18,7 @@ import { WaterfallStackChartComponent } from '../chart-components/waterfall-stac
 import { InputBoxComponent } from '../global-components/input-box/input-box.component';
 import { TableComponent } from '../global-components/table/table.component';
 import { EditableTableComponent } from '../chart-components/editable-table/editable-table.component';
+import { StackBarChartComponent } from '../chart-components/stack-bar-chart/stack-bar-chart.component';
 
 
 @Injectable({
@@ -90,9 +91,12 @@ export class ChartRendererService {
             case 'editable-table':
                 component = EditableTableComponent;
                 break;
-             case 'table':
+            case 'table':
                 component = TableComponent;
                 break; 
+            case 'stack-bar-chart':
+                component = StackBarChartComponent;
+                break;
             default:
                 console.error(`Unknown chart type: ${type}`);
                 return;
