@@ -54,7 +54,9 @@ export function formatStatOneDecimal(
   let formattedValue = '';
   let suffix = '';
 
-  if (absValue >= 1e9) {
+  if (absValue === 0) {
+    return `${prefix}0`;
+  } else if (absValue >= 1e9) {
     formattedValue = (numericValue / 1e9).toFixed(1);
     suffix = 'B';
   } else if (absValue >= 1e6) {
@@ -64,7 +66,8 @@ export function formatStatOneDecimal(
     formattedValue = (numericValue / 1e3).toFixed(1);
     suffix = 'K';
   } else {
-    formattedValue = numericValue.toFixed(1);
+    formattedValue = (numericValue / 1e3).toFixed(1);
+    suffix = 'K';
   }
 
   return `${prefix}${formattedValue}${suffix}`;
