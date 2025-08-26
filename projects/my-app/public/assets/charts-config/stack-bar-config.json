@@ -1,0 +1,11 @@
+
+{
+    "data":{
+  "category": ["Jan", "Feb", "Mar"],
+  "series": [
+    { "name": "Series A", "data": [120, 200, 150] },
+    { "name": "Series B", "data": [60, 80, 70] },
+    { "name": "Series C", "data": [30, 50, 40] }
+  ]
+}
+}
