@@ -27,32 +27,45 @@ export class ConfigService {
     if (dashboardName === 'customer-overview') {
       // added condition to filter out default customername in payload if customer name is selected 
       if (!customerNameValue && (!Array.isArray(customerNameValue) || customerNameValue.length > 0)) {
-      staticFilters = [
-        {
-          attributeName: 'customer_name',
-          operator: '!=',
-          attributeValues: ['NA'],
-          logicalOperator: 'AND',
-        },
-      ];
-    }
-    } else if (dashboardName !== 'opportunity-overview' && dashboardName !== 'cspec-bridge') {
+        staticFilters = [
+          {
+            attributeName: 'customer_name',
+            operator: '!=',
+            attributeValues: ['NA'],
+            logicalOperator: 'AND',
+          },
+        ];
+      }
+    }else if(dashboardName === 'cspec-bridge'){
       if (!customerNameValue && (!Array.isArray(customerNameValue) || customerNameValue.length > 0)) {
-      staticFilters = [
-        {
-          attributeName: 'customer_name',
-          operator: '!=',
-          attributeValues: ['NA'],
-          logicalOperator: 'AND',
-        },
-        {
-          attributeName: 'latest_shop_order_flag',
-          operator: '=',
-          attributeValues: [true],
-          logicalOperator: 'AND',
-        },
-      ];
-    }
+        staticFilters = [
+
+          {
+            attributeName: 'latest_shop_order_flag',
+            operator: '=',
+            attributeValues: [true],
+            logicalOperator: 'AND',
+          },
+        ];
+      }
+
+    } else if (dashboardName !== 'opportunity-overview') {
+      if (!customerNameValue && (!Array.isArray(customerNameValue) || customerNameValue.length > 0)) {
+        staticFilters = [
+          {
+            attributeName: 'customer_name',
+            operator: '!=',
+            attributeValues: ['NA'],
+            logicalOperator: 'AND',
+          },
+          {
+            attributeName: 'latest_shop_order_flag',
+            operator: '=',
+            attributeValues: [true],
+            logicalOperator: 'AND',
+          },
+        ];
+      }
     }
 
     const dynamicFilters = Object.entries(requestParamFilters)
@@ -65,11 +78,9 @@ export class ConfigService {
           !(Array.isArray(v) && v.length === 0)
         );
 
-        if (key === 'customer_name') {
-          updatedValues = updatedValues.filter(v => v !== 'NA');
-        }
 
-      if (updatedValues?.length === 0) return null;
+
+        if (updatedValues?.length === 0) return null;
 
         return {
           attributeName: key,
@@ -78,7 +89,7 @@ export class ConfigService {
           logicalOperator: 'AND'
         };
       })
-    .filter((filter): filter is NonNullable<typeof filter> => filter !== null); //emoves null entries from the array.
+      .filter((filter): filter is NonNullable<typeof filter> => filter !== null); //emoves null entries from the array.
 
     // Adjust logicalOperator handling
     if (dynamicFilters.length > 0) {
@@ -100,9 +111,6 @@ export class ConfigService {
       }
     };
   }
-
-
-
 
   private buildQueryParams(queryParamFilters: any): HttpParams {
     let params = new HttpParams();
@@ -130,29 +138,37 @@ export class ConfigService {
 
 
   getConfig(url: string, filters?: any, method = 'post', isTable = false): Observable<any> {
-  const useQueryParams = filters?.useQueryParams === true;
+    const useQueryParams = filters?.useQueryParams === true;
 
-  if (filters && 'useQueryParams' in filters) {
-    delete filters.useQueryParams;
-  }
-
-  const payload = this.buildPayload(filters?.requestParams || {});
-  const queryParams = useQueryParams
-    ? this.buildQueryParams(filters?.queryParams || {})
-    : new HttpParams();
-
-  if (!!isTable) {
-    payload.filter.where = payload.filter.where.filter((elm: any) => elm.attributeName === 'customer_spec' || elm.attributeName === 'customer_name');
-  
-    if (payload?.filter?.where?.length === 1) {
-      payload.filter.where[0].logicalOperator = '';
+    if (filters && 'useQueryParams' in filters) {
+      delete filters.useQueryParams;
     }
-  }
 
-  return method === 'post'
-    ? this.http.post<any>(url, payload, { params: queryParams })
-    : this.http.get(url, { params: queryParams });
-}
+    const payload = this.buildPayload(filters?.requestParams || {});
+    const queryParams = useQueryParams
+      ? this.buildQueryParams(filters?.queryParams || {})
+      : new HttpParams();
+
+    if (!!isTable) {
+      const currentPath = this.router.url.split('?')[0];
+      const dashboardName = currentPath.startsWith('/') ? currentPath.substring(1) : currentPath;
+      if (dashboardName === 'cspec-sales-bridge') {
+        payload.filter.where = payload.filter.where.filter((elm: any) =>
+          ['customer_name', 'customer_spec'].includes(elm.attributeName)
+        );
+      } else {
+        payload.filter.where = payload.filter.where.filter((elm: any) => elm.attributeName === 'customer_spec');
+      }
+
+      if (payload?.filter?.where?.length > 0) {
+        payload.filter.where[payload.filter.where.length - 1].logicalOperator = '';
+      }
+    }
+
+    return method === 'post'
+      ? this.http.post<any>(url, payload, { params: queryParams })
+      : this.http.get(url, { params: queryParams });
+  }
 
 
 
