@@ -32,7 +32,7 @@ export class WaterfallStackChartComponent {
         switchMap((filters) => this.loadAndRenderChart(filters))
       )
       .subscribe({
-        next: (res:any) => {
+        next: (res: any) => {
           this.renderChart(res);
           this.addResizeListener();
         },
@@ -138,12 +138,30 @@ export class WaterfallStackChartComponent {
     const option = {
       tooltip: {
         trigger: 'item',
+
+
         formatter: (params: any) => {
+          // Custom tooltip case (chart inside tooltip)
+          if (
+            this.data?.tooltip === 'custom' &&
+            params.value[0] === 'EBU + CES Imp'
+          ) {
+            setTimeout(() => {
+              this.renderTooltipChart(params, apiResponse.popover); // reuse helper
+            }, 0);
+
+            return `
+      <div id="tooltip-chart" style="width:250px;height:300px;"></div>
+      <div style="font-size:12px;color:#555;"></div>
+    `;
+          }
+
+          // Safety check
           if (params.componentType !== 'series' || !Array.isArray(params.value)) {
             return '';
           }
 
-          // For the main waterfall bars
+          // For the main waterfall bars (seriesIndex 0)
           if (params.seriesIndex === 0) {
             if (params.value.length < 3) {
               return '';
@@ -152,17 +170,18 @@ export class WaterfallStackChartComponent {
             return `${params.value[0]}<br/>Value: ${oneDecimalWithCommas(diff)}`;
           }
 
-          // For the top labels on 'DBU Cost' and 'DBU Out'
+          // For top labels on 'DBU Cost' and 'DBU Out' (seriesIndex 1)
           if (params.seriesIndex === 1) {
             if (params.value.length < 4) {
               return '';
             }
-            const value = params.value[3]; // Raw value passed in data
+            const value = params.value[3]; // Raw value from data
             return `${params.value[0]}<br/>Value: ${oneDecimalWithCommas(value)}`;
           }
 
           return '';
         },
+
         backgroundColor: '#fafcfe',
       },
       dataset: {
@@ -352,6 +371,55 @@ export class WaterfallStackChartComponent {
       this.myChart.hideLoading();
     }, 1000);
   }
+
+
+  private renderTooltipChart(params: any, popover: any) {
+    const tooltipDom = document.getElementById('tooltip-chart');
+    if (!tooltipDom) return;
+
+    const tooltipChart = echarts.init(tooltipDom);
+
+    const stackLabels = Object.keys(popover);
+    const stackValues = Object.values(popover);
+
+    const seriesData = stackValues.map((v, i) => ({
+      type: 'bar',
+      stack: 'total',
+      name: stackLabels[i],   // appears in legend
+      barWidth: 50,           // slim bars
+      data: [v],
+      label: {
+        show: true,           // show value
+        position: 'inside',   // inside the bar
+        formatter: (val: any) => oneDecimalWithCommas(val.data), // only value inside bar
+        fontSize: 10,
+        color: '#fff',
+        fontWeight: 'bold'
+      }
+    }));
+
+    tooltipChart.setOption({
+      color: ['#00578A', '#424242', '#AB8B43', '#64AC97'],
+      tooltip: { trigger: 'axis' },
+      legend: {
+
+        data: stackLabels,     // show names in legend
+        top: 0,
+        // left: 'center',
+        textStyle: { fontSize: 10 },
+
+        orient: 'horizontal', // make sure it's in one line
+        itemGap: 10,
+      },
+      xAxis: {
+        type: 'category',
+        data: [params.value[0]],
+      },
+      yAxis: { type: 'value', show: false },
+      series: seriesData,
+    });
+  }
+
 
   private addResizeListener(): void {
     window.addEventListener('resize', this.handleResize);

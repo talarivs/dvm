@@ -99,7 +99,8 @@
             "DBU Mar",
             "DBU Imp",
             "DBU Out"
-          ]
+          ],
+          "tooltip": "custom"
         },
 
         {

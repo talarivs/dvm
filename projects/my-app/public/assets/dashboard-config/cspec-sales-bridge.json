@@ -1,5 +1,5 @@
 {
-  "dashboard-name": "CSpec Bridge",
+  "dashboard-name": "CSpec Sales Bridge",
   "filters": {
     "apiUrl": "/off_highway/dashboard/drop-down/overview",
     "content": [
@@ -99,7 +99,8 @@
             "DBU Mar",
             "DBU Imp",
             "DBU Out"
-          ]
+          ],
+          "tooltip": "custom"
         },
 
         {
