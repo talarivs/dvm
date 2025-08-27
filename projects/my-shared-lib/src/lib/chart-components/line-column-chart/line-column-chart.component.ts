@@ -4,7 +4,7 @@ import * as echarts from 'echarts';
 import { ConfigService } from '../../shared-services/config.service';
 import { GlobalFilterService } from '../../shared-services/global-filter-service';
 import { DataErrorComponent } from '../../global-components/data-error/data-error.component';
-import { roundToNearestInteger, formatDecimalWithCommas, formatStat } from '../../utils/format.utils';
+import { roundToNearestInteger, formatDecimalWithCommas, formatStat, formatStatOneDecimal } from '../../utils/format.utils';
 import { debounceTime, distinctUntilChanged, Subject, switchMap, takeUntil } from 'rxjs';
 
 @Component({
@@ -243,7 +243,7 @@ export class LineColumnChartComponent implements AfterViewInit, OnDestroy {
           label: {
             show: true,
             position: 'top',
-            formatter: (params: any) => `$${roundToNearestInteger(+params.value).toLocaleString()}`
+            formatter: (params: any) => `$${formatStatOneDecimal(+params.value).toLocaleString()}`
           },
           barWidth: '40%'
         },
