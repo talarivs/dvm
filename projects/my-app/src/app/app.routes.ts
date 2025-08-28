@@ -39,6 +39,12 @@ export const routes: Routes = [
     canActivate: [AuthGuard],
     },
     {
+    path: 'cspec-sales-bridge',
+    component: DashboardComponent,
+    data: { configFile: 'cspec-sales-bridge.json' },
+    canActivate: [AuthGuard],
+    },
+    {
     path: '**',
     redirectTo: 'opportunity-overview',
   },
