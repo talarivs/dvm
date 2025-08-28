@@ -54,7 +54,7 @@ export class EditableTableComponent {
   private currentFilters: any = {};
   private lastEditedYear: string | null = null;
   private originalPercentages: { [key: string]: number } = {};
-  private editedYears = new Set<string>(); // keeps track of edited years 
+  private editedYears = new Set<string>(); // keeps track of edited years in opportunity  
 
   constructor(
     private fb: FormBuilder,
@@ -161,12 +161,12 @@ export class EditableTableComponent {
 
       const formattedValue =
         rawValue !== null && rawValue !== undefined && !isNaN(rawValue)
-          ? parseFloat(parseFloat(rawValue).toFixed(1))   // parsed years input to  number, not string
+          ? parseFloat(parseFloat(rawValue).toFixed(1)) // parsed years  opportunity input to  number, not string
           : null;
 
       const editedKey = String(year - this.baseYear);
 
-      // set the newly edited year value 
+      // set the newly edited year value in input 
       if (!this.editedYears.has(editedKey)) {
         this.form.get(opportunityKey)?.setValue(formattedValue, { emitEvent: false });
       }
