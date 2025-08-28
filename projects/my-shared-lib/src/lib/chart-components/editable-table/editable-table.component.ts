@@ -54,6 +54,7 @@ export class EditableTableComponent {
   private currentFilters: any = {};
   private lastEditedYear: string | null = null;
   private originalPercentages: { [key: string]: number } = {};
+  private editedYears = new Set<string>(); // keeps track of edited years in opportunity  
 
   constructor(
     private fb: FormBuilder,
@@ -160,10 +161,15 @@ export class EditableTableComponent {
 
       const formattedValue =
         rawValue !== null && rawValue !== undefined && !isNaN(rawValue)
-          ? parseFloat(rawValue).toFixed(1)
-          : '';
+          ? parseFloat(parseFloat(rawValue).toFixed(1)) // parsed years  opportunity input to  number, not string
+          : null;
 
-      this.form.get(opportunityKey)?.setValue(formattedValue);
+      const editedKey = String(year - this.baseYear);
+
+      // set the newly edited year value in input 
+      if (!this.editedYears.has(editedKey)) {
+        this.form.get(opportunityKey)?.setValue(formattedValue, { emitEvent: false });
+      }
       this.form.get(salesKey)?.setValue(priceList[year - this.baseYear] ?? '');
       this.form.get(notesKey)?.setValue(notesList[year - this.baseYear] ?? '');
       
@@ -207,6 +213,7 @@ export class EditableTableComponent {
     // Add just the changed opportunity%
     const barKey = `bar${year - this.baseYear}`;
     const editedKey = `${year - this.baseYear}`;
+    this.editedYears.add(editedKey);
     this.lastEditedYear = editedKey;
     this.editedPercentage[barKey] = opportunityValue;
 
@@ -289,7 +296,8 @@ export class EditableTableComponent {
       const value = this.form.get(controlName)?.value;
       if (value !== '' && value !== null && !isNaN(value)) {
         const barKey = `bar${year - this.baseYear}`;
-        newBarValues[barKey] = this.originalPercentages[controlName] ?? value;
+        // newBarValues[barKey] = this.originalPercentages[controlName] ?? value;
+         newBarValues[barKey] = value;  //sent the updated bar values in bar payload in charts  
       }
 
       const notesControlName = `notes_${year}`;
@@ -328,6 +336,8 @@ export class EditableTableComponent {
           setTimeout(() => this.clearMessages(), 5000);
         },
       });
+
+      //  this.editedYears.clear();  clear edit selected year values on submit
   }
 
   onCancel() {
@@ -346,6 +356,9 @@ export class EditableTableComponent {
         setTimeout(() => this.clearMessages(), 3000);
       },
     });
+
+    this.editedYears.clear();
+
   }
 
   onReset() {
@@ -406,6 +419,7 @@ export class EditableTableComponent {
       },
     });
   this.fetchData(resetFilters);
+   this.editedYears.clear();
 }
 
 
