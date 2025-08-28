@@ -59,13 +59,23 @@
         </div>
       </div>
 
-      <mat-icon (click)="$event.stopPropagation()"  *ngIf="column.levelIndex === 0 || column.levelIndex === 2" 
+      <mat-icon (click)="$event.stopPropagation()" *ngIf="column.levelIndex === 0 || column.levelIndex === 2"
         [matMenuTriggerFor]="menu">more_vert</mat-icon>
     </div>
     <mat-menu #menu="matMenu">
-      <button mat-menu-item  *ngIf="column.levelIndex === 0" (click)="navigateToOpportunitySimulator('opportunity-simulator', row)">
+      <!-- Opportunity Simulator -->
+      <button mat-menu-item *ngIf="column.levelIndex === 0"
+        (click)="navigateToOpportunitySimulator('opportunity-simulator', row)">
         Opportunity Simulator
       </button>
+
+      <!-- CSpec Sales Bridge -->
+      <button mat-menu-item *ngIf="column.levelIndex === 0"
+        (click)="navigateToCspecSalesBridge('cspec-sales-bridge', row)">
+        CSpec Sales Bridge
+      </button>
+
+      <!-- CSpec Bridge -->
       <button mat-menu-item *ngIf="column.levelIndex === 2" (click)="navigateToCspecbridge('/cspec-bridge', row)">
         CSpec Bridge
       </button>
