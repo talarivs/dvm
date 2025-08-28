@@ -385,13 +385,13 @@ export class WaterfallStackChartComponent {
     const seriesData = stackValues.map((v, i) => ({
       type: 'bar',
       stack: 'total',
-      name: stackLabels[i],   // appears in legend
-      barWidth: 50,           // slim bars
+      name: stackLabels[i],
+      barWidth: 50,
       data: [v],
       label: {
-        show: true,           // show value
-        position: 'inside',   // inside the bar
-        formatter: (val: any) => oneDecimalWithCommas(val.data), // only value inside bar
+        show: true,
+        position: 'inside',
+        formatter: (val: any) => oneDecimalWithCommas(val.data),
         fontSize: 10,
         color: '#fff',
         fontWeight: 'bold'
@@ -403,13 +403,21 @@ export class WaterfallStackChartComponent {
       tooltip: { trigger: 'axis' },
       legend: {
 
-        data: stackLabels,     // show names in legend
+        data: stackLabels,
         top: 0,
-        // left: 'center',
         textStyle: { fontSize: 10 },
-
-        orient: 'horizontal', // make sure it's in one line
+        orient: 'horizontal',
         itemGap: 10,
+        // formatter: (name: string) => name.replace(/_/g, ' ').toUpperCase()
+        formatter: (name: string) => {
+          const customMap: Record<string, string> = {
+            pid_change: "PID Change ",
+            pba_ebu: "PBA EBU",
+            pba_ces: "PBA CES",
+            option_change: "Option Change"
+          };
+          return customMap[name] || name;
+        }
       },
       xAxis: {
         type: 'category',

@@ -310,7 +310,20 @@ export class GlobalFilterComponent {
           },
         ];
       }
-    } else if (dashboardName !== 'opportunity-overview') {
+    }
+    else if(dashboardName === 'cspec-sales-bridge'){
+      if (!customerNameValue && (!Array.isArray(customerNameValue) || customerNameValue.length > 0)) {
+        staticFilters = [
+
+          {
+            attributeName: 'customer_name',
+            operator: '!=',
+            attributeValues: ['NA'],
+            logicalOperator: 'AND',
+          },
+        ];
+      }}
+       else if (dashboardName !== 'opportunity-overview' && dashboardName !== 'cspec-sales-bridge') {
       if (!customerNameValue || (Array.isArray(customerNameValue) && customerNameValue?.length === 0)) {
         staticFilters = [
           {
