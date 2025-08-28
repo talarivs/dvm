@@ -335,7 +335,17 @@ export class EditableTableComponent {
     this.editedPercentage = {};
     this.lastEditedYear = null;
     // this.isValidationSuccessful = false;
-    this.fetchData(this.currentFilters);
+    this.fetchData(this.currentFilters).subscribe({
+      next: (res: any) => {
+        this.updateFormWithApiResponse(res);
+        this.isLoading = false;
+      },
+      error: (err:any) => {
+        this.isLoading = false;
+        this.errorMessage = 'Failed to fetch data.';
+        setTimeout(() => this.clearMessages(), 3000);
+      },
+    });
   }
 
   onReset() {
