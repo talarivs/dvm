@@ -248,6 +248,7 @@ export class EditableTableComponent {
       .pipe(takeUntil(this.unSubscribe$))
       .subscribe({
         next: (res: any) => {
+          this.editedYears.clear();
           this.updateFormWithApiResponse(res);
         },
         error: (err) => {
@@ -296,8 +297,8 @@ export class EditableTableComponent {
       const value = this.form.get(controlName)?.value;
       if (value !== '' && value !== null && !isNaN(value)) {
         const barKey = `bar${year - this.baseYear}`;
-        // newBarValues[barKey] = this.originalPercentages[controlName] ?? value;
-         newBarValues[barKey] = value;  //sent the updated bar values in bar payload in charts  
+        newBarValues[barKey] = this.originalPercentages[controlName] ?? value;
+        //  newBarValues[barKey] = value;  
       }
 
       const notesControlName = `notes_${year}`;
@@ -322,6 +323,7 @@ export class EditableTableComponent {
       .pipe(takeUntil(this.unSubscribe$))
       .subscribe({
         next: (res: any) => {
+          this.editedYears.clear();
           this.updateFormWithApiResponse(res);
           this.globalFilterService.updateFilterSelection('widgetId', [this.widgetId], true);
           this.editedPercentage = {};
@@ -336,8 +338,6 @@ export class EditableTableComponent {
           setTimeout(() => this.clearMessages(), 5000);
         },
       });
-
-      //  this.editedYears.clear();  clear edit selected year values on submit
   }
 
   onCancel() {
