@@ -20,7 +20,7 @@
         <div><strong>{{years[i+1]}}</strong></div>
 
         <!-- Opportunity % -->
-        <input  *ngIf="form.get('opportunity_' + year)" type="number" [formControl]="getControl('opportunity_' + year)" (change)="onOpportunityChange(year)"
+        <input  *ngIf="form.get('opportunity_' + year)" type="number" [formControl]="getControl('opportunity_' + year)" (blur)="onOpportunityChange(year)"
           (keydown.enter)="onOpportunityEnter(year, $event)" />
 
         <!-- Yearly Sales -->
