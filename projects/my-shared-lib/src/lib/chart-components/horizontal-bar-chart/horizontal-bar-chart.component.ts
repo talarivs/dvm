@@ -33,7 +33,7 @@ export class HorizontalBarChartComponent implements AfterViewInit, OnDestroy {
     this.globalFilterService.filter$
       .pipe(
         takeUntil(this.unSubscribe$),
-        debounceTime(2000), //  delay to avoid burst API calls
+        // debounceTime(2000), //  delay to avoid burst API calls
         switchMap((filters) => {
           const triggerWidgetId = filters?.widgetId;
           const listenerIds = this.data?.filterListner || [];
