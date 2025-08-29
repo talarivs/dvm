@@ -204,12 +204,12 @@ export class WaterfallStackChartComponent {
         type: 'value',
         name: 'ESP ($)',
         nameLocation: 'center',
-        nameGap: 50,
+        nameGap: 70,
         splitLine: { show: true },
       },
       grid: {
         right: '5%',
-        left: '4%',
+        left: '6%',
         containLabel: true,
       },
       series: [
