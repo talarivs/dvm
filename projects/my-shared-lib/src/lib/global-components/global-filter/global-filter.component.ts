@@ -130,9 +130,6 @@ export class GlobalFilterComponent {
       valueChange$ = this.filterForm.valueChanges.pipe(
         startWith(this.filterForm.value),
         debounceTime(200), // avoid back-to-back calls
-        distinctUntilChanged(
-          (prev, curr) => JSON.stringify(prev) === JSON.stringify(curr)
-        )
       );
     }
     valueChange$
@@ -251,13 +248,11 @@ export class GlobalFilterComponent {
             (f: any) => f.key === formKey
           )?.isMultiSelect;
 
-          const valueArray = Array.isArray(rawValue)
-            ? rawValue
-            : typeof rawValue === 'string' && rawValue.includes(',')
-              ? rawValue.split(',').map(decodeURIComponent)
-              : isMultiSelect
-                ? [rawValue]
-                : rawValue;
+          const valueArray:any = Array.isArray(rawValue)
+          ? rawValue.map((v: string) => decodeURIComponent(v))
+          : isMultiSelect
+            ? [decodeURIComponent(rawValue)]
+            : decodeURIComponent(rawValue);
 
           const patchValue = valueArray;
 
