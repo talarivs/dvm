@@ -130,9 +130,6 @@ export class GlobalFilterComponent {
       valueChange$ = this.filterForm.valueChanges.pipe(
         startWith(this.filterForm.value),
         debounceTime(200), // avoid back-to-back calls
-        distinctUntilChanged(
-          (prev, curr) => JSON.stringify(prev) === JSON.stringify(curr)
-        )
       );
     }
     valueChange$
@@ -173,6 +170,30 @@ export class GlobalFilterComponent {
                     this.autoPatchedKeys.add(filter?.key);
                   }
 
+              //  added logic for update patching value on select all 
+               
+                  if (filter?.key === 'customer_name') {
+                 const selectedSpecs = this.filterForm.get('customer_spec')?.value || [];
+                 const allSpecs = this.options['customer_spec'] || []; // all available specs
+
+                 // If user selected more than one spec BUT not ALL specs
+                 if (
+                   Array.isArray(selectedSpecs) &&
+                   selectedSpecs?.length > 0 && // more than one
+                   selectedSpecs?.length < allSpecs.length // not ALL
+                 ) {
+                   const patchValue = [...options]; // select ALL available customer names
+                   control?.setValue(patchValue, { emitEvent: false });
+
+                   this.globalFilterService.updateFilterSelection(
+                     filter.key,
+                     patchValue,
+                     filter?.isQueryParam || false
+                   );
+
+                   this.autoPatchedKeys.add(filter.key);
+                 }
+               }
 
 
 
@@ -251,13 +272,11 @@ export class GlobalFilterComponent {
             (f: any) => f.key === formKey
           )?.isMultiSelect;
 
-          const valueArray = Array.isArray(rawValue)
-            ? rawValue
-            : typeof rawValue === 'string' && rawValue.includes(',')
-              ? rawValue.split(',').map(decodeURIComponent)
-              : isMultiSelect
-                ? [rawValue]
-                : rawValue;
+          const valueArray:any = Array.isArray(rawValue)
+          ? rawValue.map((v: string) => decodeURIComponent(v))
+          : isMultiSelect
+            ? [decodeURIComponent(rawValue)]
+            : decodeURIComponent(rawValue);
 
           const patchValue = valueArray;
 
