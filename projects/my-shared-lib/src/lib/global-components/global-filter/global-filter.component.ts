@@ -170,6 +170,30 @@ export class GlobalFilterComponent {
                     this.autoPatchedKeys.add(filter?.key);
                   }
 
+              //  added logic for update patching value on select all 
+               
+                  if (filter?.key === 'customer_name') {
+                 const selectedSpecs = this.filterForm.get('customer_spec')?.value || [];
+                 const allSpecs = this.options['customer_spec'] || []; // all available specs
+
+                 // If user selected more than one spec BUT not ALL specs
+                 if (
+                   Array.isArray(selectedSpecs) &&
+                   selectedSpecs?.length > 1 && // more than one
+                   selectedSpecs?.length < allSpecs.length // not ALL
+                 ) {
+                   const patchValue = [...options]; // select ALL available customer names
+                   control?.setValue(patchValue, { emitEvent: false });
+
+                   this.globalFilterService.updateFilterSelection(
+                     filter.key,
+                     patchValue,
+                     filter?.isQueryParam || false
+                   );
+
+                   this.autoPatchedKeys.add(filter.key);
+                 }
+               }
 
 
 
