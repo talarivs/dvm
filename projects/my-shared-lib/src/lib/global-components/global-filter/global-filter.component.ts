@@ -179,7 +179,7 @@ export class GlobalFilterComponent {
                  // If user selected more than one spec BUT not ALL specs
                  if (
                    Array.isArray(selectedSpecs) &&
-                   selectedSpecs?.length > 1 && // more than one
+                   selectedSpecs?.length > 0 && // more than one
                    selectedSpecs?.length < allSpecs.length // not ALL
                  ) {
                    const patchValue = [...options]; // select ALL available customer names
