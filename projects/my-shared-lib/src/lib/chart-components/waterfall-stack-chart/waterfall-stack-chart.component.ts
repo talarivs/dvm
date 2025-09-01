@@ -28,7 +28,7 @@ export class WaterfallStackChartComponent {
     this.globalFilterService.filter$
       .pipe(
         takeUntil(this.unSubscribe$),
-        debounceTime(2000), // small delay to batch rapid updates
+        debounceTime(500), // small delay to batch rapid updates
         switchMap((filters) => this.loadAndRenderChart(filters))
       )
       .subscribe({
