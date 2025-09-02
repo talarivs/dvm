@@ -3,7 +3,7 @@ import * as echarts from 'echarts';
 import { debounceTime, distinctUntilChanged, Subject, Subscription, switchMap, takeUntil } from 'rxjs';
 import { ConfigService } from '../../shared-services/config.service';
 import { GlobalFilterService } from '../../shared-services/global-filter-service';
-import { formatDecimalWithCommas, formatStatOneDecimal, oneDecimalWithCommas } from '../../utils/format.utils';
+import { formatDecimalWithCommas, formatStat, formatStatOneDecimal, oneDecimalWithCommas } from '../../utils/format.utils';
 
 @Component({
   selector: 'lib-waterfall-stack-chart',
@@ -202,6 +202,9 @@ export class WaterfallStackChartComponent {
 
       yAxis: {
         type: 'value',
+        axisLabel: {
+          formatter: (value: number) => formatStat(value)
+        },
         name: 'ESP ($)',
         nameLocation: 'center',
         nameGap: 70,
