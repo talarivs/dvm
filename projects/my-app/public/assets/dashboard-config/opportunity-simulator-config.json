@@ -196,7 +196,7 @@
             {
               "widgetId": "widget5",
               "type": "line-column-chart",
-              "title": "Total opportunity Yearly Sales and Percentage change",
+              "title": "Total opportunity: Yearly Sales and Opportunity %",
               "class": "col-12",
               "apiUrl": "/off_highway/dashboard/totalOpportunity/cagr",
               "dataKey": "totalOpportunity",

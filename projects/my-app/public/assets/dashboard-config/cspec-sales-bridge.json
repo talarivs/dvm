@@ -84,7 +84,7 @@
         {
           "widgetId": "widget2-1",
           "type": "waterfall-stack",
-          "title": "Proposed ESP",
+          "title": "Proposed Sales",
           "class": "col-12 col-md-7 col-sm-12 col-lg-6",
           "apiUrl": "/off_highway/dashboard/totalBreakdown/Sales",
 
@@ -111,7 +111,7 @@
           "apiUrl": "/off_highway/dashboard/customerSpec/Sales",
           "headerColumns": [
             { "key": "customer_spec", "label": "Customer Spec" },
-            { "key": "option_name", "label": "Option Name" },
+            { "key": "option_name", "label": "Option \n Name" },
             { "key": "current_option_price", "label": "Current Price ($)" },
             { "key": "proposed_option_price", "label": "Proposed Price ($)" },
             { "key": "difference", "label": "Difference ($)" },

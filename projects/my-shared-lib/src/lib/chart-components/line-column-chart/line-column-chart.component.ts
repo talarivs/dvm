@@ -216,7 +216,10 @@ export class LineColumnChartComponent implements AfterViewInit, OnDestroy {
           position: 'left',
           splitLine: { show: false },
           axisLine: { show: true },
-          axisTick: { show: true }
+          axisTick: { show: true },
+          axisLabel: {
+            formatter: (value: number) => formatStat(value)
+          }
         },
         {
           type: 'value',
@@ -242,7 +245,7 @@ export class LineColumnChartComponent implements AfterViewInit, OnDestroy {
           label: {
             show: true,
             position: 'top',
-            formatter: (params: any) => `$${formatStatOneDecimal(+params.value).toLocaleString()}`
+            formatter: (params: any) => `${formatStatOneDecimal(+params.value).toLocaleString()}`
           },
           barWidth: '40%'
         },

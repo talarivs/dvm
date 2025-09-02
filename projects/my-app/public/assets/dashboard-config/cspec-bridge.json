@@ -110,7 +110,7 @@
           "title": "cspec-table",
           "apiUrl": "/off_highway/dashboard/customerSpec",
           "headerColumns": [
-            { "key": "option_name", "label": "Option Name" },
+            { "key": "option_name", "label": "Option\nName" },
             { "key": "current_option_price", "label": "Current Price ($)" },
             { "key": "proposed_option_price", "label": "Proposed Price ($)" },
             { "key": "difference", "label": "Difference ($)" },
