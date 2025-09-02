@@ -1,42 +1,71 @@
 {
     "dashboard-name": "Spend Analysis",
     "filters": {
-       "layout":"rows"
+        "layout": "rows"
     },
     "pageContent": [
-
         {
             "id": "row1",
             "columns": [
                 {
                     "widgetId": "widget5",
                     "type": "line-column-chart",
-                    "title": "Revenue Growth",
-                    "class": " col-12 col-md-6 col-sm-12 col-lg-4",
-                    "apiUrl": "assets/charts-config/line-column-chart-config.json",
-                    "xAxis": "data.category",
-                    "yAxis": "value",
-                    "series": "data.value"
+                    "title": "Total opportunity Yearly Sales and Percentage change",
+                    "class": "col-12 col-md-8 col-lg-12",
+                    "apiUrl": "https://dev-off-highway.alpha.simadvisory.com//off_highway/dashboard/totalOpportunity/cagr",
+                    "dataKey": "totalOpportunity",
+                    "xAxis": "years",
+                    "barSeries": "priceList",
+                    "lineSeries": "percentage",
+                    "editableLineValues": false,
+                    "filterListner": [
+                        "widget6"
+                    ],
+                    "seriesNames": [
+                        "Projected Engine System Sales $",
+                        "Opportunity %"
+                    ],
+                    "yAxisNames": [
+                        "Yearly Sales ($)",
+                        "Yearly Price Change Percent"
+                    ],
+                    "useQueryParams": true,
+                    "triggerFilterEvent": true,
+                    "yAxisConfig": {
+                        "right": {
+                            "min": -5
+                        }
+                    }
                 },
-                {
-                    "widgetId": "widget6",
-                    "type": "bar-chart",
-                    "title": "Sales Overview",
-                    "class": " col-12 col-md-6 col-sm-12 col-lg-4",
-                    "apiUrl": "assets/charts-config/bar-chart-config.json",
-                    "xAxis": "data.category",
-                    "yAxis": "value",
-                    "series": "data.value"
-                },
-                {
-                    "widgetId": "widget7",
-                    "type": "bubble-chart",
-                    "title": "GDP Growth",
-                    "class": " col-12 col-md-6 col-sm-12 col-lg-4",
-                    "apiUrl": "assets/charts-config/bubble-chart-config.json",
-                    "xAxis": "",
-                    "yAxis": "",
-                    "series": "data.points"
+                        {
+                    "widgetId": "widget5",
+                    "type": "line-column-chart",
+                    "title": "Total opportunity Yearly Sales and Percentage change",
+                    "class": "col-12 col-md-8 col-lg-12",
+                    "apiUrl": "https://dev-off-highway.alpha.simadvisory.com//off_highway/dashboard/totalOpportunity/cagr",
+                    "dataKey": "totalOpportunity",
+                    "xAxis": "years",
+                    "barSeries": "priceList",
+                    "lineSeries": "percentage",
+                    "editableLineValues": false,
+                    "filterListner": [
+                        "widget6"
+                    ],
+                    "seriesNames": [
+                        "Projected Engine System Sales $",
+                        "Opportunity %"
+                    ],
+                    "yAxisNames": [
+                        "Yearly Sales ($)",
+                        "Yearly Price Change Percent"
+                    ],
+                    "useQueryParams": true,
+                    "triggerFilterEvent": true,
+                    "yAxisConfig": {
+                        "right": {
+                            "min": -5
+                        }
+                    }
                 }
             ]
         }

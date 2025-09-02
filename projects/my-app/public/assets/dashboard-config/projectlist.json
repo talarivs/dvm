@@ -41,14 +41,29 @@
             "title": "Chart examples",
             "columns": [
                 {
-                    "widgetId": "widget5",
-                    "type": "line-chart",
-                    "title": "Revenue Growth",
-                    "class": " col-12 col-md-6 col-sm-12 col-lg-4",
-                    "apiUrl": "assets/charts-config/line-chart-config.json",
-                    "xAxis": "data.category",
-                    "yAxis": "value",
-                    "series": "data.value"
+                    "widgetId": "widget09",
+                    "type": "line-column-chart",
+                    "title": "Total opportunity Yearly Sales and Percentage change",
+                    "class": "col-12",
+                    "apiUrl": "https://dev-off-highway.alpha.simadvisory.com/off_highway/dashboard/totalOpportunity/cagr",
+                    "dataKey": "totalOpportunity",
+                    "xAxis": "years",
+                    "barSeries": "priceList",
+                    "lineSeries": "percentage",
+                    "editableLineValues": false,
+                    "filterListner": [
+                        "widget6"
+                    ],
+                    "seriesNames": [
+                        "Engine System Sales $",
+                        "Opportunity %"
+                    ],
+                    "yAxisNames": [
+                        "Yearly Sales ($)",
+                        "Yearly Price Change Percent"
+                    ],
+                    "useQueryParams": true,
+                    "triggerFilterEvent": true
                 },
                 {
                     "widgetId": "widget6",
