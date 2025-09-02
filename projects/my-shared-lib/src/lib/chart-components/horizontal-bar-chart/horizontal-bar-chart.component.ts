@@ -37,7 +37,7 @@ export class HorizontalBarChartComponent implements AfterViewInit, OnDestroy {
           const triggerWidgetId = filters?.widgetId;
           const listenerIds = this.data?.filterListner || [];
 
-          if (triggerWidgetId && !listenerIds.includes(triggerWidgetId)) {
+          if (triggerWidgetId && triggerWidgetId !== this.data.widgetId && !listenerIds.includes(triggerWidgetId)) {
             return;
           }
 

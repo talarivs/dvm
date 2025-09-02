@@ -65,8 +65,6 @@ export class TreemapChartComponent implements AfterViewInit, OnDestroy {
       .pipe(
         takeUntil(this.unSubscribe$),
         switchMap((filters) => {
-        if (filters?.widgetId === this.widgetId) return;
-
         const customer = filters?.requestParams?.['customer_name']?.[0];
 
         if (customer) {
