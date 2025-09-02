@@ -1,12 +1,11 @@
 import { Routes } from '@angular/router';
 import { DashboardComponent } from './dashboard/dashboard.component';
-import { BarChartComponent } from '../../../my-shared-lib/src/lib/chart-components/bar-chart/bar-chart.component';
 import { AuthGuard } from './shared/guards/auth.guard';
 
 export const routes: Routes = [
   {
     path: '',
-    redirectTo: 'project-list',
+    redirectTo: 'spend-analysis',
     pathMatch: 'full',
   },
   {
@@ -21,7 +20,12 @@ export const routes: Routes = [
     canActivate: [AuthGuard],
     data: { configFile: 'spend-analysis.json'},
   },
-  
+  {
+    path: 'spend-analysis-view',
+    component: DashboardComponent,
+    canActivate: [AuthGuard],
+    data: { configFile: 'spend-analysis-view.json'},
+  },
     {
     path: '**',
     redirectTo: 'example-dashboard',

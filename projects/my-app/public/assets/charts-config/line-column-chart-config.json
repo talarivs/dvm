@@ -1,7 +1,7 @@
 {
-  "data": {
-    "years": ["2025", "2026", "2027", "2028"],
-    "sales": [17588, 18301, 19043, 19816],
-    "opportunity": ["", 4.06, 4.06, 4.06]
+  "categories": ["Sourcing", "FAP+ Policy", "Customer Tailoring", "Manufacturing", "PPS/Quality"],
+  "values": {
+    "number_of_projects": [292, 291.5, 140, 6, 31],
+    "spend_in_m": [107, 99.5, 9.49, 0.24, 0.037]
   }
 }

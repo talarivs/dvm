@@ -1,5 +1,5 @@
 {
-    "dashboard-name": "Spend Analysis",
+    "dashboard-name": "Spends Summary - Where is the budget being used",
     "filters": {
         "layout": "rows"
     },
@@ -8,64 +8,124 @@
             "id": "row1",
             "columns": [
                 {
-                    "widgetId": "widget5",
+                    "widgetId": "widget1",
                     "type": "line-column-chart",
-                    "title": "Total opportunity Yearly Sales and Percentage change",
-                    "class": "col-12 col-md-8 col-lg-12",
-                    "apiUrl": "https://dev-off-highway.alpha.simadvisory.com//off_highway/dashboard/totalOpportunity/cagr",
-                    "dataKey": "totalOpportunity",
-                    "xAxis": "years",
-                    "barSeries": "priceList",
-                    "lineSeries": "percentage",
-                    "editableLineValues": false,
-                    "filterListner": [
-                        "widget6"
-                    ],
-                    "seriesNames": [
-                        "Projected Engine System Sales $",
-                        "Opportunity %"
-                    ],
-                    "yAxisNames": [
-                        "Yearly Sales ($)",
-                        "Yearly Price Change Percent"
-                    ],
-                    "useQueryParams": true,
-                    "triggerFilterEvent": true,
-                    "yAxisConfig": {
-                        "right": {
-                            "min": -5
-                        }
-                    }
-                },
+                    "title": "Spends by Source",
+                    "class": "col-12 col-md-6 col-sm-12 col-lg-4",
+                    "apiUrl": "assets/charts-config/line-column-chart-config.json",
+                    "series": [
                         {
+                            "name": "Number of Projects",
+                            "type": "bar",
+                            "yAxisIndex": 0,
+                            "dataKey": "number_of_projects",
+                            "color": "#3F3F3F"
+                        },
+                        {
+                            "name": "Spend (in M)",
+                            "type": "line",
+                            "yAxisIndex": 1,
+                            "dataKey": "spend_in_m",
+                            "color": "#d9291e"
+                        }
+                    ]
+                },
+                {
+                    "widgetId": "widget2",
+                    "type": "line-column-chart",
+                    "title": "Spends by Portfolio",
+                    "class": "col-12 col-md-6 col-sm-12 col-lg-4",
+                    "apiUrl": "assets/charts-config/line-column-chart-config.json",
+                    "series": [
+                        {
+                            "name": "Number of Projects",
+                            "type": "bar",
+                            "yAxisIndex": 0,
+                            "dataKey": "number_of_projects",
+                            "color": "#3F3F3F"
+                        },
+                        {
+                            "name": "Spend (in M)",
+                            "type": "line",
+                            "yAxisIndex": 1,
+                            "dataKey": "spend_in_m",
+                            "color": "#d9291e"
+                        }
+                    ]
+                },
+                {
+                    "widgetId": "widget3",
+                    "type": "line-column-chart",
+                    "title": "Spends by Segment",
+                    "class": "col-12 col-md-6 col-sm-12 col-lg-4",
+                    "apiUrl": "assets/charts-config/line-column-chart-config.json",
+                    "series": [
+                        {
+                            "name": "Number of Projects",
+                            "type": "bar",
+                            "yAxisIndex": 0,
+                            "dataKey": "number_of_projects",
+                            "color": "#3F3F3F"
+                        },
+                        {
+                            "name": "Spend (in M)",
+                            "type": "line",
+                            "yAxisIndex": 1,
+                            "dataKey": "spend_in_m",
+                            "color": "#d9291e"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "row2",
+            "columns": [
+                {
+                    "widgetId": "widget4",
+                    "type": "line-column-chart",
+                    "title": "Spends by Model(Mining)",
+                    "class": "col-12 col-md-6 col-sm-12 col-lg-6",
+                    "apiUrl": "assets/charts-config/line-column-chart-config.json",
+                    "series": [
+                        {
+                            "name": "Number of Projects",
+                            "type": "bar",
+                            "yAxisIndex": 0,
+                            "dataKey": "number_of_projects",
+                            "color": "#3F3F3F"
+                        },
+                        {
+                            "name": "Spend (in M)",
+                            "type": "line",
+                            "yAxisIndex": 1,
+                            "dataKey": "spend_in_m",
+                            "color": "#d9291e"
+                        }
+                    ]
+                },
+                {
                     "widgetId": "widget5",
                     "type": "line-column-chart",
-                    "title": "Total opportunity Yearly Sales and Percentage change",
-                    "class": "col-12 col-md-8 col-lg-12",
-                    "apiUrl": "https://dev-off-highway.alpha.simadvisory.com//off_highway/dashboard/totalOpportunity/cagr",
-                    "dataKey": "totalOpportunity",
-                    "xAxis": "years",
-                    "barSeries": "priceList",
-                    "lineSeries": "percentage",
-                    "editableLineValues": false,
-                    "filterListner": [
-                        "widget6"
-                    ],
-                    "seriesNames": [
-                        "Projected Engine System Sales $",
-                        "Opportunity %"
-                    ],
-                    "yAxisNames": [
-                        "Yearly Sales ($)",
-                        "Yearly Price Change Percent"
-                    ],
-                    "useQueryParams": true,
-                    "triggerFilterEvent": true,
-                    "yAxisConfig": {
-                        "right": {
-                            "min": -5
+                    "title": "Spends by Zones",
+                    "class": "col-12 col-md-6 col-sm-12 col-lg-6",
+                    "apiUrl": "assets/charts-config/line-column-chart-config.json",
+                    "series": [
+                        {
+                            "name": "Number of Projects",
+                            "type": "bar",
+                            "yAxisIndex": 0,
+                            "dataKey": "number_of_projects",
+                            "color": "#3F3F3F"
+                        },
+                        {
+                            "name": "Spend (in M)",
+                            "type": "line",
+                            "yAxisIndex": 1,
+                            "dataKey": "spend_in_m",
+                            "color": "#d9291e"
                         }
-                    }
+                    ]
                 }
             ]
         }

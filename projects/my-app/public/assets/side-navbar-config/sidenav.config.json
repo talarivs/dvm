@@ -1,14 +1,14 @@
 [
   {
-    "name": "Project List",
-    "icon": "dashboard",
-    "path": "project-list",
-    "config_path": "assets/dashboard-config/projectlist.json"
-  },
-  {
     "name": "spend-analysis",
     "icon": "timeline",
     "path": "spend-analysis",
     "config_path": "assets/dashboard-config/spend-analysis.json"
+  },
+  {
+    "name": "spend-analysis",
+    "icon": "timeline",
+    "path": "spend-analysis-view",
+    "config_path": "assets/dashboard-config/spend-analysis-view.json"
   }
 ]
