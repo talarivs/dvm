@@ -6,20 +6,20 @@ import { AuthGuard } from './shared/guards/auth.guard';
 export const routes: Routes = [
   {
     path: '',
-    redirectTo: 'example-dashboard',
+    redirectTo: 'project-list',
     pathMatch: 'full',
   },
   {
-    path: 'example-dashboard',
+    path: 'project-list',
     component: DashboardComponent,
     canActivate: [AuthGuard],
-    data: { configFile: 'example.json' },
+    data: { configFile: 'projectlist.json' },
   },
   {
-    path: 'opportunity-overview',
+    path: 'spend-analysis',
     component: DashboardComponent,
     canActivate: [AuthGuard],
-    data: { configFile: 'opprtunity-overview.json' },
+    data: { configFile: 'spend-analysis.json'},
   },
   
     {

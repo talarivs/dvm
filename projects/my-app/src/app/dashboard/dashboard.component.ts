@@ -57,7 +57,10 @@ export class DashboardComponent implements OnInit {
   loadCharts() {
     const configSub = this.configService
       .getDashboardConfig(this.configFileName)
-      .subscribe((response) => (this.configurations = response));
+      .subscribe((response) => {this.configurations = response
+        console.log(response)
+      }
+      );
     this.subscriptions.add(configSub);
   }
 

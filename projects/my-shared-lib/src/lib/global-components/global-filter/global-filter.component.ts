@@ -1,364 +1,150 @@
 import { CommonModule } from '@angular/common';
 import { Component, Input } from '@angular/core';
-import {
-  FormsModule,
-  ReactiveFormsModule,
-  FormControl,
-  FormGroup,
-  Validators,
-} from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIconModule } from '@angular/material/icon';
 import { MatSelectModule } from '@angular/material/select';
-import { ConfigService } from '../../shared-services/config.service';
-import { HttpClient } from '@angular/common/http';
-import { GlobalDropdownComponent } from '../global-dropdown/global-dropdown.component';
-import { MatSliderComponent } from '../mat-slider/mat-slider.component';
-import {
-  debounceTime,
-  distinctUntilChanged,
-  elementAt,
-  OperatorFunction,
-  startWith,
-} from 'rxjs';
-import { MatIcon } from '@angular/material/icon';
-import { GlobalFilterService } from '../../shared-services/global-filter-service';
-import { ActivatedRoute, Router } from '@angular/router';
-import { ButtonComponent } from '../button/button.component';
-import saveAs from 'file-saver';
-
+import { NgxMatSelectSearchModule } from 'ngx-mat-select-search';
+import { FormsModule } from '@angular/forms';
+import { GlobalService } from '../../shared-services/global.service';
+import { SortUtilService } from '../../utils/sort-util.service';
 @Component({
   selector: 'app-global-filter',
-  standalone: true,
   imports: [
-    CommonModule,
     MatFormFieldModule,
+    CommonModule,
     MatSelectModule,
-    FormsModule,
-    ReactiveFormsModule,
-    GlobalDropdownComponent,
-    MatSliderComponent,
-    MatIcon,
-    ButtonComponent,
+    MatIconModule,
+    NgxMatSelectSearchModule,
+    FormsModule
   ],
   templateUrl: './global-filter.component.html',
-  styleUrl: './global-filter.component.scss',
+  styleUrl: './global-filter.component.scss'
 })
 export class GlobalFilterComponent {
+  selectedMarket = ['All'];
+  selectedEngine = ['All'];
+  market = [];
+  engine: any = [];
+  filteredEngines = [];
   @Input() config!: any;
-  filters!: any[];
-  options: any = {};
-  filterForm: FormGroup = new FormGroup({});
-  selectedKey: string = '';
-  private defaultAppliedKeys = new Set<string>();
-  private manualSelection: Set<string> = new Set();
-  private autoPatchedKeys = new Set<string>();
-
   constructor(
-    private http: HttpClient,
-    private configService: ConfigService,
-    private globalFilterService: GlobalFilterService,
-    private route: ActivatedRoute,
-    private router: Router
-  ) {}
+    private service: GlobalService,
+    private sortUtil: SortUtilService,
 
-  ngOnInit(): void {
-    const { apiUrl } = this.config;
-    this.filters = this.config?.content || [];
-    const queryParams = this.route?.snapshot?.queryParams;
-
-    this.filters.forEach((item: any) => {
-      this.filterForm.addControl(item?.key, new FormControl(null));
+  ) { }
+  ngOnInit() {
+    const savedFilters = this.service.getCurrentFilters();
+console.log(this.config)
+    if (savedFilters) {
+      this.selectedMarket = savedFilters.segment?.length ? savedFilters.segment : ['All'];
+      this.selectedEngine = savedFilters.platform?.length ? savedFilters.platform : ['All'];
+    } else {
+      this.selectedMarket = ['All'];
+      this.selectedEngine = ['All'];
+    }
+    this.service.getMarketSeg().subscribe((data: any) => {
+      this.market = data.responseData[0].segments;
+      this.getEngine();
     });
+  }
 
-    //  Pre-fetch all static filters and apply defaults
-    this.filters.forEach((filter, index) => {
-      if (filter?.options === 'data' && filter?.apiUrl?.startsWith('assets/')) {
-        this.http.get(filter?.apiUrl).subscribe((staticRes: any) => {
-          const options = staticRes?.data || [];
-          this.filters[index].optionsList = options;
-          this.options[filter?.key] = options;
-
-          const control = this.filterForm.get(filter?.key);
-          const hasQueryParam = !!queryParams?.[filter?.key];
-          const currentVal = control?.value;
-          const isEmptyValue =
-            currentVal === null ||
-            (Array.isArray(currentVal) && currentVal.length === 0);
-
-          const shouldApplyDefault =
-            !hasQueryParam &&
-            isEmptyValue &&
-            options.length > 0 &&
-            !this.defaultAppliedKeys.has(filter.key) &&
-            filter?.isfirstOptionDefault;
-
-          if (shouldApplyDefault) {
-            const defaultValue = filter.isMultiSelect
-              ? [options[0]]
-              : options[0];
-            control?.setValue(defaultValue, { emitEvent: false });
-            this.defaultAppliedKeys.add(filter?.key);
-          }
-        });
+  getEngine() {
+    let market: string[] = [];
+    if (this.selectedMarket.includes('All')) {
+      market = [];
+    } else {
+      market = this.selectedMarket;
+    }
+    this.service.getEngineModel(market).subscribe((model: any) => {
+      model = model.responseData[0].engineModels;
+      this.engine = this.sortUtil.sortByFirstNumber(model);
+      this.filteredEngines = this.engine;
+      if (this.selectedEngine.every((val) => !model.includes(val))) {
+        this.selectedEngine = ['All'];
       }
     });
+  }
 
-    // Listen to valueChanges AFTER local dropdowns are pre-loaded
-    let valueChange$ = this.filterForm.valueChanges.pipe(
-      debounceTime(200), // avoid back-to-back calls
-      distinctUntilChanged(
-        (prev, curr) => JSON.stringify(prev) === JSON.stringify(curr)
-      )
-    );
+  // Toggle all market selection
+  toggleAllMarketSelection() {
+    if (
+      this.selectedMarket.includes('All') ||
+      this.selectedMarket.length == 0
+    ) {
+      this.selectedMarket = ['All'];
+    } else {
+      this.selectedMarket = [];
+    }
+    this.getEngine();
+    this.emitFilters()
+  }
 
-    //  handling for customer_spec change on manual selection
-    this.filterForm.get('customer_spec')?.valueChanges.subscribe((val) => {
-      if (val !== null && val !== undefined && val !== '') {
-        //  this.manualSelection.add('customer_spec');
-        this.autoPatchedKeys.delete('customer_spec');
-      }
-    });
-
-    // If no queryParams, auto-trigger with startWith
-    if (!Object.keys(queryParams)?.length) {
-      valueChange$ = this.filterForm.valueChanges.pipe(
-        startWith(this.filterForm.value),
-        debounceTime(200), // avoid back-to-back calls
-        distinctUntilChanged(
-          (prev, curr) => JSON.stringify(prev) === JSON.stringify(curr)
-        )
+  // Handle individual market selection toggle
+  tosslePerOneMarket() {
+    if (this.selectedMarket.includes('All')) {
+      this.selectedMarket = this.selectedMarket.filter(
+        (engine) => engine !== 'All'
       );
     }
-    valueChange$
-      .subscribe((val) => {
-        const payload = {
-          filter: {
-            where: this.getWhereCondition(),
-            join: {},
-            orderBy: {},
-          },
-        };
+    if (
+      this.selectedMarket.length === this.market.length ||
+      this.selectedMarket.length == 0
+    ) {
+      this.selectedMarket = ['All']; // Add "All" if all are selected
+    }
+    this.getEngine();
+    this.emitFilters()
+  }
 
-        this.configService
-          .getDropdownOptions(apiUrl, payload)
-          .subscribe((res) => {
-            this.filters = this.filters.map((filter: any) => {
-              if (res.hasOwnProperty(filter.key)) {
-                const options = res[filter.key];
-
-                const control = this.filterForm.get(filter.key);
-                const hasQueryParam = !!queryParams?.[filter.key];
-                const currentVal = control?.value;
-
-                const isEmptyValue =
-                  currentVal === null ||
-                  (Array.isArray(currentVal) && currentVal?.length === 0);
-
-            if (options?.length > 0 && !!filter?.isfirstOptionDefault) {
-              if (isEmptyValue || this.autoPatchedKeys.has(filter?.key)) {
-                const defaultValue = filter.isMultiSelect ? [options[0]] : options[0];
-                control?.setValue(defaultValue, { emitEvent: true });
-
-                this.globalFilterService.updateFilterSelection(
-                  filter?.key,
-                  defaultValue,
-                  this.filters?.find((elm: any) => elm.key === filter?.key)?.isQueryParam || false
-                );
-                this.autoPatchedKeys.add(filter?.key);
-              }
-
-
-
-              
-            if (options?.length && !this.autoPatchedKeys.has('customer_spec') &&  !!queryParams?.[filter?.key]) {
-                const defaultValue = filter?.isMultiSelect ? [options[0]] : options[0];
-                // control?.setValue(defaultValue, { emitEvent: false });
-
-                  this.globalFilterService.updateFilterSelection(
-                    filter.key,
-                    currentVal,
-                    this.filters.find((elm: any) => elm.key === filter.key)
-                      ?.isQueryParam || false
-                  );
-
-                  this.autoPatchedKeys.add('customer_spec');
-                }
-            }
-
-
-            
-                return {
-                  ...filter,
-                  optionsList: options,
-                };
-              }
-              return filter;
-            });
-            if (!!res) {
-              Object.entries(res)?.map(([key, value]) => {
-                if (this.globalFilterService.activeFilter !== key) {
-                  this.options[key] = value;
-                }
-              });
-            }
-          });
-      });
-
-    //  Handle query param
-    const paramKeyToFormKeyMap: { [key: string]: string } = {
-      customer_spec: 'customer_spec',
-    };
-
-    if (!!Object.keys(queryParams)?.length) {
-      Object.keys(queryParams).forEach((paramKey) => {
-        const formKey = paramKeyToFormKeyMap[paramKey];
-        const rawValue = queryParams[paramKey];
-
-        if (formKey && this.filterForm.contains(formKey)) {
-          const isMultiSelect = this.config.content.find(
-            (f: any) => f.key === formKey
-          )?.isMultiSelect;
-
-          const valueArray = Array.isArray(rawValue)
-            ? rawValue
-            : typeof rawValue === 'string' && rawValue.includes(',')
-            ? rawValue.split(',').map(decodeURIComponent)
-            : isMultiSelect
-            ? [rawValue]
-            : rawValue;
-
-          const patchValue = valueArray;
-
-          this.filterForm.patchValue(
-            {
-              [formKey]: patchValue,
-            },
-            { emitEvent: true }
-          );
-          // this.globalFilterService.activeFilter = formKey;
-          this.globalFilterService.updateFilterSelection(
-            formKey,
-            patchValue,
-            this.filters?.find((elm: any) => elm.key === formKey)?.isQueryParam ||
-              false
-          );
-        }
-      });
+  // Toggle all engine selection
+  toggleAllEngineSelection() {
+    if (
+      this.selectedEngine.includes('All') ||
+      this.selectedEngine.length == 0
+    ) {
+      this.selectedEngine = ['All'];
     } else {
-      setTimeout(() => {
-        this.globalFilterService.initialTrigger();
-      }, 200);
+      this.selectedEngine = [];
     }
+    this.emitFilters()
   }
 
-  private getWhereCondition(): any[] {
-    const currentPath = this.router.url.split('?')[0]; // Remove query params
-    const dashboardName = currentPath.startsWith('/')
-      ? currentPath.substring(1)
-      : currentPath;
-
-    let staticFilters: any[] = [];
-
-    // Apply filters based on dashboard
-    if (dashboardName === 'customer-overview') {
-      staticFilters = [
-        {
-          attributeName: 'customer_name',
-          operator: '!=',
-          attributeValues: ['NA'],
-          logicalOperator: 'AND',
-        },
-      ];
-    } else if (dashboardName !== 'opportunity-overview') {
-      staticFilters = [
-        {
-          attributeName: 'customer_name',
-          operator: '!=',
-          attributeValues: ['NA'],
-          logicalOperator: 'AND',
-        },
-        {
-          attributeName: 'latest_shop_order_flag',
-          operator: '=',
-          attributeValues: [true],
-          logicalOperator: 'AND',
-        },
-      ];
+  // Handle individual engine selection toggle
+  tosslePerOneEngine() {
+    if (this.selectedEngine.includes('All')) {
+      this.selectedEngine = this.selectedEngine.filter(
+        (engine) => engine !== 'All'
+      );
     }
-
-    // Dynamic form filters
-    const dynamicFilters = this.config?.content
-      .filter((elm: any) => {
-        const val = this.filterForm.value[elm?.key];
-        if (elm?.key === 'customer_spec') return false;
-        return (val !== null && val !== undefined && !elm?.isQueryParam &&  !this.autoPatchedKeys.has(elm?.key) );
-      })
-      .map((elm: any) => {
-        const rawVal = this.filterForm.value[elm.key];
-        const values = Array.isArray(rawVal)
-          ? rawVal.filter((v: any) => v !== null)
-          : [rawVal];
-
-        // Skip filters with empty values
-        if (!values?.length || values.every((v) => v === null || v === '')) {
-          return null;
-        }
-
-        return {
-          attributeName: elm?.key,
-          operator: values?.length > 1 ? 'IN' : '=',
-          attributeValues: values,
-          logicalOperator: 'AND',
-        };
-      })
-      .filter(Boolean); // Remove nulls from the result
-
-    // Handle logicalOperator chaining
-    if (dynamicFilters.length > 0) {
-      dynamicFilters[dynamicFilters.length - 1].logicalOperator = '';
-      if (staticFilters.length > 0)
-        staticFilters[staticFilters.length - 1].logicalOperator = 'AND';
-    } else {
-      if (staticFilters.length > 0)
-        staticFilters[staticFilters.length - 1].logicalOperator = '';
+    if (
+      this.selectedEngine.length === this.engine.length ||
+      this.selectedEngine.length == 0
+    ) {
+      this.selectedEngine = ['All']; // Add "All" if all are selected
     }
+    this.emitFilters()
 
-    return [...staticFilters, ...dynamicFilters];
   }
 
-  resetButton() {
-    this.filterForm.reset();
-    this.selectedKey = '';
-    this.autoPatchedKeys.clear();
-    this.manualSelection.clear();
-    // Reset GlobalFilterService state
-    const defaultFilters = {
-      queryParams: {},
-      requestParams: {},
-      widgetId: null
-    };
+  filterEngineSelection(text: string) {
+    if (this.selectedEngine.includes('All')) {
+      this.selectedEngine = ['All'];
+    }
+    this.filteredEngines = this.engine.filter((item: any) => {
+      return item.trim().toLowerCase().indexOf(text.trim().toLowerCase()) != -1;
+    });
+  }
+  resetSelection() {
+    this.selectedEngine = ['All'];
+    this.selectedMarket = ['All'];
+    this.getEngine();
+    this.emitFilters()
+  }
 
-    // Notify subscribers (like charts and stat cards) of the reset
-    this.globalFilterService.updateAllFilters(defaultFilters);
-  }
-  onButtonSelectionChange(key: string) {
-    this.selectedKey = key;
-  }
-   download(url: string) {
-    const payload = {
-          filter: {
-            where: this.getWhereCondition(),
-            join: {},
-            orderBy: {},
-          },
-        };
-    this.globalFilterService.downloadExcel(url,payload).subscribe({
-      next: (blob: Blob) => {
-        saveAs(blob, 'customerOverview.xlsx');
-      },
-      error: (err) => {
-        console.error('Download failed', err);
-      }
+  emitFilters() {
+    this.service.setFilters({
+      platform: this.selectedEngine,
+      segment: this.selectedMarket
     });
   }
 }

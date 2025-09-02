@@ -1,0 +1,44 @@
+{
+    "dashboard-name": "Spend Analysis",
+    "filters": {
+       "layout":"rows"
+    },
+    "pageContent": [
+
+        {
+            "id": "row1",
+            "columns": [
+                {
+                    "widgetId": "widget5",
+                    "type": "line-column-chart",
+                    "title": "Revenue Growth",
+                    "class": " col-12 col-md-6 col-sm-12 col-lg-4",
+                    "apiUrl": "assets/charts-config/line-column-chart-config.json",
+                    "xAxis": "data.category",
+                    "yAxis": "value",
+                    "series": "data.value"
+                },
+                {
+                    "widgetId": "widget6",
+                    "type": "bar-chart",
+                    "title": "Sales Overview",
+                    "class": " col-12 col-md-6 col-sm-12 col-lg-4",
+                    "apiUrl": "assets/charts-config/bar-chart-config.json",
+                    "xAxis": "data.category",
+                    "yAxis": "value",
+                    "series": "data.value"
+                },
+                {
+                    "widgetId": "widget7",
+                    "type": "bubble-chart",
+                    "title": "GDP Growth",
+                    "class": " col-12 col-md-6 col-sm-12 col-lg-4",
+                    "apiUrl": "assets/charts-config/bubble-chart-config.json",
+                    "xAxis": "",
+                    "yAxis": "",
+                    "series": "data.points"
+                }
+            ]
+        }
+    ]
+}

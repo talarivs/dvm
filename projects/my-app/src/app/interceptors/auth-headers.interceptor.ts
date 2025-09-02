@@ -11,13 +11,9 @@ export const authHeadersInterceptor: HttpInterceptorFn = (req, next) => {
     Accept: 'application/json',
   };
 
-  if (
-  (req.url.includes('/off_highway/dashboard/totalOpportunity/cagr') ||
-   req.url.includes('/off_highway/dashboard/totalOpportunity/validate')) &&
-  token
-) {
+
   headers['Authorization'] = `Bearer ${token}`;
-}
+
 
   const cloned = req.clone({
     setHeaders: headers,

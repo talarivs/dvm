@@ -1,15 +1,14 @@
 [
-  
   {
-    "name": "Example Dashboard",
+    "name": "Project List",
     "icon": "dashboard",
-    "path": "example-dashboard",
-    "config_path": "assets/dashboard-config/example.json"
+    "path": "project-list",
+    "config_path": "assets/dashboard-config/projectlist.json"
   },
   {
-    "name": "Opportunity Overview",
+    "name": "spend-analysis",
     "icon": "timeline",
-    "path": "opportunity-overview",
-    "config_path": "assets/dashboard-config/opprtunity-overview.json"
+    "path": "spend-analysis",
+    "config_path": "assets/dashboard-config/spend-analysis.json"
   }
 ]
