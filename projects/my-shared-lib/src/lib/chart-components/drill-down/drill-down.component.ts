@@ -70,7 +70,6 @@ export class DrillDownComponent implements AfterViewInit, OnDestroy {
     this.table.recalculate();
     this.globalFilterService.filter$
       .pipe(takeUntil(this.unSubscribe$),
-        debounceTime(100), // small delay to batch rapid updates
         switchMap((filters) => {
           this.filter = filters;
           if (filters?.widgetId === this.widgetId) return;

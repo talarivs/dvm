@@ -64,7 +64,6 @@ export class TreemapChartComponent implements AfterViewInit, OnDestroy {
     this.filterSub = this.globalFilterService.filter$
       .pipe(
         takeUntil(this.unSubscribe$),
-        debounceTime(2000), // small delay to batch rapid updates
         switchMap((filters) => {
         if (filters?.widgetId === this.widgetId) return;
 

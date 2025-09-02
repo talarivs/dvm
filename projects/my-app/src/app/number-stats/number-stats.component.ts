@@ -29,7 +29,6 @@ export class NumberStatsComponent implements AfterViewInit, OnDestroy {
     this.globalFilterService.filter$
       .pipe(
         takeUntil(this.unSubscribe$),
-         debounceTime(2000),
         switchMap((filters) => this.loadStat(filters))
       )
       .subscribe({

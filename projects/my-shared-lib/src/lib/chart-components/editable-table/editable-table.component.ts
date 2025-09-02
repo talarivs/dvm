@@ -68,7 +68,6 @@ export class EditableTableComponent {
     this.initForm();
     this.globalFilterService.filter$
       .pipe(takeUntil(this.unSubscribe$),
-      debounceTime(1500),
       switchMap((filters) => {
         this.currentFilters = filters;
         const isSelfUpdate = filters?.widgetId === this.widgetId;
