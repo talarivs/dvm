@@ -202,12 +202,13 @@ export class WaterfallStackChartComponent {
 
       yAxis: {
         type: 'value',
+        name: 'ESP ($)',
         axisLabel: {
           formatter: (value: number) => formatStat(value)
         },
-        name: 'ESP ($)',
+        
         nameLocation: 'center',
-        nameGap: 70,
+        nameGap: 40,
         splitLine: { show: true },
       },
       grid: {
