@@ -54,7 +54,7 @@ export class TableComponent implements AfterViewInit {
     //  this.loadAndRenderChart();
     this.globalFilterService.filter$
       .pipe(takeUntil(this.unSubscribe$),
-      debounceTime(500),
+      debounceTime(2000),
         tap(() => {
           this.isLoading = true; // Start loader
         }),
