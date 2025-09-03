@@ -54,7 +54,7 @@ export class TreemapChartComponent implements AfterViewInit, OnDestroy {
   constructor(
     private configService: ConfigService,
     private globalFilterService: GlobalFilterService
-  ) {}
+  ) { }
 
   ngAfterViewChecked(): void {
     setTimeout(() => this.updateArrowVisibility(), 0);
@@ -65,13 +65,16 @@ export class TreemapChartComponent implements AfterViewInit, OnDestroy {
       .pipe(
         takeUntil(this.unSubscribe$),
         switchMap((filters) => {
-        const customer = filters?.requestParams?.['customer_name']?.[0];
+          const customer = filters?.requestParams?.['customer_name']?.[0];
 
-        if (customer) {
-          this.highlightNode(customer);
-        } else {
-          this.resetHighlight();
-        }
+          // sync local state with filter
+          this.selectedCustomer = customer || null;
+
+          if (this.selectedCustomer) {
+            this.highlightNode(this.selectedCustomer);
+          } else {
+            this.resetHighlight();
+          }
 
           return this.loadAndRenderChart(filters);
         })
@@ -317,10 +320,10 @@ export class TreemapChartComponent implements AfterViewInit, OnDestroy {
 
       // toggle logic if clicked again on same, reset
       if (this.selectedCustomer === customer) {
+        this.selectedCustomer = null; // clear state first
         this.resetHighlight();
         this.globalFilterService.resetFilterSelection('application_id');
         this.globalFilterService.resetFilterSelection('customer_name');
-        this.selectedCustomer = null;
         return;
       }
 
