@@ -25,7 +25,7 @@ export class LineColumnChartComponent implements OnDestroy {
   constructor(
     private configService: ConfigService,
     private filterState: GlobalService,
-    private router:Router
+    private router: Router
   ) { }
 
   private destroy$ = new Subject<void>();
@@ -34,6 +34,7 @@ export class LineColumnChartComponent implements OnDestroy {
     this.filterState.filters$
       .pipe(takeUntil(this.destroy$))
       .subscribe(filters => {
+        if (filters?.widgetId === this.data.widgetId) return;
         setTimeout(() => this.loadAndRenderChart(filters), 0);
       });
   }
@@ -83,7 +84,9 @@ export class LineColumnChartComponent implements OnDestroy {
     if (!fullData) return;
     const option = {
       tooltip: { trigger: 'axis' },
-      legend: { data: Object.keys(fullData.values) },
+      legend: {
+        data: this.data.series.map((s: any) => s.name)
+      },
       xAxis: {
         type: 'category',
         data: fullData.categories,
@@ -110,27 +113,27 @@ export class LineColumnChartComponent implements OnDestroy {
         data: fullData.values[s.dataKey],
         yAxisIndex: s.yAxisIndex,
         barWidth: 20,
-        color:s.color
+        color: s.color
       }))
     };
     this.myChart.setOption(option);
     this.myChart.on('click', (params: any) => {
 
-    if (params.seriesType === 'bar' || params.seriesType === 'line') {
-      this.router.navigate(['/spend-analysis-view'], {
-        queryParams: {
-          category: params.name, 
-          value: params.value, 
-          series: params.seriesName 
-        }
-      });
-    }
-  });
+      if (params.seriesType === 'bar' || params.seriesType === 'line') {
+        //   this.router.navigate(['/spend-analysis-view'], {
+        //     queryParams: {
+        //       category: params.name, 
+        //       value: params.value, 
+        //       series: params.seriesName 
+        //     }
+        //   });
+        this.filterState.updateFilterSelection(
+          { source: ['Field Action Plan'] },
+          this.data.widgetId // pass the widgetId
+        )
+      }
+    });
   }
-
-
-
- 
 
   private resizeChart = () => {
     this.myChart?.resize();

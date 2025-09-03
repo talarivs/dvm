@@ -34,7 +34,6 @@ export class GlobalFilterComponent {
   ) { }
   ngOnInit() {
     const savedFilters = this.service.getCurrentFilters();
-console.log(this.config)
     if (savedFilters) {
       this.selectedMarket = savedFilters.segment?.length ? savedFilters.segment : ['All'];
       this.selectedEngine = savedFilters.platform?.length ? savedFilters.platform : ['All'];
@@ -142,9 +141,20 @@ console.log(this.config)
   }
 
   emitFilters() {
-    this.service.setFilters({
-      platform: this.selectedEngine,
-      segment: this.selectedMarket
-    });
+    const where: any[] = [
+      {
+        attributeName: 'final_em',
+        operator: 'IN',
+        attributeValue: this.selectedEngine.includes('All')?[]:this.selectedEngine,
+        logicalOperator: 'AND'
+      },
+      {
+        attributeName: 'cleaned_vertical',
+        operator: 'IN',
+        attributeValue: this.selectedMarket.includes('All')?[]:this.selectedMarket,
+        logicalOperator: 'AND'
+      }
+    ];
+    this.service.setFilters(where);
   }
 }

@@ -5,21 +5,41 @@ import { environment } from '../../../../my-app/src/environments/environment';
 
 @Injectable({ providedIn: 'root' })
 export class GlobalService {
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient) { }
   apiUrl = environment.apiUrl;
- private filterSubject = new BehaviorSubject<any>({
-    platform: ['All'],
-    segment: ['All']
-  });  
+  private filterSubject = new BehaviorSubject<any>([{
+    attributeName: 'final_em',
+    operator: 'IN',
+    attributeValue: []
+  },
+  {
+    attributeName: 'cleaned_vertical',
+    operator: 'IN',
+    attributeValue: [],
+    logicalOperator: 'AND'
+  }]);
   filters$ = this.filterSubject.asObservable();
-
-  setFilters(filters: { platform: string[], segment: string[] }) {
+  defaultWhere: any[] = [
+    {
+      attributeName: 'final_em',
+      operator: 'IN',
+      attributeValue: []
+    },
+    {
+      attributeName: 'cleaned_vertical',
+      operator: 'IN',
+      attributeValue: [],
+      logicalOperator: 'AND'
+    }
+  ];
+  setFilters(filters: any) {
+    this.defaultWhere = filters;
     this.filterSubject.next(filters);
   }
   getCurrentFilters() {
     return this.filterSubject.getValue();
   }
-    getMarketSeg() {
+  getMarketSeg() {
     const payload = {
       functionName: 'DropdownMarketSegmentRead',
       version: '1.0',
@@ -67,4 +87,37 @@ export class GlobalService {
     };
     return this.http.post(`${this.apiUrl}/api/v1/phm`, payload);
   }
+updateFilterSelection(
+  newFilters: { [key: string]: string[] } = {},
+  widgetId?: string
+): void {    // Always include default platform and segment
+    const where: any[] = [...this.defaultWhere];
+
+    // Add additional filters dynamically
+    if (newFilters) {
+      Object.keys(newFilters).forEach(key => {
+        const value = newFilters[key];
+        if (value && value.length) {
+          where.push({
+            attributeName: key,
+            operator: 'IN',
+            attributeValue: value,
+            logicalOperator: 'AND'
+          });
+        }
+      });
+    }
+
+    // Construct final payload
+    const payload = {
+      filter: {
+        where,
+        join: {},
+        orderBy: {}
+      },
+      widgetId:widgetId
+    };
+    this.filterSubject.next(payload);
+  }
+
 }
