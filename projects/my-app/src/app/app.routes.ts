@@ -1,27 +1,31 @@
 import { Routes } from '@angular/router';
 import { DashboardComponent } from './dashboard/dashboard.component';
-import { BarChartComponent } from '../../../my-shared-lib/src/lib/chart-components/bar-chart/bar-chart.component';
 import { AuthGuard } from './shared/guards/auth.guard';
 
 export const routes: Routes = [
   {
     path: '',
-    redirectTo: 'example-dashboard',
+    redirectTo: 'spend-analysis',
     pathMatch: 'full',
   },
   {
-    path: 'example-dashboard',
+    path: 'project-list',
     component: DashboardComponent,
     canActivate: [AuthGuard],
-    data: { configFile: 'example.json' },
+    data: { configFile: 'projectlist.json' },
   },
   {
-    path: 'opportunity-overview',
+    path: 'spend-analysis',
     component: DashboardComponent,
     canActivate: [AuthGuard],
-    data: { configFile: 'opprtunity-overview.json' },
+    data: { configFile: 'spend-analysis.json'},
   },
-  
+  {
+    path: 'spend-analysis-view',
+    component: DashboardComponent,
+    canActivate: [AuthGuard],
+    data: { configFile: 'spend-analysis-view.json'},
+  },
     {
     path: '**',
     redirectTo: 'example-dashboard',

@@ -1,0 +1,30 @@
+{
+    "dashboard-name": "Spends Summary - projects' linkage to PHI parameters",
+    "filters": {
+        "layout": "rows"
+    },
+    "pageContent": [
+        {
+            "id": "row1",
+            "columns": [
+                {
+                    "widgetId": "widget1",
+                    "type": "bar-bubble",
+                    "title": "Spends Summary",
+                    "class": " col-12 col-md-12 col-sm-12 col-lg-12",
+                    "apiUrl": "assets/charts-config/bubble-chart-config.json",
+                    "xAxis": [
+                        "0 spend",
+                        "Betw. 0 and 50k",
+                        "Betw. 50 and 100k",
+                        "Betw. 100 and 500k",
+                        "Betw. 500k and 1M",
+                        "More than 1M"
+                    ],
+                    "yAxis": "",
+                    "series": "data.points"
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,91 @@
+{
+    "dashboard-name": "Project List",
+    "filters": {
+        "layout": "row"
+    },
+    "pageContent": [
+        {
+            "id": "row1",
+            "title": "Stats",
+            "columns": [
+                {
+                    "widgetId": "widget1",
+                    "type": "number-stats",
+                    "key": "data",
+                    "parentKey": "summaryData",
+                    "value": "data",
+                    "title": "Engine System Sales (2024)",
+                    "class": "col-12 col-md-12 col-sm-12 col-lg-3",
+                    "bgColor": "rgb(240, 240, 240)",
+                    "apiUrl": "assets/stats-config/total-customer.json",
+                    "prefix": "$",
+                    "useFormatStat": true
+                },
+                {
+                    "widgetId": "widget1",
+                    "type": "number-stats",
+                    "key": "data",
+                    "parentKey": "summaryData",
+                    "value": "data",
+                    "title": "Engine System Sales (2024)",
+                    "class": "col-12 col-md-12 col-sm-12 col-lg-3",
+                    "bgColor": "rgb(240, 240, 240)",
+                    "apiUrl": "assets/stats-config/total-sales.json",
+                    "prefix": "$",
+                    "useFormatStat": true
+                }
+            ]
+        },
+        {
+            "id": "row2",
+            "title": "Chart examples",
+            "columns": [
+                {
+                    "widgetId": "widget09",
+                    "type": "line-column-chart",
+                    "title": "Total opportunity Yearly Sales and Percentage change",
+                    "class": "col-12",
+                    "apiUrl": "https://dev-off-highway.alpha.simadvisory.com/off_highway/dashboard/totalOpportunity/cagr",
+                    "dataKey": "totalOpportunity",
+                    "xAxis": "years",
+                    "barSeries": "priceList",
+                    "lineSeries": "percentage",
+                    "editableLineValues": false,
+                    "filterListner": [
+                        "widget6"
+                    ],
+                    "seriesNames": [
+                        "Engine System Sales $",
+                        "Opportunity %"
+                    ],
+                    "yAxisNames": [
+                        "Yearly Sales ($)",
+                        "Yearly Price Change Percent"
+                    ],
+                    "useQueryParams": true,
+                    "triggerFilterEvent": true
+                },
+                {
+                    "widgetId": "widget6",
+                    "type": "bar-chart",
+                    "title": "Sales Overview",
+                    "class": " col-12 col-md-6 col-sm-12 col-lg-4",
+                    "apiUrl": "assets/charts-config/bar-chart-config.json",
+                    "xAxis": "data.category",
+                    "yAxis": "value",
+                    "series": "data.value"
+                },
+                {
+                    "widgetId": "widget7",
+                    "type": "bubble-chart",
+                    "title": "GDP Growth",
+                    "class": " col-12 col-md-6 col-sm-12 col-lg-4",
+                    "apiUrl": "assets/charts-config/bubble-chart-config.json",
+                    "xAxis": "",
+                    "yAxis": "",
+                    "series": "data.points"
+                }
+            ]
+        }
+    ]
+}
