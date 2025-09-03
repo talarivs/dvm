@@ -35,7 +35,7 @@ export class LineColumnChartComponent implements OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe(filters => {
         if (filters?.widgetId === this.data.widgetId) return;
-        setTimeout(() => this.loadAndRenderChart(filters), 0);
+        setTimeout(() => this.loadAndRenderChart(filters.filter), 0);
       });
   }
 
@@ -47,7 +47,7 @@ export class LineColumnChartComponent implements OnDestroy {
       this.myChart = echarts.init(chartDom);
     }
     this.myChart.showLoading();
-    this.configService.getConfig(this.data.apiUrl)
+    this.configService.getApi(this.data.apiUrl, filters, this.data.functionName)
       .pipe(takeUntil(this.unSubscribe$))
       .subscribe({
         next: (res) => {
@@ -118,19 +118,11 @@ export class LineColumnChartComponent implements OnDestroy {
     };
     this.myChart.setOption(option);
     this.myChart.on('click', (params: any) => {
-
       if (params.seriesType === 'bar' || params.seriesType === 'line') {
-        //   this.router.navigate(['/spend-analysis-view'], {
-        //     queryParams: {
-        //       category: params.name, 
-        //       value: params.value, 
-        //       series: params.seriesName 
-        //     }
-        //   });
         this.filterState.updateFilterSelection(
-          { source: ['Field Action Plan'] },
-          this.data.widgetId // pass the widgetId
-        )
+          { [this.data.key]: [params.name] },
+          this.data.widgetId
+        );
       }
     });
   }

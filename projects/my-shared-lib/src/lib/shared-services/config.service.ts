@@ -2,6 +2,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { Router } from '@angular/router';
+import { environment } from '../../../../my-app/src/environments/environment';
 
 
 @Injectable({
@@ -10,6 +11,7 @@ import { Router } from '@angular/router';
 export class ConfigService {
 
   private router = inject(Router);
+  apiUrl = environment.apiUrl;
 
   constructor(private http: HttpClient) { }
 
@@ -59,7 +61,7 @@ export class ConfigService {
           !(Array.isArray(v) && v.length === 0)
         );
 
-      if (updatedValues?.length === 0) return null;
+        if (updatedValues?.length === 0) return null;
 
         return {
           attributeName: key,
@@ -68,7 +70,7 @@ export class ConfigService {
           logicalOperator: 'AND'
         };
       })
-    .filter((filter): filter is NonNullable<typeof filter> => filter !== null); //emoves null entries from the array.
+      .filter((filter): filter is NonNullable<typeof filter> => filter !== null); //emoves null entries from the array.
 
     // Adjust logicalOperator handling
     if (dynamicFilters.length > 0) {
@@ -90,9 +92,6 @@ export class ConfigService {
       }
     };
   }
-
-
-
 
   private buildQueryParams(queryParamFilters: any): HttpParams {
     let params = new HttpParams();
@@ -118,27 +117,77 @@ export class ConfigService {
     return params;
   }
 
+  getApi(url: string, filters?: any, functionName?: string, method = 'post'): Observable<any> {
+    const useQueryParams = filters?.useQueryParams === true;
+
+    if (filters && 'useQueryParams' in filters) {
+      delete filters.useQueryParams;
+    }
+    const payload: any = {
+      "functionName": functionName,
+      "version": "1.0",
+      "requestData": {
+        "filter": this.createPayload(filters)
+      }
+    }
+    const queryParams = useQueryParams
+      ? this.buildQueryParams(filters?.queryParams || {})
+      : new HttpParams();
+
+
+
+    return method === 'post'
+      ? this.http.post<any>(url, payload, { params: queryParams })
+      : this.http.get(url, { params: queryParams });
+  }
+  createPayload(filters: { [key: string]: string[] }) {
+    const keys = Object.keys(filters);
+    const masterFilter = {
+      "attributeName": "masterfilter",
+      "operator": "IN",
+      "attributeValue": ["Include"]
+    }
+    const where = keys.map((key, index) => {
+      const values = filters[key];
+
+      return {
+        attributeName: key,
+        operator: 'IN',
+        attributeValue: values.includes('All') ? [] : values,
+        logicalOperator: index === keys.length - 1 ? '' : 'AND'
+      };
+    });
+
+    return {
+      filter: {
+        where,
+        join: {},
+        orderBy: {}
+      }
+    };
+  }
+
 
   getConfig(url: string, filters?: any, method = 'post', isTable = false): Observable<any> {
-  const useQueryParams = filters?.useQueryParams === true;
+    const useQueryParams = filters?.useQueryParams === true;
 
-  if (filters && 'useQueryParams' in filters) {
-    delete filters.useQueryParams;
+    if (filters && 'useQueryParams' in filters) {
+      delete filters.useQueryParams;
+    }
+
+    const payload = this.buildPayload(filters?.requestParams || {});
+    const queryParams = useQueryParams
+      ? this.buildQueryParams(filters?.queryParams || {})
+      : new HttpParams();
+
+    if (!!isTable) {
+      payload.filter.where = payload.filter.where.filter((elm: any) => elm.attributeName === 'customer_spec');
+    }
+
+    return method === 'post'
+      ? this.http.post<any>(url, payload, { params: queryParams })
+      : this.http.get(url, { params: queryParams });
   }
-
-  const payload = this.buildPayload(filters?.requestParams || {});
-  const queryParams = useQueryParams
-    ? this.buildQueryParams(filters?.queryParams || {})
-    : new HttpParams();
-
-  if (!!isTable) {
-    payload.filter.where = payload.filter.where.filter((elm: any) => elm.attributeName === 'customer_spec');
-  }
-
-  return method === 'post'
-    ? this.http.post<any>(url, payload, { params: queryParams })
-    : this.http.get(url, { params: queryParams });
-}
 
 
 

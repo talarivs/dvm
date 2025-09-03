@@ -4,7 +4,9 @@ import { ConfigService } from '../../shared-services/config.service';
 import { GlobalFilterService } from '../../shared-services/global-filter-service';
 import { Subject, takeUntil } from 'rxjs';
 import { GlobalService } from '../../shared-services/global.service';
-
+import { MatDialog } from '@angular/material/dialog';
+import { TableComponent } from '../../global-components/table/table.component';
+import { PopupTableComponent } from '../../global-components/popup-table/popup-table.component';
 @Component({
   selector: 'lib-bar-bubble',
   imports: [],
@@ -18,7 +20,8 @@ export class BarBubbleComponent {
   constructor(
     private configService: ConfigService,
     private globalFilterService: GlobalFilterService,
-    private filterState: GlobalService
+    private filterState: GlobalService,
+    private dialog: MatDialog
   ) {
     this.globalFilterService.filter$.subscribe((filters) => {
       if (Object.keys(filters).length !== 0) {
@@ -33,7 +36,7 @@ export class BarBubbleComponent {
     this.filterState.filters$
       .pipe(takeUntil(this.destroy$))
       .subscribe((filters) => {
-        setTimeout(() => this.loadAndRenderChart(filters), 0);
+        setTimeout(() => this.loadAndRenderChart(filters.filter), 0);
       });
   }
 
@@ -47,18 +50,19 @@ export class BarBubbleComponent {
 
     this.myChart.showLoading();
 
-    this.configService.getConfig(this.data.apiUrl, filters).subscribe({
-      next: (res) => {
-        this.renderChart(res);
-        this.addResizeListener();
-      },
-      error: () => {
-        this.myChart.showLoading();
-      },
-    });
+    this.configService.getApi(this.data.apiUrl, filters, this.data.functionName)
+      .subscribe({
+        next: (res) => {
+          this.renderChart(res, filters);
+          this.addResizeListener();
+        },
+        error: () => {
+          this.myChart.showLoading();
+        },
+      });
   }
 
-  private renderChart(chartDataReduced?: any) {
+  private renderChart(chartDataReduced?: any, filters?: any) {
     // Extract yCategories sorted by totalCost
     const sortedCategories = [...chartDataReduced].sort(
       (a, b) => b.totalCost - a.totalCost
@@ -239,7 +243,53 @@ export class BarBubbleComponent {
       ],
     };
     this.myChart.setOption(option);
+
+    this.myChart.on('click', (params: any) => {
+      if (params.seriesType === 'scatter') {
+        this.dialog.open(PopupTableComponent, {
+          maxWidth: '100vw',
+          maxHeight: '100vh',
+          data: {
+            headers: [
+              { key: 'title', label: 'Title', width: 600 },
+              { key: 'final_em', label: 'Engine Model' },
+              { key: 'cleaned_vertical', label: 'Vertical' },
+              { key: 'savings', label: 'Savings' },
+              { key: 'total_cost', label: 'Total Cost' }
+            ],
+            filter: {
+              final_em: filters.final_em || [],
+              cleaned_vertical: filters.cleaned_vertical || [],
+              cost_interval: [this.normalizeCostInterval(params.name)],
+              final_phi_parameter: [yCategories[params.value[1]]]
+            },
+            apiUrl: this.data.tabelUrl,
+            functionName:this.data.tableFunction
+          },
+        });
+      }
+    });
+
     setTimeout(() => this.myChart.hideLoading(), 1000);
+  }
+
+  private normalizeCostInterval(label: string): string {
+    switch (label) {
+      case '0 spend':
+        return '0';
+      case 'Betw. 0 and 50k':
+        return '0-50k';
+      case 'Betw. 50 and 100k':
+        return '50k-100k';
+      case 'Betw. 100 and 500k':
+        return '100k-500k';
+      case 'Betw. 500k and 1M':
+        return '500k-1M';
+      case 'More than 1M':
+        return '1M';
+      default:
+        return label;
+    }
   }
   private addResizeListener(): void {
     window.addEventListener('resize', this.resizeChart);

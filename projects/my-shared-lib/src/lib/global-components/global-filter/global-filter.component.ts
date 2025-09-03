@@ -35,8 +35,8 @@ export class GlobalFilterComponent {
   ngOnInit() {
     const savedFilters = this.service.getCurrentFilters();
     if (savedFilters) {
-      this.selectedMarket = savedFilters.segment?.length ? savedFilters.segment : ['All'];
-      this.selectedEngine = savedFilters.platform?.length ? savedFilters.platform : ['All'];
+      this.selectedMarket = savedFilters.filter.cleaned_vertical?.length ? savedFilters.filter.cleaned_vertical : ['All'];
+      this.selectedEngine = savedFilters.filter.final_em?.length ? savedFilters.filter.final_em : ['All'];
     } else {
       this.selectedMarket = ['All'];
       this.selectedEngine = ['All'];
@@ -137,24 +137,10 @@ export class GlobalFilterComponent {
     this.selectedEngine = ['All'];
     this.selectedMarket = ['All'];
     this.getEngine();
-    this.emitFilters()
+    this.service.setFilters({ filter: [], widget: "" });
   }
 
   emitFilters() {
-    const where: any[] = [
-      {
-        attributeName: 'final_em',
-        operator: 'IN',
-        attributeValue: this.selectedEngine.includes('All')?[]:this.selectedEngine,
-        logicalOperator: 'AND'
-      },
-      {
-        attributeName: 'cleaned_vertical',
-        operator: 'IN',
-        attributeValue: this.selectedMarket.includes('All')?[]:this.selectedMarket,
-        logicalOperator: 'AND'
-      }
-    ];
-    this.service.setFilters(where);
+    this.service.setFilters({ filter: { cleaned_vertical: this.selectedMarket, final_em: this.selectedEngine } });
   }
 }

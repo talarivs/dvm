@@ -13,6 +13,9 @@
                     "title": "Spends by Source",
                     "class": "col-12 col-md-6 col-sm-12 col-lg-4",
                     "apiUrl": "assets/charts-config/line-column-chart-config.json",
+                    "URL":"/phe/spriced/application/list?filter=source",
+                    "functionName":"phe-spend-service",
+                    "key":"source",
                     "series": [
                         {
                             "name": "Number of Projects",
@@ -36,6 +39,9 @@
                     "title": "Spends by Portfolio",
                     "class": "col-12 col-md-6 col-sm-12 col-lg-4",
                     "apiUrl": "assets/charts-config/line-column-chart-config.json",
+                    "URL":"/phe/spriced/application/list?filter=portfolio",
+                    "functionName":"phe-spend-service",
+                    "key":"portfolio",
                     "series": [
                         {
                             "name": "Number of Projects",
@@ -59,6 +65,9 @@
                     "title": "Spends by Segment",
                     "class": "col-12 col-md-6 col-sm-12 col-lg-4",
                     "apiUrl": "assets/charts-config/line-column-chart-config.json",
+                    "URL":"/phe/spriced/application/list?filter=segment",
+                    "functionName":"phe-spend-service",
+                    "key":"cleaned_vertical",
                     "series": [
                         {
                             "name": "Number of Projects",
@@ -87,6 +96,9 @@
                     "title": "Spends by Model(Mining)",
                     "class": "col-12 col-md-6 col-sm-12 col-lg-6",
                     "apiUrl": "assets/charts-config/line-column-chart-config.json",
+                    "URL":"/phe/spriced/application/list?filter=model",
+                    "functionName":"phe-spend-service",
+                    "key":"model",
                     "series": [
                         {
                             "name": "Number of Projects",
@@ -110,6 +122,9 @@
                     "title": "Spends by Zones",
                     "class": "col-12 col-md-6 col-sm-12 col-lg-6",
                     "apiUrl": "assets/charts-config/line-column-chart-config.json",
+                    "URL":"/phe/spriced/application/list?filter=zone",
+                    "functionName":"phe-spend-service",
+                    "key":"zone",
                     "series": [
                         {
                             "name": "Number of Projects",
