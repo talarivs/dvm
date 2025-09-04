@@ -12,7 +12,10 @@
                     "type": "bar-bubble",
                     "title": "Spends Summary",
                     "class": " col-12 col-md-12 col-sm-12 col-lg-12",
-                    "apiUrl": "assets/charts-config/bubble-chart-config.json",
+                    "apiUrl": "https://cphm.dev.simadvisory.com/phe/spriced/application/phe-spend",
+                    "tabelUrl":"https://cphm.dev.simadvisory.com/phe/spriced/application/phe-spend",
+                    "tableFunction":"spend-summary-service",
+                    "functionName":"phe-spend-service",
                     "xAxis": [
                         "0 spend",
                         "Betw. 0 and 50k",

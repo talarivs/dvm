@@ -1,13 +1,13 @@
 [
   {
-    "name": "spend-analysis",
-    "icon": "timeline",
+    "name": "Spend Analysis Summary",
+    "icon": "summarize",
     "path": "spend-analysis",
     "config_path": "assets/dashboard-config/spend-analysis.json"
   },
   {
-    "name": "spend-analysis",
-    "icon": "timeline",
+    "name": "Spend Analysis Projects",
+    "icon": "assignment",
     "path": "spend-analysis-view",
     "config_path": "assets/dashboard-config/spend-analysis-view.json"
   }

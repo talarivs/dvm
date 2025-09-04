@@ -2,6 +2,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { Router } from '@angular/router';
+import { environment } from '../../../../my-app/src/environments/environment';
 
 
 @Injectable({
@@ -10,6 +11,7 @@ import { Router } from '@angular/router';
 export class ConfigService {
 
   private router = inject(Router);
+  apiUrl = environment.apiUrl;
 
   constructor(private http: HttpClient) { }
 
@@ -59,7 +61,7 @@ export class ConfigService {
           !(Array.isArray(v) && v.length === 0)
         );
 
-      if (updatedValues?.length === 0) return null;
+        if (updatedValues?.length === 0) return null;
 
         return {
           attributeName: key,
@@ -68,7 +70,7 @@ export class ConfigService {
           logicalOperator: 'AND'
         };
       })
-    .filter((filter): filter is NonNullable<typeof filter> => filter !== null); //emoves null entries from the array.
+      .filter((filter): filter is NonNullable<typeof filter> => filter !== null); //emoves null entries from the array.
 
     // Adjust logicalOperator handling
     if (dynamicFilters.length > 0) {
@@ -91,9 +93,6 @@ export class ConfigService {
     };
   }
 
-
-
-
   private buildQueryParams(queryParamFilters: any): HttpParams {
     let params = new HttpParams();
     for (const key in queryParamFilters) {
@@ -104,7 +103,6 @@ export class ConfigService {
         const end = parseInt(value[1], 10);
 
         params = params.set('startRange', start.toString());
-        console.log('Start Range:', start);
         params = params.set('endRange', end.toString());
       }
       else if (key === 'button') {
@@ -118,27 +116,97 @@ export class ConfigService {
     return params;
   }
 
+  getApi(url: string, filters?: any, functionName?: any, attributeNames: any = [], method = 'post',): Observable<any> {
+    const useQueryParams = filters?.useQueryParams === true;
+
+    const payload: any = {
+      "functionName": functionName,
+      "version": "1.0",
+      "requestData": {
+        "filter": this.createPayload(filters, attributeNames, functionName)
+      }
+    }
+    const queryParams = useQueryParams
+      ? this.buildQueryParams(filters?.queryParams || {})
+      : new HttpParams();
+
+
+
+    return method === 'post'
+      ? this.http.post<any>(url, payload, { params: queryParams })
+      : this.http.get(url, { params: queryParams });
+  }
+  createPayload(filters: { [key: string]: string[] }, attributeNames = [], functionName: string) {
+
+    if (functionName == "phe-spend-service" || functionName == "spend-summary-service") {
+      filters["masterfilter"] = ["Include"];
+    }
+    else
+    {
+      delete filters["masterfilter"];
+    }
+    const keys = Object.keys(filters);
+
+    const where = keys
+      .map((key, index) => {
+        let values = filters[key];
+        // Skip if empty or contains only 'All'
+        if (!values || values.length === 0 || values.includes("All")) {
+          return null;
+        }
+
+        // Special handling for cleaned_vertical
+        if (key === "cleaned_vertical") {
+          values = values.map(v =>
+            v.toLowerCase() === "o&g"
+              ? "OIL & GAS"
+              : v.toUpperCase()
+          );
+        }
+
+        return {
+          attributeName: key,
+          operator: "IN",
+          attributeValue: values,
+          logicalOperator: ""
+        };
+      })
+      .filter(Boolean) // remove nulls
+      .map((condition, index, arr) => ({
+        ...condition!,
+        logicalOperator: index === arr.length - 1 ? "" : "AND"
+      }));
+
+    return {
+      // attributeNames: attributeNames,
+      where,
+      join: {},
+      orderBy: {}
+    };
+  }
+
+
 
   getConfig(url: string, filters?: any, method = 'post', isTable = false): Observable<any> {
-  const useQueryParams = filters?.useQueryParams === true;
+    const useQueryParams = filters?.useQueryParams === true;
 
-  if (filters && 'useQueryParams' in filters) {
-    delete filters.useQueryParams;
+    if (filters && 'useQueryParams' in filters) {
+      delete filters.useQueryParams;
+    }
+
+    const payload = this.buildPayload(filters?.requestParams || {});
+    const queryParams = useQueryParams
+      ? this.buildQueryParams(filters?.queryParams || {})
+      : new HttpParams();
+
+    if (!!isTable) {
+      payload.filter.where = payload.filter.where.filter((elm: any) => elm.attributeName === 'customer_spec');
+    }
+
+    return method === 'post'
+      ? this.http.post<any>(url, payload, { params: queryParams })
+      : this.http.get(url, { params: queryParams });
   }
-
-  const payload = this.buildPayload(filters?.requestParams || {});
-  const queryParams = useQueryParams
-    ? this.buildQueryParams(filters?.queryParams || {})
-    : new HttpParams();
-
-  if (!!isTable) {
-    payload.filter.where = payload.filter.where.filter((elm: any) => elm.attributeName === 'customer_spec');
-  }
-
-  return method === 'post'
-    ? this.http.post<any>(url, payload, { params: queryParams })
-    : this.http.get(url, { params: queryParams });
-}
 
 
 

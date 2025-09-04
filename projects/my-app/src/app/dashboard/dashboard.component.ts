@@ -8,6 +8,8 @@ import { ConfigService } from '../../../../my-shared-lib/src/lib/shared-services
 import { GlobalFilterComponent } from '../../../../my-shared-lib/src/lib/global-components/global-filter/global-filter.component';
 import { Subscription } from 'rxjs';
 import { GlobalFilterService } from '../../../../my-shared-lib/src/lib/shared-services/global-filter-service';
+import { GlobalService } from '../../../../my-shared-lib/src/lib/shared-services/global.service';
+import { CustomFilterComponent } from "../../../../my-shared-lib/src/lib/global-components/custom-filter/custom-filter.component";
 
 @Component({
   selector: 'app-dashboard',
@@ -16,6 +18,7 @@ import { GlobalFilterService } from '../../../../my-shared-lib/src/lib/shared-se
     WidgetRendererComponent,
     CommonModule,
     GlobalFilterComponent,
+    CustomFilterComponent
   ],
   standalone: true,
   templateUrl: './dashboard.component.html',
@@ -31,12 +34,12 @@ export class DashboardComponent implements OnInit {
   globalDropdownConfig: any;
   selectedYear: number = 2024;
   configFileName!: string;
-
   constructor(
     public configService: ConfigService,
     private route: ActivatedRoute,
-    private globalFilterService: GlobalFilterService
-  ) {}
+    private globalFilterService: GlobalFilterService,
+    private service: GlobalService
+  ) { }
 
   ngOnInit() {
     const data = this.route.snapshot.data;
@@ -49,15 +52,16 @@ export class DashboardComponent implements OnInit {
       widgetId: null,
     });
     this.globalFilterService.activeFilter = null;
-
     this.globalFilterService.resetFilterSelection('customer_spec');
+    this.service.resetFilterSelection();
     this.loadCharts();
   }
 
   loadCharts() {
     const configSub = this.configService
       .getDashboardConfig(this.configFileName)
-      .subscribe((response) => {this.configurations = response
+      .subscribe((response) => {
+        this.configurations = response
       }
       );
     this.subscriptions.add(configSub);

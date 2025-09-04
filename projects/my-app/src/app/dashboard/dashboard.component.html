@@ -5,7 +5,9 @@
 @if(!!configurations?.filters) {
 <app-global-filter [config]="configurations?.filters"></app-global-filter>
 }
-
+@if(!!configurations?.customFilters) {
+<app-custom-filter [filters]="configurations?.customFilters"></app-custom-filter>
+}
 <div>
   @for (item of configurations?.pageContent; track $index) {
     <div class="row">

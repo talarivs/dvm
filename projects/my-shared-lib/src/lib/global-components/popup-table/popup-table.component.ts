@@ -1,0 +1,50 @@
+import { CommonModule } from '@angular/common';
+import { Component, Inject } from '@angular/core';
+import { MAT_DIALOG_DATA, MatDialogModule } from '@angular/material/dialog';
+import { MatIconModule } from '@angular/material/icon';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { ColumnMode, NgxDatatableModule } from '@swimlane/ngx-datatable';
+import { ConfigService } from '../../shared-services/config.service';
+import { Subject, takeUntil } from 'rxjs';
+
+@Component({
+  selector: 'lib-popup-table',
+  imports: [CommonModule,
+    NgxDatatableModule,
+    MatDialogModule,
+    CommonModule,
+    MatProgressSpinnerModule,
+    MatIconModule],
+  templateUrl: './popup-table.component.html',
+  styleUrl: './popup-table.component.scss'
+})
+export class PopupTableComponent {
+  grandTotal: number = 0;
+  columnMode: ColumnMode = ColumnMode.standard;
+  rows: any;
+  private unSubscribe$: Subject<void> = new Subject();
+
+  constructor(@Inject(MAT_DIALOG_DATA) public data: any, private configService: ConfigService) { }
+  isLoading = false;
+
+  ngOnInit() {
+    this.isLoading = true;
+
+    this.configService
+      .getApi(this.data.apiUrl, this.data.filter, this.data.functionName)
+      .pipe(takeUntil(this.unSubscribe$))
+      .subscribe({
+        next: (res) => {
+          this.rows = res;
+          this.isLoading = false;
+        },
+        error: (err) => {
+          this.isLoading = false;
+        }
+      });
+  }
+  ngOnDestroy(): void {
+    this.unSubscribe$.next();
+    this.unSubscribe$.complete();
+  }
+}

@@ -7,33 +7,12 @@ import { environment } from '../../../../my-app/src/environments/environment';
 export class GlobalService {
   constructor(private http: HttpClient) { }
   apiUrl = environment.apiUrl;
-  private filterSubject = new BehaviorSubject<any>([{
-    attributeName: 'final_em',
-    operator: 'IN',
-    attributeValue: []
-  },
-  {
-    attributeName: 'cleaned_vertical',
-    operator: 'IN',
-    attributeValue: [],
-    logicalOperator: 'AND'
-  }]);
+  defaultWhere: any = { filter: [] };
+  private filterSubject = new BehaviorSubject<any>({ filters: [] });
   filters$ = this.filterSubject.asObservable();
-  defaultWhere: any[] = [
-    {
-      attributeName: 'final_em',
-      operator: 'IN',
-      attributeValue: []
-    },
-    {
-      attributeName: 'cleaned_vertical',
-      operator: 'IN',
-      attributeValue: [],
-      logicalOperator: 'AND'
-    }
-  ];
+
   setFilters(filters: any) {
-    this.defaultWhere = filters;
+    this.defaultWhere = { ...filters };
     this.filterSubject.next(filters);
   }
   getCurrentFilters() {
@@ -87,37 +66,38 @@ export class GlobalService {
     };
     return this.http.post(`${this.apiUrl}/api/v1/phm`, payload);
   }
-updateFilterSelection(
-  newFilters: { [key: string]: string[] } = {},
-  widgetId?: string
-): void {    // Always include default platform and segment
-    const where: any[] = [...this.defaultWhere];
+  updateFilterSelection(
+    newFilters: { [key: string]: string[] } = {},
+    widgetId?: string
+  ): void {
+    // Ensure we always work inside the filter object
+    const where: any = this.defaultWhere?.filter
+      ? { ...this.defaultWhere.filter }
+      : {};
 
-    // Add additional filters dynamically
-    if (newFilters) {
-      Object.keys(newFilters).forEach(key => {
-        const value = newFilters[key];
-        if (value && value.length) {
-          where.push({
-            attributeName: key,
-            operator: 'IN',
-            attributeValue: value,
-            logicalOperator: 'AND'
-          });
-        }
-      });
-    }
+    // Merge new filters into filter
+    Object.keys(newFilters).forEach((key) => {
+      const values = newFilters[key];
+      where[key] = values;
+    });
 
-    // Construct final payload
+    // Build final payload
     const payload = {
-      filter: {
-        where,
-        join: {},
-        orderBy: {}
-      },
-      widgetId:widgetId
+      filter: where,
+      widgetId
     };
+
     this.filterSubject.next(payload);
   }
 
+
+
+
+  resetFilterSelection(): void {
+    console.log("defaultwhere", this.defaultWhere)
+    this.filterSubject.next({
+      ...this.defaultWhere,
+      widgetId: '',
+    });
+  }
 }

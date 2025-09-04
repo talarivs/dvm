@@ -35,7 +35,7 @@ export class LineColumnChartComponent implements OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe(filters => {
         if (filters?.widgetId === this.data.widgetId) return;
-        setTimeout(() => this.loadAndRenderChart(filters), 0);
+        setTimeout(() => this.loadAndRenderChart(filters.filter), 0);
       });
   }
 
@@ -47,12 +47,11 @@ export class LineColumnChartComponent implements OnDestroy {
       this.myChart = echarts.init(chartDom);
     }
     this.myChart.showLoading();
-    this.configService.getConfig(this.data.apiUrl)
+    this.configService.getApi(this.data.apiUrl, filters, this.data.functionName)
       .pipe(takeUntil(this.unSubscribe$))
       .subscribe({
         next: (res) => {
-          this.chartData = this.data?.dataKey ? res[this.data.dataKey] : res;
-
+          this.chartData = this.data?.responseKey ? res[0][this.data.responseKey] : res;
           // Handle empty or invalid data
           const isEmpty =
             !this.chartData ||
@@ -92,6 +91,7 @@ export class LineColumnChartComponent implements OnDestroy {
         data: fullData.categories,
         axisLabel: {
           interval: 0,
+          hideOverlap: true,
           formatter: function (value: string) {
             return value.split(" ").join("\n"); // break at space
           }
@@ -102,6 +102,19 @@ export class LineColumnChartComponent implements OnDestroy {
         name: s.name
 
       })),
+      dataZoom: this.data.enableScroll
+        ? [
+          {
+            type: 'slider',
+            xAxisIndex: 0,
+            height: 15,          
+            bottom: 4,
+            start: 0,
+            end: 30
+          },
+        ]
+        : [],
+
       series: this.data.series.map((s: any) => ({
         // label: {
         //   show: true,         
@@ -118,19 +131,11 @@ export class LineColumnChartComponent implements OnDestroy {
     };
     this.myChart.setOption(option);
     this.myChart.on('click', (params: any) => {
-
       if (params.seriesType === 'bar' || params.seriesType === 'line') {
-        //   this.router.navigate(['/spend-analysis-view'], {
-        //     queryParams: {
-        //       category: params.name, 
-        //       value: params.value, 
-        //       series: params.seriesName 
-        //     }
-        //   });
         this.filterState.updateFilterSelection(
-          { source: ['Field Action Plan'] },
-          this.data.widgetId // pass the widgetId
-        )
+          { [this.data.key]: [params.name] },
+          this.data.widgetId
+        );
       }
     });
   }
