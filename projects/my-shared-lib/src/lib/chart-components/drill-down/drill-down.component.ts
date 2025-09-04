@@ -11,7 +11,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 import { ConfigService } from '../../shared-services/config.service';
 import { MatMenuModule } from '@angular/material/menu';
-import { debounceTime, Subject, Subscription, switchMap, takeUntil } from 'rxjs';
+import { debounceTime, EMPTY, Subject, Subscription, switchMap, takeUntil } from 'rxjs';
 import { GlobalFilterService } from '../../shared-services/global-filter-service';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 @Component({
@@ -72,18 +72,39 @@ export class DrillDownComponent implements AfterViewInit, OnDestroy {
       .pipe(takeUntil(this.unSubscribe$),
         switchMap((filters) => {
           this.filter = filters;
-          if (filters?.widgetId === this.widgetId) return;
+
+          // reset the drilldown on reset button click
+          if (!filters || Object.keys(filters).length === 0) {
+            //  Reset handling
+            this.customerNameKeys.clear();
+            this.engineModelKeys.clear();
+            this.customerSpecKeys.clear();
+            this.highlightedCells = [];
+            this.customerSpec = [];
+
+            if (this.rawData) {
+              this.rawData.forEach((node: any) => (node.expanded = false));
+              this.flattenTree(this.rawData);
+              this.updateVisibleColumns();
+            }
+
+            return EMPTY;
+          }
+
+          if (filters?.widgetId === this.widgetId) {
+            return EMPTY;
+          }
           this.isLoading = true;
-          return this.loadAndRenderChart(filters)
+          return this.loadAndRenderChart(filters);
         })
 
       )
 
       .subscribe({
         next: (res: any) => {
-          this.rawData = res.Data;
+          this.rawData = res?.Data;
           this.showTotalLevels = this.getShowTotalLevels();
-          this.grandTotalRow = this.setTotal(res.Total, 1);
+          this.grandTotalRow = this.setTotal(res?.Total, 1);
           this.flattenTree(this.rawData);
           this.updateVisibleColumns();
           this.isLoading = false;
