@@ -97,17 +97,19 @@ export class LineColumnChartComponent implements OnDestroy {
           }
         }
       },
-      yAxis: this.data.series.map((s: any) => ({
+      yAxis: this.data.series.map((s: any, index: number) => ({
         type: "value",
-        name: s.name
-
+        name: s.name,
+        splitLine: {
+          show: index === 0
+        }
       })),
       dataZoom: this.data.enableScroll
         ? [
           {
             type: 'slider',
             xAxisIndex: 0,
-            height: 15,          
+            height: 15,
             bottom: 4,
             start: 0,
             end: 30
@@ -115,7 +117,7 @@ export class LineColumnChartComponent implements OnDestroy {
         ]
         : [],
 
-      series: this.data.series.map((s: any) => ({
+      series: this.data.series.map((s: any, index: number) => ({
         // label: {
         //   show: true,         
         //   position: "top",
@@ -126,7 +128,14 @@ export class LineColumnChartComponent implements OnDestroy {
         data: fullData.values[s.dataKey],
         yAxisIndex: s.yAxisIndex,
         barWidth: 20,
-        color: s.color
+        color: s.color,
+        label: {
+          show: index === 1,
+          formatter: (params: any) => {
+            const val = typeof params.value === 'number' ? params.value : Number(params.value);
+            return isNaN(val) ? '-' : val.toFixed(1);
+          }
+        }
       }))
     };
     this.myChart.setOption(option);
