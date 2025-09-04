@@ -23,7 +23,7 @@ import { MatSelectModule } from '@angular/material/select';
 import { ConfigService } from '../../shared-services/config.service';
 import { GlobalFilterService } from '../../shared-services/global-filter-service';
 import { NgxMatSelectSearchModule } from 'ngx-mat-select-search';
-import { map, startWith } from 'rxjs';
+import { map, startWith, Subject, takeUntil } from 'rxjs';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatCheckbox, MatCheckboxModule } from '@angular/material/checkbox';
 import { MatPseudoCheckboxModule } from '@angular/material/core';
@@ -33,6 +33,7 @@ import {
   NgSelectComponent,
   NgSelectModule,
 } from '@ng-select/ng-select';
+import { MatIcon } from '@angular/material/icon';
 
 @Component({
   selector: 'app-global-dropdown',
@@ -50,6 +51,7 @@ import {
     FormsModule,
     NgOptionTemplateDirective,
     NgSelectModule,
+    MatIcon
   ],
   providers: [
     {
@@ -68,6 +70,7 @@ export class GlobalDropdownComponent
   @Input() options: any[] = [];
   @Output() filterChanged = new EventEmitter<any>();
   private suppressSelectionChange = false;
+  private destroy$ = new Subject<void>();
 
   selected: any[] = [];
   searchCtrl = new FormControl('');
@@ -83,6 +86,22 @@ export class GlobalDropdownComponent
     private configService: ConfigService,
     private globalFilterService: GlobalFilterService
   ) {}
+
+
+   ngOnInit(): void {
+    this.searchCtrl.valueChanges
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((searchText: string | null) => {
+        const term = (searchText || '').toLowerCase();
+        if (!term) {
+          this.filteredOptions = [...this.options];
+        } else {
+          this.filteredOptions = this.options.filter((opt) =>
+            opt.toLowerCase().includes(term)
+          );
+        }
+      });
+  }
 
   ngOnChanges(changes: SimpleChanges): void {
     if (!!this.data?.apiUrl) {
@@ -193,6 +212,10 @@ export class GlobalDropdownComponent
     this.onChange(this.selected); // emit the change
   }
 
+  onDropdownClose() {
+  this.searchCtrl.setValue('', { emitEvent: true }); // clears input
+}
+
   writeValue(value: any): void {
     // this.selected = value ?? (this.data?.isMultiSelect ? [] : '');
     this.selected = value || [];
@@ -207,4 +230,8 @@ export class GlobalDropdownComponent
   }
 
   setDisabledState?(isDisabled: boolean): void {}
+    ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
+  }
 }
