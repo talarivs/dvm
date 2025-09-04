@@ -1,0 +1,116 @@
+<div class="page-container">
+  <!-- <div class="sidebar">
+    <app-global-filter [layout]="'column'"></app-global-filter>
+  </div> -->
+  <div class="landing-container">
+    <svg
+    class="connector-lines"
+    viewBox="0 0 1000 1000"
+    preserveAspectRatio="none"
+  >
+   <!-- top left -->
+ <path d="M 250 250 L 323 323" />
+    <!-- top right -->
+    <path d="M 750 250 L 677 323" />
+    <!-- bottom left -->
+    <path d="M 250 750 L 323 677" />
+    <!-- bottom right -->
+    <path d="M 750 750 L 677 677" />
+  </svg>
+    <div
+      class="text-block top-lef"
+      [class.active]="selectedLabel === 'Product Health' && menuVisible"
+    >
+      <h3>Product Health Index</h3>
+      <p>How the product is now</p>
+    </div>
+
+    <div class="circle-container">
+      <div class="center-circle">
+        <div
+          class="quadrant top-left"
+          [class.active]="selectedLabel === 'Product Health' && menuVisible"
+          (mouseenter)="onQuadrantEnter('Product Health')"
+          (mouseleave)="onMouseLeave()"
+        >
+          <i class="fas fa-chart-line"></i>
+        </div>
+
+        <div
+          class="quadrant top-right"
+          [class.active]="selectedLabel === 'Ideation' && menuVisible"
+          (mouseenter)="onQuadrantEnter('Ideation')"
+          (mouseleave)="onMouseLeave()"
+        >
+          <i class="fas fa-hourglass-half"></i>
+        </div>
+
+        <div
+          class="quadrant bottom-left"
+          [class.active]="
+            selectedLabel === 'Product Improvement' && menuVisible
+          "
+          (mouseenter)="onQuadrantEnter('Product Improvement')"
+          (mouseleave)="onMouseLeave()"
+        >
+          <i class="fas fa-calendar-days"></i>
+        </div>
+
+        <div
+          class="quadrant bottom-right"
+          [class.active]="selectedLabel === 'Current Projects' && menuVisible"
+          (mouseenter)="onQuadrantEnter('Current Projects')"
+          (mouseleave)="onMouseLeave()"
+        >
+          <i class="fas fa-bullseye"></i>
+        </div>
+
+        <div class="inner-circle">
+          <span>Product<br />Health<br />Ecosystem</span>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="text-block top-righ"
+      [class.active]="selectedLabel === 'Ideation' && menuVisible"
+    >
+      <h3>Ideation</h3>
+      <p>What's being planned to improve the product</p>
+    </div>
+
+    <div
+      class="text-block bottom-lef"
+      [class.active]="selectedLabel === 'Product Improvement' && menuVisible"
+    >
+      <h3>Product improvement</h3>
+      <p>How will the product be in future</p>
+    </div>
+
+    <div
+      class="text-block bottom-righ"
+      [class.active]="selectedLabel === 'Current Projects' && menuVisible"
+    >
+      <h3>Current projects</h3>
+      <p>What's being done to improve the product</p>
+    </div>
+
+    <div
+      class="nav-box"
+      *ngIf="menuVisible"
+      (mouseenter)="onMenuEnter()"
+      (mouseleave)="onMouseLeave()"
+      [ngClass]="'nav-box-' + menuPosition"
+    >
+      <h3>{{ selectedLabel }}</h3>
+      <ul>
+        <li
+          *ngFor="let item of menu[selectedLabel]"
+          (click)="navigate(item.path)"
+        >
+          <mat-icon>{{item.icon}}</mat-icon><span>{{item.name}}</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
