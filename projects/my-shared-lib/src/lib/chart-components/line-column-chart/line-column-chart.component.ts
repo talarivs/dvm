@@ -130,6 +130,7 @@ export class LineColumnChartComponent implements OnDestroy {
       }))
     };
     this.myChart.setOption(option);
+    this.myChart.off('click');
     this.myChart.on('click', (params: any) => {
       if (params.seriesType === 'bar' || params.seriesType === 'line') {
         this.filterState.updateFilterSelection(

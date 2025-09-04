@@ -14,7 +14,7 @@
                     "class": "col-12 col-md-6 col-sm-12 col-lg-6",
                     "apiUrl": "https://cphm.dev.simadvisory.com/phe/spriced/application/list?filter=source",
                     "functionName": "SpendsAnalysisRead",
-                    "key": "source",
+                    "key": "vpcr_type",
                     "responseKey": "spendsForSource",
                     "series": [
                         {
@@ -97,7 +97,7 @@
                     "class": "col-12 col-md-6 col-sm-12 col-lg-6",
                     "apiUrl": "https://cphm.dev.simadvisory.com/phe/spriced/application/list?filter=model",
                     "functionName": "SpendsAnalysisRead",
-                    "key": "model",
+                    "key": "final_em",
                     "responseKey":"spendsForModel",
                     "enableScroll":true,
                     "series": [
