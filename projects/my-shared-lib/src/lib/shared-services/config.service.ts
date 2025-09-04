@@ -103,7 +103,6 @@ export class ConfigService {
         const end = parseInt(value[1], 10);
 
         params = params.set('startRange', start.toString());
-        console.log('Start Range:', start);
         params = params.set('endRange', end.toString());
       }
       else if (key === 'button') {
@@ -117,17 +116,14 @@ export class ConfigService {
     return params;
   }
 
-  getApi(url: string, filters?: any, functionName?: string, method = 'post'): Observable<any> {
+  getApi(url: string, filters?: any, functionName?: any, attributeNames: any = [], method = 'post',): Observable<any> {
     const useQueryParams = filters?.useQueryParams === true;
 
-    if (filters && 'useQueryParams' in filters) {
-      delete filters.useQueryParams;
-    }
     const payload: any = {
       "functionName": functionName,
       "version": "1.0",
       "requestData": {
-        "filter": this.createPayload(filters)
+        "filter": this.createPayload(filters, attributeNames, functionName)
       }
     }
     const queryParams = useQueryParams
@@ -140,32 +136,55 @@ export class ConfigService {
       ? this.http.post<any>(url, payload, { params: queryParams })
       : this.http.get(url, { params: queryParams });
   }
-  createPayload(filters: { [key: string]: string[] }) {
-    const keys = Object.keys(filters);
-    const masterFilter = {
-      "attributeName": "masterfilter",
-      "operator": "IN",
-      "attributeValue": ["Include"]
-    }
-    const where = keys.map((key, index) => {
-      const values = filters[key];
+  createPayload(filters: { [key: string]: string[] }, attributeNames = [], functionName: string) {
 
-      return {
-        attributeName: key,
-        operator: 'IN',
-        attributeValue: values.includes('All') ? [] : values,
-        logicalOperator: index === keys.length - 1 ? '' : 'AND'
-      };
-    });
+    if (functionName == "phe-spend-service" || functionName == "spend-summary-service") {
+      filters["masterfilter"] = ["Include"];
+    }
+    else
+    {
+      delete filters["masterfilter"];
+    }
+    const keys = Object.keys(filters);
+
+    const where = keys
+      .map((key, index) => {
+        let values = filters[key];
+        // Skip if empty or contains only 'All'
+        if (!values || values.length === 0 || values.includes("All")) {
+          return null;
+        }
+
+        // Special handling for cleaned_vertical
+        if (key === "cleaned_vertical") {
+          values = values.map(v =>
+            v.toLowerCase() === "o&g"
+              ? "OIL & GAS"
+              : v.toUpperCase()
+          );
+        }
+
+        return {
+          attributeName: key,
+          operator: "IN",
+          attributeValue: values,
+          logicalOperator: ""
+        };
+      })
+      .filter(Boolean) // remove nulls
+      .map((condition, index, arr) => ({
+        ...condition!,
+        logicalOperator: index === arr.length - 1 ? "" : "AND"
+      }));
 
     return {
-      filter: {
-        where,
-        join: {},
-        orderBy: {}
-      }
+      // attributeNames: attributeNames,
+      where,
+      join: {},
+      orderBy: {}
     };
   }
+
 
 
   getConfig(url: string, filters?: any, method = 'post', isTable = false): Observable<any> {

@@ -19,7 +19,7 @@ import { CustomFilterComponent } from "../../../../my-shared-lib/src/lib/global-
     CommonModule,
     GlobalFilterComponent,
     CustomFilterComponent
-],
+  ],
   standalone: true,
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.scss',
@@ -34,13 +34,12 @@ export class DashboardComponent implements OnInit {
   globalDropdownConfig: any;
   selectedYear: number = 2024;
   configFileName!: string;
-
   constructor(
     public configService: ConfigService,
     private route: ActivatedRoute,
     private globalFilterService: GlobalFilterService,
-    private service:GlobalService
-  ) {}
+    private service: GlobalService
+  ) { }
 
   ngOnInit() {
     const data = this.route.snapshot.data;
@@ -61,7 +60,8 @@ export class DashboardComponent implements OnInit {
   loadCharts() {
     const configSub = this.configService
       .getDashboardConfig(this.configFileName)
-      .subscribe((response) => {this.configurations = response
+      .subscribe((response) => {
+        this.configurations = response
       }
       );
     this.subscriptions.add(configSub);

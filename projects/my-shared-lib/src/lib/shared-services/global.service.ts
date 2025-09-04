@@ -12,8 +12,7 @@ export class GlobalService {
   filters$ = this.filterSubject.asObservable();
 
   setFilters(filters: any) {
-    this.defaultWhere = filters;
-    console.log(filters)
+    this.defaultWhere = { ...filters };
     this.filterSubject.next(filters);
   }
   getCurrentFilters() {
@@ -71,23 +70,31 @@ export class GlobalService {
     newFilters: { [key: string]: string[] } = {},
     widgetId?: string
   ): void {
-    const where: any = this.defaultWhere ? { ...this.defaultWhere } : {};
+    // Ensure we always work inside the filter object
+    const where: any = this.defaultWhere?.filter
+      ? { ...this.defaultWhere.filter }
+      : {};
 
+    // Merge new filters into filter
     Object.keys(newFilters).forEach((key) => {
-      if (newFilters[key] && newFilters[key].length) {
-        where[key] = newFilters[key];
-      }
+      const values = newFilters[key];
+      where[key] = values;
     });
 
+    // Build final payload
     const payload = {
       filter: where,
-      widgetId,
+      widgetId
     };
 
     this.filterSubject.next(payload);
   }
 
+
+
+
   resetFilterSelection(): void {
+    console.log("defaultwhere", this.defaultWhere)
     this.filterSubject.next({
       ...this.defaultWhere,
       widgetId: '',

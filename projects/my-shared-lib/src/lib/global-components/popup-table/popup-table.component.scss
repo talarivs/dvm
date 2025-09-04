@@ -94,12 +94,10 @@
 }
 ::ng-deep  .ngx-datatable.material .datatable-body {
   height:76vh !important;
-  width: 100vw !important;
+  width: 100% !important;
   overflow-y: scroll;
 }
-.table-wrapper {
-  position: relative;
-}
+
 
 .table-spinner-overlay {
   position: absolute;
@@ -138,4 +136,19 @@
 .close-btn {
     display: flex;
     justify-content: flex-end;
+}
+
+
+.spinner-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(255, 255, 255, 0.7);
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2;
 }

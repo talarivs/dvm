@@ -11,11 +11,11 @@
                     "widgetId": "widget1",
                     "type": "line-column-chart",
                     "title": "Spends by Source",
-                    "class": "col-12 col-md-6 col-sm-12 col-lg-4",
-                    "apiUrl": "assets/charts-config/line-column-chart-config.json",
-                    "URL":"/phe/spriced/application/list?filter=source",
-                    "functionName":"phe-spend-service",
-                    "key":"source",
+                    "class": "col-12 col-md-6 col-sm-12 col-lg-6",
+                    "apiUrl": "https://cphm.dev.simadvisory.com/phe/spriced/application/list?filter=source",
+                    "functionName": "SpendsAnalysisRead",
+                    "key": "source",
+                    "responseKey": "spendsForSource",
                     "series": [
                         {
                             "name": "Number of Projects",
@@ -33,41 +33,15 @@
                         }
                     ]
                 },
-                {
+                   {
                     "widgetId": "widget2",
                     "type": "line-column-chart",
-                    "title": "Spends by Portfolio",
-                    "class": "col-12 col-md-6 col-sm-12 col-lg-4",
-                    "apiUrl": "assets/charts-config/line-column-chart-config.json",
-                    "URL":"/phe/spriced/application/list?filter=portfolio",
-                    "functionName":"phe-spend-service",
-                    "key":"portfolio",
-                    "series": [
-                        {
-                            "name": "Number of Projects",
-                            "type": "bar",
-                            "yAxisIndex": 0,
-                            "dataKey": "number_of_projects",
-                            "color": "#3F3F3F"
-                        },
-                        {
-                            "name": "Spend (in M)",
-                            "type": "line",
-                            "yAxisIndex": 1,
-                            "dataKey": "spend_in_m",
-                            "color": "#d9291e"
-                        }
-                    ]
-                },
-                {
-                    "widgetId": "widget3",
-                    "type": "line-column-chart",
                     "title": "Spends by Segment",
-                    "class": "col-12 col-md-6 col-sm-12 col-lg-4",
-                    "apiUrl": "assets/charts-config/line-column-chart-config.json",
-                    "URL":"/phe/spriced/application/list?filter=segment",
-                    "functionName":"phe-spend-service",
-                    "key":"cleaned_vertical",
+                    "class": "col-12 col-md-6 col-sm-12 col-lg-6",
+                    "apiUrl": "https://cphm.dev.simadvisory.com/phe/spriced/application/list?filter=segment",
+                    "responseKey": "spendsForSegment",
+                    "functionName": "SpendsAnalysisRead",
+                    "key": "cleaned_vertical",
                     "series": [
                         {
                             "name": "Number of Projects",
@@ -90,15 +64,15 @@
         {
             "id": "row2",
             "columns": [
-                {
-                    "widgetId": "widget4",
+                          {
+                    "widgetId": "widget3",
                     "type": "line-column-chart",
-                    "title": "Spends by Model(Mining)",
+                    "title": "Spends by Portfolio",
                     "class": "col-12 col-md-6 col-sm-12 col-lg-6",
-                    "apiUrl": "assets/charts-config/line-column-chart-config.json",
-                    "URL":"/phe/spriced/application/list?filter=model",
-                    "functionName":"phe-spend-service",
-                    "key":"model",
+                    "apiUrl": "https://cphm.dev.simadvisory.com/phe/spriced/application/list?filter=portfolio",
+                    "responseKey": "spendsForPortfolio",
+                    "functionName": "SpendsAnalysisRead",
+                    "key": "portfolio",
                     "series": [
                         {
                             "name": "Number of Projects",
@@ -117,14 +91,72 @@
                     ]
                 },
                 {
+                    "widgetId": "widget4",
+                    "type": "line-column-chart",
+                    "title": "Spends by Model(Mining)",
+                    "class": "col-12 col-md-6 col-sm-12 col-lg-6",
+                    "apiUrl": "https://cphm.dev.simadvisory.com/phe/spriced/application/list?filter=model",
+                    "functionName": "SpendsAnalysisRead",
+                    "key": "model",
+                    "responseKey":"spendsForModel",
+                    "enableScroll":true,
+                    "series": [
+                        {
+                            "name": "Number of Projects",
+                            "type": "bar",
+                            "yAxisIndex": 0,
+                            "dataKey": "number_of_projects",
+                            "color": "#3F3F3F"
+                        },
+                        {
+                            "name": "Spend (in M)",
+                            "type": "line",
+                            "yAxisIndex": 1,
+                            "dataKey": "spend_in_m",
+                            "color": "#d9291e"
+                        }
+                    ]
+                }
+            ]
+        },
+             {
+            "id": "row3",
+            "columns": [
+                {
                     "widgetId": "widget5",
                     "type": "line-column-chart",
                     "title": "Spends by Zones",
                     "class": "col-12 col-md-6 col-sm-12 col-lg-6",
-                    "apiUrl": "assets/charts-config/line-column-chart-config.json",
-                    "URL":"/phe/spriced/application/list?filter=zone",
-                    "functionName":"phe-spend-service",
-                    "key":"zone",
+                    "apiUrl": "https://cphm.dev.simadvisory.com/phe/spriced/application/list?filter=zone",
+                    "functionName": "SpendsAnalysisRead",
+                    "key": "zone",
+                    "responseKey":"spendsForZone",
+                    "series": [
+                        {
+                            "name": "Number of Projects",
+                            "type": "bar",
+                            "yAxisIndex": 0,
+                            "dataKey": "number_of_projects",
+                            "color": "#3F3F3F"
+                        },
+                        {
+                            "name": "Spend (in M)",
+                            "type": "line",
+                            "yAxisIndex": 1,
+                            "dataKey": "spend_in_m",
+                            "color": "#d9291e"
+                        }
+                    ]
+                },
+                  {
+                    "widgetId": "widget6",
+                    "type": "line-column-chart",
+                    "title": "Spends by Range",
+                    "class": "col-12 col-md-6 col-sm-12 col-lg-6",
+                    "apiUrl": "https://cphm.dev.simadvisory.com/phe/spriced/application/list?filter=range",
+                    "functionName": "SpendsAnalysisRead",
+                    "key": "range",
+                    "responseKey":"spendsForRange",
                     "series": [
                         {
                             "name": "Number of Projects",

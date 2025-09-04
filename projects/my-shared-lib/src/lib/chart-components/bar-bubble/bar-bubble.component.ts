@@ -7,16 +7,20 @@ import { GlobalService } from '../../shared-services/global.service';
 import { MatDialog } from '@angular/material/dialog';
 import { TableComponent } from '../../global-components/table/table.component';
 import { PopupTableComponent } from '../../global-components/popup-table/popup-table.component';
+import { DataErrorComponent } from "../../global-components/data-error/data-error.component";
+import { CommonModule } from '@angular/common';
 @Component({
   selector: 'lib-bar-bubble',
-  imports: [],
+  imports: [DataErrorComponent, CommonModule],
   templateUrl: './bar-bubble.component.html',
   styleUrl: './bar-bubble.component.scss',
 })
 export class BarBubbleComponent {
   @Input() data!: any;
   private myChart!: echarts.ECharts;
-
+  public hasError = false;
+  public errorMessage = '';
+  chartData: any;
   constructor(
     private configService: ConfigService,
     private globalFilterService: GlobalFilterService,
@@ -53,11 +57,28 @@ export class BarBubbleComponent {
     this.configService.getApi(this.data.apiUrl, filters, this.data.functionName)
       .subscribe({
         next: (res) => {
-          this.renderChart(res, filters);
+          this.chartData = res;
+          const isEmpty =
+            !this.chartData ||
+            !this.chartData?.length;
+
+          if (isEmpty) {
+            this.hasError = true;
+            this.errorMessage = 'No data found for the selected filters.';
+            this.myChart.clear();
+          } else {
+            this.hasError = false;
+            this.renderChart(res, filters);
+          }
+
+          this.myChart.hideLoading();
           this.addResizeListener();
         },
         error: () => {
           this.myChart.showLoading();
+          this.hasError = true;
+          this.errorMessage = 'No Data available for the chart.';
+          this.myChart?.clear();
         },
       });
   }
@@ -243,7 +264,7 @@ export class BarBubbleComponent {
       ],
     };
     this.myChart.setOption(option);
-
+    this.myChart.off('click');
     this.myChart.on('click', (params: any) => {
       if (params.seriesType === 'scatter') {
         this.dialog.open(PopupTableComponent, {
@@ -258,18 +279,17 @@ export class BarBubbleComponent {
               { key: 'total_cost', label: 'Total Cost' }
             ],
             filter: {
-              final_em: filters.final_em || [],
-              cleaned_vertical: filters.cleaned_vertical || [],
+              final_em: filters?.final_em || [],
+              cleaned_vertical: filters?.cleaned_vertical || [],
               cost_interval: [this.normalizeCostInterval(params.name)],
               final_phi_parameter: [yCategories[params.value[1]]]
             },
             apiUrl: this.data.tabelUrl,
-            functionName:this.data.tableFunction
+            functionName: this.data.tableFunction
           },
         });
       }
     });
-
     setTimeout(() => this.myChart.hideLoading(), 1000);
   }
 
@@ -286,7 +306,7 @@ export class BarBubbleComponent {
       case 'Betw. 500k and 1M':
         return '500k-1M';
       case 'More than 1M':
-        return '1M';
+        return '>1M';
       default:
         return label;
     }

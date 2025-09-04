@@ -51,8 +51,7 @@ export class LineColumnChartComponent implements OnDestroy {
       .pipe(takeUntil(this.unSubscribe$))
       .subscribe({
         next: (res) => {
-          this.chartData = this.data?.dataKey ? res[this.data.dataKey] : res;
-
+          this.chartData = this.data?.responseKey ? res[0][this.data.responseKey] : res;
           // Handle empty or invalid data
           const isEmpty =
             !this.chartData ||
@@ -92,6 +91,7 @@ export class LineColumnChartComponent implements OnDestroy {
         data: fullData.categories,
         axisLabel: {
           interval: 0,
+          hideOverlap: true,
           formatter: function (value: string) {
             return value.split(" ").join("\n"); // break at space
           }
@@ -102,6 +102,19 @@ export class LineColumnChartComponent implements OnDestroy {
         name: s.name
 
       })),
+      dataZoom: this.data.enableScroll
+        ? [
+          {
+            type: 'slider',
+            xAxisIndex: 0,
+            height: 15,          
+            bottom: 4,
+            start: 0,
+            end: 30
+          },
+        ]
+        : [],
+
       series: this.data.series.map((s: any) => ({
         // label: {
         //   show: true,         
@@ -113,6 +126,8 @@ export class LineColumnChartComponent implements OnDestroy {
         data: fullData.values[s.dataKey],
         yAxisIndex: s.yAxisIndex,
         barWidth: 20,
+        barGap: '30%',
+        barCategoryGap: '40%',
         color: s.color
       }))
     };

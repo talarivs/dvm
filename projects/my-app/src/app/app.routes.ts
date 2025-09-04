@@ -15,6 +15,12 @@ export const routes: Routes = [
     data: { configFile: 'projectlist.json' },
   },
   {
+    path: 'aop-mgmnt',
+    component: DashboardComponent,
+    canActivate: [AuthGuard],
+    data: { configFile: 'aop-mgmnt.json' },
+  },
+  {
     path: 'spend-analysis',
     component: DashboardComponent,
     canActivate: [AuthGuard],
