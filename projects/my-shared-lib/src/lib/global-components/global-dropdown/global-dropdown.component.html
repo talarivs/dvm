@@ -8,7 +8,7 @@
           <!-- Search input -->
           <div class="search-wrapper">
             <mat-icon class="search-icon" fontIcon="search"></mat-icon>
-            <input type="text" class="search-input" placeholder="Search..." [formControl]="searchCtrl" />
+            <input type="text" class="search-input" placeholder="Search" [formControl]="searchCtrl" (keydown)="$event.stopPropagation()"/>
           </div>
 
         <div class="custom-option" *ngIf="data?.isMultiSelect">
