@@ -126,8 +126,6 @@ export class LineColumnChartComponent implements OnDestroy {
         data: fullData.values[s.dataKey],
         yAxisIndex: s.yAxisIndex,
         barWidth: 20,
-        barGap: '30%',
-        barCategoryGap: '40%',
         color: s.color
       }))
     };

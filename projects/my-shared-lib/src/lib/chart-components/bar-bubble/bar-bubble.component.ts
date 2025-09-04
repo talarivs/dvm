@@ -138,7 +138,7 @@ export class BarBubbleComponent {
             const count = params.value[2];
             return `${yLabel} vs ${xLabel}<br/>Count: ${count}`;
           } else if (params.seriesType === 'bar') {
-            return `${params.name}<br/>Total Cost: ${params.value}`;
+            return `${params.name}<br/>Total Cost: ${params.value} M`;
           }
           return;
         },
@@ -235,7 +235,9 @@ export class BarBubbleComponent {
           xAxisIndex: 0,
           yAxisIndex: 0,
           data: totalsData,
-          label: { show: true, position: 'insideLeft' },
+          label: { show: true, position: 'insideLeft',
+            formatter: (params: any) => `${params.value} M`
+          },
           itemStyle: {
             color: '#3F3F3F',
           },
