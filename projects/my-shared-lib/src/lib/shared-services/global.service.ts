@@ -66,6 +66,20 @@ export class GlobalService {
     };
     return this.http.post(`${this.apiUrl}/api/v1/phm`, payload);
   }
+  getYear() {
+    const payload = {
+      functionName: 'YearDropDownReadService',
+      version: '1.0',
+      requestData: {
+        filter: {
+          orderBy: {},
+          where: [],
+          join: {},
+        },
+      },
+    };
+    return this.http.post(`${this.apiUrl}/api/v1/phm`, payload);
+  }
   updateFilterSelection(
     newFilters: { [key: string]: string[] } = {},
     widgetId?: string

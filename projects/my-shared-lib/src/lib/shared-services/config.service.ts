@@ -138,13 +138,8 @@ export class ConfigService {
   }
   createPayload(filters: { [key: string]: string[] }, attributeNames = [], functionName: string) {
 
-    if (functionName == "phe-spend-service" || functionName == "spend-summary-service") {
-      filters["masterfilter"] = ["Include"];
-    }
-    else
-    {
-      delete filters["masterfilter"];
-    }
+    filters["masterfilter"] = ["Include"];
+
     const keys = Object.keys(filters);
 
     const where = keys

@@ -15,35 +15,47 @@ import { SortUtilService } from '../../utils/sort-util.service';
     MatSelectModule,
     MatIconModule,
     NgxMatSelectSearchModule,
-    FormsModule
+    FormsModule,
   ],
   templateUrl: './global-filter.component.html',
-  styleUrl: './global-filter.component.scss'
+  styleUrl: './global-filter.component.scss',
 })
 export class GlobalFilterComponent {
   selectedMarket = ['All'];
   selectedEngine = ['All'];
+  selectedYear = ['All'];
   market = [];
   engine: any = [];
+  year: any = [];
   filteredEngines = [];
   @Input() config!: any;
   constructor(
     private service: GlobalService,
-    private sortUtil: SortUtilService,
-
-  ) { }
+    private sortUtil: SortUtilService
+  ) {}
   ngOnInit() {
     const savedFilters = this.service.getCurrentFilters();
     if (savedFilters) {
-      this.selectedMarket = savedFilters.filter.cleaned_vertical?.length ? savedFilters.filter.cleaned_vertical : ['All'];
-      this.selectedEngine = savedFilters.filter.final_em?.length ? savedFilters.filter.final_em : ['All'];
+      this.selectedMarket = savedFilters.filter.cleaned_vertical?.length
+        ? savedFilters.filter.cleaned_vertical
+        : ['All'];
+      this.selectedEngine = savedFilters.filter.final_em?.length
+        ? savedFilters.filter.final_em
+        : ['All'];
+      this.selectedYear = savedFilters.filter.new_year?.length
+        ? savedFilters.filter.new_year
+        : ['All'];
     } else {
       this.selectedMarket = ['All'];
       this.selectedEngine = ['All'];
+      this.selectedYear = ['All'];
     }
     this.service.getMarketSeg().subscribe((data: any) => {
       this.market = data.responseData[0].segments;
       this.getEngine();
+    });
+    this.service.getYear().subscribe((data: any) => {
+      this.year = data.responseData[0].years;
     });
   }
 
@@ -64,65 +76,46 @@ export class GlobalFilterComponent {
     });
   }
 
-  // Toggle all market selection
-  toggleAllMarketSelection() {
-    if (
-      this.selectedMarket.includes('All') ||
-      this.selectedMarket.length == 0
-    ) {
-      this.selectedMarket = ['All'];
+  toggleAllSelection(type: string) {
+    const selectedKey = `selected${type}` as keyof GlobalFilterComponent;
+    const list = this[selectedKey] as string[];
+
+    if (list.includes('All') || list.length === 0) {
+      this[selectedKey] = ['All'] as any;
     } else {
-      this.selectedMarket = [];
+      this[selectedKey] = [] as any;
     }
-    this.getEngine();
-    this.emitFilters()
+
+    // Special case for Market → refresh engines
+    if (type === 'Market') {
+      this.getEngine();
+    }
+
+    this.emitFilters();
   }
 
-  // Handle individual market selection toggle
-  tosslePerOneMarket() {
-    if (this.selectedMarket.includes('All')) {
-      this.selectedMarket = this.selectedMarket.filter(
-        (engine) => engine !== 'All'
-      );
-    }
-    if (
-      this.selectedMarket.length === this.market.length ||
-      this.selectedMarket.length == 0
-    ) {
-      this.selectedMarket = ['All']; // Add "All" if all are selected
-    }
-    this.getEngine();
-    this.emitFilters()
-  }
+  togglePerOneSelection(type: string) {
+    const selectedKey = `selected${type}` as keyof GlobalFilterComponent;
+    const listKey = type.toLowerCase() as keyof GlobalFilterComponent;
+    let selected = this[selectedKey] as string[];
+    let fullList = this[listKey] as string[];
 
-  // Toggle all engine selection
-  toggleAllEngineSelection() {
-    if (
-      this.selectedEngine.includes('All') ||
-      this.selectedEngine.length == 0
-    ) {
-      this.selectedEngine = ['All'];
+    if (selected.includes('All')) {
+      selected = selected.filter((val: string) => val !== 'All');
+    }
+
+    if (selected.length === fullList.length || selected.length === 0) {
+      this[selectedKey] = ['All'] as any;
     } else {
-      this.selectedEngine = [];
+      this[selectedKey] = selected as any;
     }
-    this.emitFilters()
-  }
 
-  // Handle individual engine selection toggle
-  tosslePerOneEngine() {
-    if (this.selectedEngine.includes('All')) {
-      this.selectedEngine = this.selectedEngine.filter(
-        (engine) => engine !== 'All'
-      );
+    // Special case for Market → refresh engines
+    if (type === 'Market') {
+      this.getEngine();
     }
-    if (
-      this.selectedEngine.length === this.engine.length ||
-      this.selectedEngine.length == 0
-    ) {
-      this.selectedEngine = ['All']; // Add "All" if all are selected
-    }
-    this.emitFilters()
 
+    this.emitFilters();
   }
 
   filterEngineSelection(text: string) {
@@ -136,11 +129,18 @@ export class GlobalFilterComponent {
   resetSelection() {
     this.selectedEngine = ['All'];
     this.selectedMarket = ['All'];
+    this.selectedYear = ['All'];
     this.getEngine();
-    this.service.setFilters({ filter: [], widget: "" });
+    this.service.setFilters({ filter: [], widget: '' });
   }
 
   emitFilters() {
-    this.service.setFilters({ filter: { cleaned_vertical: this.selectedMarket, final_em: this.selectedEngine } });
+    this.service.setFilters({
+      filter: {
+        cleaned_vertical: this.selectedMarket,
+        final_em: this.selectedEngine,
+        new_year: this.selectedYear,
+      },
+    });
   }
 }

@@ -147,7 +147,7 @@ export class BarBubbleComponent {
         {
           left: '1%',
           top: '2%',
-          bottom: '1%',
+          bottom: '6%',
           width: '10%',
           containLabel: true,
         },
@@ -165,9 +165,18 @@ export class BarBubbleComponent {
           gridIndex: 0,
           position: 'bottom',
           axisTick: { show: false },
-          axisLine: { show: false },
+          axisLine: { show: true, lineStyle: { opacity: 0 } },
           splitLine: { show: false },
+          axisLabel: { show: false},
+          name: 'Total Cost',
+          nameLocation: 'middle',
+          nameGap: 1,
           inverse: 'left',
+          nameTextStyle: {
+            fontSize: 12,
+            fontWeight: 'bold',
+            color: '#000'
+          }
         },
         {
           type: 'category',
@@ -235,7 +244,8 @@ export class BarBubbleComponent {
           xAxisIndex: 0,
           yAxisIndex: 0,
           data: totalsData,
-          label: { show: true, position: 'insideLeft',
+          label: {
+            show: true, position: 'insideLeft',
             formatter: (params: any) => `${params.value} M`
           },
           itemStyle: {
@@ -296,7 +306,7 @@ export class BarBubbleComponent {
   }
 
   private normalizeCostInterval(label: string): string {
-    
+
     switch (label) {
       case '0 spend':
         return '0';
