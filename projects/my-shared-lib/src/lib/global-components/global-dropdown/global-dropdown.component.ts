@@ -122,8 +122,8 @@ export class GlobalDropdownComponent
 
   get isAllSelected(): boolean {
     return (
-      this.filteredOptions?.length > 0 &&
-      this.selected?.length === this.filteredOptions.length
+      this.options?.length > 0 &&
+      this.selected?.length === this.options.length
     );
   }
 
@@ -136,7 +136,8 @@ export class GlobalDropdownComponent
 
     // Prevent triggering onChange again
     this.suppressSelectionChange = true;
-    this.selected = isChecked ? [...this.filteredOptions] : [];
+    // this.selected = isChecked ? [...this.filteredOptions] : [];
+    this.selected = isChecked ? [...this.options] : [];
 
     // Emit manually once
     this.onChangeFn(this.selected);
