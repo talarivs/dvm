@@ -1,0 +1,56 @@
+<mat-toolbar
+  class="d-flex justify-content-between align-items-center px-3 custom-toolbar-shadow"
+  style="background-image: linear-gradient(to right, rgb(216, 45, 45), #8b0000);
+         position: fixed; top: 0; left: 0; right: 0; z-index: 1001; color: white; padding: 0.5rem; height: 60px;">
+  
+  <!-- Left logo -->
+  <div class="d-flex align-items-center">
+    <img src="/image.png" alt="Logo" style="height: 35px; margin-right: 0.5rem;">
+    <span class="fw-bold fs-5">PHE</span>
+  </div>
+
+  <!-- Center Menu -->
+  <div class="d-flex align-items-center gap-4">
+    <div *ngFor="let key of menuKeys"
+         class="nav-item-wrapper"
+         (mouseenter)="onMouseEnter(key)"
+         (mouseleave)="onMouseLeave()"
+         cdkOverlayOrigin
+         #trigger="cdkOverlayOrigin">
+
+      <!-- Main Menu Item -->
+      <div class="nav-item">
+        {{ key }}
+      </div>
+
+      <!-- Submenu Overlay -->
+      <ng-template
+        cdkConnectedOverlay
+        [cdkConnectedOverlayOrigin]="trigger"
+        [cdkConnectedOverlayOpen]="hoveredMenu === key"
+        [cdkConnectedOverlayPositions]="[
+          { originX: 'start', originY: 'bottom', overlayX: 'start', overlayY: 'top' }
+        ]">
+
+        <div class="submenu-container" (mouseenter)="onMouseEnter(key)" (mouseleave)="onMouseLeave()">
+          <div *ngFor="let item of menu[key]"
+               class="submenu-item"
+               (click)="navigate(item.path)">
+            <mat-icon class="me-2">{{ item.icon }}</mat-icon>
+            {{ item.name }}
+          </div>
+        </div>
+      </ng-template>
+    </div>
+  </div>
+
+  <!-- Right Actions -->
+  <div class="d-flex align-items-center gap-3">
+    <button mat-icon-button class="transparent-icon-button" title="Home" [routerLink]="'/'">
+      <mat-icon class="icon">home</mat-icon>
+    </button>
+    <button mat-icon-button class="transparent-icon-button" (click)="logout()" title="Logout">
+      <mat-icon class="icon">logout</mat-icon>
+    </button>
+  </div>
+</mat-toolbar>
