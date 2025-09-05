@@ -20,10 +20,10 @@ import { MatRadioModule } from '@angular/material/radio';
 import { DashboardComponent } from './dashboard/dashboard.component';
 import { HttpClientModule, provideHttpClient } from '@angular/common/http';
 import { WidgetRendererComponent } from './widget-renderer/widget-renderer.component';
-import { SideNavbarComponent } from '../../../my-shared-lib/src/lib/chart-components/side-navbar/side-navbar.component';
+import { TopNavbarComponent } from './top-navbar/top-navbar.component';
 import { NgxEchartsModule } from 'ngx-echarts';
 import { KeycloakService } from 'keycloak-angular';
-import { Router } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-root',
@@ -38,8 +38,9 @@ import { Router } from '@angular/router';
     MatButtonModule,
     MatInputModule,
     MatRadioModule,
-    SideNavbarComponent,
+    TopNavbarComponent,
     NgxEchartsModule,
+    RouterModule
   ],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
