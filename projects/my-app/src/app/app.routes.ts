@@ -6,7 +6,14 @@ import { LandingPageComponent } from './landing-page/landing-page.component';
 export const routes: Routes = [
   {
     path: '',
-    component:LandingPageComponent
+    redirectTo: 'landing-page',
+    pathMatch: 'full',
+  },
+  {
+    path: 'landing-page',
+    component: LandingPageComponent,
+    canActivate: [AuthGuard],
+    data: { configFile: 'landing-page.json' },
   },
   {
     path: 'project-list',
