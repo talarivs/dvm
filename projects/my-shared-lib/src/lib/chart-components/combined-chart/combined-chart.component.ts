@@ -361,6 +361,7 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
         // Save selection
         this.selectedBubbleIndex = seriesIndex;
         this.selectedDataIndex = dataIndex;
+        
         // Filtering logic
         this.globalFilterService.updateFilterSelection(
           'customer_spec',

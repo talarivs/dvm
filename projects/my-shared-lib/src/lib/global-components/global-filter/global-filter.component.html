@@ -1,20 +1,20 @@
 <!-- <span class="head">Product Health Index</span> -->
 
 <div class="box" [ngClass]="config.layout">
-  
   <div>
     <mat-form-field>
       <mat-label>Segment</mat-label>
       <mat-select [(ngModel)]="selectedMarket" multiple>
-        <mat-option (click)="toggleAllMarketSelection()" [value]="'All'"
-          >All</mat-option
-        >
+        <mat-option (click)="toggleAllSelection('Market')" [value]="'All'">
+          All
+        </mat-option>
         <mat-option
           *ngFor="let item of market"
           [value]="item"
-          (click)="tosslePerOneMarket()"
-          >{{ item }}</mat-option
+          (click)="togglePerOneSelection('Market')"
         >
+          {{ item }}
+        </mat-option>
       </mat-select>
     </mat-form-field>
   </div>
@@ -31,13 +31,13 @@
             noEntriesFoundLabel="no matching engine found"
           ></ngx-mat-select-search
         ></mat-option>
-        <mat-option (click)="toggleAllEngineSelection()" [value]="'All'"
+        <mat-option (click)="toggleAllSelection('Engine')" [value]="'All'"
           >All</mat-option
         >
         <mat-option
           *ngFor="let item of filteredEngines"
           [value]="item"
-          (click)="tosslePerOneEngine()"
+          (click)="togglePerOneSelection('Engine')"
         >
           {{ item }}
         </mat-option>
@@ -45,18 +45,17 @@
     </mat-form-field>
   </div>
 
-  
   <div>
     <mat-form-field>
       <mat-label>Year</mat-label>
       <mat-select [(ngModel)]="selectedYear" multiple>
-        <mat-option (click)="toggleAllYearSelection()" [value]="'All'"
+        <mat-option (click)="toggleAllSelection('Year')" [value]="'All'"
           >All</mat-option
         >
         <mat-option
           *ngFor="let item of year"
           [value]="item"
-          (click)="tosslePerOneYear()"
+          (click)="togglePerOneSelection('Year')"
         >
           {{ item }}
         </mat-option>
@@ -67,7 +66,7 @@
   <div
     (click)="resetSelection()"
     class="info-icon"
-    style="display: flex; align-items: center;cursor: pointer;"
+    style="display: flex; align-items: center; cursor: pointer"
   >
     <mat-icon>filter_alt</mat-icon><span>Reset Filter</span>
   </div>
