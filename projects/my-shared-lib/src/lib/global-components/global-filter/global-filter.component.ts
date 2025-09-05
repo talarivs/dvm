@@ -23,8 +23,10 @@ import { SortUtilService } from '../../utils/sort-util.service';
 export class GlobalFilterComponent {
   selectedMarket = ['All'];
   selectedEngine = ['All'];
+  selectedYear = ['All'];
   market = [];
   engine: any = [];
+  year:any=[];
   filteredEngines = [];
   @Input() config!: any;
   constructor(
@@ -37,13 +39,18 @@ export class GlobalFilterComponent {
     if (savedFilters) {
       this.selectedMarket = savedFilters.filter.cleaned_vertical?.length ? savedFilters.filter.cleaned_vertical : ['All'];
       this.selectedEngine = savedFilters.filter.final_em?.length ? savedFilters.filter.final_em : ['All'];
+      this.selectedYear = savedFilters.filter.new_year?.length ? savedFilters.filter.new_year : ['All'];
     } else {
       this.selectedMarket = ['All'];
       this.selectedEngine = ['All'];
+      this.selectedYear = ['All'];
     }
     this.service.getMarketSeg().subscribe((data: any) => {
       this.market = data.responseData[0].segments;
       this.getEngine();
+    });
+     this.service.getYear().subscribe((data: any) => {
+      this.year = data.responseData[0].segments;
     });
   }
 
@@ -125,6 +132,43 @@ export class GlobalFilterComponent {
 
   }
 
+
+
+    // Toggle all engine selection
+  toggleAllYearSelection() {
+    if (
+      this.selectedYear.includes('All') ||
+      this.selectedYear.length == 0
+    ) {
+      this.selectedYear = ['All'];
+    } else {
+      this.selectedYear = [];
+    }
+    this.emitFilters()
+  }
+
+  // Handle individual engine selection toggle
+  tosslePerOneYear() {
+    if (this.selectedYear.includes('All')) {
+      this.selectedYear = this.selectedYear.filter(
+        (year) => year !== 'All'
+      );
+    }
+    if (
+      this.selectedYear.length === this.engine.length ||
+      this.selectedYear.length == 0
+    ) {
+      this.selectedYear = ['All']; // Add "All" if all are selected
+    }
+    this.emitFilters()
+
+  }
+
+
+
+
+  
+
   filterEngineSelection(text: string) {
     if (this.selectedEngine.includes('All')) {
       this.selectedEngine = ['All'];
@@ -136,11 +180,12 @@ export class GlobalFilterComponent {
   resetSelection() {
     this.selectedEngine = ['All'];
     this.selectedMarket = ['All'];
+    this.selectedYear = ['All'];
     this.getEngine();
     this.service.setFilters({ filter: [], widget: "" });
   }
 
   emitFilters() {
-    this.service.setFilters({ filter: { cleaned_vertical: this.selectedMarket, final_em: this.selectedEngine } });
+    this.service.setFilters({ filter: { cleaned_vertical: this.selectedMarket,final_em: this.selectedEngine,new_year: this.selectedYear } });
   }
 }

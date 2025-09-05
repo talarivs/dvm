@@ -66,6 +66,30 @@ export class GlobalService {
     };
     return this.http.post(`${this.apiUrl}/api/v1/phm`, payload);
   }
+    getYear() {
+    const payload = {
+      functionName: 'DropdownMarketSegmentRead',
+      version: '1.0',
+      requestData: {
+        filter: {
+          attributeNames: ['market_segment'],
+          filterName: '',
+          orderBy: {},
+          where: [
+            {
+              attributeValue: [],
+              scope: '',
+              attributeName: 'product_category',
+              operator: 'IN',
+            },
+          ],
+          join: {},
+          entity: 'product_header',
+        },
+      },
+    };
+    return this.http.post(`${this.apiUrl}/api/v1/phm`, payload);
+  }
   updateFilterSelection(
     newFilters: { [key: string]: string[] } = {},
     widgetId?: string
