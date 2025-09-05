@@ -541,7 +541,7 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
           type: 'bar',
           barWidth: 40,
           barGap: 0,
-          data: [[3, data.post_discount_with_dbu_margin_current_esp_pi_to_aft]],
+          data: [[3, data.current_spec_price_with_dbu_upfits]],
           itemStyle: { color: '#BFC59B' },
           label: {
             show: true, position: 'top',
@@ -557,7 +557,7 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
           type: 'bar',
           barWidth: 40,
           barGap: 0,
-          data: [[3, data.proposed_spec_price]],
+          data: [[3, data.proposed_spec_price_with_dbu_upfits]],
           itemStyle: { color: '#595F37' },
           label: {
             show: true, position: 'top',
