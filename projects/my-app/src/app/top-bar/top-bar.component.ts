@@ -6,10 +6,12 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 import { OverlayModule } from '@angular/cdk/overlay';
 import { KeycloakService } from 'keycloak-angular';
 
+// Allow optional children for nested submenus
 interface MenuItem {
   name: string;
   icon: string;
   path: string;
+  children?: MenuItem[]; // <-- added
 }
 
 interface Menu {
@@ -25,7 +27,10 @@ interface Menu {
 })
 export class TopBarComponent {
   hoveredMenu: string | null = null;
+  hoveredSubMenu: string | null = null; // For nested hover
   username: string | undefined;
+  private menuTimeout: any;
+  private isMenuAreaActive: boolean = false; // New flag to track if mouse is within the menu area
 
   menu: Menu = {
     'Product Health': [
@@ -41,8 +46,15 @@ export class TopBarComponent {
     ],
     'Current Projects': [
       { name: 'Project List', icon: 'folder_open', path: '/current-projects/project-list' },
-      { name: 'Spend Analysis', icon: 'request_quote', path: '/current-projects/' },
-      { name: 'AOP Management', icon: 'sync', path: '/current-projects/aopmgmnt' },
+       { name: 'AOP Management', icon: 'sync', path: '/current-projects/aopmgmnt' },
+      {
+        name: 'Spend Analysis', icon: 'request_quote', path: '',
+        children: [
+          { name: 'Spend Analysis Summary', icon: 'dashboard', path: '/spend-analysis' },
+          { name: 'Spend Analysis Projects', icon: 'dashboard', path: '/spend-analysis-view' },
+        ]
+      },
+     
     ],
     'Product Improvement': [
       { name: 'Impact Simulation', icon: 'stacked_line_chart', path: '/' },
@@ -69,28 +81,64 @@ export class TopBarComponent {
   }
 
   navigate(path: string) {
+    if (this.menuTimeout) {
+      clearTimeout(this.menuTimeout);
+    }
     this.hoveredMenu = null;
+    this.hoveredSubMenu = null;
     this.router.navigate([path]);
     this.cdr.detectChanges();
   }
 
   navigateSection(key: string) {
+    if (this.menuTimeout) {
+      clearTimeout(this.menuTimeout);
+    }
     const first = this.menu[key]?.[0];
     if (first?.path) {
       this.hoveredMenu = null;
+      this.hoveredSubMenu = null;
       this.router.navigate([first.path]);
       this.cdr.detectChanges();
     }
   }
 
   onMouseEnter(key: string) {
+    if (this.menuTimeout) {
+      clearTimeout(this.menuTimeout);
+    }
     this.hoveredMenu = key;
+    this.isMenuAreaActive = true; // Mouse entered main menu item
     this.cdr.detectChanges();
   }
 
   onMouseLeave() {
-    this.hoveredMenu = null;
-    this.cdr.detectChanges();
+    this.isMenuAreaActive = false; // Mouse left main menu item
+    this.menuTimeout = setTimeout(() => {
+      if (!this.isMenuAreaActive) { // Only close if mouse is not in any part of the menu area
+        this.hoveredMenu = null;
+        this.hoveredSubMenu = null;
+        this.cdr.detectChanges();
+      }
+    }, 200);
+  }
+
+  onSubmenuContainerMouseEnter() {
+    if (this.menuTimeout) {
+      clearTimeout(this.menuTimeout);
+    }
+    this.isMenuAreaActive = true; // Mouse entered submenu container
+  }
+
+  onSubmenuContainerMouseLeave() {
+    this.isMenuAreaActive = false; // Mouse left submenu container
+    this.menuTimeout = setTimeout(() => {
+      if (!this.isMenuAreaActive) { // Only close if mouse is not in any part of the menu area
+        this.hoveredMenu = null;
+        this.hoveredSubMenu = null;
+        this.cdr.detectChanges();
+      }
+    }, 200);
   }
 
   async logout(): Promise<void> {

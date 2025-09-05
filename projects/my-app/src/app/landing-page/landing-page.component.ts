@@ -37,7 +37,7 @@ export class LandingPageComponent {
       {
         name: 'Spend Analysis',
         icon: 'request_quote',
-        path: '/current-projects/',
+        path: '/spend-analysis',
       },
       {
         name: 'AOP Management',
