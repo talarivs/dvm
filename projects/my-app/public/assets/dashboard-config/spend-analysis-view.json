@@ -18,10 +18,10 @@
                     "functionName":"phe-spend-service",
                     "xAxis": [
                         "0 spend",
-                        "Betw. 0 and 50k",
-                        "Betw. 50 and 100k",
-                        "Betw. 100 and 500k",
-                        "Betw. 500k and 1M",
+                        "Betw. 0 and 50K",
+                        "Betw. 50K and 100K",
+                        "Betw. 100K and 500K",
+                        "Betw. 500K and 1M",
                         "More than 1M"
                     ],
                     "yAxis": "",

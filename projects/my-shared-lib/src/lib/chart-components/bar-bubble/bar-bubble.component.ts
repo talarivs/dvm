@@ -296,17 +296,18 @@ export class BarBubbleComponent {
   }
 
   private normalizeCostInterval(label: string): string {
+    
     switch (label) {
       case '0 spend':
         return '0';
-      case 'Betw. 0 and 50k':
-        return '0-50k';
-      case 'Betw. 50 and 100k':
-        return '50k-100k';
-      case 'Betw. 100 and 500k':
-        return '100k-500k';
-      case 'Betw. 500k and 1M':
-        return '500k-1M';
+      case 'Betw. 0 and 50K':
+        return '0-50K';
+      case 'Betw. 50K and 100K':
+        return '50K-100K';
+      case 'Betw. 100K and 500K':
+        return '100K-500K';
+      case 'Betw. 500K and 1M':
+        return '500K-1M';
       case 'More than 1M':
         return '>1M';
       default:
