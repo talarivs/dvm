@@ -11,7 +11,7 @@ export const routes: Routes = [
   },
   {
     path: 'landing-page',
-    component: LandingPageComponent,
+    component: DashboardComponent,
     canActivate: [AuthGuard],
     data: { configFile: 'landing-page.json' },
   },

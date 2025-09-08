@@ -1,8 +1,5 @@
 {
-  "dashboard-name": "Landing Page",
-  "filters": {
-    "layout": "columns"
-  },
+
   "pageContent": [
     {
       "id": "landing",
