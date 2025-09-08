@@ -8,7 +8,7 @@
     </div>
 
     <!-- Center Menu -->
-    <div class="d-flex align-items-center gap-4">
+    <div *ngIf="!isLandingPage" class="d-flex align-items-center gap-4">
         <div *ngFor="let key of menuKeys" class="nav-item-wrapper" (mouseenter)="onMouseEnter(key)"
             (mouseleave)="onMouseLeave()" cdkOverlayOrigin #trigger="cdkOverlayOrigin">
 
