@@ -21,6 +21,7 @@ import { EditableTableComponent } from '../chart-components/editable-table/edita
 import { BarBubbleComponent } from '../chart-components/bar-bubble/bar-bubble.component';
 import { LandingPageComponent } from '../../../../my-app/src/app/landing-page/landing-page.component';
 import { DynamicTableComponent } from '../chart-components/dynamic-table/dynamic-table.component';
+import { SideNavbarComponent } from '../chart-components/side-navbar/side-navbar.component';
 
 
 @Injectable({
@@ -105,6 +106,10 @@ export class ChartRendererService {
             case 'dynamic-table':
                 component = DynamicTableComponent;
                 break;
+                break;    
+            case 'sidebar':
+                component = SideNavbarComponent;
+                break;        
             default:
                 console.error(`Unknown chart type: ${type}`);
                 return;

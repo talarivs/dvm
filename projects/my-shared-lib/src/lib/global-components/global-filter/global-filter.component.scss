@@ -9,3 +9,26 @@
   flex-direction: column;
   align-items: flex-start;
 }
+
+/* Selected value inside mat-select */
+::ng-deep .mat-select-value-text,
+::ng-deep .mat-mdc-select-value-text {
+  color: black !important;
+  font-weight: 600 !important;
+}
+
+/* Placeholder text ("Select..." etc.) */
+::ng-deep .mat-select-placeholder {
+  color: black !important;
+  font-weight: 600 !important;
+}
+
+/* Dropdown options */
+::ng-deep .mat-option-text,
+::ng-deep .mdc-list-item__primary-text {
+  color: black !important;
+  font-weight: 500;
+}
+
+
+

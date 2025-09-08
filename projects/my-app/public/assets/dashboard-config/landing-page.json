@@ -1,16 +1,11 @@
 {
-  "dashboard-name": "Landing Page",
-  "filters": {
-    "layout": "columns"
-  },
   "pageContent": [
     {
       "id": "landing",
       "columns": [
         {
-          "widgetId": "landingWidget",
+          "widgetId": "Widget1",
           "type": "landing"
-          
         }
       ]
     }
