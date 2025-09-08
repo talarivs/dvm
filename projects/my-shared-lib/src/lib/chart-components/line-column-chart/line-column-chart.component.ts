@@ -80,7 +80,6 @@ export class LineColumnChartComponent implements OnDestroy {
   }
 
   private renderChart(fullData: any): void {
-    if (!fullData) return;
     const option = {
       tooltip: { trigger: 'axis' },
       legend: {
@@ -106,7 +105,9 @@ export class LineColumnChartComponent implements OnDestroy {
         axisLabel: {
           show: index === 0
         },
-        inverse: index === 1,
+        // inverse: index === 1,
+        min: index == 1 ? -Math.max(...fullData.values[s.dataKey]) * 5 : null,
+        max: index == 1 ? Math.max(...fullData.values[s.dataKey]) : null
       })),
       dataZoom: this.data.enableScroll
         ? [

@@ -100,7 +100,7 @@ export class GlobalService {
       filter: where,
       widgetId
     };
-
+    console.log(payload)
     this.filterSubject.next(payload);
   }
 

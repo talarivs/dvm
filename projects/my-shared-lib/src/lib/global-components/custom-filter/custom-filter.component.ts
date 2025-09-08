@@ -5,6 +5,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatSelectModule } from '@angular/material/select';
 import { ConfigService } from '../../shared-services/config.service';
+import { GlobalService } from '../../shared-services/global.service';
 
 @Component({
   selector: 'app-custom-filter',
@@ -18,15 +19,17 @@ export class CustomFilterComponent {
 
   selectedValues: any = {};
 
-  constructor(private configService: ConfigService) { }
+  constructor(private configService: ConfigService, private filterState: GlobalService,
+  ) { }
   ngOnInit(): void {
     if (this.filters?.content) {
       this.filters.content.forEach((filter: any) => {
         if (filter.apiUrl) {
-          this.configService.getApi(filter.apiUrl,{},filter.functionName,[filter.key])
+          this.configService.getApi(filter.apiUrl, {}, filter.functionName, [filter.key])
             .subscribe({
               next: (res: any) => {
-                filter.optionsList = res?.[filter.respKey] || [];
+                filter.optionsList =filter.respKey? res.responseData[0][filter.respKey] : res;
+                console.log(res.responseData[0].sources)
                 this.setDefaultSelection(filter);
                 this.emitSelections();
               },
@@ -53,37 +56,38 @@ export class CustomFilterComponent {
       this.selectedValues[filter.key] = ['All'];
     } else {
       const first = filter.optionsList?.[0];
-      this.selectedValues[filter.key] =
-        typeof first === 'object' ? first.viewValue : first;
+      this.selectedValues[filter.key] = first;
     }
   }
 
 
   toggleAllSelection(filter: any) {
-    if (
-      this.selectedValues[filter.key]?.includes('All') ||
-      this.selectedValues[filter.key]?.length === 0
-    ) {
-      this.selectedValues[filter.key] = ['All'];
-    } else {
-      this.selectedValues[filter.key] = [];
+    if (filter.isMultiSelect) {
+      if (
+        this.selectedValues[filter.key]?.includes('All') ||
+        this.selectedValues[filter.key]?.length === 0
+      ) {
+        this.selectedValues[filter.key] = ['All'];
+      } else {
+        this.selectedValues[filter.key] = [];
+      }
     }
-
     this.emitSelections();
   }
 
   toggleSingleSelection(filter: any) {
-    if (this.selectedValues[filter.key]?.includes('All')) {
-      this.selectedValues[filter.key] = this.selectedValues[filter.key].filter(
-        (val: string) => val !== 'All'
-      );
-    }
-
-    if (
-      this.selectedValues[filter.key]?.length === filter.optionsList.length ||
-      this.selectedValues[filter.key]?.length === 0
-    ) {
-      this.selectedValues[filter.key] = ['All'];
+    if (filter.isMultiSelect) {
+      if (this.selectedValues[filter.key]?.includes('All')) {
+        this.selectedValues[filter.key] = this.selectedValues[filter.key].filter(
+          (val: string) => val !== 'All'
+        );
+      }
+      if (
+        this.selectedValues[filter.key]?.length === filter.optionsList.length ||
+        this.selectedValues[filter.key]?.length === 0
+      ) {
+        this.selectedValues[filter.key] = ['All'];
+      }
     }
 
     this.emitSelections();
@@ -91,6 +95,20 @@ export class CustomFilterComponent {
 
 
   emitSelections() {
-  this.filtersChanged.emit(this.selectedValues);
+    const formattedSelections: any = {};
+    Object.keys(this.selectedValues).forEach((key) => {
+      const value = this.selectedValues[key];
+
+      // If it's an object and has viewValue → flatten without it
+      if (value && typeof value === 'object' && !Array.isArray(value) && 'viewValue' in value) {
+        const { viewValue, ...rest } = value;
+        Object.assign(formattedSelections, rest);
+      } else {
+        formattedSelections[key] = value;
+      }
+    });
+    this.filterState.updateFilterSelection(
+      formattedSelections
+    );
   }
 }
