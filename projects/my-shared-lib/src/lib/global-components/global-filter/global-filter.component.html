@@ -5,7 +5,7 @@
     <mat-form-field>
       <mat-label style="color: black; font-weight: 600; font-size: 1.1rem">Segment</mat-label>
       <mat-select [(ngModel)]="selectedMarket" multiple>
-        <mat-option class="all-option" (click)="toggleAllMarketSelection()" [value]="'All'"
+        <mat-option (click)="toggleAllMarketSelection()" [value]="'All'"
           >All</mat-option
         >
         <mat-option
