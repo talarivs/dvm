@@ -173,7 +173,7 @@ export class ConfigService {
       }));
 
     return {
-      // attributeNames: attributeNames,
+      attributeNames: attributeNames,
       where,
       join: {},
       orderBy: {}

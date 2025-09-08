@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, Input, Output, SimpleChanges } from '@angular/core';
+import { Component, EventEmitter, HostListener, Input, Output, SimpleChanges, ViewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -10,10 +10,11 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatTableModule } from '@angular/material/table';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { SelectionModel } from '@angular/cdk/collections';
-import { MatDialog } from '@angular/material/dialog';
 import { Subject, takeUntil } from 'rxjs';
 import { ConfigService } from '../../shared-services/config.service';
 import { GlobalService } from '../../shared-services/global.service';
+import { ColumnMode, NgxDatatableModule } from '@swimlane/ngx-datatable';
+import { MatTooltipModule } from '@angular/material/tooltip';
 
 @Component({
   selector: 'lib-dynamic-table',
@@ -26,7 +27,10 @@ import { GlobalService } from '../../shared-services/global.service';
     MatIconModule,
     MatCheckboxModule,
     MatDatepickerModule,
-    MatProgressSpinnerModule],
+    MatProgressSpinnerModule,
+    NgxDatatableModule,
+    MatTooltipModule
+  ],
   templateUrl: './dynamic-table.component.html',
   styleUrl: './dynamic-table.component.scss'
 })
@@ -38,37 +42,45 @@ export class DynamicTableComponent {
 
   @Output() rowsSelected = new EventEmitter<any[]>();
   @Output() rowsChange = new EventEmitter<any[]>();
+  columnMode: ColumnMode = ColumnMode.force;
 
   selection = new SelectionModel<any>(true, []); // multiple selection
 
   private destroy$ = new Subject<void>();
   public hasError = false;
   public errorMessage = '';
+  filters: any;
+  totalBudget = 0;
+  isLoading = true;
+
   constructor(
     private configService: ConfigService,
     private filterState: GlobalService,
   ) {
+
   }
   ngAfterViewInit() {
-    console.log(this.data)
-
     this.filterState.filters$
       .pipe(takeUntil(this.destroy$))
       .subscribe((filters) => {
-        setTimeout(() => this.loadAndRenderChart(filters.filter), 0);
+        this.filters = { ...filters.filter };
+        this.loadAndRenderChart(filters.filter);
       });
   }
 
 
   private loadAndRenderChart(filters?: any): void {
-    this.configService.getApi(this.data.apiUrl, filters, this.data.functionName)
+    console.log(filters)
+    this.isLoading = true;
+    this.configService.getApi(this.data.apiUrl, filters, this.data.functionName,this.data.attributeNames)
       .subscribe({
         next: (res) => {
-          this.rows = res;
+          console.log(res.responseData[0][this.data.respKey])
+          this.rows = this.data.respKey? res.responseData[0][this.data.respKey] : res;
           const isEmpty =
             !this.rows ||
             !this.rows?.length;
-
+          this.isLoading = false;
           if (isEmpty) {
             this.hasError = true;
             this.errorMessage = 'No data found for the selected filters.';
@@ -78,31 +90,24 @@ export class DynamicTableComponent {
         },
         error: () => {
           this.hasError = true;
+          this.isLoading = false;
           this.errorMessage = 'No Data available for the table.';
         },
       });
   }
 
-
-  ngOnChanges(changes: SimpleChanges) {
-    // clear when edit mode changes
-    if (changes['isEditMode'] && !changes['isEditMode'].firstChange) {
-      this.selection.clear();
-      this.rowsSelected.emit([]);
-    }
-
-    // clear when loading becomes true
-    if (changes['loading'] && changes['loading'].currentValue === true) {
-      this.selection.clear();
-      this.rowsSelected.emit([]);
-    }
-  }
   enterEdit() {
     this.isEditMode = true;
+    this.selection.clear();
+    this.totalBudget = 0;
+
   }
 
   exitEdit() {
     this.isEditMode = false;
+    this.selection.clear();
+    this.totalBudget = 0;
+    this.loadAndRenderChart(this.filters);
   }
 
   get displayedColumns(): string[] {
@@ -154,7 +159,9 @@ export class DynamicTableComponent {
 
   toggleRow(row: any) {
     this.selection.toggle(row);
-    this.rowsSelected.emit(this.selection.selected);
+    this.totalBudget = this.selection.selected
+      .map((row: any) => Number(row.investment_estimate) || 0)
+      .reduce((sum: any, value: any) => sum + value, 0);
   }
 
   isSelected(row: any): boolean {
@@ -184,9 +191,49 @@ export class DynamicTableComponent {
   }
 
   onDateChange(rowIndex: number, prop: string, date: Date | null) {
-    this.rows[rowIndex][prop] = date; // ✅ keep as Date object
+    this.rows[rowIndex][prop] = date; // keep as Date object
   }
 
+  save() {
+    console.log(this.rows)
+    // if (this.selectedOption.viewValue == 'VPCR') {
+    //   const invalidRows = this.rows.filter(
+    //     (row: any) =>
+    //       (!row.is_deleted && (!row['vpcr_type'] || !row['vpcr_number']))
+    //   );
+    //   if (invalidRows.length > 0) {
+    //     this.snackBar.open(
+    //       'Please fill in Project Type and Project Number before saving.',
+    //       'Close',
+    //       { duration: 5000, horizontalPosition: 'right', verticalPosition: 'top', panelClass: ['snackbar-error'] }
+    //     );
+    //     return;
+    //   }
+    // }
+
+    // this.service.saveApi(this.rows, this.selectedOption.viewValue).subscribe({
+    //   next: () => {
+    //     this.snackBar.open('Records updated successfully!', 'Close', {
+    //       duration: 5000,
+    //       horizontalPosition: 'right',
+    //       verticalPosition: 'top',
+    //       panelClass: ['snackbar-success'],
+    //     });
+    //     this.getRows();
+    //   },
+    //   error: () => {
+    //     this.snackBar.open('Failed to save.', 'Close', {
+    //       duration: 5000,
+    //       horizontalPosition: 'right',
+    //       verticalPosition: 'top',
+    //       panelClass: ['snackbar-error'],
+    //     });
+    //   },
+    // });
+  }
+  refresh() {
+    this.loadAndRenderChart(this.filters)
+  }
   getFormattedDate(value: any): string {
     if (!(value instanceof Date)) return '';
     const d = value.getDate();
@@ -194,4 +241,9 @@ export class DynamicTableComponent {
     const y = value.getFullYear();
     return `${d}.${m}.${y}`;
   }
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
+  }
+
 }

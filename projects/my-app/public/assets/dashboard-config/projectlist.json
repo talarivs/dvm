@@ -16,5 +16,88 @@
             }
         ]
     },
-    "pageContent": []
+       "pageContent": [
+        {
+            "id": "row1",
+            "columns": [
+                {
+                    "widgetId": "widget1",
+                    "type": "dynamic-table",
+                    "class": " col-12 col-md-12 col-sm-12 col-lg-12",
+                    "apiUrl": "https://cphm.dev.simadvisory.com/api/v1/phm",
+                    "respKey":"projectList",
+                    "functionName": "ProjectListReadService",
+                    "attributeNames": [
+                        "vpcr_number",
+                        "title",
+                        "vpcr_type",
+                        "final_em",
+                        "cleaned_vertical",
+                        "final_phi_parameter",
+                        "total_cost",
+                        "year_1_volumes",
+                        "revised_implementation_date"
+                    ],
+                    "headers": [
+                        {
+                            "name": "Project Number",
+                            "prop": "vpcr_number",
+                            "editable": true
+                        },
+                        {
+                            "name": "Project Title",
+                            "prop": "title",
+                            "editable": true
+                        },
+                        {
+                            "name": "Type",
+                            "prop": "vpcr_type",
+                            "editable": true
+                        },
+                        {
+                            "name": "Model",
+                            "prop": "final_em",
+                            "editable": true
+                        },
+                        {
+                            "name": "Segment",
+                            "prop": "cleaned_vertical",
+                            "editable": true,
+                            "type": "dropdown",
+                            "list": [
+                                "DEFENSE",
+                                "OIL & GAS",
+                                "MINING",
+                                "RAIL",
+                                "MARINE"
+                            ]
+                        },
+                        {
+                            "name": "PHI parameter impacted",
+                            "prop": "final_phi_parameter",
+                            "editable": true
+                        },
+                        {
+                            "name": "Total Cost ($)",
+                            "prop": "total_cost",
+                            "editable": true,
+                            "type": "text"
+                        },
+                        {
+                            "name": "Annual Volumes",
+                            "prop": "year_1_volumes",
+                            "editable": true
+                        },
+                        {
+                            "name": "Revised Implementation Date(MM/DD/YYYY)",
+                            "prop": "revised_implementation_date",
+                            "editable": true,
+                            "type": "date"
+                        }
+                    ],
+                    "editMode": false
+                }
+            ]
+        }
+    ]
 }

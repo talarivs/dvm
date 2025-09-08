@@ -29,9 +29,7 @@ export class CustomFilterComponent {
             .subscribe({
               next: (res: any) => {
                 filter.optionsList =filter.respKey? res.responseData[0][filter.respKey] : res;
-                console.log(res.responseData[0].sources)
                 this.setDefaultSelection(filter);
-                this.emitSelections();
               },
               error: (err: any) => {
                 console.error(`Error fetching ${filter.key} options:`, err);
@@ -47,7 +45,6 @@ export class CustomFilterComponent {
           this.setDefaultSelection(filter);
         }
       });
-      this.emitSelections();
     }
   }
 
@@ -58,6 +55,7 @@ export class CustomFilterComponent {
       const first = filter.optionsList?.[0];
       this.selectedValues[filter.key] = first;
     }
+    this.emitSelections();
   }
 
 
@@ -94,21 +92,24 @@ export class CustomFilterComponent {
   }
 
 
-  emitSelections() {
-    const formattedSelections: any = {};
-    Object.keys(this.selectedValues).forEach((key) => {
-      const value = this.selectedValues[key];
+ emitSelections() {
+  const formattedSelections: any = {};
+  Object.keys(this.selectedValues).forEach((key) => {
+    let value = this.selectedValues[key];
 
-      // If it's an object and has viewValue → flatten without it
-      if (value && typeof value === 'object' && !Array.isArray(value) && 'viewValue' in value) {
-        const { viewValue, ...rest } = value;
-        Object.assign(formattedSelections, rest);
+    // If it's an object with viewValue → flatten without it
+    if (value && typeof value === 'object' && !Array.isArray(value) && 'viewValue' in value) {
+      const { viewValue, ...rest } = value;
+      Object.assign(formattedSelections, rest);
+    } else {
+      //  Normalize single select into an array
+      if (value !== null && value !== undefined) {
+        formattedSelections[key] = Array.isArray(value) ? value : [value];
       } else {
-        formattedSelections[key] = value;
+        formattedSelections[key] = [];
       }
-    });
-    this.filterState.updateFilterSelection(
-      formattedSelections
-    );
-  }
+    }
+  });
+  this.filterState.updateFilterSelection(formattedSelections);
+}
 }

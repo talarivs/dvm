@@ -1,151 +1,138 @@
-
-<div class="tabs-wrapper">
-  <div class="custom-tab-container">
-    <div
-      class="custom-tab"
-      [class.active]="!isEditMode"
-      (click)="exitEdit()"
-    >
-      View
+<div class="table-body-wrapper" style="position: relative;">
+    <!-- Tabs -->
+  <div class="tabs-wrapper">
+    <div class="custom-tab-container">
+      <div class="custom-tab" [class.active]="!isEditMode" (click)="exitEdit()">
+        View
+      </div>
+      <div class="custom-tab" [class.active]="isEditMode" (click)="enterEdit()">
+        Edit
+      </div>
+      <div class="flex-spacer"></div>
     </div>
-    <div
-      class="custom-tab"
-      [class.active]="isEditMode"
-      (click)="enterEdit()"
-    >
-      Edit
-    </div>
-    <div class="flex-spacer"></div>
   </div>
-</div>
 
-<div class="table-actions" *ngIf="isEditMode">
-  <button
-    mat-raised-button
-    color="primary"
-    matTooltip="Add a new row"
-    class="add-row-btn"
-    (click)="addRow()"
+  <!-- Toolbar -->
+  <div class="table-toolbar">
+    <span class="toolbar-title"></span>
+    <span class="spacer"></span>
+    <div class="budget-item">
+      <label>Total Budget for selected projects</label>
+      <div class="budget-box">{{ totalBudget || 0 }}</div>
+    </div>
+    <div class="budget-item">
+      <label>Available Budget</label> <input class="budget-box" />
+    </div>
+    <div  *ngIf="isEditMode" class="tool-box">
+      <mat-icon class="toolbar-item"  matTooltip="Add Row" (click)="addRow()" style="cursor: pointer">
+        add
+      </mat-icon>
+      <mat-icon class="toolbar-item" matTooltip="Save" (click)="save()" style="cursor: pointer">
+        save
+      </mat-icon>
+       <mat-icon class="toolbar-item" matTooltip="Refresh" (click)="refresh()" style="cursor: pointer">
+        refresh
+      </mat-icon>
+    </div>
+  </div>
+  <ngx-datatable
+    class="material"
+    [rows]="rows"
+    [columnMode]="columnMode"
+    [headerHeight]="30"
+    [footerHeight]="20"
+    [rowHeight]="'auto'"
+    [scrollbarH]="true"
   >
-    <span class="btn-content">
-      <mat-icon>add</mat-icon>
-      <span>Add Row</span>
-    </span>
-  </button>
-</div>
-
-<div class="table-container">
-  <div class="loader-container" *ngIf="loading">
-    <mat-spinner diameter="40"></mat-spinner>
-  </div>
-   <div class="no-records"  *ngIf="!loading && (!rows || rows.length === 0)">
-    No records found
-  </div>
-  <table mat-table *ngIf="!loading && rows && rows.length > 0" [dataSource]="rows" class="mat-elevation-z8">
-    <!-- S.No + Checkbox Column -->
-    <ng-container matColumnDef="sno">
-      <th mat-header-cell *matHeaderCellDef>S.No</th>
-
-      <td mat-cell *matCellDef="let row; let i = index">
-        <div style="display: flex; align-items: center">
-          <!-- Row Checkbox -->
+    <!-- Dynamic Columns -->
+    <ngx-datatable-column name="S.No" [width]="100" [sortable]="false">
+      <ng-template ngx-datatable-cell-template let-rowIndex="rowIndex">
+        <div
+          style="
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+          "
+        >
           <mat-checkbox
             (click)="$event.stopPropagation()"
-            (change)="toggleRow(row)"
-            [checked]="isSelected(row)"
+            (change)="toggleRow(rows[rowIndex])"
+            [checked]="isSelected(rows[rowIndex])"
           >
           </mat-checkbox>
-          <span class="sno">{{ i + 1 }}</span>
+          <span style="margin-top: 12px; font-weight: 500">{{
+            rowIndex + 1
+          }}</span>
         </div>
-      </td>
-    </ng-container>
+      </ng-template>
+    </ngx-datatable-column>
 
-    <!-- Normal headers -->
-    <ng-container
+    <ngx-datatable-column
       *ngFor="let column of data.headers"
-      [matColumnDef]="column.prop"
-      [ngSwitch]="column.prop"
+      [name]="column.name"
+      [prop]="column.prop"
+      [width]="column.width || 180"
     >
-      <ng-container>
-        <th mat-header-cell *matHeaderCellDef [style.width]="column.width" [ngClass]="{ 'auto-column': column.auto }">
-          {{ column.name }} <span *ngIf='column.isNull === false'>**</span>
-        </th>
-
-        <td mat-cell *matCellDef="let row; let rowIndex = index">
-          <!-- Editable or Read-Only -->
-          <ng-container
-            *ngIf="
-              column.editable && isEditMode && !row.is_deleted;
-              else readOnly
-            "
-          >
-            <!-- Dropdown -->
-            <ng-container *ngIf="column.type === 'dropdown'; else textInput">
-              <select
-                [ngModel]="
-                  rows[rowIndex][column.prop] || column.selected || null
-                "
-                (click)="$event.stopPropagation()"
-                (ngModelChange)="updateCell(rowIndex, column.prop, $event)"
-              >
-                <option *ngFor="let option of column.list" [value]="option">
-                  {{ option }}
-                </option>
-              </select>
-            </ng-container>
-
-            <!-- text/number/date input -->
-            <ng-template #textInput>
-                <input
-                  [type]="column.type ? column.type : 'text'"
-                  [ngModel]="rows[rowIndex][column.prop]"
-                  (ngModelChange)="
-                    onCellValueChange(
-                      rowIndex,
-                      column.prop,
-                      column.type,
-                      $event
-                    )
-                  "
-                  (click)="$event.stopPropagation()"
-                />
-              </ng-template>
-          </ng-container>
-
-          <!-- Read Only -->
-          <ng-template #readOnly>
-            <ng-container *ngIf="column.type === 'date'; else normalReadOnly">
-              {{ row[column.prop] ? (row[column.prop] | date: 'MM/dd/yyyy') : '' }}
-            </ng-container>
-            <ng-template #normalReadOnly>
-              {{ row[column.prop] }}
-            </ng-template>
-          </ng-template>
-        </td>
-      </ng-container>
-    </ng-container>
-
-    <!-- Delete Column (only in edit mode) -->
-    <ng-container matColumnDef="delete">
-      <th mat-header-cell *matHeaderCellDef>Delete</th>
-      <td mat-cell *matCellDef="let row; let i = index">
-        <button
-          (click)="$event.stopPropagation()"
-          mat-icon-button
-          color="warn"
-          (click)="deleteRow(i)"
+      <ng-template ngx-datatable-header-template>
+        <div
+          [ngClass]="{ 'auto-column-header': column.auto }"
+          style="width: 100%; height: 100%; display: flex; align-items: center"
         >
+          {{ column.name }}
+          <span *ngIf="column.isNull === false"> **</span>
+        </div>
+      </ng-template>
+      <ng-template
+        ngx-datatable-cell-template
+        let-row="row"
+        let-rowIndex="rowIndex"
+      >
+        <!-- Editable mode -->
+        <ng-container
+          *ngIf="
+            column.editable && isEditMode && !row.is_deleted;
+            else readOnly
+          "
+        >
+          <!-- Dropdown -->
+          <select
+            *ngIf="column.type === 'dropdown'; else textInput"
+            [(ngModel)]="rows[rowIndex][column.prop]"
+            (ngModelChange)="updateCell(rowIndex, column.prop, $event)"
+          >
+            <option *ngFor="let option of column.list" [value]="option">
+              {{ option }}
+            </option>
+          </select>
+          <ng-template #textInput>
+            <input
+              [type]="column.type || 'text'"
+              [(ngModel)]="rows[rowIndex][column.prop]"
+              (ngModelChange)="
+                onCellValueChange(rowIndex, column.prop, column.type, $event)
+              "
+            />
+          </ng-template>
+        </ng-container>
+        <!-- Read-only -->
+        <ng-template #readOnly>
+          <span [ngClass]="{ 'deleted-cell': row.is_deleted }">{{
+            row[column.prop]
+          }}</span>
+        </ng-template>
+      </ng-template>
+    </ngx-datatable-column>
+
+    <!-- Delete row -->
+    <ngx-datatable-column name="Delete" [width]="80" *ngIf="isEditMode">
+      <ng-template ngx-datatable-cell-template let-rowIndex="rowIndex">
+        <button mat-icon-button color="warn" (click)="deleteRow(rowIndex)">
           <mat-icon>delete</mat-icon>
         </button>
-      </td>
-    </ng-container>
-
-    <!-- Header & rows -->
-    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-    <tr
-      mat-row
-      *matRowDef="let row; columns: displayedColumns"
-      [class.deleted-row]="row.is_deleted"
-    ></tr>
-  </table>
+      </ng-template>
+    </ngx-datatable-column>
+  </ngx-datatable>
+     <div class="spinner-overlay" *ngIf="isLoading">
+    <mat-progress-spinner mode="indeterminate" diameter="40"></mat-progress-spinner>
+  </div>
 </div>

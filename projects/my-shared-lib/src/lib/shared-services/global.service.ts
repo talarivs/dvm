@@ -100,15 +100,10 @@ export class GlobalService {
       filter: where,
       widgetId
     };
-    console.log(payload)
     this.filterSubject.next(payload);
   }
 
-
-
-
   resetFilterSelection(): void {
-    console.log("defaultwhere", this.defaultWhere)
     this.filterSubject.next({
       ...this.defaultWhere,
       widgetId: '',

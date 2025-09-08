@@ -45,74 +45,105 @@
           "functionName": "phe-spend-service",
           "headers": [
             {
-              "name": "Project Title",
-              "prop": "project_title",
-              "editable": false
+              "name": "Issue Name",
+              "prop": "project_issue_name",
+              "editable": true
             },
             {
               "name": "Segment",
               "prop": "segment",
-              "editable": false
+              "editable": true,
+              "type": "dropdown",
+              "list": ["DEFENSE", "OIL & GAS", "MINING", "RAIL", "MARINE"]
             },
             {
               "name": "Platform",
               "prop": "platform",
-              "editable": false
-            },
-            {
-              "name": "Zone",
-              "prop": "zone",
-              "editable": false
-            },
-            {
-              "name": "Project  Type",
-              "prop": "vpcr_type",
-              "editable": false,
-              "isNull": false
-            },
-            {
-              "name": "Project Number",
-              "prop": "vpcr_number",
               "editable": true,
-              "type": "text",
-              "isNull": false
+              "type": "dropdown",
+              "list": [
+                "K50",
+                "K19",
+                "K38",
+                "QSK23",
+                "QSK60",
+                "QSK78",
+                "V903",
+                "QSK50",
+                "855 GAS",
+                "QST30",
+                "QSK95",
+                "QSK38",
+                "QSK19",
+                "K19 GAS"
+              ]
             },
             {
               "name": "New/Carry Over",
               "prop": "new_carry_over",
-              "editable": false
+              "editable": true,
+              "type": "dropdown",
+              "list": ["New", "Carryover"]
+            },
+            {
+              "name": "Global/Region Deployed/Affected OEM",
+              "prop": "global_region_oem",
+              "editable": true
+            },
+            {
+              "name": "Covered Volumes",
+              "prop": "covered_volumes",
+              "editable": true,
+              "type": "number"
+            },
+            {
+              "name": "Status",
+              "prop": "status_m_gate",
+              "editable": true,
+              "type": "dropdown",
+              "list": ["Accrued", "Approved", "Paid", "Processed"]
             },
             {
               "name": "Investment Estimate ($)",
               "prop": "investment_estimate",
-              "editable": false
+              "editable": true,
+              "type": "number"
             },
             {
-              "name": "PHI parameter impacted",
-              "prop": "phi_parameter_impacted",
-              "editable": false
+              "name": "Estimated Completion Date",
+              "prop": "estimated_completion_date",
+              "editable": true,
+              "type": "date"
             },
             {
-              "name": "Project Need",
-              "prop": "project_need",
-              "editable": false
-            },
-            {
-              "name": "Project Score",
-              "prop": "project_score",
-              "editable": false,
-              "type": "number",
-              "auto": true
+              "name": "Criticality",
+              "prop": "criticality",
+              "editable": true,
+              "type": "dropdown",
+              "list": ["Low", "Medium", "High"]
             },
             {
               "name": "PM Approval",
               "prop": "pm_approval",
-              "editable": false
+              "editable": true,
+              "type": "dropdown",
+              "list": ["Yes", "No"],
+              "width": "100px"
             },
             {
               "name": "Remarks",
-              "prop": "approval_remark",
+              "prop": "remarks",
               "editable": true
+            },
+            {
+              "name": "Move To",
+              "prop": "move_to",
+              "editable": true,
+              "type": "dropdown",
+              "list": ["AOP", "Simulation", "Ideation"],
+              "selected": "AOP",
+              "width": "100px",
+              "showOnEdit": true
             }
           ],
           "editMode": true
