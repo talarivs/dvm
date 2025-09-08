@@ -103,7 +103,7 @@ export class LineColumnChartComponent implements OnDestroy {
           show: index === 0
         },
         axisLabel: {
-          // show: index === 0
+          show: index === 0
         },
         // inverse: index === 1,
         min: index == 1 ? -Math.max(...fullData.values[s.dataKey]) * 5 : null,
