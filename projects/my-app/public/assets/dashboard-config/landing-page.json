@@ -4,11 +4,7 @@
       "id": "landing",
       "columns": [
         {
-          "widgetId": "headerWidget",
-          "type": "sidebar"
-        },
-        {
-          "widgetId": "sideNavWidget",
+          "widgetId": "Widget1",
           "type": "landing"
         }
       ]
