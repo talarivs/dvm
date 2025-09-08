@@ -40,7 +40,7 @@ export class TableComponent implements AfterViewInit {
   private originalDataSource: any[] = [];
   activeLegend: string | null = null;
 
-  private pageSize: number = 8;
+  private pageSize: number = 11;
   private pageIndex: number = 0;
 
   @ViewChild('paginatorComp') paginatorComp!: PaginatorComponent;
