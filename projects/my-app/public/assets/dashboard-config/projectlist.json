@@ -12,18 +12,7 @@
                 "isMultiSelect": false,
                 "apiUrl": "https://cphm.dev.simadvisory.com/api/v1/phm",
                 "functionName": "SourceDropdownReadService",
-                "respKey":"responseData[0].sources",
-                "attributeNames": [
-                    "vpcr_number",
-                    "title",
-                    "vpcr_type",
-                    "final_em",
-                    "cleaned_vertical",
-                    "final_phi_parameter",
-                    "total_cost",
-                    "year_1_volumes",
-                    "revised_implementation_date"
-                ]
+                "respKey":"sources"
             }
         ]
     },

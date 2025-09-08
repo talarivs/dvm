@@ -16,7 +16,7 @@
 
       <mat-option
         *ngFor="let option of filter.optionsList"
-        [value]="option?.viewValue || option"
+        [value]="option"
         (click)="toggleSingleSelection(filter)"
       >
         {{ option?.viewValue || option }}
