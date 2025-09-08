@@ -10,7 +10,7 @@ import {MatPaginatorModule, PageEvent} from '@angular/material/paginator';
 export class PaginatorComponent {
   
     length: number = 0;
-    pageSize: number = 8;
+    pageSize: number = 11;
     pageIndex: number = 0;
  @Output() pageChange = new EventEmitter<PageEvent>();
 
