@@ -1,14 +1,16 @@
 :host {
-  display: block;
+  display: flex !important;
   height: 100%;
   width: 100%;
 }
+
 
 .page-container {
   display: flex;
   height: 100%;
   width: 100%;
   background: #fff;
+  
 }
 
 .sidebar {

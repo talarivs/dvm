@@ -1,13 +1,15 @@
 {
-
   "pageContent": [
     {
       "id": "landing",
       "columns": [
         {
-          "widgetId": "landingWidget",
+          "widgetId": "headerWidget",
+          "type": "sidebar"
+        },
+        {
+          "widgetId": "sideNavWidget",
           "type": "landing"
-          
         }
       ]
     }

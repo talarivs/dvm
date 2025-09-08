@@ -20,6 +20,7 @@ import { TableComponent } from '../global-components/table/table.component';
 import { EditableTableComponent } from '../chart-components/editable-table/editable-table.component';
 import { BarBubbleComponent } from '../chart-components/bar-bubble/bar-bubble.component';
 import { LandingPageComponent } from '../../../../my-app/src/app/landing-page/landing-page.component';
+import { SideNavbarComponent } from '../chart-components/side-navbar/side-navbar.component';
 
 
 @Injectable({
@@ -101,6 +102,9 @@ export class ChartRendererService {
             case 'landing':
                 component = LandingPageComponent;
                 break;    
+            case 'sidebar':
+                component = SideNavbarComponent;
+                break;        
             default:
                 console.error(`Unknown chart type: ${type}`);
                 return;
