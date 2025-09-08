@@ -1,0 +1,241 @@
+.tabs-wrapper {
+  display: flex;
+  justify-content: center; 
+  margin-bottom: 1rem;
+}
+
+.custom-tab-container {
+  display: inline-flex;
+  border: 1.5px solid #ccc;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.custom-tab {
+  padding: 2px 40px;
+  font-weight: bold;
+  background: white;
+  color: black;
+  cursor: pointer;
+  user-select: none;
+  border-right: 1px solid #ccc;
+  width: 200px;
+  text-align: center;
+}
+
+.custom-tab:last-child {
+  border-right: none;
+}
+
+.custom-tab.active {
+  background: #2b3846e0;
+  color: #fff;
+}
+
+
+
+
+.table-container {
+  max-height: 65vh;
+  width: 100%;
+  overflow: auto;
+}
+
+
+.table-actions {
+  margin: 10px 0;
+  text-align: right;
+}
+
+.auto-column
+{
+  background-color: #660505 !important;
+}
+
+.add-row-btn {
+  border: 2px solid #000;
+  background-color: #fbeaea;
+  color: #000;
+  font-weight: 500;
+  border-radius: 6px;
+  padding: 4px 12px;
+
+  .btn-content {
+    display: flex;
+    align-items: center;   /* vertical alignment */
+    gap: 6px;              /* spacing between icon & text */
+  }
+
+  mat-icon {
+    font-size: 20px;       /* keep icon smaller */
+  }
+
+  &:hover {
+    background-color: #c4312b;
+  }
+}
+.deleted-row {
+  background-color: #ffe5e5; /* light red background */
+  color: #888;              /* gray text */
+  text-decoration: line-through; /* strike-through all text */
+  opacity: 0.7;             /* make row look faded */
+}
+
+
+
+
+  .loader-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 200px;
+  }
+
+  .no-records {
+    text-align: center;
+    padding: 40px;
+    font-size: 16px;
+    color: #777;
+  }
+
+
+  table {
+  width: 100%;
+  border-collapse: collapse;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+  th,
+  td {
+    border: 1px solid #e0e0e0 !important;
+    text-align: center !important;
+  }
+
+  th {
+    background-color: #a8211a !important;
+    color: white;
+    font-weight: 600;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+  }
+
+  td {
+    background-color: #fafafa;
+    font-weight: 500;
+  }
+
+  tr:hover td {
+    background-color: #f1f1f1;
+  }
+}
+
+.mat-mdc-header-row {
+  // line-height: 10px !important;
+  height: 26px !important;
+}
+
+.mat-mdc-footer-row td{
+  font-weight: 600 !important;
+  text-align: center !important;
+  background-color: #fafafa !important;
+}
+
+.mat-mdc-row {
+  height: 40px !important;
+}
+
+
+.lower-container {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.budget-container {
+  display: flex;
+  justify-content: space-between; /* space between items */
+  align-items: center; /* vertical align */
+  gap: 2rem; /* space between columns if window shrinks */
+}
+
+.budget-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem; /* space between label and value box */
+}
+
+.budget-item label {
+  font-weight: 600;
+  font-size: 14px;
+  color: #333;
+}
+
+.budget-box {
+  border: 1px solid #ccc;
+  padding: 4px 12px;
+  border-radius: 6px;
+  background-color: #f9f9f9;
+  min-width: 60px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.file-upload {
+  display: flex;
+  flex-direction: row;
+  gap: 1rem;
+}
+
+.hidden-input {
+  display: none; // hides native input
+}
+
+.upload-btn {
+  display: inline-flex;
+  align-items: center;
+  border: 2px solid #000;
+  background-color: #fbeaea;
+  color: #000;
+  font-weight: 500;
+  border-radius: 6px;
+  padding: 4px 12px;
+  transition: background 0.3s ease;
+
+  &:hover {
+    background-color: #c4312b;
+    color: #fff;
+  }
+
+  mat-icon {
+    font-size: 20px;
+  }
+}
+
+.file-list {
+  ul {
+    list-style: none;
+    padding: 0;
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      margin: 2px 0;
+
+      mat-icon {
+        font-size: 18px;
+        color: #555;
+      }
+    }
+  }
+}
+
+.btn:disabled {
+  background-color: #b0bec5; /* gray when disabled */
+  color: #eeeeee;
+  cursor: not-allowed;
+}
