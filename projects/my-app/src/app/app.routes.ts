@@ -16,6 +16,12 @@ export const routes: Routes = [
     data: { configFile: 'landing-page.json' },
   },
   {
+    path: 'product-metrics',
+    component: DashboardComponent,
+    canActivate: [AuthGuard],
+    data: { configFile: 'product-metrics.json' },
+  },
+  {
     path: 'project-list',
     component: DashboardComponent,
     canActivate: [AuthGuard],
