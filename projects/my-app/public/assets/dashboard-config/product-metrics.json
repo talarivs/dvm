@@ -1,0 +1,208 @@
+{
+    "dashboard-name": "Product Metrics",
+    "filters": {
+        "layout": "rows"
+    },
+    "pageContent": [
+        {
+            "id": "row1",
+            "columns": [
+                {
+                    "widgetId": "widget11",
+                    "type": "quad-bubble-chart",
+                    "title": "Product Fit Vs Financial Significance",
+                    "class": "col-12 col-md-6 col-sm-12 col-lg-12",
+                    "apiUrl": "https://cphm.qa.simadvisory.com/api/v1/phm",
+                    "series": "data",
+                    "clusterCount": 4,
+                    "symbolSize": 15,
+                    "bubbleColors": [
+                        "#D6B70A",
+                        "#1C6B16",
+                        "#757575",
+                        "#0067C5"
+                    ],
+                    "bubbleBorder": {
+                        "exceeds": "#000000",
+                        "under": "#FF0000"
+                    },
+                    "select": {
+                        "label": {
+                            "show": true,
+                            "color": "#000",
+                            "fontWeight": "bold",
+                            "fontSize": 10
+                        },
+                        "itemStyle": {
+                            "borderWidth": 0,
+                            "borderColor": "transparent"
+                        }
+                    },
+                    "emphasis": {
+                        "itemStyle": {
+                            "borderWidth": 0,
+                            "borderColor": "transparent"
+                        }
+                    },
+                    "legend": {
+                        "data": [
+                            "Caution Zone",
+                            "Growth",
+                            "Harvest",
+                            "Core/Niche"
+                        ],
+                        "bottom": 0,
+                        "left": 0,
+                        "textStyle": {
+                            "fontSize": 10,
+                            "fontWeight": "bolder"
+                        }
+                    },
+                    "xAxis": {
+                        "name": "Product Fit For Market",
+                        "min": -5,
+                        "max": 5,
+                        "nameLocation": "middle",
+                        "nameGap": 25,
+                        "nameTextStyle": {
+                            "color": "#000",
+                            "fontWeight": "bold",
+                            "fontSize": 14
+                        },
+                        "splitLine": {
+                            "show": false
+                        },
+                        "axisLabel": {
+                            "fontWeight": "bold",
+                            "fontSize": 14,
+                            "color": "#333"
+                        }
+                    },
+                    "yAxis": {
+                        "name": "Financial & Strategic Significance",
+                        "min": -5,
+                        "max": 5,
+                        "nameRotate": 90,
+                        "nameLocation": "middle",
+                        "nameGap": 40,
+                        "nameTextStyle": {
+                            "color": "#000",
+                            "fontWeight": "bold",
+                            "fontSize": 14
+                        },
+                        "splitLine": {
+                            "show": false
+                        },
+                        "axisLabel": {
+                            "fontWeight": "bold",
+                            "fontSize": 14,
+                            "color": "#333"
+                        }
+                    },
+                    "quadrantBackgrounds": [
+                        {
+                            "xAxis": 0,
+                            "yAxis": 0,
+                            "x2": 5,
+                            "y2": 5,
+                            "color": "#98D34F"
+                        },
+                        {
+                            "xAxis": -5,
+                            "yAxis": 0,
+                            "x2": 0,
+                            "y2": 5,
+                            "color": "#f5f5cf"
+                        },
+                        {
+                            "xAxis": -5,
+                            "yAxis": -5,
+                            "x2": 0,
+                            "y2": 0,
+                            "color": "#D6D6D6"
+                        },
+                        {
+                            "xAxis": 0,
+                            "yAxis": -5,
+                            "x2": 5,
+                            "y2": 0,
+                            "color": "#B2E3FF"
+                        }
+                    ],
+                    "quadrantsLabelStyle": [
+                        {
+                            "background": "#f5f5cf",
+                            "type": "text",
+                            "left": "8.5%",
+                            "top": "7%",
+                            "z": 100,
+                            "style": {
+                                "text": "Caution Zone",
+                                "fill": "#D6B70A",
+                                "fontSize": "16px",
+                                "fontWeight": "900"
+                            }
+                        },
+                        {
+                            "background": "#98D34F",
+                            "type": "text",
+                            "right": "3%",
+                            "top": "7%",
+                            "z": 100,
+                            "style": {
+                                "text": "Growth",
+                                "fill": "#0e3e15",
+                                "fontSize": "16px",
+                                "fontWeight": "900"
+                            }
+                        },
+                        {
+                            "background": "#D6D6D6",
+                            "type": "text",
+                            "left": "8.5%",
+                            "bottom": "10%",
+                            "z": 100,
+                            "style": {
+                                "text": "Harvest",
+                                "fill": "#808080",
+                                "fontSize": "16px",
+                                "fontWeight": "900"
+                            }
+                        },
+                        {
+                            "background": "#B2E3FF",
+                            "type": "text",
+                            "right": "3%",
+                            "bottom": "10%",
+                            "z": 100,
+                            "style": {
+                                "text": "Core/Niche",
+                                "fill": "#0563C1",
+                                "fontSize": "16px",
+                                "fontWeight": "900"
+                            }
+                        }
+                    ],
+                    "bubbleStyle": {
+                        "shadowBlur": 15,
+                        "shadowColor": "rgba(0,0,0,0.3)",
+                        "gradient": [
+                            {
+                                "offset": 0,
+                                "color": "#ffffff"
+                            },
+                            {
+                                "offset": 0.5,
+                                "color": "#4CAF50"
+                            },
+                            {
+                                "offset": 1,
+                                "color": "#2a2929"
+                            }
+                        ]
+                    }
+                }
+            ]
+        }
+    ]
+}

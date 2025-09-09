@@ -1,10 +1,11 @@
 import { Component, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Router, RouterModule } from '@angular/router';
+import { Router, RouterModule, NavigationEnd } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { OverlayModule } from '@angular/cdk/overlay';
 import { KeycloakService } from 'keycloak-angular';
+import { filter } from 'rxjs';
 
 // Allow optional children for nested submenus
 interface MenuItem {
@@ -31,10 +32,10 @@ export class TopBarComponent {
   username: string | undefined;
   private menuTimeout: any;
   private isMenuAreaActive: boolean = false; // New flag to track if mouse is within the menu area
-
+  isLandingPage: boolean = false;
   menu: Menu = {
     'Product Health': [
-      { name: 'Product Metrics', icon: 'bar_chart', path: '/product-metrics' },
+      { name: 'Product Metrics', icon: 'bar_chart', path: 'product-metrics' },
       { name: 'Simulate', icon: 'trending_up', path: '/simulate' },
       { name: 'KBF Survey', icon: 'list_alt', path: '/survey' },
       { name: 'Audit Survey', icon: 'check_circle', path: '/audit' },
@@ -65,8 +66,18 @@ export class TopBarComponent {
   constructor(
     private router: Router,
     private keycloakService: KeycloakService,
-    private cdr: ChangeDetectorRef
-  ) { }
+    private cdr: ChangeDet
+
+  ) {
+    this.router.events
+      .pipe(filter((event) => event instanceof NavigationEnd))
+      .subscribe((event: any) => {
+        this.isLandingPage =
+          event.urlAfterRedirects === '/' ||
+          event.urlAfterRedirects === '/landing-page';
+      });
+  }
+
 
   async ngOnInit(): Promise<void> {
     const isLoggedIn = await this.keycloakService.isLoggedIn();
