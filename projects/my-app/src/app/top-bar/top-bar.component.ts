@@ -66,7 +66,7 @@ export class TopBarComponent {
   constructor(
     private router: Router,
     private keycloakService: KeycloakService,
-    private cdr: ChangeDet
+    private cdr: ChangeDetectorRef
 
   ) {
     this.router.events
