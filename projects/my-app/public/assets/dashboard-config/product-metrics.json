@@ -12,7 +12,7 @@
                     "type": "quad-bubble-chart",
                     "title": "Product Fit Vs Financial Significance",
                     "class": "col-12 col-md-6 col-sm-12 col-lg-12",
-                    "apiUrl": "assets/quad-axis-chart-data/quad-bubble-chart-config.json",
+                    "apiUrl": "https://cphm.qa.simadvisory.com/api/v1/phm",
                     "series": "data",
                     "clusterCount": 4,
                     "symbolSize": 15,

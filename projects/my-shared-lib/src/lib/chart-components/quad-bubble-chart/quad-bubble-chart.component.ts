@@ -198,16 +198,23 @@ private renderChart(rawData: any): void {
   const clusterCount = this.data.clusterCount || 4;
   const symbolSize = this.data.symbolSize || 15;
 
-  const points: number[][] = [
-    ...(raw?.q1 ?? []),
-    ...(raw?.q2 ?? []),
-    ...(raw?.q3 ?? []),
-    ...(raw?.q4 ?? [])
+  // ✅ Flatten and map API response
+  const extractPoints = (arr: any[] = []) =>
+    arr.map(d => [
+      ...d.value,               // [x, y, size]
+      d.name,                   // index 3
+      d.keyCompetitor,          // index 4
+      d.segment_code            // index 5
+    ]);
+
+  const points: any[][] = [
+    ...extractPoints(raw?.q1),
+    ...extractPoints(raw?.q2),
+    ...extractPoints(raw?.q3),
+    ...extractPoints(raw?.q4)
   ];
 
-  const dimensionClusterIndex = 2;
-
-  // ✅ bubbleColors from config
+  const dimensionClusterIndex = 2; // clustering dimension
   const COLOR_ALL = this.data.bubbleColors ?? [
     '#37A2DA', '#e06343', '#37a354',
     '#b55dba', '#b5bd48', '#8378EA', '#96BFFF'
@@ -227,16 +234,15 @@ private renderChart(rawData: any): void {
         }
       }
     ],
-    legend: this.data.legend ? {
-      ...this.data.legend
-    } : undefined,
     tooltip: {
       trigger: 'item',
       formatter: (params: any) => {
         return `
-          <b>Point</b><br/>
+          <b>${params.data[3]}</b> (${params.data[4]})<br/>
+          Segment: ${params.data[5]}<br/>
           X: ${params.data[0]}<br/>
           Y: ${params.data[1]}<br/>
+          Size: ${params.data[2]}<br/>
           Cluster: ${params.data[dimensionClusterIndex]}
         `;
       }
@@ -244,62 +250,29 @@ private renderChart(rawData: any): void {
     visualMap: {
       type: 'piecewise',
       dimension: dimensionClusterIndex,
-      selectedMode: 'multiple',
       pieces: Array.from({ length: clusterCount }, (_, i) => ({
         value: i,
         label: `Cluster ${i + 1}`,
         color: COLOR_ALL[i % COLOR_ALL.length]
       }))
     },
-    xAxis: {
-      ...this.data.xAxis,
-      splitLine: this.data.xAxis?.splitLine ?? { show: false }
-    },
-    yAxis: {
-      ...this.data.yAxis,
-      splitLine: this.data.yAxis?.splitLine ?? { show: false }
-    },
-    grid: { left: 60, right: 20, top: 20, bottom: 40 },
+    xAxis: { ...this.data.xAxis },
+    yAxis: { ...this.data.yAxis },
     series: [
       {
         type: 'scatter',
         datasetIndex: 1,
         encode: { tooltip: [0, 1] },
-        symbolSize,
-        label: this.data.select?.label ?? {},
+        symbolSize: (val: any) => val[2] ?? symbolSize, // use size from API
         itemStyle: {
-          shadowBlur: this.data.bubbleStyle?.shadowBlur ?? 10,
-          shadowColor: this.data.bubbleStyle?.shadowColor ?? 'rgba(0,0,0,0.2)',
-          borderWidth: this.data.select?.itemStyle?.borderWidth ?? 0,
-          borderColor: this.data.select?.itemStyle?.borderColor ?? 'transparent',
           color: (params: any) => {
             const clusterIdx = params.data[dimensionClusterIndex];
-            const baseColor = COLOR_ALL[clusterIdx % COLOR_ALL.length];
-
-            // ✅ gradient using config if present
-            const gradient = this.data.bubbleStyle?.gradient ?? [
-              { offset: 0, color: '#ffffff' },
-              { offset: 0.5, color: baseColor },
-              { offset: 1, color: '#000000' }
-            ];
-
-            return new echarts.graphic.RadialGradient(0.4, 0.3, 1, gradient.map((g: { offset: number; color: string }) => ({
-              offset: g.offset,
-              color: g.color === 'base' ? baseColor : g.color
-            })));
+            return COLOR_ALL[clusterIdx % COLOR_ALL.length];
           }
         },
-        emphasis: this.data.emphasis ?? {},
         markArea: {
           silent: true,
           data: this.getQuadrantAreas()
-        },
-        markPoint: {
-          // ✅ quadrant labels from config
-          symbol: 'none',
-          data: (this.data.quadrantsLabelStyle || []).map((q: any) => ({
-            ...q
-          }))
         }
       }
     ]
@@ -307,6 +280,7 @@ private renderChart(rawData: any): void {
 
   this.chart.setOption(option);
 }
+
 
 
 
