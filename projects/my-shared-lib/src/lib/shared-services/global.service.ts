@@ -8,12 +8,15 @@ export class GlobalService {
   constructor(private http: HttpClient) { }
   apiUrl = environment.apiUrl;
   defaultWhere: any = { filter: [] };
+  globalFilters: any = { filter: [] };
+  customFilters: any = { filter: [] };
   private filterSubject = new BehaviorSubject<any>({ filters: [] });
   filters$ = this.filterSubject.asObservable();
 
   setFilters(filters: any) {
-    this.defaultWhere = { ...filters };
-    this.filterSubject.next(filters);
+    this.defaultWhere.filter = { ...filters.filter, ...this.customFilters.filter };
+    this.globalFilters={ ...filters}
+    this.filterSubject.next(this.defaultWhere);
   }
   getCurrentFilters() {
     return this.filterSubject.getValue();
@@ -83,8 +86,8 @@ export class GlobalService {
   updateFilterSelection(
     newFilters: { [key: string]: string[] } = {},
     widgetId?: string,
-    emit=true
   ): void {
+    console.log("update")
     // Ensure we always work inside the filter object
     const where: any = this.defaultWhere?.filter
       ? { ...this.defaultWhere.filter }
@@ -96,21 +99,29 @@ export class GlobalService {
       where[key] = values;
     });
 
+    this.customFilters.filter = {
+      ...newFilters
+    };
     // Build final payload
     const payload = {
       filter: where,
       widgetId
     };
-    if(emit)
-    {
     this.filterSubject.next(payload);
-    }
   }
 
-  resetFilterSelection(): void {
-    this.filterSubject.next({
-      ...this.defaultWhere,
-      widgetId: '',
-    });
+  resetFilterSelection(empty = false): void {
+    if (empty) {
+      this.filterSubject.next({
+        ...this.globalFilters,
+        widgetId: '',
+      });
+    }
+    else {
+      this.filterSubject.next({
+        ... this.customFilters,
+        widgetId: '',
+      });
+    }
   }
 }

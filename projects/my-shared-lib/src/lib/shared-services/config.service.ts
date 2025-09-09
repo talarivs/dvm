@@ -116,10 +116,9 @@ export class ConfigService {
     return params;
   }
 
-  getApi(url: string, filters?: any, functionName?: any, attributeNames: any = [], costFilter:any = null, method = 'post'): Observable<any> {
+  getApi(url: string, filters?: any, functionName?: any, attributeNames: any = [], costFilter: any = null, method = 'post'): Observable<any> {
     const useQueryParams = filters?.useQueryParams === true;
     let payload: any;
-    console.log(costFilter)
     if (costFilter != null) {
       payload = {
         "functionName": functionName,
@@ -193,7 +192,9 @@ export class ConfigService {
     };
   }
 
-
+  getHeadernAttribute(url: string) {
+    return this.http.get(url);
+  }
 
   getConfig(url: string, filters?: any, method = 'post', isTable = false): Observable<any> {
     const useQueryParams = filters?.useQueryParams === true;

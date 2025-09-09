@@ -34,25 +34,25 @@ export const routes: Routes = [
     data: { configFile: 'aop-mgmnt.json' },
   },
   {
+    path: 'spend-analysis',
+    component: DashboardComponent,
+    canActivate: [AuthGuard],
+    data: { configFile: 'spend-analysis.json' },
+  },
+  {
+    path: 'spend-analysis-view',
+    component: DashboardComponent,
+    canActivate: [AuthGuard],
+    data: { configFile: 'spend-analysis-view.json' },
+  },
+  {
     path: 'aop-planning',
     component: DashboardComponent,
     canActivate: [AuthGuard],
     data: { configFile: 'aop-planning.json' },
   },
   {
-    path: 'spend-analysis',
-    component: DashboardComponent,
-    canActivate: [AuthGuard],
-    data: { configFile: 'spend-analysis.json'},
-  },
-  {
-    path: 'spend-analysis-view',
-    component: DashboardComponent,
-    canActivate: [AuthGuard],
-    data: { configFile: 'spend-analysis-view.json'},
-  },
-    {
     path: '**',
-    redirectTo: 'example-dashboard',
+    redirectTo: 'landing-page',
   },
 ];
