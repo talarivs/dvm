@@ -35,7 +35,7 @@ export class TopBarComponent {
   isLandingPage: boolean = false;
   menu: Menu = {
     'Product Health': [
-      { name: 'Product Metrics', icon: 'bar_chart', path: '/product-metrics' },
+      { name: 'Product Metrics', icon: 'bar_chart', path: 'product-metrics' },
       { name: 'Simulate', icon: 'trending_up', path: '/simulate' },
       { name: 'KBF Survey', icon: 'list_alt', path: '/survey' },
       { name: 'Audit Survey', icon: 'check_circle', path: '/audit' },
