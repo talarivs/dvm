@@ -51,9 +51,7 @@ export class DashboardComponent implements OnInit {
       requestParams: {},
       widgetId: null,
     });
-    this.globalFilterService.activeFilter = null;
-    this.globalFilterService.resetFilterSelection('customer_spec');
-    this.service.resetFilterSelection();
+    this.service.resetFilterSelection(true);
     this.loadCharts();
   }
 

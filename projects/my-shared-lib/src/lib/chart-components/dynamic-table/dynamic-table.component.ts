@@ -10,12 +10,11 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatTableModule } from '@angular/material/table';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { SelectionModel } from '@angular/cdk/collections';
-import { skip, Subject, takeUntil } from 'rxjs';
+import { auditTime, filter, Subject, takeUntil } from 'rxjs';
 import { ConfigService } from '../../shared-services/config.service';
 import { GlobalService } from '../../shared-services/global.service';
 import { ColumnMode, NgxDatatableModule } from '@swimlane/ngx-datatable';
 import { MatTooltipModule } from '@angular/material/tooltip';
-import { RadioGroupComponent } from "../../global-components/radio-group/radio-group.component";
 import { MatRadioModule } from '@angular/material/radio';
 
 @Component({
@@ -62,22 +61,24 @@ export class DynamicTableComponent {
   ) {
 
   }
-  ngAfterViewInit() {
-    this.filterState.filters$
-      .pipe(
-        skip(1),
-        takeUntil(this.destroy$)
-      )
-      .subscribe((filters) => {
-        this.filters = { ...filters.filter };
-        this.loadAndRenderChart(filters.filter);
-      });
-  }
+
+ngAfterViewInit() {
+  this.filterState.filters$
+    .pipe(
+      // short delay to collect rapid emissions
+      auditTime(50),
+      filter((filters) => filters !== null && filters !== undefined),
+      takeUntil(this.destroy$)
+    )
+    .subscribe((filters) => {
+      this.filters = { ...filters.filter };
+      this.loadAndRenderChart(filters.filter);
+    });
+}
+
 
   private loadAndRenderChart(filters?: any): void {
     this.isLoading = true;
-
-
     if (this.data.multiHeader) {
       this.configService.getHeadernAttribute(this.data.headerUrl)
         .subscribe({
