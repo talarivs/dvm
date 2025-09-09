@@ -116,14 +116,27 @@ export class ConfigService {
     return params;
   }
 
-  getApi(url: string, filters?: any, functionName?: any, attributeNames: any = [], method = 'post',): Observable<any> {
+  getApi(url: string, filters?: any, functionName?: any, attributeNames: any = [], costFilter:any = null, method = 'post'): Observable<any> {
     const useQueryParams = filters?.useQueryParams === true;
-
-    const payload: any = {
-      "functionName": functionName,
-      "version": "1.0",
-      "requestData": {
-        "filter": this.createPayload(filters, attributeNames, functionName)
+    let payload: any;
+    console.log(costFilter)
+    if (costFilter != null) {
+      payload = {
+        "functionName": functionName,
+        "version": "1.0",
+        "requestData": {
+          costFilter: costFilter,
+          "filter": this.createPayload(filters, attributeNames, functionName)
+        }
+      }
+    }
+    else {
+      payload = {
+        "functionName": functionName,
+        "version": "1.0",
+        "requestData": {
+          "filter": this.createPayload(filters, attributeNames, functionName)
+        }
       }
     }
     const queryParams = useQueryParams
@@ -138,13 +151,8 @@ export class ConfigService {
   }
   createPayload(filters: { [key: string]: string[] }, attributeNames = [], functionName: string) {
 
-    if (functionName == "phe-spend-service" || functionName == "spend-summary-service") {
-      filters["masterfilter"] = ["Include"];
-    }
-    else
-    {
-      delete filters["masterfilter"];
-    }
+    filters["masterfilter"] = ["Include"];
+
     const keys = Object.keys(filters);
 
     const where = keys
@@ -178,7 +186,7 @@ export class ConfigService {
       }));
 
     return {
-      // attributeNames: attributeNames,
+      attributeNames: attributeNames,
       where,
       join: {},
       orderBy: {}

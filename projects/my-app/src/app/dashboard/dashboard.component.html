@@ -11,7 +11,7 @@
 <div>
   @for (item of configurations?.pageContent; track $index) {
     <div class="row">
-      <h4 class="title">{{ item?.title }}</h4>
+      <!-- <h4 class="title">{{ item?.title }}</h4> -->
 
       @for (column of item?.columns; track $index) {
         <div class="col {{ column?.class }}">

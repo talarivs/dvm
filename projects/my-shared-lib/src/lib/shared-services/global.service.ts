@@ -66,9 +66,24 @@ export class GlobalService {
     };
     return this.http.post(`${this.apiUrl}/api/v1/phm`, payload);
   }
+  getYear() {
+    const payload = {
+      functionName: 'YearDropDownReadService',
+      version: '1.0',
+      requestData: {
+        filter: {
+          orderBy: {},
+          where: [],
+          join: {},
+        },
+      },
+    };
+    return this.http.post(`${this.apiUrl}/api/v1/phm`, payload);
+  }
   updateFilterSelection(
     newFilters: { [key: string]: string[] } = {},
-    widgetId?: string
+    widgetId?: string,
+    emit=true
   ): void {
     // Ensure we always work inside the filter object
     const where: any = this.defaultWhere?.filter
@@ -86,15 +101,13 @@ export class GlobalService {
       filter: where,
       widgetId
     };
-
+    if(emit)
+    {
     this.filterSubject.next(payload);
+    }
   }
 
-
-
-
   resetFilterSelection(): void {
-    console.log("defaultwhere", this.defaultWhere)
     this.filterSubject.next({
       ...this.defaultWhere,
       widgetId: '',

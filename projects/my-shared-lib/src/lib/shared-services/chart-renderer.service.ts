@@ -20,6 +20,7 @@ import { TableComponent } from '../global-components/table/table.component';
 import { EditableTableComponent } from '../chart-components/editable-table/editable-table.component';
 import { BarBubbleComponent } from '../chart-components/bar-bubble/bar-bubble.component';
 import { LandingPageComponent } from '../../../../my-app/src/app/landing-page/landing-page.component';
+import { DynamicTableComponent } from '../chart-components/dynamic-table/dynamic-table.component';
 import { SideNavbarComponent } from '../chart-components/side-navbar/side-navbar.component';
 
 
@@ -101,6 +102,10 @@ export class ChartRendererService {
                 break;
             case 'landing':
                 component = LandingPageComponent;
+                break;
+            case 'dynamic-table':
+                component = DynamicTableComponent;
+                break;
                 break;    
             case 'sidebar':
                 component = SideNavbarComponent;

@@ -21,8 +21,8 @@ export class LineColumnChartComponent implements OnDestroy {
   public errorMessage = '';
   private unSubscribe$: Subject<void> = new Subject();
   private chartData: any = null;
-
-  constructor(
+  private selectedBubbleIndex: number | null = null;
+  private selectedDataIndex: number | null = null; constructor(
     private configService: ConfigService,
     private filterState: GlobalService,
     private router: Router
@@ -80,7 +80,6 @@ export class LineColumnChartComponent implements OnDestroy {
   }
 
   private renderChart(fullData: any): void {
-    if (!fullData) return;
     const option = {
       tooltip: { trigger: 'axis' },
       legend: {
@@ -102,7 +101,13 @@ export class LineColumnChartComponent implements OnDestroy {
         name: s.name,
         splitLine: {
           show: index === 0
-        }
+        },
+        axisLabel: {
+          show: index === 0
+        },
+        // inverse: index === 1,
+        min: index == 1 ? -Math.max(...fullData.values[s.dataKey]) * 5 : null,
+        max: index == 1 ? Math.max(...fullData.values[s.dataKey]) : null
       })),
       dataZoom: this.data.enableScroll
         ? [
@@ -118,11 +123,6 @@ export class LineColumnChartComponent implements OnDestroy {
         : [],
 
       series: this.data.series.map((s: any, index: number) => ({
-        // label: {
-        //   show: true,         
-        //   position: "top",
-        //   formatter: "{c}"
-        // },
         name: s.name,
         type: s.type,
         data: fullData.values[s.dataKey],
@@ -135,13 +135,62 @@ export class LineColumnChartComponent implements OnDestroy {
             const val = typeof params.value === 'number' ? params.value : Number(params.value);
             return isNaN(val) ? '-' : val.toFixed(1);
           }
+        },
+        selectedMode: 'single',
+        select: {
+          itemStyle: {
+            color: '#ff7f50',
+            borderColor: '#000',
+            borderWidth: 2
+          }
+        },
+        emphasis: {
+          itemStyle: {
+            color: '#ff7f50',
+            borderColor: '#000',
+            borderWidth: 2
+          }
         }
       }))
+
     };
+    if (this.selectedBubbleIndex !== null && this.selectedDataIndex !== null) {
+      this.myChart.dispatchAction({
+        type: 'unselect',
+        seriesIndex: this.selectedBubbleIndex,
+        dataIndex: this.selectedDataIndex,
+      });
+      this.selectedBubbleIndex = null;
+      this.selectedDataIndex = null;
+    }
+
     this.myChart.setOption(option);
     this.myChart.off('click');
     this.myChart.on('click', (params: any) => {
       if (params.seriesType === 'bar' || params.seriesType === 'line') {
+
+        const { seriesIndex, dataIndex } = params;
+
+
+        // Unhighlight previously selected bubble
+        if (this.selectedBubbleIndex !== null && this.selectedDataIndex !== null) {
+          this.myChart.dispatchAction({
+            type: 'unselect',
+            seriesIndex: this.selectedBubbleIndex,
+            dataIndex: this.selectedDataIndex,
+          });
+        }
+
+        // Highlight the current clicked bubble
+        this.myChart.dispatchAction({
+          type: 'select',
+          seriesIndex,
+          dataIndex,
+        });
+
+        // Save selection
+        this.selectedBubbleIndex = seriesIndex;
+        this.selectedDataIndex = dataIndex;
         this.filterState.updateFilterSelection(
           { [this.data.key]: [params.name] },
           this.data.widgetId
@@ -149,6 +198,7 @@ export class LineColumnChartComponent implements OnDestroy {
       }
     });
   }
+
 
   private resizeChart = () => {
     this.myChart?.resize();
