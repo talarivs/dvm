@@ -10,7 +10,7 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatTableModule } from '@angular/material/table';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { SelectionModel } from '@angular/cdk/collections';
-import { Subject, takeUntil } from 'rxjs';
+import { skip, Subject, takeUntil } from 'rxjs';
 import { ConfigService } from '../../shared-services/config.service';
 import { GlobalService } from '../../shared-services/global.service';
 import { ColumnMode, NgxDatatableModule } from '@swimlane/ngx-datatable';
@@ -31,7 +31,7 @@ import { MatRadioModule } from '@angular/material/radio';
     MatDatepickerModule,
     MatProgressSpinnerModule,
     NgxDatatableModule,
-    MatTooltipModule,MatRadioModule,
+    MatTooltipModule, MatRadioModule,
   ],
   templateUrl: './dynamic-table.component.html',
   styleUrl: './dynamic-table.component.scss'
@@ -64,21 +64,43 @@ export class DynamicTableComponent {
   }
   ngAfterViewInit() {
     this.filterState.filters$
-      .pipe(takeUntil(this.destroy$))
+      .pipe(
+        skip(1),
+        takeUntil(this.destroy$)
+      )
       .subscribe((filters) => {
         this.filters = { ...filters.filter };
         this.loadAndRenderChart(filters.filter);
       });
   }
 
-
   private loadAndRenderChart(filters?: any): void {
     this.isLoading = true;
-    this.configService.getApi(this.data.apiUrl, filters, this.data.functionName,this.data.attributeNames,this.data.costFilter?this.selectedFilter:null)
+
+
+    if (this.data.multiHeader) {
+      this.configService.getHeadernAttribute(this.data.headerUrl)
+        .subscribe({
+          next: (res: any) => {
+            console.log(filters)
+            const filter = filters.source.toLowerCase();
+            console.log(filter)
+            console.log(res[filters].attributes)
+
+            this.data.attributeNames = res[filter].attributes;
+            this.data.headers = res[filter].headers;
+          },
+          error: () => {
+
+          },
+        });
+    }
+
+    this.configService.getApi(this.data.apiUrl, filters, this.data.functionName, this.data.attributeNames, this.data.costFilter ? this.selectedFilter : null)
       .subscribe({
         next: (res) => {
-          this.rows = this.data.respKey? res.responseData[0][this.data.respKey] : res;
-          this.fullData=res.responseData[0];
+          this.rows = this.data.respKey ? res.responseData[0][this.data.respKey] || [] : res ;
+          this.fullData = res.responseData[0];
           const isEmpty =
             !this.rows ||
             !this.rows?.length;

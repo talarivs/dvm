@@ -131,7 +131,7 @@ export class GlobalFilterComponent {
     this.selectedMarket = ['All'];
     this.selectedYear = ['All'];
     this.getEngine();
-    this.service.setFilters({ filter: [], widget: '' });
+    this.service.resetFilterSelection();
   }
 
   emitFilters() {

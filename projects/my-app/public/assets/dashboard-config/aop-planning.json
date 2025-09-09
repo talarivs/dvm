@@ -6,26 +6,26 @@
   "customFilters": {
     "content": [
       {
-        "name": "PPN",
+        "name": "Project Type",
         "key": "source",
         "type": "dropdown",
         "isMultiSelect": false,
         "data": [
           {
             "viewValue": "VPCR",
-            "value": "vpcr_type"
+            "source": "vpcr_type"
           },
           {
             "viewValue": "VPI",
-            "value": "vpi"
+            "source": "VPI"
           },
           {
             "viewValue": "PPS/Implementation",
-            "value": "pps"
+            "source": "PPS/Implementation"
           },
           {
             "viewValue": "FAP",
-            "value": "fap"
+            "source": "FAP"
           }
         ]
       }
@@ -39,113 +39,11 @@
           "widgetId": "widget1",
           "type": "dynamic-table",
           "class": " col-12 col-md-12 col-sm-12 col-lg-12",
-          "apiUrl": "assets/table-config/table-data-config.json",
-          "saveUrl": "https://cphm.dev.simadvisory.com/phe/spriced/application/phe-spend",
-          "tableFunction": "spend-summary-service",
-          "functionName": "phe-spend-service",
-          "headers": [
-            {
-              "name": "Issue Name",
-              "prop": "project_issue_name",
-              "editable": true
-            },
-            {
-              "name": "Segment",
-              "prop": "segment",
-              "editable": true,
-              "type": "dropdown",
-              "list": ["DEFENSE", "OIL & GAS", "MINING", "RAIL", "MARINE"]
-            },
-            {
-              "name": "Platform",
-              "prop": "platform",
-              "editable": true,
-              "type": "dropdown",
-              "list": [
-                "K50",
-                "K19",
-                "K38",
-                "QSK23",
-                "QSK60",
-                "QSK78",
-                "V903",
-                "QSK50",
-                "855 GAS",
-                "QST30",
-                "QSK95",
-                "QSK38",
-                "QSK19",
-                "K19 GAS"
-              ]
-            },
-            {
-              "name": "New/Carry Over",
-              "prop": "new_carry_over",
-              "editable": true,
-              "type": "dropdown",
-              "list": ["New", "Carryover"]
-            },
-            {
-              "name": "Global/Region Deployed/Affected OEM",
-              "prop": "global_region_oem",
-              "editable": true
-            },
-            {
-              "name": "Covered Volumes",
-              "prop": "covered_volumes",
-              "editable": true,
-              "type": "number"
-            },
-            {
-              "name": "Status",
-              "prop": "status_m_gate",
-              "editable": true,
-              "type": "dropdown",
-              "list": ["Accrued", "Approved", "Paid", "Processed"]
-            },
-            {
-              "name": "Investment Estimate ($)",
-              "prop": "investment_estimate",
-              "editable": true,
-              "type": "number"
-            },
-            {
-              "name": "Estimated Completion Date",
-              "prop": "estimated_completion_date",
-              "editable": true,
-              "type": "date"
-            },
-            {
-              "name": "Criticality",
-              "prop": "criticality",
-              "editable": true,
-              "type": "dropdown",
-              "list": ["Low", "Medium", "High"]
-            },
-            {
-              "name": "PM Approval",
-              "prop": "pm_approval",
-              "editable": true,
-              "type": "dropdown",
-              "list": ["Yes", "No"],
-              "width": "100px"
-            },
-            {
-              "name": "Remarks",
-              "prop": "remarks",
-              "editable": true
-            },
-            {
-              "name": "Move To",
-              "prop": "move_to",
-              "editable": true,
-              "type": "dropdown",
-              "list": ["AOP", "Simulation", "Ideation"],
-              "selected": "AOP",
-              "width": "100px",
-              "showOnEdit": true
-            }
-          ],
+          "apiUrl": "https://cphm.dev.simadvisory.com/api/v1/phm",
+          "respKey": "projectList",
+          "functionName": "AopListReadService",
+          "multiHeader": true,
+          "headerUrl": "assets/header-attribute/aop-planning.json",
           "editMode": true
         }
       ]

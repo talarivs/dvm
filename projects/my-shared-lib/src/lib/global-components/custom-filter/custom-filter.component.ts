@@ -28,7 +28,7 @@ export class CustomFilterComponent {
           this.configService.getApi(filter.apiUrl, {}, filter.functionName, [filter.key])
             .subscribe({
               next: (res: any) => {
-                filter.optionsList =filter.respKey? res.responseData[0][filter.respKey] : res;
+                filter.optionsList = filter.respKey ? res.responseData[0][filter.respKey] : res;
                 this.setDefaultSelection(filter);
               },
               error: (err: any) => {
@@ -48,14 +48,14 @@ export class CustomFilterComponent {
     }
   }
 
-  private setDefaultSelection(filter: any): void {
+  public setDefaultSelection(filter: any): void {
     if (filter.isMultiSelect) {
       this.selectedValues[filter.key] = ['All'];
     } else {
       const first = filter.optionsList?.[0];
       this.selectedValues[filter.key] = first;
     }
-    this.emitSelections(false);
+    this.emitSelections();
   }
 
 
@@ -92,24 +92,24 @@ export class CustomFilterComponent {
   }
 
 
- emitSelections(emit:boolean=true) {
-  const formattedSelections: any = {};
-  Object.keys(this.selectedValues).forEach((key) => {
-    let value = this.selectedValues[key];
+  emitSelections(emit: boolean = true) {
+    const formattedSelections: any = {};
+    Object.keys(this.selectedValues).forEach((key) => {
+      let value = this.selectedValues[key];
 
-    // If it's an object with viewValue → flatten without it
-    if (value && typeof value === 'object' && !Array.isArray(value) && 'viewValue' in value) {
-      const { viewValue, ...rest } = value;
-      Object.assign(formattedSelections, rest);
-    } else {
-      //  Normalize single select into an array
-      if (value !== null && value !== undefined) {
-        formattedSelections[key] = Array.isArray(value) ? value : [value];
+      // If it's an object with viewValue → flatten without it
+      if (value && typeof value === 'object' && !Array.isArray(value) && 'viewValue' in value) {
+        const { viewValue, ...rest } = value;
+        Object.assign(formattedSelections, rest);
       } else {
-        formattedSelections[key] = [];
+        //  Normalize single select into an array
+        if (value !== null && value !== undefined) {
+          formattedSelections[key] = Array.isArray(value) ? value : [value];
+        } else {
+          formattedSelections[key] = [];
+        }
       }
-    }
-  });
-  this.filterState.updateFilterSelection(formattedSelections,'',emit);
-}
+    });
+    this.filterState.updateFilterSelection(formattedSelections, '');
+  }
 }
