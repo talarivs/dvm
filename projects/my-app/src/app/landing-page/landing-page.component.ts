@@ -33,7 +33,7 @@ export class LandingPageComponent {
       {
         name: 'Project List',
         icon: 'folder_open',
-        path: '/current-projects/project-list',
+        path: '/project-list',
       },
       {
         name: 'Spend Analysis',
@@ -43,7 +43,7 @@ export class LandingPageComponent {
       {
         name: 'AOP Management',
         icon: 'sync',
-        path: '/current-projects/aopmgmnt',
+        path: '/aop-mgmnt',
       },
     ],
     'Product Improvement': [

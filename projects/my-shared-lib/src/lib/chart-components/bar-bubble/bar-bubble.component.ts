@@ -1,11 +1,9 @@
 import { Component, Input } from '@angular/core';
 import * as echarts from 'echarts';
 import { ConfigService } from '../../shared-services/config.service';
-import { GlobalFilterService } from '../../shared-services/global-filter-service';
 import { Subject, takeUntil } from 'rxjs';
 import { GlobalService } from '../../shared-services/global.service';
 import { MatDialog } from '@angular/material/dialog';
-import { TableComponent } from '../../global-components/table/table.component';
 import { PopupTableComponent } from '../../global-components/popup-table/popup-table.component';
 import { DataErrorComponent } from "../../global-components/data-error/data-error.component";
 import { CommonModule } from '@angular/common';
@@ -23,15 +21,9 @@ export class BarBubbleComponent {
   chartData: any;
   constructor(
     private configService: ConfigService,
-    private globalFilterService: GlobalFilterService,
     private filterState: GlobalService,
     private dialog: MatDialog
   ) {
-    this.globalFilterService.filter$.subscribe((filters) => {
-      if (Object.keys(filters).length !== 0) {
-        this.loadAndRenderChart(filters);
-      }
-    });
   }
 
   private destroy$ = new Subject<void>();
@@ -292,6 +284,7 @@ export class BarBubbleComponent {
             ],
             filter: {
               final_em: filters?.final_em || [],
+              new_year: filters?.new_year || [],
               cleaned_vertical: filters?.cleaned_vertical || [],
               cost_interval: [this.normalizeCostInterval(params.name)],
               final_phi_parameter: [yCategories[params.value[1]]]

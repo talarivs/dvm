@@ -28,6 +28,12 @@ export const routes: Routes = [
     data: { configFile: 'aop-mgmnt.json' },
   },
   {
+    path: 'aop-planning',
+    component: DashboardComponent,
+    canActivate: [AuthGuard],
+    data: { configFile: 'aop-planning.json' },
+  },
+  {
     path: 'spend-analysis',
     component: DashboardComponent,
     canActivate: [AuthGuard],

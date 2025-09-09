@@ -64,5 +64,104 @@
             }
         ]
     },
-    "pageContent": []
+    "pageContent": [
+        {
+            "id": "row1",
+            "columns": [
+                {
+                    "widgetId": "widget1",
+                    "type": "dynamic-table",
+                    "class": " col-12 col-md-12 col-sm-12 col-lg-12",
+                    "apiUrl": "https://cphm.dev.simadvisory.com/api/v1/phm",
+                    "respKey": "projectList",
+                    "functionName": "AopListReadService",
+                    "attributeNames": [
+                        "title",
+                        "vpcr_number",
+                        "cleaned_vertical",
+                        "final_em",
+                        "source",
+                        "vpcr_type",
+                        "new_carryover",
+                        "investment_estimate",
+                        "total_cost",
+                        "project_need",
+                        "final_score",
+                        "status_cleaned",
+                        "comment",
+                        "zone",
+                        "final_phi_parameter"
+                    ],
+                    "headers": [
+                        {
+                            "name": "Project Title",
+                            "prop": "title",
+                            "editable": false
+                        },
+                        {
+                            "name": "Segment",
+                            "prop": "cleaned_vertical",
+                            "editable": false
+                        },
+                        {
+                            "name": "Platform",
+                            "prop": "final_em",
+                            "editable": false
+                        },
+                        {
+                            "name": "Zone",
+                            "prop": "zone",
+                            "editable": false
+                        },
+                        {
+                            "name": "Project Type",
+                            "prop": "vpcr_type",
+                            "editable": false
+                        },
+                        {
+                            "name": "Project Number",
+                            "prop": "vpcr_number",
+                            "editable": false
+                        },
+                        {
+                            "name": "New/Carry Over",
+                            "prop": "new_carryover",
+                            "editable": false
+                        },
+                        {
+                            "name": "Investment Estimate ($M)",
+                            "prop": "investment_estimate",
+                            "editable": false
+                        },
+                        {
+                            "name": "Estimated Total Spend ($M)",
+                            "prop": "total_cost",
+                            "editable": false
+                        },
+                        {
+                            "name": "PHI parameter impacted",
+                            "prop": "final_phi_parameter",
+                            "editable": false
+                        },
+                        {
+                            "name": "Project Need",
+                            "prop": "project_need",
+                            "editable": false
+                        },
+                        {
+                            "name": "Project Score",
+                            "prop": "final_score",
+                            "editable": false
+                        },
+                        {
+                            "name": "Remarks",
+                            "prop": "comment",
+                            "editable": false
+                        }
+                    ],
+                    "editMode": false
+                }
+            ]
+        }
+    ]
 }
