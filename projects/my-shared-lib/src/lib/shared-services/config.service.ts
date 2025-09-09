@@ -116,14 +116,27 @@ export class ConfigService {
     return params;
   }
 
-  getApi(url: string, filters?: any, functionName?: any, attributeNames: any = [], method = 'post',): Observable<any> {
+  getApi(url: string, filters?: any, functionName?: any, attributeNames: any = [], costFilter:any = null, method = 'post'): Observable<any> {
     const useQueryParams = filters?.useQueryParams === true;
-
-    const payload: any = {
-      "functionName": functionName,
-      "version": "1.0",
-      "requestData": {
-        "filter": this.createPayload(filters, attributeNames, functionName)
+    let payload: any;
+    console.log(costFilter)
+    if (costFilter != null) {
+      payload = {
+        "functionName": functionName,
+        "version": "1.0",
+        "requestData": {
+          costFilter: costFilter,
+          "filter": this.createPayload(filters, attributeNames, functionName)
+        }
+      }
+    }
+    else {
+      payload = {
+        "functionName": functionName,
+        "version": "1.0",
+        "requestData": {
+          "filter": this.createPayload(filters, attributeNames, functionName)
+        }
       }
     }
     const queryParams = useQueryParams

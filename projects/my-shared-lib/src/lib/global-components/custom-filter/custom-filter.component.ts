@@ -55,7 +55,7 @@ export class CustomFilterComponent {
       const first = filter.optionsList?.[0];
       this.selectedValues[filter.key] = first;
     }
-    this.emitSelections();
+    this.emitSelections(false);
   }
 
 
@@ -92,7 +92,7 @@ export class CustomFilterComponent {
   }
 
 
- emitSelections() {
+ emitSelections(emit:boolean=true) {
   const formattedSelections: any = {};
   Object.keys(this.selectedValues).forEach((key) => {
     let value = this.selectedValues[key];
@@ -110,6 +110,6 @@ export class CustomFilterComponent {
       }
     }
   });
-  this.filterState.updateFilterSelection(formattedSelections);
+  this.filterState.updateFilterSelection(formattedSelections,'',emit);
 }
 }

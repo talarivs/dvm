@@ -82,7 +82,8 @@ export class GlobalService {
   }
   updateFilterSelection(
     newFilters: { [key: string]: string[] } = {},
-    widgetId?: string
+    widgetId?: string,
+    emit=true
   ): void {
     // Ensure we always work inside the filter object
     const where: any = this.defaultWhere?.filter
@@ -100,7 +101,10 @@ export class GlobalService {
       filter: where,
       widgetId
     };
+    if(emit)
+    {
     this.filterSubject.next(payload);
+    }
   }
 
   resetFilterSelection(): void {

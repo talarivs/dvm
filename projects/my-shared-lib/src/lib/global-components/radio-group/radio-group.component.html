@@ -1,0 +1,12 @@
+     <mat-radio-group [value]="selectedFilter" (change)="selectFilter($event.value)">
+    <mat-radio-button value="=0">
+     <strong>Project cost = 0 or NULL  ({{data?.projectsWithZeroCost || 0}}) </strong> 
+   </mat-radio-button>
+  <mat-radio-button value="<50k">
+   <strong>Project cost < $50k ({{data?.projectsLessThan50k || 0}}) </strong> 
+  </mat-radio-button>
+
+  <mat-radio-button value=">50k">
+   <strong>  Project cost > $50k({{data?.projectsGreaterThan50k || 0}})</strong> 
+  </mat-radio-button>
+</mat-radio-group>

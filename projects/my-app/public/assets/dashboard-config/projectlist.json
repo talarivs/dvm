@@ -95,7 +95,8 @@
                             "type": "date"
                         }
                     ],
-                    "editMode": false
+                    "editMode": false,
+                    "costFilter":true
                 }
             ]
         }

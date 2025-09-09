@@ -68,7 +68,7 @@
 ::ng-deep .ngx-datatable.fixed-header .datatable-header .datatable-header-inner .datatable-header-cell {
   color: #ffff;
   font-size: 14px;
-  background-color: #a8211a;
+  background-color: #2B2B2B;
   border-right: 1px solid white;
   font-weight: 600;
 }
@@ -153,9 +153,10 @@
   display: flex;
   align-items: center;
   padding: 2px 14px;
-  background: #a8211a;
+  background: #2B2B2B;
   color: #fff;
   border-radius: 4px 4px 0px 0px;
+  border-bottom: 1px solid #fff;
   gap: 1rem;
 }
 
@@ -205,7 +206,7 @@
   padding: 4px 12px;
   border-radius: 6px;
   background-color: #f9f9f9;
-  max-width: 80px;
+  width: 80px;
   text-align: center;
   font-size: 14px;
   font-weight: 500;

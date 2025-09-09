@@ -45,16 +45,16 @@ export class TopBarComponent {
       { name: 'Ideas Hopper', icon: 'lightbulb', path: 'ideation/ideation' },
     ],
     'Current Projects': [
-      { name: 'Project List', icon: 'folder_open', path: '/current-projects/project-list' },
-       { name: 'AOP Management', icon: 'sync', path: '/current-projects/aopmgmnt' },
+      { name: 'Project List', icon: 'folder_open', path: '/project-list' },
+      { name: 'AOP Management', icon: 'sync', path: '/aop-mgmnt' },
       {
-        name: 'Spend Analysis', icon: 'request_quote', path: '',
+        name: 'Spend Analysis', icon: 'request_quote', path: '/spend-analysis',
         children: [
           { name: 'Spend Analysis Summary', icon: 'dashboard', path: '/spend-analysis' },
           { name: 'Spend Analysis Projects', icon: 'dashboard', path: '/spend-analysis-view' },
         ]
       },
-     
+
     ],
     'Product Improvement': [
       { name: 'Impact Simulation', icon: 'stacked_line_chart', path: '/' },
@@ -66,7 +66,7 @@ export class TopBarComponent {
     private router: Router,
     private keycloakService: KeycloakService,
     private cdr: ChangeDetectorRef
-  ) {}
+  ) { }
 
   async ngOnInit(): Promise<void> {
     const isLoggedIn = await this.keycloakService.isLoggedIn();

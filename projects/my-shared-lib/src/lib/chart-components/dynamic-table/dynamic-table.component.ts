@@ -15,6 +15,8 @@ import { ConfigService } from '../../shared-services/config.service';
 import { GlobalService } from '../../shared-services/global.service';
 import { ColumnMode, NgxDatatableModule } from '@swimlane/ngx-datatable';
 import { MatTooltipModule } from '@angular/material/tooltip';
+import { RadioGroupComponent } from "../../global-components/radio-group/radio-group.component";
+import { MatRadioModule } from '@angular/material/radio';
 
 @Component({
   selector: 'lib-dynamic-table',
@@ -29,7 +31,7 @@ import { MatTooltipModule } from '@angular/material/tooltip';
     MatDatepickerModule,
     MatProgressSpinnerModule,
     NgxDatatableModule,
-    MatTooltipModule
+    MatTooltipModule,MatRadioModule,
   ],
   templateUrl: './dynamic-table.component.html',
   styleUrl: './dynamic-table.component.scss'
@@ -39,7 +41,7 @@ export class DynamicTableComponent {
   @Input() isEditMode = false;
   @Input() loading: boolean = false;
   @Input() data!: any;
-
+  selectedFilter: string = '=0';  // default
   @Output() rowsSelected = new EventEmitter<any[]>();
   @Output() rowsChange = new EventEmitter<any[]>();
   columnMode: ColumnMode = ColumnMode.force;
@@ -52,6 +54,7 @@ export class DynamicTableComponent {
   filters: any;
   totalBudget = 0;
   isLoading = true;
+  fullData: any;
 
   constructor(
     private configService: ConfigService,
@@ -70,13 +73,12 @@ export class DynamicTableComponent {
 
 
   private loadAndRenderChart(filters?: any): void {
-    console.log(filters)
     this.isLoading = true;
-    this.configService.getApi(this.data.apiUrl, filters, this.data.functionName,this.data.attributeNames)
+    this.configService.getApi(this.data.apiUrl, filters, this.data.functionName,this.data.attributeNames,this.data.costFilter?this.selectedFilter:null)
       .subscribe({
         next: (res) => {
-          console.log(res.responseData[0][this.data.respKey])
           this.rows = this.data.respKey? res.responseData[0][this.data.respKey] : res;
+          this.fullData=res.responseData[0];
           const isEmpty =
             !this.rows ||
             !this.rows?.length;
@@ -193,7 +195,10 @@ export class DynamicTableComponent {
   onDateChange(rowIndex: number, prop: string, date: Date | null) {
     this.rows[rowIndex][prop] = date; // keep as Date object
   }
-
+  selectFilter(filter: string) {
+    this.selectedFilter = filter;
+    this.loadAndRenderChart(this.filters);
+  }
   save() {
     console.log(this.rows)
     // if (this.selectedOption.viewValue == 'VPCR') {

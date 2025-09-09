@@ -30,7 +30,7 @@
                             (mouseleave)="hoveredSubMenu = null">
 
                             <!-- Parent Submenu Item -->
-                            <div class="submenu-item">
+                            <div class="submenu-item" (click)="navigate(item.path)">
                                 <mat-icon class="me-2">{{ item.icon }}</mat-icon>
                                 {{ item.name }}
                                 <mat-icon *ngIf="item.children" style="margin-left:auto;">chevron_right</mat-icon>
