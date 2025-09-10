@@ -1,5 +1,10 @@
 import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, HostListener, Input, Output, SimpleChanges, ViewChild } from '@angular/core';
+import {
+  Component,
+  EventEmitter,
+  Input,
+  Output,
+} from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -16,10 +21,13 @@ import { GlobalService } from '../../shared-services/global.service';
 import { ColumnMode, NgxDatatableModule } from '@swimlane/ngx-datatable';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatRadioModule } from '@angular/material/radio';
-
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { FileUploadDialogComponent } from '../../global-components/file-upload-dialog/file-upload-dialog.component';
+import { MatDialog } from '@angular/material/dialog';
 @Component({
   selector: 'lib-dynamic-table',
-  imports: [CommonModule,
+  imports: [
+    CommonModule,
     MatTableModule,
     MatInputModule,
     FormsModule,
@@ -30,19 +38,19 @@ import { MatRadioModule } from '@angular/material/radio';
     MatDatepickerModule,
     MatProgressSpinnerModule,
     NgxDatatableModule,
-    MatTooltipModule, MatRadioModule,
+    MatTooltipModule,
+    MatRadioModule,
   ],
   templateUrl: './dynamic-table.component.html',
-  styleUrl: './dynamic-table.component.scss'
+  styleUrl: './dynamic-table.component.scss',
 })
 export class DynamicTableComponent {
   @Input() rows: any[] = [];
   @Input() isEditMode = false;
   @Input() loading: boolean = false;
   @Input() data!: any;
-  selectedFilter: string = '=0';  // default
+  selectedFilter: string = '=0'; // default
   @Output() rowsSelected = new EventEmitter<any[]>();
-  @Output() rowsChange = new EventEmitter<any[]>();
   columnMode: ColumnMode = ColumnMode.force;
 
   selection = new SelectionModel<any>(true, []); // multiple selection
@@ -54,57 +62,85 @@ export class DynamicTableComponent {
   totalBudget = 0;
   isLoading = true;
   fullData: any;
+  selectedFiles: File[] = [];
 
   constructor(
     private configService: ConfigService,
     private filterState: GlobalService,
-  ) {
+    private snackBar: MatSnackBar,
+    private dialog:MatDialog
+  ) { }
 
+
+  ngAfterViewInit() {
+    this.filterState.filters$
+      .pipe(
+        // short delay to collect rapid emissions
+        auditTime(50),
+        filter((filters) => filters !== null && filters !== undefined),
+        takeUntil(this.destroy$)
+      )
+      .subscribe((filters) => {
+        this.filters = { ...filters.filter };
+        this.loadAndRenderChart(filters.filter);
+      });
   }
-
-ngAfterViewInit() {
-  this.filterState.filters$
-    .pipe(
-      // short delay to collect rapid emissions
-      auditTime(50),
-      filter((filters) => filters !== null && filters !== undefined),
-      takeUntil(this.destroy$)
-    )
-    .subscribe((filters) => {
-      this.filters = { ...filters.filter };
-      this.loadAndRenderChart(filters.filter);
-    });
-}
-
 
   private loadAndRenderChart(filters?: any): void {
     this.isLoading = true;
+
     if (this.data.multiHeader) {
-      this.configService.getHeadernAttribute(this.data.headerUrl)
-        .subscribe({
-          next: (res: any) => {
-            console.log(filters)
-            const filter = filters.source.toLowerCase();
-            console.log(filter)
-            console.log(res[filters].attributes)
-
-            this.data.attributeNames = res[filter].attributes;
-            this.data.headers = res[filter].headers;
-          },
-          error: () => {
-
-          },
-        });
+      this.configService.getHeadernAttribute(this.data.headerUrl).subscribe({
+        next: (res: any) => {
+          const filterKey = filters.source[0].toLowerCase();
+          if (res[filterKey]) {
+            this.data.attributeNames = res[filterKey].attributes || [];
+            this.data.headers = res[filterKey].headres || [];
+            this.filters = {
+              ...this.filters,
+              ...this.data.additionalFilters.reduce((acc: any, obj: any) => {
+                return { ...acc, ...obj };
+              }, {})
+            };
+            this.getRows();
+          } else {
+            console.log(`No data found for filter key: ${filterKey}`);
+            this.data.attributeNames = [];
+            this.data.headers = [];
+          }
+        },
+        error: () => { },
+      });
     }
+    else {
+      this.getRows();
+    }
+  }
 
-    this.configService.getApi(this.data.apiUrl, filters, this.data.functionName, this.data.attributeNames, this.data.costFilter ? this.selectedFilter : null)
+
+  getRows() {
+    this.configService
+      .getApi(
+        this.data.apiUrl,
+        this.filters,
+        this.data.functionName,
+        this.data.attributeNames,
+        this.data.costFilter ? this.selectedFilter : null
+      )
       .subscribe({
         next: (res) => {
-          this.rows = this.data.respKey ? res.responseData[0][this.data.respKey] || [] : res ;
-          this.fullData = res.responseData[0];
-          const isEmpty =
-            !this.rows ||
-            !this.rows?.length;
+          this.rows = this.data.respKey
+            ? res?.responseData?.[0]?.[this.data.respKey] ??
+            res?.[this.data.respKey] ??
+            []
+            : res ?? [];
+          this.rows = this.rows.map((r: any) => ({
+            ...r,
+            status: 'unchanged', // track row state
+          }));
+          this.fullData =
+            res?.responseData?.[0] ?? res?.[this.data.respKey] ?? [];
+          const isEmpty = !this.rows || !this.rows?.length;
           this.isLoading = false;
           if (isEmpty) {
             this.hasError = true;
@@ -125,7 +161,6 @@ ngAfterViewInit() {
     this.isEditMode = true;
     this.selection.clear();
     this.totalBudget = 0;
-
   }
 
   exitEdit() {
@@ -136,9 +171,11 @@ ngAfterViewInit() {
   }
 
   get displayedColumns(): string[] {
-    const cols = ['sno', ...this.data.headers
-      .filter((col: any) => !(col.showOnEdit && !this.isEditMode))
-      .map((col: any) => col.prop)
+    const cols = [
+      'sno',
+      ...this.data.headers
+        .filter((col: any) => !(col.showOnEdit && !this.isEditMode))
+        .map((col: any) => col.prop),
     ];
 
     if (this.isEditMode) {
@@ -157,16 +194,30 @@ ngAfterViewInit() {
 
   updateCell(rowIndex: number, prop: string, value: any) {
     this.rows[rowIndex][prop] = value;
-
+    if (this.rows[rowIndex].status !== 'new') {
+      this.rows[rowIndex].status = 'edited';
+    }
     // Auto-update total investment if relevant fields are updated
-    if (['investment_parts', 'investment_people', 'investment_testing'].includes(prop)) {
+    if (
+      ['investment_parts', 'investment_people', 'investment_testing'].includes(
+        prop
+      )
+    ) {
       const row = this.rows[rowIndex];
       const parts = row['investment_parts'] || 0;
       const people = row['investment_people'] || 0;
       const testing = row['investment_testing'] || 0;
       row['investment_estimate'] = parts + people + testing;
     }
-    if (['investment_year_26', 'investment_year_27', 'investment_year_28', 'investment_year_29', 'investment_year_30'].includes(prop)) {
+    if (
+      [
+        'investment_year_26',
+        'investment_year_27',
+        'investment_year_28',
+        'investment_year_29',
+        'investment_year_30',
+      ].includes(prop)
+    ) {
       const row = this.rows[rowIndex];
       const x1 = row['investment_year_26'] || 0;
       const x2 = row['investment_year_27'] || 0;
@@ -180,6 +231,7 @@ ngAfterViewInit() {
   deleteRow(index: number) {
     this.rows[index].is_deleted = true;
     this.rows = [...this.rows];
+    this.rows[index].status = 'deleted';
   }
 
   toggleRow(row: any) {
@@ -201,18 +253,16 @@ ngAfterViewInit() {
           newRow[col.prop] = 0;
         } else if (col.type === 'dropdown') {
           //  set default selected value
-          newRow[col.prop] = col.selected ?? "";
-        }
-        else if (col.type === 'date') {
+          newRow[col.prop] = col.selected ?? '';
+        } else if (col.type === 'date') {
           newRow[col.prop] = null;
-        }
-        else {
+        } else {
           newRow[col.prop] = '';
         }
       }
     });
+    newRow['status'] = 'new';
     this.rows = [...this.rows, newRow];
-    this.rowsChange.emit(this.rows);
   }
 
   onDateChange(rowIndex: number, prop: string, date: Date | null) {
@@ -223,44 +273,58 @@ ngAfterViewInit() {
     this.loadAndRenderChart(this.filters);
   }
   save() {
-    console.log(this.rows)
-    // if (this.selectedOption.viewValue == 'VPCR') {
-    //   const invalidRows = this.rows.filter(
-    //     (row: any) =>
-    //       (!row.is_deleted && (!row['vpcr_type'] || !row['vpcr_number']))
-    //   );
-    //   if (invalidRows.length > 0) {
-    //     this.snackBar.open(
-    //       'Please fill in Project Type and Project Number before saving.',
-    //       'Close',
-    //       { duration: 5000, horizontalPosition: 'right', verticalPosition: 'top', panelClass: ['snackbar-error'] }
-    //     );
-    //     return;
-    //   }
-    // }
+    if (this.filters.source[0].toLowerCase() === 'vpcr') {
+      const invalidRows = this.rows.filter(
+        (row: any) =>
+          (!row.is_deleted && (!row['vpcr_type'] || !row['vpcr_number']))
+      );
+      if (invalidRows.length > 0) {
+        this.snackBar.open(
+          'Please fill in Project Type and Project Number before saving.',
+          'Close',
+          { duration: 5000, horizontalPosition: 'right', verticalPosition: 'top', panelClass: ['snackbar-error'] }
+        );
+        return;
+      }
+    }
 
-    // this.service.saveApi(this.rows, this.selectedOption.viewValue).subscribe({
-    //   next: () => {
-    //     this.snackBar.open('Records updated successfully!', 'Close', {
-    //       duration: 5000,
-    //       horizontalPosition: 'right',
-    //       verticalPosition: 'top',
-    //       panelClass: ['snackbar-success'],
-    //     });
-    //     this.getRows();
-    //   },
-    //   error: () => {
-    //     this.snackBar.open('Failed to save.', 'Close', {
-    //       duration: 5000,
-    //       horizontalPosition: 'right',
-    //       verticalPosition: 'top',
-    //       panelClass: ['snackbar-error'],
-    //     });
-    //   },
-    // });
+    //  Only send changed rows
+    const changedRows = this.rows.filter(
+      (row: any) => row.status === 'edited' || row.status === 'new' || row.status === 'deleted'
+    );
+
+    if (changedRows.length === 0) {
+      this.snackBar.open('No changes to save.', 'Close', {
+        duration: 3000,
+        horizontalPosition: 'right',
+        verticalPosition: 'top',
+      });
+      return;
+    }
+
+    this.configService.saveData(changedRows, this.filters.source[0], this.data.saveUrl).subscribe({
+      next: () => {
+        this.snackBar.open('Records updated successfully!', 'Close', {
+          duration: 5000,
+          horizontalPosition: 'right',
+          verticalPosition: 'top',
+          panelClass: ['snackbar-success'],
+        });
+        this.getRows(); // reload after save
+      },
+      error: () => {
+        this.snackBar.open('Failed to save.', 'Close', {
+          duration: 5000,
+          horizontalPosition: 'right',
+          verticalPosition: 'top',
+          panelClass: ['snackbar-error'],
+        });
+      },
+    });
   }
+
   refresh() {
-    this.loadAndRenderChart(this.filters)
+    this.loadAndRenderChart(this.filters);
   }
   getFormattedDate(value: any): string {
     if (!(value instanceof Date)) return '';
@@ -274,4 +338,42 @@ ngAfterViewInit() {
     this.destroy$.complete();
   }
 
+  downloadCSV() {
+    const filePath = '/assets/ecosystem.csv'; // Adjust path as needed
+    const link = document.createElement('a');
+    link.href = filePath;
+    link.download = 'ecosystem.csv'; // file name when downloaded
+    link.click();
+  }
+upload() {
+  const dialogRef = this.dialog.open(FileUploadDialogComponent, {
+    width: '400px',
+    disableClose: true,
+  });
+
+  dialogRef.afterClosed().subscribe((file: File | null) => {
+    if (!file) return;
+
+    const formData = new FormData();
+    formData.append('fileBytes', file);
+
+    this.configService.upload(file, this.data.uploadUrl).subscribe({
+      next: (res: any) => {
+        this.snackBar.open(res.message, 'Close', {
+          duration: 5000,
+          horizontalPosition: 'right',
+          verticalPosition: 'top',
+        });
+      },
+      error: () => {
+        this.snackBar.open('Upload error', 'Close', {
+          duration: 5000,
+          horizontalPosition: 'right',
+          verticalPosition: 'top',
+          panelClass: ['snackbar-error'],
+        });
+      },
+    });
+  });
+}
 }

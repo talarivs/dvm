@@ -42,8 +42,8 @@ export class TopBarComponent {
     ],
     'Ideation': [
       { name: 'AOP Planning', icon: 'assessment', path: '/aop-planning' },
-      { name: 'Sim Planning', icon: 'event_note', path: 'ideation/simulation' },
-      { name: 'Ideas Hopper', icon: 'lightbulb', path: 'ideation/ideation' },
+      { name: 'Sim Planning', icon: 'event_note', path: '/sim-planning' },
+      { name: 'Ideas Hopper', icon: 'lightbulb', path: '/ideas-hopper' },
     ],
     'Current Projects': [
       { name: 'Project List', icon: 'folder_open', path: '/project-list' },

@@ -87,7 +87,6 @@ export class GlobalService {
     newFilters: { [key: string]: string[] } = {},
     widgetId?: string,
   ): void {
-    console.log("update")
     // Ensure we always work inside the filter object
     const where: any = this.defaultWhere?.filter
       ? { ...this.defaultWhere.filter }
