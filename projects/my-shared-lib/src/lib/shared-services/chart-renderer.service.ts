@@ -106,7 +106,7 @@ export class ChartRendererService {
             case 'dynamic-table':
                 component = DynamicTableComponent;
                 break;
-                break;    
+                 
             case 'sidebar':
                 component = SideNavbarComponent;
                 break;        
