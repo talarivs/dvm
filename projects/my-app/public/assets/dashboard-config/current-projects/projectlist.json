@@ -78,12 +78,13 @@
                             "editable": true
                         },
                         {
-                            "name": "Total Cost ($)",
-                            "prop": "total_cost",
-                            "editable": true,
-                            "type": "text"
+                           "name": "Total Cost ($)",
+                           "prop": "total_cost",
+                           "editable": true,
+                           "type": "number",
+                           "format": "number:0,0"
                         },
-                        {
+			{
                             "name": "Annual Volumes",
                             "prop": "year_1_volumes",
                             "editable": true
