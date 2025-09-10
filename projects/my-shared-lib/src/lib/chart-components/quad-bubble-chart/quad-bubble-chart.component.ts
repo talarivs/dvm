@@ -97,189 +97,69 @@ export class QuadBubbleChartComponent implements AfterViewInit, OnDestroy {
       });
   }
 
-  private renderChart(rawData: any): void {
-  echarts.registerTransform(ecStat.transform.clustering);
+//   private renderChart(rawData: any): void {
+//   echarts.registerTransform(ecStat.transform.clustering);
 
-  // Extract quadrants
-  const raw = this.resolvePath(rawData, this.data.series);
+//   // Extract quadrants
+//   const raw = this.resolvePath(rawData, this.data.series);
 
-  const clusterCount = this.data.clusterCount || 4;
-  const baseSize = this.data.symbolSize || 15;
+//   const clusterCount = this.data.clusterCount || 4;
+//   const baseSize = this.data.symbolSize || 15;
 
-  // Convert {name, value:[x,y,size]} → [x,y,size,name]
-  const extractPoints = (arr: any[] = []) =>
-    arr.map(d => [d.value[0], d.value[1], d.value[2] ?? 1, d.name]);
+//   // Convert {name, value:[x,y,size]} → [x,y,size,name]
+//   const extractPoints = (arr: any[] = []) =>
+//     arr.map(d => [d.value[0], d.value[1], d.value[2] ?? 1, d.name]);
 
-  const fullPoints = [
-    ...extractPoints(raw?.q1),
-    ...extractPoints(raw?.q2),
-    ...extractPoints(raw?.q3),
-    ...extractPoints(raw?.q4)
-  ];
+//   const fullPoints = [
+//     ...extractPoints(raw?.q1),
+//     ...extractPoints(raw?.q2),
+//     ...extractPoints(raw?.q3),
+//     ...extractPoints(raw?.q4)
+//   ];
 
-  if (fullPoints.length === 0) {
-    this.hasError = true;
-    this.errorMessage = 'No data available for chart.';
-    this.chart.clear();
-    return;
-  }
-
-  // Numeric dataset for clustering: [x,y,size]
-  const numericPoints = fullPoints.map(p => [p[0], p[1], p[2]]);
-
-  const CLUSTER_DIM = 3; // cluster index will be added at this position
-
-  const COLOR_ALL = this.data.bubbleColors ?? [
-    '#37A2DA', '#e06343', '#37a354',
-    '#b55dba', '#b5bd48', '#8378EA', '#96BFFF'
-  ];
-
-  const option: echarts.EChartsOption = {
-    dataset: [
-      { source: fullPoints },       // with name
-      { source: numericPoints },    // numeric only
-      {
-        source: numericPoints,
-        transform: {
-          type: 'ecStat:clustering',
-          config: {
-            clusterCount,
-            outputType: 'single',
-            outputClusterIndexDimension: CLUSTER_DIM
-          }
-        }
-      }
-    ],
-    tooltip: {
-      trigger: 'item',
-      formatter: (params: any) => {
-        const fullData = fullPoints[params.dataIndex];
-        return `
-          <b>${fullData[3]}</b><br/>
-          X: ${fullData[0]}<br/>
-          Y: ${fullData[1]}<br/>
-          Size: ${fullData[2]}<br/>
-          Cluster: ${params.value[CLUSTER_DIM]}
-        `;
-      }
-    },
-    visualMap: {
-      type: 'piecewise',
-      dimension: CLUSTER_DIM,
-      pieces: Array.from({ length: clusterCount }, (_, i) => ({
-        value: i,
-        label: `Cluster ${i + 1}`,
-        color: COLOR_ALL[i % COLOR_ALL.length]
-      }))
-    },
-    xAxis: { ...this.data.xAxis },
-    yAxis: { ...this.data.yAxis },
-    grid: { left: 60, right: 20, top: 20, bottom: 40 },
-    series: [
-      {
-        type: 'scatter',
-        datasetIndex: 2, // clustered dataset
-        encode: { x: 0, y: 1, tooltip: [0, 1, 2] },
-        symbolSize: (val: any) => Math.sqrt(val[2]) / 2 + baseSize,
-        itemStyle: {
-          color: (params: any) => {
-            const clusterIdx = params.value[CLUSTER_DIM];
-            return COLOR_ALL[clusterIdx % COLOR_ALL.length];
-          }
-        },
-        markArea: { silent: true, data: this.getQuadrantAreas() }
-      }
-    ]
-  };
-
-  this.chart.setOption(option);
-}
-
-
-// private renderChart(rawData: any): void {
-//   // echarts.registerTransform(ecStat.transform.clustering);
-
-//   const raw = rawData.responseData?.[0];
-//   console.log(raw)
-//   if (!raw) {
+//   if (fullPoints.length === 0) {
 //     this.hasError = true;
 //     this.errorMessage = 'No data available for chart.';
 //     this.chart.clear();
 //     return;
 //   }
 
-//   const clusterCount = this.data.clusterCount || 4;
-//   console.log(clusterCount)
-//   const baseSize = this.data.symbolSize || 15;
-//   console.log(baseSize)
-
-//   const extractPoints = (arr: any[] = []) =>
-//     arr.map(d => [
-//       d.value[0],         // x (numeric)
-//       d.value[1],         // y (numeric)
-//       d.value[2],         // revenue (numeric, for size)
-//       d.name,             // name (string)
-//       d.keyCompetitor,    // competitor (string)
-//       d.segment_code      // segment (string)
-//     ]);
-
-//     console.log(extractPoints(raw.q2))
-//   const
-//    fullPoints = [  // Original mixed dataset for tooltips
-//     ...extractPoints(raw.q1),
-//     ...extractPoints(raw.q2),
-//     ...extractPoints(raw.q3),
-//     ...extractPoints(raw.q4)
-//   ];
-//   console.log(fullPoints)
-
-//   // NEW: Numeric-only points for clustering (x, y, revenue only)
+//   // Numeric dataset for clustering: [x,y,size]
 //   const numericPoints = fullPoints.map(p => [p[0], p[1], p[2]]);
-//   console.log("numericPoints",numericPoints)
 
-//   if (numericPoints.length === 0) {
-//     this.chart.clear();
-//     return;
-//   }
-
-//   const CLUSTER_DIM = 3;  // Cluster index added as 4th dimension (index 3) in numeric dataset
+//   const CLUSTER_DIM = 3; // cluster index will be added at this position
 
 //   const COLOR_ALL = this.data.bubbleColors ?? [
 //     '#37A2DA', '#e06343', '#37a354',
 //     '#b55dba', '#b5bd48', '#8378EA', '#96BFFF'
 //   ];
 
-//   // Pre-compute sizes for all points (for symbolSize function)
 //   const option: echarts.EChartsOption = {
 //     dataset: [
-//       { source: fullPoints },  // Dataset 0: Full data (for tooltips, size)
-//       { source: numericPoints },  // Dataset 1: Numeric only (for clustering input)
+//       { source: fullPoints },       // with name
+//       { source: numericPoints },    // numeric only
 //       {
-//         source: numericPoints,  // Dataset 2: Clustered output
+//         source: numericPoints,
 //         transform: {
 //           type: 'ecStat:clustering',
 //           config: {
 //             clusterCount,
 //             outputType: 'single',
-//             outputClusterIndexDimension: CLUSTER_DIM  // Adds cluster as [x, y, revenue, cluster]
+//             outputClusterIndexDimension: CLUSTER_DIM
 //           }
 //         }
 //       }
 //     ],
-//     legend: this.data.legend,
 //     tooltip: {
 //       trigger: 'item',
 //       formatter: (params: any) => {
-//         // Use full data from dataset 0, but get cluster from transformed
 //         const fullData = fullPoints[params.dataIndex];
-//         const clusterData = params.value;  // From clustered dataset
 //         return `
-//           <b>${fullData[3]}</b> (${fullData[4]})<br/>
-//           Segment: ${fullData[5]}<br/>
+//           <b>${fullData[3]}</b><br/>
 //           X: ${fullData[0]}<br/>
 //           Y: ${fullData[1]}<br/>
-//           Revenue: ${fullData[2]}<br/>
-//           Cluster: ${clusterData[CLUSTER_DIM]}
+//           Size: ${fullData[2]}<br/>
+//           Cluster: ${params.value[CLUSTER_DIM]}
 //         `;
 //       }
 //     },
@@ -298,17 +178,9 @@ export class QuadBubbleChartComponent implements AfterViewInit, OnDestroy {
 //     series: [
 //       {
 //         type: 'scatter',
-//         // Use clustered dataset for x/y/color, but size from full data
-//         datasetIndex: 2,  // Clustered numeric data
-//         encode: { 
-//           x: 0, 
-//           y: 1, 
-//           symbolSize: 2 // Map revenue (dimension 2) to symbol size
-//         },
-//         symbolSize: [15, 70], // Min and max size for bubbles
-//         label: this.data.select?.label ?? {},
-//         emphasis: this.data.emphasis ?? {},
-//         // Color by cluster (visualMap handles it, but fallback)
+//         datasetIndex: 2, // clustered dataset
+//         encode: { x: 0, y: 1, tooltip: [0, 1, 2] },
+//         symbolSize: (val: any) => Math.sqrt(val[2]) / 2 + baseSize,
 //         itemStyle: {
 //           color: (params: any) => {
 //             const clusterIdx = params.value[CLUSTER_DIM];
@@ -322,6 +194,88 @@ export class QuadBubbleChartComponent implements AfterViewInit, OnDestroy {
 
 //   this.chart.setOption(option);
 // }
+
+
+private renderChart(rawData: any): void {
+    echarts.registerTransform(ecStat.transform.clustering);
+
+    const raw = this.resolvePath(rawData, this.data.series);
+    const clusterCount = this.data.clusterCount || 4;
+    const symbolSize = this.data.symbolSize || 15;
+
+    const points: number[][] = [
+      ...(raw?.q1 ?? []),
+      ...(raw?.q2 ?? []),
+      ...(raw?.q3 ?? []),
+      ...(raw?.q4 ?? [])
+    ];
+
+    const dimensionClusterIndex = 2;
+
+    const COLOR_ALL = [
+      '#37A2DA', '#e06343', '#37a354',
+      '#b55dba', '#b5bd48', '#8378EA', '#96BFFF'
+    ];
+
+    const option: echarts.EChartsOption = {
+      dataset: [
+        { source: points },
+        {
+          transform: {
+            type: 'ecStat:clustering',
+            config: {
+              clusterCount,
+              outputType: 'single',
+              outputClusterIndexDimension: dimensionClusterIndex
+            }
+          }
+        }
+      ],
+      tooltip: {
+        trigger: 'item',
+        formatter: (params: any) => `x: ${params.data[0]}, y: ${params.data[1]}`
+      },
+      visualMap: {
+        type: 'piecewise',
+        dimension: dimensionClusterIndex,
+        selectedMode: 'multiple',
+        pieces: Array.from({ length: clusterCount }, (_, i) => ({
+          value: i,
+          label: `Cluster ${i}`,
+          color: COLOR_ALL[i]
+        }))
+      },
+      xAxis: {
+        min: this.data.xAxis?.min ?? 0,
+        max: this.data.xAxis?.max ?? 10,
+        splitLine: { show: false }
+      },
+      yAxis: {
+        min: this.data.yAxis?.min ?? 0,
+        max: this.data.yAxis?.max ?? 10,
+        splitLine: { show: false }
+      },
+      grid: { left: 60, right: 20, top: 20, bottom: 30 },
+      series: [
+        {
+          type: 'scatter',
+          datasetIndex: 1,
+          encode: { tooltip: [0, 1] },
+          symbolSize,
+          itemStyle: {
+            borderColor: 'transparent'
+          },
+          markArea: {
+            silent: true,
+            itemStyle: { opacity: 0.2 },
+            data: this.getQuadrantAreas()
+          }
+        }
+      ]
+    };
+
+    this.chart.setOption(option);
+  }
 
 
 
@@ -338,6 +292,9 @@ export class QuadBubbleChartComponent implements AfterViewInit, OnDestroy {
   }
 
   private resolvePath(obj: any, path: string): any {
+    if (!path) {
+      return obj;
+    }
     return path.split('.').reduce((o, key) => (o ? o[key] : undefined), obj);
   }
 
