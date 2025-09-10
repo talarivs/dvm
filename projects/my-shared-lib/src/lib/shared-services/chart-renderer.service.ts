@@ -22,6 +22,7 @@ import { BarBubbleComponent } from '../chart-components/bar-bubble/bar-bubble.co
 import { LandingPageComponent } from '../../../../my-app/src/app/landing-page/landing-page.component';
 import { DynamicTableComponent } from '../chart-components/dynamic-table/dynamic-table.component';
 import { SideNavbarComponent } from '../chart-components/side-navbar/side-navbar.component';
+import { TreeDrillDownComponent } from '../chart-components/tree-drill-down/tree-drill-down.component';
 
 
 @Injectable({
@@ -70,6 +71,9 @@ export class ChartRendererService {
             case 'drill-down':
                 component = DrillDownComponent;
                 break;
+            case 'tree-drill-down':
+                component = TreeDrillDownComponent;
+                break;    
             case 'horizontal-bar-chart':
                 component = HorizontalBarChartComponent;
                 break;
