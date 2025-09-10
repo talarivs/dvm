@@ -1,0 +1,18 @@
+{
+    "vpcr_type": {
+        "headres": [],
+        "attributes": []
+    },
+    "vpi": {
+        "headres": [],
+        "attributes": []
+    },
+    "pps/implementation": {
+        "headres": [],
+        "attributes": []
+    },
+    "fap": {
+        "headres": [],
+        "attributes": []
+    }
+}

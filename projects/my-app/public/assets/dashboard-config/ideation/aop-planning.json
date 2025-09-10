@@ -1,0 +1,56 @@
+{
+  "dashboard-name": "AOP Planning",
+  "filters": {
+    "layout": "rows"
+  },
+  "customFilters": {
+    "content": [
+      {
+        "name": "Project Type",
+        "key": "source",
+        "type": "dropdown",
+        "isMultiSelect": false,
+        "data": [
+          {
+            "viewValue": "VPCR",
+            "source": ["VPCR"]
+          },
+          {
+            "viewValue": "VPI",
+            "source": ["VPI"]
+          },
+          {
+            "viewValue": "PPS/Implementation",
+            "source": ["PPS/Implementation"]
+          },
+          {
+            "viewValue": "FAP",
+            "source": ["FAP"]
+          }
+        ],
+        "attributeNames":[],
+        "headers":[]
+      }
+    ]
+  },
+  "pageContent": [
+    {
+      "id": "row1",
+      "columns": [
+        {
+          "widgetId": "widget1",
+          "type": "dynamic-table",
+          "class": " col-12 col-md-12 col-sm-12 col-lg-12",
+          "apiUrl": "https://cphm.dev.simadvisory.com/phe/spriced/application/ideation",
+          "respKey": "phe_read_ideation",
+          "saveUrl":"https://cphm.dev.simadvisory.com/platform/api/v1/tml",
+          "functionName": "IdeationReadService",
+          "multiHeader": true,
+          "headerUrl": "assets/header-attribute/aop-planning.json",
+          "editMode": true,
+          "additionalFilters":[{"project_category":["AOP"]},{"is_deleted":[false]}]
+        }
+      ]
+    }
+  ]
+}
