@@ -14,6 +14,8 @@ import {
   OnInit,
   Output,
 } from '@angular/core';
+import { TemplateRef, ViewChild } from '@angular/core';
+
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatIconModule } from '@angular/material/icon';
 import { MatExpansionModule } from '@angular/material/expansion';
@@ -22,6 +24,10 @@ import { debounceTime, Subject, takeUntil } from 'rxjs';
 import { CommonModule } from '@angular/common';
 import { ConfigService } from '../../shared-services/config.service';
 import { GlobalFilterService } from '../../shared-services/global-filter-service';
+import { Overlay, OverlayRef } from '@angular/cdk/overlay';
+import { TemplatePortal } from '@angular/cdk/portal';
+import { ViewContainerRef } from '@angular/core';
+// import { TooltiptableComponent } from '../../global-components/tooltiptable/tooltiptable.component';
 
 @Component({
   selector: 'app-tree-drill-down',
@@ -31,6 +37,7 @@ import { GlobalFilterService } from '../../shared-services/global-filter-service
     MatIconModule,
     MatTooltipModule,
     FormsModule,
+    
   ],
   templateUrl: './tree-drill-down.component.html',
   styleUrl: './tree-drill-down.component.scss',
@@ -43,7 +50,9 @@ import { GlobalFilterService } from '../../shared-services/global-filter-service
   ],
 })
 export class TreeDrillDownComponent implements OnInit, OnDestroy {
+  overlayRef!: OverlayRef;
   @Input() data!: any; // will have widgetId, apiUrl etc.
+  @ViewChild('tooltipTpl') tooltipTpl!: TemplateRef<any>;
 
   @Output() simulate = new EventEmitter<void>();
 
@@ -51,12 +60,17 @@ export class TreeDrillDownComponent implements OnInit, OnDestroy {
  
   def: any;
   scores: any;
+  show = false;
+showTableTooltip: string | null = null;
+
 
   private previousExpansionState: any[] = [];
   private simulateSubject = new Subject<void>();
   private destroy$ = new Subject<void>();
 
   constructor(
+    private overlay: Overlay,
+  private vcr: ViewContainerRef,
     private configService: ConfigService,
     private globalFilterService: GlobalFilterService,
     private cdr: ChangeDetectorRef
@@ -95,20 +109,37 @@ export class TreeDrillDownComponent implements OnInit, OnDestroy {
   /**
    * Loads API data using ConfigService
    */
-  private loadAndRenderTree(filters?: any): void {
+ private loadAndRenderTree(filters?: any): void {
   if (!this.data?.apiUrl) return;
 
+  // 1. Load tree data
   this.configService.getConfig(this.data.apiUrl, filters).subscribe({
     next: (res: any) => {
       this.renderTree(res?.[this.data.value]); 
-      console.log('Tree Drilldown Data:', res);
-      // uses "responseData" field in your JSON
     },
     error: () => {
       console.error('Error loading tree drilldown data');
     },
   });
+
+  // 2. Load tooltip definitions if definitionUrl is provided
+  if (this.data?.definitionUrl) {
+    this.configService.getConfig(this.data.definitionUrl).subscribe({
+      next: (res: any) => {
+        this.def = res;
+        this.cdr.detectChanges();
+      },
+      error: () => {
+        console.error('Error loading tooltip definitions');
+      },
+    });
+  }
 }
+
+getToolTip(name: string): string {
+  return this.def?.[name] || 'No definition available';
+}
+
   /**
    * Handles applying new API data to the component
    */
@@ -152,12 +183,7 @@ private renderTree(treeData?: any): void {
     this.cdr.detectChanges();
   }
 
-  /**
-   * Tooltip definition
-   */
-  getToolTip(name: string): string {
-    return this.def?.[name] || 'No definition available';
-  }
+
 
   /**
    * Score validation logic
@@ -199,6 +225,7 @@ private renderTree(treeData?: any): void {
    * Tooltip table data logic
    */
   getTooltipTableData(name: string) {
+    // console.log('Getting tooltip table data for:', name);
     switch (name) {
       case 'Quality Costs as % of Sales Score':
         return {
@@ -268,4 +295,31 @@ private renderTree(treeData?: any): void {
         return null;
     }
   }
+
+  showTooltip(origin: HTMLElement, tpl: TemplateRef<any>) {
+  if (this.overlayRef) {
+    this.overlayRef.detach();
+  }
+
+  const positionStrategy = this.overlay.position()
+    .flexibleConnectedTo(origin)
+    .withPositions([
+      { originX: 'start', originY: 'center', overlayX: 'end', overlayY: 'center', offsetX: -10 }
+    ]);
+
+  this.overlayRef = this.overlay.create({
+    positionStrategy,
+    hasBackdrop: false,
+    scrollStrategy: this.overlay.scrollStrategies.reposition(),
+    panelClass: 'custom-tooltip-panel'
+  });
+
+  this.overlayRef.attach(new TemplatePortal(tpl, this.vcr));
+}
+
+hideTooltip() {
+  if (this.overlayRef) {
+    this.overlayRef.detach();
+  }
+}
 }

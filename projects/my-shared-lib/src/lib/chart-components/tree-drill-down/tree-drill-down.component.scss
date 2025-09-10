@@ -142,3 +142,27 @@ mat-expansion-panel.custom-panel {
   border: 1px solid #ccc;
   height: 20px;
 }
+
+
+.custom-tooltip-panel {
+  background: #6995db;
+  color: white;
+  border-radius: 6px;
+  padding: 6px;
+  font-size: 12px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+  max-width: 260px;
+}
+
+.tooltip-wrapper table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 12px;
+}
+
+.tooltip-wrapper th,
+.tooltip-wrapper td {
+  border: 1px solid white;
+  padding: 4px;
+  text-align: center;
+}
