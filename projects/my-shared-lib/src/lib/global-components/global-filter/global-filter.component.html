@@ -1,6 +1,6 @@
 <!-- <span class="head">Product Health Index</span> -->
 
-<div class="box" [ngClass]="config.layout">
+<div class="box" [ngClass]="config?.layout || 'columns'">
   <div>
     <mat-form-field>
       <mat-label style="color: black; font-weight: 600; font-size: 1.1rem">Segment</mat-label>
