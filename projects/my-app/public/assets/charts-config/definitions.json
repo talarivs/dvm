@@ -1,0 +1,43 @@
+{
+  "Product Fit for Market Score": "Product's compliance with market standards on Key Buying Factors,lead time and quality",
+  "Compliance with KBFs": "Product performance on the key parameters that influence customer purchasing behaviour",
+  "TCO": "Includes fuel consumption,maintenance, and rebuild cost. It excludes the initial price for new first fit engines, which is covered under Affordability. \n Eg: If TCO is lower than market average it should get assigned a score above 5",
+  "Affordability": "Score based on Initial purchase price for new first fit engines, covering upfront capital investment. \n Eg: If Engine price is lower than market average it should get assigned a score above 5",
+  "Availability": "Score based on Uptime and reliability; reflects how consistently the engine stays operational.  \n Eg: If Availability is higher than market average it should get assigned a score above 5",
+  "Sustainability": "Emissions capability to meet regulatory standards, and bridge capability hybrid solutions or alternative fuels for reduced GHG emissions.  \n Eg: If Sustainability is higher than market average it should get assigned a score above 5.",
+  "Productivity": "Score based on Engine’s ability to deliver power and better transient performance, contributing to machine efficiency and output.  \n Eg: If Productivity is higher than market average it should get assigned a score above 5.",
+  "affordability": "Score based on Initial purchase price for new first fit engines, covering upfront capital investment.  \n Eg: If Engine price is lower than market average it should get assigned a score above 5",
+  "availability": "Score based on Uptime and reliability; reflects how consistently the engine stays operational.  \n Eg: If Availability is higher than market average it should get assigned a score above 5.",
+  "sustainability": "Score based on Emissions capability to meet regulatory standards, and bridge capability hybrid solutions or alternative fuels for reduced GHG emissions.  \n Eg: If Sustainability is higher than market average it should get assigned a score above 5.",
+  "productivity": "Score based on Engine’s ability to deliver power and better transient performance, contributing to machine efficiency and output.  \n Eg: If Productivity is higher than market average it should get assigned a score above 5.",
+  "Lead Times": "Cummins lead time compared to market standards",
+  "Actual Lead Time (weeks)": "Lead Times from manufacturing plants (99 -> MD)",
+  "Market Expected Lead Time (weeks)": "Market Expected Lead Time",
+  "Quality Costs as % of Sales Score": "Denotes if quality cost as % of sale is within standard limits (1 is > 5%; 10 is <1%; score decreases by 1 with increments of 0.5%)",
+  "Warranty Cost ($M)": "Warranty spends actuals",
+  "Reactive Cost ($M)": "Reactive policies spends actuals",
+  "Proactive Cost ($M)": "Field Action Plans and Proactive measures spends actuals",
+  "Quality as % of Sale": "Total quality cost as % of sale",
+
+
+  "Financial & Strategic Significance Score": "Financial attractiveness and strategic importance of a product to IM/Cummins",
+  
+  "Revenue Score": "Score based on First-fit engines revenue (Mining: 1 is <$4m; 2 - 9 is between $4m-$20m; 10 is >$20m) (Non Mining: 1 is <$0.4m; 2 - 9 is between $0.4m-$7m; 10 is > $7m)",
+  "Revenue ($M)": "First-fit engines revenue",
+  "Actual Revenue ($M)": "First-fit engines revenue",
+  "Aftermarket revenue as % of projected entitlement Score": "Score based on % of aftermarket revenue that was realized out of entitlement (1 is <25%; 2 - 9 is between 25-99%%; 10 is >99%)",
+  "Forecasted Aftermarket Revenue ($M)": "Expected Aftermarket revenue based on First-fit sales",
+  "Actual Aftermarket Revenue ($M)": "Aftermarket Revenue",
+  "Revenue as % of Forecasted revenue" : "Actual Revenue as % of Forecasted revenue",
+  "Aftermarket revenue as % of Forecasted aftermarket revenue": "% of aftermarket revenue that was realized out of entitlement",
+  "Aftermarket revenue" : "Aftermarket Revenue Score",
+  "Product Cost % Difference" : "Percentage difference of Product Cost and Base Cost",
+  "Profitability / FF GM % (New Engines)": "Score based on Profitability % (1 is <20%; 2 - 9 is between 20%-51%; 10 is >51%)",
+  "Profitability %": "Profitability %",
+  
+  "Product Cost $/HP (Reactive Cost)": "Click on the (i) icon to download the specifics for Product Cost Calculation",
+  "Quarter $/HP": "Product Cost $/HP",
+  "Base $/HP" : "Base Cost $/HP",
+  
+  "Strategic Importance": "Score based on importance of a product based on Key segment and Key customers(1= Neither key market (mining) nor key customer (top 10 OEMs) 5= Either key market or key customer 10 = Both key market and key customer)"
+}

@@ -116,7 +116,7 @@ export class ConfigService {
     return params;
   }
 
-  getApi(url: string, filters?: any, functionName?: any, attributeNames: any = [], costFilter: any = null, method = 'post'): Observable<any> {
+  getApi(url: string, filters?: any, functionName?: any, attributeNames: any = [], costFilter: any = null, includeMasterFilter = false, method = 'post'): Observable<any> {
     const useQueryParams = filters?.useQueryParams === true;
     let payload: any;
     if (costFilter != null) {
@@ -125,7 +125,7 @@ export class ConfigService {
         "version": "1.0",
         "requestData": {
           costFilter: costFilter,
-          "filter": this.createPayload(filters, attributeNames, functionName)
+          "filter": this.createPayload(filters, attributeNames, includeMasterFilter)
         }
       }
     }
@@ -134,7 +134,7 @@ export class ConfigService {
         "functionName": functionName,
         "version": "1.0",
         "requestData": {
-          "filter": this.createPayload(filters, attributeNames, functionName)
+          "filter": this.createPayload(filters, attributeNames, includeMasterFilter)
         }
       }
     }
@@ -149,116 +149,54 @@ export class ConfigService {
       : this.http.get(url, { params: queryParams });
   }
 
+  createPayload(filters: { [key: string]: string[] }, attributeNames: string[] = [], includeMasterFilter = false) {
 
-  // createPayload(filters: { [key: string]: string[] }, attributeNames = [], functionName: string) {
-  //   if (functionName == 'ProductMetrics') {
-  //   filters['market_segment'] = [''];
-  // }
-  // else{
-  //   filters['masterfilter'] = ['Include'];
-  // }
-  //   const keys = Object.keys(filters);
+    if (includeMasterFilter) {
+            filters['masterfilter'] = ['Include'];
 
-  //   const where = keys
-  //     .map((key, index) => {
-  //       let values = filters[key];
-  //       // Skip if empty or contains only 'All'
-  //       if (!values || values.length === 0 || values.includes("All")) {
-  //         return null;
-  //       }
+    }
+    else {
+ delete filters['masterfilter']; 
 
-  //       // Special handling for cleaned_vertical
-  //       if (key === "cleaned_vertical") {
-  //         values = values.map(v =>
-  //           v.toLowerCase() === "o&g"
-  //             ? "OIL & GAS"
-  //             : v.toUpperCase()
-  //         );
-  //       }
+    }
 
-  //       return {
-  //         attributeName: key,
-  //         operator: "IN",
-  //         attributeValue: values,
-  //         logicalOperator: ""
-  //       };
-  //     })
-  //     .filter(Boolean) // remove nulls
-  //     .map((condition, index, arr) => ({
-  //       ...condition!,
-  //       logicalOperator: index === arr.length - 1 ? "" : "AND"
-  //     }));
+    const keys = Object.keys(filters);
 
-  //   return {
-  //     attributeNames: attributeNames,
-  //     where,
-  //     join: {},
-  //     orderBy: {}
-  //   };
-  // }
-
-  createPayload(filters: { [key: string]: string[] }, attributeNames: string[] = [], functionName: string) {
-  if (functionName === 'ProductMetrics') {
-    return {
-      entity: 'product_header',
-      attributeNames: attributeNames, // coming from config
-      filterName: '',
-      where: [
-        {
-          attributeName: 'market_segment',
-          operator: '=',
-          attributeValue: filters['market_segment'] ?? [],
-          scope: ''
+    const where = keys
+      .map((key) => {
+        let values = filters[key];
+        if (!values || values.length === 0 || values.includes('All')) {
+          return null;
         }
-      ],
+
+        if (key === 'cleaned_vertical') {
+          values = values.map(v =>
+            v.toLowerCase() === 'o&g' ? 'OIL & GAS' : v.toUpperCase()
+          );
+        }
+
+        return {
+          attributeName: key,
+          operator: 'IN',
+          attributeValue: values,
+          logicalOperator: ''
+        };
+      })
+      .filter(Boolean)
+      .map((condition, index, arr) => ({
+        ...condition!,
+        logicalOperator: index === arr.length - 1 ? '' : 'AND'
+      }));
+
+    return {
+      attributeNames: attributeNames,
+      where,
       join: {},
       orderBy: {}
     };
   }
 
-
-  // Generic case for other dashboards
-  filters['masterfilter'] = ['Include'];
-
-  const keys = Object.keys(filters);
-
-  const where = keys
-    .map((key) => {
-      let values = filters[key];
-      if (!values || values.length === 0 || values.includes('All')) {
-        return null;
-      }
-
-      if (key === 'cleaned_vertical') {
-        values = values.map(v =>
-          v.toLowerCase() === 'o&g' ? 'OIL & GAS' : v.toUpperCase()
-        );
-      }
-
-      return {
-        attributeName: key,
-        operator: 'IN',
-        attributeValue: values,
-        logicalOperator: ''
-      };
-    })
-    .filter(Boolean)
-    .map((condition, index, arr) => ({
-      ...condition!,
-      logicalOperator: index === arr.length - 1 ? '' : 'AND'
-    }));
-
-  return {
-    attributeNames: attributeNames,
-    where,
-    join: {},
-    orderBy: {}
-  };
-}
-
-
-
- getHeadernAttribute(url: string) {
+  getConfigData(url: string) {
     return this.http.get(url);
   }
 
@@ -290,17 +228,17 @@ export class ConfigService {
     return this.http.post(url, finalPayload);
   }
 
-      upload(file: File,url:string): Observable<any> {
-        return this.http.post(
-          url,
-          file, // send the File (Blob) directly as the body
-          {
-            headers: new HttpHeaders({ 'Content-Type': 'application/octet-stream' }),
-            withCredentials: true, // keep if you rely on cookies; otherwise remove
-            responseType: 'json',
-          }
-        );
+  upload(file: File, url: string): Observable<any> {
+    return this.http.post(
+      url,
+      file, // send the File (Blob) directly as the body
+      {
+        headers: new HttpHeaders({ 'Content-Type': 'application/octet-stream' }),
+        withCredentials: true, // keep if you rely on cookies; otherwise remove
+        responseType: 'json',
       }
+    );
+  }
 
 
   getConfig(url: string, filters?: any, method = 'post', isTable = false): Observable<any> {
