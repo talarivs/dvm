@@ -218,7 +218,43 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
       },
 
       tooltip: {
-        position: 'right',
+          trigger: 'item',
+          confine: false,
+          position: (
+            point: [number, number],
+            params: any,
+            dom: HTMLElement,
+            rect: any,
+            size: { viewSize: number[]; contentSize: number[] }
+          ) => {
+            const [x, y] = point;
+            const viewWidth = size.viewSize[0];
+            const viewHeight = size.viewSize[1];
+            const boxWidth = size.contentSize[0];
+            const boxHeight = size.contentSize[1];
+
+            let posX = x + 20;
+            let posY = y + 20;
+
+            // Prevent bottom overflow
+            if (posY + boxHeight > viewHeight) {
+              posY = y - boxHeight - 20;
+            }
+            // Prevent right overflow
+            if (posX + boxWidth > viewWidth) {
+              posX = x - boxWidth - 20;
+            }
+            //  Prevent left overflow
+            if (posX < 0) {
+              posX = 10; // small padding from left edge
+            }
+            //  Prevent top overflow
+            if (posY < 0) {
+              posY = 10; // small padding from top edge
+            }
+
+            return [posX, posY];
+          },
         formatter: (params: any) => {
           if (!config || config.tooltip !== 'custom') {
             return `${params.seriesName}<br/>${params.name}: ${params.value}`;
