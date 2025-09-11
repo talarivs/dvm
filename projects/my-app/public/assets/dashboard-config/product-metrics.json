@@ -1,8 +1,20 @@
 {
     "dashboard-name": "Product Metrics",
-    "filters": {
-        "layout": "rows"
-    },
+   "filters": {
+    "layout": "rows",
+    "legendTable": {
+      "title": "My Legend",
+      "columns": 2,
+      "rows": 2,
+      "options": [
+        "MIN - Mining",
+        "OG - Oil & Gas",
+        "MX- Marine",
+        "G - Gas"
+      ]
+    }
+  },
+    
     "pageContent": [
          {
       "id": "row1",

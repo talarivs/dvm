@@ -2,7 +2,7 @@
   width: 100%;
   border-spacing: 0;
   border: 1px solid #ddd;
-  border-radius: 6px;
+  border-radius: 4px;
   overflow: hidden;
   font-weight: 600;
   font-size: 14px;
@@ -14,7 +14,7 @@
 
   tr:not(:last-child) td {
     border-bottom: 1px solid #ddd;
-  }
+  }Z
 
   tr td:not(:last-child) {
     border-right: 1px solid #ddd;

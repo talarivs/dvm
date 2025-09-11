@@ -66,19 +66,8 @@
           "editable": true
           
           
-        },
-        {
-    "widgetId": "widget13",
-    "type": "legend-table",
-    "title": "My Legend",
-    "class": "col-12",
-    "columns": 3,
-    "options": [
-      "Value 1", "Value 2", "Value 3",
-      "Value 4", "Value 5", "Value 6",
-      "Value 7", "Value 8", "Value 9"
-    ]
-  }
+        }
+        
       ]
     }
     ]

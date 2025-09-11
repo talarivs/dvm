@@ -160,7 +160,6 @@ private renderTree(treeData?: any): void {
   }
 
   this.scoreTree = [...treeData];
-  console.log('Score Tree:', this.scoreTree);
   this.previousExpansionState = JSON.parse(JSON.stringify(treeData));
   this.cdr.detectChanges();
 }
