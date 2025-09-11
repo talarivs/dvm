@@ -1,6 +1,6 @@
 <div class="table-body-wrapper" style="position: relative">
   <!-- Tabs -->
-  <div class="tabs-wrapper" *ngIf="data.editable">
+  <div class="tabs-wrapper" *ngIf="data.editMode">
     <div class="custom-tab-container">
       <div class="custom-tab" [class.active]="!isEditMode" (click)="exitEdit()">
         View
@@ -19,20 +19,22 @@
       *ngIf="data.costFilter"
       class="budget-item"
     >
-      <mat-radio-button value="=0" >
+      <mat-radio-button value="=0">
         <label
           >Project cost = 0 or NULL ({{ fullData?.projectsWithZeroCost || 0 }})
-      </label>
+        </label>
       </mat-radio-button>
       <mat-radio-button value="<50k">
         <label
           >Project cost < $50k ({{ fullData?.projectsLessThan50k || 0 }})
-      </label>
+        </label>
       </mat-radio-button>
 
       <mat-radio-button value=">50k">
         <label>
-          Project cost > $50k({{ fullData?.projectsGreaterThan50k || 0 }})</label
+          Project cost > $50k({{
+            fullData?.projectsGreaterThan50k || 0
+          }})</label
         >
       </mat-radio-button>
     </mat-radio-group>
@@ -45,6 +47,24 @@
       <label>Available Budget</label> <input class="budget-box" />
     </div>
     <div *ngIf="isEditMode" class="tool-box">
+      <mat-icon
+        *ngIf="data.upload"
+        class="toolbar-item"
+        matTooltip="Download Sample CSV"
+        (click)="downloadCSV()"
+        style="cursor: pointer"
+      >
+        download
+      </mat-icon>
+      <mat-icon
+        *ngIf="data.upload"
+        class="toolbar-item"
+        matTooltip="Upload File"
+        (click)="upload()"
+        style="cursor: pointer"
+      >
+        upload
+      </mat-icon>
       <mat-icon
         class="toolbar-item"
         matTooltip="Add Row"
@@ -76,7 +96,7 @@
     [rows]="rows"
     [columnMode]="columnMode"
     [headerHeight]="30"
-    [footerHeight]="0"
+    [footerHeight]="20"
     [rowHeight]="'auto'"
     [scrollbarH]="true"
   >
@@ -102,62 +122,68 @@
         </div>
       </ng-template>
     </ngx-datatable-column>
-
-    <ngx-datatable-column
-      *ngFor="let column of data.headers"
-      [name]="column.name"
-      [prop]="column.prop"
-      [width]="column.width || 180"
-    >
-      <ng-template ngx-datatable-header-template>
-        <div
-          [ngClass]="{ 'auto-column-header': column.auto }"
-          style="width: 100%; height: 100%; display: flex; align-items: center"
-        >
-          {{ column.name }}
-          <span *ngIf="column.isNull === false"> **</span>
-        </div>
-      </ng-template>
-      <ng-template
-        ngx-datatable-cell-template
-        let-row="row"
-        let-rowIndex="rowIndex"
+    <ng-container *ngFor="let column of data.headers">
+      <ngx-datatable-column
+        [name]="column.name"
+        [prop]="column.prop"
+        [width]="column.width || 180"
+        *ngIf="!column.showOnEdit || (column.showOnEdit && isEditMode)"
       >
-        <!-- Editable mode -->
-        <ng-container
-          *ngIf="
-            column.editable && isEditMode && !row.is_deleted;
-            else readOnly
-          "
-        >
-          <!-- Dropdown -->
-          <select
-            *ngIf="column.type === 'dropdown'; else textInput"
-            [(ngModel)]="rows[rowIndex][column.prop]"
-            (ngModelChange)="updateCell(rowIndex, column.prop, $event)"
+        <ng-template ngx-datatable-header-template>
+          <div
+            [ngClass]="{ 'auto-column-header': column.auto }"
+            style="
+              width: 100%;
+              height: 100%;
+              display: flex;
+              align-items: center;
+            "
           >
-            <option *ngFor="let option of column.list" [value]="option">
-              {{ option }}
-            </option>
-          </select>
-          <ng-template #textInput>
-            <input
-              [type]="column.type || 'text'"
-              [(ngModel)]="rows[rowIndex][column.prop]"
-              (ngModelChange)="
-                onCellValueChange(rowIndex, column.prop, column.type, $event)
-              "
-            />
-          </ng-template>
-        </ng-container>
-        <!-- Read-only -->
-        <ng-template #readOnly>
-          <span [ngClass]="{ 'deleted-cell': row.is_deleted }">{{
-            row[column.prop]
-          }}</span>
+            {{ column.name }}
+            <span *ngIf="column.isNull === false"> **</span>
+          </div>
         </ng-template>
-      </ng-template>
-    </ngx-datatable-column>
+        <ng-template
+          ngx-datatable-cell-template
+          let-row="row"
+          let-rowIndex="rowIndex"
+        >
+          <!-- Editable mode -->
+          <ng-container
+            *ngIf="
+              column.editable && isEditMode && !row.is_deleted;
+              else readOnly
+            "
+          >
+            <!-- Dropdown -->
+            <select
+              *ngIf="column.type === 'dropdown'; else textInput"
+              [(ngModel)]="rows[rowIndex][column.prop]"
+              (ngModelChange)="updateCell(rowIndex, column.prop, $event)"
+            >
+              <option *ngFor="let option of column.list" [value]="option">
+                {{ option }}
+              </option>
+            </select>
+            <ng-template #textInput>
+              <input
+                [type]="column.type || 'text'"
+                [(ngModel)]="rows[rowIndex][column.prop]"
+                (ngModelChange)="
+                  onCellValueChange(rowIndex, column.prop, column.type, $event)
+                "
+              />
+            </ng-template>
+          </ng-container>
+          <!-- Read-only -->
+          <ng-template #readOnly>
+            <span [ngClass]="{ 'deleted-cell': row.is_deleted }">{{
+              row[column.prop]
+            }}</span>
+          </ng-template>
+        </ng-template>
+      </ngx-datatable-column>
+    </ng-container>
 
     <!-- Delete row -->
     <ngx-datatable-column name="Delete" [width]="80" *ngIf="isEditMode">

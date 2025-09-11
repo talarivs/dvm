@@ -1,4 +1,4 @@
-import { HttpClient, HttpParams } from '@angular/common/http';
+import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { Router } from '@angular/router';
@@ -261,6 +261,47 @@ export class ConfigService {
  getHeadernAttribute(url: string) {
     return this.http.get(url);
   }
+
+  saveData(payload: any, source: string, url: string) {
+    const finalPayload = {
+      "stateVariable": {
+        "workflowId": 252,
+        "transactionStateStore": {}
+      },
+      "requestData": {
+        "source": source,
+        "phe_ecosystem": payload
+      },
+      "responseData": {},
+      "entity": "phe",
+      "batchId": "3e2b4f5d-8a1b-49e5-935a-76d9f9cfa2d4",
+      "workflowId": "a6721d71-18fb-4b88-b97b-2337c5438799",
+      "endpoints": {
+        "phe": [
+          {
+            "version": "1.0",
+            "functionName": "PheInsertUpdateService"
+          }
+        ]
+      },
+      "communicationType": "rest",
+      "version": "1.0"
+    }
+    return this.http.post(url, finalPayload);
+  }
+
+      upload(file: File,url:string): Observable<any> {
+        return this.http.post(
+          url,
+          file, // send the File (Blob) directly as the body
+          {
+            headers: new HttpHeaders({ 'Content-Type': 'application/octet-stream' }),
+            withCredentials: true, // keep if you rely on cookies; otherwise remove
+            responseType: 'json',
+          }
+        );
+      }
+
 
   getConfig(url: string, filters?: any, method = 'post', isTable = false): Observable<any> {
     const useQueryParams = filters?.useQueryParams === true;
