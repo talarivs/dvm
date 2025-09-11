@@ -1,0 +1,21 @@
+
+.scoreInput{
+border: 1px solid lightgrey;
+text-align: center;
+}
+::ng-deep  .ngx-datatable.material .datatable-body {
+  height:50vh !important;
+  overflow-y: scroll;
+}
+.info-icon {
+  font-size: 14px;
+  margin-top: 6px;
+}
+.lower-container
+{
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+  display: flex;
+  justify-content: flex-end;
+  gap:1rem;
+}

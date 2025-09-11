@@ -1,0 +1,130 @@
+<div class="table-actions" *ngIf="isEditMode">
+  <button
+    mat-raised-button
+    color="primary"
+    matTooltip="Add a new row"
+    class="add-row-btn"
+    (click)="addRow()"
+  >
+    <span class="btn-content">
+      <mat-icon>add</mat-icon>
+      <span>Add Row</span>
+    </span>
+  </button>
+</div>
+
+<div class="table-container">
+  <div class="loader-container" *ngIf="loading">
+    <mat-spinner diameter="40"></mat-spinner>
+  </div>
+   <div class="no-records"  *ngIf="!loading && (!rows || rows.length === 0)">
+    No records found
+  </div>
+  <table mat-table *ngIf="!loading && rows && rows.length > 0" [dataSource]="rows" class="mat-elevation-z8">
+    <!-- S.No + Checkbox Column -->
+    <ng-container matColumnDef="sno">
+      <th mat-header-cell *matHeaderCellDef>S.No</th>
+
+      <td mat-cell *matCellDef="let row; let i = index">
+        <div style="display: flex; align-items: center">
+          <!-- Row Checkbox -->
+          <mat-checkbox
+            (click)="$event.stopPropagation()"
+            (change)="toggleRow(row)"
+            [checked]="isSelected(row)"
+          >
+          </mat-checkbox>
+          <span class="sno">{{ i + 1 }}</span>
+        </div>
+      </td>
+    </ng-container>
+
+    <!-- Normal headers -->
+    <ng-container
+      *ngFor="let column of headers"
+      [matColumnDef]="column.prop"
+      [ngSwitch]="column.prop"
+    >
+      <ng-container>
+        <th mat-header-cell *matHeaderCellDef [style.width]="column.width" [ngClass]="{ 'auto-column': column.auto }">
+          {{ column.name }} <span *ngIf='column.isNull === false'>**</span>
+        </th>
+
+        <td mat-cell *matCellDef="let row; let rowIndex = index">
+          <!-- Editable or Read-Only -->
+          <ng-container
+            *ngIf="
+              column.editable && isEditMode && !row.is_deleted;
+              else readOnly
+            "
+          >
+            <!-- Dropdown -->
+            <ng-container *ngIf="column.type === 'dropdown'; else textInput">
+              <select
+                [ngModel]="
+                  rows[rowIndex][column.prop] || column.selected || null
+                "
+                (click)="$event.stopPropagation()"
+                (ngModelChange)="updateCell(rowIndex, column.prop, $event)"
+              >
+                <option *ngFor="let option of column.list" [value]="option">
+                  {{ option }}
+                </option>
+              </select>
+            </ng-container>
+
+            <!-- text/number/date input -->
+            <ng-template #textInput>
+                <input
+                  [type]="column.type ? column.type : 'text'"
+                  [ngModel]="rows[rowIndex][column.prop]"
+                  (ngModelChange)="
+                    onCellValueChange(
+                      rowIndex,
+                      column.prop,
+                      column.type,
+                      $event
+                    )
+                  "
+                  (click)="$event.stopPropagation()"
+                />
+              </ng-template>
+          </ng-container>
+
+          <!-- Read Only -->
+          <ng-template #readOnly>
+            <ng-container *ngIf="column.type === 'date'; else normalReadOnly">
+              {{ row[column.prop] ? (row[column.prop] | date: 'MM/dd/yyyy') : '' }}
+            </ng-container>
+            <ng-template #normalReadOnly>
+              {{ row[column.prop] }}
+            </ng-template>
+          </ng-template>
+        </td>
+      </ng-container>
+    </ng-container>
+
+    <!-- Delete Column (only in edit mode) -->
+    <ng-container matColumnDef="delete">
+      <th mat-header-cell *matHeaderCellDef>Delete</th>
+      <td mat-cell *matCellDef="let row; let i = index">
+        <button
+          (click)="$event.stopPropagation()"
+          mat-icon-button
+          color="warn"
+          (click)="deleteRow(i)"
+        >
+          <mat-icon>delete</mat-icon>
+        </button>
+      </td>
+    </ng-container>
+
+    <!-- Header & rows -->
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr
+      mat-row
+      *matRowDef="let row; columns: displayedColumns"
+      [class.deleted-row]="row.is_deleted"
+    ></tr>
+  </table>
+</div>

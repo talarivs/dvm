@@ -2,6 +2,10 @@ import { Routes } from '@angular/router';
 import { DashboardComponent } from './dashboard/dashboard.component';
 import { AuthGuard } from './shared/guards/auth.guard';
 import { LandingPageComponent } from './landing-page/landing-page.component';
+import { ProductMetricsComponent } from './product-health/product-metrics/product-metrics.component';
+import { SimulateComponent } from './product-health/simulate/simulate.component';
+import { SurveyComponent } from './product-health/survey/survey.component';
+import { AuditComponent } from './product-health/audit/audit.component';
 
 export const routes: Routes = [
   {
@@ -17,9 +21,23 @@ export const routes: Routes = [
   },
   {
     path: 'product-metrics',
-    component: DashboardComponent,
+    component: ProductMetricsComponent,
     canActivate: [AuthGuard],
-    data: { configFile: 'product-metrics.json' },
+  },
+    {
+    path: 'simulate',
+    component: SimulateComponent,
+    canActivate: [AuthGuard],
+  },
+    {
+    path: 'survey',
+    component: SurveyComponent,
+    canActivate: [AuthGuard],
+  },
+    {
+    path: 'audit',
+    component: AuditComponent,
+    canActivate: [AuthGuard],
   },
   {
     path: 'project-list',
