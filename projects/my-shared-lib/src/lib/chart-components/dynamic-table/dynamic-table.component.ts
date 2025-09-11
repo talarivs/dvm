@@ -125,7 +125,8 @@ export class DynamicTableComponent {
         this.filters,
         this.data.functionName,
         this.data.attributeNames,
-        this.data.costFilter ? this.selectedFilter : null
+        this.data.costFilter ? this.selectedFilter : null,
+        this.data.includeMasterFilter
       )
       .subscribe({
         next: (res) => {
