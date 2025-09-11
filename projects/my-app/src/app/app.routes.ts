@@ -40,6 +40,12 @@ export const routes: Routes = [
     canActivate: [AuthGuard],
   },
   {
+    path: 'simulate',
+    component: DashboardComponent,
+    canActivate: [AuthGuard],
+    data: { configFile: 'simulate.json' },
+  },
+  {
     path: 'project-list',
     component: DashboardComponent,
     canActivate: [AuthGuard],
