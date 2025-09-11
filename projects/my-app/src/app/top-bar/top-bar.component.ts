@@ -37,8 +37,10 @@ export class TopBarComponent {
     'Product Health': [
       { name: 'Product Metrics', icon: 'bar_chart', path: 'product-metrics' },
       { name: 'Simulate', icon: 'trending_up', path: '/simulate' },
+       { name: 'Simulate 2.0', icon: 'trending_up', path: '/simulate2' },
       { name: 'KBF Survey', icon: 'list_alt', path: '/survey' },
       { name: 'Audit Survey', icon: 'check_circle', path: '/audit' },
+     
     ],
     'Ideation': [
       { name: 'AOP Planning', icon: 'assessment', path: '/aop-planning' },

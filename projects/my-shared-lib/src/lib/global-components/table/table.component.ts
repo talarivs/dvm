@@ -4,8 +4,9 @@ import { ConfigService } from '../../shared-services/config.service';
 import { CommonModule } from '@angular/common';
 import { GlobalFilterService } from '../../shared-services/global-filter-service';
 import { takeUntil } from 'rxjs/internal/operators/takeUntil';
-import { Subject } from 'rxjs';
+import { auditTime, filter, Subject } from 'rxjs';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { GlobalService } from '../../shared-services/global.service';
 
 @Component({
   selector: 'app-table',
@@ -17,10 +18,11 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 export class TableComponent implements AfterViewInit {
   @Input() data!: any;
   displayedColumns: string[] = [];
-  filter: any;
+  filters: any;
   isLoading = true;
   columnLabels: { [key: string]: string } = {};
   dataSource: any[] = [];
+   private destroy$ = new Subject<void>();
   private unSubscribe$: Subject<void> = new Subject();
   @Input() set widgetId(val: string) {
     this._widgetId = val;
@@ -32,22 +34,25 @@ export class TableComponent implements AfterViewInit {
 
   constructor(
     private configService: ConfigService,
+    private globalService: GlobalService, 
     private globalFilterService: GlobalFilterService
   ) {}
 
-  ngAfterViewInit(): void {
-    //  this.loadAndRenderChart();
-    this.globalFilterService.filter$
-      .pipe(takeUntil(this.unSubscribe$))
-      .subscribe((filters: any) => {
-        this.filter = filters;
-        // if (filters?.widgetId === this.widgetId) return;
-        this.isLoading = true;
-        this.loadAndRenderChart(filters);
-      });
-  }
-
+  ngAfterViewInit() {
+  this.globalService.filters$
+    .pipe(
+      auditTime(50), // collect rapid updates
+      filter((filters) => !!filters), // ensure not null/undefined
+      takeUntil(this.destroy$)
+    )
+    .subscribe((filters) => {
+      this.filters = { ...filters.filter };
+      console.log('Table got filters:', this.filters);
+      this.loadAndRenderChart(this.filters);
+    });
+}
   private loadAndRenderChart(filters?: any): void {
+    console.log('Loading table data with filters:', filters);
 
     this.configService
       .getConfig(this.data.apiUrl, filters, 'post', true)
@@ -57,13 +62,13 @@ export class TableComponent implements AfterViewInit {
           let tableData = res?.options || [];
           this.isLoading = false;
           // Compute difference if not already present
-          tableData = tableData.map((row: any) => ({
-            ...row,
-            difference: Number((row.proposed_option_price - row.current_option_price).toFixed(3)),
-          }));
+          // tableData = tableData.map((row: any) => ({
+          //   ...row,
+          //   difference: Number((row.proposed_option_price - row.current_option_price).toFixed(3)),
+          // }));
 
           // Sort by difference in descending order
-          tableData.sort((a: any, b: any) => b.difference - a.difference);
+          // tableData.sort((a: any, b: any) => b.difference - a.difference);
           this.dataSource = tableData;
 
           this.displayedColumns =

@@ -1,0 +1,82 @@
+{
+  "dashboard-name": "Scenario Simulation 2.0",
+  "customFilters": {
+    "content": [
+      {
+        "name": "Certification",
+        "key": "cert_ps",
+        "type": "dropdown",
+        "isMultiSelect": false,
+        "apiUrl": "/assets/filter/filter.json",
+        "respKey": "cert_ps",
+        "method": "get"
+      }
+    ]
+  },
+  "pageContent": [
+    {
+      "id": "row1",
+      "columns": [
+        {
+          "widgetId": "widgetTable",
+          "type": "table",
+          "class": "col-12 col-md-5 col-sm-12 col-lg-4",
+          "title": "cspec-table",
+          "apiUrl": "/assets/table-config/table-data-config.json",
+          "headerColumns": [
+            {
+              "key": "uuid",
+              "label": "Metric"
+            },
+            {
+              "key": "segment",
+              "label": "Current Product Value"
+            }
+          ]
+        },
+        {
+          "widgetId": "widgetRightColumn",
+          "class": "col-12 col-md-7 col-sm-12 col-lg-8",
+          "rows": [
+            {
+              "id": "rowScatter",
+              "columns": [
+                {
+                  "widgetId": "widget2",
+                  "type": "scatter-chart",
+                  "title": "Engine Performance (HP vs Efficiency)",
+                  "class": "col-12",
+                  "apiUrl": "/assets/charts-config/scatter.json",
+                  "series": "points",
+                  "highlightActual": true
+                }
+              ]
+            },
+            {
+              "id": "rowTableBelowChart",
+              "columns": [
+                {
+                  "widgetId": "widgetTableBelow",
+                  "type": "table",
+                  "title": "Additional Data",
+                  "class": "col-12",
+                  "apiUrl": "/assets/table-config/table-data-config.json",
+                  "headerColumns": [
+                     {
+              "key": "uuid",
+              "label": "Metric"
+            },
+            {
+              "key": "segment",
+              "label": "Current Product Value"
+            }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
