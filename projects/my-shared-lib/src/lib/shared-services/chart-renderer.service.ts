@@ -23,6 +23,7 @@ import { LandingPageComponent } from '../../../../my-app/src/app/landing-page/la
 import { DynamicTableComponent } from '../chart-components/dynamic-table/dynamic-table.component';
 import { SideNavbarComponent } from '../chart-components/side-navbar/side-navbar.component';
 import { TreeDrillDownComponent } from '../chart-components/tree-drill-down/tree-drill-down.component';
+import { LegendTableComponent } from '../global-components/legend-table/legend-table.component';
 
 
 @Injectable({
@@ -113,7 +114,10 @@ export class ChartRendererService {
                  
             case 'sidebar':
                 component = SideNavbarComponent;
-                break;        
+                break;  
+            case 'legend-table':
+                component = LegendTableComponent;
+                break;      
             default:
                 console.error(`Unknown chart type: ${type}`);
                 return;
