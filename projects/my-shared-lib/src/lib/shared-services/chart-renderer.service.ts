@@ -22,6 +22,8 @@ import { BarBubbleComponent } from '../chart-components/bar-bubble/bar-bubble.co
 import { LandingPageComponent } from '../../../../my-app/src/app/landing-page/landing-page.component';
 import { DynamicTableComponent } from '../chart-components/dynamic-table/dynamic-table.component';
 import { SideNavbarComponent } from '../chart-components/side-navbar/side-navbar.component';
+import { TreeDrillDownComponent } from '../chart-components/tree-drill-down/tree-drill-down.component';
+import { LegendTableComponent } from '../global-components/legend-table/legend-table.component';
 
 
 @Injectable({
@@ -70,6 +72,9 @@ export class ChartRendererService {
             case 'drill-down':
                 component = DrillDownComponent;
                 break;
+            case 'tree-drill-down':
+                component = TreeDrillDownComponent;
+                break;    
             case 'horizontal-bar-chart':
                 component = HorizontalBarChartComponent;
                 break;
@@ -109,7 +114,10 @@ export class ChartRendererService {
                  
             case 'sidebar':
                 component = SideNavbarComponent;
-                break;        
+                break;  
+            case 'legend-table':
+                component = LegendTableComponent;
+                break;      
             default:
                 console.error(`Unknown chart type: ${type}`);
                 return;
