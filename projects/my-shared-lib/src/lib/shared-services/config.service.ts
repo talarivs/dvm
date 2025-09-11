@@ -149,73 +149,24 @@ export class ConfigService {
       : this.http.get(url, { params: queryParams });
   }
 
-
-  // createPayload(filters: { [key: string]: string[] }, attributeNames = [], functionName: string) {
-  //   if (functionName == 'ProductMetrics') {
-  //   filters['market_segment'] = [''];
-  // }
-  // else{
-  //   filters['masterfilter'] = ['Include'];
-  // }
-  //   const keys = Object.keys(filters);
-
-  //   const where = keys
-  //     .map((key, index) => {
-  //       let values = filters[key];
-  //       // Skip if empty or contains only 'All'
-  //       if (!values || values.length === 0 || values.includes("All")) {
-  //         return null;
-  //       }
-
-  //       // Special handling for cleaned_vertical
-  //       if (key === "cleaned_vertical") {
-  //         values = values.map(v =>
-  //           v.toLowerCase() === "o&g"
-  //             ? "OIL & GAS"
-  //             : v.toUpperCase()
-  //         );
-  //       }
-
-  //       return {
-  //         attributeName: key,
-  //         operator: "IN",
-  //         attributeValue: values,
-  //         logicalOperator: ""
-  //       };
-  //     })
-  //     .filter(Boolean) // remove nulls
-  //     .map((condition, index, arr) => ({
-  //       ...condition!,
-  //       logicalOperator: index === arr.length - 1 ? "" : "AND"
-  //     }));
-
+  createPayload(filters: { [key: string]: string[] }, attributeNames: string[] = [], functionName: string) {
+  // if (functionName === 'ProductMetrics') {
   //   return {
-  //     attributeNames: attributeNames,
-  //     where,
+  //     entity: 'product_header',
+  //     attributeNames: attributeNames, // coming from config
+  //     filterName: '',
+  //     where: [
+  //       {
+  //         attributeName: 'market_segment',
+  //         operator: '=',
+  //         attributeValue: filters['market_segment'] ?? [],
+  //         scope: ''
+  //       }
+  //     ],
   //     join: {},
   //     orderBy: {}
   //   };
   // }
-
-  createPayload(filters: { [key: string]: string[] }, attributeNames: string[] = [], functionName: string) {
-  if (functionName === 'ProductMetrics') {
-    return {
-      entity: 'product_header',
-      attributeNames: attributeNames, // coming from config
-      filterName: '',
-      where: [
-        {
-          attributeName: 'market_segment',
-          operator: '=',
-          attributeValue: filters['market_segment'] ?? [],
-          scope: ''
-        }
-      ],
-      join: {},
-      orderBy: {}
-    };
-  }
-
 
   // Generic case for other dashboards
   filters['masterfilter'] = ['Include'];
@@ -256,9 +207,7 @@ export class ConfigService {
   };
 }
 
-
-
- getHeadernAttribute(url: string) {
+ getConfigData(url: string) {
     return this.http.get(url);
   }
 

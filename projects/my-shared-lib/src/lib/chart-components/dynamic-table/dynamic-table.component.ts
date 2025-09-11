@@ -76,7 +76,7 @@ export class DynamicTableComponent {
     this.filterState.filters$
       .pipe(
         // short delay to collect rapid emissions
-        auditTime(50),
+        auditTime(1000),
         filter((filters) => filters !== null && filters !== undefined),
         takeUntil(this.destroy$)
       )
@@ -90,7 +90,7 @@ export class DynamicTableComponent {
     this.isLoading = true;
 
     if (this.data.multiHeader) {
-      this.configService.getHeadernAttribute(this.data.headerUrl).subscribe({
+      this.configService.getConfigData(this.data.headerUrl).subscribe({
         next: (res: any) => {
           const filterKey = filters.source[0].toLowerCase();
           if (res[filterKey]) {

@@ -97,7 +97,8 @@
                         }
                     ],
                     "editMode": false,
-                    "costFilter":true
+                    "costFilter":true,
+                    "includeMasterFilter":true
                 }
             ]
         }

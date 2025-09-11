@@ -1,18 +1,21 @@
-import { CommonModule } from '@angular/common';
-import { AfterViewInit, Component, Input, OnDestroy } from '@angular/core';
+import {
+  ChangeDetectorRef,
+  Component,
+  EventEmitter,
+  Input,
+  OnInit,
+  Output,
+} from '@angular/core';
+import { EChartsOption, SeriesOption } from 'echarts';
+import { NgxEchartsModule } from 'ngx-echarts';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import * as echarts from 'echarts';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTooltipModule } from '@angular/material/tooltip';
-import * as echarts from 'echarts';
-import { NgxEchartsModule } from 'ngx-echarts';
-import * as ecStatRaw from 'echarts-stat';
 import { ConfigService } from '../../shared-services/config.service';
-import { GlobalFilterService } from '../../shared-services/global-filter-service';
+import { auditTime, filter, Subject, takeUntil } from 'rxjs';
 import { GlobalService } from '../../shared-services/global.service';
-import { Subject, takeUntil } from 'rxjs';
-import { DataErrorComponent } from "../../global-components/data-error/data-error.component";
-
-const ecStat: any = ecStatRaw;
 
 @Component({
   selector: 'app-quad-bubble-chart',
@@ -24,292 +27,747 @@ const ecStat: any = ecStatRaw;
     CommonModule,
     MatIconModule,
     MatTooltipModule,
-    DataErrorComponent
   ],
   templateUrl: './quad-bubble-chart.component.html',
   styleUrl: './quad-bubble-chart.component.scss'
 })
-export class QuadBubbleChartComponent implements AfterViewInit, OnDestroy {
+export class QuadBubbleChartComponent implements OnInit {
+  chartOption: EChartsOption = {};
+  min = 0;
+  max = 10;
+  quadrant = 0;
+  rawData: any;
+  filteredData: any;
+  config: any;
+  tableData: any = {
+    exceeds: [],
+    meets: [],
+    under: [],
+  };
+  @Output() bubbleClicked = new EventEmitter<void>();
+  @Input() selectedMarket: any;
+  @Input() selectedEngine: any;
+  @Input() editable: boolean = false;
   @Input() data!: any;
-  private chart!: echarts.ECharts;
-  public hasError = false;
-  public errorMessage = '';
+
+  selectedBubbleIndex: number | null = null;
+  selectedDataIndex: number | null = null;
+  productId: any;
+  initialData: any;
   private destroy$ = new Subject<void>();
-  chartData: any;
+  filters: any;
 
-  constructor(
-    private configService: ConfigService,
-    private globalFilterService: GlobalFilterService,
-    private filterState: GlobalService
-  ) {
-    // react to filter changes
-    this.globalFilterService.filter$
-      .pipe(takeUntil(this.destroy$))
-      .subscribe((filters) => {
-        if (Object.keys(filters).length !== 0) {
-          this.loadAndRenderChart(filters);
-        }
-      });
+  constructor(private service: ConfigService, private cdr: ChangeDetectorRef,    private filterState: GlobalService,
+  ) { }
+
+  ngOnInit(): void {
+    this.service.getConfigData(this.data.configUrl).subscribe((resp: any) => {
+      this.min = resp.xAxis.min;
+      this.max = resp.xAxis.max;
+      this.quadrant = this.max / 2;
+      this.config = resp;
+    });
   }
 
-  ngAfterViewInit(): void {
+  ngAfterViewInit() {
     this.filterState.filters$
-      .pipe(takeUntil(this.destroy$))
+      .pipe(
+        // short delay to collect rapid emissions
+        auditTime(1000),
+        filter((filters) => filters !== null && filters !== undefined),
+        takeUntil(this.destroy$)
+      )
       .subscribe((filters) => {
-        setTimeout(() => this.loadAndRenderChart(filters.filter), 0);
+        this.filters = { ...filters.filter };
+        this.getChartData(filters.filter);
       });
   }
 
-  private loadAndRenderChart(filters?: any): void {
-    const chartDom = document.getElementById(this.data.widgetId);
-    if (!chartDom) return;
+  getChartData(filters?:any) {
+    this.service.getApi(this.data.apiUrl, filters, this.data.functionName,this.data.attributeNames).subscribe((data: any) => {
+      this.rawData = data.responseData[0];
+      // if (this.selectedMarket.includes('All')) {
+        this.initialData = this.rawData;
+      // }
+      this.handleSelection(this.selectedEngine, status);
+    });
+  }
 
-    if (!this.chart) {
-      this.chart = echarts.init(chartDom);
+  getStatusTable(data: any) {
+    const tableData: any = {
+      exceeds: [],
+      meets: [],
+      under: [],
+    };
+    for (const key in data) {
+      data[key].map((point: any) => {
+        const [x, y] = point.value;
+        const actualQuadrant = this.getQuadrant(x, y);
+        const expectedQuadrant = key;
+        if (actualQuadrant === expectedQuadrant) {
+          tableData.meets.push({ name: point.name, revenue: point.value[2] });
+        } else {
+          switch (expectedQuadrant) {
+            case 'q1':
+              if (['q2', 'q3', 'q4'].includes(actualQuadrant)) {
+                tableData.exceeds.push({
+                  name: point.name,
+                  revenue: point.value[2],
+                });
+              }
+              break;
+            case 'q2':
+              if (['q1', 'q3', 'q4'].includes(actualQuadrant)) {
+                tableData.under.push({
+                  name: point.name,
+                  revenue: point.value[2],
+                });
+              }
+              break;
+            case 'q3':
+              if (['q2', 'q4', 'q1'].includes(actualQuadrant)) {
+                tableData.exceeds.push({
+                  name: point.name,
+                  revenue: point.value[2],
+                });
+              }
+              break;
+            case 'q4':
+              if (actualQuadrant === 'q2') {
+                tableData.exceeds.push({
+                  name: point.name,
+                  revenue: point.value[2],
+                });
+              } else if (['q1', 'q3'].includes(actualQuadrant)) {
+                tableData.under.push({
+                  name: point.name,
+                  revenue: point.value[2],
+                });
+              }
+              break;
+          }
+        }
+      });
     }
-
-    this.chart.showLoading();
-
-    this.configService.getApi(this.data.apiUrl, filters, this.data.functionName,this.data.attributeNames)
-      .subscribe({
-        next: (res) => {
-          this.chartData = res;
-          const isEmpty = !this.chartData || !Object.keys(this.chartData).length;
-
-          if (isEmpty) {
-            this.hasError = true;
-            this.errorMessage = 'No data found for the selected filters.';
-            this.chart.clear();
-          } else {
-            this.hasError = false;
-            this.renderChart(this.chartData);
-          }
-
-          this.chart.hideLoading();
-          this.addResizeListener();
-        },
-        error: () => {
-          this.chart.showLoading();
-          this.hasError = true;
-          this.errorMessage = 'No Data available for the chart.';
-          this.chart?.clear();
-        },
-      });
+    this.tableData = tableData;
+    return this.tableData;
   }
 
-//   private renderChart(rawData: any): void {
-//   echarts.registerTransform(ecStat.transform.clustering);
+  // setSimulatedData(scoreTree: any, simultedData: any) {
+  //   if (this.productId) {
+  //     this.service
+  //       .getSimulatedData(this.productId, scoreTree)
+  //       .subscribe((data: any) => {
+  //         const rawData = this.extractNonEmptyQuarter(data.responseData[0]);
+  //         this.generateChart(rawData);
+  //         this.service
+  //           .getSimulatedDrilldown(this.productId, scoreTree)
+  //           .subscribe((resp: any) => {
+  //             const combinedDrillDownData = this.replaceSimulatedScores(
+  //               simultedData,
+  //               resp.responseData[0].simulation
+  //             );
+  //             this.service.setDrilldownData(combinedDrillDownData);
+  //           });
+  //         this.cdr.detectChanges();
+  //       });
+  //   }
+  // }
 
-//   // Extract quadrants
-//   const raw = this.resolvePath(rawData, this.data.series);
+  replaceSimulatedScores(base: any[], scores: any[]): any[] {
+    const merge = (baseNodes: any[], scoreNodes: any[]) => {
+      return baseNodes.map((baseNode) => {
+        const scoreNode = scoreNodes.find((n) => n.name === baseNode.name);
+        const updatedNode: any = { ...baseNode };
 
-//   const clusterCount = this.data.clusterCount || 4;
-//   const baseSize = this.data.symbolSize || 15;
-
-//   // Convert {name, value:[x,y,size]} → [x,y,size,name]
-//   const extractPoints = (arr: any[] = []) =>
-//     arr.map(d => [d.value[0], d.value[1], d.value[2] ?? 1, d.name]);
-
-//   const fullPoints = [
-//     ...extractPoints(raw?.q1),
-//     ...extractPoints(raw?.q2),
-//     ...extractPoints(raw?.q3),
-//     ...extractPoints(raw?.q4)
-//   ];
-
-//   if (fullPoints.length === 0) {
-//     this.hasError = true;
-//     this.errorMessage = 'No data available for chart.';
-//     this.chart.clear();
-//     return;
-//   }
-
-//   // Numeric dataset for clustering: [x,y,size]
-//   const numericPoints = fullPoints.map(p => [p[0], p[1], p[2]]);
-
-//   const CLUSTER_DIM = 3; // cluster index will be added at this position
-
-//   const COLOR_ALL = this.data.bubbleColors ?? [
-//     '#37A2DA', '#e06343', '#37a354',
-//     '#b55dba', '#b5bd48', '#8378EA', '#96BFFF'
-//   ];
-
-//   const option: echarts.EChartsOption = {
-//     dataset: [
-//       { source: fullPoints },       // with name
-//       { source: numericPoints },    // numeric only
-//       {
-//         source: numericPoints,
-//         transform: {
-//           type: 'ecStat:clustering',
-//           config: {
-//             clusterCount,
-//             outputType: 'single',
-//             outputClusterIndexDimension: CLUSTER_DIM
-//           }
-//         }
-//       }
-//     ],
-//     tooltip: {
-//       trigger: 'item',
-//       formatter: (params: any) => {
-//         const fullData = fullPoints[params.dataIndex];
-//         return `
-//           <b>${fullData[3]}</b><br/>
-//           X: ${fullData[0]}<br/>
-//           Y: ${fullData[1]}<br/>
-//           Size: ${fullData[2]}<br/>
-//           Cluster: ${params.value[CLUSTER_DIM]}
-//         `;
-//       }
-//     },
-//     visualMap: {
-//       type: 'piecewise',
-//       dimension: CLUSTER_DIM,
-//       pieces: Array.from({ length: clusterCount }, (_, i) => ({
-//         value: i,
-//         label: `Cluster ${i + 1}`,
-//         color: COLOR_ALL[i % COLOR_ALL.length]
-//       }))
-//     },
-//     xAxis: { ...this.data.xAxis },
-//     yAxis: { ...this.data.yAxis },
-//     grid: { left: 60, right: 20, top: 20, bottom: 40 },
-//     series: [
-//       {
-//         type: 'scatter',
-//         datasetIndex: 2, // clustered dataset
-//         encode: { x: 0, y: 1, tooltip: [0, 1, 2] },
-//         symbolSize: (val: any) => Math.sqrt(val[2]) / 2 + baseSize,
-//         itemStyle: {
-//           color: (params: any) => {
-//             const clusterIdx = params.value[CLUSTER_DIM];
-//             return COLOR_ALL[clusterIdx % COLOR_ALL.length];
-//           }
-//         },
-//         markArea: { silent: true, data: this.getQuadrantAreas() }
-//       }
-//     ]
-//   };
-
-//   this.chart.setOption(option);
-// }
-
-
-private renderChart(rawData: any): void {
-    echarts.registerTransform(ecStat.transform.clustering);
-
-    const raw = this.resolvePath(rawData, this.data.series);
-    const clusterCount = this.data.clusterCount || 4;
-    const symbolSize = this.data.symbolSize || 15;
-
-    const points: number[][] = [
-      ...(raw?.q1 ?? []),
-      ...(raw?.q2 ?? []),
-      ...(raw?.q3 ?? []),
-      ...(raw?.q4 ?? [])
-    ];
-
-    const dimensionClusterIndex = 2;
-
-    const COLOR_ALL = [
-      '#37A2DA', '#e06343', '#37a354',
-      '#b55dba', '#b5bd48', '#8378EA', '#96BFFF'
-    ];
-
-    const option: echarts.EChartsOption = {
-      dataset: [
-        { source: points },
-        {
-          transform: {
-            type: 'ecStat:clustering',
-            config: {
-              clusterCount,
-              outputType: 'single',
-              outputClusterIndexDimension: dimensionClusterIndex
-            }
-          }
+        if (scoreNode?.score !== undefined) {
+          updatedNode.simulatedScore = scoreNode.score;
         }
-      ],
-      tooltip: {
-        trigger: 'item',
-        formatter: (params: any) => `x: ${params.data[0]}, y: ${params.data[1]}`
-      },
-      visualMap: {
-        type: 'piecewise',
-        dimension: dimensionClusterIndex,
-        selectedMode: 'multiple',
-        pieces: Array.from({ length: clusterCount }, (_, i) => ({
-          value: i,
-          label: `Cluster ${i}`,
-          color: COLOR_ALL[i]
-        }))
-      },
-      xAxis: {
-        min: this.data.xAxis?.min ?? 0,
-        max: this.data.xAxis?.max ?? 10,
-        splitLine: { show: false }
-      },
-      yAxis: {
-        min: this.data.yAxis?.min ?? 0,
-        max: this.data.yAxis?.max ?? 10,
-        splitLine: { show: false }
-      },
-      grid: { left: 60, right: 20, top: 20, bottom: 30 },
-      series: [
-        {
-          type: 'scatter',
-          datasetIndex: 1,
-          encode: { tooltip: [0, 1] },
-          symbolSize,
-          itemStyle: {
-            borderColor: 'transparent'
-          },
-          markArea: {
-            silent: true,
-            itemStyle: { opacity: 0.2 },
-            data: this.getQuadrantAreas()
-          }
+
+        if (baseNode.children && scoreNode?.children) {
+          updatedNode.children = merge(baseNode.children, scoreNode.children);
         }
-      ]
+
+        return updatedNode;
+      });
     };
 
-    this.chart.setOption(option);
+    return merge(base, scores);
   }
 
-
-
-  private getQuadrantAreas(): any[] {
-    return (this.data.quadrantBackgrounds || []).map((quad: any) => ([
-      {
-        name: '',
-        xAxis: quad.xAxis,
-        yAxis: quad.yAxis,
-        itemStyle: { color: quad.color }
-      },
-      { xAxis: quad.x2, yAxis: quad.y2 }
-    ]));
-  }
-
-  private resolvePath(obj: any, path: string): any {
-    if (!path) {
-      return obj;
+  extractNonEmptyQuarter(data: any): any[] {
+    const result: any = {
+      q1: [],
+      q2: [],
+      q3: [],
+      q4: [],
+    };
+    data.simulation.name = 'S_' + data.simulation.name;
+    for (const key in this.filteredData) {
+      if (this.filteredData[key].length > 0) {
+        result[key].push(data.actual);
+        result[key].push(data.simulation);
+        break;
+      }
     }
-    return path.split('.').reduce((o, key) => (o ? o[key] : undefined), obj);
+    return result;
   }
 
-  private addResizeListener(): void {
-    window.addEventListener('resize', this.resizeChart);
+  handleSelection(event: any, status?: any) {
+
+      this.generateChart(this.rawData);
+
+    // const isEventAll = event?.includes?.('All');
+    // const isStatusAll = status?.includes?.('All');
+
+    // // Case: All selected in both
+    // if (isEventAll && isStatusAll) {
+    //   this.generateChart(this.rawData);
+    //   localStorage.setItem('filteredData', JSON.stringify(this.rawData));
+    //   return;
+    // }
+
+    // // Prepare status filter names
+    // let selectedNames: string[] = [];
+    // if (status && !isStatusAll) {
+    //   this.getStatusTable(this.initialData);
+    //   selectedNames = status
+    //     .flatMap((item: any) => this.tableData[item] || [])
+    //     .map((entry: any) => entry.name);
+    // }
+
+    // // Start with empty filteredData
+    // this.filteredData = { q1: [], q2: [], q3: [], q4: [] };
+
+    // // Case: Market filter is not All
+    // if (!isEventAll) {
+    //   const isString = typeof event === 'string';
+    //   const searchKey: any = isString ? `${event} ${this.selectedMarket}` : null;
+
+    //   for (const key in this.rawData) {
+    //     const filteredItems = this.rawData[key].filter(
+    //       (item: { name: string }) => {
+    //         if (isString) {
+    //           return item.name.toLowerCase() === searchKey.toLowerCase();
+    //         } else {
+    //           return event.some((val: string) =>
+    //             item.name.toLowerCase().startsWith(val.toLowerCase())
+    //           );
+    //         }
+    //       }
+    //     );
+
+    //     // Apply status filtering if needed
+    //     if (filteredItems.length) {
+    //       this.filteredData[key] =
+    //         status && !isStatusAll
+    //           ? filteredItems.filter((item: any) =>
+    //             selectedNames.includes(item.name)
+    //           )
+    //           : filteredItems;
+    //     }
+    //   }
+    // } else {
+    //   // Case: Market is All
+    //   this.filteredData = { ...this.rawData };
+
+    //   // Apply status filtering on full data
+    //   if (status && !isStatusAll) {
+    //     for (const key in this.rawData) {
+    //       this.filteredData[key] = this.rawData[key].filter((item: any) =>
+    //         selectedNames.includes(item.name)
+    //       );
+    //     }
+    //   }
+    // }
+    // localStorage.setItem('filteredData', JSON.stringify(this.filteredData));
+    // this.generateChart(this.filteredData);
   }
 
-  private resizeChart = () => {
-    this.chart?.resize();
-  };
-
-  ngOnDestroy(): void {
-    window.removeEventListener('resize', this.resizeChart);
-    this.chart?.dispose();
-    this.destroy$.next();
-    this.destroy$.complete();
+  private buildSeries(data: any, colors: string[]) {
+    return ['q1', 'q2', 'q3', 'q4'].map((key, index) => ({
+      name: this.config.legend.data[index],
+      type: 'scatter',
+      //  labelLine: {
+      //     show: true,
+      //     length: 5,
+      //     length2: 10,
+      //     lineStyle: {
+      //       width: 1,
+      //       color: '#000'
+      //     }
+      //   },
+      z: 10,
+      selectedMode: 'single',
+      emphasis: this.config.emphasis,
+      select: this.config.select,
+      label: this.getLabelOptions(),
+      labelLayout: { hideOverlap: true, dy: 5 },
+      itemStyle: {
+        color: new echarts.graphic.RadialGradient(0.35, 0.3, 1, [
+          {
+            offset: 0,
+            color: this.lightenColor(colors[index], 30), //lighter center
+          },
+          {
+            offset: 0.4,
+            color: this.lightenColor(colors[index], 2), // transition
+          },
+          {
+            offset: 1,
+            color: colors[index], // Original bubble color at edge
+          },
+        ]),
+        shadowBlur: 25,
+        shadowColor: 'rgba(0, 0, 0, 0.35)', // shadow
+        shadowOffsetY: 10,
+      },
+      data: data[key].map((point: any) => {
+        const [x, y] = point.value;
+        const actualQuadrant = this.getQuadrant(x, y);
+        const expectedQuadrant = key;
+        return {
+          ...point,
+          itemStyle: this.getItemStyle(colors[index], point.name),
+          label: {
+            color: this.getBorderColor(actualQuadrant, expectedQuadrant),
+          },
+        };
+      }),
+      symbolSize: (d: any) => this.normalizeSize(d[2]),
+    }));
   }
+
+  private getQuadrant(x: number, y: number): string {
+    if (x > this.quadrant && y > this.quadrant) return 'q2';
+    if (x <= this.quadrant && y > this.quadrant) return 'q1';
+    if (x <= this.quadrant && y <= this.quadrant) return 'q3';
+    if (x > this.quadrant && y <= this.quadrant) return 'q4';
+    return '';
+  }
+
+
+  private getLabelOptions() {
+    return {
+      show: true,
+      position: this.config.labelposition,
+      fontSize: this.config.labelSize,
+      backgroundColor: this.config.labelBg,
+      fontWeight: this.config.labelWeight,
+      color: this.config.labelColor,
+      formatter: (params: any) => {
+        let name = params.name;
+        const replacements: [RegExp, string][] = [
+          [/Mining/gi, 'MIN'],
+          [/Marine/gi, 'MX'],
+          [/QSK/gi, 'Q'],
+          [/ GAS/gi, 'G'],
+          [/O&G/gi, 'OG'],
+          [/Defense/gi, ''],
+          [/QST/gi, 'Q'],
+          [/Rail/gi, 'Rail']
+        ];
+        for (const [pattern, replacement] of replacements) {
+          name = name.replace(pattern, replacement);
+        }
+        return name;
+      },
+    };
+  }
+
+  private getItemStyle(color: string, name: string) {
+    const isSpecialLabel = name?.startsWith('S_');
+    const baseColor = isSpecialLabel ? this.lightenColor(color, 30) : color;
+
+    return {
+      color: new echarts.graphic.RadialGradient(0.35, 0.3, 1, [
+        {
+          offset: 0,
+          color: this.lightenColor(baseColor, 30), // lighter center
+        },
+        {
+          offset: 0.4,
+          color: this.lightenColor(baseColor, 2), //  transition
+        },
+        {
+          offset: 1,
+          color: baseColor, // Original bubble color at edge
+        },
+      ]),
+      shadowBlur: 25,
+      shadowColor: 'rgba(0, 0, 0, 0.35)',
+      shadowOffsetY: 10, // Stronger vertical drop for realism
+
+      // color:baseColor,
+      // borderColor: this.getBorderColor(actual, expected),
+      // borderColor: '#000',
+      // borderWidth: 1,
+      // borderType: isSpecialLabel ? 'dotted' : 'solid',
+    };
+  }
+
+  darkenColor(hex: string, percent: number): string {
+    // Remove '#' if present
+    hex = hex.replace('#', '');
+
+    // Parse r,g,b
+    let r = parseInt(hex.substring(0, 2), 16);
+    let g = parseInt(hex.substring(2, 4), 16);
+    let b = parseInt(hex.substring(4, 6), 16);
+
+    // Convert RGB to HSL
+    r /= 255;
+    g /= 255;
+    b /= 255;
+
+    const max = Math.max(r, g, b);
+    const min = Math.min(r, g, b);
+    let h = 0,
+      s = 0,
+      l = (max + min) / 2;
+
+    if (max !== min) {
+      const d = max - min;
+      s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+
+      switch (max) {
+        case r:
+          h = (g - b) / d + (g < b ? 6 : 0);
+          break;
+        case g:
+          h = (b - r) / d + 2;
+          break;
+        case b:
+          h = (r - g) / d + 4;
+          break;
+      }
+
+      h /= 6;
+    }
+
+    // Darken by reducing lightness
+    l = l * (1 - percent / 100);
+    if (l < 0) l = 0;
+
+    // Convert HSL back to RGB
+    let rNew, gNew, bNew;
+
+    if (s === 0) {
+      rNew = gNew = bNew = l; // achromatic
+    } else {
+      const hue2rgb = (p: number, q: number, t: number) => {
+        if (t < 0) t += 1;
+        if (t > 1) t -= 1;
+        if (t < 1 / 6) return p + (q - p) * 6 * t;
+        if (t < 1 / 2) return q;
+        if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6;
+        return p;
+      };
+
+      const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+      const p = 2 * l - q;
+
+      rNew = hue2rgb(p, q, h + 1 / 3);
+      gNew = hue2rgb(p, q, h);
+      bNew = hue2rgb(p, q, h - 1 / 3);
+    }
+
+    // Convert RGB [0..1] to hex
+    const toHex = (x: number) => {
+      const hex = Math.round(x * 255).toString(16);
+      return hex.length === 1 ? '0' + hex : hex;
+    };
+
+    return `#${toHex(rNew)}${toHex(gNew)}${toHex(bNew)}`;
+  }
+
+  private lightenColor(hex: string, percent: number) {
+    const num = parseInt(hex.replace('#', ''), 16);
+    const amt = Math.round(2.55 * percent);
+    const R = (num >> 16) + amt;
+    const G = ((num >> 8) & 0x00ff) + amt;
+    const B = (num & 0x0000ff) + amt;
+    return (
+      '#' +
+      (
+        0x1000000 +
+        (R < 255 ? (R < 1 ? 0 : R) : 255) * 0x10000 +
+        (G < 255 ? (G < 1 ? 0 : G) : 255) * 0x100 +
+        (B < 255 ? (B < 1 ? 0 : B) : 255)
+      )
+        .toString(16)
+        .slice(1)
+    );
+  }
+
+  getBorderColor(actual: string, expected: string): string {
+    if (actual === expected) {
+      return 'black'; // expected
+    }
+
+    let expectationStat = '';
+
+    switch (expected) {
+      case 'q1':
+        if (['q2', 'q3', 'q4'].includes(actual)) {
+          expectationStat = 'exceeds';
+        }
+        break;
+      case 'q2':
+        if (['q1', 'q3', 'q4'].includes(actual)) {
+          expectationStat = 'under';
+        }
+        break;
+      case 'q3':
+        if (['q2', 'q4', 'q1'].includes(actual)) {
+          expectationStat = 'exceeds';
+        }
+        break;
+      case 'q4':
+        if (actual === 'q2') {
+          expectationStat = 'exceeds';
+        } else if (['q1', 'q3'].includes(actual)) {
+          expectationStat = 'under';
+        }
+        break;
+    }
+
+    switch (expectationStat) {
+      case 'exceeds':
+        return this.config.bubbleBorder.exceeds;
+      case 'under':
+        return this.config.bubbleBorder.under;
+      case 'expected':
+        return this.config.bubbleBorder.expected;
+      default:
+        return this.config.bubbleBorder.expected;
+    }
+  }
+
+  generateChart(data: any) {
+    this.chartOption = {
+      title: this.config.title,
+
+      tooltip: {
+        trigger: 'item',
+        backgroundColor: 'transparent',
+        borderColor: 'transparent',
+        padding: 0,
+        extraCssText: 'box-shadow: none;',
+        formatter: (params: any) => `
+  <div style="padding: 8px 12px; border-radius: 8px; background: rgba(50, 50, 50); color: #fff; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);">
+    <div style="font-size: 14px; font-weight: 600; margin-bottom: 6px; color: #FFD700;">
+      ${params.name}
+    </div>
+    <div><strong>Product Fit:</strong> ${params.value[0]}</div>
+    <div><strong>Financial Significance:</strong> ${params.value[1]}</div>
+    <div><strong>Revenue ($M):</strong> <span style="color: #4CAF50;">${params.value[2]}</span></div>
+    <div><strong>Key Competitor:</strong> ${params.data.keyCompetitor}</div>
+  </div>
+`,
+      },
+
+      grid: {
+        left: '5%',
+        right: '2%',
+        top: '6%',
+        bottom: '6%',
+        containLabel: true,
+      },
+
+      legend: this.config.legend,
+      xAxis: this.getAxisOptions('xAxis'),
+      yAxis: this.getAxisOptions('yAxis'),
+      // dataZoom: [
+      //   {
+      //     type: 'inside',
+      //     xAxisIndex: [0],
+      //     yAxisIndex: [0],
+      //     zoomOnMouseWheel: true,
+      //     moveOnMouseWheel: true,
+      //     moveOnMouseMove: true
+      //   },
+      //   {
+      //     type: 'slider',
+      //     show: true,
+      //     xAxisIndex: 0,
+      //     start: 0,
+      //     end: 100,
+      //     filterMode: 'none'
+      //   },
+      //   {
+      //     type: 'slider',
+      //     show: true,
+      //     yAxisIndex: 0,
+      //     start: 0,
+      //     end: 100,
+      //     filterMode: 'none'
+      //   }
+      // ],
+      dataZoom: [
+        { type: 'inside', xAxisIndex: 0 },
+        { type: 'inside', yAxisIndex: 0 },
+      ],
+      series: [
+        this.getQuadrantAreaSeries(),
+        ...this.buildSeries(data, this.config.bubbleColors),
+        this.getDividerSeries(),
+      ] as SeriesOption[],
+      graphic: this.config.quadrantsLabelStyle,
+    };
+  }
+
+  private getAxisOptions(axisKey: 'xAxis' | 'yAxis') {
+    const axis = this.config[axisKey];
+
+    return {
+      name: axis.name,
+      min: this.min,
+      max: this.max,
+      nameLocation: axis.nameLocation,
+      nameGap: axis.nameGap,
+      nameTextStyle: axis.nameTextStyle,
+      interval: this.quadrant,
+      splitLine: { show: false },
+      axisTick: {
+        show: false,
+      },
+      axisLabel: {
+        fontWeight: axis.axisLabel.fontWeight,
+        fontSize: axis.axisLabel.fontSize,
+        color: axis.axisLabel.color,
+        ...(axisKey === 'yAxis' && {
+          formatter: (value: number) => (value === this.min ? '' : value),
+        }),
+      },
+    };
+  }
+
+  private getQuadrantAreaSeries() {
+    const qs = this.config.quadrantsLabelStyle;
+    return {
+      type: 'scatter',
+      data: [],
+      markArea: {
+        silent: true,
+        data: [
+          [
+            { xAxis: this.min, yAxis: this.quadrant },
+            {
+              xAxis: this.quadrant,
+              yAxis: this.max,
+              itemStyle: { color: qs[0].background },
+            },
+          ],
+          [
+            { xAxis: this.quadrant, yAxis: this.quadrant },
+            {
+              xAxis: this.max,
+              yAxis: this.max,
+              itemStyle: { color: qs[1].background },
+            },
+          ],
+          [
+            { xAxis: this.min, yAxis: this.min },
+            {
+              xAxis: this.quadrant,
+              yAxis: this.quadrant,
+              itemStyle: { color: qs[2].background },
+            },
+          ],
+          [
+            { xAxis: this.quadrant, yAxis: this.min },
+            {
+              xAxis: this.max,
+              yAxis: this.quadrant,
+              itemStyle: { color: qs[3].background },
+            },
+          ],
+        ],
+      },
+    };
+  }
+
+  private getDividerSeries() {
+    return {
+      name: 'Dividers',
+      type: 'scatter',
+      data: [[this.quadrant, this.quadrant]],
+      z: 0,
+      symbolSize: 1,
+      itemStyle: { opacity: 0 },
+      tooltip: { show: false },
+      markLine: {
+        z: 0,
+        symbol: 'none',
+        tooltip: { show: false },
+        label: { show: false },
+        lineStyle: { type: 'solid', color: '#808080', width: 0.5 },
+        emphasis: { lineStyle: { width: 1 } },
+        data: [{ xAxis: this.quadrant }, { yAxis: this.quadrant }],
+      },
+    };
+  }
+
+  normalizeSize(value: number, minSize = 10, maxSize = 60) {
+    const allData = [
+      ...this.rawData.q1,
+      ...this.rawData.q2,
+      ...this.rawData.q3,
+      ...this.rawData.q4,
+    ];
+    const allRevenue = allData.map((item) => item.value[2]);
+    const minValue = Math.min(...allRevenue);
+    const maxValue = Math.max(...allRevenue);
+    if (maxValue === minValue) return (minSize + maxSize) / 2;
+    return (
+      ((value - minValue) / (maxValue - minValue)) * (maxSize - minSize) +
+      minSize
+    );
+  }
+
+  onChartInit(chart: any) {
+    chart.on('click', (params: any) => {
+      if (params.seriesType === 'scatter') {
+        const { seriesIndex, dataIndex } = params;
+
+        if (this.selectedBubbleIndex !== null) {
+          chart.dispatchAction({
+            type: 'unselect',
+            seriesIndex: this.selectedBubbleIndex,
+            dataIndex: this.selectedDataIndex,
+          });
+        }
+
+        chart.dispatchAction({ type: 'select', seriesIndex, dataIndex });
+        this.selectedBubbleIndex = seriesIndex;
+        this.selectedDataIndex = dataIndex;
+        // this.setDrilldown(params.data.name);
+      }
+    });
+  }
+  // setDrilldown(event: string) {
+  //   this.productId = event;
+  //   this.service.setDrilldownTitle(event);
+  //   this.service.getDrilldown(event).subscribe((resp: any) => {
+  //     const data = resp.responseData[0].drillDownTree;
+  //     this.service.setDrilldownData(data);
+  //     this.service.setSimulatedData(data);
+  //     this.cdr.detectChanges();
+  //     this.bubbleClicked.emit();
+  //   });
+  // }
+
+  // download() {
+  //   this.service.downloadScores().subscribe((blob) => {
+  //     const file = new Blob([blob], {
+  //       type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+  //     });
+  //     const link = document.createElement('a');
+  //     link.href = URL.createObjectURL(file);
+  //     link.download = 'Raw Data.xlsx';
+  //     link.click();
+  //     URL.revokeObjectURL(link.href);
+  //   });
+  // }
 }
