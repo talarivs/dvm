@@ -110,12 +110,12 @@
           "title": "cspec-table",
           "apiUrl": "/off_highway/dashboard/customerSpec",
           "headerColumns": [
-            { "key": "option_name", "label": "Option Name" },
-            { "key": "current_option_price", "label": "Current Price($)" },
-            { "key": "proposed_option_price", "label": "Proposed Price($)" },
-            { "key": "difference", "label": "Difference ($)" },
-            { "key": "current_markup", "label": "Current Markup" },
-            { "key": "proposed_markup", "label": "Proposed Markup" }
+            { "key": "option_name", "label": "Option\nName" },
+            { "key": "current_option_price", "label": "Current\nPrice($)" },
+            { "key": "proposed_option_price", "label": "Proposed\nPrice($)" },
+            { "key": "difference", "label": "Difference\n($)" },
+            { "key": "current_markup", "label": "Current\nMarkup" },
+            { "key": "proposed_markup", "label": "Proposed\nMarkup" }
 
           ],
           "isPagination": true
