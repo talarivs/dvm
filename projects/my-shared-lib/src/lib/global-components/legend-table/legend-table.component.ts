@@ -1,8 +1,10 @@
 import { Component, Input } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-legend-table',
-  imports: [],
+  imports: [CommonModule, FormsModule],
   templateUrl: './legend-table.component.html',
   styleUrl: './legend-table.component.scss'
 })
