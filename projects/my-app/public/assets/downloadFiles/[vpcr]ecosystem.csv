@@ -1,0 +1,2 @@
+vpcr_number,source,cleaned_vertical,final_em,zone,vpcr_type,new_carryover,investment_estimate,final_phi_parameter,payback_period,title,project_category,no_of_hurdle_rates_passed,comment
+Test001,VPCR,MINING,QSK30,Zone 1,Sourcing,New,0.19,Business Continuity,Payback =< 1 year,Test Title,Ideation,1,Test Comment

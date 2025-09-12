@@ -298,7 +298,7 @@ export class DynamicTableComponent {
       return;
     }
 
-    if (source === 'vpcr' && this.data.functionName!=='simulationReadService') {
+    if (source === 'vpcr' && this.data.functionName !== 'simulationReadService') {
       const invalidRows = changedRows.filter(
         (row: any) =>
           !row.is_deleted && (!row['vpcr_type'] || !row['vpcr_number'])
@@ -362,10 +362,28 @@ export class DynamicTableComponent {
   }
 
   downloadCSV() {
-    const filePath = '/assets/ecosystem.csv'; // Adjust path as needed
+    let filePath = '/assets/ecosystem.csv'; // Adjust path as needed
+    const source=this.filters?.source?.[0]?.toLowerCase();
+    console.log(source)
+    switch (source) {
+      case "vpcr":
+        filePath = '/assets/downloadFiles/[vpcr]ecosystem.csv';
+        break;
+      case "vpi":
+        filePath = '/assets/downloadFiles/ecosystem.csv';
+        break;
+      case "pps/implementation":
+        filePath = '/assets/downloadFiles/[pps]ecosystem.csv';
+        break;
+      case "fap":
+        filePath = '/assets/downloadFiles/ecosystem.csv';
+        break;
+      default:
+        filePath = '/assets/downloadFiles/ecosystem.csv';
+        break;
+    }
     const link = document.createElement('a');
     link.href = filePath;
-    link.download = 'ecosystem.csv'; // file name when downloaded
     link.click();
   }
   upload() {
