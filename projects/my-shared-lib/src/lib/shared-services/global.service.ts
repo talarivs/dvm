@@ -15,7 +15,7 @@ export class GlobalService {
 
   setFilters(filters: any) {
     this.defaultWhere.filter = { ...filters.filter, ...this.customFilters.filter };
-    this.globalFilters={ ...filters}
+    this.globalFilters = { ...filters }
     this.filterSubject.next(this.defaultWhere);
   }
   getCurrentFilters() {
@@ -109,18 +109,23 @@ export class GlobalService {
     this.filterSubject.next(payload);
   }
 
-  resetFilterSelection(empty = false): void {
-    if (empty) {
-      this.filterSubject.next({
-        ...this.globalFilters,
-        widgetId: '',
-      });
+  resetFilterSelection(empty = false, reset = false): void {
+    if (reset) {
+      const { cleaned_vertical, final_em, new_year, ...remainingFilters } = this.customFilters.filter;
+
+      this.customFilters = {
+        ...this.customFilters,
+        filter: { ...remainingFilters }
+      };
+
+      this.globalFilters = { filter: [] };
     }
-    else {
-      this.filterSubject.next({
-        ... this.customFilters,
-        widgetId: '',
-      });
-    }
+
+    const filtersToSend = empty ? this.globalFilters : this.customFilters;
+
+    this.filterSubject.next({
+      ...filtersToSend,
+      widgetId: '',
+    });
   }
 }

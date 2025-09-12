@@ -133,7 +133,7 @@ export class GlobalFilterComponent {
     this.selectedMarket = ['All'];
     this.selectedYear = ['All'];
     this.getEngine();
-    this.service.resetFilterSelection();
+    this.service.resetFilterSelection(false,true);
   }
 
   emitFilters() {

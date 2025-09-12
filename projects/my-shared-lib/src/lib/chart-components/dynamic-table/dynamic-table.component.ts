@@ -87,8 +87,8 @@ export class DynamicTableComponent {
   }
 
   private loadAndRenderChart(filters?: any): void {
+    console.log("filter frm componnet",filters)
     this.isLoading = true;
-
     if (this.data.multiHeader) {
       this.configService.getConfigData(this.data.headerUrl).subscribe({
         next: (res: any) => {
@@ -137,7 +137,7 @@ export class DynamicTableComponent {
             : res ?? [];
           this.rows = this.rows.map((r: any) => ({
             ...r,
-            status: 'unchanged', // track row state
+            row_status: 'unchanged', // track row state
           }));
           this.fullData =
             res?.responseData?.[0] ?? res?.[this.data.respKey] ?? [];
@@ -195,8 +195,8 @@ export class DynamicTableComponent {
 
   updateCell(rowIndex: number, prop: string, value: any) {
     this.rows[rowIndex][prop] = value;
-    if (this.rows[rowIndex].status !== 'new') {
-      this.rows[rowIndex].status = 'edited';
+    if (this.rows[rowIndex].row_status !== 'new') {
+      this.rows[rowIndex].row_status = 'edited';
     }
     // Auto-update total investment if relevant fields are updated
     if (
@@ -232,7 +232,7 @@ export class DynamicTableComponent {
   deleteRow(index: number) {
     this.rows[index].is_deleted = true;
     this.rows = [...this.rows];
-    this.rows[index].status = 'deleted';
+    this.rows[index].row_status = 'deleted';
   }
 
   toggleRow(row: any) {
@@ -262,7 +262,7 @@ export class DynamicTableComponent {
         }
       }
     });
-    newRow['status'] = 'new';
+    newRow['row_status'] = 'new';
     this.rows = [...this.rows, newRow];
   }
 
@@ -273,73 +273,73 @@ export class DynamicTableComponent {
     this.selectedFilter = filter;
     this.loadAndRenderChart(this.filters);
   }
-  save() {
-    this.isLoading = true;
+save() {
+  this.isLoading = true;
 
-    const source = this.filters?.source?.[0]?.toLowerCase() || '';
+  const source = this.filters?.source?.[0]?.toLowerCase() || '';
 
-    const changedRows = this.rows.filter(
+  let changedRows = this.rows.filter(
+    (row: any) =>
+      row.row_status === 'edited' || row.row_status === 'new' || row.row_status === 'deleted'
+  );
+
+  if (!changedRows || changedRows.length === 0) {
+    this.snackBar.open('No changes to save.', 'Close', {
+      duration: 3000,
+      horizontalPosition: 'right',
+      verticalPosition: 'top',
+    });
+    this.isLoading = false; // Also stop loading here
+    return;
+  }
+
+  if (source === 'vpcr') {
+    const invalidRows = changedRows.filter(
       (row: any) =>
-        row.status === 'edited' || row.status === 'new' || row.status === 'deleted'
+        !row.is_deleted && (!row['vpcr_type'] || !row['vpcr_number'])
     );
 
-    if (!changedRows || changedRows.length === 0) {
-      this.snackBar.open('No changes to save.', 'Close', {
-        duration: 3000,
-        horizontalPosition: 'right',
-        verticalPosition: 'top',
-      });
-      return;
-    }
-
-    if (source === 'vpcr') {
-      const invalidRows = changedRows.filter(
-        (row: any) =>
-          !row.is_deleted && (!row['vpcr_type'] || !row['vpcr_number'])
-      );
-
-      if (invalidRows.length > 0) {
-        this.snackBar.open(
-          'Please fill in Project Type and Project Number before saving.',
-          'Close',
-          {
-            duration: 5000,
-            horizontalPosition: 'right',
-            verticalPosition: 'top',
-            panelClass: ['snackbar-error'],
-          }
-        );
-        return;
-      }
-    }
-
-    console.log('Saving rows:', changedRows, 'Source:', source);
-
-    this.configService.saveData(changedRows, this.filters?.source?.[0], this.data.saveUrl).subscribe({
-      next: () => {
-        this.snackBar.open('Records updated successfully!', 'Close', {
-          duration: 5000,
-          horizontalPosition: 'right',
-          verticalPosition: 'top',
-          panelClass: ['snackbar-success'],
-        });
-
-        this.getRows();
-      },
-      error: (err) => {
-        console.error('Save failed:', err);
-        this.snackBar.open('Failed to save.', 'Close', {
+    if (invalidRows.length > 0) {
+      this.isLoading = false;
+      this.snackBar.open(
+        'Please fill in Project Type and Project Number before saving.',
+        'Close',
+        {
           duration: 5000,
           horizontalPosition: 'right',
           verticalPosition: 'top',
           panelClass: ['snackbar-error'],
-        });
-      },
-    });
+        }
+      );
+      return;
+    }
   }
 
+  // Remove row_status field before sending
+  changedRows = changedRows.map(({ row_status, ...rest }) => rest);
 
-
+  this.configService.saveData(changedRows, this.filters?.source?.[0], this.data.saveUrl).subscribe({
+    next: () => {
+      this.snackBar.open('Records updated successfully!', 'Close', {
+        duration: 5000,
+        horizontalPosition: 'right',
+        verticalPosition: 'top',
+        panelClass: ['snackbar-success'],
+      });
+      this.getRows();
+    },
+    error: (err) => {
+      console.error('Save failed:', err);
+      this.isLoading = false;
+      this.snackBar.open('Failed to save.', 'Close', {
+        duration: 5000,
+        horizontalPosition: 'right',
+        verticalPosition: 'top',
+        panelClass: ['snackbar-error'],
+      });
+    },
+  });
+}
 
 
   refresh() {

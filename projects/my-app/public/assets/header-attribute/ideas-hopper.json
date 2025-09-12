@@ -49,10 +49,10 @@
                 "editable": true,
                 "type": "dropdown",
                 "list": [
-                    "Zone2",
-                    "Zone3",
-                    "Zone1",
-                    "Zone4"
+                    "Zone 1",
+                    "Zone 2",
+                    "Zone 3",
+                    "Zone 4"
                 ]
             },
             {
@@ -121,22 +121,35 @@
                 "prop": "final_phi_parameter",
                 "editable": true,
                 "type": "dropdown",
-                "list": [
-                    "Revenue",
-                    "Product Cost",
+                 "list": [
+                    "TCO",
+                    "Affordability",
                     "Availability",
-                    "Business Continuity",
                     "Sustainability",
                     "Productivity",
+                    "Lead Time",
                     "Quality Cost",
-                    "Others"
+                    "Revenue",
+                    "Profitability",
+                    "Aftermarket",
+                    "Production Cost",
+                    "Strategic Significance",
+                    "Business Continuity",
+                    "N/A"
                 ]
             },
             {
                 "name": "Payback Period (Years)",
                 "prop": "payback_period",
                 "editable": true,
-                "type": "number"
+                 "type": "dropdown",
+                "list": [
+                    "Payback =< 1 year",
+                    "1 year < Payback =< 2 years",
+                    "2 year < Payback =< 3 years",
+                    "Payback > 3 years",
+                    "N/A"
+                ]
             },
             {
                 "name": "No.of Hurdle Rates Passed",
@@ -296,15 +309,21 @@
                 "prop": "final_phi_parameter",
                 "editable": true,
                 "type": "dropdown",
-                "list": [
-                    "Revenue",
-                    "Product Cost",
+               "list": [
+                    "TCO",
+                    "Affordability",
                     "Availability",
-                    "Business Continuity",
                     "Sustainability",
                     "Productivity",
+                    "Lead Time",
                     "Quality Cost",
-                    "Others"
+                    "Revenue",
+                    "Profitability",
+                    "Aftermarket",
+                    "Production Cost",
+                    "Strategic Significance",
+                    "Business Continuity",
+                    "N/A"
                 ]
             },
             {
@@ -317,7 +336,14 @@
                 "name": "Payback Period (Years)",
                 "prop": "payback_period",
                 "editable": true,
-                "type": "number"
+                 "type": "dropdown",
+                "list": [
+                    "Payback =< 1 year",
+                    "1 year < Payback =< 2 years",
+                    "2 year < Payback =< 3 years",
+                    "Payback > 3 years",
+                    "N/A"
+                ]
             },
             {
                 "name": "Remarks",
@@ -477,7 +503,6 @@
             "cleaned_vertical",
             "final_em",
             "affected_items",
-            "launch_date",
             "days_open",
             "current_step_0_7",
             "investment_estimate",
@@ -546,7 +571,7 @@
             },
             {
                 "name": "Status",
-                "prop": "status",
+                "prop": "status_cleaned",
                 "editable": true,
                 "type": "dropdown",
                 "list": [
@@ -626,7 +651,8 @@
             "comment",
             "pm_approval",
             "number_of_failures",
-            "is_deleted"
+            "is_deleted",
+            "status_cleaned"
         ]
     }
 }
