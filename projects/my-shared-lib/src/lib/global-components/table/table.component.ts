@@ -36,11 +36,12 @@ export class TableComponent implements AfterViewInit {
   constructor(
     private configService: ConfigService,
     private globalService: GlobalService, 
-    private globalFilterService: GlobalFilterService
+    private globalFilterService: GlobalFilterService,
+    private filterState: GlobalService,
   ) {}
 
   ngAfterViewInit() {
-  this.globalService.filters$
+  this.filterState.filters$
     .pipe(
       auditTime(50), // collect rapid updates
       filter((filters) => !!filters), // ensure not null/undefined
@@ -56,7 +57,7 @@ export class TableComponent implements AfterViewInit {
     console.log('Loading table data with filters:', filters);
 
     this.configService
-      .getConfig(this.data.apiUrl, filters, 'post', true)
+      .getConfig(this.data.apiUrl, filters, 'get', true)
       .pipe(takeUntil(this.unSubscribe$))
       .subscribe({
         next: (res: any) => {
