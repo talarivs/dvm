@@ -1,10 +1,18 @@
-<div class="card ">
+<div class="card">
   <div class="card-header" style="border-bottom: none;">
     <div class="card-title d-flex flex-column">
       <h4>{{ data.title }}</h4>
     </div>
   </div>
-  <div class="card-body">
-    <div id="{{ data.widgetId }}" style="height: 550px;"></div>
+  <div class="card-body" style="position: relative;">
+    
+    <!-- Chart container always in DOM -->
+    <div id="{{ data.widgetId }}" style="height: 450px;"></div>
+
+    <!-- Initial message overlay -->
+    <div *ngIf="isWaitingForScenarios" class="overlay-message">
+      <mat-icon>insights</mat-icon>
+      <p>Set configuration to see simulation results</p>
+    </div>
   </div>
 </div>
