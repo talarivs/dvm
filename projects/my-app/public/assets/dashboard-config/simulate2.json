@@ -3,7 +3,7 @@
   "customFilters": {
     "content": [
       {
-        "name": "Certification",
+        "name": "Select Product for Simulation",
         "key": "cert_ps",
         "type": "dropdown",
         "isMultiSelect": false,
@@ -18,25 +18,35 @@
       "id": "row1",
       "columns": [
         {
-          "widgetId": "widgetTable",
-          "type": "table",
-          "class": "col-12 col-md-5 col-sm-12 col-lg-4",
-          "title": "cspec-table",
-          "apiUrl": "/assets/table-config/table-data-config.json",
-          "headerColumns": [
+          "widgetId": "widgetRightColumn",
+          "class": "col-3 col-md-7 col-sm-12 col-lg-3",
+          "rows": [
             {
-              "key": "uuid",
-              "label": "Metric"
-            },
-            {
-              "key": "segment",
-              "label": "Current Product Value"
+              "id": "rowTableBelowChart",
+              "columns": [
+                {
+                  "widgetId": "widgetTableBelow",
+                  "type": "table",
+                  "title": "Additional Data",
+                  "apiUrl": "/assets/table-config/table-data-config.json",
+                  "headerColumns": [
+                    {
+                      "key": "uuid",
+                      "label": "Metric"
+                    },
+                    {
+                      "key": "segment",
+                      "label": "Current Product Value"
+                    }
+                  ]
+                }
+              ]
             }
           ]
         },
         {
           "widgetId": "widgetRightColumn",
-          "class": "col-12 col-md-7 col-sm-12 col-lg-8",
+          "class": "col-12 col-md-7 col-sm-12 col-lg-9",
           "rows": [
             {
               "id": "rowScatter",
@@ -62,14 +72,14 @@
                   "class": "col-12",
                   "apiUrl": "/assets/table-config/table-data-config.json",
                   "headerColumns": [
-                     {
-              "key": "uuid",
-              "label": "Metric"
-            },
-            {
-              "key": "segment",
-              "label": "Current Product Value"
-            }
+                    {
+                      "key": "uuid",
+                      "label": "Metric"
+                    },
+                    {
+                      "key": "segment",
+                      "label": "Current Product Value"
+                    }
                   ]
                 }
               ]
