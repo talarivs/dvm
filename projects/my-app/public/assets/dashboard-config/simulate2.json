@@ -18,15 +18,16 @@
                   "widgetId": "widgetTableabove",
                   "type": "table",
                   "title": "Additional Data",
-                  "apiUrl": "/assets/table-config/table-data-config.json",
+                  "apiUrl": "https://cphm.dev.simadvisory.com/api/v1/simulation",
+                  "method":"get",
                   "headerColumns": [
                     {
-                      "key": "uuid",
+                      "key": "Metric",
                       "label": "Metric"
                     },
                     {
-                      "key": "vpcr_number",
-                      "label": "Current Product Value"
+                      "key": "Current Product Price",
+                      "label": "Current Product Price"
                     }
                   ]
                 }
@@ -37,7 +38,7 @@
               "columns": [
                 {
                   "widgetId": "widgetProductScore",
-                  "apiUrl":"https://cphm.dev.simadvisory.com/api/v1/simulation/generate-scenarios/product-ids",
+                  "apiUrl":"https://cphm.dev.simadvisory.com/api/v1/simulation/generate-scenarios",
                   "type": "product-score-config",
                   "currentScores": {
                     "market": 6,
@@ -80,9 +81,10 @@
                   "type": "scatter-chart",
                   "title": "Engine Performance (HP vs Efficiency)",
                   "class": "col-12",
-                  "apiUrl": "/assets/charts-config/scatter.json",
+                  "apiUrl": "https://cphm.dev.simadvisory.com/api/v1/simulation/bubbles",
                   "series": "points",
                   "highlightActual": true,
+                  "ignoreGlobalFilters":"true",
                   "filterListner": [
                     "rowTableBelowChart"
                   ]
@@ -96,8 +98,9 @@
                   "widgetId": "widgetTableBelow",
                   "type": "table",
                   "title": "Additional Data",
+                   "ignoreGlobalFilters":"true",
                   "class": "col-12",
-                  "apiUrl": "https://cphm.dev.simadvisory.com/api/v1/simulation/product-ids",
+                  "apiUrl": "https://cphm.dev.simadvisory.com/api/v1/simulation/generate-scenarios/",
                   "headerColumns": [
                     {
                       "key": "productId",

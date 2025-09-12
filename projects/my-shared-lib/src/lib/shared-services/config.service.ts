@@ -302,7 +302,7 @@ export class ConfigService {
     ? this.buildQueryParams(filters?.queryParams || {})
     : new HttpParams();
 
-  if (!!isTable) {
+  if (!!isTable && !dashboardName.includes('simulate2')) {
     payload.filter.where = payload.filter.where.filter(
       (elm: any) => elm.attributeName === 'customer_spec'
     );

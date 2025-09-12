@@ -87,17 +87,19 @@ export class ProductScoreConfigComponent implements OnInit, OnDestroy {
 
     console.log('Generate Scenarios API payload:', payload);
 
-    this.configService
-      .getConfig(this.data.apiUrl, payload, 'post', true)
-      .pipe(takeUntil(this.destroy$))
-      .subscribe({
-        next: (res: any) => {
-          console.log('Scenarios generated successfully:', res);
-        },
-        error: (err) => {
-          console.error('Error generating scenarios', err);
-        }
-      });
+    // this.configService
+    //   .getConfig(this.data.apiUrl, payload, 'post', true)
+    //   .pipe(takeUntil(this.destroy$))
+    //   .subscribe({
+    //     next: (res: any) => {
+    //       console.log('Scenarios generated successfully:', res);
+    //     },
+    //     error: (err) => {
+    //       console.error('Error generating scenarios', err);
+    //     }
+    //   });
+    console.log('Broadcasting scenario generation payload:', payload);
+    this.globalService.generateScenarios(payload);
   }
 
   ngOnDestroy(): void {
