@@ -117,10 +117,9 @@ export class GlobalService {
         ...this.customFilters,
         filter: { ...remainingFilters }
       };
-
+      this.defaultWhere = { filter: [] };
       this.globalFilters = { filter: [] };
     }
-
     const filtersToSend = empty ? this.globalFilters : this.customFilters;
 
     this.filterSubject.next({
