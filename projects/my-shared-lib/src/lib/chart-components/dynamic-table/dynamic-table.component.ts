@@ -85,15 +85,15 @@ export class DynamicTableComponent {
         this.loadAndRenderChart(filters.filter);
       });
   }
-  
+
   formatCost(value: number): string {
-  const roundedValue = Math.round(value); // Round the value
-  return new Intl.NumberFormat('en-US').format(roundedValue); // Format with commas
-	}
+    const roundedValue = Math.round(value); // Round the value
+    return new Intl.NumberFormat('en-US').format(roundedValue); // Format with commas
+  }
 
   private loadAndRenderChart(filters?: any): void {
+    console.log("filter frm componnet", filters)
     this.isLoading = true;
-
     if (this.data.multiHeader) {
       this.configService.getConfigData(this.data.headerUrl).subscribe({
         next: (res: any) => {
@@ -142,8 +142,8 @@ export class DynamicTableComponent {
             : res ?? [];
           this.rows = this.rows.map((r: any) => ({
             ...r,
-            status: 'unchanged', // track row state
-	    total_cost: r.total_cost != null ? this.formatCost(r.total_cost) : r.total_cost
+            row_status: 'unchanged', // track row state
+            total_cost: r.total_cost != null ? this.formatCost(r.total_cost) : r.total_cost
           }));
           this.fullData =
             res?.responseData?.[0] ?? res?.[this.data.respKey] ?? [];
@@ -201,8 +201,8 @@ export class DynamicTableComponent {
 
   updateCell(rowIndex: number, prop: string, value: any) {
     this.rows[rowIndex][prop] = value;
-    if (this.rows[rowIndex].status !== 'new') {
-      this.rows[rowIndex].status = 'edited';
+    if (this.rows[rowIndex].row_status !== 'new') {
+      this.rows[rowIndex].row_status = 'edited';
     }
     // Auto-update total investment if relevant fields are updated
     if (
@@ -238,7 +238,7 @@ export class DynamicTableComponent {
   deleteRow(index: number) {
     this.rows[index].is_deleted = true;
     this.rows = [...this.rows];
-    this.rows[index].status = 'deleted';
+    this.rows[index].row_status = 'deleted';
   }
 
   toggleRow(row: any) {
@@ -268,7 +268,7 @@ export class DynamicTableComponent {
         }
       }
     });
-    newRow['status'] = 'new';
+    newRow['row_status'] = 'new';
     this.rows = [...this.rows, newRow];
   }
 
@@ -284,9 +284,9 @@ export class DynamicTableComponent {
 
     const source = this.filters?.source?.[0]?.toLowerCase() || '';
 
-    const changedRows = this.rows.filter(
+    let changedRows = this.rows.filter(
       (row: any) =>
-        row.status === 'edited' || row.status === 'new' || row.status === 'deleted'
+        row.row_status === 'edited' || row.row_status === 'new' || row.row_status === 'deleted'
     );
 
     if (!changedRows || changedRows.length === 0) {
@@ -295,6 +295,7 @@ export class DynamicTableComponent {
         horizontalPosition: 'right',
         verticalPosition: 'top',
       });
+      this.isLoading = false; // Also stop loading here
       return;
     }
 
@@ -305,6 +306,7 @@ export class DynamicTableComponent {
       );
 
       if (invalidRows.length > 0) {
+        this.isLoading = false;
         this.snackBar.open(
           'Please fill in Project Type and Project Number before saving.',
           'Close',
@@ -319,7 +321,8 @@ export class DynamicTableComponent {
       }
     }
 
-    console.log('Saving rows:', changedRows, 'Source:', source);
+    // Remove row_status field before sending
+    changedRows = changedRows.map(({ row_status, ...rest }) => rest);
 
     this.configService.saveData(changedRows, this.filters?.source?.[0], this.data.saveUrl).subscribe({
       next: () => {
@@ -329,11 +332,11 @@ export class DynamicTableComponent {
           verticalPosition: 'top',
           panelClass: ['snackbar-success'],
         });
-
         this.getRows();
       },
       error: (err) => {
         console.error('Save failed:', err);
+        this.isLoading = false;
         this.snackBar.open('Failed to save.', 'Close', {
           duration: 5000,
           horizontalPosition: 'right',
@@ -343,9 +346,6 @@ export class DynamicTableComponent {
       },
     });
   }
-
-
-
 
 
   refresh() {
