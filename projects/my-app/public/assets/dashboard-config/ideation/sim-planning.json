@@ -46,7 +46,9 @@
           "functionName": "simulationReadService",
           "multiHeader": true,
           "headerUrl": "assets/header-attribute/sim-planning.json",
+          "uploadUrl" :"https://cphm.dev.simadvisory.com/phe/spriced/application/upload",
           "editMode": true,
+          "upload":true,
           "additionalFilters":[{"project_category":["Simulation"]},{"is_deleted":[false]}]
         }
       ]
