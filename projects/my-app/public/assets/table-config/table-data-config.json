@@ -1,116 +1,26 @@
-[
+{"options":[
+    
     {
-        "uuid": "F9E174C2-ACCD-4D25-82E6-",
-        "vpcr_number": "",
-        "project_issue_name": "tesewfkjwefkwekfgkwegfkjwef wegfjgwefjgwejgf wejfgwehjgfjwegfjhwegfryui",
-        "segment": "DEFENSE",
-        "platform": "K19",
-        "global_region_oem": "76",
-        "covered_volumes": 3,
-        "status": "",
-        "investment_estimate": 2,
-        "estimated_completion_date": "2025-08-05",
-        "criticality": "Medium",
-        "pm_approval": "Yes",
-        "new_carry_over": "New",
-        "remarks": "test",
-        "move_to": "AOP",
-        "status_m_gate": "Approved",
-        "is_deleted": false
+        "Metric": "TCO",
+        "Current Product Price": "5.9"
     },
     {
-        "uuid": "392FCFFB-B0C1-4D6F-B7CB-",
-        "vpcr_number": "",
-        "project_issue_name": "testffff",
-        "segment": "",
-        "platform": "",
-        "global_region_oem": "test35",
-        "covered_volumes": 0,
-        "status": "",
-        "investment_estimate": 0,
-        "estimated_completion_date": "",
-        "criticality": "",
-        "pm_approval": "",
-        "new_carry_over": "",
-        "remarks": "test",
-        "move_to": "AOP",
-        "status_m_gate": "",
-        "is_deleted": false
+        "Metric": "Affordability",
+        "Current Product Price": "5.6"
     },
     {
-        "uuid": "FAB5A861-CB22-425D-B99F-",
-        "vpcr_number": "",
-        "project_issue_name": "dtest88fjsdfkjhsdkfhsdkjhf88",
-        "segment": "RAIL",
-        "platform": "K50",
-        "global_region_oem": "rgghh",
-        "covered_volumes": 23444,
-        "status": "",
-        "investment_estimate": 355,
-        "estimated_completion_date": "2025-08-29",
-        "criticality": "Low",
-        "pm_approval": "Yes",
-        "new_carry_over": "New",
-        "remarks": "ttghhh",
-        "move_to": "AOP",
-        "status_m_gate": "Accrued",
-        "is_deleted": false
+        "Metric": "TCO",
+        "Current Product Price": "5"
     },
     {
-        "uuid": "2B39F7DB-AFC3-4BA6-8C4A-",
-        "vpcr_number": "",
-        "project_issue_name": "dtest4",
-        "segment": "OIL & GAS",
-        "platform": "QSK38",
-        "global_region_oem": "dtest40",
-        "covered_volumes": 2000,
-        "status": "",
-        "investment_estimate": 25000,
-        "estimated_completion_date": "2025-08-29",
-        "criticality": "Medium",
-        "pm_approval": "Yes",
-        "new_carry_over": "New",
-        "remarks": "dtest 4",
-        "move_to": "AOP",
-        "status_m_gate": "Accrued",
-        "is_deleted": false
-    },
-    {
-        "uuid": "082DBAEE-114E-41F5-B4BB-",
-        "vpcr_number": "",
-        "project_issue_name": "",
-        "segment": "",
-        "platform": "",
-        "global_region_oem": "testkl",
-        "covered_volumes": 0,
-        "status": "",
-        "investment_estimate": 0,
-        "estimated_completion_date": "2025-08-19",
-        "criticality": "",
-        "pm_approval": "",
-        "new_carry_over": "",
-        "remarks": "test44",
-        "move_to": "AOP",
-        "status_m_gate": "",
-        "is_deleted": false
-    },
-    {
-        "uuid": "7AA943B8-D147-411B-A51F-",
-        "vpcr_number": "",
-        "project_issue_name": "dtest20",
-        "segment": "MINING",
-        "platform": "K19 GAS",
-        "global_region_oem": "test44",
-        "covered_volumes": 123,
-        "status": "",
-        "investment_estimate": 10000,
-        "estimated_completion_date": "2025-08-29",
-        "criticality": "Medium",
-        "pm_approval": "Yes",
-        "new_carry_over": "New",
-        "remarks": "test55",
-        "move_to": "AOP",
-        "status_m_gate": "Approved",
-        "is_deleted": false
+        "Metric": "TCO",
+        "Current Product Price": "58"
+    },{
+        "Metric": "TCO",
+        "Current Product Price": "5.8"
     }
-]
+        
+]}
+
+
+

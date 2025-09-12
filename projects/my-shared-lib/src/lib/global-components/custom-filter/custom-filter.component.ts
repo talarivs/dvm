@@ -35,7 +35,9 @@ ngOnInit(): void {
         attributeNames:[filter.key]
       }
       const obs = this.configService
-        .getApi(filter.apiUrl, {},data)
+
+        .getApi(filter.apiUrl, {}, filter.functionName, [filter.key],null,filter.method || 'post')
+
         .pipe(
           map((res: any) => {
             filter.optionsList = filter.respKey ? res.responseData[0][filter.respKey] : res;

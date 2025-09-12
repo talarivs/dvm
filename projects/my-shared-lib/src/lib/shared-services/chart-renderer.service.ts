@@ -24,7 +24,8 @@ import { DynamicTableComponent } from '../chart-components/dynamic-table/dynamic
 import { SideNavbarComponent } from '../chart-components/side-navbar/side-navbar.component';
 import { TreeDrillDownComponent } from '../chart-components/tree-drill-down/tree-drill-down.component';
 import { LegendTableComponent } from '../global-components/legend-table/legend-table.component';
-
+import { ScatterChartComponent } from '../chart-components/scatter-chart/scatter-chart.component';
+import { ProductScoreConfigComponent } from '../chart-components/product-score-config/product-score-config.component';
 
 @Injectable({
     providedIn: 'root'
@@ -117,7 +118,13 @@ export class ChartRendererService {
                 break;  
             case 'legend-table':
                 component = LegendTableComponent;
-                break;      
+                break;
+            case 'scatter-chart':
+                component = ScatterChartComponent;
+                break;
+            case 'product-score-config':
+                component = ProductScoreConfigComponent;
+                break;
             default:
                 console.error(`Unknown chart type: ${type}`);
                 return;

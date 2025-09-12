@@ -39,6 +39,7 @@ export class TopBarComponent {
       { name: 'Simulate', icon: 'trending_up', path: '/simulate' },
       { name: 'KBF Survey', icon: 'list_alt', path: '/survey' },
       { name: 'Audit Survey', icon: 'check_circle', path: '/audit' },
+     
     ],
     'Ideation': [
       { name: 'AOP Planning', icon: 'assessment', path: '/aop-planning' },
@@ -58,7 +59,7 @@ export class TopBarComponent {
 
     ],
     'Product Improvement': [
-      { name: 'Impact Simulation', icon: 'stacked_line_chart', path: '/' },
+      { name: 'Impact Simulation', icon: 'stacked_line_chart', path: '/simulate2' },
       { name: 'Impact Tracking', icon: 'track_changes', path: '/' },
     ],
   };
