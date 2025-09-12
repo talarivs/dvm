@@ -32,11 +32,11 @@ ngOnInit(): void {
     if (filter.apiUrl) {
       const data={
         functionName:filter.functionName,
-        attributeNames:[filter.key]
+        attributeNames:[filter.key],
       }
       const obs = this.configService
 
-        .getApi(filter.apiUrl, {}, filter.functionName, [filter.key],null,filter.method || 'post')
+        .getApi(filter.apiUrl, {},data,filter.method || 'post')
 
         .pipe(
           map((res: any) => {
