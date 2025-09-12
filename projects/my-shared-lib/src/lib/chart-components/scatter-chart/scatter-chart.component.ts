@@ -1,59 +1,82 @@
 import { CommonModule } from '@angular/common';
 import { AfterViewInit, Component, Input, OnDestroy } from '@angular/core';
 import * as echarts from 'echarts';
-import { Subject, takeUntil } from 'rxjs';
 import { ConfigService } from '../../shared-services/config.service';
-import { GlobalService } from '../../shared-services/global.service';
-import { MatIconModule } from '@angular/material/icon';
+import { GlobalFilterService } from '../../shared-services/global-filter-service';
 
 @Component({
   selector: 'app-scatter-chart',
   standalone: true,
-  imports: [CommonModule, MatIconModule],
+  imports: [CommonModule],
   templateUrl: './scatter-chart.component.html',
   styleUrls: ['./scatter-chart.component.scss']
 })
 export class ScatterChartComponent implements AfterViewInit, OnDestroy {
   @Input() data!: any;
   private myChart!: echarts.ECharts;
-  private destroy$ = new Subject<void>();
-  private globalFilters: any = {};
-  isWaitingForScenarios = true;
 
   constructor(
     private configService: ConfigService,
-    private globalService: GlobalService
-  ) {}
-
-
-
-ngAfterViewInit(): void {
-  // Scenario subscription
-  this.globalService.scenarioGeneration$
-    .pipe(takeUntil(this.destroy$))
-    .subscribe(scenarioPayload => {
-      this.isWaitingForScenarios = false; // hide initial message
-      const currentGlobalFilters = this.globalService.getCurrentFilters().filter;
-      const combinedFilters = { ...currentGlobalFilters, ...scenarioPayload };
-      this.loadAndRenderChart(combinedFilters, true);
+    private globalFilterService: GlobalFilterService
+  ) {
+    this.globalFilterService.filter$.subscribe((filters) => {
+      if (Object.keys(filters).length !== 0) {
+        this.loadAndRenderChart(filters);
+      }
     });
-
-  if (!this.data.ignoreGlobalFilters) {
-    this.globalService.filters$
-      .pipe(takeUntil(this.destroy$))
-      .subscribe(filters => {
-        if (filters && Object.keys(filters.filter || {}).length > 0) {
-          this.isWaitingForScenarios = false; // hide initial message
-          this.globalFilters = filters.filter;
-          this.loadAndRenderChart(this.globalFilters, false);
-        } else {
-          this.isWaitingForScenarios = true; // show message
-        }
-      });
   }
-}
 
-private loadAndRenderChart(filters?: any, isScenario = false): void {
+  ngAfterViewInit(): void {
+    this.loadAndRenderChart();
+  }
+
+  // private loadAndRenderChart(filters?: any): void {
+  //   const chartDom = document.getElementById(this.data.widgetId);
+  //   if (!chartDom) return;
+
+  //   if (!this.myChart) {
+  //     this.myChart = echarts.init(chartDom);
+  //   }
+
+  //   this.myChart.showLoading();
+
+  //   this.configService.getConfig(this.data.apiUrl, filters).subscribe({
+  //     next: (res) => {
+  //       this.renderChart(res?.data);
+  //       console.log('Scatter chart data loaded:', res?.data);
+  //       this.addResizeListener();
+  //     },
+  //     error: () => {
+  //       this.myChart.showLoading();
+  //     }
+  //   });
+  // }
+
+  // private renderChart(chartData?: { points: [number, number][] }): void {
+  //   if (!this.data) return;
+
+  //   const option: echarts.EChartsOption = {
+  //     tooltip: {
+  //       trigger: 'item',
+  //       formatter: (params: any) => `X: ${params.value[0]} <br>Y: ${params.value[1]}`
+  //     },
+  //     xAxis: { type: 'value' },
+  //     yAxis: { type: 'value' },
+  //     series: [
+  //       {
+  //         type: 'scatter',
+  //         symbolSize: 12,
+  //         data: chartData?.points || [],
+  //         itemStyle: { color: '#91cc75' }
+  //       }
+  //     ]
+  //   };
+
+  //   this.myChart.setOption(option);
+  //   setTimeout(() => this.myChart.hideLoading(), 1000);
+  // }
+
+private loadAndRenderChart(filters?: any): void {
   const chartDom = document.getElementById(this.data.widgetId);
   if (!chartDom) return;
 
@@ -61,40 +84,28 @@ private loadAndRenderChart(filters?: any, isScenario = false): void {
     this.myChart = echarts.init(chartDom);
   }
 
-  // Hide initial overlay once we actually make an API call
-  this.isWaitingForScenarios = false;
-
-  const loadingText = isScenario ? 'Simulating data...' : 'Loading...';
-  this.myChart.showLoading('default', {
-  text: loadingText,
-  color: '#198ed2ff', // spinner color
-  textColor: '#198ed2ff',
-  maskColor: 'rgba(255, 255, 255, 0.7)',
-  zlevel: 0,
-  fontSize: 16,
-  showSpinner: true,
-  spinnerRadius: 10,
-  position: 'inside',
-  lineWidth: 3
-});
+  this.myChart.showLoading();
 
   this.configService.getConfig(this.data.apiUrl, filters).subscribe({
     next: (res) => {
-      this.myChart.hideLoading();
-
       const pointsData = res?.data?.points;
       if (!pointsData) {
         console.error('No points data:', res);
+        this.myChart.hideLoading();
         return;
       }
 
-      const actualPoints = pointsData.actual || [];
+      // actual point
+      const actualPoints = pointsData.actual ? [pointsData.actual] : [];
+
+      // other points
       const normalPoints = pointsData.scenerios || [];
+
       this.renderChart({ points: normalPoints, actualPoints });
       this.addResizeListener();
     },
     error: () => {
-      this.myChart.hideLoading();
+      this.myChart.showLoading();
     }
   });
 }
@@ -157,8 +168,6 @@ private loadAndRenderChart(filters?: any, isScenario = false): void {
   };
 
   ngOnDestroy(): void {
-    this.destroy$.next();
-    this.destroy$.complete();
     window.removeEventListener('resize', this.handleResize);
     this.myChart?.dispose();
   }

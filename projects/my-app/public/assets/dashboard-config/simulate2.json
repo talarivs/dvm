@@ -18,8 +18,7 @@
                   "widgetId": "widgetTableabove",
                   "type": "table",
                   "title": "Additional Data",
-                  "apiUrl": "https://cphm.dev.simadvisory.com/api/v1/simulation/product-ids",
-                  "method":"get",
+                  "apiUrl": "/assets/table-config/table-data-config.json",
                   "headerColumns": [
                     {
                       "key": "uuid",
@@ -79,12 +78,11 @@
                 {
                   "widgetId": "widget2",
                   "type": "scatter-chart",
-                  "title": "Scenerio Results",
+                  "title": "Engine Performance (HP vs Efficiency)",
                   "class": "col-12",
-                  "apiUrl": "https://cphm.dev.simadvisory.com/api/v1/simulation/bubbles/product-ids",
+                  "apiUrl": "/assets/charts-config/scatter.json",
                   "series": "points",
                   "highlightActual": true,
-                  "ignoreGlobalFilters": true,
                   "filterListner": [
                     "rowTableBelowChart"
                   ]
@@ -99,8 +97,7 @@
                   "type": "table",
                   "title": "Additional Data",
                   "class": "col-12",
-                  "ignoreGlobalFilters": true,
-                  "apiUrl": "https://cphm.dev.simadvisory.com/api/v1/simulation/generate-scenarios/product-ids",
+                  "apiUrl": "https://cphm.dev.simadvisory.com/api/v1/simulation/product-ids",
                   "headerColumns": [
                     {
                       "key": "productId",
