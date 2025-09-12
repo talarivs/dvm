@@ -46,7 +46,7 @@
           "multiHeader": true,
           "headerUrl": "assets/header-attribute/sim-planning.json",
           "editMode": true,
-          "additionalFilters":[{"project_category":["Simulation "]},{"is_deleted":[false]}]
+          "additionalFilters":[{"project_category":["Simulation"]},{"is_deleted":[false]}]
         }
       ]
     }
