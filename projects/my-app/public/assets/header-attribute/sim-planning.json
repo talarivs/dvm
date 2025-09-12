@@ -69,8 +69,7 @@
                     "FAP",
                     "VPI",
                     "PPS/Quality"
-                ],
-                "isNull": false
+                ]
             },
             {
                 "name": "Emissions",
@@ -201,6 +200,7 @@
             }
         ],
         "attributes": [
+            "uuid",
             "vpcr_number",
             "title",
             "cleaned_vertical",
@@ -412,6 +412,7 @@
             }
         ],
         "attributes": [
+            "uuid",
             "vpcr_number",
             "title",
             "cleaned_vertical",
@@ -623,6 +624,7 @@
             }
         ],
         "attributes": [
+            "uuid",
             "vpcr_number",
             "title",
             "cleaned_vertical",
@@ -834,6 +836,7 @@
             }
         ],
         "attributes": [
+            "uuid",
             "vpcr_number",
             "title",
             "cleaned_vertical",
