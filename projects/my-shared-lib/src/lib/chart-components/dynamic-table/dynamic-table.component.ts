@@ -298,16 +298,15 @@ export class DynamicTableComponent {
       return;
     }
 
-    if (source === 'vpcr') {
+    if (source === 'vpcr' && this.data.functionName!=='simulationReadService') {
       const invalidRows = changedRows.filter(
         (row: any) =>
           !row.is_deleted && (!row['vpcr_type'] || !row['vpcr_number'])
       );
-
       if (invalidRows.length > 0) {
         this.isLoading = false;
         this.snackBar.open(
-          'Please fill in Project Type and Project Number before saving.',
+          'Please fill in all mandatory fields marked with **',
           'Close',
           {
             duration: 5000,

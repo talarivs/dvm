@@ -206,6 +206,7 @@
             }
         ],
         "attributes": [
+            "uuid",
             "vpcr_number",
             "title",
             "cleaned_vertical",
@@ -232,7 +233,7 @@
         "headres": [
             {
                 "name": "Program Name",
-                "prop": "program_name",
+                "prop": "title",
                 "editable": true
             },
             {
@@ -275,7 +276,7 @@
                 "prop": "zone",
                 "editable": true,
                 "type": "dropdown",
-                 "list": [
+                "list": [
                     "Zone 1",
                     "Zone 2",
                     "Zone 3",
@@ -294,7 +295,7 @@
             },
             {
                 "name": "VPI Type",
-                "prop": "vpi_type",
+                "prop": "type_vpc_lpr_vpi_myc",
                 "editable": true,
                 "type": "dropdown",
                 "list": [
@@ -306,7 +307,7 @@
             },
             {
                 "name": "Status(M-gate)",
-                "prop": "status_m_gate",
+                "prop": "next_m_gate_v_gate",
                 "editable": true,
                 "type": "dropdown",
                 "list": [
@@ -349,7 +350,7 @@
             },
             {
                 "name": "NPV",
-                "prop": "npv",
+                "prop": "calculated_npv_for_vpcr",
                 "editable": true,
                 "type": "number"
             },
@@ -387,6 +388,7 @@
             }
         ],
         "attributes": [
+            "uuid",
             "vpcr_number",
             "title",
             "cleaned_vertical",
@@ -401,7 +403,8 @@
             "payback_period",
             "comment",
             "project_category",
-            "is_deleted"
+            "is_deleted",
+            "new_carryover"
         ]
     },
     "pps/implementation": {
@@ -458,7 +461,7 @@
             },
             {
                 "name": "Affected Parts",
-                "prop": "affected_part_5c",
+                "prop": "affected_items",
                 "editable": true
             },
             {
@@ -516,6 +519,7 @@
             }
         ],
         "attributes": [
+            "uuid",
             "vpcr_number",
             "pps_issue_priority_score",
             "title",
@@ -530,14 +534,15 @@
             "pm_approval",
             "comment",
             "project_category",
-            "is_deleted"
+            "is_deleted",
+            "new_carryover"
         ]
     },
     "fap": {
         "headres": [
             {
                 "name": "Issue Name",
-                "prop": "project_issue_name",
+                "prop": "title",
                 "editable": true
             },
             {
@@ -587,18 +592,18 @@
             },
             {
                 "name": "Global/Region Deployed/Affected OEM",
-                "prop": "global_region_oem",
+                "prop": "region",
                 "editable": true
             },
             {
                 "name": "Covered Volumes",
-                "prop": "covered_volumes",
+                "prop": "number_of_failures",
                 "editable": true,
                 "type": "number"
             },
             {
                 "name": "Status",
-                "prop": "status_m_gate",
+                "prop": "next_m_gate_v_gate",
                 "editable": true,
                 "type": "dropdown",
                 "list": [
@@ -616,7 +621,7 @@
             },
             {
                 "name": "Estimated Completion Date",
-                "prop": "estimated_completion_date",
+                "prop": "revised_implementation_date",
                 "editable": true,
                 "type": "date"
             },
@@ -663,6 +668,7 @@
             }
         ],
         "attributes": [
+            "uuid",
             "vpcr_number",
             "title",
             "cleaned_vertical",
@@ -676,7 +682,9 @@
             "pm_approval",
             "comment",
             "project_category",
-            "is_deleted"
+            "is_deleted",
+            "new_carryover",
+            "next_m_gate_v_gate"
         ]
     }
 }

@@ -219,7 +219,7 @@
         "headres": [
             {
                 "name": "Program Name",
-                "prop": "program_name",
+                "prop": "title",
                 "editable": true
             },
             {
@@ -273,7 +273,7 @@
             },
             {
                 "name": "VPI Type",
-                "prop": "vpi_type",
+                "prop": "type_vpc_lpr_vpi_myc",
                 "editable": true,
                 "type": "dropdown",
                 "list": [
@@ -285,7 +285,7 @@
             },
             {
                 "name": "Status(M-gate)",
-                "prop": "status_m_gate",
+                "prop": "next_m_gate_v_gate",
                 "editable": true,
                 "type": "dropdown",
                 "list": [
@@ -328,7 +328,7 @@
             },
             {
                 "name": "NPV ($ M)",
-                "prop": "npv",
+                "prop": "calculated_npv_for_vpcr",
                 "editable": true,
                 "type": "number"
             },
@@ -431,7 +431,7 @@
             },
             {
                 "name": "Affected Part(5C?)",
-                "prop": "affected_part",
+                "prop": "affected_items",
                 "editable": true
             },
             {
@@ -506,7 +506,6 @@
             "days_open",
             "current_step_0_7",
             "investment_estimate",
-            "pps_issue_priority_score",
             "final_score",
             "project_category",
             "comment",
@@ -518,7 +517,7 @@
         "headres": [
             {
                 "name": "Project/Issue Name",
-                "prop": "project_issue_name",
+                "prop": "title",
                 "editable": true
             },
             {
@@ -560,12 +559,12 @@
             },
             {
                 "name": "Global/Region Deployed/Affected OEM",
-                "prop": "global_region_oem",
+                "prop": "region",
                 "editable": true
             },
             {
                 "name": "Covered Volumes",
-                "prop": "covered_volumes",
+                "prop": "number_of_failures",
                 "editable": true,
                 "type": "number"
             },
@@ -589,7 +588,7 @@
             },
             {
                 "name": "Estimated Completion Date",
-                "prop": "estimated_completion_date",
+                "prop": "revised_implementation_date",
                 "editable": true,
                 "type": "date"
             },
@@ -642,7 +641,6 @@
             "cleaned_vertical",
             "final_em",
             "region",
-            "covered_volumes",
             "status_cleaned",
             "investment_estimate",
             "revised_implementation_date",
@@ -651,8 +649,7 @@
             "comment",
             "pm_approval",
             "number_of_failures",
-            "is_deleted",
-            "status_cleaned"
+            "is_deleted"
         ]
     }
 }
