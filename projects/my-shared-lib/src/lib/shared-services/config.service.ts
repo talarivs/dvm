@@ -152,11 +152,11 @@ export class ConfigService {
   createPayload(filters: { [key: string]: string[] }, attributeNames: string[] = [], includeMasterFilter = false) {
 
     if (includeMasterFilter) {
-            filters['masterfilter'] = ['Include'];
+      filters['masterfilter'] = ['Include'];
 
     }
     else {
- delete filters['masterfilter']; 
+      delete filters['masterfilter'];
 
     }
 
