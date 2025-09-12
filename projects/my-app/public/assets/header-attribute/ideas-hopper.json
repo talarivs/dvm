@@ -3,12 +3,12 @@
         "headres": [
             {
                 "name": "Project Title",
-                "prop": "project_title",
+                "prop": "title",
                 "editable": true
             },
             {
                 "name": "Segment",
-                "prop": "segment",
+                "prop": "cleaned_vertical",
                 "editable": true,
                 "type": "dropdown",
                 "list": [
@@ -23,7 +23,7 @@
             },
             {
                 "name": "Platform",
-                "prop": "platform",
+                "prop": "final_em",
                 "editable": true,
                 "type": "dropdown",
                 "list": [
@@ -79,7 +79,7 @@
             },
             {
                 "name": "New/Carry Over",
-                "prop": "new_carry_over",
+                "prop": "new_carryover",
                 "editable": true,
                 "type": "dropdown",
                 "list": [
@@ -118,7 +118,7 @@
             },
             {
                 "name": "PHI parameter impacted",
-                "prop": "phi_parameter_impacted",
+                "prop": "final_phi_parameter",
                 "editable": true,
                 "type": "dropdown",
                 "list": [
@@ -134,7 +134,7 @@
             },
             {
                 "name": "Payback Period (Years)",
-                "prop": "payback",
+                "prop": "payback_period",
                 "editable": true,
                 "type": "number"
             },
@@ -153,19 +153,19 @@
             },
             {
                 "name": "Project Score",
-                "prop": "project_score",
+                "prop": "final_score",
                 "editable": false,
                 "type": "number",
                 "auto": true
             },
             {
                 "name": "Remarks",
-                "prop": "remark",
+                "prop": "comment",
                 "editable": true
             },
             {
                 "name": "Move To",
-                "prop": "move_to",
+                "prop": "project_category",
                 "editable": true,
                 "type": "dropdown",
                 "list": [
@@ -198,7 +198,8 @@
             "investment_testing",
             "investment_people",
             "no_of_hurdle_rates_passed",
-            "is_deleted"
+            "is_deleted",
+            "payback_period"
         ]
     },
     "vpi": {
@@ -210,7 +211,7 @@
             },
             {
                 "name": "Segment",
-                "prop": "segment",
+                "prop": "cleaned_vertical",
                 "editable": true,
                 "type": "dropdown",
                 "list": [
@@ -225,7 +226,7 @@
             },
             {
                 "name": "Platform",
-                "prop": "platform",
+                "prop": "final_em",
                 "editable": true,
                 "type": "dropdown",
                 "list": [
@@ -292,7 +293,7 @@
             },
             {
                 "name": "PHI parameter impacted",
-                "prop": "phi_parameter_impacted",
+                "prop": "final_phi_parameter",
                 "editable": true,
                 "type": "dropdown",
                 "list": [
@@ -314,18 +315,18 @@
             },
             {
                 "name": "Payback Period (Years)",
-                "prop": "payback",
+                "prop": "payback_period",
                 "editable": true,
                 "type": "number"
             },
             {
                 "name": "Remarks",
-                "prop": "remark",
+                "prop": "comment",
                 "editable": true
             },
             {
                 "name": "Move To",
-                "prop": "move_to",
+                "prop": "project_category",
                 "editable": true,
                 "type": "dropdown",
                 "list": [
@@ -362,12 +363,12 @@
         "headres": [
             {
                 "name": "Project Title",
-                "prop": "project_title",
+                "prop": "title",
                 "editable": true
             },
             {
                 "name": "Segment",
-                "prop": "segment",
+                "prop": "cleaned_vertical",
                 "editable": true,
                 "type": "dropdown",
                 "list": [
@@ -382,7 +383,7 @@
             },
             {
                 "name": "Platform",
-                "prop": "platform",
+                "prop": "final_em",
                 "editable": true,
                 "type": "dropdown",
                 "list": [
@@ -432,7 +433,7 @@
             },
             {
                 "name": "Project Score",
-                "prop": "project_score",
+                "prop": "final_score",
                 "editable": false,
                 "type": "number",
                 "auto": true
@@ -450,12 +451,12 @@
             },
             {
                 "name": "Remarks",
-                "prop": "remark",
+                "prop": "comment",
                 "editable": true
             },
             {
                 "name": "Move To",
-                "prop": "move_to",
+                "prop": "project_category",
                 "editable": true,
                 "type": "dropdown",
                 "list": [
@@ -497,7 +498,7 @@
             },
             {
                 "name": "Segment",
-                "prop": "segment",
+                "prop": "cleaned_vertical",
                 "editable": true,
                 "type": "dropdown",
                 "list": [
@@ -512,7 +513,7 @@
             },
             {
                 "name": "Platform",
-                "prop": "platform",
+                "prop": "final_em",
                 "editable": true,
                 "type": "dropdown",
                 "list": [
@@ -591,12 +592,12 @@
             },
             {
                 "name": "Remarks",
-                "prop": "remark",
+                "prop": "comment",
                 "editable": true
             },
             {
                 "name": "Move To",
-                "prop": "move_to",
+                "prop": "project_category",
                 "editable": true,
                 "type": "dropdown",
                 "list": [

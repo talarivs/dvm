@@ -10,8 +10,10 @@ import { routes } from './app.routes';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { NgxEchartsModule } from 'ngx-echarts';
 import { KeycloakInitService } from './shared/auth-services/keycloak-init.service';
-import { KeycloakService } from 'keycloak-angular';
+import { KeycloakService, provideKeycloak } from 'keycloak-angular';
 import { authHeadersInterceptor } from './interceptors/auth-headers.interceptor';
+import { provideNativeDateAdapter } from '@angular/material/core';
+import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -21,6 +23,8 @@ export const appConfig: ApplicationConfig = {
     ),
     provideRouter(routes),
     provideHttpClient(withInterceptors([authHeadersInterceptor])),
+    provideAnimationsAsync(),
+    provideNativeDateAdapter(),
     {
       provide: APP_INITIALIZER,
       useFactory: (KeycloakInitService: KeycloakInitService) => () =>
@@ -29,5 +33,17 @@ export const appConfig: ApplicationConfig = {
       deps: [KeycloakInitService],
     },
     KeycloakService,
+     provideKeycloak({
+      config: {
+        url: 'https://auth.dev.simadvisory.com/auth',
+        realm: 'D_SPRICED',
+        clientId: 'D_SPRICED_Client'
+      },
+      initOptions: {
+        onLoad: "login-required", // redirects to the login page
+        checkLoginIframe: false,
+        checkLoginIframeInterval: 1000,
+      }
+    }),
   ],
 };

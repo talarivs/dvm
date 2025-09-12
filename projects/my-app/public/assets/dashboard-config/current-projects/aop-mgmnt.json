@@ -159,7 +159,8 @@
                             "editable": false
                         }
                     ],
-                    "editMode": false
+                    "editMode": false,
+                    "includeMasterFilter":true
                 }
             ]
         }

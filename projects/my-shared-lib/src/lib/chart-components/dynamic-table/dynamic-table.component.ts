@@ -68,7 +68,7 @@ export class DynamicTableComponent {
     private configService: ConfigService,
     private filterState: GlobalService,
     private snackBar: MatSnackBar,
-    private dialog:MatDialog
+    private dialog: MatDialog
   ) { }
 
 
@@ -76,7 +76,7 @@ export class DynamicTableComponent {
     this.filterState.filters$
       .pipe(
         // short delay to collect rapid emissions
-        auditTime(50),
+        auditTime(1000),
         filter((filters) => filters !== null && filters !== undefined),
         takeUntil(this.destroy$)
       )
@@ -90,7 +90,7 @@ export class DynamicTableComponent {
     this.isLoading = true;
 
     if (this.data.multiHeader) {
-      this.configService.getHeadernAttribute(this.data.headerUrl).subscribe({
+      this.configService.getConfigData(this.data.headerUrl).subscribe({
         next: (res: any) => {
           const filterKey = filters.source[0].toLowerCase();
           if (res[filterKey]) {
@@ -125,7 +125,8 @@ export class DynamicTableComponent {
         this.filters,
         this.data.functionName,
         this.data.attributeNames,
-        this.data.costFilter ? this.selectedFilter : null
+        this.data.costFilter ? this.selectedFilter : null,
+        this.data.includeMasterFilter
       )
       .subscribe({
         next: (res) => {
@@ -273,27 +274,16 @@ export class DynamicTableComponent {
     this.loadAndRenderChart(this.filters);
   }
   save() {
-    if (this.filters.source[0].toLowerCase() === 'vpcr') {
-      const invalidRows = this.rows.filter(
-        (row: any) =>
-          (!row.is_deleted && (!row['vpcr_type'] || !row['vpcr_number']))
-      );
-      if (invalidRows.length > 0) {
-        this.snackBar.open(
-          'Please fill in Project Type and Project Number before saving.',
-          'Close',
-          { duration: 5000, horizontalPosition: 'right', verticalPosition: 'top', panelClass: ['snackbar-error'] }
-        );
-        return;
-      }
-    }
+    this.isLoading = true;
 
-    //  Only send changed rows
+    const source = this.filters?.source?.[0]?.toLowerCase() || '';
+
     const changedRows = this.rows.filter(
-      (row: any) => row.status === 'edited' || row.status === 'new' || row.status === 'deleted'
+      (row: any) =>
+        row.status === 'edited' || row.status === 'new' || row.status === 'deleted'
     );
 
-    if (changedRows.length === 0) {
+    if (!changedRows || changedRows.length === 0) {
       this.snackBar.open('No changes to save.', 'Close', {
         duration: 3000,
         horizontalPosition: 'right',
@@ -302,7 +292,30 @@ export class DynamicTableComponent {
       return;
     }
 
-    this.configService.saveData(changedRows, this.filters.source[0], this.data.saveUrl).subscribe({
+    if (source === 'vpcr') {
+      const invalidRows = changedRows.filter(
+        (row: any) =>
+          !row.is_deleted && (!row['vpcr_type'] || !row['vpcr_number'])
+      );
+
+      if (invalidRows.length > 0) {
+        this.snackBar.open(
+          'Please fill in Project Type and Project Number before saving.',
+          'Close',
+          {
+            duration: 5000,
+            horizontalPosition: 'right',
+            verticalPosition: 'top',
+            panelClass: ['snackbar-error'],
+          }
+        );
+        return;
+      }
+    }
+
+    console.log('Saving rows:', changedRows, 'Source:', source);
+
+    this.configService.saveData(changedRows, this.filters?.source?.[0], this.data.saveUrl).subscribe({
       next: () => {
         this.snackBar.open('Records updated successfully!', 'Close', {
           duration: 5000,
@@ -310,9 +323,11 @@ export class DynamicTableComponent {
           verticalPosition: 'top',
           panelClass: ['snackbar-success'],
         });
-        this.getRows(); // reload after save
+
+        this.getRows();
       },
-      error: () => {
+      error: (err) => {
+        console.error('Save failed:', err);
         this.snackBar.open('Failed to save.', 'Close', {
           duration: 5000,
           horizontalPosition: 'right',
@@ -322,6 +337,10 @@ export class DynamicTableComponent {
       },
     });
   }
+
+
+
+
 
   refresh() {
     this.loadAndRenderChart(this.filters);
@@ -345,35 +364,35 @@ export class DynamicTableComponent {
     link.download = 'ecosystem.csv'; // file name when downloaded
     link.click();
   }
-upload() {
-  const dialogRef = this.dialog.open(FileUploadDialogComponent, {
-    width: '400px',
-    disableClose: true,
-  });
-
-  dialogRef.afterClosed().subscribe((file: File | null) => {
-    if (!file) return;
-
-    const formData = new FormData();
-    formData.append('fileBytes', file);
-
-    this.configService.upload(file, this.data.uploadUrl).subscribe({
-      next: (res: any) => {
-        this.snackBar.open(res.message, 'Close', {
-          duration: 5000,
-          horizontalPosition: 'right',
-          verticalPosition: 'top',
-        });
-      },
-      error: () => {
-        this.snackBar.open('Upload error', 'Close', {
-          duration: 5000,
-          horizontalPosition: 'right',
-          verticalPosition: 'top',
-          panelClass: ['snackbar-error'],
-        });
-      },
+  upload() {
+    const dialogRef = this.dialog.open(FileUploadDialogComponent, {
+      width: '400px',
+      disableClose: true,
     });
-  });
-}
+
+    dialogRef.afterClosed().subscribe((file: File | null) => {
+      if (!file) return;
+
+      const formData = new FormData();
+      formData.append('fileBytes', file);
+
+      this.configService.upload(file, this.data.uploadUrl).subscribe({
+        next: (res: any) => {
+          this.snackBar.open(res.message, 'Close', {
+            duration: 5000,
+            horizontalPosition: 'right',
+            verticalPosition: 'top',
+          });
+        },
+        error: () => {
+          this.snackBar.open('Upload error', 'Close', {
+            duration: 5000,
+            horizontalPosition: 'right',
+            verticalPosition: 'top',
+            panelClass: ['snackbar-error'],
+          });
+        },
+      });
+    });
+  }
 }
