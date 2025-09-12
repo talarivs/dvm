@@ -116,25 +116,25 @@ export class ConfigService {
     return params;
   }
 
-  getApi(url: string, filters?: any, functionName?: any, attributeNames: any = [], costFilter: any = null, includeMasterFilter = false, method = 'post'): Observable<any> {
+  getApi(url: string, filters?: any, data?: any, method = 'post'): Observable<any> {
     const useQueryParams = filters?.useQueryParams === true;
     let payload: any;
-    if (costFilter != null) {
+    if (data.costFilter != null) {
       payload = {
-        "functionName": functionName,
+        "functionName": data.functionName || '',
         "version": "1.0",
         "requestData": {
-          costFilter: costFilter,
-          "filter": this.createPayload(filters, attributeNames, includeMasterFilter)
+          costFilter: data.costFilter || null,
+          "filter": this.createPayload(filters, data.attributeNames || [], data.includeMasterFilter || false)
         }
       }
     }
     else {
       payload = {
-        "functionName": functionName,
+        "functionName": data.functionName || '',
         "version": "1.0",
         "requestData": {
-          "filter": this.createPayload(filters, attributeNames, includeMasterFilter)
+          "filter": this.createPayload(filters, data.attributeNames || [], data.includeMasterFilter || false)
         }
       }
     }
@@ -145,7 +145,7 @@ export class ConfigService {
 
 
     return method === 'post'
-      ? this.http.post<any>(url, payload, { params: queryParams })
+      ? this.http.post<any>(this.apiUrl + url, payload, { params: queryParams })
       : this.http.get(url, { params: queryParams });
   }
 
@@ -225,12 +225,12 @@ export class ConfigService {
       "communicationType": "rest",
       "version": "1.0"
     }
-    return this.http.post(url, finalPayload);
+    return this.http.post(this.apiUrl + url, finalPayload);
   }
 
   upload(file: File, url: string): Observable<any> {
     return this.http.post(
-      url,
+      this.apiUrl + url,
       file, // send the File (Blob) directly as the body
       {
         headers: new HttpHeaders({ 'Content-Type': 'application/octet-stream' }),
