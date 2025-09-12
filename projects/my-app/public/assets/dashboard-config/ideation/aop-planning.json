@@ -46,6 +46,8 @@
           "functionName": "IdeationReadService",
           "multiHeader": true,
           "headerUrl": "assets/header-attribute/aop-planning.json",
+          "uploadUrl" :"https://cphm.dev.simadvisory.com/phe/spriced/application/upload",
+          "upload":true,
           "editMode": true,
           "additionalFilters":[{"project_category":["AOP"]},{"is_deleted":[false]}]
         }
