@@ -123,14 +123,12 @@ export class DynamicTableComponent {
 
 
   getRows() {
+    this.data.costFilter=this.data.costFilter ? this.selectedFilter : null,
     this.configService
       .getApi(
         this.data.apiUrl,
         this.filters,
-        this.data.functionName,
-        this.data.attributeNames,
-        this.data.costFilter ? this.selectedFilter : null,
-        this.data.includeMasterFilter
+        this.data
       )
       .subscribe({
         next: (res) => {

@@ -46,7 +46,7 @@ export class BarBubbleComponent {
 
     this.myChart.showLoading();
 
-    this.configService.getApi(this.data.apiUrl, filters, this.data.functionName)
+    this.configService.getApi(this.data.apiUrl, filters, this.data)
       .subscribe({
         next: (res) => {
           this.chartData = res;

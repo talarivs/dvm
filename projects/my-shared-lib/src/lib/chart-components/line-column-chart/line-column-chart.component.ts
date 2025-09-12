@@ -47,7 +47,7 @@ export class LineColumnChartComponent implements OnDestroy {
       this.myChart = echarts.init(chartDom);
     }
     this.myChart.showLoading();
-    this.configService.getApi(this.data.apiUrl, filters, this.data.functionName)
+    this.configService.getApi(this.data.apiUrl, filters, this.data)
       .pipe(takeUntil(this.unSubscribe$))
       .subscribe({
         next: (res) => {

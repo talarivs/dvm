@@ -31,7 +31,7 @@ export class PopupTableComponent {
     this.isLoading = true;
 
     this.configService
-      .getApi(this.data.apiUrl, this.data.filter, this.data.functionName)
+      .getApi(this.data.apiUrl, this.data.filter, this.data)
       .pipe(takeUntil(this.unSubscribe$))
       .subscribe({
         next: (res) => {
