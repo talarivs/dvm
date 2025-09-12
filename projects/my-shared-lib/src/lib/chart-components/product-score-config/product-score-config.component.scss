@@ -1,0 +1,79 @@
+.config-container {
+  max-width: 600px;
+  margin: 5px auto;
+  padding: 15px;
+  background: #ffffff;
+  border-radius: 2px;
+  border: 1px solid #eee;
+  // box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+mat-icon {
+  font-size: 22px;
+  vertical-align: middle;
+  margin-right: 2px;
+  color: #030303;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.title {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.subtitle {
+  font-size: 16px;
+  font-weight: 500;
+  color: #d32f2f;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  label {
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  input[type='range'] {
+    width: 100%;
+    accent-color: #d32f2f;
+  }
+
+  select {
+    padding: 6px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    max-width: 150px;
+  }
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+
+  button {
+    background: #040404;
+    color: #fff;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.2s;
+
+    &:hover {
+      background: #1565c0;
+    }
+  }
+}

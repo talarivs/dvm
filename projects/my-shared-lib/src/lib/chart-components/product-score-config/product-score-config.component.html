@@ -1,0 +1,93 @@
+<div class="config-container">
+  <!-- Heading -->
+  <div class="section">
+    <h2 class="title">
+      <mat-icon color="primary">bar_chart</mat-icon>
+      Current Product Scores
+    </h2>
+    <p>Product Fit For Market Score: <b>{{ currentMarketScore }}</b></p>
+    <p>Financial & Strategic Score: <b>{{ currentFinancialScore }}</b></p>
+  </div>
+
+  <hr />
+
+  <!-- Target Scores -->
+  <div class="section">
+    <h3 class="subtitle">
+      <mat-icon color="warn">track_changes</mat-icon>
+      Set Your Target Scores
+    </h3>
+
+    <!-- Market Score -->
+    <div class="field">
+      <label>
+        Target Product Fit For Market Score (X):
+        <b>{{ marketScore.toFixed(2) }}</b>
+      </label>
+      <input
+        type="range"
+        min="1"
+        max="10"
+        step="0.1"
+        [(ngModel)]="marketScore"
+      />
+    </div>
+
+    <!-- Financial Score -->
+    <div class="field">
+      <label>
+        Target Financial & Strategic Significance Score (Y):
+        <b>{{ financialScore.toFixed(2) }}</b>
+      </label>
+      <input
+        type="range"
+        min="1"
+        max="10"
+        step="0.1"
+        [(ngModel)]="financialScore"
+      />
+    </div>
+  </div>
+
+  <hr />
+
+  <!-- Generation Settings -->
+  <div class="section">
+    <h3 class="subtitle">
+      <mat-icon color="accent">settings</mat-icon>
+      Generation Settings
+    </h3>
+
+    <!-- Scenarios Dropdown -->
+    <div class="field">
+      <label>Number Of Scenarios To Generate</label>
+      <select [(ngModel)]="scenarios">
+        <option *ngFor="let s of availableScenarios" [value]="s">
+          {{ s }}
+        </option>
+      </select>
+    </div>
+
+    <!-- Tolerance Slider -->
+    <div class="field">
+      <label>
+        Tolerance: <b>{{ tolerance.toFixed(2) }}</b>
+      </label>
+      <input
+        type="range"
+        min="0.1"
+        max="2.0"
+        step="0.1"
+        [(ngModel)]="tolerance"
+      />
+    </div>
+  </div>
+
+  <!-- Button -->
+  <div class="actions">
+    <button (click)="generateScenarios()">
+      <!-- <mat-icon>bolt</mat-icon> -->
+      Generate Scenarios
+    </button>
+  </div>
+</div>

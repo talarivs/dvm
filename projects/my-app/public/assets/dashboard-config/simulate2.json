@@ -25,7 +25,7 @@
               "id": "rowTableBelowChart",
               "columns": [
                 {
-                  "widgetId": "widgetTableBelow",
+                  "widgetId": "widgetTableabove",
                   "type": "table",
                   "title": "Additional Data",
                   "apiUrl": "/assets/table-config/table-data-config.json",
@@ -40,6 +40,18 @@
                     }
                   ]
                 }
+                
+              ]
+            },
+            {
+              "id": "rowTableBelowChart",
+              "columns": [
+                {
+                  "widgetId": "widgetProductScore",
+                  "type": "product-score-config",
+                  "apiUrl": "/assets/table-config/table-data-config.json"
+                }
+                
               ]
             }
           ]
