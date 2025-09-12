@@ -364,7 +364,6 @@ export class DynamicTableComponent {
   downloadCSV() {
     let filePath = '/assets/ecosystem.csv'; // Adjust path as needed
     const source=this.filters?.source?.[0]?.toLowerCase();
-    console.log(source)
     switch (source) {
       case "vpcr":
         filePath = '/assets/downloadFiles/[vpcr]ecosystem.csv';

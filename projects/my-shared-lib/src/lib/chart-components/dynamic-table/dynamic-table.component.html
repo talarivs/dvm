@@ -158,6 +158,7 @@
             <!-- Dropdown -->
             <select
               *ngIf="column.type === 'dropdown'; else textInput"
+              class="cell-input"
               [(ngModel)]="rows[rowIndex][column.prop]"
               (ngModelChange)="updateCell(rowIndex, column.prop, $event)"
             >
@@ -167,6 +168,7 @@
             </select>
             <ng-template #textInput>
               <input
+                class="cell-input"
                 [type]="column.type || 'text'"
                 [(ngModel)]="rows[rowIndex][column.prop]"
                 (ngModelChange)="
