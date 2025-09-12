@@ -1,18 +1,9 @@
 {
   "dashboard-name": "Scenario Simulation 2.0",
-  "customFilters": {
-    "content": [
-      {
-        "name": "Select Product for Simulation",
-        "key": "cert_ps",
-        "type": "dropdown",
-        "isMultiSelect": false,
-        "apiUrl": "/assets/filter/filter.json",
-        "respKey": "cert_ps",
-        "method": "get"
-      }
-    ]
+  "filters":{
+    "layout": "rows"
   },
+
   "pageContent": [
     {
       "id": "row1",
@@ -40,7 +31,6 @@
                     }
                   ]
                 }
-                
               ]
             },
             {
@@ -49,9 +39,31 @@
                 {
                   "widgetId": "widgetProductScore",
                   "type": "product-score-config",
-                  "apiUrl": "/assets/table-config/table-data-config.json"
+                  "currentScores": {
+                    "market": 6,
+                    "financial": 4.1
+                  },
+                  "initialValues": {
+                    "marketTarget": 1,
+                    "financialTarget": 1,
+                    "tolerance": 0.1
+                  },
+                  "generationSettings": {
+                    "availableScenarios": [
+                      1,
+                      2,
+                      3,
+                      5,
+                      10
+                    ]
+                  },
+                  "sliderConfig": {
+                    "min": 0,
+                    "max": 10,
+                    "step": 0.1,
+                    "toleranceMax": 2
+                  }
                 }
-                
               ]
             }
           ]

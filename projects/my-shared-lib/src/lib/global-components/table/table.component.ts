@@ -7,10 +7,11 @@ import { takeUntil } from 'rxjs/internal/operators/takeUntil';
 import { auditTime, filter, Subject } from 'rxjs';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { GlobalService } from '../../shared-services/global.service';
+import { MatIconModule } from '@angular/material/icon';
 
 @Component({
   selector: 'app-table',
-  imports: [MatTableModule, CommonModule, MatProgressSpinnerModule],
+  imports: [MatTableModule, CommonModule, MatProgressSpinnerModule, MatIconModule],
   standalone: true,
   templateUrl: './table.component.html',
   styleUrl: './table.component.scss',

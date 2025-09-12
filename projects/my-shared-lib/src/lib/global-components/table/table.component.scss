@@ -1,33 +1,63 @@
 .table-wrapper {
+  position: relative;
   height: 100%;
   width: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+  
 }
-.tableheader {
+
+/* Table Container */
+.table-container {
+  max-height: 70vh;
+  overflow-y: auto;
+  overflow-x: auto;
+  border: 1px solid #e0e0e0;
+  border-radius: 2px;
+}
+
+/* Angular Material Table Overrides */
+.custom-table {
+  width: 100%;
+  border-collapse: separate !important;
+  border-spacing: 0;
+}
+
+.custom-table th {
   font-size: 14px;
-  background: black !important;
-  color: white !important;
+  font-weight: 600;
+  background: #010101;
+  color: #fff;
   position: sticky;
   top: 0;
   z-index: 2;
-  font-weight: 600;
-}
-.tablebody
-{
-  font-size: 12px;
-}
-.common-background {
-  background-color: #DCEAF7;
+  text-align: left;
+  padding: 12px;
 }
 
+.custom-table td {
+  font-size: 13px;
+  padding: 10px 12px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.custom-table tr:nth-child(even):not(.common-background) {
+  background-color: #fafafa;
+}
+
+.common-background {
+  background-color: #dceaf7 !important;
+}
+
+.custom-table tr:hover td {
+  background: #f1f8ff;
+}
+
+/* Loader Overlay */
 .table-spinner-overlay {
   position: absolute;
-  right: 0;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  height: 100%;
-  width: 100%;
-  margin: auto;
+  inset: 0;
   background: rgba(255, 255, 255, 0.6);
   display: flex;
   align-items: center;
@@ -35,8 +65,19 @@
   z-index: 10;
 }
 
-.table-container {
-  max-height: 71vh;
-  overflow-y: scroll;
-  overflow-x: hidden;
+/* No Data State */
+.no-data {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #757575;
+  padding: 2rem;
+  font-size: 14px;
+
+  mat-icon {
+    font-size: 40px;
+    margin-bottom: 8px;
+    color: #b0bec5;
+  }
 }
