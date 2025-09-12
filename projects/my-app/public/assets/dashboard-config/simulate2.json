@@ -1,5 +1,5 @@
 {
-  "dashboard-name": "Scenario Simulation 2.0",
+  "dashboard-name": "Simulation 2.0",
   "filters": {
     "layout": "rows"
   },
@@ -27,7 +27,7 @@
                     },
                     {
                       "key": "Current Product Price",
-                      "label": "Current Product Price"
+                      "label": "Current Product Metrics Score"
                     }
                   ]
                 }
@@ -79,7 +79,7 @@
                 {
                   "widgetId": "widget2",
                   "type": "scatter-chart",
-                  "title": "Engine Performance (HP vs Efficiency)",
+                  "title": "Product Scores Simulation",
                   "class": "col-12",
                   "apiUrl": "https://cphm.dev.simadvisory.com/api/v1/simulation/bubbles",
                   "series": "points",

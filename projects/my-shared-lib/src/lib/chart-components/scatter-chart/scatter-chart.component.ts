@@ -19,6 +19,7 @@ export class ScatterChartComponent implements AfterViewInit, OnDestroy {
   private destroy$ = new Subject<void>();
   private globalFilters: any = {};
   isWaitingForScenarios = true;
+  
 
   constructor(
     private configService: ConfigService,
@@ -61,36 +62,31 @@ private loadAndRenderChart(filters?: any, isScenario = false): void {
     this.myChart = echarts.init(chartDom);
   }
 
-  // Hide initial overlay once we actually make an API call
-  this.isWaitingForScenarios = false;
-
+  // Show ECharts loading spinner
   const loadingText = isScenario ? 'Simulating data...' : 'Loading...';
   this.myChart.showLoading('default', {
-  text: loadingText,
-  color: '#198ed2ff', // spinner color
-  textColor: '#198ed2ff',
-  maskColor: 'rgba(255, 255, 255, 0.7)',
-  zlevel: 0,
-  fontSize: 16,
-  showSpinner: true,
-  spinnerRadius: 10,
-  position: 'inside',
-  lineWidth: 3
-});
+    text: loadingText,
+    color: '#198ed2ff',
+    textColor: '#198ed2ff',
+    maskColor: 'rgba(255, 255, 255, 0.7)',
+    fontSize: 16,
+    showSpinner: true,
+    spinnerRadius: 10
+  });
+
+  // Hide the placeholder text once API call starts
+  this.isWaitingForScenarios = false;
 
   this.configService.getConfig(this.data.apiUrl, filters).subscribe({
     next: (res) => {
       this.myChart.hideLoading();
 
       const pointsData = res?.data?.points;
-      if (!pointsData) {
-        console.error('No points data:', res);
-        return;
-      }
+      if (!pointsData) return;
 
       const actualPoints = pointsData.actual ? [pointsData.actual] : [];
-const normalPoints = pointsData.scenerios || [];
-this.renderChart({ points: normalPoints, actualPoints });
+      const normalPoints = pointsData.scenerios || [];
+      this.renderChart({ points: normalPoints, actualPoints });
 
       this.addResizeListener();
     },
@@ -99,6 +95,7 @@ this.renderChart({ points: normalPoints, actualPoints });
     }
   });
 }
+
 
 
 
