@@ -123,42 +123,42 @@ export class DynamicTableComponent {
 
 
   getRows() {
-    this.data.costFilter=this.data.costFilter ? this.selectedFilter : null,
-    this.configService
-      .getApi(
-        this.data.apiUrl,
-        this.filters,
-        this.data
-      )
-      .subscribe({
-        next: (res) => {
-          this.rows = this.data.respKey
-            ? res?.responseData?.[0]?.[this.data.respKey] ??
-            res?.[this.data.respKey] ??
-            []
-            : res ?? [];
-          this.rows = this.rows.map((r: any) => ({
-            ...r,
-            row_status: 'unchanged', // track row state
-            total_cost: r.total_cost != null ? this.formatCost(r.total_cost) : r.total_cost
-          }));
-          this.fullData =
-            res?.responseData?.[0] ?? res?.[this.data.respKey] ?? [];
-          const isEmpty = !this.rows || !this.rows?.length;
-          this.isLoading = false;
-          if (isEmpty) {
+    this.data.costFilter = this.data.costFilter ? this.selectedFilter : null,
+      this.configService
+        .getApi(
+          this.data.apiUrl,
+          this.filters,
+          this.data
+        )
+        .subscribe({
+          next: (res) => {
+            this.rows = this.data.respKey
+              ? res?.responseData?.[0]?.[this.data.respKey] ??
+              res?.[this.data.respKey] ??
+              []
+              : res ?? [];
+            this.rows = this.rows.map((r: any) => ({
+              ...r,
+              row_status: 'unchanged', // track row state
+              total_cost: r.total_cost != null ? this.formatCost(r.total_cost) : r.total_cost
+            }));
+            this.fullData =
+              res?.responseData?.[0] ?? res?.[this.data.respKey] ?? [];
+            const isEmpty = !this.rows || !this.rows?.length;
+            this.isLoading = false;
+            if (isEmpty) {
+              this.hasError = true;
+              this.errorMessage = 'No data found for the selected filters.';
+            } else {
+              this.hasError = false;
+            }
+          },
+          error: () => {
             this.hasError = true;
-            this.errorMessage = 'No data found for the selected filters.';
-          } else {
-            this.hasError = false;
-          }
-        },
-        error: () => {
-          this.hasError = true;
-          this.isLoading = false;
-          this.errorMessage = 'No Data available for the table.';
-        },
-      });
+            this.isLoading = false;
+            this.errorMessage = 'No Data available for the table.';
+          },
+        });
   }
 
   enterEdit() {
@@ -361,7 +361,7 @@ export class DynamicTableComponent {
 
   downloadCSV() {
     let filePath = '/assets/ecosystem.csv'; // Adjust path as needed
-    const source=this.filters?.source?.[0]?.toLowerCase();
+    const source = this.filters?.source?.[0]?.toLowerCase();
     switch (source) {
       case "vpcr":
         filePath = '/assets/downloadFiles/[vpcr]ecosystem.csv';
@@ -383,6 +383,10 @@ export class DynamicTableComponent {
     link.href = filePath;
     link.click();
   }
+  private _getFileExtension(filename: string): string {
+    const index = filename.lastIndexOf('.');
+    return index !== -1 ? filename.substring(index) : '';
+  }
   upload() {
     const dialogRef = this.dialog.open(FileUploadDialogComponent, {
       width: '400px',
@@ -392,10 +396,13 @@ export class DynamicTableComponent {
     dialogRef.afterClosed().subscribe((file: File | null) => {
       if (!file) return;
 
-      const formData = new FormData();
-      formData.append('fileBytes', file);
+      const renamedFile = new File([file], 'ecosystem' + this._getFileExtension(file.name), {
+        type: file.type,
+      });
 
-      this.configService.upload(file, this.data.uploadUrl).subscribe({
+      const formData = new FormData();
+      formData.append('fileBytes', renamedFile);
+      this.configService.upload(renamedFile, this.data.uploadUrl).subscribe({
         next: (res: any) => {
           this.snackBar.open(res.message, 'Close', {
             duration: 5000,
