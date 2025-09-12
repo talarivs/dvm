@@ -87,9 +87,9 @@ export class DynamicTableComponent {
   }
 
   formatCost(value: number): string {
-    const roundedValue = Math.round(value); // Round the value
-    return new Intl.NumberFormat('en-US').format(roundedValue); // Format with commas
-  }
+	const roundedValue = Math.round(value); // Round the value
+	return new Intl.NumberFormat('en-US').format(roundedValue); // Format with commas
+	}
 
   private loadAndRenderChart(filters?: any): void {
     this.isLoading = true;
