@@ -49,10 +49,10 @@
                 "editable": true,
                 "type": "dropdown",
                 "list": [
-                    "Zone2",
-                    "Zone3",
-                    "Zone1",
-                    "Zone4"
+                    "Zone 1",
+                    "Zone 2",
+                    "Zone 3",
+                    "Zone 4"
                 ]
             },
             {
@@ -121,22 +121,35 @@
                 "prop": "final_phi_parameter",
                 "editable": true,
                 "type": "dropdown",
-                "list": [
-                    "Revenue",
-                    "Product Cost",
+                 "list": [
+                    "TCO",
+                    "Affordability",
                     "Availability",
-                    "Business Continuity",
                     "Sustainability",
                     "Productivity",
+                    "Lead Time",
                     "Quality Cost",
-                    "Others"
+                    "Revenue",
+                    "Profitability",
+                    "Aftermarket",
+                    "Production Cost",
+                    "Strategic Significance",
+                    "Business Continuity",
+                    "N/A"
                 ]
             },
             {
                 "name": "Payback Period (Years)",
                 "prop": "payback_period",
                 "editable": true,
-                "type": "number"
+                 "type": "dropdown",
+                "list": [
+                    "Payback =< 1 year",
+                    "1 year < Payback =< 2 years",
+                    "2 year < Payback =< 3 years",
+                    "Payback > 3 years",
+                    "N/A"
+                ]
             },
             {
                 "name": "No.of Hurdle Rates Passed",
@@ -206,7 +219,7 @@
         "headres": [
             {
                 "name": "Program Name",
-                "prop": "program_name",
+                "prop": "title",
                 "editable": true
             },
             {
@@ -260,7 +273,7 @@
             },
             {
                 "name": "VPI Type",
-                "prop": "vpi_type",
+                "prop": "type_vpc_lpr_vpi_myc",
                 "editable": true,
                 "type": "dropdown",
                 "list": [
@@ -272,7 +285,7 @@
             },
             {
                 "name": "Status(M-gate)",
-                "prop": "status_m_gate",
+                "prop": "next_m_gate_v_gate",
                 "editable": true,
                 "type": "dropdown",
                 "list": [
@@ -296,20 +309,26 @@
                 "prop": "final_phi_parameter",
                 "editable": true,
                 "type": "dropdown",
-                "list": [
-                    "Revenue",
-                    "Product Cost",
+               "list": [
+                    "TCO",
+                    "Affordability",
                     "Availability",
-                    "Business Continuity",
                     "Sustainability",
                     "Productivity",
+                    "Lead Time",
                     "Quality Cost",
-                    "Others"
+                    "Revenue",
+                    "Profitability",
+                    "Aftermarket",
+                    "Production Cost",
+                    "Strategic Significance",
+                    "Business Continuity",
+                    "N/A"
                 ]
             },
             {
                 "name": "NPV ($ M)",
-                "prop": "npv",
+                "prop": "calculated_npv_for_vpcr",
                 "editable": true,
                 "type": "number"
             },
@@ -317,7 +336,14 @@
                 "name": "Payback Period (Years)",
                 "prop": "payback_period",
                 "editable": true,
-                "type": "number"
+                 "type": "dropdown",
+                "list": [
+                    "Payback =< 1 year",
+                    "1 year < Payback =< 2 years",
+                    "2 year < Payback =< 3 years",
+                    "Payback > 3 years",
+                    "N/A"
+                ]
             },
             {
                 "name": "Remarks",
@@ -405,7 +431,7 @@
             },
             {
                 "name": "Affected Part(5C?)",
-                "prop": "affected_part",
+                "prop": "affected_items",
                 "editable": true
             },
             {
@@ -477,11 +503,9 @@
             "cleaned_vertical",
             "final_em",
             "affected_items",
-            "launch_date",
             "days_open",
             "current_step_0_7",
             "investment_estimate",
-            "pps_issue_priority_score",
             "final_score",
             "project_category",
             "comment",
@@ -493,7 +517,7 @@
         "headres": [
             {
                 "name": "Project/Issue Name",
-                "prop": "project_issue_name",
+                "prop": "title",
                 "editable": true
             },
             {
@@ -535,18 +559,18 @@
             },
             {
                 "name": "Global/Region Deployed/Affected OEM",
-                "prop": "global_region_oem",
+                "prop": "region",
                 "editable": true
             },
             {
                 "name": "Covered Volumes",
-                "prop": "covered_volumes",
+                "prop": "number_of_failures",
                 "editable": true,
                 "type": "number"
             },
             {
                 "name": "Status",
-                "prop": "status",
+                "prop": "status_cleaned",
                 "editable": true,
                 "type": "dropdown",
                 "list": [
@@ -564,7 +588,7 @@
             },
             {
                 "name": "Estimated Completion Date",
-                "prop": "estimated_completion_date",
+                "prop": "revised_implementation_date",
                 "editable": true,
                 "type": "date"
             },
@@ -617,7 +641,6 @@
             "cleaned_vertical",
             "final_em",
             "region",
-            "covered_volumes",
             "status_cleaned",
             "investment_estimate",
             "revised_implementation_date",

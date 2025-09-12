@@ -219,3 +219,9 @@ display: flex;
 align-items: center;
 gap: 6px;
 }
+
+.cell-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 4px 8px;
+}

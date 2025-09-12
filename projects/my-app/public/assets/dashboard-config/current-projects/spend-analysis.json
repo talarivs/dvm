@@ -12,7 +12,7 @@
                     "type": "line-column-chart",
                     "title": "Spends by Source",
                     "class": "col-12 col-md-6 col-sm-12 col-lg-6",
-                    "apiUrl": "https://cphm.dev.simadvisory.com/phe/spriced/application/list?filter=source",
+                    "apiUrl": "/phe/spriced/application/list?filter=source",
                     "functionName": "SpendsAnalysisRead",
                     "key": "vpcr_type",
                     "responseKey": "spendsForSource",
@@ -38,7 +38,7 @@
                     "type": "line-column-chart",
                     "title": "Spends by Segment",
                     "class": "col-12 col-md-6 col-sm-12 col-lg-6",
-                    "apiUrl": "https://cphm.dev.simadvisory.com/phe/spriced/application/list?filter=segment",
+                    "apiUrl": "/phe/spriced/application/list?filter=segment",
                     "responseKey": "spendsForSegment",
                     "functionName": "SpendsAnalysisRead",
                     "key": "cleaned_vertical",
@@ -59,17 +59,77 @@
                         }
                     ]
                 }
-            ]
+            ],
+            "includeMasterFilter":true
         },
         {
             "id": "row2",
+             "columns": [
+                {
+                    "widgetId": "widget3",
+                    "type": "line-column-chart",
+                    "title": "Spends by Zones",
+                    "class": "col-12 col-md-6 col-sm-12 col-lg-6",
+                    "apiUrl": "/phe/spriced/application/list?filter=zone",
+                    "functionName": "SpendsAnalysisRead",
+                    "key": "zone",
+                    "responseKey":"spendsForZone",
+                    "series": [
+                        {
+                            "name": "Number of Projects",
+                            "type": "bar",
+                            "yAxisIndex": 0,
+                            "dataKey": "number_of_projects",
+                            "color": "#3F3F3F"
+                        },
+                        {
+                            "name": "Spend (in $M)",
+                            "type": "line",
+                            "yAxisIndex": 1,
+                            "dataKey": "spend_in_m",
+                            "color": "#d9291e"
+                        }
+                    ],
+                    "includeMasterFilter":true
+                },
+                  {
+                    "widgetId": "widget4",
+                    "type": "line-column-chart",
+                    "title": "Spends by Range",
+                    "class": "col-12 col-md-6 col-sm-12 col-lg-6",
+                    "apiUrl": "/phe/spriced/application/list?filter=range",
+                    "functionName": "SpendsAnalysisRead",
+                    "key": "range",
+                    "responseKey":"spendsForRange",
+                    "series": [
+                        {
+                            "name": "Number of Projects",
+                            "type": "bar",
+                            "yAxisIndex": 0,
+                            "dataKey": "number_of_projects",
+                            "color": "#3F3F3F"
+                        },
+                        {
+                            "name": "Spend (in M)",
+                            "type": "line",
+                            "yAxisIndex": 1,
+                            "dataKey": "spend_in_m",
+                            "color": "#d9291e"
+                        }
+                    ],
+                    "includeMasterFilter":true
+                }
+            ]
+        },
+             {
+            "id": "row3",
             "columns": [
                           {
-                    "widgetId": "widget3",
+                    "widgetId": "widget5",
                     "type": "line-column-chart",
                     "title": "Spends by Portfolio",
                     "class": "col-12 col-md-6 col-sm-12 col-lg-6",
-                    "apiUrl": "https://cphm.dev.simadvisory.com/phe/spriced/application/list?filter=portfolio",
+                    "apiUrl": "/phe/spriced/application/list?filter=portfolio",
                     "responseKey": "spendsForPortfolio",
                     "functionName": "SpendsAnalysisRead",
                     "key": "portfolio",
@@ -88,14 +148,15 @@
                             "dataKey": "spend_in_m",
                             "color": "#d9291e"
                         }
-                    ]
+                    ],
+                    "includeMasterFilter":true
                 },
                 {
-                    "widgetId": "widget4",
+                    "widgetId": "widget6",
                     "type": "line-column-chart",
                     "title": "Spends by Model",
                     "class": "col-12 col-md-6 col-sm-12 col-lg-6",
-                    "apiUrl": "https://cphm.dev.simadvisory.com/phe/spriced/application/list?filter=model",
+                    "apiUrl": "/phe/spriced/application/list?filter=model",
                     "functionName": "SpendsAnalysisRead",
                     "key": "final_em",
                     "responseKey":"spendsForModel",
@@ -115,64 +176,8 @@
                             "dataKey": "spend_in_m",
                             "color": "#d9291e"
                         }
-                    ]
-                }
-            ]
-        },
-             {
-            "id": "row3",
-            "columns": [
-                {
-                    "widgetId": "widget5",
-                    "type": "line-column-chart",
-                    "title": "Spends by Zones",
-                    "class": "col-12 col-md-6 col-sm-12 col-lg-6",
-                    "apiUrl": "https://cphm.dev.simadvisory.com/phe/spriced/application/list?filter=zone",
-                    "functionName": "SpendsAnalysisRead",
-                    "key": "zone",
-                    "responseKey":"spendsForZone",
-                    "series": [
-                        {
-                            "name": "Number of Projects",
-                            "type": "bar",
-                            "yAxisIndex": 0,
-                            "dataKey": "number_of_projects",
-                            "color": "#3F3F3F"
-                        },
-                        {
-                            "name": "Spend (in $M)",
-                            "type": "line",
-                            "yAxisIndex": 1,
-                            "dataKey": "spend_in_m",
-                            "color": "#d9291e"
-                        }
-                    ]
-                },
-                  {
-                    "widgetId": "widget6",
-                    "type": "line-column-chart",
-                    "title": "Spends by Range",
-                    "class": "col-12 col-md-6 col-sm-12 col-lg-6",
-                    "apiUrl": "https://cphm.dev.simadvisory.com/phe/spriced/application/list?filter=range",
-                    "functionName": "SpendsAnalysisRead",
-                    "key": "range",
-                    "responseKey":"spendsForRange",
-                    "series": [
-                        {
-                            "name": "Number of Projects",
-                            "type": "bar",
-                            "yAxisIndex": 0,
-                            "dataKey": "number_of_projects",
-                            "color": "#3F3F3F"
-                        },
-                        {
-                            "name": "Spend (in M)",
-                            "type": "line",
-                            "yAxisIndex": 1,
-                            "dataKey": "spend_in_m",
-                            "color": "#d9291e"
-                        }
-                    ]
+                    ],
+                    "includeMasterFilter":true
                 }
             ]
         }

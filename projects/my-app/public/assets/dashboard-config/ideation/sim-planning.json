@@ -41,11 +41,14 @@
           "widgetId": "widget1",
           "type": "dynamic-table",
           "class": " col-12 col-md-12 col-sm-12 col-lg-12",
-          "apiUrl": "https://cphm.dev.simadvisory.com/phe/spriced/application/ideation",
-          "functionName": "IdeationReadService",
+          "apiUrl": "/phe/spriced/application/ideation",
+          "saveUrl":"/platform/api/v1/tml",
+          "functionName": "simulationReadService",
           "multiHeader": true,
           "headerUrl": "assets/header-attribute/sim-planning.json",
+          "uploadUrl" :"/phe/spriced/application/upload",
           "editMode": true,
+          "upload":true,
           "additionalFilters":[{"project_category":["Simulation"]},{"is_deleted":[false]}]
         }
       ]

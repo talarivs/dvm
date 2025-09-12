@@ -84,7 +84,7 @@ export class QuadBubbleChartComponent implements OnInit {
   }
 
   getChartData(filters?:any) {
-    this.service.getApi(this.data.apiUrl, filters, this.data.functionName,this.data.attributeNames).subscribe((data: any) => {
+    this.service.getApi(this.data.apiUrl, filters, this.data).subscribe((data: any) => {
       this.rawData = data.responseData[0];
       // if (this.selectedMarket.includes('All')) {
         this.initialData = this.rawData;

@@ -86,9 +86,13 @@ export class DynamicTableComponent {
       });
   }
 
+  formatCost(value: number): string {
+	const roundedValue = Math.round(value); // Round the value
+	return new Intl.NumberFormat('en-US').format(roundedValue); // Format with commas
+	}
+
   private loadAndRenderChart(filters?: any): void {
     this.isLoading = true;
-
     if (this.data.multiHeader) {
       this.configService.getConfigData(this.data.headerUrl).subscribe({
         next: (res: any) => {
@@ -119,14 +123,12 @@ export class DynamicTableComponent {
 
 
   getRows() {
+    this.data.costFilter=this.data.costFilter ? this.selectedFilter : null,
     this.configService
       .getApi(
         this.data.apiUrl,
         this.filters,
-        this.data.functionName,
-        this.data.attributeNames,
-        this.data.costFilter ? this.selectedFilter : null,
-        this.data.includeMasterFilter
+        this.data
       )
       .subscribe({
         next: (res) => {
@@ -137,7 +139,8 @@ export class DynamicTableComponent {
             : res ?? [];
           this.rows = this.rows.map((r: any) => ({
             ...r,
-            status: 'unchanged', // track row state
+            row_status: 'unchanged', // track row state
+            total_cost: r.total_cost != null ? this.formatCost(r.total_cost) : r.total_cost
           }));
           this.fullData =
             res?.responseData?.[0] ?? res?.[this.data.respKey] ?? [];
@@ -195,8 +198,8 @@ export class DynamicTableComponent {
 
   updateCell(rowIndex: number, prop: string, value: any) {
     this.rows[rowIndex][prop] = value;
-    if (this.rows[rowIndex].status !== 'new') {
-      this.rows[rowIndex].status = 'edited';
+    if (this.rows[rowIndex].row_status !== 'new') {
+      this.rows[rowIndex].row_status = 'edited';
     }
     // Auto-update total investment if relevant fields are updated
     if (
@@ -232,7 +235,7 @@ export class DynamicTableComponent {
   deleteRow(index: number) {
     this.rows[index].is_deleted = true;
     this.rows = [...this.rows];
-    this.rows[index].status = 'deleted';
+    this.rows[index].row_status = 'deleted';
   }
 
   toggleRow(row: any) {
@@ -262,7 +265,7 @@ export class DynamicTableComponent {
         }
       }
     });
-    newRow['status'] = 'new';
+    newRow['row_status'] = 'new';
     this.rows = [...this.rows, newRow];
   }
 
@@ -278,9 +281,9 @@ export class DynamicTableComponent {
 
     const source = this.filters?.source?.[0]?.toLowerCase() || '';
 
-    const changedRows = this.rows.filter(
+    let changedRows = this.rows.filter(
       (row: any) =>
-        row.status === 'edited' || row.status === 'new' || row.status === 'deleted'
+        row.row_status === 'edited' || row.row_status === 'new' || row.row_status === 'deleted'
     );
 
     if (!changedRows || changedRows.length === 0) {
@@ -289,18 +292,19 @@ export class DynamicTableComponent {
         horizontalPosition: 'right',
         verticalPosition: 'top',
       });
+      this.isLoading = false; // Also stop loading here
       return;
     }
 
-    if (source === 'vpcr') {
+    if (source === 'vpcr' && this.data.functionName !== 'simulationReadService') {
       const invalidRows = changedRows.filter(
         (row: any) =>
           !row.is_deleted && (!row['vpcr_type'] || !row['vpcr_number'])
       );
-
       if (invalidRows.length > 0) {
+        this.isLoading = false;
         this.snackBar.open(
-          'Please fill in Project Type and Project Number before saving.',
+          'Please fill in all mandatory fields marked with **',
           'Close',
           {
             duration: 5000,
@@ -313,7 +317,8 @@ export class DynamicTableComponent {
       }
     }
 
-    console.log('Saving rows:', changedRows, 'Source:', source);
+    // Remove row_status field before sending
+    changedRows = changedRows.map(({ row_status, ...rest }) => rest);
 
     this.configService.saveData(changedRows, this.filters?.source?.[0], this.data.saveUrl).subscribe({
       next: () => {
@@ -323,11 +328,11 @@ export class DynamicTableComponent {
           verticalPosition: 'top',
           panelClass: ['snackbar-success'],
         });
-
         this.getRows();
       },
       error: (err) => {
         console.error('Save failed:', err);
+        this.isLoading = false;
         this.snackBar.open('Failed to save.', 'Close', {
           duration: 5000,
           horizontalPosition: 'right',
@@ -337,9 +342,6 @@ export class DynamicTableComponent {
       },
     });
   }
-
-
-
 
 
   refresh() {
@@ -358,10 +360,27 @@ export class DynamicTableComponent {
   }
 
   downloadCSV() {
-    const filePath = '/assets/ecosystem.csv'; // Adjust path as needed
+    let filePath = '/assets/ecosystem.csv'; // Adjust path as needed
+    const source=this.filters?.source?.[0]?.toLowerCase();
+    switch (source) {
+      case "vpcr":
+        filePath = '/assets/downloadFiles/[vpcr]ecosystem.csv';
+        break;
+      case "vpi":
+        filePath = '/assets/downloadFiles/ecosystem.csv';
+        break;
+      case "pps/implementation":
+        filePath = '/assets/downloadFiles/[pps]ecosystem.csv';
+        break;
+      case "fap":
+        filePath = '/assets/downloadFiles/ecosystem.csv';
+        break;
+      default:
+        filePath = '/assets/downloadFiles/ecosystem.csv';
+        break;
+    }
     const link = document.createElement('a');
     link.href = filePath;
-    link.download = 'ecosystem.csv'; // file name when downloaded
     link.click();
   }
   upload() {

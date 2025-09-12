@@ -30,8 +30,14 @@ ngOnInit(): void {
 
   this.filters.content.forEach((filter: any) => {
     if (filter.apiUrl) {
+      const data={
+        functionName:filter.functionName,
+        attributeNames:[filter.key]
+      }
       const obs = this.configService
+
         .getApi(filter.apiUrl, {}, filter.functionName, [filter.key],null,filter.method || 'post')
+
         .pipe(
           map((res: any) => {
             filter.optionsList = filter.respKey ? res.responseData[0][filter.respKey] : res;

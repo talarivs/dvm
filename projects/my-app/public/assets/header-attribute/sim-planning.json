@@ -48,11 +48,11 @@
                 "prop": "zone",
                 "editable": true,
                 "type": "dropdown",
-                "list": [
-                    "Zone2",
-                    "Zone3",
-                    "Zone1",
-                    "Zone4"
+                 "list": [
+                    "Zone 1",
+                    "Zone 2",
+                    "Zone 3",
+                    "Zone 4"
                 ]
             },
             {
@@ -69,8 +69,7 @@
                     "FAP",
                     "VPI",
                     "PPS/Quality"
-                ],
-                "isNull": false
+                ]
             },
             {
                 "name": "Emissions",
@@ -90,21 +89,28 @@
             },
             {
                 "name": "Project Status",
-                "prop": "status",
+                "prop": "status_cleaned",
                 "editable": true,
                 "type": "dropdown",
                 "list": [
-                    "Accrued",
-                    "Approved",
-                    "Paid",
-                    "Processed"
+                    "Active Project",
+                    "Proposal - Not funded yet",
+                    "Business Case Development",
+                    "Not in Roadmap"
                 ]
             },
             {
                 "name": "Payback Period (Years)",
                 "prop": "payback_period",
                 "editable": true,
-                "type": "number"
+                "type": "dropdown",
+                "list": [
+                    "Payback =< 1 year",
+                    "1 year < Payback =< 2 years",
+                    "2 year < Payback =< 3 years",
+                    "Payback > 3 years",
+                    "N/A"
+                ]
             },
             {
                 "name": "Investment needed - 26 ($M)",
@@ -156,13 +162,13 @@
             },
             {
                 "name": "Start Date",
-                "prop": "start_date",
+                "prop": "initiated_date",
                 "editable": true,
                 "type": "date"
             },
             {
                 "name": "End Date",
-                "prop": "end_date",
+                "prop": "revised_implementation_date",
                 "editable": true,
                 "type": "date"
             },
@@ -194,30 +200,31 @@
             }
         ],
         "attributes": [
-            [
-                "vpcr_number",
-                "title",
-                "cleaned_vertical",
-                "final_em",
-                "zone",
-                "project_need",
-                "final_score",
-                "investment_estimate",
-                "investment_year_26",
-                "investment_year_27",
-                "investment_year_28",
-                "investment_year_29",
-                "investment_year_30",
-                "new_carryover",
-                "project_category",
-                "initiated_date",
-                "revised_implementation_date",
-                "is_deleted",
-                "project_category",
-                "vpcr_type",
-                "pm_approval",
-                "status_cleaned"
-            ]
+            "uuid",
+            "vpcr_number",
+            "title",
+            "cleaned_vertical",
+            "final_em",
+            "zone",
+            "project_need",
+            "final_score",
+            "investment_estimate",
+            "investment_year_26",
+            "investment_year_27",
+            "investment_year_28",
+            "investment_year_29",
+            "investment_year_30",
+            "new_carryover",
+            "project_category",
+            "revised_implementation_date",
+            "is_deleted",
+            "vpcr_type",
+            "pm_approval",
+            "status_cleaned",
+            "emissions",
+            "payback_period",
+            "comment",
+            "initiated_date"
         ]
     },
     "vpi": {
@@ -269,11 +276,11 @@
                 "prop": "zone",
                 "editable": true,
                 "type": "dropdown",
-                "list": [
-                    "Zone2",
-                    "Zone3",
-                    "Zone1",
-                    "Zone4"
+                 "list": [
+                    "Zone 1",
+                    "Zone 2",
+                    "Zone 3",
+                    "Zone 4"
                 ]
             },
             {
@@ -294,21 +301,28 @@
             },
             {
                 "name": "Project Status",
-                "prop": "status",
+                "prop": "status_cleaned",
                 "editable": true,
                 "type": "dropdown",
                 "list": [
-                    "Accrued",
-                    "Approved",
-                    "Paid",
-                    "Processed"
+                    "Active Project",
+                    "Proposal - Not funded yet",
+                    "Business Case Development",
+                    "Not in Roadmap"
                 ]
             },
             {
                 "name": "Payback Period (Years)",
                 "prop": "payback_period",
                 "editable": true,
-                "type": "number"
+                "type": "dropdown",
+                "list": [
+                    "Payback =< 1 year",
+                    "1 year < Payback =< 2 years",
+                    "2 year < Payback =< 3 years",
+                    "Payback > 3 years",
+                    "N/A"
+                ]
             },
             {
                 "name": "Investment needed - 26 ($M)",
@@ -360,13 +374,13 @@
             },
             {
                 "name": "Start Date",
-                "prop": "start_date",
+                "prop": "initiated_date",
                 "editable": true,
                 "type": "date"
             },
             {
                 "name": "End Date",
-                "prop": "end_date",
+                "prop": "revised_implementation_date",
                 "editable": true,
                 "type": "date"
             },
@@ -398,6 +412,7 @@
             }
         ],
         "attributes": [
+            "uuid",
             "vpcr_number",
             "title",
             "cleaned_vertical",
@@ -412,14 +427,16 @@
             "investment_year_29",
             "investment_year_30",
             "new_carryover",
-            "project_category",
             "initiated_date",
             "revised_implementation_date",
             "is_deleted",
             "project_category",
             "vpcr_type",
             "pm_approval",
-            "status_cleaned"
+            "status_cleaned",
+            "emissions",
+            "payback_period",
+            "comment"
         ]
     },
     "pps/implementation": {
@@ -471,11 +488,11 @@
                 "prop": "zone",
                 "editable": true,
                 "type": "dropdown",
-                "list": [
-                    "Zone2",
-                    "Zone3",
-                    "Zone1",
-                    "Zone4"
+                  "list": [
+                    "Zone 1",
+                    "Zone 2",
+                    "Zone 3",
+                    "Zone 4"
                 ]
             },
             {
@@ -496,21 +513,28 @@
             },
             {
                 "name": "Project Status",
-                "prop": "status",
+                "prop": "status_cleaned",
                 "editable": true,
                 "type": "dropdown",
                 "list": [
-                    "Accrued",
-                    "Approved",
-                    "Paid",
-                    "Processed"
+                    "Active Project",
+                    "Proposal - Not funded yet",
+                    "Business Case Development",
+                    "Not in Roadmap"
                 ]
             },
             {
                 "name": "Payback Period (Years)",
                 "prop": "payback_period",
                 "editable": true,
-                "type": "number"
+                "type": "dropdown",
+                "list": [
+                    "Payback =< 1 year",
+                    "1 year < Payback =< 2 years",
+                    "2 year < Payback =< 3 years",
+                    "Payback > 3 years",
+                    "N/A"
+                ]
             },
             {
                 "name": "Investment needed - 26 ($M)",
@@ -562,13 +586,13 @@
             },
             {
                 "name": "Start Date",
-                "prop": "start_date",
+                "prop": "initiated_date",
                 "editable": true,
                 "type": "date"
             },
             {
                 "name": "End Date",
-                "prop": "end_date",
+                "prop": "revised_implementation_date",
                 "editable": true,
                 "type": "date"
             },
@@ -600,6 +624,7 @@
             }
         ],
         "attributes": [
+            "uuid",
             "vpcr_number",
             "title",
             "cleaned_vertical",
@@ -614,14 +639,16 @@
             "investment_year_29",
             "investment_year_30",
             "new_carryover",
-            "project_category",
             "initiated_date",
             "revised_implementation_date",
             "is_deleted",
             "project_category",
             "vpcr_type",
             "pm_approval",
-            "status_cleaned"
+            "status_cleaned",
+            "emissions",
+            "payback_period",
+            "comment"
         ]
     },
     "fap": {
@@ -673,11 +700,11 @@
                 "prop": "zone",
                 "editable": true,
                 "type": "dropdown",
-                "list": [
-                    "Zone2",
-                    "Zone3",
-                    "Zone1",
-                    "Zone4"
+                  "list": [
+                    "Zone 1",
+                    "Zone 2",
+                    "Zone 3",
+                    "Zone 4"
                 ]
             },
             {
@@ -698,21 +725,28 @@
             },
             {
                 "name": "Project Status",
-                "prop": "status",
+                "prop": "status_cleaned",
                 "editable": true,
                 "type": "dropdown",
                 "list": [
-                    "Accrued",
-                    "Approved",
-                    "Paid",
-                    "Processed"
+                    "Active Project",
+                    "Proposal - Not funded yet",
+                    "Business Case Development",
+                    "Not in Roadmap"
                 ]
             },
             {
                 "name": "Payback Period (Years)",
                 "prop": "payback_period",
                 "editable": true,
-                "type": "number"
+                "type": "dropdown",
+                "list": [
+                    "Payback =< 1 year",
+                    "1 year < Payback =< 2 years",
+                    "2 year < Payback =< 3 years",
+                    "Payback > 3 years",
+                    "N/A"
+                ]
             },
             {
                 "name": "Investment needed - 26 ($M)",
@@ -764,13 +798,13 @@
             },
             {
                 "name": "Start Date",
-                "prop": "start_date",
+                "prop": "initiated_date",
                 "editable": true,
                 "type": "date"
             },
             {
                 "name": "End Date",
-                "prop": "end_date",
+                "prop": "revised_implementation_date",
                 "editable": true,
                 "type": "date"
             },
@@ -802,6 +836,7 @@
             }
         ],
         "attributes": [
+            "uuid",
             "vpcr_number",
             "title",
             "cleaned_vertical",
@@ -820,10 +855,12 @@
             "initiated_date",
             "revised_implementation_date",
             "is_deleted",
-            "project_category",
             "vpcr_type",
             "pm_approval",
-            "status_cleaned"
+            "status_cleaned",
+            "emissions",
+            "payback_period",
+            "comment"
         ]
     }
 }
