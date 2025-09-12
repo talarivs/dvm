@@ -85,6 +85,11 @@ export class DynamicTableComponent {
         this.loadAndRenderChart(filters.filter);
       });
   }
+  
+  formatCost(value: number): string {
+  const roundedValue = Math.round(value); // Round the value
+  return new Intl.NumberFormat('en-US').format(roundedValue); // Format with commas
+	}
 
   private loadAndRenderChart(filters?: any): void {
     this.isLoading = true;
@@ -138,6 +143,7 @@ export class DynamicTableComponent {
           this.rows = this.rows.map((r: any) => ({
             ...r,
             status: 'unchanged', // track row state
+	    total_cost: r.total_cost != null ? this.formatCost(r.total_cost) : r.total_cost
           }));
           this.fullData =
             res?.responseData?.[0] ?? res?.[this.data.respKey] ?? [];
