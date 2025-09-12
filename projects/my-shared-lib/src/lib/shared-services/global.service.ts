@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { BehaviorSubject } from 'rxjs';
+import { BehaviorSubject, Subject } from 'rxjs';
 import { environment } from '../../../../my-app/src/environments/environment';
 
 @Injectable({ providedIn: 'root' })
@@ -13,11 +13,19 @@ export class GlobalService {
   private filterSubject = new BehaviorSubject<any>({ filters: [] });
   filters$ = this.filterSubject.asObservable();
 
+  private scenarioGenerationSubject = new Subject<any>();
+  scenarioGeneration$ = this.scenarioGenerationSubject.asObservable();
+
   setFilters(filters: any) {
     this.defaultWhere.filter = { ...filters.filter, ...this.customFilters.filter };
     this.globalFilters = { ...filters }
     this.filterSubject.next(this.defaultWhere);
   }
+
+  generateScenarios(payload: any) {
+    this.scenarioGenerationSubject.next(payload);
+  }
+
   getCurrentFilters() {
     return this.filterSubject.getValue();
   }

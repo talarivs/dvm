@@ -134,7 +134,7 @@
                             "editable": false
                         },
                         {
-                            "name": "Estimated Total Spend ($M)",
+                            "name": "Estimated Total Spend ($)",
                             "prop": "total_cost",
                             "editable": false
                         },

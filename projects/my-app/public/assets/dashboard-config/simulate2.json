@@ -1,0 +1,258 @@
+{
+  "dashboard-name": "Simulation 2.0",
+  "filters": {
+    "layout": "rows"
+  },
+  "pageContent": [
+    {
+      "id": "row1",
+      "columns": [
+        {
+          "widgetId": "widgetRightColumn",
+          "class": "col-3 col-md-7 col-sm-12 col-lg-3",
+          "rows": [
+            {
+              "id": "rowTableBelowChart",
+              "columns": [
+                {
+                  "widgetId": "widgetTableabove",
+                  "type": "table",
+                  "title": "Additional Data",
+                  "apiUrl": "https://cphm.dev.simadvisory.com/api/v1/simulation",
+                  "method":"get",
+                  "headerColumns": [
+                    {
+                      "key": "Metric",
+                      "label": "Metric"
+                    },
+                    {
+                      "key": "Current Product Price",
+                      "label": "Current Product Metrics Score"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "rowTableBelowChart",
+              "columns": [
+                {
+                  "widgetId": "widgetProductScore",
+                  "apiUrl":"https://cphm.dev.simadvisory.com/api/v1/simulation/generate-scenarios",
+                  "type": "product-score-config",
+                  "currentScores": {
+                    "market": 6,
+                    "financial": 4.1
+                  },
+                  "initialValues": {
+                    "marketTarget": 1,
+                    "financialTarget": 1,
+                    "tolerance": 0.1
+                  },
+                  "generationSettings": {
+                    "availableScenarios": [
+                      1,
+                      2,
+                      3,
+                      5,
+                      10
+                    ]
+                  },
+                  "sliderConfig": {
+                    "min": 0,
+                    "max": 10,
+                    "step": 0.1,
+                    "toleranceMax": 2
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "widgetId": "widgetRightColumn",
+          "class": "col-12 col-md-7 col-sm-12 col-lg-9",
+          "rows": [
+            {
+              "id": "rowScatter",
+              "columns": [
+                {
+                  "widgetId": "widget2",
+                  "type": "scatter-chart",
+                  "title": "Product Scores Simulation",
+                  "class": "col-12",
+                  "apiUrl": "https://cphm.dev.simadvisory.com/api/v1/simulation/bubbles",
+                  "series": "points",
+                  "highlightActual": true,
+                  "ignoreGlobalFilters":"true",
+                  "filterListner": [
+                    "rowTableBelowChart"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "rowTableBelowChart",
+              "columns": [
+                {
+                  "widgetId": "widgetTableBelow",
+                  "type": "table",
+                  "title": "Additional Data",
+                   "ignoreGlobalFilters":"true",
+                  "class": "col-12",
+                  "apiUrl": "https://cphm.dev.simadvisory.com/api/v1/simulation/generate-scenarios/",
+                  "headerColumns": [
+                    {
+                      "key": "productId",
+                      "label": "Product ID"
+                    },
+                    {
+                      "key": "Product Fit for Market Score",
+                      "label": "Product Fit for Market Score"
+                    },
+                    {
+                      "key": "Compliance with KBFs",
+                      "label": "Compliance with KBFs"
+                    },
+                    {
+                      "key": "TCO",
+                      "label": "TCO"
+                    },
+                    {
+                      "key": "Affordability",
+                      "label": "Affordability"
+                    },
+                    {
+                      "key": "Availability",
+                      "label": "Availability"
+                    },
+                    {
+                      "key": "Sustainability",
+                      "label": "Sustainability"
+                    },
+                    {
+                      "key": "Productivity",
+                      "label": "Productivity"
+                    },
+                    {
+                      "key": "Lead Times",
+                      "label": "Lead Times"
+                    },
+                    {
+                      "key": "Actual Lead Time (weeks)",
+                      "label": "Actual Lead Time (weeks)"
+                    },
+                    {
+                      "key": "Market Expected Lead Time (weeks)",
+                      "label": "Market Expected Lead Time (weeks)"
+                    },
+                    {
+                      "key": "Quality Costs as % of Sales Score",
+                      "label": "Quality Costs as % of Sales Score"
+                    },
+                    {
+                      "key": "Reactive Cost ($M)",
+                      "label": "Reactive Cost ($M)"
+                    },
+                    {
+                      "key": "Warranty Cost ($M)",
+                      "label": "Warranty Cost ($M)"
+                    },
+                    {
+                      "key": "Proactive Cost ($M)",
+                      "label": "Proactive Cost ($M)"
+                    },
+                    {
+                      "key": "Actual Revenue ($M)",
+                      "label": "Actual Revenue ($M)"
+                    },
+                    {
+                      "key": "Quality as % of Sale",
+                      "label": "Quality as % of Sale"
+                    },
+                    {
+                      "key": "Financial & Strategic Significance Score",
+                      "label": "Financial & Strategic Significance Score"
+                    },
+                    {
+                      "key": "Revenue ($M)",
+                      "label": "Revenue ($M)"
+                    },
+                    {
+                      "key": "Forecasted Revenue ($M)",
+                      "label": "Forecasted Revenue ($M)"
+                    },
+                    {
+                      "key": "Revenue as % of Forecasted revenue",
+                      "label": "Revenue as % of Forecasted revenue"
+                    },
+                    {
+                      "key": "Revenue %",
+                      "label": "Revenue %"
+                    },
+                    {
+                      "key": "Aftermarket revenue",
+                      "label": "Aftermarket revenue"
+                    },
+                    {
+                      "key": "Actual Aftermarket Revenue ($M)",
+                      "label": "Actual Aftermarket Revenue ($M)"
+                    },
+                    {
+                      "key": "Forecasted Aftermarket Revenue ($M)",
+                      "label": "Forecasted Aftermarket Revenue ($M)"
+                    },
+                    {
+                      "key": "Aftermarket revenue as % of Forecasted aftermarket revenue",
+                      "label": "Aftermarket revenue as % of Forecasted aftermarket revenue"
+                    },
+                    {
+                      "key": "Aftermarket Revenue %",
+                      "label": "Aftermarket Revenue %"
+                    },
+                    {
+                      "key": "Profitability / FF GM % (New Engines)",
+                      "label": "Profitability / FF GM % (New Engines)"
+                    },
+                    {
+                      "key": "Profitability %",
+                      "label": "Profitability %"
+                    },
+                    {
+                      "key": "Product Cost $/HP (Reactive Cost)",
+                      "label": "Product Cost $/HP (Reactive Cost)"
+                    },
+                    {
+                      "key": "Quarter $/HP",
+                      "label": "Quarter $/HP"
+                    },
+                    {
+                      "key": "Base $/HP",
+                      "label": "Base $/HP"
+                    },
+                    {
+                      "key": "Product Cost % Difference",
+                      "label": "Product Cost % Difference"
+                    },
+                    {
+                      "key": "Strategic Importance",
+                      "label": "Strategic Importance"
+                    },
+                    {
+                      "key": "Largest OEM",
+                      "label": "Largest OEM"
+                    },
+                    {
+                      "key": "Key Market",
+                      "label": "Key Market"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
