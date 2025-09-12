@@ -86,8 +86,13 @@ export class DynamicTableComponent {
       });
   }
 
+  formatCost(value: number): string {
+    const roundedValue = Math.round(value); // Round the value
+    return new Intl.NumberFormat('en-US').format(roundedValue); // Format with commas
+  }
+
   private loadAndRenderChart(filters?: any): void {
-    console.log("filter frm componnet",filters)
+    console.log("filter frm componnet", filters)
     this.isLoading = true;
     if (this.data.multiHeader) {
       this.configService.getConfigData(this.data.headerUrl).subscribe({
@@ -138,6 +143,7 @@ export class DynamicTableComponent {
           this.rows = this.rows.map((r: any) => ({
             ...r,
             row_status: 'unchanged', // track row state
+            total_cost: r.total_cost != null ? this.formatCost(r.total_cost) : r.total_cost
           }));
           this.fullData =
             res?.responseData?.[0] ?? res?.[this.data.respKey] ?? [];
@@ -273,73 +279,73 @@ export class DynamicTableComponent {
     this.selectedFilter = filter;
     this.loadAndRenderChart(this.filters);
   }
-save() {
-  this.isLoading = true;
+  save() {
+    this.isLoading = true;
 
-  const source = this.filters?.source?.[0]?.toLowerCase() || '';
+    const source = this.filters?.source?.[0]?.toLowerCase() || '';
 
-  let changedRows = this.rows.filter(
-    (row: any) =>
-      row.row_status === 'edited' || row.row_status === 'new' || row.row_status === 'deleted'
-  );
-
-  if (!changedRows || changedRows.length === 0) {
-    this.snackBar.open('No changes to save.', 'Close', {
-      duration: 3000,
-      horizontalPosition: 'right',
-      verticalPosition: 'top',
-    });
-    this.isLoading = false; // Also stop loading here
-    return;
-  }
-
-  if (source === 'vpcr') {
-    const invalidRows = changedRows.filter(
+    let changedRows = this.rows.filter(
       (row: any) =>
-        !row.is_deleted && (!row['vpcr_type'] || !row['vpcr_number'])
+        row.row_status === 'edited' || row.row_status === 'new' || row.row_status === 'deleted'
     );
 
-    if (invalidRows.length > 0) {
-      this.isLoading = false;
-      this.snackBar.open(
-        'Please fill in Project Type and Project Number before saving.',
-        'Close',
-        {
+    if (!changedRows || changedRows.length === 0) {
+      this.snackBar.open('No changes to save.', 'Close', {
+        duration: 3000,
+        horizontalPosition: 'right',
+        verticalPosition: 'top',
+      });
+      this.isLoading = false; // Also stop loading here
+      return;
+    }
+
+    if (source === 'vpcr') {
+      const invalidRows = changedRows.filter(
+        (row: any) =>
+          !row.is_deleted && (!row['vpcr_type'] || !row['vpcr_number'])
+      );
+
+      if (invalidRows.length > 0) {
+        this.isLoading = false;
+        this.snackBar.open(
+          'Please fill in Project Type and Project Number before saving.',
+          'Close',
+          {
+            duration: 5000,
+            horizontalPosition: 'right',
+            verticalPosition: 'top',
+            panelClass: ['snackbar-error'],
+          }
+        );
+        return;
+      }
+    }
+
+    // Remove row_status field before sending
+    changedRows = changedRows.map(({ row_status, ...rest }) => rest);
+
+    this.configService.saveData(changedRows, this.filters?.source?.[0], this.data.saveUrl).subscribe({
+      next: () => {
+        this.snackBar.open('Records updated successfully!', 'Close', {
+          duration: 5000,
+          horizontalPosition: 'right',
+          verticalPosition: 'top',
+          panelClass: ['snackbar-success'],
+        });
+        this.getRows();
+      },
+      error: (err) => {
+        console.error('Save failed:', err);
+        this.isLoading = false;
+        this.snackBar.open('Failed to save.', 'Close', {
           duration: 5000,
           horizontalPosition: 'right',
           verticalPosition: 'top',
           panelClass: ['snackbar-error'],
-        }
-      );
-      return;
-    }
+        });
+      },
+    });
   }
-
-  // Remove row_status field before sending
-  changedRows = changedRows.map(({ row_status, ...rest }) => rest);
-
-  this.configService.saveData(changedRows, this.filters?.source?.[0], this.data.saveUrl).subscribe({
-    next: () => {
-      this.snackBar.open('Records updated successfully!', 'Close', {
-        duration: 5000,
-        horizontalPosition: 'right',
-        verticalPosition: 'top',
-        panelClass: ['snackbar-success'],
-      });
-      this.getRows();
-    },
-    error: (err) => {
-      console.error('Save failed:', err);
-      this.isLoading = false;
-      this.snackBar.open('Failed to save.', 'Close', {
-        duration: 5000,
-        horizontalPosition: 'right',
-        verticalPosition: 'top',
-        panelClass: ['snackbar-error'],
-      });
-    },
-  });
-}
 
 
   refresh() {
