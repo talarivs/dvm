@@ -241,13 +241,13 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
               posY = y - boxHeight - 20;
             }
             // Prevent right overflow
-            if (posX + boxWidth > viewWidth) {
-              posX = x - boxWidth - 20;
-            }
-            //  Prevent left overflow
-            if (posX < 0) {
-              posX = 10; // small padding from left edge
-            }
+            // if (posX + boxWidth > viewWidth) {
+            //   posX = x - boxWidth - 20;
+            // }
+            // //  Prevent left overflow
+            // if (posX < 0) {
+            //   posX = 10; // small padding from left edge
+            // }
             //  Prevent top overflow
             if (posY < 0) {
               posY = 10; // small padding from top edge
