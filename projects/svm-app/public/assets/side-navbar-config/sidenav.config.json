@@ -1,0 +1,9 @@
+[
+  
+  {
+    "name": "SVM Request",
+    "icon": "trending_up",
+    "path": "svm-request",
+    "config_path": "assets/dashboard-config/svm-request.json"
+  }
+]

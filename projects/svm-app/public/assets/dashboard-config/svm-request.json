@@ -1,0 +1,41 @@
+{
+    "dashboard-name": " SVM Dashboard",
+    "filters": {
+        "apiUrl": "/off_highway/dashboard/drop-down/overview",
+        "content": [
+             {
+                "apiUrl": "assets/filter/action-type.json",
+                "name": "Action Type",
+                "key": "action_type",
+                "options": "data",
+                "type": "dropdown",
+                "isQueryParam": true,
+                "method": "get"
+            },
+            {
+                "name": "Workflow",
+                "key": "workflow",
+                "options": "workflow",
+                "type": "dropdown",
+                "isMultiSelect": false
+            },
+            {
+                "name": "Data File",
+                "key": "data_file",
+                "options": "data_file",
+                "type": "dropdown",
+                "isMultiSelect": false
+            }
+
+        ]
+    },
+    "pageContent": [
+        {
+            "id": "row1",
+            "title": "File Data",
+            "columns": [
+               
+            ]
+        }
+    ]
+}
