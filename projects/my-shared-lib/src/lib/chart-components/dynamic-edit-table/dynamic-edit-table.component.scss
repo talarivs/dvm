@@ -1,0 +1,73 @@
+.table-container {
+  max-height: 65vh;
+  overflow-y: auto; /* vertical scroll only */
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  background: #fff;
+  padding: 0; /* remove padding to avoid scrollbar hiding */
+}
+
+/* Horizontal scroll wrapper */
+.table-horizontal-wrapper {
+  display: block;          /* ensures scrollbar shows */
+  overflow-x: auto;        /* horizontal scroll */
+  width: 100%;
+}
+
+/* Table style */
+.custom-table {
+  min-width: 1200px; /* ensures table exceeds container width */
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 14px;
+  color: #333;
+}
+
+/* Sticky header */
+.table-header th {
+  position: sticky;
+  top: 0;
+  background: #f9fafb;
+  padding: 12px;
+  font-weight: 600;
+  text-align: left;
+  border-bottom: 2px solid #e5e7eb;
+  color: #374151;
+  z-index: 2;
+}
+
+/* Table cells */
+.custom-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #f0f0f0;
+  vertical-align: middle;
+  transition: background 0.2s ease;
+}
+
+.custom-table tr:hover td {
+  background: #f6f8fa;
+}
+
+/* Editable input */
+.table-input {
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: border-color 0.2s;
+}
+
+.table-input:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+}
+
+/* Loader text */
+.loading-text {
+  text-align: center;
+  color: #6b7280;
+  font-size: 15px;
+  padding: 20px;
+}

@@ -1,0 +1,32 @@
+<div class="table-container" *ngIf="!loading; else loader">
+  <div class="table-horizontal-wrapper">
+    <table class="custom-table">
+      <thead class="table-header">
+        <tr>
+          <th *ngFor="let col of columns">{{ col }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let row of tableData">
+          <td *ngFor="let col of columns">
+            <ng-container *ngIf="data?.isEditable; else viewMode">
+              <input
+                type="text"
+                class="table-input"
+                [value]="row[col]"
+                (input)="onCellEdit(row, col, $event)"
+              />
+            </ng-container>
+            <ng-template #viewMode>
+              {{ row[col] }}
+            </ng-template>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<ng-template #loader>
+  <p class="loading-text">Loading table...</p>
+</ng-template>

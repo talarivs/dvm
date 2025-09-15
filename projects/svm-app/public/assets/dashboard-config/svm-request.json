@@ -1,9 +1,9 @@
 {
     "dashboard-name": " SVM Dashboard",
     "filters": {
-        "apiUrl": "/off_highway/dashboard/drop-down/overview",
+        "apiUrl": "assets/filter/filters-api.json",
         "content": [
-             {
+            {
                 "apiUrl": "assets/filter/action-type.json",
                 "name": "Action Type",
                 "key": "action_type",
@@ -26,7 +26,6 @@
                 "type": "dropdown",
                 "isMultiSelect": false
             }
-
         ]
     },
     "pageContent": [
@@ -34,7 +33,15 @@
             "id": "row1",
             "title": "File Data",
             "columns": [
-               
+                {
+                    "widgetId": "widgetTable",
+                    "type": "dynamic-edit-table",
+                    "class": "col-12 col-md-5 col-sm-12 col-lg-12",
+                    "title": "cspec-table",
+                    "apiUrl": "assets/table/edit_table.json",
+                    "isPagination": true,
+                    "isEditable": true
+                }
             ]
         }
     ]
