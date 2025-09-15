@@ -53,11 +53,10 @@ export class QuadBubbleChartComponent implements OnInit {
   selectedBubbleIndex: number | null = null;
   selectedDataIndex: number | null = null;
   productId: any;
-  initialData: any;
   private destroy$ = new Subject<void>();
   filters: any;
 
-  constructor(private service: ConfigService, private cdr: ChangeDetectorRef,    private filterState: GlobalService,
+  constructor(private service: ConfigService, private cdr: ChangeDetectorRef, private filterState: GlobalService,
   ) { }
 
   ngOnInit(): void {
@@ -83,15 +82,51 @@ export class QuadBubbleChartComponent implements OnInit {
       });
   }
 
-  getChartData(filters?:any) {
+  getChartData(filters?: any) {
     this.service.getApi(this.data.apiUrl, filters, this.data).subscribe((data: any) => {
       this.rawData = data.responseData[0];
-      // if (this.selectedMarket.includes('All')) {
-        this.initialData = this.rawData;
-      // }
-      this.handleSelection(this.selectedEngine, status);
+      this.applyStatusFilter()
     });
   }
+
+  applyStatusFilter() {
+    console.log(this.filters)
+    console.log(this.filters.status)
+    const isStatusAll = this.filters.status?.includes?.('All');
+
+    // Case: All selected in status
+    if (isStatusAll) {
+      this.generateChart(this.rawData);
+      localStorage.setItem('filteredData', JSON.stringify(this.rawData));
+      return;
+    }
+
+    // Prepare status filter names
+    let selectedNames: string[] = [];
+    if (this.filters.status && !isStatusAll) {
+      this.getStatusTable(this.rawData);
+      selectedNames = this.filters.status
+        .flatMap((item: any) => this.tableData[item] || [])
+        .map((entry: any) => entry.name);
+    }
+
+
+
+    this.filteredData = { ...this.rawData };
+
+    // Apply status filtering on full data
+    if (!isStatusAll) {
+      for (const key in this.rawData) {
+        this.filteredData[key] = this.rawData[key].filter((item: any) =>
+          selectedNames.includes(item.name)
+        );
+      }
+    }
+
+    localStorage.setItem('filteredData', JSON.stringify(this.filteredData));
+    this.generateChart(this.filteredData);
+  }
+
 
   getStatusTable(data: any) {
     const tableData: any = {
@@ -213,76 +248,7 @@ export class QuadBubbleChartComponent implements OnInit {
     return result;
   }
 
-  handleSelection(event: any, status?: any) {
 
-      this.generateChart(this.rawData);
-
-    // const isEventAll = event?.includes?.('All');
-    // const isStatusAll = status?.includes?.('All');
-
-    // // Case: All selected in both
-    // if (isEventAll && isStatusAll) {
-    //   this.generateChart(this.rawData);
-    //   localStorage.setItem('filteredData', JSON.stringify(this.rawData));
-    //   return;
-    // }
-
-    // // Prepare status filter names
-    // let selectedNames: string[] = [];
-    // if (status && !isStatusAll) {
-    //   this.getStatusTable(this.initialData);
-    //   selectedNames = status
-    //     .flatMap((item: any) => this.tableData[item] || [])
-    //     .map((entry: any) => entry.name);
-    // }
-
-    // // Start with empty filteredData
-    // this.filteredData = { q1: [], q2: [], q3: [], q4: [] };
-
-    // // Case: Market filter is not All
-    // if (!isEventAll) {
-    //   const isString = typeof event === 'string';
-    //   const searchKey: any = isString ? `${event} ${this.selectedMarket}` : null;
-
-    //   for (const key in this.rawData) {
-    //     const filteredItems = this.rawData[key].filter(
-    //       (item: { name: string }) => {
-    //         if (isString) {
-    //           return item.name.toLowerCase() === searchKey.toLowerCase();
-    //         } else {
-    //           return event.some((val: string) =>
-    //             item.name.toLowerCase().startsWith(val.toLowerCase())
-    //           );
-    //         }
-    //       }
-    //     );
-
-    //     // Apply status filtering if needed
-    //     if (filteredItems.length) {
-    //       this.filteredData[key] =
-    //         status && !isStatusAll
-    //           ? filteredItems.filter((item: any) =>
-    //             selectedNames.includes(item.name)
-    //           )
-    //           : filteredItems;
-    //     }
-    //   }
-    // } else {
-    //   // Case: Market is All
-    //   this.filteredData = { ...this.rawData };
-
-    //   // Apply status filtering on full data
-    //   if (status && !isStatusAll) {
-    //     for (const key in this.rawData) {
-    //       this.filteredData[key] = this.rawData[key].filter((item: any) =>
-    //         selectedNames.includes(item.name)
-    //       );
-    //     }
-    //   }
-    // }
-    // localStorage.setItem('filteredData', JSON.stringify(this.filteredData));
-    // this.generateChart(this.filteredData);
-  }
 
   private buildSeries(data: any, colors: string[]) {
     return ['q1', 'q2', 'q3', 'q4'].map((key, index) => ({
@@ -742,32 +708,32 @@ export class QuadBubbleChartComponent implements OnInit {
         chart.dispatchAction({ type: 'select', seriesIndex, dataIndex });
         this.selectedBubbleIndex = seriesIndex;
         this.selectedDataIndex = dataIndex;
-        // this.setDrilldown(params.data.name);
+        this.setDrilldown(params.data.name);
       }
     });
   }
-  // setDrilldown(event: string) {
-  //   this.productId = event;
-  //   this.service.setDrilldownTitle(event);
-  //   this.service.getDrilldown(event).subscribe((resp: any) => {
-  //     const data = resp.responseData[0].drillDownTree;
-  //     this.service.setDrilldownData(data);
-  //     this.service.setSimulatedData(data);
-  //     this.cdr.detectChanges();
-  //     this.bubbleClicked.emit();
-  //   });
-  // }
+  setDrilldown(event: string) {
+    this.productId = event;
+    this.service.setDrilldownTitle(event);
+    this.service.getDrilldown(event).subscribe((resp: any) => {
+      const data = resp.responseData[0].drillDownTree;
+      this.service.setDrilldownData(data);
+      this.service.setSimulatedData(data);
+      this.cdr.detectChanges();
+      this.bubbleClicked.emit();
+    });
+  }
 
-  // download() {
-  //   this.service.downloadScores().subscribe((blob) => {
-  //     const file = new Blob([blob], {
-  //       type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-  //     });
-  //     const link = document.createElement('a');
-  //     link.href = URL.createObjectURL(file);
-  //     link.download = 'Raw Data.xlsx';
-  //     link.click();
-  //     URL.revokeObjectURL(link.href);
-  //   });
-  // }
+  download() {
+    this.service.downloadScores().subscribe((blob) => {
+      const file = new Blob([blob], {
+        type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+      });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(file);
+      link.download = 'Raw Data.xlsx';
+      link.click();
+      URL.revokeObjectURL(link.href);
+    });
+  }
 }

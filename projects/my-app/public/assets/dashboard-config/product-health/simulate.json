@@ -63,9 +63,7 @@
           "class": "col-12 col-md-6 col-sm-12 col-lg-4",
           "apiUrl": "assets/charts-config/tree.json",
           "definitionUrl": "assets/definitions.json",
-          "editable": true
-          
-          
+          "editable": true   
         }
         
       ]

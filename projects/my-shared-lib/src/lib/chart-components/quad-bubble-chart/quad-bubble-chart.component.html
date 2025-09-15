@@ -2,8 +2,7 @@
   <div *ngIf="editable" class="year"><strong>Q2 2025</strong></div>
   <div *ngIf="!editable" style="display: flex; justify-content: space-between; cursor: pointer" class="year">
     <div><strong>Q2 2025</strong></div>
-
-    <!-- <mat-icon matTooltip="Download scores" (click)="download()">download</mat-icon> -->
+    <mat-icon matTooltip="Download scores" (click)="download()">download</mat-icon>
   </div>
   <div echarts [options]="chartOption" (chartInit)="onChartInit($event)" class="echart"></div>
   <div class="custom-legend">

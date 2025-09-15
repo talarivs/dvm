@@ -82,6 +82,7 @@ export class DynamicTableComponent {
       )
       .subscribe((filters) => {
         this.filters = { ...filters.filter };
+        console.log(this.filters)
         this.loadAndRenderChart(filters.filter);
       });
   }

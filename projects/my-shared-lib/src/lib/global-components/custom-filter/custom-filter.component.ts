@@ -22,67 +22,67 @@ export class CustomFilterComponent {
 
   constructor(private configService: ConfigService, private filterState: GlobalService,
   ) { }
-ngOnInit(): void {
-  if (!this.filters?.content) return;
+  ngOnInit(): void {
+    if (!this.filters?.content) return;
 
-  const apiObservables: any[] = [];
-  const staticFilters: any[] = [];
+    const apiObservables: any[] = [];
+    const staticFilters: any[] = [];
 
-  this.filters.content.forEach((filter: any) => {
-    if (filter.apiUrl) {
-      const data={
-        functionName:filter.functionName,
-        attributeNames:[filter.key],
+    this.filters.content.forEach((filter: any) => {
+      if (filter.apiUrl) {
+        const data = {
+          functionName: filter.functionName,
+          attributeNames: [filter.key],
+        }
+        const obs = this.configService
+
+          .getApi(filter.apiUrl, {}, data, filter.method || 'post')
+
+          .pipe(
+            map((res: any) => {
+              filter.optionsList = filter.respKey ? res.responseData[0][filter.respKey] : res;
+              return filter;
+            }),
+            catchError((err) => {
+              console.error(`Error fetching ${filter.key} options:`, err);
+              filter.optionsList = [];
+              return of(filter);
+            })
+          );
+        apiObservables.push(obs);
+      } else {
+        filter.optionsList = filter.data;
+        staticFilters.push(filter);
       }
-      const obs = this.configService
-
-        .getApi(filter.apiUrl, {},data,filter.method || 'post')
-
-        .pipe(
-          map((res: any) => {
-            filter.optionsList = filter.respKey ? res.responseData[0][filter.respKey] : res;
-            return filter;
-          }),
-          catchError((err) => {
-            console.error(`Error fetching ${filter.key} options:`, err);
-            filter.optionsList = [];
-            return of(filter);
-          })
-        );
-      apiObservables.push(obs);
-    } else {
-      filter.optionsList = filter.data;
-      staticFilters.push(filter);
-    }
-  });
-
-  // Set defaults for static filters first
-  staticFilters.forEach(f => this.setDefaultSelection(f, false));
-
-  if (apiObservables.length) {
-    // Wait for all API filters to load, then set defaults and emit once
-    forkJoin(apiObservables).subscribe((apiFilters) => {
-      apiFilters.forEach(f => this.setDefaultSelection(f, false));
-      this.emitSelections(); // emit only once after all defaults are set
     });
-  } else {
-    // No API filters, emit immediately
-    this.emitSelections();
-  }
-}
 
-// Update setDefaultSelection to optionally skip emit
-public setDefaultSelection(filter: any, emit = true): void {
-  if (filter.isMultiSelect) {
-    this.selectedValues[filter.key] = ['All'];
-  } else {
-    const first = filter.optionsList?.[0];
-    this.selectedValues[filter.key] = first;
+    // Set defaults for static filters first
+    staticFilters.forEach(f => this.setDefaultSelection(f, false));
+
+    if (apiObservables.length) {
+      // Wait for all API filters to load, then set defaults and emit once
+      forkJoin(apiObservables).subscribe((apiFilters) => {
+        apiFilters.forEach(f => this.setDefaultSelection(f, false));
+        this.emitSelections(); // emit only once after all defaults are set
+      });
+    } else {
+      // No API filters, emit immediately
+      this.emitSelections();
+    }
   }
-  if (emit) {
-    this.emitSelections();
+
+  // Update setDefaultSelection to optionally skip emit
+  public setDefaultSelection(filter: any, emit = true): void {
+    if (filter.isMultiSelect) {
+      this.selectedValues[filter.key] = ['All'];
+    } else {
+      const first = filter.optionsList?.[0];
+      this.selectedValues[filter.key] = first;
+    }
+    if (emit) {
+      this.emitSelections();
+    }
   }
-}
 
 
 
@@ -119,24 +119,34 @@ public setDefaultSelection(filter: any, emit = true): void {
   }
 
 
-    emitSelections(emit: boolean = true) {
-      const formattedSelections: any = {};
-      Object.keys(this.selectedValues).forEach((key) => {
-        let value = this.selectedValues[key];
+  emitSelections(emit: boolean = true) {
+    const formattedSelections: any = {};
 
-        // If it's an object with viewValue → flatten without it
-        if (value && typeof value === 'object' && !Array.isArray(value) && 'viewValue' in value) {
-          const { viewValue, ...rest } = value;
-          Object.assign(formattedSelections, rest);
+    Object.keys(this.selectedValues).forEach((key) => {
+      const value = this.selectedValues[key];
+      const filter = this.filters.content.find((f: any) => f.key === key);
+
+      if (filter?.isMultiSelect) {
+        // For multi-select: extract only the `status` property
+        formattedSelections[key] = (value || []).map((v: any) =>
+          typeof v === 'object' && v !== null && 'status' in v
+            ? v.status
+            : v
+        );
+      } else {
+        // For single-select: keep the full object wrapped in an array
+        if (value && typeof value === 'object' && !Array.isArray(value)) {
+          formattedSelections[key] = [value];
+        } else if (value !== null && value !== undefined) {
+          formattedSelections[key] = [value];
         } else {
-          //  Normalize single select into an array
-          if (value !== null && value !== undefined) {
-            formattedSelections[key] = Array.isArray(value) ? value : [value];
-          } else {
-            formattedSelections[key] = [];
-          }
+          formattedSelections[key] = [];
         }
-      });
-      this.filterState.updateFilterSelection(formattedSelections, '');
-    }
+      }
+    });
+
+    this.filterState.updateFilterSelection(formattedSelections, '');
   }
+
+
+}

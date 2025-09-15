@@ -10,6 +10,8 @@ import { Subscription } from 'rxjs';
 import { GlobalFilterService } from '../../../../my-shared-lib/src/lib/shared-services/global-filter-service';
 import { GlobalService } from '../../../../my-shared-lib/src/lib/shared-services/global.service';
 import { CustomFilterComponent } from "../../../../my-shared-lib/src/lib/global-components/custom-filter/custom-filter.component";
+import { ButtonComponent } from "../../../../my-shared-lib/src/lib/global-components/button/button.component";
+import { LegendTableComponent } from "../../../../my-shared-lib/src/lib/global-components/legend-table/legend-table.component";
 
 @Component({
   selector: 'app-dashboard',
@@ -18,8 +20,10 @@ import { CustomFilterComponent } from "../../../../my-shared-lib/src/lib/global-
     WidgetRendererComponent,
     CommonModule,
     GlobalFilterComponent,
-    CustomFilterComponent
-  ],
+    CustomFilterComponent,
+    ButtonComponent,
+    LegendTableComponent
+],
   standalone: true,
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.scss',
@@ -60,6 +64,7 @@ export class DashboardComponent implements OnInit {
       .getDashboardConfig(this.configFileName)
       .subscribe((response) => {
         this.configurations = response
+        console.log(response)
       }
       );
     this.subscriptions.add(configSub);

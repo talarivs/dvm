@@ -1,13 +1,23 @@
 <h2 class="dashboard-title" *ngIf="configurations?.['dashboard-name']">
     {{ configurations['dashboard-name'] }}
 </h2>
+@if(!!configurations?.filters || !!configurations?.customFilters || !!configurations?.buttons ) {
+  <div class="filters-container">
+    @if(!!configurations?.filters) {
+      <app-global-filter [config]="configurations?.filters"></app-global-filter>
+    }
+    @if(!!configurations?.customFilters) {
+      <app-custom-filter [filters]="configurations?.customFilters"></app-custom-filter>
+    }
+    @if(!!configurations?.buttons) {
+      <app-button [data]="configurations?.buttons"></app-button>
+    }
+      <div *ngIf="configurations?.legendTable" class="legend-wrapper">
+    <app-legend-table [data]="configurations.legendTable"></app-legend-table>
+  </div>
+  </div>
+}
 
-@if(!!configurations?.filters) {
-<app-global-filter [config]="configurations?.filters"></app-global-filter>
-}
-@if(!!configurations?.customFilters) {
-<app-custom-filter [filters]="configurations?.customFilters"></app-custom-filter>
-}
 <div>
   @for (item of configurations?.pageContent; track $index) {
     <div class="row">

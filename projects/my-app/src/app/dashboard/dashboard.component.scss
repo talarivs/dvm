@@ -1,5 +1,5 @@
 .charts {
-    margin:15px;
+  margin: 15px;
 }
 
 .title {
@@ -12,15 +12,22 @@
   text-align: start;
 }
 
+.dashboard-title {
+  margin-top: 0;
+  font-size: 30px;
+  color: rgb(35, 5, 1);
+  font-weight: bold;
+  margin-bottom: 14px;
+}
 
-  .dashboard-title {
-    margin-top: 0;
-    font-size: 30px;
-    color: rgb(35, 5, 1);
-    font-weight: bold;
-    margin-bottom: 14px;
-    
-  }
-    
+.filters-container {
+  display: flex;
+  align-items: center; /* vertically center them */
+  gap: 1rem; /* spacing between the two filters */
+}
 
-
+/* Optional: make each filter shrink to fit content */
+.filters-container app-global-filter,
+.filters-container app-custom-filter {
+  flex: 0 0 auto;
+}
