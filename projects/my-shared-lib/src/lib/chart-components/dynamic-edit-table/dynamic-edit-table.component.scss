@@ -1,6 +1,6 @@
 .table-container {
   max-height: 65vh;
-  overflow-y: auto; /* vertical scroll only */
+  overflow: auto; /* vertical and horizontal scroll */
   border-radius: 12px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
   background: #fff;
@@ -10,7 +10,6 @@
 /* Horizontal scroll wrapper */
 .table-horizontal-wrapper {
   display: block;          /* ensures scrollbar shows */
-  overflow-x: auto;        /* horizontal scroll */
   width: 100%;
 }
 
@@ -27,13 +26,21 @@
 .table-header th {
   position: sticky;
   top: 0;
-  background: #f9fafb;
-  padding: 12px;
-  font-weight: 600;
+  background: #f1f5f9;
+  padding: 16px 12px;
+  font-weight: 700;
   text-align: left;
-  border-bottom: 2px solid #e5e7eb;
-  color: #374151;
+  border-bottom: 2px solid #e2e8f0;
+  color: #1e293b;
   z-index: 2;
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  border-right: 1px solid #e2e8f0;
+}
+
+.table-header th:last-child {
+  border-right: none;
 }
 
 /* Table cells */
@@ -42,6 +49,11 @@
   border-bottom: 1px solid #f0f0f0;
   vertical-align: middle;
   transition: background 0.2s ease;
+  border-right: 1px solid #e2e8f0;
+}
+
+.custom-table td:last-child {
+  border-right: none;
 }
 
 .custom-table tr:hover td {
@@ -52,16 +64,18 @@
 .table-input {
   width: 100%;
   padding: 6px 8px;
-  border: 1px solid #d1d5db;
+  border: 1px solid transparent;
   border-radius: 6px;
   font-size: 14px;
   transition: border-color 0.2s;
+  background: transparent;
 }
 
 .table-input:focus {
   outline: none;
   border-color: #3b82f6;
   box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+  background: #fff;
 }
 
 /* Loader text */
