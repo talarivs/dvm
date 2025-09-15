@@ -1,14 +1,17 @@
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
+import { Observable, of } from 'rxjs';
 import { Router } from '@angular/router';
 import { environment } from '../../../../my-app/src/environments/environment';
+import { users } from '../../../../my-app/public/assets/role-map/role-map';
+import { RoleMenu } from '../../../../my-app/public/assets/role-map/user-role';
 
 
 @Injectable({
   providedIn: 'root',
 })
 export class ConfigService {
+
 
   private router = inject(Router);
   apiUrl = environment.apiUrl;
@@ -17,6 +20,16 @@ export class ConfigService {
 
   getDashboardConfig(configFileName: string): Observable<any> {
     return this.http.get(`/assets/dashboard-config/${configFileName}`);
+  }
+
+  getRole(email: string): Observable<string> {
+    const user = users.find(u => u.Email.toLowerCase() === email.toLowerCase());
+    return of(user ? user.Role : '');
+  }
+
+
+  getMenu(role: string): Observable<string[]> {
+    return of(RoleMenu[role] || []);
   }
 
   private buildPayload(requestParamFilters: any): any {
@@ -241,77 +254,77 @@ export class ConfigService {
   }
 
 
- getConfig(
-  url: string,
-  filters?: any,
-  method: 'get' | 'post' = 'post',
-  isTable = false
-): Observable<any> {
-  const currentPath = this.router.url.split('?')[0];
-  const dashboardName = currentPath.startsWith('/')
-    ? currentPath.substring(1)
-    : currentPath;
+  getConfig(
+    url: string,
+    filters?: any,
+    method: 'get' | 'post' = 'post',
+    isTable = false
+  ): Observable<any> {
+    const currentPath = this.router.url.split('?')[0];
+    const dashboardName = currentPath.startsWith('/')
+      ? currentPath.substring(1)
+      : currentPath;
 
-  // --- Special handling for simulate2 ---
-  if (dashboardName.includes('simulate2')) {
-    const queryParamFilters: any = {};
-    const payload: any = {};
+    // --- Special handling for simulate2 ---
+    if (dashboardName.includes('simulate2')) {
+      const queryParamFilters: any = {};
+      const payload: any = {};
 
-    if (filters) {
-      // Split filters vs. extra payload
-      for (const key in filters) {
-        if (['cleaned_vertical', 'final_em', 'new_year'].includes(key)) {
-          // filters → query params
-          if (key === 'cleaned_vertical') queryParamFilters['segment'] = filters[key];
-          else if (key === 'final_em') queryParamFilters['platform'] = filters[key];
-          else if (key === 'new_year') queryParamFilters['year'] = filters[key];
-        } else {
-          // everything else → payload
-          payload[key] = filters[key];
+      if (filters) {
+        // Split filters vs. extra payload
+        for (const key in filters) {
+          if (['cleaned_vertical', 'final_em', 'new_year'].includes(key)) {
+            // filters → query params
+            if (key === 'cleaned_vertical') queryParamFilters['segment'] = filters[key];
+            else if (key === 'final_em') queryParamFilters['platform'] = filters[key];
+            else if (key === 'new_year') queryParamFilters['year'] = filters[key];
+          } else {
+            // everything else → payload
+            payload[key] = filters[key];
+          }
         }
       }
-    }
 
-    // Remove "All" values from query params
-    for (const key in queryParamFilters) {
-      if (Array.isArray(queryParamFilters[key]) && queryParamFilters[key].includes('All')) {
-        delete queryParamFilters[key];
+      // Remove "All" values from query params
+      for (const key in queryParamFilters) {
+        if (Array.isArray(queryParamFilters[key]) && queryParamFilters[key].includes('All')) {
+          delete queryParamFilters[key];
+        }
       }
+
+      const httpParams = this.buildQueryParams(queryParamFilters);
+
+      // GET → only query params
+      if (method === 'get') {
+        return this.http.get<any>(url, { params: httpParams });
+      }
+
+      // POST → filters in query params, rest in payload
+      return this.http.post<any>(url, payload, { params: httpParams });
     }
 
-    const httpParams = this.buildQueryParams(queryParamFilters);
+    // --- Default handling for other dashboards ---
+    const useQueryParams = filters?.useQueryParams === true;
 
-    // GET → only query params
-    if (method === 'get') {
-      return this.http.get<any>(url, { params: httpParams });
+    if (filters && 'useQueryParams' in filters) {
+      delete filters.useQueryParams;
     }
 
-    // POST → filters in query params, rest in payload
-    return this.http.post<any>(url, payload, { params: httpParams });
+    const payload = this.buildPayload(filters?.requestParams || filters || {});
+    const queryParams = useQueryParams
+      ? this.buildQueryParams(filters?.queryParams || {})
+      : new HttpParams();
+
+    if (!!isTable && !dashboardName.includes('simulate2')) {
+      payload.filter.where = payload.filter.where.filter(
+        (elm: any) => elm.attributeName === 'customer_spec'
+      );
+    }
+
+    return method === 'post'
+      ? this.http.post<any>(url, payload, { params: queryParams })
+      : this.http.get<any>(url, { params: queryParams });
   }
-
-  // --- Default handling for other dashboards ---
-  const useQueryParams = filters?.useQueryParams === true;
-
-  if (filters && 'useQueryParams' in filters) {
-    delete filters.useQueryParams;
-  }
-
-  const payload = this.buildPayload(filters?.requestParams || filters || {});
-  const queryParams = useQueryParams
-    ? this.buildQueryParams(filters?.queryParams || {})
-    : new HttpParams();
-
-  if (!!isTable && !dashboardName.includes('simulate2')) {
-    payload.filter.where = payload.filter.where.filter(
-      (elm: any) => elm.attributeName === 'customer_spec'
-    );
-  }
-
-  return method === 'post'
-    ? this.http.post<any>(url, payload, { params: queryParams })
-    : this.http.get<any>(url, { params: queryParams });
-}
 
 
 
