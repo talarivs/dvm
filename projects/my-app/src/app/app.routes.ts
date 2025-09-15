@@ -10,16 +10,10 @@ export const routes: Routes = [
     pathMatch: 'full',
   },
   {
-    path: 'example-dashboard',
+    path: 'svm-request',
     component: DashboardComponent,
     canActivate: [AuthGuard],
-    data: { configFile: 'example.json' },
-  },
-  {
-    path: 'opportunity-overview',
-    component: DashboardComponent,
-    canActivate: [AuthGuard],
-    data: { configFile: 'opprtunity-overview.json' },
+    data: { configFile: 'svm-request.json' },
   },
   
     {
