@@ -1,11 +1,14 @@
 .table-container {
   max-height: 65vh;
-  overflow: auto; /* vertical and horizontal scroll */
+  overflow: auto;
   border-radius: 12px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
   background: #fff;
-  padding: 0; /* remove padding to avoid scrollbar hiding */
+  padding: 0;
+
+  border: 2px solid #d1d0d0; /* ✅ outer border here */
 }
+
 
 /* Horizontal scroll wrapper */
 .table-horizontal-wrapper {
@@ -15,11 +18,15 @@
 
 /* Table style */
 .custom-table {
-  min-width: 1200px; /* ensures table exceeds container width */
   border-collapse: separate;
   border-spacing: 0;
   font-size: 14px;
   color: #333;
+
+  table-layout: auto;  /* auto width based on content */
+  min-width: max-content; /* ensure it stretches as wide as content */
+  width: auto;          /* no forced 100% */
+  white-space: nowrap;  /* keep content in one line */
 }
 
 /* Sticky header */
@@ -37,6 +44,7 @@
   font-size: 12px;
   letter-spacing: 0.5px;
   border-right: 1px solid #e2e8f0;
+  white-space: nowrap; /* headers also don’t wrap */
 }
 
 .table-header th:last-child {
