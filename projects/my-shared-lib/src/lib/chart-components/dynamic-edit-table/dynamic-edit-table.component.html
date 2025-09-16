@@ -1,4 +1,4 @@
-<div class="table-container" *ngIf="shouldDisplayTable && !loading; else loader">
+<div class="table-container" *ngIf="!loading; else loader">
   <div class="table-horizontal-wrapper">
     <table class="custom-table">
       <thead class="table-header">
@@ -28,6 +28,5 @@
 </div>
 
 <ng-template #loader>
-  <p class="loading-text" *ngIf="shouldDisplayTable">Loading table...</p>
-  <p class="loading-text" *ngIf="!shouldDisplayTable">Select filters to view table.</p>
+  <p class="loading-text">Loading table...</p>
 </ng-template>
