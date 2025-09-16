@@ -1,0 +1,29 @@
+.mat-column-list {
+  width: 300px;
+  max-width: 300px;
+  min-width: 200px;
+  text-align: left !important;
+}
+.mat-column-per {
+  min-width: 110px;
+}
+.color-circle {
+  width: 12px;
+  height: 12px;
+}
+.close-btn {
+  position: absolute;
+  right: 8px;
+  top: 3px;
+  border: none;
+  background: transparent;
+  font-size: 22px;
+  cursor: pointer;
+  z-index: 10;
+  font-weight: bold;
+  color: #fff;
+  line-height: 1;
+}
+.popup-wrapper {
+  position: relative;
+}

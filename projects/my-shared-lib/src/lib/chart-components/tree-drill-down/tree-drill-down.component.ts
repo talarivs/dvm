@@ -10,24 +10,19 @@ import {
   Component,
   EventEmitter,
   Input,
-  OnDestroy,
   OnInit,
   Output,
 } from '@angular/core';
-import { TemplateRef, ViewChild } from '@angular/core';
-
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatIconModule } from '@angular/material/icon';
 import { MatExpansionModule } from '@angular/material/expansion';
 import { FormsModule } from '@angular/forms';
-import { debounceTime, Subject, takeUntil } from 'rxjs';
+import { debounceTime, Subject, Subscription, takeUntil } from 'rxjs';
 import { CommonModule } from '@angular/common';
 import { ConfigService } from '../../shared-services/config.service';
-import { GlobalFilterService } from '../../shared-services/global-filter-service';
-import { Overlay, OverlayRef } from '@angular/cdk/overlay';
-import { TemplatePortal } from '@angular/cdk/portal';
-import { ViewContainerRef } from '@angular/core';
-// import { TooltiptableComponent } from '../../global-components/tooltiptable/tooltiptable.component';
+import { MtxTooltipModule } from '@ng-matero/extensions/tooltip';
+import { TooltiptableComponent } from "../tooltiptable/tooltiptable.component";
+
 
 @Component({
   selector: 'app-tree-drill-down',
@@ -37,7 +32,8 @@ import { ViewContainerRef } from '@angular/core';
     MatIconModule,
     MatTooltipModule,
     FormsModule,
-    
+    MtxTooltipModule,
+    TooltiptableComponent
   ],
   templateUrl: './tree-drill-down.component.html',
   styleUrl: './tree-drill-down.component.scss',
@@ -49,126 +45,61 @@ import { ViewContainerRef } from '@angular/core';
     ]),
   ],
 })
-export class TreeDrillDownComponent implements OnInit, OnDestroy {
-  overlayRef!: OverlayRef;
-  @Input() data!: any; // will have widgetId, apiUrl etc.
-  @ViewChild('tooltipTpl') tooltipTpl!: TemplateRef<any>;
-
-  @Output() simulate = new EventEmitter<void>();
-
+export class TreeDrillDownComponent implements OnInit {
   scoreTree: any;
- 
+  title: string = '';
   def: any;
   scores: any;
-  show = false;
-showTableTooltip: string | null = null;
-
-
+  @Input() data: any;
+  constructor(private service: ConfigService, private cdr: ChangeDetectorRef) { }
   private previousExpansionState: any[] = [];
-  private simulateSubject = new Subject<void>();
+  @Output() simulate = new EventEmitter<void>();
   private destroy$ = new Subject<void>();
+  private bubbleClickSub?: Subscription;
+  showCard = true;
 
-  constructor(
-    private overlay: Overlay,
-  private vcr: ViewContainerRef,
-    private configService: ConfigService,
-    private globalFilterService: GlobalFilterService,
-    private cdr: ChangeDetectorRef
-  ) {
-    // listen for filter changes
-    this.globalFilterService.filter$.subscribe((filters) => {
-      if (Object.keys(filters).length !== 0) {
-        this.loadAndRenderTree(filters);
+  ngOnInit() {
+    this.service.getScores().subscribe((scores) => {
+      this.scores = scores;
+    });
+    this.service.getDef().subscribe((def) => {
+      this.def = def;
+    });
+
+    this.service.drilldownTiltle$.subscribe((data: any) => {
+      if (data) {
+        this.title = data;
+        this.cdr.detectChanges();
       }
     });
-  }
 
-  
-  ngOnInit() {
-  this.loadAndRenderTree();
-   
-  this.simulateSubject
-    .pipe(debounceTime(500), takeUntil(this.destroy$))
-    .subscribe(() => {
-      this.simulate.emit();
+    this.service.drilldownData$.subscribe((newData: any) => {
+      if (newData) {
+        // Reapply expanded state
+        if (this.previousExpansionState.length) {
+          this.reapplyExpandedState(newData, this.previousExpansionState);
+        }
+        this.scoreTree = [...newData];
+        this.previousExpansionState = JSON.parse(JSON.stringify(newData)); // Save for future
+        this.cdr.detectChanges();
+      }
     });
-
-  // listen for global filters like bar chart
-  this.globalFilterService.filter$.subscribe((filters) => {
-    if (Object.keys(filters).length !== 0) {
-      this.loadAndRenderTree(filters);
+    if (this.data?.close) {
+      this.bubbleClickSub = this.service.bubbleClick$.subscribe(widgetId => {
+        this.showCard = widgetId === this.data.showOnSelectionOf;
+        this.cdr.detectChanges();
+      });
     }
-  });
-}
-
+  }
   ngOnDestroy() {
     this.destroy$.next();
     this.destroy$.complete();
+    if (this.bubbleClickSub) {
+      this.bubbleClickSub.unsubscribe();
+    }
   }
 
-  /**
-   * Loads API data using ConfigService
-   */
- private loadAndRenderTree(filters?: any): void {
-  if (!this.data?.apiUrl) return;
-
-  // 1. Load tree data
-  this.configService.getConfig(this.data.apiUrl, filters).subscribe({
-    next: (res: any) => {
-      this.renderTree(res?.[this.data.value]); 
-    },
-    error: () => {
-      console.error('Error loading tree drilldown data');
-    },
-  });
-
-  // 2. Load tooltip definitions if definitionUrl is provided
-  if (this.data?.definitionUrl) {
-    this.configService.getConfig(this.data.definitionUrl).subscribe({
-      next: (res: any) => {
-        this.def = res;
-        this.cdr.detectChanges();
-      },
-      error: () => {
-        console.error('Error loading tooltip definitions');
-      },
-    });
-  }
-}
-
-getToolTip(name: string): string {
-  return this.def?.[name] || 'No definition available';
-}
-
-  /**
-   * Handles applying new API data to the component
-   */
-//   private renderTree(treeData?: any): void {
-//   if (!treeData) return;
-//   this.scoreTree = [...treeData];
-//   console.log('Score Tree:', this.scoreTree);
-//   this.previousExpansionState = JSON.parse(JSON.stringify(treeData));
-//   this.cdr.detectChanges();
-// }
-
-private renderTree(treeData?: any): void {
-  if (!treeData) return;
-
-  // if wrapped in productId -> drillDownTree
-  if (Array.isArray(treeData) && treeData[0]?.drillDownTree) {
-    treeData = treeData[0].drillDownTree;
-  }
-
-  this.scoreTree = [...treeData];
-  this.previousExpansionState = JSON.parse(JSON.stringify(treeData));
-  this.cdr.detectChanges();
-}
-
-
-  /**
-   * Re-applies expansion state after reload
-   */
-  private reapplyExpandedState(newNodes: any[], oldNodes: any[]) {
+  reapplyExpandedState(newNodes: any[], oldNodes: any[]) {
     for (let i = 0; i < newNodes.length; i++) {
       const newNode = newNodes[i];
       const oldNode = oldNodes[i];
@@ -182,11 +113,10 @@ private renderTree(treeData?: any): void {
     this.cdr.detectChanges();
   }
 
+  getToolTip(name: string): string {
+    return this.def[name] || 'No definition available';
+  }
 
-
-  /**
-   * Score validation logic
-   */
   validateScore(eventOrValue: Event | string | number, node: any): void {
     let value: number;
 
@@ -200,14 +130,16 @@ private renderTree(treeData?: any): void {
     const hasMax = this.scores?.includes(node.name);
     const max = hasMax ? 10 : Infinity;
 
+    // Clamp value between min and max
     if (value < 0.1) value = 0.1;
     else if (value > max) value = max;
 
+    // Update the input if it came from an event
     if (eventOrValue instanceof Event) {
       const input = eventOrValue.target as HTMLInputElement;
-      input.value = value.toString();
+      input.value = value.toString(); // will keep decimal values
     }
-
+    // Assign to correct simulatedScore location
     if (node.name === 'Actual Revenue ($M)') {
       this.scoreTree[1].children[0].children[0].simulatedScore = value;
       this.scoreTree[0].children[2].children[3].simulatedScore = value;
@@ -215,16 +147,12 @@ private renderTree(treeData?: any): void {
       node.simulatedScore = value;
     }
 
+    // Deep copy to trigger change detection (if needed)
     const updatedTree = JSON.parse(JSON.stringify(this.scoreTree));
-    // this.configService.setSimulatedData(updatedTree);
-    this.simulateSubject.next();
+    this.service.setSimulatedData(updatedTree);
   }
 
-  /**
-   * Tooltip table data logic
-   */
   getTooltipTableData(name: string) {
-    // console.log('Getting tooltip table data for:', name);
     switch (name) {
       case 'Quality Costs as % of Sales Score':
         return {
@@ -242,6 +170,37 @@ private renderTree(treeData?: any): void {
             ['> 5%', 1],
           ],
         };
+      // case 'Revenue Score':
+      // return {
+      //   headers: [
+      //     'Vertical',
+      //     'Quarterly Interval',
+      //     'Annual Interval',
+      //     'Score',
+      //   ],
+      //   rows: [
+      //     ['MINING', '<4M', '<15M', 1],
+      //     ['MINING', '4M-6M', '15M-22.5M', 2],
+      //     ['MINING', '6M-8M', '22.5M-30M', 3],
+      //     ['MINING', '8M-10M', '30M-37.5M', 4],
+      //     ['MINING', '10M-12M', '37.5M-45M', 5],
+      //     ['MINING', '12M-14M', '45M-52.5M', 6],
+      //     ['MINING', '14M-16M', '52.5M-60M', 7],
+      //     ['MINING', '16M-18M', '60M-67.5M', 8],
+      //     ['MINING', '18M-20M', '67.5M-75M', 9],
+      //     ['MINING', '>20M', '>75M', 10],
+      //     ['NON-MINING', '<0.4M', '<1M', 1],
+      //     ['NON-MINING', '0.4M-1.2M', '1M-3.4M', 2],
+      //     ['NON-MINING', '1.2M-2M', '3.4M-5.8M', 3],
+      //     ['NON-MINING', '2M-2.9M', '5.8M-8.1M', 4],
+      //     ['NON-MINING', '2.9M-3.7M', '8.1M-10.5M', 5],
+      //     ['NON-MINING', '3.7M-4.5M', '10.5M-12.9M', 6],
+      //     ['NON-MINING', '4.5M-5.4M', '12.9M-15M', 7],
+      //     ['NON-MINING', '5.4M-6.2M', '15M-17.6M', 8],
+      //     ['NON-MINING', '6.2M-7M', '17.6M-20M', 9],
+      //     ['NON-MINING', '>7M', '>20M', 10],
+      //   ],
+      // };
       case 'Aftermarket revenue as % of projected entitlement Score':
         return {
           headers: ['%Range', 'Score'],
@@ -295,30 +254,8 @@ private renderTree(treeData?: any): void {
     }
   }
 
-  showTooltip(origin: HTMLElement, tpl: TemplateRef<any>) {
-  if (this.overlayRef) {
-    this.overlayRef.detach();
+  onClose() {
+    this.showCard = false;
+    this.service.setBubbleClicked('');
   }
-
-  const positionStrategy = this.overlay.position()
-    .flexibleConnectedTo(origin)
-    .withPositions([
-      { originX: 'start', originY: 'center', overlayX: 'end', overlayY: 'center', offsetX: -10 }
-    ]);
-
-  this.overlayRef = this.overlay.create({
-    positionStrategy,
-    hasBackdrop: false,
-    scrollStrategy: this.overlay.scrollStrategies.reposition(),
-    panelClass: 'custom-tooltip-panel'
-  });
-
-  this.overlayRef.attach(new TemplatePortal(tpl, this.vcr));
-}
-
-hideTooltip() {
-  if (this.overlayRef) {
-    this.overlayRef.detach();
-  }
-}
 }

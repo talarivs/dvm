@@ -5,7 +5,7 @@
   <!-- Segment -->
   <div>
     <mat-form-field>
-      <mat-label style="color: black; font-weight: 600; font-size: 1.1rem">Segment</mat-label>
+      <mat-label style="color: black;  font-size: 1.1rem">Segment</mat-label>
       <mat-select [(ngModel)]="selectedMarket" multiple>
         <mat-option (click)="toggleAllSelection('Market')" [value]="'All'">
           All
@@ -20,7 +20,7 @@
   <!-- Platform -->
   <div>
     <mat-form-field>
-      <mat-label style="color: black; font-weight: 600; font-size: 1.1rem">Platform</mat-label>
+      <mat-label style="color: black; font-size: 1.1rem">Platform</mat-label>
       <mat-select [(ngModel)]="selectedEngine" multiple>
         <mat-option>
           <ngx-mat-select-search placeholderLabel="Search" ngModel (ngModelChange)="filterEngineSelection($event)"
@@ -48,12 +48,8 @@
   </div>
 
   <!-- Reset -->
-  <div (click)="resetSelection()" class="info-icon" style="display: flex; align-items: center; cursor: pointer">
+  <!-- <div (click)="resetSelection()" class="info-icon" style="display: flex; align-items: center; cursor: pointer">
     <mat-icon>filter_alt</mat-icon><span>Reset Filter</span>
-  </div>
+  </div> -->
 
-  <!-- Legend Table (only show if present in config) -->
-  <div *ngIf="config?.legendTable" class="legend-wrapper">
-    <app-legend-table [data]="config.legendTable"></app-legend-table>
-  </div>
 </div>

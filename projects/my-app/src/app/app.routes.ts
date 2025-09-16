@@ -21,12 +21,14 @@ export const routes: Routes = [
   },
   {
     path: 'product-metrics',
-    component: ProductMetricsComponent,
+    component: DashboardComponent,
+    data: { configFile: 'product-health/product-metrics.json' },
     canActivate: [AuthGuard],
   },
   {
     path: 'simulate',
-    component: SimulateComponent,
+    component: DashboardComponent,
+    data: { configFile: 'product-health/simulate.json' },
     canActivate: [AuthGuard],
   },
   {
