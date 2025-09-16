@@ -40,8 +40,14 @@ export class ConfigService {
   drilldownTiltle$ = this.drilldownTitle.asObservable();
 
   private simulatedDataSource = new BehaviorSubject<any>(null);
-  simulatedData$ = this.drilldownDataSource.asObservable();
+  simulatedData$ = this.simulatedDataSource.asObservable();
 
+  private bubbleClickSubject = new BehaviorSubject<string | null>(null);
+  bubbleClick$ = this.bubbleClickSubject.asObservable();
+
+  setBubbleClicked(widgetId: string) {
+    this.bubbleClickSubject.next(widgetId);
+  }
   setDrilldownData(data: any) {
     this.drilldownDataSource.next(data);
   }
@@ -83,6 +89,60 @@ export class ConfigService {
     };
     return this.http.post(`${this.apiUrl}/api/v1/phm`, payload);
   }
+
+  getSimulatedDrilldown(productId: string, data: any) {
+    const payload = {
+      functionName: 'SimulationDrillDownService',
+      version: '1.0',
+      requestData: {
+        filter: {
+          attributeNames: ['product_id', 'product_details'],
+          filterName: '',
+          orderBy: {},
+          where: [
+            {
+              attributeValue: [productId],
+              scope: '',
+              attributeName: 'product_id',
+              operator: 'IN',
+            },
+          ],
+          join: {},
+          entity: 'product_header',
+        },
+        productId: productId,
+        inputNodes: data,
+      },
+    };
+    return this.http.post(`${this.apiUrl}/api/v1/phm`, payload);
+  }
+  getSimulatedData(productId: string, data: any) {
+    const payload = {
+      functionName: 'SimulationService',
+      version: '1.0',
+      requestData: {
+        filter: {
+          attributeNames: ['product_id', 'product_details'],
+          filterName: '',
+          orderBy: {},
+          where: [
+            {
+              attributeValue: [productId],
+              scope: '',
+              attributeName: 'product_id',
+              operator: 'IN',
+            },
+          ],
+          join: {},
+          entity: 'product_header',
+        },
+        productId: productId,
+        inputNodes: data,
+      },
+    };
+    return this.http.post(`${this.apiUrl}/api/v1/phm`, payload);
+  }
+
   downloadScores() {
     return this.http.get(`${this.apiUrl}/api/v1/phm/export-scores`, {
       responseType: 'blob',

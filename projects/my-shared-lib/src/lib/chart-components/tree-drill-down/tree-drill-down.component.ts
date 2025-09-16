@@ -10,17 +10,14 @@ import {
   Component,
   EventEmitter,
   Input,
-  OnDestroy,
   OnInit,
   Output,
 } from '@angular/core';
-import { TemplateRef, ViewChild } from '@angular/core';
-
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatIconModule } from '@angular/material/icon';
 import { MatExpansionModule } from '@angular/material/expansion';
 import { FormsModule } from '@angular/forms';
-import { debounceTime, Subject, takeUntil } from 'rxjs';
+import { debounceTime, Subject, Subscription, takeUntil } from 'rxjs';
 import { CommonModule } from '@angular/common';
 import { ConfigService } from '../../shared-services/config.service';
 import { MtxTooltipModule } from '@ng-matero/extensions/tooltip';
@@ -37,7 +34,7 @@ import { TooltiptableComponent } from "../tooltiptable/tooltiptable.component";
     FormsModule,
     MtxTooltipModule,
     TooltiptableComponent
-],
+  ],
   templateUrl: './tree-drill-down.component.html',
   styleUrl: './tree-drill-down.component.scss',
   animations: [
@@ -48,28 +45,23 @@ import { TooltiptableComponent } from "../tooltiptable/tooltiptable.component";
     ]),
   ],
 })
-export class TreeDrillDownComponent implements OnInit
-{
- scoreTree: any;
+export class TreeDrillDownComponent implements OnInit {
+  scoreTree: any;
   title: string = '';
   def: any;
   scores: any;
-  @Input() editable = false;
-  constructor(private service: ConfigService, private cdr: ChangeDetectorRef) {}
+  @Input() data: any;
+  constructor(private service: ConfigService, private cdr: ChangeDetectorRef) { }
   private previousExpansionState: any[] = [];
   @Output() simulate = new EventEmitter<void>();
-  private simulateSubject = new Subject<void>();
   private destroy$ = new Subject<void>();
+  private bubbleClickSub?: Subscription;
+  showCard = true;
 
   ngOnInit() {
     this.service.getScores().subscribe((scores) => {
       this.scores = scores;
     });
-    this.simulateSubject
-      .pipe(debounceTime(500), takeUntil(this.destroy$))
-      .subscribe(() => {
-        this.simulate.emit();
-      });
     this.service.getDef().subscribe((def) => {
       this.def = def;
     });
@@ -92,10 +84,19 @@ export class TreeDrillDownComponent implements OnInit
         this.cdr.detectChanges();
       }
     });
+    if (this.data?.close) {
+      this.bubbleClickSub = this.service.bubbleClick$.subscribe(widgetId => {
+        this.showCard = widgetId === this.data.showOnSelectionOf;
+        this.cdr.detectChanges();
+      });
+    }
   }
   ngOnDestroy() {
     this.destroy$.next();
     this.destroy$.complete();
+    if (this.bubbleClickSub) {
+      this.bubbleClickSub.unsubscribe();
+    }
   }
 
   reapplyExpandedState(newNodes: any[], oldNodes: any[]) {
@@ -138,7 +139,6 @@ export class TreeDrillDownComponent implements OnInit
       const input = eventOrValue.target as HTMLInputElement;
       input.value = value.toString(); // will keep decimal values
     }
-    console.log(node.name)
     // Assign to correct simulatedScore location
     if (node.name === 'Actual Revenue ($M)') {
       this.scoreTree[1].children[0].children[0].simulatedScore = value;
@@ -150,7 +150,6 @@ export class TreeDrillDownComponent implements OnInit
     // Deep copy to trigger change detection (if needed)
     const updatedTree = JSON.parse(JSON.stringify(this.scoreTree));
     this.service.setSimulatedData(updatedTree);
-    this.simulateSubject.next();
   }
 
   getTooltipTableData(name: string) {
@@ -172,36 +171,36 @@ export class TreeDrillDownComponent implements OnInit
           ],
         };
       // case 'Revenue Score':
-        // return {
-        //   headers: [
-        //     'Vertical',
-        //     'Quarterly Interval',
-        //     'Annual Interval',
-        //     'Score',
-        //   ],
-        //   rows: [
-        //     ['MINING', '<4M', '<15M', 1],
-        //     ['MINING', '4M-6M', '15M-22.5M', 2],
-        //     ['MINING', '6M-8M', '22.5M-30M', 3],
-        //     ['MINING', '8M-10M', '30M-37.5M', 4],
-        //     ['MINING', '10M-12M', '37.5M-45M', 5],
-        //     ['MINING', '12M-14M', '45M-52.5M', 6],
-        //     ['MINING', '14M-16M', '52.5M-60M', 7],
-        //     ['MINING', '16M-18M', '60M-67.5M', 8],
-        //     ['MINING', '18M-20M', '67.5M-75M', 9],
-        //     ['MINING', '>20M', '>75M', 10],
-        //     ['NON-MINING', '<0.4M', '<1M', 1],
-        //     ['NON-MINING', '0.4M-1.2M', '1M-3.4M', 2],
-        //     ['NON-MINING', '1.2M-2M', '3.4M-5.8M', 3],
-        //     ['NON-MINING', '2M-2.9M', '5.8M-8.1M', 4],
-        //     ['NON-MINING', '2.9M-3.7M', '8.1M-10.5M', 5],
-        //     ['NON-MINING', '3.7M-4.5M', '10.5M-12.9M', 6],
-        //     ['NON-MINING', '4.5M-5.4M', '12.9M-15M', 7],
-        //     ['NON-MINING', '5.4M-6.2M', '15M-17.6M', 8],
-        //     ['NON-MINING', '6.2M-7M', '17.6M-20M', 9],
-        //     ['NON-MINING', '>7M', '>20M', 10],
-        //   ],
-        // };
+      // return {
+      //   headers: [
+      //     'Vertical',
+      //     'Quarterly Interval',
+      //     'Annual Interval',
+      //     'Score',
+      //   ],
+      //   rows: [
+      //     ['MINING', '<4M', '<15M', 1],
+      //     ['MINING', '4M-6M', '15M-22.5M', 2],
+      //     ['MINING', '6M-8M', '22.5M-30M', 3],
+      //     ['MINING', '8M-10M', '30M-37.5M', 4],
+      //     ['MINING', '10M-12M', '37.5M-45M', 5],
+      //     ['MINING', '12M-14M', '45M-52.5M', 6],
+      //     ['MINING', '14M-16M', '52.5M-60M', 7],
+      //     ['MINING', '16M-18M', '60M-67.5M', 8],
+      //     ['MINING', '18M-20M', '67.5M-75M', 9],
+      //     ['MINING', '>20M', '>75M', 10],
+      //     ['NON-MINING', '<0.4M', '<1M', 1],
+      //     ['NON-MINING', '0.4M-1.2M', '1M-3.4M', 2],
+      //     ['NON-MINING', '1.2M-2M', '3.4M-5.8M', 3],
+      //     ['NON-MINING', '2M-2.9M', '5.8M-8.1M', 4],
+      //     ['NON-MINING', '2.9M-3.7M', '8.1M-10.5M', 5],
+      //     ['NON-MINING', '3.7M-4.5M', '10.5M-12.9M', 6],
+      //     ['NON-MINING', '4.5M-5.4M', '12.9M-15M', 7],
+      //     ['NON-MINING', '5.4M-6.2M', '15M-17.6M', 8],
+      //     ['NON-MINING', '6.2M-7M', '17.6M-20M', 9],
+      //     ['NON-MINING', '>7M', '>20M', 10],
+      //   ],
+      // };
       case 'Aftermarket revenue as % of projected entitlement Score':
         return {
           headers: ['%Range', 'Score'],
@@ -253,5 +252,10 @@ export class TreeDrillDownComponent implements OnInit
       default:
         return null;
     }
+  }
+
+  onClose() {
+    this.showCard = false;
+    this.service.setBubbleClicked('');
   }
 }

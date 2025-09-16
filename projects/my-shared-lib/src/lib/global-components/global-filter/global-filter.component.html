@@ -5,7 +5,7 @@
   <!-- Segment -->
   <div>
     <mat-form-field>
-      <mat-label style="color: black; font-weight: 600; font-size: 1.1rem">Segment</mat-label>
+      <mat-label style="color: black;  font-size: 1.1rem">Segment</mat-label>
       <mat-select [(ngModel)]="selectedMarket" multiple>
         <mat-option (click)="toggleAllSelection('Market')" [value]="'All'">
           All
@@ -20,7 +20,7 @@
   <!-- Platform -->
   <div>
     <mat-form-field>
-      <mat-label style="color: black; font-weight: 600; font-size: 1.1rem">Platform</mat-label>
+      <mat-label style="color: black; font-size: 1.1rem">Platform</mat-label>
       <mat-select [(ngModel)]="selectedEngine" multiple>
         <mat-option>
           <ngx-mat-select-search placeholderLabel="Search" ngModel (ngModelChange)="filterEngineSelection($event)"

@@ -20,7 +20,6 @@ export class ButtonComponent {
   quadrant = 5;
 
   constructor(private globalFilterService: GlobalFilterService,private dialog: MatDialog,) {
-    console.log(this.data)
   }
 
   onClick(value: string) {

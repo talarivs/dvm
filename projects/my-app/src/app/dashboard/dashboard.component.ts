@@ -38,6 +38,8 @@ export class DashboardComponent implements OnInit {
   globalDropdownConfig: any;
   selectedYear: number = 2024;
   configFileName!: string;
+  clickedWidgetId: string | null = null;
+
   constructor(
     public configService: ConfigService,
     private route: ActivatedRoute,
@@ -46,6 +48,9 @@ export class DashboardComponent implements OnInit {
   ) { }
 
   ngOnInit() {
+    this.configService.bubbleClick$.subscribe(widgetId => {
+    this.clickedWidgetId = widgetId;
+  });
     const data = this.route.snapshot.data;
     if (data['configFile']) {
       this.configFileName = data['configFile'];
@@ -64,7 +69,6 @@ export class DashboardComponent implements OnInit {
       .getDashboardConfig(this.configFileName)
       .subscribe((response) => {
         this.configurations = response
-        console.log(response)
       }
       );
     this.subscriptions.add(configSub);

@@ -71,18 +71,32 @@ export class CustomFilterComponent {
     }
   }
 
-  // Update setDefaultSelection to optionally skip emit
   public setDefaultSelection(filter: any, emit = true): void {
+    // Set default value
     if (filter.isMultiSelect) {
       this.selectedValues[filter.key] = ['All'];
     } else {
       const first = filter.optionsList?.[0];
       this.selectedValues[filter.key] = first;
     }
+
+    // Trigger dependent filters after parent value is set
+    this.filters.content.forEach((f: any) => {
+      if (f.dependsOn === filter.key) {
+        const parentValueObj = {
+          [filter.key]: Array.isArray(this.selectedValues[filter.key])
+            ? this.selectedValues[filter.key]
+            : [this.selectedValues[filter.key]]
+        };
+        this.loadDependentFilter(f, parentValueObj);
+      }
+    });
+
     if (emit) {
       this.emitSelections();
     }
   }
+
 
 
 
@@ -117,6 +131,51 @@ export class CustomFilterComponent {
 
     this.emitSelections();
   }
+onFilterChange(changedFilter: any) {
+  // Prepare parent value as object with array
+  const parentValueObj = {
+    [changedFilter.key]: Array.isArray(this.selectedValues[changedFilter.key])
+      ? this.selectedValues[changedFilter.key]
+      : [this.selectedValues[changedFilter.key]]
+  };
+
+  // If other filters depend on this filter, reload them
+  this.filters.content.forEach((f: any) => {
+    if (f.dependsOn === changedFilter.key) {
+      this.loadDependentFilter(f, parentValueObj);
+    }
+  });
+
+  this.emitSelections();
+}
+
+  loadDependentFilter(filter: any, parentValue: any) {
+    const data = {
+      functionName: filter.functionName,
+      attributeNames: [filter.key],
+    };
+
+    this.configService
+      .getApi(filter.apiUrl, parentValue, data, filter.method || 'post')
+      .pipe(
+        map((res: any) => {
+          filter.optionsList = filter.respKey
+            ? res.responseData[0][filter.respKey]
+            : res;
+          return filter;
+        }),
+        catchError((err) => {
+          console.error(`Error fetching ${filter.key} options:`, err);
+          filter.optionsList = [];
+          return of(filter);
+        })
+      )
+      .subscribe(() => {
+        // Set default for the dependent filter after loading
+        this.setDefaultSelection(filter);
+      });
+  }
+
 
 
   emitSelections(emit: boolean = true) {

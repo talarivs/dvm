@@ -5,6 +5,7 @@
     <mat-select
       [multiple]="filter.isMultiSelect"
       [(ngModel)]="selectedValues[filter.key]"
+       (selectionChange)="onFilterChange(filter)"
     >
       <mat-option
         *ngIf="filter.isMultiSelect"

@@ -6,7 +6,6 @@ import { MatSelectModule } from '@angular/material/select';
 import { NgxMatSelectSearchModule } from 'ngx-mat-select-search';
 import { FormsModule } from '@angular/forms';
 import { GlobalService } from '../../shared-services/global.service';
-import { LegendTableComponent } from '../legend-table/legend-table.component';
 import { SortUtilService } from '../../utils/sort-util.service';
 @Component({
   selector: 'app-global-filter',
@@ -17,7 +16,6 @@ import { SortUtilService } from '../../utils/sort-util.service';
     MatIconModule,
     NgxMatSelectSearchModule,
     FormsModule,
-    LegendTableComponent
   ],
   templateUrl: './global-filter.component.html',
   styleUrl: './global-filter.component.scss',

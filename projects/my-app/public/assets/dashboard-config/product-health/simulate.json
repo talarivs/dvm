@@ -1,59 +1,48 @@
 {
-    "dashboard-name": "Product Metrics",
-    "filters": {
-        "layout": "rows"
-    },
-    "pageContent": [
-         {
+  "dashboard-name": "Product Metrics",
+  "customFilters": {
+    "content": [
+      {
+        "name": "Segment",
+        "key": "cleaned_vertical",
+        "type": "dropdown",
+        "isMultiSelect": false,
+        "apiUrl": "/api/v1/phm",
+        "functionName": "DropdownMarketSegmentRead",
+        "respKey": "segments"
+      },
+      {
+        "name": "Platform",
+        "key": "final_em",
+        "type": "dropdown",
+        "isMultiSelect": false,
+        "apiUrl": "/api/v1/phm",
+        "functionName": "DropdownEngineModelRead",
+        "respKey": "engineModels",
+        "dependsOn": "cleaned_vertical"
+      }
+    ]
+  },
+  "pageContent": [
+    {
       "id": "row1",
       "columns": [
         {
           "widgetId": "widget11",
           "type": "quad-bubble-chart",
-          "title": "Quadrant Bubble Chart",
+          "title": "Product Fit Vs Financial Significance",
           "class": "col-12 col-md-6 col-sm-12 col-lg-8",
-          "apiUrl": "assets/quad-axis-chart-data/quad-bubble-chart-config.json",
-          "series": "data",
-          "clusterCount": 4,
-          "symbolSize": 15,
-          "xAxis": {
-            "min": -5,
-            "max": 5
-          },
-          "yAxis": {
-            "min": -5,
-            "max": 5
-          },
-          "quadrantBackgrounds": [
-            {
-              "xAxis": 0,
-              "yAxis": 0,
-              "x2": 5,
-              "y2": 5,
-              "color": "#B3E5FC"
-            },
-            {
-              "xAxis": -5,
-              "yAxis": 0,
-              "x2": 0,
-              "y2": 5,
-              "color": "#C8E6C9"
-            },
-            {
-              "xAxis": -5,
-              "yAxis": -5,
-              "x2": 0,
-              "y2": 0,
-              "color": "#FFCDD2"
-            },
-            {
-              "xAxis": 0,
-              "yAxis": -5,
-              "x2": 5,
-              "y2": 0,
-              "color": "#FFF9C4"
-            }
-          ]
+          "apiUrl": "/api/v1/phm",
+          "functionName": "ProductMetrics",
+          "configUrl": "assets/charts-config/quad-bubble-chart.json",
+          "attributeNames": [
+            "product_id",
+            "segment_code",
+            "market_segment",
+            "product_details"
+          ],
+          "status": false,
+          "setDrillDown": true
         },
         {
           "widgetId": "widget12",
@@ -63,10 +52,9 @@
           "class": "col-12 col-md-6 col-sm-12 col-lg-4",
           "apiUrl": "assets/charts-config/tree.json",
           "definitionUrl": "assets/definitions.json",
-          "editable": true   
+          "editable": true
         }
-        
       ]
     }
-    ]
+  ]
 }

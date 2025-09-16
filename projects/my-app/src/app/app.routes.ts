@@ -27,7 +27,8 @@ export const routes: Routes = [
   },
   {
     path: 'simulate',
-    component: SimulateComponent,
+    component: DashboardComponent,
+    data: { configFile: 'product-health/simulate.json' },
     canActivate: [AuthGuard],
   },
   {

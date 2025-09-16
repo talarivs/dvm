@@ -14,7 +14,7 @@ import * as echarts from 'echarts';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { ConfigService } from '../../shared-services/config.service';
-import { auditTime, filter, Subject, takeUntil } from 'rxjs';
+import { auditTime, BehaviorSubject, debounceTime, distinctUntilChanged, filter, Subject, take, takeUntil } from 'rxjs';
 import { GlobalService } from '../../shared-services/global.service';
 
 @Component({
@@ -49,14 +49,16 @@ export class QuadBubbleChartComponent implements OnInit {
   @Input() selectedEngine: any;
   @Input() editable: boolean = false;
   @Input() data!: any;
-
+  @Output() widgetClick = new EventEmitter<string>();
   selectedBubbleIndex: number | null = null;
   selectedDataIndex: number | null = null;
   productId: any;
   private destroy$ = new Subject<void>();
   filters: any;
 
-  constructor(private service: ConfigService, private cdr: ChangeDetectorRef, private filterState: GlobalService,
+  constructor(private service: ConfigService,
+    private cdr: ChangeDetectorRef,
+    private filterState: GlobalService,
   ) { }
 
   ngOnInit(): void {
@@ -80,20 +82,53 @@ export class QuadBubbleChartComponent implements OnInit {
         this.filters = { ...filters.filter };
         this.getChartData(filters.filter);
       });
+    this.service.simulatedData$
+      .pipe(
+        filter(data => data !== null),
+        debounceTime(300) // wait 300ms after the last emission
+      )
+      .subscribe((data: any) => {
+        const scoreTree = this.applySimulatedScores(data);
+        this.cdr.detectChanges();
+        this.setSimulatedData(scoreTree, data);
+      });
+  }
+
+  applySimulatedScores(tree: any[]): any[] {
+    return tree.map(node => {
+      const newNode: any = {
+        ...node,
+        score: node.simulatedScore !== undefined ? +node.simulatedScore : node.score
+      };
+      delete newNode.simulatedScore;
+
+      if (node.children?.length) {
+        newNode.children = this.applySimulatedScores(node.children);
+      }
+
+      return newNode;
+    });
   }
 
   getChartData(filters?: any) {
     this.service.getApi(this.data.apiUrl, filters, this.data).subscribe((data: any) => {
       this.rawData = data.responseData[0];
-      this.applyStatusFilter()
+      if (this.data.setDrillDown) {
+        this.productId = this.extractNames(this.rawData);
+        this.setDrilldown(this.productId);
+      }
+      if (this.data.status) {
+        this.applyStatusFilter()
+      }
+      else {
+        this.generateChart(this.rawData);
+        this.filteredData = { ...this.rawData };
+      }
     });
   }
 
   applyStatusFilter() {
-    console.log(this.filters)
-    console.log(this.filters.status)
     const isStatusAll = this.filters.status?.includes?.('All');
-
     // Case: All selected in status
     if (isStatusAll) {
       this.generateChart(this.rawData);
@@ -109,8 +144,6 @@ export class QuadBubbleChartComponent implements OnInit {
         .flatMap((item: any) => this.tableData[item] || [])
         .map((entry: any) => entry.name);
     }
-
-
 
     this.filteredData = { ...this.rawData };
 
@@ -188,26 +221,27 @@ export class QuadBubbleChartComponent implements OnInit {
     return this.tableData;
   }
 
-  // setSimulatedData(scoreTree: any, simultedData: any) {
-  //   if (this.productId) {
-  //     this.service
-  //       .getSimulatedData(this.productId, scoreTree)
-  //       .subscribe((data: any) => {
-  //         const rawData = this.extractNonEmptyQuarter(data.responseData[0]);
-  //         this.generateChart(rawData);
-  //         this.service
-  //           .getSimulatedDrilldown(this.productId, scoreTree)
-  //           .subscribe((resp: any) => {
-  //             const combinedDrillDownData = this.replaceSimulatedScores(
-  //               simultedData,
-  //               resp.responseData[0].simulation
-  //             );
-  //             this.service.setDrilldownData(combinedDrillDownData);
-  //           });
-  //         this.cdr.detectChanges();
-  //       });
-  //   }
-  // }
+  setSimulatedData(scoreTree: any, simultedData: any) {
+    if (this.productId) {
+      this.service
+        .getSimulatedData(this.productId, scoreTree)
+        .subscribe((data: any) => {
+          console.log(data.responseData[0])
+          const rawData = this.extractNonEmptyQuarter(data.responseData[0]);
+          this.generateChart(rawData);
+          this.service
+            .getSimulatedDrilldown(this.productId, scoreTree)
+            .subscribe((resp: any) => {
+              const combinedDrillDownData = this.replaceSimulatedScores(
+                simultedData,
+                resp.responseData[0].simulation
+              );
+              this.service.setDrilldownData(combinedDrillDownData);
+            });
+          this.cdr.detectChanges();
+        });
+    }
+  }
 
   replaceSimulatedScores(base: any[], scores: any[]): any[] {
     const merge = (baseNodes: any[], scoreNodes: any[]) => {
@@ -509,11 +543,29 @@ export class QuadBubbleChartComponent implements OnInit {
         return this.config.bubbleBorder.expected;
     }
   }
+  extractNames(data: any) {
+    let result: string = '';
+
+    // Make data always an array
+    const dataArray = Array.isArray(data) ? data : [data];
+
+    dataArray.forEach((item: any) => {
+      ['q1', 'q2', 'q3', 'q4'].forEach(q => {
+        if (Array.isArray(item[q])) {
+          item[q].forEach(obj => {
+            if (obj.name) {
+              result = obj.name;
+            }
+          });
+        }
+      });
+    });
+
+    return result;
+  }
 
   generateChart(data: any) {
     this.chartOption = {
-      title: this.config.title,
-
       tooltip: {
         trigger: 'item',
         backgroundColor: 'transparent',
@@ -535,9 +587,9 @@ export class QuadBubbleChartComponent implements OnInit {
 
       grid: {
         left: '5%',
-        right: '2%',
-        top: '6%',
-        bottom: '6%',
+        right: '0%',
+        top: '2%',
+        bottom: '5%',
         containLabel: true,
       },
 
@@ -691,7 +743,6 @@ export class QuadBubbleChartComponent implements OnInit {
       minSize
     );
   }
-
   onChartInit(chart: any) {
     chart.on('click', (params: any) => {
       if (params.seriesType === 'scatter') {
@@ -709,6 +760,7 @@ export class QuadBubbleChartComponent implements OnInit {
         this.selectedBubbleIndex = seriesIndex;
         this.selectedDataIndex = dataIndex;
         this.setDrilldown(params.data.name);
+        this.service.setBubbleClicked(this.data.widgetId);
       }
     });
   }
@@ -718,7 +770,6 @@ export class QuadBubbleChartComponent implements OnInit {
     this.service.getDrilldown(event).subscribe((resp: any) => {
       const data = resp.responseData[0].drillDownTree;
       this.service.setDrilldownData(data);
-      this.service.setSimulatedData(data);
       this.cdr.detectChanges();
       this.bubbleClicked.emit();
     });

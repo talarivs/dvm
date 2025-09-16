@@ -1,52 +1,62 @@
 <h2 class="dashboard-title" *ngIf="configurations?.['dashboard-name']">
-    {{ configurations['dashboard-name'] }}
+  {{ configurations["dashboard-name"] }}
 </h2>
+
 @if(!!configurations?.filters || !!configurations?.customFilters || !!configurations?.buttons ) {
   <div class="filters-container">
     @if(!!configurations?.filters) {
       <app-global-filter [config]="configurations?.filters"></app-global-filter>
-    }
+    } 
     @if(!!configurations?.customFilters) {
       <app-custom-filter [filters]="configurations?.customFilters"></app-custom-filter>
-    }
+    } 
     @if(!!configurations?.buttons) {
       <app-button [data]="configurations?.buttons"></app-button>
     }
-      <div *ngIf="configurations?.legendTable" class="legend-wrapper">
-    <app-legend-table [data]="configurations.legendTable"></app-legend-table>
-  </div>
+    <div *ngIf="configurations?.legendTable" class="legend-wrapper">
+      <app-legend-table [data]="configurations.legendTable"></app-legend-table>
+    </div>
   </div>
 }
 
 <div>
   @for (item of configurations?.pageContent; track $index) {
     <div class="row">
-      <!-- <h4 class="title">{{ item?.title }}</h4> -->
-
       @for (column of item?.columns; track $index) {
-        <div class="col {{ column?.class }}">
-          <!-- If column is a widget -->
+        <div
+          class="col {{
+            clickedWidgetId === column?.widgetId
+              ? column?.onClick
+              : column?.class
+          }}"
+        >
           @if (column?.type) {
             <app-widget-renderer [charts]="column"></app-widget-renderer>
-          }
-
-          <!-- Nested rows inside column -->
+          } 
           @if (column?.rows?.length > 0) {
             @for (nestedItem of column.rows; track $index) {
-              
-              <!-- If nestedItem is a widget (has type) -->
               @if(nestedItem?.type) {
-                <div class="col {{ nestedItem?.class }}">
+                <div
+                  class="col {{
+                    clickedWidgetId === nestedItem?.widgetId
+                      ? nestedItem?.onClick
+                      : nestedItem?.class
+                  }}"
+                >
                   <app-widget-renderer [charts]="nestedItem"></app-widget-renderer>
                 </div>
-              }
-
-              <!-- If nestedItem is a row (has columns) -->
+              } 
               @if(nestedItem?.columns?.length > 0) {
                 <div class="row">
                   <h4 class="title">{{ nestedItem?.title }}</h4>
                   @for (nestedCol of nestedItem.columns; track $index) {
-                    <div class="col {{ nestedCol?.class }}">
+                    <div
+                      class="col {{
+                        clickedWidgetId === nestedCol?.widgetId
+                          ? nestedCol?.onClick
+                          : nestedCol?.class
+                      }}"
+                    >
                       <app-widget-renderer [charts]="nestedCol"></app-widget-renderer>
                     </div>
                   }
