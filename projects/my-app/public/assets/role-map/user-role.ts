@@ -5,28 +5,44 @@ export const RoleMenu: any = {
     '/survey',
     '/simulate',
     '/',
-
     '/aop-planning',
     '/ideas-hopper',
     '/sim-planning',
-
+    '/landing-page',
+    '/project-list',
+    '/aop-mgmnt',
+    '/spend-analysis',
+    '/spend-analysis-view',    
+    '/simulate2',
+  ],
+  g_CPHM_phi_surveyonly_user: ['/survey','/','/landing-page'],
+  g_CPHM_phi_phionly_user: [
+    '/product-metrics',
+    '/simulate',
+    '/',
+    '/landing-page',
+    '/aop-planning',
+    '/ideas-hopper',
+    '/sim-planning',
     '/project-list',
     '/aop-mgmnt',
     '/spend-analysis',
     '/spend-analysis-view',
-    
     '/simulate2',
-  ],
-  g_CPHM_phi_surveyonly_user: ['/survey'],
-  g_CPHM_phi_phionly_user: [
-    '/product-metrics',
-    '/simulate',
-    '/'
   ],
   g_CPHM_phi_general_user: [
     '/product-metrics',
     '/survey',
     '/simulate',
-    '/'
+    '/',
+    '/landing-page',
+    '/aop-planning',
+    '/ideas-hopper',
+    '/sim-planning',
+    '/project-list',
+    '/aop-mgmnt',
+    '/spend-analysis',
+    '/spend-analysis-view',
+    '/simulate2',
   ]
 };

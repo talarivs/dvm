@@ -16,6 +16,21 @@ export const users: User[] = [
     "WWID": ""
   },
   {
+    "Role": "g_CPHM_phi_admin",
+    "Email": "tobenna.maduka@cummins.com",
+    "WWID": ""
+  },
+  {
+    "Role": "g_CPHM_phi_admin",
+    "Email": "eugenia.stutz@cummins.com",
+    "WWID": ""
+  },
+  {
+    "Role": "g_CPHM_phi_general_user",
+    "Email": "anil.kataria@cummins.com",
+    "WWID": ""
+  },
+  {
     "Role": "g_CPHM_phi_general_user",
     "Email": "brian.t.olson@cummins.com",
     "WWID": ""
@@ -26,12 +41,17 @@ export const users: User[] = [
     "WWID": ""
   },
   {
+    "Role": "g_CPHM_phi_general_user",
+    "Email": "vivek.maurya@cummins.com",
+    "WWID": ""
+  },
+  {
     "Role": "g_CPHM_phi_admin",
     "Email": "monika.dhongade@simadvisorytech.com",
     "WWID": ""
   },
   {
-    "Role": "g_CPHM_phi_admin",
+    "Role": "g_CPHM_phi_general_user",
     "Email": "vandana.fullara@simadvisorytech.com",
     "WWID": ""
   },
@@ -41,7 +61,7 @@ export const users: User[] = [
     "WWID": ""
   },
   {
-    "Role": "g_CPHM_phi_admin",
+    "Role": "g_CPHM_phi_general_user",
     "Email": "harshwardhan.ratnaparkhi@cummins.com",
     "WWID": ""
   },
