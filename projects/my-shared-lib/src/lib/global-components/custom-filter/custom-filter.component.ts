@@ -6,7 +6,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatSelectModule } from '@angular/material/select';
 import { ConfigService } from '../../shared-services/config.service';
 import { GlobalService } from '../../shared-services/global.service';
-import { map, catchError, of, forkJoin } from 'rxjs';
+import { map, catchError, of, forkJoin, Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-custom-filter',
@@ -19,11 +19,17 @@ export class CustomFilterComponent {
   @Output() filtersChanged = new EventEmitter<any>();
 
   selectedValues: any = {};
+  private resetSub!: Subscription;
 
   constructor(private configService: ConfigService, private filterState: GlobalService,
   ) { }
   ngOnInit(): void {
     if (!this.filters?.content) return;
+
+    this.resetSub = this.filterState.reset$.subscribe(() => {
+      console.log('subscribe');
+      this.resetSelection();
+    });
 
     const apiObservables: any[] = [];
     const staticFilters: any[] = [];
@@ -70,7 +76,9 @@ export class CustomFilterComponent {
       this.emitSelections();
     }
   }
-
+  ngOnDestroy() {
+    this.resetSub.unsubscribe();
+  }
   public setDefaultSelection(filter: any, emit = true): void {
     // Set default value
     if (filter.isMultiSelect) {
@@ -97,6 +105,25 @@ export class CustomFilterComponent {
     }
   }
 
+public resetSelection(): void {
+  if (!this.filters?.content) return;
+
+  this.filters.content.forEach((filter: any) => {
+    if (filter.isMultiSelect) {
+      // If currently "All", keep "All", otherwise reset to first value
+      const current = this.selectedValues[filter.key];
+      if (!current || (Array.isArray(current) && current.length === 1 && current[0] === 'All')) {
+        this.selectedValues[filter.key] = ['All'];
+      } else {
+        this.setDefaultSelection(filter, false); // reset to first option
+      }
+    } else {
+      this.setDefaultSelection(filter, false); // single-select reset
+    }
+  });
+
+  this.emitSelections(); // emit all selections once
+}
 
 
 

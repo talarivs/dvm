@@ -7,6 +7,7 @@ import { NgxMatSelectSearchModule } from 'ngx-mat-select-search';
 import { FormsModule } from '@angular/forms';
 import { GlobalService } from '../../shared-services/global.service';
 import { SortUtilService } from '../../utils/sort-util.service';
+import { Subscription } from 'rxjs';
 @Component({
   selector: 'app-global-filter',
   imports: [
@@ -29,11 +30,16 @@ export class GlobalFilterComponent {
   year: any = [];
   filteredEngines = [];
   @Input() config!: any;
+  private resetSub!: Subscription;
   constructor(
     private service: GlobalService,
     private sortUtil: SortUtilService
   ) {}
   ngOnInit() {
+    this.resetSub = this.service.reset$.subscribe(() => {
+      console.log('subscribe');
+      this.resetSelection();
+    });
     const savedFilters = this.service.getCurrentFilters();
     if (savedFilters) {
       this.selectedMarket = savedFilters.filter.cleaned_vertical?.length
@@ -74,6 +80,10 @@ export class GlobalFilterComponent {
         this.selectedEngine = ['All'];
       }
     });
+  }
+
+  ngOnDestroy() {
+    this.resetSub.unsubscribe();
   }
 
   toggleAllSelection(type: string) {
@@ -131,7 +141,7 @@ export class GlobalFilterComponent {
     this.selectedMarket = ['All'];
     this.selectedYear = ['All'];
     this.getEngine();
-    this.service.resetFilterSelection(false,true);
+    this.service.resetFilterSelection(false, true);
   }
 
   emitFilters() {
