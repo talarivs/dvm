@@ -131,23 +131,23 @@ export class CustomFilterComponent {
 
     this.emitSelections();
   }
-onFilterChange(changedFilter: any) {
-  // Prepare parent value as object with array
-  const parentValueObj = {
-    [changedFilter.key]: Array.isArray(this.selectedValues[changedFilter.key])
-      ? this.selectedValues[changedFilter.key]
-      : [this.selectedValues[changedFilter.key]]
-  };
+  onFilterChange(changedFilter: any) {
+    // Prepare parent value as object with array
+    const parentValueObj = {
+      [changedFilter.key]: Array.isArray(this.selectedValues[changedFilter.key])
+        ? this.selectedValues[changedFilter.key]
+        : [this.selectedValues[changedFilter.key]]
+    };
 
-  // If other filters depend on this filter, reload them
-  this.filters.content.forEach((f: any) => {
-    if (f.dependsOn === changedFilter.key) {
-      this.loadDependentFilter(f, parentValueObj);
-    }
-  });
+    // If other filters depend on this filter, reload them
+    this.filters.content.forEach((f: any) => {
+      if (f.dependsOn === changedFilter.key) {
+        this.loadDependentFilter(f, parentValueObj);
+      }
+    });
 
-  this.emitSelections();
-}
+    this.emitSelections();
+  }
 
   loadDependentFilter(filter: any, parentValue: any) {
     const data = {
@@ -176,36 +176,59 @@ onFilterChange(changedFilter: any) {
       });
   }
 
+emitSelections(emit: boolean = true) {
+  const formattedSelections: any = {};
 
+  Object.keys(this.selectedValues).forEach((key) => {
+    const value = this.selectedValues[key];
 
-  emitSelections(emit: boolean = true) {
-    const formattedSelections: any = {};
+    //  If it's already ["All"], pass it as-is
+    if (Array.isArray(value) && value.length === 1 && value[0] === "All") {
+      formattedSelections[key] = value;
+      return;
+    }
 
-    Object.keys(this.selectedValues).forEach((key) => {
-      const value = this.selectedValues[key];
-      const filter = this.filters.content.find((f: any) => f.key === key);
+    if (Array.isArray(value)) {
+      // MULTI-SELECT: array of objects
+      const collected: any[] = [];
 
-      if (filter?.isMultiSelect) {
-        // For multi-select: extract only the `status` property
-        formattedSelections[key] = (value || []).map((v: any) =>
-          typeof v === 'object' && v !== null && 'status' in v
-            ? v.status
-            : v
-        );
-      } else {
-        // For single-select: keep the full object wrapped in an array
-        if (value && typeof value === 'object' && !Array.isArray(value)) {
-          formattedSelections[key] = [value];
-        } else if (value !== null && value !== undefined) {
-          formattedSelections[key] = [value];
-        } else {
-          formattedSelections[key] = [];
+      value.forEach(item => {
+        if (item && typeof item === 'object') {
+          Object.keys(item).forEach(k => {
+            if (k !== 'viewValue') collected.push(item[k]);
+          });
         }
-      }
-    });
+      });
 
-    this.filterState.updateFilterSelection(formattedSelections, '');
-  }
+      formattedSelections[key] = collected;
+
+    } else if (value && typeof value === 'object') {
+      // SINGLE-SELECT: object
+      const { viewValue, ...rest } = value;
+
+      if (Object.keys(rest).length > 0) {
+        // Object has other keys → emit them separately
+        Object.keys(rest).forEach(innerKey => {
+          const innerVal = rest[innerKey];
+          formattedSelections[innerKey] = Array.isArray(innerVal)
+            ? innerVal
+            : [innerVal];
+        });
+      } else if (viewValue != null) {
+        // Only viewValue exists
+        formattedSelections[key] = [viewValue];
+      } else {
+        // Empty object → fallback to "All"
+        formattedSelections[key] = ["All"];
+      }
+
+    } else {
+      // SINGLE-SELECT: primitive value
+      formattedSelections[key] = value != null ? [value] : ["All"];
+    }
+  });
+  this.filterState.updateFilterSelection(formattedSelections, '');
+}
 
 
 }

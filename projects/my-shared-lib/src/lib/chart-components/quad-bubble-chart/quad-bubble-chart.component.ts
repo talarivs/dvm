@@ -85,7 +85,8 @@ export class QuadBubbleChartComponent implements OnInit {
     this.service.simulatedData$
       .pipe(
         filter(data => data !== null),
-        debounceTime(300) // wait 300ms after the last emission
+        debounceTime(300),
+        takeUntil(this.destroy$)
       )
       .subscribe((data: any) => {
         const scoreTree = this.applySimulatedScores(data);
@@ -109,7 +110,10 @@ export class QuadBubbleChartComponent implements OnInit {
       return newNode;
     });
   }
-
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
+  }
   getChartData(filters?: any) {
     this.service.getApi(this.data.apiUrl, filters, this.data).subscribe((data: any) => {
       this.rawData = data.responseData[0];
@@ -155,7 +159,6 @@ export class QuadBubbleChartComponent implements OnInit {
         );
       }
     }
-
     localStorage.setItem('filteredData', JSON.stringify(this.filteredData));
     this.generateChart(this.filteredData);
   }
