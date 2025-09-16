@@ -11,16 +11,17 @@
   <app-custom-filter
     [filters]="configurations?.customFilters"
   ></app-custom-filter>
-  } @if(!!configurations?.buttons) {
-  <app-button [data]="configurations?.buttons"></app-button>
   }
-  <div
+    <div
     (click)="resetSelection()"
     class="info-icon"
     style="display: flex; align-items: center; cursor: pointer"
   >
     <mat-icon>filter_alt</mat-icon><span>Reset Filter</span>
   </div>
+   @if(!!configurations?.buttons) {
+  <app-button [data]="configurations?.buttons"></app-button>
+  }
   <div *ngIf="configurations?.legendTable" class="legend-wrapper">
     <app-legend-table [data]="configurations.legendTable"></app-legend-table>
   </div>
