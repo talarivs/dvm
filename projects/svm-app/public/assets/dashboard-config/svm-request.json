@@ -18,13 +18,16 @@
                 "options": "workflow",
                 "type": "dropdown",
                 "isMultiSelect": false
+                
+                
             },
             {
                 "name": "Data File",
                 "key": "data_file",
                 "options": "data_file",
                 "type": "dropdown",
-                "isMultiSelect": false
+                "isMultiSelect": false,
+                "is_dependent": ["workflow"]
             }
         ]
     },
@@ -40,7 +43,8 @@
                     "title": "cspec-table",
                     "apiUrl": "assets/table/edit_table.json",
                     "isPagination": true,
-                    "isEditable": true
+                    "isEditable": true,
+                    "dependsOnFilters": ["action_type", "workflow", "data_file"]
                 }
             ]
         }

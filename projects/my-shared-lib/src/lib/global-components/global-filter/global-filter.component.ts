@@ -251,6 +251,20 @@ export class GlobalFilterComponent {
     }
   }
 
+  private getDependentKeys(): Set<string> {
+    const dependentKeys = new Set<string>();
+    if (this.config?.content) {
+      this.config.content.forEach((filter: any) => {
+        if (filter.is_dependent && Array.isArray(filter.is_dependent)) {
+          filter.is_dependent.forEach((key: string) => {
+            dependentKeys.add(key);
+          });
+        }
+      });
+    }
+    return dependentKeys;
+  }
+
   private getWhereCondition(): any[] {
     const currentPath = this.router.url.split('?')[0]; // Remove query params
     const dashboardName = currentPath.startsWith('/')
@@ -287,11 +301,13 @@ export class GlobalFilterComponent {
     }
 
     // Dynamic form filters
+    const dependentKeys = this.getDependentKeys();
     const dynamicFilters = this.config?.content
       .filter((elm: any) => {
         const val = this.filterForm.value[elm?.key];
         if (elm?.key === 'customer_spec') return false;
-        return (val !== null && val !== undefined && !elm?.isQueryParam &&  !this.autoPatchedKeys.has(elm?.key) );
+        const isDependent = dependentKeys.has(elm.key);
+        return (val !== null && val !== undefined && (isDependent || !elm?.isQueryParam) &&  !this.autoPatchedKeys.has(elm?.key) );
       })
       .map((elm: any) => {
         const rawVal = this.filterForm.value[elm.key];
@@ -341,6 +357,23 @@ export class GlobalFilterComponent {
     // Notify subscribers (like charts and stat cards) of the reset
     this.globalFilterService.updateAllFilters(defaultFilters);
   }
+
+  isFilterVisible(filter: any): boolean {
+    if (!filter.is_dependent || filter.is_dependent.length === 0) {
+      return true; // Not a dependent filter, so it's visible.
+    }
+
+    // It's a dependent filter. Check if all its parents have a value.
+    return filter.is_dependent.every((depKey: any) => {
+      const parentControl = this.filterForm.get(depKey);
+      if (!parentControl) {
+        return false;
+      }
+      const parentValue = parentControl.value;
+      return parentValue !== null && parentValue !== undefined && parentValue !== '' && (!Array.isArray(parentValue) || parentValue.length > 0);
+    });
+  }
+
   onButtonSelectionChange(key: string) {
     this.selectedKey = key;
   }
