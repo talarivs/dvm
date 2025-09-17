@@ -37,7 +37,6 @@ export class GlobalFilterComponent {
   ) {}
   ngOnInit() {
     this.resetSub = this.service.reset$.subscribe(() => {
-      console.log('subscribe');
       this.resetSelection();
     });
     const savedFilters = this.service.getCurrentFilters();

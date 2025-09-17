@@ -1,0 +1,64 @@
+{
+  "title": "Impact of projects on PHI",
+  "projects": 623,
+  "children": [
+    {
+      "title": "# of Projects with $0 spend",
+      "projects": 380
+    },
+    {
+      "title": "# of Projects with spend $1-$50K",
+      "projects": 208,
+      "amount": "~$1.6M",
+           "children": [
+        {
+          "title": "Business Continuity Projects",
+          "projects": 23,
+          "amount": "$6M"
+        },
+        {
+          "title": "Product Revenue",
+          "projects": 5,
+          "amount": "$5M"
+        },
+        {
+          "title": "Product Cost Reduction",
+          "projects": 6,
+          "amount": "$2M"
+        },
+        {
+          "title": "Productivity",
+          "projects": 1,
+          "amount": "$0.1M"
+        }
+      ]
+    },
+    {
+      "title": "Projects with spend >$50K",
+      "projects": 35,
+      "amount": "~$13.2M",
+      "children": [
+        {
+          "title": "Business Continuity Projects",
+          "projects": 23,
+          "amount": "$6M"
+        },
+        {
+          "title": "Product Revenue",
+          "projects": 5,
+          "amount": "$5M"
+        },
+        {
+          "title": "Product Cost Reduction",
+          "projects": 6,
+          "amount": "$2M"
+        },
+        {
+          "title": "Productivity",
+          "projects": 1,
+          "amount": "$0.1M"
+        }
+      ]
+    }
+  ]
+}

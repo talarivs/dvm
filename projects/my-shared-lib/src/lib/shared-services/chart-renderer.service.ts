@@ -26,6 +26,7 @@ import { TreeDrillDownComponent } from '../chart-components/tree-drill-down/tree
 import { LegendTableComponent } from '../global-components/legend-table/legend-table.component';
 import { ScatterChartComponent } from '../chart-components/scatter-chart/scatter-chart.component';
 import { ProductScoreConfigComponent } from '../chart-components/product-score-config/product-score-config.component';
+import { TreeChartComponent } from '../chart-components/tree-chart/tree-chart.component';
 
 @Injectable({
     providedIn: 'root'
@@ -124,6 +125,9 @@ export class ChartRendererService {
                 break;
             case 'product-score-config':
                 component = ProductScoreConfigComponent;
+                break;
+            case 'tree-chart':
+                component = TreeChartComponent;
                 break;
             default:
                 console.error(`Unknown chart type: ${type}`);

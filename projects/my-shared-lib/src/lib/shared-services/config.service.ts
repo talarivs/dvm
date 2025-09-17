@@ -449,10 +449,6 @@ export class ConfigService {
       : this.http.get<any>(url, { params: queryParams });
   }
 
-
-
-
-
   getDropdownOptions(url: string, payload: any): Observable<any> {
     return this.http.post(url, payload);
   }

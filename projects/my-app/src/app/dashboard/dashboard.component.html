@@ -30,11 +30,11 @@
 
 <div>
   @for (item of configurations?.pageContent; track $index) {
-  <div class="row">
+  <div class="row" style="margin-bottom: 4px;">
     @for (column of item?.columns; track $index) {
     <div
       class="col {{
-        clickedWidgetId === column?.widgetId ? column?.onClick : column?.class
+        clickedWidgetId === column?.widgetId && column.resize ? column?.onClick : column?.class
       }}"
     >
       @if (column?.type) {
@@ -43,7 +43,7 @@
       $index) { @if(nestedItem?.type) {
       <div
         class="col {{
-          clickedWidgetId === nestedItem?.widgetId
+          clickedWidgetId === nestedItem?.widgetId  && column.resize
             ? nestedItem?.onClick
             : nestedItem?.class
         }}"
@@ -56,7 +56,7 @@
         @for (nestedCol of nestedItem.columns; track $index) {
         <div
           class="col {{
-            clickedWidgetId === nestedCol?.widgetId
+            clickedWidgetId === nestedCol?.widgetId && column.resize
               ? nestedCol?.onClick
               : nestedCol?.class
           }}"

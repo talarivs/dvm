@@ -364,6 +364,7 @@ export class QuadBubbleChartComponent implements OnInit {
           [/Mining/gi, 'MIN'],
           [/Marine/gi, 'MX'],
           [/QSK/gi, 'Q'],
+          [/OIL & GAS/gi, 'OG'],
           [/ GAS/gi, 'G'],
           [/O&G/gi, 'OG'],
           [/Defense/gi, ''],

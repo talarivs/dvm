@@ -52,7 +52,7 @@ export class LandingPageComponent {
         icon: 'stacked_line_chart',
         path: '/',
       },
-      { name: 'Impact Tracking', icon: 'track_changes', path: '/' },
+      { name: 'Improvement Tracking', icon: 'track_changes', path: '/impr-tracking' },
     ],
   };
 
