@@ -4,6 +4,7 @@ import { CommonModule } from '@angular/common';
 import { GlobalFilterService } from '../../shared-services/global-filter-service';
 import { MatDialog } from '@angular/material/dialog';
 import { DetailsPopUpComponent } from '../../chart-components/details-pop-up/details-pop-up.component';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-button',
@@ -19,7 +20,7 @@ export class ButtonComponent {
   tableData: any;
   quadrant = 5;
 
-  constructor(private globalFilterService: GlobalFilterService,private dialog: MatDialog,) {
+  constructor(private globalFilterService: GlobalFilterService,private dialog: MatDialog,private route:Router) {
   }
 
   onClick(value: string) {
@@ -27,6 +28,9 @@ export class ButtonComponent {
 
     if (this.data && this.data?.type=="popup") {
       this.openPopUp()
+  }
+  if (this.data && this.data?.type=="navigate") {
+      this.route.navigate([this.data.url])
   }
 }
 

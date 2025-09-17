@@ -96,6 +96,18 @@ export const routes: Routes = [
     data: { configFile: 'ideation/ideas-hopper.json' },
   },
   {
+    path: 'impr-tracking',
+    component: DashboardComponent,
+    canActivate: [AuthGuard],
+    data: { configFile: 'product-imprvmnt/impr-tracking.json' },
+  },
+  {
+    path: 'impact-on-phi',
+    component: DashboardComponent,
+    canActivate: [AuthGuard],
+    data: { configFile: 'product-imprvmnt/impact-on-phi.json' },
+  },
+  {
     path: '**',
     redirectTo: 'not-found',
   },

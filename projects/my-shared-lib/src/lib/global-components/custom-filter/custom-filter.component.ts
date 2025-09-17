@@ -181,7 +181,7 @@ public resetSelection(): void {
       functionName: filter.functionName,
       attributeNames: [filter.key],
     };
-
+    console.log('parentvalue',parentValue)
     this.configService
       .getApi(filter.apiUrl, parentValue, data, filter.method || 'post')
       .pipe(

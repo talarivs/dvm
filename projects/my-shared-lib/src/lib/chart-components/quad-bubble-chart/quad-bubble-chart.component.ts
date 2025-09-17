@@ -115,6 +115,7 @@ export class QuadBubbleChartComponent implements OnInit {
     this.destroy$.complete();
   }
   getChartData(filters?: any) {
+    console.log(filters)
     this.service.getApi(this.data.apiUrl, filters, this.data).subscribe((data: any) => {
       this.rawData = data.responseData[0];
       if (this.data.setDrillDown) {
@@ -364,6 +365,7 @@ export class QuadBubbleChartComponent implements OnInit {
           [/Mining/gi, 'MIN'],
           [/Marine/gi, 'MX'],
           [/QSK/gi, 'Q'],
+          [/OIL & GAS/gi, 'OG'],
           [/ GAS/gi, 'G'],
           [/O&G/gi, 'OG'],
           [/Defense/gi, ''],
