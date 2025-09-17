@@ -20,7 +20,7 @@
   margin-top: 8px;
   border: 1px solid #eee;
   animation: fadeIn 0.2s ease-out;
-  overflow: hidden;
+  // overflow: hidden;
 }
 
 .submenu-item-wrapper {
@@ -28,7 +28,7 @@
 }
 
 .nested-submenu {
-  // position: absolute;
+  position: absolute;
   top: 0;
   left: 100%; // right of parent
   background-color: #fff;
