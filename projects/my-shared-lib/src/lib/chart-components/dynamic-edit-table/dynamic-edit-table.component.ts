@@ -32,16 +32,22 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
     });
 
     // Initial load
-    this.loadAndRenderTable();
+    this.loadAndRenderTable(this.globalFilterService.getCurrentFilters());
   }
 
   private loadAndRenderTable(filters?: any): void {
     if (!this.data?.apiUrl) return;
 
     this.loading = true;
-    this.configService.getConfig(this.data.apiUrl, filters).subscribe({
+
+
+    console.log("filters",filters);
+    this.configService.getApi(this.data.apiUrl, filters, this.data, this.data?.method || 'post').subscribe({
       next: (res: any) => {
-        const responseData = res?.data || res; // handle {data:[]} or direct []
+        // Use key from config (default to "data")
+        const key = this.data?.key || 'data';
+        const responseData = res?.[key] || res;
+
         this.tableData = Array.isArray(responseData) ? responseData : [];
         if (this.tableData.length > 0) {
           this.columns = Object.keys(this.tableData[0]); // Dynamic columns

@@ -141,6 +141,66 @@ export class ConfigService {
 }
 
 
+createPayload(filters: { [key: string]: any } = {}, attributeNames: string[] = [], entity: string = '') {
+  const keys = Object.keys(filters);
+
+  const where = keys
+    .map((key) => {
+      let values = Array.isArray(filters[key]) ? filters[key] : [filters[key]];
+      values = values.filter(v => v !== null && v !== undefined && v !== '' && v !== 'All');
+
+      if (values.length === 0) return null;
+
+      return {
+        attributeName: key,
+        operator: values.length > 1 ? 'IN' : '=',
+        attributeValues: values,
+        logicalOperator: ''
+      };
+    })
+    .filter(Boolean)
+    .map((condition, index, arr) => ({
+      ...condition!,
+      logicalOperator: index === arr.length - 1 ? '' : 'AND'
+    }));
+
+  return {
+    attributeNames,
+    filterName: '',
+    orderBy: {},
+    where,
+    join: {},
+    entity
+  };
+}
+
+
+getApi(url: string, filters?: any, data?: any, method = 'post'): Observable<any> {
+  const useQueryParams = filters?.useQueryParams === true;
+  console.log("filters",filters)
+
+  const payload = {
+    functionName: data?.functionName || '',
+    version: data?.version || '1.0',
+    requestData: {
+      filter: this.createPayload(
+        filters?.requestParams || {},
+        data?.attributeNames || [],
+        data?.entity || ''
+      )
+    }
+  };
+
+  const queryParams = useQueryParams
+    ? this.buildQueryParams(filters?.queryParams || {})
+    : new HttpParams();
+
+  return method === 'post'
+    ? this.http.post<any>(url, payload, { params: queryParams })
+    : this.http.get<any>(url, { params: queryParams });
+}
+
+
 
   getDropdownOptions(url: string, payload: any): Observable<any> {
     return this.http.post(url, payload);

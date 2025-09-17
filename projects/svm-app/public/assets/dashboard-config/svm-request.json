@@ -14,21 +14,35 @@
             {
                 "apiUrl": "assets/filter/workflow.json",
                 "name": "Workflow",
+                "functionName": "DropdownWorkflowRead",
+                    "version": "1.0",
+                    "attributeNames": [
+                        "workflows"
+                    ],
+                "entity": "workflow_store",
                 "key": "workflow",
                 "options": "workflow",
                 "type": "dropdown",
-                "isMultiSelect": false
-                
-                
+                "isMultiSelect": false,
+                "isQueryParam": true
             },
             {
                 "apiUrl": "assets/filter/data-file.json",
                 "name": "Data File",
+                "isQueryParam": true,
+                "functionName": "DropdownWorkflowRead",
+                    "version": "1.0",
+                    "attributeNames": [
+                        "workflows"
+                    ],
+                    "entity": "workflow_store",
                 "key": "data_file",
                 "options": "data_file",
                 "type": "dropdown",
                 "isMultiSelect": false,
-                "is_dependent": ["workflow"]
+                "is_dependent": [
+                    "workflow"
+                ]
             }
         ]
     },
@@ -39,13 +53,23 @@
             "columns": [
                 {
                     "widgetId": "widgetTable",
+                    "functionName": "DropdownWorkflowRead",
+                    "version": "1.0",
+                    "attributeNames": [
+                        "workflows"
+                    ],
+                    "entity": "workflow_store",
                     "type": "dynamic-edit-table",
                     "class": "col-12 col-md-5 col-sm-12 col-lg-12",
                     "title": "cspec-table",
                     "apiUrl": "assets/table/edit_table.json",
                     "isPagination": true,
                     "isEditable": true,
-                    "dependsOnFilters": ["action_type", "workflow", "data_file"]
+                    "dependsOnFilters": [
+                        "action_type",
+                        "workflow",
+                        "data_file"
+                    ]
                 }
             ]
         }

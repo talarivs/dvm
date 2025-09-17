@@ -87,7 +87,7 @@ export class GlobalDropdownComponent
   ngOnChanges(changes: SimpleChanges): void {
     if (!!this.data?.apiUrl) {
       this.configService
-        .getConfig(this.data?.apiUrl, null, this.data?.method)
+        .getApi(this.data?.apiUrl, null,this.data, this.data?.method)
         .subscribe({
           next: (res) => {
             this.options = res?.data || [];
@@ -144,6 +144,12 @@ export class GlobalDropdownComponent
   }
 
   onChange(event: any): void {
+    console.log(
+      'Dropdown onChange triggered. Selected:',
+      this.selected,
+      'Event:',
+      event
+    );
     if (this.suppressSelectionChange) return;
     this.onChangeFn(this.selected);
     this.onTouchedFn();
@@ -151,8 +157,15 @@ export class GlobalDropdownComponent
     const valueToEmit = this.data?.isMultiSelect
       ? this.selected
       : [this.selected];
+    console.log('Dropdown valueToEmit:', valueToEmit);
 
     if (this.data?.key) {
+      console.log(
+        'Dropdown updating global filter. Key:',
+        this.data.key,
+        'Value:',
+        valueToEmit
+      );
       this.globalFilterService.activeFilter = this.data?.key;
       this.globalFilterService.updateFilterSelection(
         this.data?.key,
@@ -165,16 +178,27 @@ export class GlobalDropdownComponent
   }
 
   onItemClick(item: any): void {
+    console.log('Dropdown onItemClick triggered. Item:', item);
     if (!this.data?.isMultiSelect) {
       if (this.selected === item) {
         // Unselect if same item clicked again
-         this.selected = [];
+        this.selected = [];
         this.onChangeFn(this.selected);
         this.onTouchedFn();
 
         const valueToEmit = [this.selected];
+        console.log(
+          'Dropdown onItemClick (unselect) valueToEmit:',
+          valueToEmit
+        );
 
         if (this.data?.key) {
+          console.log(
+            'Dropdown onItemClick (unselect) updating global filter. Key:',
+            this.data.key,
+            'Value:',
+            valueToEmit
+          );
           this.globalFilterService.activeFilter = this.data?.key;
           this.globalFilterService.updateFilterSelection(
             this.data.key,
