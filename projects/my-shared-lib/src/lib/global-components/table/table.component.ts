@@ -100,4 +100,10 @@ this.configService
         },
       });
   }
+    ngOnDestroy(): void {
+    this.unSubscribe$.next();
+    this.unSubscribe$.complete();
+    this.destroy$.next();
+    this.destroy$.complete();
+  }
 }
