@@ -82,6 +82,7 @@ export class BarBubbleComponent {
     );
     const yCategories = sortedCategories.map((c) => c.category);
     const totalsData = sortedCategories.map((c) => c.totalCost);
+    // console.log('totalsData:', totalsData);
 
     // Extract x categories (all unique bucket names)
     const xSet = new Set<string>();
@@ -219,7 +220,7 @@ export class BarBubbleComponent {
                       : score >= 8 && score <= 10
                         ? '#4CAF50'
                         : '#adacac90',
-                color: '#000',
+                color: '#000000ff',
                 align: 'center',
                 padding: [10, 10],
                 width: 100,
@@ -229,6 +230,8 @@ export class BarBubbleComponent {
           },
         },
       ],
+
+      
       series: [
         {
           name: 'Total Cost',
@@ -237,11 +240,14 @@ export class BarBubbleComponent {
           yAxisIndex: 0,
           data: totalsData,
           label: {
-            show: true, position: 'insideLeft',
-            formatter: (params: any) => `${params.value} M`
+            show: true,
+            position: 'right',
+            formatter: (params: any) => `${params.value} M`,
+            color: (params: any) => params.value < 6 ? '#625f5fff' : '#fff',
+          
           },
           itemStyle: {
-            color: '#3F3F3F',
+            color: '#000000ff',
           },
         },
         {
@@ -297,6 +303,8 @@ export class BarBubbleComponent {
     });
     setTimeout(() => this.myChart.hideLoading(), 1000);
   }
+  
+
 
   private normalizeCostInterval(label: string): string {
 
@@ -327,8 +335,8 @@ export class BarBubbleComponent {
     value: number,
     minValue: number,
     maxValue: number,
-    minSize = 5,
-    maxSize = 40,
+    minSize = 13,
+    maxSize = 50,
     scaleExponent = 0.5 // 0.5 = square root, <1 flattens, >1 exaggerates
   ): number {
     if (!value || maxValue === minValue) return (minSize + maxSize) / 2;
@@ -341,10 +349,12 @@ export class BarBubbleComponent {
 
     return scaled * (maxSize - minSize) + minSize;
   }
+  
   ngOnDestroy(): void {
     window.removeEventListener('resize', this.resizeChart);
     this.myChart?.dispose();
     this.destroy$.next();
     this.destroy$.complete();
   }
+ 
 }

@@ -1,14 +1,34 @@
 <div class="card">
     <div class="card-header" style="border-bottom: none">
-        <div class="card-title d-flex flex-column align-items-center">
-            <h4 style="margin: 0">{{ data.title }}</h4>
-        </div>
+      <div class="card-title d-flex flex-column align-items-center">
+        <h4 style="margin: 0">{{ data.title }}</h4>
+      </div>
     </div>
+  
     <div class="card-body">
-        <div [id]="data.widgetId" style="height: 400px" [hidden]="hasError">
-            <small><i>⚫ Size of the bubble indicates the no. of projects within that spend
-                    bracket</i></small>
-        </div>
-        <app-data-error *ngIf="hasError" [message]="errorMessage"></app-data-error>
+      <!-- Top-right note (above the chart) -->
+      <div *ngIf="!hasError" class="note note-top-right">
+        <strong>Note:</strong>
+        This page provides an overview of total spend and project count across different cost intervals for a PHI Parameter.
+        Clicking on a bubble displays a project-level breakdown.
+      </div>
+  
+      <!-- Chart area -->
+      <div class="chart-wrap" [hidden]="hasError">
+        <div [id]="data.widgetId" class="chart"></div>
+        <small class="legend-inline">
+          <i>⚫ Size of the bubble indicates the no. of projects within that spend bracket</i>
+        </small>
+      </div>
+  
+      <!-- Bottom-left note (below the chart) -->
+      <div *ngIf="!hasError" class="note note-bottom-left">
+        <strong>Legend:</strong>
+        At a Segment+ Engine model level, the colors of the PHI parameter denote the PHI performance for last completed quarter.
+        Red – Score between 1–3; Yellow – Score between 4–7; Green – Score between 8–10
+      </div>
+  
+      <app-data-error *ngIf="hasError" [message]="errorMessage"></app-data-error>
     </div>
-</div>
+  </div>
+  

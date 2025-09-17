@@ -1,0 +1,49 @@
+.card-body {
+    // space so notes can breathe without crowding the chart
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+  
+  .chart-wrap {
+    position: relative;
+    height: 400px;
+    // add vertical margins so the notes feel “more above” and “more bottom”
+    margin-top: 10px;     // pushes chart away from the top note
+    margin-bottom: 10px;  // pushes chart away from the bottom note
+  }
+  
+  .chart {
+    height: 100%;
+  }
+  
+  .legend-inline {
+    display: block;
+    margin-top: 6px;
+    font-size: 12px;
+  }
+  
+  .note {
+    max-width: 680px; // keep readable line length
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 12px;
+    line-height: 1.35;
+    // keep clicks going to the chart/elsewhere
+    pointer-events: none;
+  }
+  
+  // top note sits above the chart, on the right
+  .note-top-right {
+    margin-bottom: 6px;     // space between note and chart
+    margin-top: -2px;       // subtle lift from the header
+    margin-left: auto;      // right align
+    text-align: left;       // readable block text
+  }
+  
+  // bottom note sits below the chart, on the left
+  .note-bottom-left {
+    margin-top: 30px;        // space from the chart
+    text-align: left;
+  }
+  

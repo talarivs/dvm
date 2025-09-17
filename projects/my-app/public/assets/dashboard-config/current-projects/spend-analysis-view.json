@@ -3,6 +3,19 @@
     "filters": {
         "layout": "rows"
     },
+     "customFilters": {
+        "content": [
+            {
+                "name": "Project Type",
+                "key": "source",
+                "type": "dropdown",
+                "isMultiSelect": false,
+                "apiUrl": "/api/v1/phm",
+                "functionName": "SourceDropdownReadService",
+                "respKey":"sources"
+            }
+        ]
+    },
     "pageContent": [
         {
             "id": "row1",

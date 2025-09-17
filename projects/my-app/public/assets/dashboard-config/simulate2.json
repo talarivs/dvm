@@ -27,7 +27,7 @@
                     },
                     {
                       "key": "Current Product Price",
-                      "label": "Current Product Metrics Score"
+                      "label": "Current Score"
                     }
                   ]
                 }
@@ -38,7 +38,7 @@
               "columns": [
                 {
                   "widgetId": "widgetProductScore",
-                  "apiUrl":"https://cphm.dev.simadvisory.com/api/v1/simulation/generate-scenarios",
+                  "apiUrl":"https://cphm.dev.simadvisory.com/api/v1/simulation",
                   "type": "product-score-config",
                   "currentScores": {
                     "market": 6,

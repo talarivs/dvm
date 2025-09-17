@@ -24,6 +24,7 @@ import { MatRadioModule } from '@angular/material/radio';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { FileUploadDialogComponent } from '../../global-components/file-upload-dialog/file-upload-dialog.component';
 import { MatDialog } from '@angular/material/dialog';
+
 @Component({
   selector: 'lib-dynamic-table',
   imports: [
@@ -53,7 +54,12 @@ export class DynamicTableComponent {
   @Output() rowsSelected = new EventEmitter<any[]>();
   columnMode: ColumnMode = ColumnMode.force;
 
-  selection = new SelectionModel<any>(true, []); // multiple selection
+  // (legacy) selection model — kept to avoid breaking other code
+  selection = new SelectionModel<any>(true, []);
+
+  // our own selection tracking for header/row checkboxes
+  selectedRows: any[] = [];
+  selectAllChecked = false;
 
   private destroy$ = new Subject<void>();
   public hasError = false;
@@ -69,8 +75,7 @@ export class DynamicTableComponent {
     private filterState: GlobalService,
     private snackBar: MatSnackBar,
     private dialog: MatDialog
-  ) { }
-
+  ) {}
 
   ngAfterViewInit() {
     this.filterState.filters$
@@ -86,90 +91,210 @@ export class DynamicTableComponent {
       });
   }
 
-  formatCost(value: number): string {
-	const roundedValue = Math.round(value); // Round the value
-	return new Intl.NumberFormat('en-US').format(roundedValue); // Format with commas
-	}
+  /** Safely parse numbers like "5,200", "$1,234.50", "(1,000)", etc. */
+  private parseNumeric(value: any): number {
+    if (value === null || value === undefined) return 0;
+    if (typeof value === 'number') return value;
 
-  private loadAndRenderChart(filters?: any): void {
-    this.isLoading = true;
-    if (this.data.multiHeader) {
-      this.configService.getConfigData(this.data.headerUrl).subscribe({
-        next: (res: any) => {
-          const filterKey = filters.source[0].toLowerCase();
-          if (res[filterKey]) {
-            this.data.attributeNames = res[filterKey].attributes || [];
-            this.data.headers = res[filterKey].headres || [];
-            this.filters = {
-              ...this.filters,
-              ...this.data.additionalFilters.reduce((acc: any, obj: any) => {
-                return { ...acc, ...obj };
-              }, {})
-            };
-            this.getRows();
-          } else {
-            console.log(`No data found for filter key: ${filterKey}`);
-            this.data.attributeNames = [];
-            this.data.headers = [];
-          }
-        },
-        error: () => { },
-      });
-    }
-    else {
-      this.getRows();
-    }
+    let s = String(value).trim();
+    if (!s) return 0;
+
+    // Handle accounting negatives like "(1,234.56)"
+    const isParenNegative = s.startsWith('(') && s.endsWith(')');
+
+    // Remove commas, currency, and any non digit/.- characters (keep minus & dot)
+    s = s.replace(/,/g, '');
+    s = s.replace(/[^\d.-]/g, '');
+
+    let n = parseFloat(s);
+    if (isNaN(n)) n = 0;
+
+    return isParenNegative ? -Math.abs(n) : n;
   }
+
+  /** Recalculate total budget from selected rows' total_cost (robust to strings with commas) */
+private updateTotalBudget() {
+  this.totalBudget = this.selectedRows.reduce((sum, row) => {
+    const cost = this.parseNumeric(row?.total_cost);
+
+    // Convert the cost from millions to the standard number format
+    const convertedCost = cost / 1000000;  // Divide by 1 million to convert to standard format
+
+    // Return the sum of all costs
+    return sum + convertedCost;
+  }, 0);
+
+  // Format the total budget with 5 decimal places
+  this.totalBudget = parseFloat(this.totalBudget.toFixed(5));
+}
+
+  // Toggle one row
+  toggleRow(row: any) {
+    const idx = this.selectedRows.indexOf(row);
+    if (idx >= 0) {
+      this.selectedRows.splice(idx, 1); // unselect
+    } else {
+      this.selectedRows.push(row); // select
+    }
+    // keep header checkbox in sync
+    this.selectAllChecked = this.rows?.length > 0 && this.selectedRows.length === this.rows.length;
+    // recompute total
+    this.updateTotalBudget();
+    // emit
+    this.rowsSelected.emit(this.selectedRows);
+  }
+
+  // Check if a row is selected
+  isSelected(row: any): boolean {
+    return this.selectedRows.indexOf(row) >= 0;
+  }
+
+  // Select/unselect all rows
+  toggleSelectAll(checked: boolean) {
+    this.selectAllChecked = checked;
+    if (checked) {
+      this.selectedRows = [...this.rows];
+    } else {
+      this.selectedRows = [];
+    }
+    this.updateTotalBudget();
+    this.rowsSelected.emit(this.selectedRows);
+  }
+
+  // For indeterminate UI if you later switch header binding to [indeterminate]
+  isAllSelected(): boolean {
+    return this.rows?.length > 0 && this.selectedRows.length === this.rows.length;
+  }
+  isIndeterminate(): boolean {
+    return this.selectedRows.length > 0 && !this.isAllSelected();
+  }
+
+  formatCost(value: number): string {
+    const roundedValue = Math.round(value);
+    return new Intl.NumberFormat('en-US').format(roundedValue);
+  }
+
+  // private loadAndRenderChart(filters?: any): void {
+  //   this.isLoading = true;
+  //   if (this.data.multiHeader) {
+  //     this.configService.getConfigData(this.data.headerUrl).subscribe({
+  //       next: (res: any) => {
+  //         const filterKey = filters.source[0].toLowerCase();
+  //         if (res[filterKey]) {
+  //           this.data.attributeNames = res[filterKey].attributes || [];
+  //           this.data.headers = res[filterKey].headres || [];
+  //           this.filters = {
+  //             ...this.filters,
+  //             ...this.data.additionalFilters.reduce((acc: any, obj: any) => {
+  //               return { ...acc, ...obj };
+  //             }, {}),
+  //           };
+  //           this.getRows();
+  //         } else {
+  //           console.log(`No data found for filter key: ${filterKey}`);
+  //           this.data.attributeNames = [];
+  //           this.data.headers = [];
+  //         }
+  //       },
+  //       error: () => {},
+  //     });
+  //   } else {
+  //     this.getRows();
+  //   }
+  // }
+  private loadAndRenderChart(filters?: any): void {
+  this.isLoading = true;
+  if (this.data.multiHeader) {
+    this.configService.getConfigData(this.data.headerUrl).subscribe({
+      next: (res: any) => {
+        const filterKey = filters.source[0].toLowerCase();
+        if (res[filterKey]) {
+          this.data.attributeNames = res[filterKey].attributes || [];
+          this.data.headers = res[filterKey].headres || [];
+
+          // Force width for Project Title column
+          this.data.headers = this.data.headers.map((col: any) =>
+            col.name === 'Project Title' ? { ...col, width: 800 } : col,
+            
+          );
+          this.filters = {
+            ...this.filters,
+            ...this.data.additionalFilters.reduce((acc: any, obj: any) => {
+              return { ...acc, ...obj };
+            }, {}),
+          };
+          this.getRows();
+        } else {
+          console.log(`No data found for filter key: ${filterKey}`);
+          this.data.attributeNames = [];
+          this.data.headers = [];
+        }
+      },
+      error: () => {},
+    });
+  } else {
+    this.getRows();
+  }
+}
 
 
   getRows() {
-    this.data.costFilter = this.data.costFilter ? this.selectedFilter : null,
-      this.configService
-        .getApi(
-          this.data.apiUrl,
-          this.filters,
-          this.data
-        )
-        .subscribe({
-          next: (res) => {
-            this.rows = this.data.respKey
-              ? res?.responseData?.[0]?.[this.data.respKey] ??
+    this.data.costFilter = this.data.costFilter ? this.selectedFilter : null;
+    this.configService
+      .getApi(this.data.apiUrl, this.filters, this.data)
+      .subscribe({
+        next: (res) => {
+          this.rows = this.data.respKey
+            ? res?.responseData?.[0]?.[this.data.respKey] ??
               res?.[this.data.respKey] ??
               []
-              : res ?? [];
-            this.rows = this.rows.map((r: any) => ({
-              ...r,
-              row_status: 'unchanged', // track row state
-              total_cost: r.total_cost != null ? this.formatCost(r.total_cost) : r.total_cost
-            }));
-            this.fullData =
-              res?.responseData?.[0] ?? res?.[this.data.respKey] ?? [];
-            const isEmpty = !this.rows || !this.rows?.length;
-            this.isLoading = false;
-            if (isEmpty) {
-              this.hasError = true;
-              this.errorMessage = 'No data found for the selected filters.';
-            } else {
-              this.hasError = false;
-            }
-          },
-          error: () => {
+            : res ?? [];
+
+          this.rows = this.rows.map((r: any) => ({
+            ...r,
+            row_status: 'unchanged',
+            // NOTE: This formats total_cost to a string with commas for display.
+            // Our sum uses parseNumeric so it's safe either way.
+            total_cost:
+              r.total_cost != null ? this.formatCost(r.total_cost) : r.total_cost,
+          }));
+
+          // reset selection + totals whenever data reloads
+          this.selectedRows = [];
+          this.selectAllChecked = false;
+          this.totalBudget = 0;
+
+          this.fullData = res?.responseData?.[0] ?? res?.[this.data.respKey] ?? [];
+          const isEmpty = !this.rows || !this.rows?.length;
+          this.isLoading = false;
+          if (isEmpty) {
             this.hasError = true;
-            this.isLoading = false;
-            this.errorMessage = 'No Data available for the table.';
-          },
-        });
+            this.errorMessage = 'No data found for the selected filters.';
+          } else {
+            this.hasError = false;
+          }
+        },
+        error: () => {
+          this.hasError = true;
+          this.isLoading = false;
+          this.errorMessage = 'No Data available for the table.';
+        },
+      });
   }
 
   enterEdit() {
     this.isEditMode = true;
     this.selection.clear();
+    this.selectedRows = [];
+    this.selectAllChecked = false;
     this.totalBudget = 0;
   }
 
   exitEdit() {
     this.isEditMode = false;
     this.selection.clear();
+    this.selectedRows = [];
+    this.selectAllChecked = false;
     this.totalBudget = 0;
     this.loadAndRenderChart(this.filters);
   }
@@ -238,17 +363,6 @@ export class DynamicTableComponent {
     this.rows[index].row_status = 'deleted';
   }
 
-  toggleRow(row: any) {
-    this.selection.toggle(row);
-    this.totalBudget = this.selection.selected
-      .map((row: any) => Number(row.investment_estimate) || 0)
-      .reduce((sum: any, value: any) => sum + value, 0);
-  }
-
-  isSelected(row: any): boolean {
-    return this.selection.isSelected(row);
-  }
-
   addRow() {
     const newRow: any = {};
     this.data.headers.forEach((col: any) => {
@@ -272,10 +386,12 @@ export class DynamicTableComponent {
   onDateChange(rowIndex: number, prop: string, date: Date | null) {
     this.rows[rowIndex][prop] = date; // keep as Date object
   }
+
   selectFilter(filter: string) {
     this.selectedFilter = filter;
     this.loadAndRenderChart(this.filters);
   }
+
   save() {
     this.isLoading = true;
 
@@ -283,7 +399,9 @@ export class DynamicTableComponent {
 
     let changedRows = this.rows.filter(
       (row: any) =>
-        row.row_status === 'edited' || row.row_status === 'new' || row.row_status === 'deleted'
+        row.row_status === 'edited' ||
+        row.row_status === 'new' ||
+        row.row_status === 'deleted'
     );
 
     if (!changedRows || changedRows.length === 0) {
@@ -320,33 +438,35 @@ export class DynamicTableComponent {
     // Remove row_status field before sending
     changedRows = changedRows.map(({ row_status, ...rest }) => rest);
 
-    this.configService.saveData(changedRows, this.filters?.source?.[0], this.data.saveUrl).subscribe({
-      next: () => {
-        this.snackBar.open('Records updated successfully!', 'Close', {
-          duration: 5000,
-          horizontalPosition: 'right',
-          verticalPosition: 'top',
-          panelClass: ['snackbar-success'],
-        });
-        this.getRows();
-      },
-      error: (err) => {
-        console.error('Save failed:', err);
-        this.isLoading = false;
-        this.snackBar.open('Failed to save.', 'Close', {
-          duration: 5000,
-          horizontalPosition: 'right',
-          verticalPosition: 'top',
-          panelClass: ['snackbar-error'],
-        });
-      },
-    });
+    this.configService
+      .saveData(changedRows, this.filters?.source?.[0], this.data.saveUrl)
+      .subscribe({
+        next: () => {
+          this.snackBar.open('Records updated successfully!', 'Close', {
+            duration: 5000,
+            horizontalPosition: 'right',
+            verticalPosition: 'top',
+            panelClass: ['snackbar-success'],
+          });
+          this.getRows();
+        },
+        error: (err) => {
+          console.error('Save failed:', err);
+          this.isLoading = false;
+          this.snackBar.open('Failed to save.', 'Close', {
+            duration: 5000,
+            horizontalPosition: 'right',
+            verticalPosition: 'top',
+            panelClass: ['snackbar-error'],
+          });
+        },
+      });
   }
-
 
   refresh() {
     this.loadAndRenderChart(this.filters);
   }
+
   getFormattedDate(value: any): string {
     if (!(value instanceof Date)) return '';
     const d = value.getDate();
@@ -354,6 +474,7 @@ export class DynamicTableComponent {
     const y = value.getFullYear();
     return `${d}.${m}.${y}`;
   }
+
   ngOnDestroy(): void {
     this.destroy$.next();
     this.destroy$.complete();
@@ -363,16 +484,16 @@ export class DynamicTableComponent {
     let filePath = '/assets/ecosystem.csv'; // Adjust path as needed
     const source = this.filters?.source?.[0]?.toLowerCase();
     switch (source) {
-      case "vpcr":
+      case 'vpcr':
         filePath = '/assets/downloadFiles/[vpcr]ecosystem.csv';
         break;
-      case "vpi":
+      case 'vpi':
         filePath = '/assets/downloadFiles/ecosystem.csv';
         break;
-      case "pps/implementation":
+      case 'pps/implementation':
         filePath = '/assets/downloadFiles/[pps]ecosystem.csv';
         break;
-      case "fap":
+      case 'fap':
         filePath = '/assets/downloadFiles/ecosystem.csv';
         break;
       default:
@@ -383,10 +504,12 @@ export class DynamicTableComponent {
     link.href = filePath;
     link.click();
   }
+
   private _getFileExtension(filename: string): string {
     const index = filename.lastIndexOf('.');
     return index !== -1 ? filename.substring(index) : '';
   }
+
   upload() {
     const dialogRef = this.dialog.open(FileUploadDialogComponent, {
       width: '400px',
@@ -396,9 +519,13 @@ export class DynamicTableComponent {
     dialogRef.afterClosed().subscribe((file: File | null) => {
       if (!file) return;
 
-      const renamedFile = new File([file], 'ecosystem' + this._getFileExtension(file.name), {
-        type: file.type,
-      });
+      const renamedFile = new File(
+        [file],
+        'ecosystem' + this._getFileExtension(file.name),
+        {
+          type: file.type,
+        }
+      );
 
       const formData = new FormData();
       formData.append('fileBytes', renamedFile);
