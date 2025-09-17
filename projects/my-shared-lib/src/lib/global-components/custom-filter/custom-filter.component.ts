@@ -10,9 +10,15 @@ import { map, catchError, of, forkJoin, Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-custom-filter',
-  imports: [CommonModule, ReactiveFormsModule, MatFormFieldModule, MatSelectModule, FormsModule],
+  imports: [
+    CommonModule,
+    ReactiveFormsModule,
+    MatFormFieldModule,
+    MatSelectModule,
+    FormsModule,
+  ],
   templateUrl: './custom-filter.component.html',
-  styleUrl: './custom-filter.component.scss'
+  styleUrl: './custom-filter.component.scss',
 })
 export class CustomFilterComponent {
   @Input() filters!: any;
@@ -21,13 +27,14 @@ export class CustomFilterComponent {
   selectedValues: any = {};
   private resetSub!: Subscription;
 
-  constructor(private configService: ConfigService, private filterState: GlobalService,
-  ) { }
+  constructor(
+    private configService: ConfigService,
+    private filterState: GlobalService
+  ) {}
   ngOnInit(): void {
     if (!this.filters?.content) return;
 
     this.resetSub = this.filterState.reset$.subscribe(() => {
-      console.log('subscribe');
       this.resetSelection();
     });
 
@@ -39,14 +46,16 @@ export class CustomFilterComponent {
         const data = {
           functionName: filter.functionName,
           attributeNames: [filter.key],
-        }
+        };
         const obs = this.configService
 
           .getApi(filter.apiUrl, {}, data, filter.method || 'post')
 
           .pipe(
             map((res: any) => {
-              filter.optionsList = filter.respKey ? res.responseData[0][filter.respKey] : res;
+              filter.optionsList = filter.respKey
+                ? res.responseData[0][filter.respKey]
+                : res;
               return filter;
             }),
             catchError((err) => {
@@ -63,12 +72,12 @@ export class CustomFilterComponent {
     });
 
     // Set defaults for static filters first
-    staticFilters.forEach(f => this.setDefaultSelection(f, false));
+    staticFilters.forEach((f) => this.setDefaultSelection(f, false));
 
     if (apiObservables.length) {
       // Wait for all API filters to load, then set defaults and emit once
       forkJoin(apiObservables).subscribe((apiFilters) => {
-        apiFilters.forEach(f => this.setDefaultSelection(f, false));
+        apiFilters.forEach((f) => this.setDefaultSelection(f, false));
         this.emitSelections(); // emit only once after all defaults are set
       });
     } else {
@@ -94,7 +103,7 @@ export class CustomFilterComponent {
         const parentValueObj = {
           [filter.key]: Array.isArray(this.selectedValues[filter.key])
             ? this.selectedValues[filter.key]
-            : [this.selectedValues[filter.key]]
+            : [this.selectedValues[filter.key]],
         };
         this.loadDependentFilter(f, parentValueObj);
       }
@@ -105,70 +114,69 @@ export class CustomFilterComponent {
     }
   }
 
-public resetSelection(): void {
-  if (!this.filters?.content) return;
+  public resetSelection(): void {
+    if (!this.filters?.content) return;
 
-  this.filters.content.forEach((filter: any) => {
-    if (filter.isMultiSelect) {
-      // If currently "All", keep "All", otherwise reset to first value
-      const current = this.selectedValues[filter.key];
-      if (!current || (Array.isArray(current) && current.length === 1 && current[0] === 'All')) {
-        this.selectedValues[filter.key] = ['All'];
+    this.filters.content.forEach((filter: any) => {
+      if (filter.isMultiSelect) {
+        // If currently "All", keep "All", otherwise reset to first value
+        const current = this.selectedValues[filter.key];
+        if (
+          !current ||
+          (Array.isArray(current) &&
+            current.length === 1 &&
+            current[0] === 'All')
+        ) {
+          this.selectedValues[filter.key] = ['All'];
+        } else {
+          this.setDefaultSelection(filter, false); // reset to first option
+        }
       } else {
-        this.setDefaultSelection(filter, false); // reset to first option
+        this.setDefaultSelection(filter, false); // single-select reset
       }
-    } else {
-      this.setDefaultSelection(filter, false); // single-select reset
-    }
-  });
+    });
 
-  this.emitSelections(); // emit all selections once
-}
-
-
-
-  toggleAllSelection(filter: any) {
-    if (filter.isMultiSelect) {
-      if (
-        this.selectedValues[filter.key]?.includes('All') ||
-        this.selectedValues[filter.key]?.length === 0
-      ) {
-        this.selectedValues[filter.key] = ['All'];
-      } else {
-        this.selectedValues[filter.key] = [];
-      }
-    }
-    this.emitSelections();
+    this.emitSelections(); // emit all selections once
   }
 
-  toggleSingleSelection(filter: any) {
+  handleSelectionChange(filter: any, clickedValue?: any) {
     if (filter.isMultiSelect) {
-      if (this.selectedValues[filter.key]?.includes('All')) {
-        this.selectedValues[filter.key] = this.selectedValues[filter.key].filter(
-          (val: string) => val !== 'All'
-        );
-      }
-      if (
-        this.selectedValues[filter.key]?.length === filter.optionsList.length ||
-        this.selectedValues[filter.key]?.length === 0
-      ) {
-        this.selectedValues[filter.key] = ['All'];
+      // Handle clicking "All"
+      if (clickedValue === 'All') {
+        if (
+          this.selectedValues[filter.key]?.includes('All') ||
+          this.selectedValues[filter.key]?.length === 0
+        ) {
+          this.selectedValues[filter.key] = ['All'];
+        } else {
+          this.selectedValues[filter.key] = [];
+        }
+      } else {
+        // Handle clicking an individual option
+        if (this.selectedValues[filter.key]?.includes('All')) {
+          this.selectedValues[filter.key] = this.selectedValues[
+            filter.key
+          ].filter((val: string) => val !== 'All');
+        }
+        if (
+          this.selectedValues[filter.key]?.length ===
+            filter.optionsList.length ||
+          this.selectedValues[filter.key]?.length === 0
+        ) {
+          this.selectedValues[filter.key] = ['All'];
+        }
       }
     }
 
-    this.emitSelections();
-  }
-  onFilterChange(changedFilter: any) {
-    // Prepare parent value as object with array
+    //  Dependent filters reload
     const parentValueObj = {
-      [changedFilter.key]: Array.isArray(this.selectedValues[changedFilter.key])
-        ? this.selectedValues[changedFilter.key]
-        : [this.selectedValues[changedFilter.key]]
+      [filter.key]: this.normalizeSelectedValues(
+        this.selectedValues[filter.key]
+      ),
     };
 
-    // If other filters depend on this filter, reload them
     this.filters.content.forEach((f: any) => {
-      if (f.dependsOn === changedFilter.key) {
+      if (f.dependsOn === filter.key) {
         this.loadDependentFilter(f, parentValueObj);
       }
     });
@@ -176,86 +184,156 @@ public resetSelection(): void {
     this.emitSelections();
   }
 
-  loadDependentFilter(filter: any, parentValue: any) {
-    const data = {
-      functionName: filter.functionName,
-      attributeNames: [filter.key],
-    };
-    console.log('parentvalue',parentValue)
-    this.configService
-      .getApi(filter.apiUrl, parentValue, data, filter.method || 'post')
-      .pipe(
-        map((res: any) => {
-          filter.optionsList = filter.respKey
-            ? res.responseData[0][filter.respKey]
-            : res;
-          return filter;
-        }),
-        catchError((err) => {
-          console.error(`Error fetching ${filter.key} options:`, err);
-          filter.optionsList = [];
-          return of(filter);
-        })
-      )
-      .subscribe(() => {
-        // Set default for the dependent filter after loading
-        this.setDefaultSelection(filter);
-      });
+  private normalizeSelectedValues(selected: any): any[] {
+    if (Array.isArray(selected)) {
+      if (selected.length === 1 && selected[0] === 'All') {
+        return ['All'];
+      }
+      return selected.map((item) =>
+        typeof item === 'object'
+          ? Object.keys(item)
+              .filter((k) => k !== 'viewValue')
+              .map((k) => item[k])[0]
+          : item
+      );
+    } else if (selected && typeof selected === 'object') {
+      const { viewValue, ...rest } = selected;
+      return Object.values(rest);
+    } else {
+      return [selected];
+    }
   }
 
-emitSelections(emit: boolean = true) {
-  const formattedSelections: any = {};
+loadDependentFilter(filter: any, parentValue: any) {
+  const data = {
+    functionName: filter.functionName,
+    attributeNames: [filter.key],
+  };
 
-  Object.keys(this.selectedValues).forEach((key) => {
-    const value = this.selectedValues[key];
+  this.configService
+    .getApi(filter.apiUrl, parentValue, data, filter.method || 'post')
+    .pipe(
+      map((res: any) => {
+        filter.optionsList = filter.respKey
+          ? res.responseData[0][filter.respKey]
+          : res;
+        return filter;
+      }),
+      catchError((err) => {
+        console.error(`Error fetching ${filter.key} options:`, err);
+        filter.optionsList = [];
+        return of(filter);
+      })
+    )
+    .subscribe((updatedFilter) => {
+      const prevSelected = this.selectedValues[updatedFilter.key];
 
-    //  If it's already ["All"], pass it as-is
-    if (Array.isArray(value) && value.length === 1 && value[0] === "All") {
-      formattedSelections[key] = value;
-      return;
-    }
-
-    if (Array.isArray(value)) {
-      // MULTI-SELECT: array of objects
-      const collected: any[] = [];
-
-      value.forEach(item => {
-        if (item && typeof item === 'object') {
-          Object.keys(item).forEach(k => {
-            if (k !== 'viewValue') collected.push(item[k]);
-          });
-        }
-      });
-
-      formattedSelections[key] = collected;
-
-    } else if (value && typeof value === 'object') {
-      // SINGLE-SELECT: object
-      const { viewValue, ...rest } = value;
-
-      if (Object.keys(rest).length > 0) {
-        // Object has other keys → emit them separately
-        Object.keys(rest).forEach(innerKey => {
-          const innerVal = rest[innerKey];
-          formattedSelections[innerKey] = Array.isArray(innerVal)
-            ? innerVal
-            : [innerVal];
-        });
-      } else if (viewValue != null) {
-        // Only viewValue exists
-        formattedSelections[key] = [viewValue];
-      } else {
-        // Empty object → fallback to "All"
-        formattedSelections[key] = ["All"];
+      // If it was "All" and is a multi-select → preserve it
+      if (
+        updatedFilter.isMultiSelect &&
+        Array.isArray(prevSelected) &&
+        prevSelected.includes('All')
+      ) {
+        this.selectedValues[updatedFilter.key] = ['All'];
+        this.emitSelections();
+        return;
       }
 
-    } else {
-      // SINGLE-SELECT: primitive value
-      formattedSelections[key] = value != null ? [value] : ["All"];
-    }
-  });
-  this.filterState.updateFilterSelection(formattedSelections, '');
+      // Build a list of comparable option values (normalize objects to primitive keys)
+      const optionValues = updatedFilter.optionsList.map((opt: any) =>
+        typeof opt === 'object'
+          ? opt.value ?? opt.id ?? opt.name ?? opt
+          : opt
+      );
+
+      let stillValid: any[] = [];
+
+      if (Array.isArray(prevSelected)) {
+        // MULTI select
+        stillValid = prevSelected.filter((val: any) =>
+          optionValues.includes(
+            typeof val === 'object'
+              ? val.value ?? val.id ?? val.name ?? val
+              : val
+          )
+        );
+      } else if (prevSelected != null) {
+        // SINGLE select
+        const normalizedPrev =
+          typeof prevSelected === 'object'
+            ? prevSelected.value ??
+              prevSelected.id ??
+              prevSelected.name ??
+              prevSelected
+            : prevSelected;
+
+        if (optionValues.includes(normalizedPrev)) {
+          stillValid = [prevSelected];
+        }
+      }
+
+      if (stillValid.length > 0) {
+        // Re-apply valid previous selection(s)
+        this.selectedValues[updatedFilter.key] =
+          updatedFilter.isMultiSelect ? stillValid : stillValid[0];
+        this.emitSelections();
+      } else {
+        // Fallback to default logic
+        this.setDefaultSelection(updatedFilter);
+      }
+    });
 }
 
+  emitSelections(emit: boolean = true) {
+    const formattedSelections: any = {};
 
+    Object.keys(this.selectedValues).forEach((key) => {
+      const value = this.selectedValues[key];
+
+      //  If it's already ["All"], pass it as-is
+      if (Array.isArray(value) && value.length === 1 && value[0] === 'All') {
+        formattedSelections[key] = value;
+        return;
+      }
+
+      if (Array.isArray(value)) {
+        const collected: any[] = [];
+
+        value.forEach((item) => {
+          if (item && typeof item === 'object') {
+            Object.keys(item).forEach((k) => {
+              if (k !== 'viewValue') collected.push(item[k]);
+            });
+          } else if (typeof item === 'string') {
+            collected.push(item); // <-- handle plain strings like "O&G"
+          }
+        });
+
+        formattedSelections[key] = collected;
+      } else if (value && typeof value === 'object') {
+        // SINGLE-SELECT: object
+        const { viewValue, ...rest } = value;
+
+        if (Object.keys(rest).length > 0) {
+          // Object has other keys → emit them separately
+          Object.keys(rest).forEach((innerKey) => {
+            const innerVal = rest[innerKey];
+            formattedSelections[innerKey] = Array.isArray(innerVal)
+              ? innerVal
+              : [innerVal];
+          });
+        } else if (viewValue != null) {
+          // Only viewValue exists
+          formattedSelections[key] = [viewValue];
+        } else {
+          // Empty object → fallback to "All"
+          formattedSelections[key] = ['All'];
+        }
+      } else {
+        // SINGLE-SELECT: primitive value
+        formattedSelections[key] = value != null ? [value] : ['All'];
+      }
+    });
+    this.filterState.updateFilterSelection(formattedSelections, '');
+  }
 }

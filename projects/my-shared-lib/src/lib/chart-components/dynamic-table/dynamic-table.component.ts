@@ -73,6 +73,7 @@ export class DynamicTableComponent {
 
 
   ngAfterViewInit() {
+
     this.filterState.filters$
       .pipe(
         // short delay to collect rapid emissions
@@ -82,7 +83,6 @@ export class DynamicTableComponent {
       )
       .subscribe((filters) => {
         this.filters = { ...filters.filter };
-        console.log(this.filters)
         this.loadAndRenderChart(filters.filter);
       });
   }
@@ -355,6 +355,7 @@ export class DynamicTableComponent {
     const y = value.getFullYear();
     return `${d}.${m}.${y}`;
   }
+
   ngOnDestroy(): void {
     this.destroy$.next();
     this.destroy$.complete();

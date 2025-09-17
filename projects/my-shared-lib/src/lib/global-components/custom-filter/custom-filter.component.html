@@ -5,12 +5,11 @@
     <mat-select
       [multiple]="filter.isMultiSelect"
       [(ngModel)]="selectedValues[filter.key]"
-       (selectionChange)="onFilterChange(filter)"
     >
       <mat-option
         *ngIf="filter.isMultiSelect"
         [value]="'All'"
-        (click)="toggleAllSelection(filter)"
+        (click)="handleSelectionChange(filter, 'All')"
       >
         All
       </mat-option>
@@ -18,7 +17,7 @@
       <mat-option
         *ngFor="let option of filter.optionsList"
         [value]="option"
-        (click)="toggleSingleSelection(filter)"
+        (click)="handleSelectionChange(filter, option)"
       >
         {{ option?.viewValue || option }}
       </mat-option>
