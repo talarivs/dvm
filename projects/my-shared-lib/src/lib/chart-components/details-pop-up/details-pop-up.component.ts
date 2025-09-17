@@ -3,7 +3,7 @@ import { MatCardModule } from '@angular/material/card';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatTableModule } from '@angular/material/table';
-import { SortUtilService } from '../sort-util.service';
+import { SortUtilService } from '../../utils/sort-util.service';
 
 @Component({
   selector: 'app-details-pop-up',

@@ -1,11 +1,9 @@
 import { Routes } from '@angular/router';
 import { DashboardComponent } from './dashboard/dashboard.component';
 import { AuthGuard } from './shared/guards/auth.guard';
-import { LandingPageComponent } from './landing-page/landing-page.component';
-import { ProductMetricsComponent } from './product-health/product-metrics/product-metrics.component';
-import { SimulateComponent } from './product-health/simulate/simulate.component';
 import { SurveyComponent } from './product-health/survey/survey.component';
 import { AuditComponent } from './product-health/audit/audit.component';
+import { NotFoundComponent } from './not-found/not-found.component';
 
 export const routes: Routes = [
   {
@@ -21,20 +19,22 @@ export const routes: Routes = [
   },
   {
     path: 'product-metrics',
-    component: ProductMetricsComponent,
+    component: DashboardComponent,
+    data: { configFile: 'product-health/product-metrics.json' },
     canActivate: [AuthGuard],
   },
-    {
+  {
     path: 'simulate',
-    component: SimulateComponent,
+    component: DashboardComponent,
+    data: { configFile: 'product-health/simulate.json' },
     canActivate: [AuthGuard],
   },
-    {
+  {
     path: 'survey',
     component: SurveyComponent,
     canActivate: [AuthGuard],
   },
-    {
+  {
     path: 'audit',
     component: AuditComponent,
     canActivate: [AuthGuard],
@@ -49,7 +49,7 @@ export const routes: Routes = [
     path: 'simulate2',
     component: DashboardComponent,
     canActivate: [AuthGuard],
-    data: { configFile: 'simulate2.json' },
+    data: { configFile: 'product-health/simulate2.json' },
   },
   {
     path: 'project-list',
@@ -94,7 +94,23 @@ export const routes: Routes = [
     data: { configFile: 'ideation/ideas-hopper.json' },
   },
   {
+    path: 'impr-tracking',
+    component: DashboardComponent,
+    canActivate: [AuthGuard],
+    data: { configFile: 'product-imprvmnt/impr-tracking.json' },
+  },
+  {
+    path: 'impact-on-phi',
+    component: DashboardComponent,
+    canActivate: [AuthGuard],
+    data: { configFile: 'product-imprvmnt/impact-on-phi.json' },
+  },
+  {
     path: '**',
-    redirectTo: 'landing-page',
+    redirectTo: 'not-found',
+  },
+  {
+    path: 'not-found',
+    component: NotFoundComponent
   },
 ];

@@ -52,9 +52,9 @@ export class LandingPageComponent {
       {
         name: 'Impact Simulation',
         icon: 'stacked_line_chart',
-        path: '/simulate2',
+        path: '/',
       },
-      { name: 'Impact Tracking', icon: 'track_changes', path: '/' },
+      { name: 'Improvement Tracking', icon: 'track_changes', path: '/impr-tracking' },
     ],
   };
 

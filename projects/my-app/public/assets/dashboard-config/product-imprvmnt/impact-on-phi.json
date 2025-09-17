@@ -1,0 +1,23 @@
+{
+    "pageContent": [
+        {
+            "id": "row1",
+            "columns": [
+                {
+                    "widgetId": "widget11",
+                    "type": "tree-chart",
+                    "title": "Impact of projects on PHI",
+                    "class": "col-12 col-md-6 col-sm-12 col-lg-12",
+                    "apiUrl": "assets/charts-config/tree-chart.json",
+                    "functionName": "ProductMetrics",
+                    "attributeNames": [
+                        "product_id",
+                        "segment_code",
+                        "market_segment",
+                        "product_details"
+                    ]
+                }
+            ]
+        }
+    ]
+}

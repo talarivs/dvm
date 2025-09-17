@@ -78,6 +78,7 @@ export class DynamicTableComponent {
   ) {}
 
   ngAfterViewInit() {
+
     this.filterState.filters$
       .pipe(
         // short delay to collect rapid emissions

@@ -41,12 +41,7 @@ mat-expansion-panel.custom-panel {
   overflow: hidden;
 }
 
-.head{
-    font-size: 26px;
-    font-weight: 700;
-    color: #2a2a2a;
-    margin-bottom: 10px;
-}
+
 
 .title {
   flex: 1 1 auto;
@@ -101,9 +96,7 @@ mat-expansion-panel.custom-panel {
 
 
 .info-box {
-  padding: 2px;
   font-size: 12px;
-  font-weight: 900;
   color: #2b3846;
 }
 
@@ -141,28 +134,4 @@ mat-expansion-panel.custom-panel {
   border-radius: 4px;
   border: 1px solid #ccc;
   height: 20px;
-}
-
-
-.custom-tooltip-panel {
-  background: #6995db;
-  color: white;
-  border-radius: 6px;
-  padding: 6px;
-  font-size: 12px;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
-  max-width: 260px;
-}
-
-.tooltip-wrapper table {
-  border-collapse: collapse;
-  width: 100%;
-  font-size: 12px;
-}
-
-.tooltip-wrapper th,
-.tooltip-wrapper td {
-  border: 1px solid white;
-  padding: 4px;
-  text-align: center;
 }

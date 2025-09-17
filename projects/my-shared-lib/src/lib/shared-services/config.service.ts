@@ -1,14 +1,17 @@
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
+import { BehaviorSubject, Observable, of } from 'rxjs';
 import { Router } from '@angular/router';
 import { environment } from '../../../../my-app/src/environments/environment';
+import { users } from '../../../../my-app/public/assets/role-map/role-map';
+import { RoleMenu } from '../../../../my-app/public/assets/role-map/user-role';
 
 
 @Injectable({
   providedIn: 'root',
 })
 export class ConfigService {
+
 
   private router = inject(Router);
   apiUrl = environment.apiUrl;
@@ -17,6 +20,139 @@ export class ConfigService {
 
   getDashboardConfig(configFileName: string): Observable<any> {
     return this.http.get(`/assets/dashboard-config/${configFileName}`);
+  }
+
+  getRole(email: string): Observable<string> {
+    const user = users.find(u => u.Email.toLowerCase() === email.toLowerCase());
+    return of(user ? user.Role : '');
+  }
+
+
+  getMenu(role: string): Observable<string[]> {
+    return of(RoleMenu[role] || []);
+  }
+
+
+  private drilldownDataSource = new BehaviorSubject<any>(null);
+  drilldownData$ = this.drilldownDataSource.asObservable();
+
+  private drilldownTitle = new BehaviorSubject<any>(null);
+  drilldownTiltle$ = this.drilldownTitle.asObservable();
+
+  private simulatedDataSource = new BehaviorSubject<any>(null);
+  simulatedData$ = this.simulatedDataSource.asObservable();
+
+  private bubbleClickSubject = new BehaviorSubject<string | null>(null);
+  bubbleClick$ = this.bubbleClickSubject.asObservable();
+
+  setBubbleClicked(widgetId: string) {
+    this.bubbleClickSubject.next(widgetId);
+  }
+  setDrilldownData(data: any) {
+    this.drilldownDataSource.next(data);
+  }
+
+  setSimulatedData(data: any) {
+    this.simulatedDataSource.next(data);
+  }
+  setDrilldownTitle(data: any) {
+    this.drilldownTitle.next(data);
+  }
+  getDrilldown(productId: string) {
+    const payload = {
+      functionName: 'DrillDownService',
+      version: '1.0',
+      requestData: {
+        filter: {
+          attributeNames: [
+            'product_id',
+            'segment_code',
+            'market_segment',
+            'product_details',
+            'base_cost_components',
+            'key_buying_factors',
+          ],
+          filterName: '',
+          orderBy: {},
+          where: [
+            {
+              attributeValue: [productId],
+              scope: '',
+              attributeName: 'product_id',
+              operator: 'IN',
+            },
+          ],
+          join: {},
+          entity: 'product_header',
+        },
+      },
+    };
+    return this.http.post(`${this.apiUrl}/api/v1/phm`, payload);
+  }
+
+  getSimulatedDrilldown(productId: string, data: any) {
+    const payload = {
+      functionName: 'SimulationDrillDownService',
+      version: '1.0',
+      requestData: {
+        filter: {
+          attributeNames: ['product_id', 'product_details'],
+          filterName: '',
+          orderBy: {},
+          where: [
+            {
+              attributeValue: [productId],
+              scope: '',
+              attributeName: 'product_id',
+              operator: 'IN',
+            },
+          ],
+          join: {},
+          entity: 'product_header',
+        },
+        productId: productId,
+        inputNodes: data,
+      },
+    };
+    return this.http.post(`${this.apiUrl}/api/v1/phm`, payload);
+  }
+  getSimulatedData(productId: string, data: any) {
+    const payload = {
+      functionName: 'SimulationService',
+      version: '1.0',
+      requestData: {
+        filter: {
+          attributeNames: ['product_id', 'product_details'],
+          filterName: '',
+          orderBy: {},
+          where: [
+            {
+              attributeValue: [productId],
+              scope: '',
+              attributeName: 'product_id',
+              operator: 'IN',
+            },
+          ],
+          join: {},
+          entity: 'product_header',
+        },
+        productId: productId,
+        inputNodes: data,
+      },
+    };
+    return this.http.post(`${this.apiUrl}/api/v1/phm`, payload);
+  }
+
+  downloadScores() {
+    return this.http.get(`${this.apiUrl}/api/v1/phm/export-scores`, {
+      responseType: 'blob',
+    });
+  }
+  getScores() {
+    return this.http.get('/assets/scores.json');
+  }
+  getDef() {
+    return this.http.get('/assets/definitions.json');
   }
 
   private buildPayload(requestParamFilters: any): any {
@@ -241,81 +377,77 @@ export class ConfigService {
   }
 
 
- getConfig(
-  url: string,
-  filters?: any,
-  method: 'get' | 'post' = 'post',
-  isTable = false
-): Observable<any> {
-  const currentPath = this.router.url.split('?')[0];
-  const dashboardName = currentPath.startsWith('/')
-    ? currentPath.substring(1)
-    : currentPath;
+  getConfig(
+    url: string,
+    filters?: any,
+    method: 'get' | 'post' = 'post',
+    isTable = false
+  ): Observable<any> {
+    const currentPath = this.router.url.split('?')[0];
+    const dashboardName = currentPath.startsWith('/')
+      ? currentPath.substring(1)
+      : currentPath;
 
-  // --- Special handling for simulate2 ---
-  if (dashboardName.includes('simulate2')) {
-    const queryParamFilters: any = {};
-    const payload: any = {};
+    // --- Special handling for simulate2 ---
+    if (dashboardName.includes('simulate2')) {
+      const queryParamFilters: any = {};
+      const payload: any = {};
 
-    if (filters) {
-      // Split filters vs. extra payload
-      for (const key in filters) {
-        if (['cleaned_vertical', 'final_em', 'new_year'].includes(key)) {
-          // filters → query params
-          if (key === 'cleaned_vertical') queryParamFilters['segment'] = filters[key];
-          else if (key === 'final_em') queryParamFilters['platform'] = filters[key];
-          else if (key === 'new_year') queryParamFilters['year'] = filters[key];
-        } else {
-          // everything else → payload
-          payload[key] = filters[key];
+      if (filters) {
+        // Split filters vs. extra payload
+        for (const key in filters) {
+          if (['cleaned_vertical', 'final_em', 'new_year'].includes(key)) {
+            // filters → query params
+            if (key === 'cleaned_vertical') queryParamFilters['segment'] = filters[key];
+            else if (key === 'final_em') queryParamFilters['platform'] = filters[key];
+            else if (key === 'new_year') queryParamFilters['year'] = filters[key];
+          } else {
+            // everything else → payload
+            payload[key] = filters[key];
+          }
         }
       }
-    }
 
-    // Remove "All" values from query params
-    for (const key in queryParamFilters) {
-      if (Array.isArray(queryParamFilters[key]) && queryParamFilters[key].includes('All')) {
-        delete queryParamFilters[key];
+      // Remove "All" values from query params
+      for (const key in queryParamFilters) {
+        if (Array.isArray(queryParamFilters[key]) && queryParamFilters[key].includes('All')) {
+          delete queryParamFilters[key];
+        }
       }
+
+      const httpParams = this.buildQueryParams(queryParamFilters);
+
+      // GET → only query params
+      if (method === 'get') {
+        return this.http.get<any>(url, { params: httpParams });
+      }
+
+      // POST → filters in query params, rest in payload
+      return this.http.post<any>(url, payload, { params: httpParams });
     }
 
-    const httpParams = this.buildQueryParams(queryParamFilters);
+    // --- Default handling for other dashboards ---
+    const useQueryParams = filters?.useQueryParams === true;
 
-    // GET → only query params
-    if (method === 'get') {
-      return this.http.get<any>(url, { params: httpParams });
+    if (filters && 'useQueryParams' in filters) {
+      delete filters.useQueryParams;
     }
 
-    // POST → filters in query params, rest in payload
-    return this.http.post<any>(url, payload, { params: httpParams });
+    const payload = this.buildPayload(filters?.requestParams || filters || {});
+    const queryParams = useQueryParams
+      ? this.buildQueryParams(filters?.queryParams || {})
+      : new HttpParams();
+
+    if (!!isTable && !dashboardName.includes('simulate2')) {
+      payload.filter.where = payload.filter.where.filter(
+        (elm: any) => elm.attributeName === 'customer_spec'
+      );
+    }
+
+    return method === 'post'
+      ? this.http.post<any>(url, payload, { params: queryParams })
+      : this.http.get<any>(url, { params: queryParams });
   }
-
-  // --- Default handling for other dashboards ---
-  const useQueryParams = filters?.useQueryParams === true;
-
-  if (filters && 'useQueryParams' in filters) {
-    delete filters.useQueryParams;
-  }
-
-  const payload = this.buildPayload(filters?.requestParams || filters || {});
-  const queryParams = useQueryParams
-    ? this.buildQueryParams(filters?.queryParams || {})
-    : new HttpParams();
-
-  if (!!isTable && !dashboardName.includes('simulate2')) {
-    payload.filter.where = payload.filter.where.filter(
-      (elm: any) => elm.attributeName === 'customer_spec'
-    );
-  }
-
-  return method === 'post'
-    ? this.http.post<any>(url, payload, { params: queryParams })
-    : this.http.get<any>(url, { params: queryParams });
-}
-
-
-
-
 
   getDropdownOptions(url: string, payload: any): Observable<any> {
     return this.http.post(url, payload);

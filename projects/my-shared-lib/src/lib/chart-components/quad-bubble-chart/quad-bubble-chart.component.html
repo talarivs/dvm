@@ -1,21 +1,41 @@
-<div class="chart-container">
-  <div *ngIf="editable" class="year"><strong>Q2 2025</strong></div>
-  <div *ngIf="!editable" style="display: flex; justify-content: space-between; cursor: pointer" class="year">
-    <div><strong>Q2 2025</strong></div>
-
-    <!-- <mat-icon matTooltip="Download scores" (click)="download()">download</mat-icon> -->
-  </div>
-  <div echarts [options]="chartOption" (chartInit)="onChartInit($event)" class="echart"></div>
-  <div class="custom-legend">
-    <div *ngFor="let item of config?.bubbleBorder | keyvalue" class="legend-item">
-      <div class="color-circle" [style.background-color]="item.value"></div>
-      <span *ngIf="item.key == 'exceeds'">Exceeds Expectations/Meets Expectations</span>
-      <!-- <span *ngIf="item.key == 'expected'"></span> -->
-      <span *ngIf="item.key == 'under'">Underperforming</span>
+<div class="card">
+  <div class="card-header" style="border-bottom: none">
+    <div
+      class="card-title d-flex flex-row justify-content-between align-items-center"
+    >
+      <strong>Q2 2025</strong>
+      <h4 style="margin: 0">{{ data.title }}</h4>
+      <mat-icon *ngIf="data.download" style="cursor: pointer;" matTooltip="Download scores" (click)="download()"
+        >download</mat-icon
+      >
+      <div *ngIf="!data.download"></div>
     </div>
   </div>
-  <div class="chart-note">
-    <strong>Note: </strong>Only the engine models that are sold in this quarter are displayed.Revenue and Aftermarket
-    revenue have different intervals for mining and non-mining.
+<div class="card-body">
+    <div *ngIf="editable" class="year"><strong>Q2 2025</strong></div>
+    <div
+      echarts
+      [options]="chartOption"
+      (chartInit)="onChartInit($event)"
+      class="echart"
+    ></div>
+    <div class="custom-legend">
+      <div
+        *ngFor="let item of config?.bubbleBorder | keyvalue"
+        class="legend-item"
+      >
+        <div class="color-circle" [style.background-color]="item.value"></div>
+        <span *ngIf="item.key == 'exceeds'"
+          >Exceeds Expectations/Meets Expectations</span
+        >
+        <!-- <span *ngIf="item.key == 'expected'"></span> -->
+        <span *ngIf="item.key == 'under'">Underperforming</span>
+      </div>
+    </div>
+    <div class="chart-note">
+      <strong>Note: </strong>Only the engine models that are sold in this
+      quarter are displayed.Revenue and Aftermarket revenue have different
+      intervals for mining and non-mining.
+    </div>
   </div>
 </div>

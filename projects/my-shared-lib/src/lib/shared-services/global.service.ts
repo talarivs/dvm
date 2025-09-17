@@ -16,6 +16,11 @@ export class GlobalService {
   private scenarioGenerationSubject = new Subject<any>();
   scenarioGeneration$ = this.scenarioGenerationSubject.asObservable();
 
+  private resetSubject = new Subject<void>();
+  reset$ = this.resetSubject.asObservable();
+  resetNotify() {
+    this.resetSubject.next(); 
+  }
   setFilters(filters: any) {
     this.defaultWhere.filter = { ...filters.filter, ...this.customFilters.filter };
     this.globalFilters = { ...filters }
@@ -128,6 +133,11 @@ export class GlobalService {
       this.defaultWhere = { filter: [] };
       this.globalFilters = { filter: [] };
     }
+
+    if (empty) {
+      this.customFilters = { filter: [] };
+    }
+
     const filtersToSend = empty ? this.globalFilters : this.customFilters;
 
     this.filterSubject.next({

@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { DrilldownComponent } from './drilldown.component';
+import { TreeChartComponent } from './tree-chart.component';
 
-describe('DrilldownComponent', () => {
-  let component: DrilldownComponent;
-  let fixture: ComponentFixture<DrilldownComponent>;
+describe('TreeChartComponent', () => {
+  let component: TreeChartComponent;
+  let fixture: ComponentFixture<TreeChartComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [DrilldownComponent]
+      imports: [TreeChartComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(DrilldownComponent);
+    fixture = TestBed.createComponent(TreeChartComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

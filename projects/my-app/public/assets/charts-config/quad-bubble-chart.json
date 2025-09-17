@@ -103,7 +103,7 @@
       "background": "#f5f5cf",
       "type": "text",
       "left": "8.5%",
-      "top": "7%",
+      "top": "3%",
       "z": 100,
       "style": {
         "text": "Caution Zone",
@@ -115,8 +115,8 @@
     {
       "background": "#98D34F",
       "type": "text",
-      "right": "3%",
-      "top": "7%",
+      "right": "1%",
+      "top": "3%",
       "z": 100,
       "style": {
         "text": "Growth",
@@ -141,7 +141,7 @@
     {
       "background": "#B2E3FF",
       "type": "text",
-      "right": "3%",
+      "right": "1%",
       "bottom": "10%",
       "z": 100,
       "style": {

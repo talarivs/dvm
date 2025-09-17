@@ -3,13 +3,13 @@
     "filters": {
         "layout": "rows"
     },
-     "customFilters": {
+    "customFilters": {
         "content": [
             {
                 "name": "Project Type",
                 "key": "source",
                 "type": "dropdown",
-                "isMultiSelect": false,
+                "isMultiSelect": true,
                 "apiUrl": "/api/v1/phm",
                 "functionName": "SourceDropdownReadService",
                 "respKey":"sources"

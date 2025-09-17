@@ -6,8 +6,8 @@ import { MatSelectModule } from '@angular/material/select';
 import { NgxMatSelectSearchModule } from 'ngx-mat-select-search';
 import { FormsModule } from '@angular/forms';
 import { GlobalService } from '../../shared-services/global.service';
-import { LegendTableComponent } from '../legend-table/legend-table.component';
 import { SortUtilService } from '../../utils/sort-util.service';
+import { Subscription } from 'rxjs';
 @Component({
   selector: 'app-global-filter',
   imports: [
@@ -17,7 +17,6 @@ import { SortUtilService } from '../../utils/sort-util.service';
     MatIconModule,
     NgxMatSelectSearchModule,
     FormsModule,
-    LegendTableComponent
   ],
   templateUrl: './global-filter.component.html',
   styleUrl: './global-filter.component.scss',
@@ -31,6 +30,7 @@ export class GlobalFilterComponent {
   year: any = [];
   filteredEngines = [];
   @Input() config!: any;
+  private resetSub!: Subscription;
   constructor(
     private service: GlobalService,
     private sortUtil: SortUtilService
@@ -38,6 +38,9 @@ export class GlobalFilterComponent {
   currentYear: number = new Date().getFullYear();  // Set default to current year
   nextYear: number = this.currentYear + 1;  
   ngOnInit() {
+    this.resetSub = this.service.reset$.subscribe(() => {
+      this.resetSelection();
+    });
     const savedFilters = this.service.getCurrentFilters();
     this.initializeYear();
     this.setupYearChange();
@@ -117,6 +120,10 @@ export class GlobalFilterComponent {
     });
   }
 
+  ngOnDestroy() {
+    this.resetSub.unsubscribe();
+  }
+
   toggleAllSelection(type: string) {
     const selectedKey = `selected${type}` as keyof GlobalFilterComponent;
     const list = this[selectedKey] as string[];
@@ -172,7 +179,7 @@ export class GlobalFilterComponent {
     this.selectedMarket = ['All'];
     this.selectedYear = ['All'];
     this.getEngine();
-    this.service.resetFilterSelection(false,true);
+    this.service.resetFilterSelection(false, true);
   }
 
  emitFilters() {
