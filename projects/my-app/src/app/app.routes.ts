@@ -1,8 +1,6 @@
 import { Routes } from '@angular/router';
 import { DashboardComponent } from './dashboard/dashboard.component';
 import { AuthGuard } from './shared/guards/auth.guard';
-import { ProductMetricsComponent } from './product-health/product-metrics/product-metrics.component';
-import { SimulateComponent } from './product-health/simulate/simulate.component';
 import { SurveyComponent } from './product-health/survey/survey.component';
 import { AuditComponent } from './product-health/audit/audit.component';
 import { NotFoundComponent } from './not-found/not-found.component';
