@@ -1,7 +1,6 @@
 {
     "dashboard-name": " SVM Dashboard",
     "filters": {
-        "apiUrl": "assets/filter/filters-api.json",
         "content": [
             {
                 "apiUrl": "assets/filter/action-type.json",
@@ -13,6 +12,7 @@
                 "method": "get"
             },
             {
+                "apiUrl": "assets/filter/workflow.json",
                 "name": "Workflow",
                 "key": "workflow",
                 "options": "workflow",
@@ -22,6 +22,7 @@
                 
             },
             {
+                "apiUrl": "assets/filter/data-file.json",
                 "name": "Data File",
                 "key": "data_file",
                 "options": "data_file",
