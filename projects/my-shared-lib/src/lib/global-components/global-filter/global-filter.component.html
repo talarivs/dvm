@@ -39,10 +39,8 @@
     <mat-form-field>
       <mat-label>Year</mat-label>
       <mat-select [(ngModel)]="selectedYear" multiple>
-        <mat-option (click)="toggleAllSelection('Year')" [value]="'All'">All</mat-option>
-        <mat-option *ngFor="let item of year" [value]="item" (click)="togglePerOneSelection('Year')">
-          {{ item }}
-        </mat-option>
+        <mat-option (click)="toggleAllSelection('Year')" [value]="'All'">{{ nextYear }}</mat-option>
+      
       </mat-select>
     </mat-form-field>
   </div>

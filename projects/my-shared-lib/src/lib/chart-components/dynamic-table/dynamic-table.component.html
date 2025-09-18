@@ -11,41 +11,62 @@
       <div class="flex-spacer"></div>
     </div>
   </div>
+    <div >
+    <mat-checkbox
+      [checked]="isAllSelected()"
+      [indeterminate]="isIndeterminate()"
+      (change)="toggleSelectAll($event.checked)"
+      style="color:white; background-color: rgba(128, 128, 128, 0.179); border-radius: 5px;font-size: 15px; font-weight: bold;"
+    >
+      SELECT ALL
+    </mat-checkbox>
+  </div>
+
   <!-- Toolbar -->
   <div class="table-toolbar">
+    <!-- Radio buttons and other toolbar elements -->
     <mat-radio-group
       [value]="selectedFilter"
       (change)="selectFilter($event.value)"
       *ngIf="data.costFilter"
       class="budget-item"
     >
+    
+      
       <mat-radio-button value="=0">
-        <label
-          >Project cost = 0 or NULL ({{ fullData?.projectsWithZeroCost || 0 }})
-        </label>
+        <label>Project cost = 0 or NULL ({{ fullData?.projectsWithZeroCost || 0 }})</label>
       </mat-radio-button>
       <mat-radio-button value="<50k">
-        <label
-          >Project cost < $50k ({{ fullData?.projectsLessThan50k || 0 }})
-        </label>
+        <label>Project cost < $50k ({{ fullData?.projectsLessThan50k || 0 }})</label>
+      </mat-radio-button>
+   
+      <mat-radio-button value=">50k">
+        <label>Project cost > $50k({{ fullData?.projectsGreaterThan50k || 0 }})</label>
       </mat-radio-button>
 
-      <mat-radio-button value=">50k">
-        <label>
-          Project cost > $50k({{
-            fullData?.projectsGreaterThan50k || 0
-          }})</label
-        >
-      </mat-radio-button>
+
+     
+
+      
     </mat-radio-group>
+
     <span class="spacer"></span>
     <div class="budget-item">
       <label>Total Budget for Selected Projects ($M)</label>
       <div class="budget-box">{{ totalBudget || 0 }}</div>
     </div>
-    <div class="budget-item">
-      <label>Available Budget ($M)</label> <input class="budget-box" />
-    </div>
+        <div class="budget-item">
+          <label>Available Budget ($M)</label>
+          <input 
+              class="budget-box" 
+              type="text" 
+              step="1" 
+              (input)="onBudgetInput($event)" 
+              [value]="availableBudget"
+          />
+        </div>
+
+
     <div *ngIf="isEditMode" class="tool-box">
       <mat-icon
         *ngIf="data.upload"
@@ -53,44 +74,43 @@
         matTooltip="Download Sample CSV"
         (click)="downloadCSV()"
         style="cursor: pointer"
-      >
-        download
-      </mat-icon>
+      >download</mat-icon>
+
       <mat-icon
         *ngIf="data.upload"
         class="toolbar-item"
         matTooltip="Upload File"
         (click)="upload()"
         style="cursor: pointer"
-      >
-        upload
-      </mat-icon>
+      >upload</mat-icon>
+
       <mat-icon
         class="toolbar-item"
         matTooltip="Add Row"
         (click)="addRow()"
         style="cursor: pointer"
-      >
-        add
-      </mat-icon>
+      >add</mat-icon>
+
       <mat-icon
         class="toolbar-item"
         matTooltip="Save"
         (click)="save()"
         style="cursor: pointer"
-      >
-        save
-      </mat-icon>
+      >save</mat-icon>
+
       <mat-icon
         class="toolbar-item"
         matTooltip="Refresh"
         (click)="refresh()"
         style="cursor: pointer"
-      >
-        refresh
-      </mat-icon>
+      >refresh</mat-icon>
     </div>
   </div>
+
+  <!-- Main Select All Checkbox (outside the table) -->
+
+
+  <!-- Data Table -->
   <ngx-datatable
     class="material"
     [rows]="rows"
@@ -100,61 +120,64 @@
     [rowHeight]="'auto'"
     [scrollbarH]="true"
   >
-    <!-- Dynamic Columns -->
-    <ngx-datatable-column name="S.No" [width]="100" [sortable]="false">
+    <!-- S.No Column (row numbering) -->
+    <ngx-datatable-column name="S.No" [width]="60" [sortable]="false">
+      <ng-template ngx-datatable-header-template>
+        <div style="display:flex; align-items:center; justify-content:flex-start; font-weight:600;">
+          S.No
+        </div>
+      </ng-template>
       <ng-template ngx-datatable-cell-template let-rowIndex="rowIndex">
-        <div
-          style="
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-          "
-        >
-          <mat-checkbox
-            (click)="$event.stopPropagation()"
-            (change)="toggleRow(rows[rowIndex])"
-            [checked]="isSelected(rows[rowIndex])"
-          >
-          </mat-checkbox>
-          <span style="margin-top: 12px; font-weight: 500">{{
-            rowIndex + 1
-          }}</span>
+        <div style="display:flex; align-items:center; justify-content:flex-start; font-weight:500;">
+          {{ rowIndex + 1 }}
         </div>
       </ng-template>
     </ngx-datatable-column>
+
+    <!-- Select Checkbox Column (Selected) -->
+   <!-- Select Checkbox Column (Selected) -->
+<ngx-datatable-column [width]="100" [sortable]="false" headerClass="checkbox-header" cellClass="checkbox-cell">
+  <ng-template ngx-datatable-header-template>
+    <div style="display:flex; align-items:center; justify-content:flex-start;">
+      Marked
+    </div>
+  </ng-template>
+
+  <ng-template ngx-datatable-cell-template let-row="row">
+    <div style="display: flex; align-items: center; justify-content: flex-start; width: 100%; height: 100%; overflow: hidden;">
+      <mat-checkbox
+        (click)="$event.stopPropagation()"  
+        (change)="toggleRow(row)"
+        [checked]="isSelected(row)"
+        style="transform: scale(1.2, 1.2); margin: 10px 5px 10px 5px;"  
+      ></mat-checkbox>
+    </div>
+  </ng-template>
+</ngx-datatable-column>
+
+
+    <!-- Dynamic Columns (no numbering for rows) -->
     <ng-container *ngFor="let column of data.headers">
       <ngx-datatable-column
         [name]="column.name"
         [prop]="column.prop"
-        [width]="column.width || 180"
+        [width]="column.name === 'Project Title' ? 800 :column.name === 'Model'? 120 : column.name==='Segment'? 120: column.name==='Type' ? 120:column.name==='Platform' ? 120: column.name==='Zone' ? 120:column.name==='' ? 120: (column.width || 180)"
         *ngIf="!column.showOnEdit || (column.showOnEdit && isEditMode)"
       >
         <ng-template ngx-datatable-header-template>
           <div
             [ngClass]="{ 'auto-column-header': column.auto }"
-            style="
-              width: 100%;
-              height: 100%;
-              display: flex;
-              align-items: center;
-            "
+            style="width: 100%; height: 100%; display: flex; align-items: center;"
           >
             {{ column.name }}
+
             <span *ngIf="column.isNull === false"> **</span>
           </div>
         </ng-template>
-        <ng-template
-          ngx-datatable-cell-template
-          let-row="row"
-          let-rowIndex="rowIndex"
-        >
+
+        <ng-template ngx-datatable-cell-template let-row="row" let-rowIndex="rowIndex">
           <!-- Editable mode -->
-          <ng-container
-            *ngIf="
-              column.editable && isEditMode && !row.is_deleted;
-              else readOnly
-            "
-          >
+          <ng-container *ngIf="column.editable && isEditMode && !row.is_deleted; else readOnly">
             <!-- Dropdown -->
             <select
               *ngIf="column.type === 'dropdown'; else textInput"
@@ -166,22 +189,22 @@
                 {{ option }}
               </option>
             </select>
+
             <ng-template #textInput>
               <input
                 class="cell-input"
                 [type]="column.type || 'text'"
                 [(ngModel)]="rows[rowIndex][column.prop]"
-                (ngModelChange)="
-                  onCellValueChange(rowIndex, column.prop, column.type, $event)
-                "
+                (ngModelChange)="onCellValueChange(rowIndex, column.prop, column.type, $event)"
               />
             </ng-template>
           </ng-container>
+
           <!-- Read-only -->
           <ng-template #readOnly>
-            <span [ngClass]="{ 'deleted-cell': row.is_deleted }">{{
-              row[column.prop]
-            }}</span>
+            <span [ngClass]="{ 'deleted-cell': row.is_deleted }">
+              {{ row[column.prop] }}
+            </span>
           </ng-template>
         </ng-template>
       </ngx-datatable-column>
@@ -196,10 +219,8 @@
       </ng-template>
     </ngx-datatable-column>
   </ngx-datatable>
+
   <div class="spinner-overlay" *ngIf="isLoading">
-    <mat-progress-spinner
-      mode="indeterminate"
-      diameter="40"
-    ></mat-progress-spinner>
+    <mat-progress-spinner mode="indeterminate" diameter="40"></mat-progress-spinner>
   </div>
 </div>

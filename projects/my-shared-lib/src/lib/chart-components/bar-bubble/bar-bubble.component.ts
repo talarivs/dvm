@@ -335,8 +335,8 @@ export class BarBubbleComponent {
     value: number,
     minValue: number,
     maxValue: number,
-    minSize = 5,
-    maxSize = 40,
+    minSize = 13,
+    maxSize = 50,
     scaleExponent = 0.5 // 0.5 = square root, <1 flattens, >1 exaggerates
   ): number {
     if (!value || maxValue === minValue) return (minSize + maxSize) / 2;

@@ -11,6 +11,12 @@
         "type": "dropdown",
         "isMultiSelect": false,
         "data": [
+             {
+            "viewValue": "ALL",
+            "source": ["VPCR","VPI","PPS/Implementation","FAP"]
+
+          }
+          ,
           {
             "viewValue": "VPCR",
             "source": ["VPCR"]
