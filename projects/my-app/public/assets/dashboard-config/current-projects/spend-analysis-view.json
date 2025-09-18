@@ -13,6 +13,15 @@
                 "apiUrl": "/api/v1/phm",
                 "functionName": "SourceDropdownReadService",
                 "respKey":"sources"
+            },
+            {
+                "name": "Project Status",
+                "key": "vpcr_status_open_closed_hold",
+                "type": "dropdown",
+                "isMultiSelect": true,
+                "apiUrl": "/api/v1/phm",
+                "functionName": "VpcrStatusDropdownReadService",
+                "respKey":"vpcrStatus"
             }
         ]
     },
