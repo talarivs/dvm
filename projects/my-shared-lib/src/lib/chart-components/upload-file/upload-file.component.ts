@@ -1,4 +1,5 @@
 import { CommonModule } from '@angular/common';
+import { HttpClient } from '@angular/common/http';
 import { Component, EventEmitter, Input, OnDestroy, OnInit, Output } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
@@ -23,40 +24,39 @@ export class UploadFileComponent implements OnInit, OnDestroy {
   shouldRender = false;
   files: File[] = [];
   isDragging = false;
+  currentFilters: any = {};
 
   private filterSub?: Subscription;
 
-  constructor(private globalFilterService: GlobalFilterService) {}
+  constructor(private globalFilterService: GlobalFilterService, private http: HttpClient) { }
 
   ngOnInit(): void {
     this.filterSub = this.globalFilterService.filter$.subscribe(filters => {
+      this.currentFilters = filters;
       this.checkRenderCondition(filters);
     });
-    this.checkRenderCondition(this.globalFilterService.getCurrentFilters());
+    this.currentFilters = this.globalFilterService.getCurrentFilters();
+    this.checkRenderCondition(this.currentFilters);
   }
 
   private checkRenderCondition(filters: any): void {
     const condition = this.data?.renderCondition;
     if (!condition) {
-      this.shouldRender = true; // Always render if no condition
+      this.shouldRender = true;
       return;
     }
-
     if (condition.filter && condition.is) {
       const requiredValues = Array.isArray(condition.is) ? condition.is : [condition.is];
       const filterKey = condition.filter;
       const valueFromFilters = filters?.queryParams?.[filterKey] || filters?.requestParams?.[filterKey];
-
       if (valueFromFilters === undefined) {
-        this.shouldRender = false; // Do not render if filter value is not present
+        this.shouldRender = false;
         return;
       }
-
       const currentValues = Array.isArray(valueFromFilters) ? valueFromFilters : [valueFromFilters];
       this.shouldRender = currentValues.some(v => requiredValues.includes(v));
     } else {
-      // Render if condition is malformed, but log an error
-      console.error("Malformed renderCondition in widget config:", this.data);
+      console.error("Malformed renderCondition:", this.data);
       this.shouldRender = true;
     }
   }
@@ -64,9 +64,8 @@ export class UploadFileComponent implements OnInit, OnDestroy {
   onFileSelected(event: Event): void {
     const input = event.target as HTMLInputElement;
     if (!input.files) return;
-
     this.addFiles(Array.from(input.files));
-    input.value = ''; // reset input for re-upload
+    input.value = '';
   }
 
   onDrop(event: DragEvent): void {
@@ -99,6 +98,42 @@ export class UploadFileComponent implements OnInit, OnDestroy {
       this.files = [...this.files, ...newFiles];
     }
     this.filesSelected.emit(this.files);
+  }
+
+  isActionVisible(action: any): boolean {
+    const condition = action.showOn;
+    if (!condition || !condition.filter || !condition.is) {
+      return true;
+    }
+    const requiredValues = Array.isArray(condition.is) ? condition.is : [condition.is];
+    const filterKey = condition.filter;
+    const valueFromFilters = this.currentFilters?.queryParams?.[filterKey] || this.currentFilters?.requestParams?.[filterKey];
+    if (valueFromFilters === undefined) {
+      return false;
+    }
+    const currentValues = Array.isArray(valueFromFilters) ? valueFromFilters : [valueFromFilters];
+    return currentValues.some(v => requiredValues.includes(v));
+  }
+
+  handleAction(action: any): void {
+    if (action.apiUrl) {
+      if (this.files.length === 0) {
+        console.warn('No files selected to upload.');
+        return;
+      }
+      const formData = new FormData();
+      this.files.forEach(file => {
+        formData.append('files', file, file.name);
+      });
+      console.log(`Performing action: ${action.label}, uploading to ${action.apiUrl}`);
+      this.http.post(action.apiUrl, formData).subscribe({
+        next: (res) => console.log('Upload successful', res),
+        error: (err) => console.error('Upload failed', err)
+      });
+    } else if (action.label === 'Cancel') {
+      console.log('Cancel action clicked');
+      this.files = [];
+    }
   }
 
   ngOnDestroy(): void {

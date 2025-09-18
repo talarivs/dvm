@@ -37,6 +37,18 @@
     </div>
   </ng-container>
 
+  <div class="component-actions" *ngIf="data?.actions?.length > 0">
+    <ng-container *ngFor="let action of data.actions">
+      <button
+        *ngIf="isActionVisible(action)"
+        mat-raised-button
+        class="action-button action-button-black"
+        (click)="handleAction(action)">
+        {{ action.label }}
+      </button>
+    </ng-container>
+  </div>
+
   <ng-template #loader>
     <p class="loading-text">Loading table...</p>
   </ng-template>

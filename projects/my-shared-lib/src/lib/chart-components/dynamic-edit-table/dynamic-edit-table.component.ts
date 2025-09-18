@@ -1,4 +1,5 @@
 import { CommonModule } from '@angular/common';
+import { HttpClient } from '@angular/common/http';
 import { Component, Input, OnInit, OnDestroy } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
@@ -21,17 +22,19 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
   loading = true;
   showAddButton = false;
   shouldRender = false;
+  currentFilters: any = {};
 
   private filterSub?: Subscription;
 
   constructor(
     private configService: ConfigService,
-    private globalFilterService: GlobalFilterService
+    private globalFilterService: GlobalFilterService,
+    private http: HttpClient
   ) { }
 
   ngOnInit(): void {
-    // Subscribe to global filters
     this.filterSub = this.globalFilterService.filter$.subscribe((filters) => {
+      this.currentFilters = filters;
       this.checkRenderCondition(filters);
       if (this.shouldRender) {
         this.loadAndRenderTable(filters);
@@ -39,27 +42,24 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
       }
     });
 
-    // Initial load
-    const currentFilters = this.globalFilterService.getCurrentFilters();
-    this.checkRenderCondition(currentFilters);
+    this.currentFilters = this.globalFilterService.getCurrentFilters();
+    this.checkRenderCondition(this.currentFilters);
     if (this.shouldRender) {
-      this.loadAndRenderTable(currentFilters);
-      this.checkShowAddButton(currentFilters);
+      this.loadAndRenderTable(this.currentFilters);
+      this.checkShowAddButton(this.currentFilters);
     }
   }
 
   private checkRenderCondition(filters: any): void {
     const condition = this.data?.renderCondition;
     if (!condition) {
-      this.shouldRender = true; // Always render if no condition
+      this.shouldRender = true;
       return;
     }
-
     if (condition.filter && condition.is) {
       const requiredValues = Array.isArray(condition.is) ? condition.is : [condition.is];
       const filterKey = condition.filter;
       const valueFromFilters = filters?.queryParams?.[filterKey] || filters?.requestParams?.[filterKey];
-
       if (valueFromFilters === undefined) {
         if (requiredValues.includes('get_record')) {
           this.shouldRender = true;
@@ -68,11 +68,10 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
         }
         return;
       }
-
       const currentValues = Array.isArray(valueFromFilters) ? valueFromFilters : [valueFromFilters];
       this.shouldRender = currentValues.some(v => requiredValues.includes(v));
     } else {
-      console.error("Malformed renderCondition in widget config:", this.data);
+      console.error("Malformed renderCondition:", this.data);
       this.shouldRender = true;
     }
   }
@@ -84,8 +83,7 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
       const filterKey = condition.filter;
       const valueFromFilters = filters?.queryParams?.[filterKey] || filters?.requestParams?.[filterKey];
       const currentValues = Array.isArray(valueFromFilters) ? valueFromFilters : (valueFromFilters ? [valueFromFilters] : []);
-      const match = currentValues.some(v => requiredValues.includes(v));
-      this.showAddButton = match;
+      this.showAddButton = currentValues.some(v => requiredValues.includes(v));
     } else {
       this.showAddButton = false;
     }
@@ -107,31 +105,23 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
 
   private loadAndRenderTable(filters?: any): void {
     if (!this.data?.apiUrl) return;
-
     this.loading = true;
-
     this.configService.getApi(this.data.apiUrl, filters, this.data, this.data?.method || 'post').subscribe({
       next: (res: any) => {
         const key = this.data?.key || 'data';
         const responseData = res?.[key] || res;
-
         this.multipleTables = [];
-
         const isMultiTableResponse = Array.isArray(responseData) && responseData.length > 0 && Array.isArray(responseData[0]);
         const tableDataSets = isMultiTableResponse ? responseData : [responseData];
-
         tableDataSets.forEach(tableDataSet => {
           if (!Array.isArray(tableDataSet)) return;
-
           const isHeaderOnly = tableDataSet.length > 0 && tableDataSet.every(item => {
             if (typeof item !== 'object' || item === null) return false;
             const keys = Object.keys(item);
             return keys.length === 1 && (item[keys[0]] === '' || item[keys[0]] === null);
           });
-
           let columns: string[] = [];
           let tableData: any[] = [];
-
           if (isHeaderOnly) {
             columns = tableDataSet.map(item => Object.keys(item)[0]);
             const emptyRow = columns.reduce((acc, col) => ({ ...acc, [col]: '' }), {});
@@ -142,12 +132,10 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
               columns = Object.keys(tableData[0]);
             }
           }
-
           if (columns.length > 0 || tableData.length > 0) {
             this.multipleTables.push({ columns, tableData });
           }
         });
-
         this.loading = false;
       },
       error: () => {
@@ -159,6 +147,35 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
 
   onCellEdit(row: any, columnKey: string, event: any): void {
     row[columnKey] = event.target.value;
+  }
+
+  isActionVisible(action: any): boolean {
+    const condition = action.showOn;
+    if (!condition || !condition.filter || !condition.is) {
+      return true;
+    }
+    const requiredValues = Array.isArray(condition.is) ? condition.is : [condition.is];
+    const filterKey = condition.filter;
+    const valueFromFilters = this.currentFilters?.queryParams?.[filterKey] || this.currentFilters?.requestParams?.[filterKey];
+    if (valueFromFilters === undefined) {
+      return false;
+    }
+    const currentValues = Array.isArray(valueFromFilters) ? valueFromFilters : [valueFromFilters];
+    return currentValues.some(v => requiredValues.includes(v));
+  }
+
+  handleAction(action: any): void {
+    if (action.apiUrl) {
+      const payload = this.multipleTables;
+      console.log(`Performing action: ${action.label}, sending data to ${action.apiUrl}`, payload);
+      this.http.post(action.apiUrl, payload).subscribe({
+        next: (res) => console.log('Action successful', res),
+        error: (err) => console.error('Action failed', err)
+      });
+    } else if (action.label === 'Cancel') {
+      console.log('Cancel action clicked');
+      this.multipleTables = [];
+    }
   }
 
   ngOnDestroy(): void {

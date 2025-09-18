@@ -1,9 +1,7 @@
 .host-container {
   display: flex;
-//   justify-content: center; 
-  align-items: center; /* keeps it at the top, change to center if vertical center */
-  width: 100%;             /* take full available width */
-  padding: 24px 0;         /* optional spacing */
+  justify-content: center;
+  padding: 48px 24px;
 }
 
 .upload-container {
@@ -14,7 +12,7 @@
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
   transition: border-color 0.3s;
   width: 100%;
-  max-width: 550px; /* limits width so it looks centered and neat */
+  max-width: 550px;
 }
 
 .upload-title {
@@ -41,8 +39,8 @@
 }
 
 .upload-dropzone mat-icon {
-  font-size: 24px;
-  color: #000000;
+  font-size: 48px;
+  color: #3b82f6;
   margin-bottom: 8px;
 }
 
@@ -72,4 +70,19 @@
   font-size: 12px;
   color: #6b7280;
   margin-left: 8px;
+}
+
+.component-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #e2e8f0;
+  max-width: 550px;
+  margin: 16px auto 0;
+}
+
+.action-button-black {
+  background-color: #000000;
+  color: #ffffff;
 }

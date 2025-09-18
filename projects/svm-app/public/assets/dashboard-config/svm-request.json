@@ -67,10 +67,14 @@
                     "title": "cspec-table",
                     "apiUrl": "assets/table/edit_table.json",
                     "isPagination": true,
-                     "renderCondition": {
-                      "filter": "action_type",
-                      "is": ["Add Record", "Get Record", "Get Satus"]
-                  },
+                    "renderCondition": {
+                        "filter": "action_type",
+                        "is": [
+                            "Add Record",
+                            "Get Record",
+                            "Get Satus"
+                        ]
+                    },
                     "addRowCondition": {
                         "filter": "action_type",
                         "is": "Add Record"
@@ -81,6 +85,31 @@
                         "action_type",
                         "workflow",
                         "data_file"
+                    ],
+                    "actions": [
+                        {
+                            "label": "Add Record",
+                            "apiUrl": "/api/add-record",
+                            "showOn": {
+                                "filter": "action_type",
+                                "is": "Add Record"
+                            }
+                        },
+                        {
+                            "label": "Submit",
+                            "apiUrl": "/api/add-record",
+                            "showOn": {
+                                "filter": "action_type",
+                                "is": "Add Record"
+                            }
+                        },
+                        {
+                            "label": "Cancel",
+                            "showOn": {
+                                "filter": "action_type",
+                                "is": "Add Record"
+                            }
+                        }
                     ]
                 },
                 {
@@ -90,14 +119,39 @@
                     "title": "Upload Files",
                     "multiple": true,
                     "accept": ".pdf,.docx,.xlsx,.png,.jpg",
-                     "renderCondition": {
-                      "filter": "action_type",
-                      "is": "Upload File"
-                  },
+                    "renderCondition": {
+                        "filter": "action_type",
+                        "is": "Upload File"
+                    },
                     "dependsOnFilters": [
                         "action_type",
                         "workflow",
                         "data_file"
+                    ],
+                    "actions": [
+                        {
+                            "label": "Upload",
+                            "apiUrl": "/api/add-record",
+                            "showOn": {
+                                "filter": "action_type",
+                                "is": "Upload File"
+                            }
+                        },
+                        {
+                            "label": "Submit",
+                            "apiUrl": "/api/add-record",
+                            "showOn": {
+                                "filter": "action_type",
+                                "is": "Upload File"
+                            }
+                        },
+                        {
+                            "label": "Cancel",
+                            "showOn": {
+                                "filter": "action_type",
+                                "is": "Upload File"
+                            }
+                        }
                     ]
                 }
             ]
