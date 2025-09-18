@@ -1,0 +1,252 @@
+{
+  "dashboard-name": "Opportunity Overview",
+  "filters": {
+    "apiUrl": "http://localhost:8085/off_highway/dashboard/drop-down/overview",
+    "content": [
+      {
+        "name": "Region",
+        "key": "region",
+        "options": "region",
+        "type": "dropdown",
+        "isMultiSelect": true
+      },
+      {
+        "name": "DBU/EBU Direct",
+        "key": "dbu_ebu_direct",
+        "options": "dbu_ebu_direct",
+        "type": "dropdown",
+        "isMultiSelect": true
+      },
+      {
+        "name": "Engine-Model",
+        "key": "engine_model_1",
+        "options": "engine_model_1",
+        "type": "dropdown",
+        "isMultiSelect": true
+      },
+      {
+        "name": "Certification",
+        "key": "cert_ps",
+        "options": "cert_ps",
+        "type": "dropdown",
+        "isMultiSelect": true
+      },
+      {
+        "name": "Segment",
+        "key": "application_id",
+        "options": "application_id",
+        "type": "dropdown",
+        "isMultiSelect": true
+      },
+      {
+        "name": "Sub-Segment",
+        "key": "sub_segment",
+        "options": "sub_segment",
+        "type": "dropdown",
+        "isMultiSelect": true
+      },
+      {
+        "name": "Customer Type",
+        "key": "dropdown_customer_category_filter",
+        "options": "dropdown_customer_category_filter",
+        "type": "dropdown",
+        "isMultiSelect": true
+      },
+      {
+        "name": "Customer Name",
+        "key": "customer_name",
+        "options": "customer_name",
+        "type": "dropdown",
+        "isMultiSelect": true
+      },
+      {
+        "name": "AEX",
+        "key": "aex_24_23",
+        "options": "aex_24_23",
+        "type": "dropdown",
+        "isMultiSelect": true
+      },
+      {
+        "name": "Customer Spec",
+        "key": "customer_spec",
+        "options": "customer_spec",
+        "type": "dropdown",
+        "isMultiSelect": false
+
+      },
+      {
+        "apiUrl": "assets/dropdown-filtering-configs/pricing-strategy-config.json",
+        "name": "Pricing Strategy",
+        "key": "pricing_strategy",
+        "options": "data",
+        "type": "dropdown",
+        "isQueryParam": true,
+        "method": "get",
+        "isfirstOptionDefault": true
+      }
+    ]
+  },
+  "pageContent": [
+    {
+      "id": "row1",
+      "columns": [
+        {
+          "widgetId": "widget1",
+          "type": "treemap-chart",
+          "title": "Opportunity by Segment and Customer",
+          "class": "col-12 col-md-6 col-sm-12 col-lg-6",
+          "apiUrl": "http://localhost:8085/api/v1/grouped-dropdown",
+          "series": "data",
+          "useQueryParams": true,
+          "useCommaStat": true,
+          "triggerFilterEvent": true,
+          "filterKey": [
+            "application_id"
+          ],
+          "filterListner": [
+            "widget6",
+            "widget7"
+          ],
+          "tooltipLabels": {
+            "parent": "Segment",
+            "child": "Customer Name",
+            "value": "Opportunity $",
+            "sales": "Current Engine System Sales $"
+          }
+        },
+        {
+          "widgetId": "widget2",
+          "rows": [
+            {
+              "id": "row2",
+              "title": "Sales Opportunity",
+              "columns": [
+                {
+                  "widgetId": "widget3",
+                  "type": "number-stats",
+                  "key": "engineSystemSales",
+                  "parentKey": "opportunity",
+                  "value": "data",
+                  "title": "Engine System Sales (2024)",
+                  "class": "col-4 col-md-6 col-sm-12 col-lg-4",
+                  "bgColor": "rgb(240, 240, 240)",
+                  "apiUrl": "http://localhost:8085/api/v1/grouped-dropdown/financial-summary",
+                  "prefix": "$",
+                  "useFormatStat": true,
+
+                  "useQueryParams": true,
+                  "filterListner": [
+                    "widget1",
+                    "widget6",
+                    "widget7"
+                  ]
+                },
+                {
+                  "widgetId": "widget4",
+                  "type": "number-stats",
+                  "key": "opportunity",
+                  "parentKey": "opportunity",
+                  "value": "data",
+                  "title": "Opportunity($)",
+                  "class": "col-4 col-md-6 col-sm-12 col-lg-4",
+                  "bgColor": "rgb(240, 240, 240)",
+                  "description": "Current Sale ",
+                  "apiUrl": "http://localhost:8085/api/v1/grouped-dropdown/financial-summary",
+                  "prefix": "$",
+                  "useFormatStat": true,
+
+                  "useQueryParams": true,
+
+                  "filterListner": [
+                    "widget1",
+                    "widget6",
+                    "widget7"
+                  ]
+                },
+                {
+                  "widgetId": "widget5",
+                  "type": "number-stats",
+                  "key": "opportunity%",
+                  "parentKey": "opportunity",
+                  "value": "data",
+                  "title": "Opportunity(%)",
+                  "class": "col-4 col-md-6 col-sm-12 col-lg-4",
+                  "bgColor": "rgb(240, 240, 240)",
+                  "description": "Current Sale ",
+                  "apiUrl": "http://localhost:8085/api/v1/grouped-dropdown/financial-summary",
+                  "useFormatStat": true,
+
+                  "useQueryParams": true,
+
+                  "filterListner": [
+                    "widget1",
+                    "widget6",
+                    "widget7"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "row3",
+              "columns": [
+                {
+                  "widgetId": "widget6",
+                  "type": "horizontal-bar-chart",
+                  "title": "Opportunity $",
+                  "class": "col-12 col-md-6 col-sm-12 col-lg-6",
+                  "apiUrl": "http://localhost:8085/api/v1/grouped-dropdown/opportunity-summary",
+                  "xAxis": "data.value",
+                  "yAxis": {
+                    "type": "category",
+                    "dataKey": "data.category"
+                  },
+                  "series": "data.value",
+                  "orientation": "left",
+                  "barColor": "#A8D5BA",
+                  "useQueryParams": true,
+                  "useFormatStat": true,
+                  "useCommaStat": true,
+                  "filterKey": "engine_model_1",
+                  "filterListner": [
+                    "widget1",
+                    "widget7"
+                  ],
+                  "triggerFilterEvent": true,
+                  "tooltipLabels": {
+                    "category": "Engine Model",
+                    "value": "Opportunity $"
+                  }
+                },
+                {
+                  "widgetId": "widget7",
+                  "type": "horizontal-bar-chart",
+                  "title": "Sales",
+                  "class": "col-12 col-md-6 col-sm-12 col-lg-6",
+                  "apiUrl": "http://localhost:8085/api/v1/grouped-dropdown/sales-summary",
+                  "xAxis": "data.value",
+                  "yAxis": "data.category",
+                  "series": "data.value",
+                  "orientation": "right",
+                  "barColor": "#D3D3D3",
+                  "useQueryParams": true,
+                  "useFormatStat": true,
+                  "useCommaStat": true,
+                  "filterKey": "engine_model_1",
+                  "filterListner": [
+                    "widget1",
+                    "widget6"
+                  ],
+                  "triggerFilterEvent": true,
+                  "tooltipLabels": {
+                    "category": "Engine Model",
+                    "value": "Sales $"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

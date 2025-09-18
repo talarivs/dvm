@@ -1,0 +1,7 @@
+{
+  "sliderConfigs": {
+    "priceChangeSlider": {
+      "apiUrl": "assets/charts-config/slider-config.json"
+    }
+  }
+}

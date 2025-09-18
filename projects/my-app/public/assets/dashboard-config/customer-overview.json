@@ -1,7 +1,7 @@
 {
   "dashboard-name": "Customer Overview",
   "filters": {
-    "apiUrl": "/off_highway/dashboard/drop-down/overview",
+    "apiUrl": "http://localhost:8085/off_highway/dashboard/drop-down/overview",
     "content": [
       {
         "name": "Region",
@@ -89,7 +89,7 @@
         "key": "download",
         "label": "downlaod",
         "type": "icon",
-        "apiUrl":"/off_highway/dashboard/downloadOption?key=excel"
+        "apiUrl":"http://localhost:8085/off_highway/dashboard/downloadOption?key=excel"
       }
     ]
   },
@@ -103,7 +103,7 @@
           "type": "combined-chart",
           "title": "Opprtunity by Segment and Customer",
           "class": "col-12 col-md-10 col-sm-12 col-lg-6",
-          "apiUrl": "/api/v1/price-performance/data",
+          "apiUrl": "http://localhost:8085/api/v1/price-performance/data",
           "xAxisLabel": "HP",
           "yAxisLabel": "ESP(in Ks)",
           "chartConfig": [
@@ -160,7 +160,7 @@
           "type": "drill-down",
           "title": "Opprtunity by Segment and Customer",
           "class": "col-12 col-md-10 col-sm-12 col-lg-6",
-          "apiUrl": "/off_highway/dashboard/impactCustomer",
+          "apiUrl": "http://localhost:8085/off_highway/dashboard/impactCustomer",
           "headers": [
             {
               "name": "Customer Name",

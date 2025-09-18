@@ -1,7 +1,7 @@
 {
   "dashboard-name": "Opportunity Overview",
   "filters": {
-    "apiUrl": "/off_highway/dashboard/drop-down/overview",
+    "apiUrl": "http://localhost:8085/off_highway/dashboard/drop-down/overview",
     "content": [
       {
         "name": "Region",
@@ -95,7 +95,7 @@
           "type": "treemap-chart",
           "title": "Opportunity by Segment and Customer",
           "class": "col-12 col-md-6 col-sm-12 col-lg-6",
-          "apiUrl": "/api/v1/grouped-dropdown",
+          "apiUrl": "http://localhost:8085/api/v1/grouped-dropdown",
           "series": "data",
           "useQueryParams": true,
           "useCommaStat": true,
@@ -130,7 +130,7 @@
                   "title": "Engine System Sales (2024)",
                   "class": "col-4 col-md-6 col-sm-12 col-lg-4",
                   "bgColor": "rgb(240, 240, 240)",
-                  "apiUrl": "/api/v1/grouped-dropdown/financial-summary",
+                  "apiUrl": "http://localhost:8085/api/v1/grouped-dropdown/financial-summary",
                   "prefix": "$",
                   "useFormatStat": true,
 
@@ -151,7 +151,7 @@
                   "class": "col-4 col-md-6 col-sm-12 col-lg-4",
                   "bgColor": "rgb(240, 240, 240)",
                   "description": "Current Sale ",
-                  "apiUrl": "/api/v1/grouped-dropdown/financial-summary",
+                  "apiUrl": "http://localhost:8085/api/v1/grouped-dropdown/financial-summary",
                   "prefix": "$",
                   "useFormatStat": true,
 
@@ -173,7 +173,7 @@
                   "class": "col-4 col-md-6 col-sm-12 col-lg-4",
                   "bgColor": "rgb(240, 240, 240)",
                   "description": "Current Sale ",
-                  "apiUrl": "/api/v1/grouped-dropdown/financial-summary",
+                  "apiUrl": "http://localhost:8085/api/v1/grouped-dropdown/financial-summary",
                   "useFormatStat": true,
 
                   "useQueryParams": true,
@@ -194,7 +194,7 @@
                   "type": "horizontal-bar-chart",
                   "title": "Opportunity $",
                   "class": "col-12 col-md-6 col-sm-12 col-lg-6",
-                  "apiUrl": "/api/v1/grouped-dropdown/opportunity-summary",
+                  "apiUrl": "http://localhost:8085/api/v1/grouped-dropdown/opportunity-summary",
                   "xAxis": "data.value",
                   "yAxis": {
                     "type": "category",
@@ -222,7 +222,7 @@
                   "type": "horizontal-bar-chart",
                   "title": "Sales",
                   "class": "col-12 col-md-6 col-sm-12 col-lg-6",
-                  "apiUrl": "/api/v1/grouped-dropdown/sales-summary",
+                  "apiUrl": "http://localhost:8085/api/v1/grouped-dropdown/sales-summary",
                   "xAxis": "data.value",
                   "yAxis": "data.category",
                   "series": "data.value",

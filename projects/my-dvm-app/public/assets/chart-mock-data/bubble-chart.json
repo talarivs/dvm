@@ -1,0 +1,97 @@
+{
+  "chartDataByYear": {
+    "2023": {
+      "apiUrl": "assets/charts-config/bubble-chart-config.json",
+      "series": [
+        {
+          "type": "scatter",
+          "name": "1990",
+          "dataKey": "year2023[0]"
+        },
+        {
+          "type": "scatter",
+          "name": "2015",
+          "dataKey": "year2023[1]"
+        }
+      ]
+    },
+    "2024": {
+      "apiUrl": "assets/charts-config/bubble-chart-config.json",
+      "series": [
+        {
+          "type": "scatter",
+          "name": "1990",
+          "dataKey": "year2024[0]"
+        },
+        {
+          "type": "scatter",
+          "name": "2015",
+          "dataKey": "year2024[1]"
+        }
+      ]
+    },
+    "2025": {
+      "apiUrl": "assets/charts-config/bubble-chart-config.json",
+      "series": [
+        {
+          "type": "scatter",
+          "name": "1990",
+          "dataKey": "year2025[0]"
+        },
+        {
+          "type": "scatter",
+          "name": "2015",
+          "dataKey": "year2025[1]"
+        }
+      ]
+    }
+  },
+  "chartDataByRegion": {
+    "Asia": {
+      "apiUrl": "assets/charts-config/bubble-chart-config.json",
+      "series": [
+        {
+          "type": "scatter",
+          "name": "1990",
+          "dataKey": "region.Asia[0]"
+        },
+        {
+          "type": "scatter",
+          "name": "2015",
+          "dataKey": "region.Asia[1]"
+        }
+      ]
+    },
+    "Europe": {
+      "apiUrl": "assets/charts-config/bubble-chart-config.json",
+      "series": [
+        {
+          "type": "scatter",
+          "name": "1990",
+          "dataKey": "region.Europe[0]"
+        },
+        {
+          "type": "scatter",
+          "name": "2015",
+          "dataKey": "region.Europe[1]"
+        }
+      ]
+    },
+    "US": {
+      "apiUrl": "assets/charts-config/bubble-chart-config.json",
+      "series": [
+        {
+          "type": "scatter",
+          "name": "1990",
+          "dataKey": "region.US[0]"
+        },
+        {
+          "type": "scatter",
+          "name": "2015",
+          "dataKey": "region.US[1]"
+        }
+      ]
+    }
+  }
+}
+
