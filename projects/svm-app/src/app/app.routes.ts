@@ -6,7 +6,7 @@ import { AuthGuard } from './shared/guards/auth.guard';
 export const routes: Routes = [
   {
     path: '',
-    redirectTo: 'example-dashboard',
+    redirectTo: 'svm-request',
     pathMatch: 'full',
   },
   {

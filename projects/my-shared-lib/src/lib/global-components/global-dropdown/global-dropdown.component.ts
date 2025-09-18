@@ -87,12 +87,12 @@ export class GlobalDropdownComponent
   ngOnChanges(changes: SimpleChanges): void {
     if (!!this.data?.apiUrl) {
       const filters = this.globalFilterService.getCurrentFilters();
-      console.log("c]",filters)
+     
       this.configService
         .getApi(this.data?.apiUrl, filters,this.data, this.data?.method)
         .subscribe({
           next: (res) => {
-            console.log("res",res)
+         
             this.options = res?.data || [];
             this.filteredOptions = this.options;
             this.data.optionsList = this.options;
@@ -147,12 +147,7 @@ export class GlobalDropdownComponent
   }
 
   onChange(event: any): void {
-    console.log(
-      'Dropdown onChange triggered. Selected:',
-      this.selected,
-      'Event:',
-      event
-    );
+    
     if (this.suppressSelectionChange) return;
     this.onChangeFn(this.selected);
     this.onTouchedFn();
@@ -160,15 +155,9 @@ export class GlobalDropdownComponent
     const valueToEmit = this.data?.isMultiSelect
       ? this.selected
       : [this.selected];
-    console.log('Dropdown valueToEmit:', valueToEmit);
+   
 
     if (this.data?.key) {
-      console.log(
-        'Dropdown updating global filter. Key:',
-        this.data.key,
-        'Value:',
-        valueToEmit
-      );
       this.globalFilterService.activeFilter = this.data?.key;
       this.globalFilterService.updateFilterSelection(
         this.data?.key,
@@ -181,7 +170,7 @@ export class GlobalDropdownComponent
   }
 
   onItemClick(item: any): void {
-    console.log('Dropdown onItemClick triggered. Item:', item);
+
     if (!this.data?.isMultiSelect) {
       if (this.selected === item) {
         // Unselect if same item clicked again
@@ -190,18 +179,9 @@ export class GlobalDropdownComponent
         this.onTouchedFn();
 
         const valueToEmit = [this.selected];
-        console.log(
-          'Dropdown onItemClick (unselect) valueToEmit:',
-          valueToEmit
-        );
+       
 
         if (this.data?.key) {
-          console.log(
-            'Dropdown onItemClick (unselect) updating global filter. Key:',
-            this.data.key,
-            'Value:',
-            valueToEmit
-          );
           this.globalFilterService.activeFilter = this.data?.key;
           this.globalFilterService.updateFilterSelection(
             this.data.key,

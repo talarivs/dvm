@@ -15,17 +15,16 @@
                 "apiUrl": "assets/filter/workflow.json",
                 "name": "Workflow",
                 "functionName": "DropdownWorkflowRead",
-                    "version": "1.0",
-                    "attributeNames": [
-                        "workflows"
-                    ],
+                "version": "1.0",
+                "attributeNames": [
+                    "workflows"
+                ],
                 "entity": "workflow_store",
                 "key": "workflow",
                 "options": "workflow",
                 "type": "dropdown",
                 "isMultiSelect": false,
                 "isQueryParam": true,
-            
                 "method": "post"
             },
             {
@@ -35,11 +34,11 @@
                 "useQueryParam": true,
                 "method": "post",
                 "functionName": "DropdownWorkflowRead",
-                    "version": "1.0",
-                    "attributeNames": [
-                        "workflows"
-                    ],
-                    "entity": "workflow_store",
+                "version": "1.0",
+                "attributeNames": [
+                    "workflows"
+                ],
+                "entity": "workflow_store",
                 "key": "data_file",
                 "options": "data_file",
                 "type": "dropdown",
@@ -68,8 +67,25 @@
                     "title": "cspec-table",
                     "apiUrl": "assets/table/edit_table.json",
                     "isPagination": true,
+                    "addRowCondition": {
+                        "filter": "action_type",
+                        "is": "Add Record"
+                    },
                     "useQueryParam": true,
                     "isEditable": true,
+                    "dependsOnFilters": [
+                        "action_type",
+                        "workflow",
+                        "data_file"
+                    ]
+                },
+                {
+                    "widgetId": "widgetUploadFiles",
+                    "type": "upload-file",
+                    "class": "col-12 col-md-6 col-lg-6",
+                    "title": "Upload Supporting Documents",
+                    "multiple": true,
+                    "accept": ".pdf,.docx,.xlsx,.png,.jpg",
                     "dependsOnFilters": [
                         "action_type",
                         "workflow",

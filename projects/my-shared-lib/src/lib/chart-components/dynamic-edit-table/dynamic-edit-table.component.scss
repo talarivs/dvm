@@ -24,8 +24,7 @@
   color: #333;
 
   table-layout: auto;  /* auto width based on content */
-  min-width: max-content; /* ensure it stretches as wide as content */
-  width: auto;          /* no forced 100% */
+  width: 100%;      /* fill container width */
   white-space: nowrap;  /* keep content in one line */
 }
 
@@ -45,6 +44,7 @@
   letter-spacing: 0.5px;
   border-right: 1px solid #e2e8f0;
   white-space: nowrap; /* headers also don’t wrap */
+  min-width: 180px; /* minimum column width */
 }
 
 .table-header th:last-child {
@@ -58,6 +58,7 @@
   vertical-align: middle;
   transition: background 0.2s ease;
   border-right: 1px solid #e2e8f0;
+  min-width: 180px; /* minimum column width */
 }
 
 .custom-table td:last-child {
@@ -93,3 +94,25 @@
   font-size: 15px;
   padding: 20px;
 }
+
+/* Table Actions */
+.table-actions {
+  display: flex;
+  justify-content: flex-start;
+  padding: 12px 4px;
+}
+
+.add-row-btn {
+  background-color: #e6e5e5;
+  color: rgb(14, 14, 14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease;
+}
+
+.add-row-btn:hover {
+  background-color: #dcdcdc;
+}
+
+

@@ -27,6 +27,12 @@
   </div>
 </div>
 
+<div class="table-actions" *ngIf="showAddButton">
+  <button mat-icon-button class="add-row-btn" (click)="addRow()" matTooltip="Add a new row">
+    <mat-icon>add</mat-icon>
+  </button>
+</div>
+
 <ng-template #loader>
   <p class="loading-text">Loading table...</p>
 </ng-template>

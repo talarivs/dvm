@@ -1,0 +1,43 @@
+<div class="upload-container">
+  <h3 class="upload-title">{{ title }}</h3>
+
+  <!-- Drag and Drop Zone -->
+  <div
+    class="upload-dropzone"
+    [class.dragging]="isDragging"
+    (drop)="onDrop($event)"
+    (dragover)="onDragOver($event)"
+    (dragleave)="onDragLeave($event)"
+  >
+    <mat-icon>cloud_upload</mat-icon>
+    <p>Drag & drop files here or</p>
+    <button mat-raised-button color="primary" (click)="fileInput.click()">
+      Browse
+    </button>
+    <input
+      #fileInput
+      type="file"
+      [multiple]="multiple"
+      [accept]="accept"
+      hidden
+      (change)="onFileSelected($event)"
+    />
+  </div>
+
+  <!-- File List -->
+  <div class="file-list" *ngIf="files.length > 0">
+    <div class="file-item" *ngFor="let file of files; let i = index">
+      <mat-icon>insert_drive_file</mat-icon>
+      <span class="file-name">{{ file.name }}</span>
+      <span class="file-size">({{ file.size / 1024 | number : '1.0-0' }} KB)</span>
+      <button
+        mat-icon-button
+        color="warn"
+        matTooltip="Remove file"
+        (click)="removeFile(i)"
+      >
+        <mat-icon>delete</mat-icon>
+      </button>
+    </div>
+  </div>
+</div>

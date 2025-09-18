@@ -178,7 +178,7 @@ createPayload(filters: { [key: string]: any } = {}, attributeNames: string[] = [
 getApi(url: string, filters?: any, data?: any, method = 'post'): Observable<any> {
 
   // const useQueryParams = filters?.useQueryParams === true;
-  console.log("filters",filters)
+  
 
   const payload = {
     functionName: data?.functionName || '',
@@ -201,7 +201,7 @@ getApi(url: string, filters?: any, data?: any, method = 'post'): Observable<any>
 
 
   getDropdownOptions(url: string, payload: any): Observable<any> {
-    console.log("payload",payload)
+    
     return this.http.post(url, payload);
   }
 

@@ -359,7 +359,7 @@ export class GlobalFilterComponent {
       }
     }
   });
-  console.log("query params",queryParams)
+ 
 
   return queryParams;
   
@@ -482,7 +482,7 @@ export class GlobalFilterComponent {
     .filter(Boolean);
 
 
-    console.log("default filter",dynamicFilters)
+   
   // Fix chaining of logicalOperator
   if (dynamicFilters.length > 0) {
     dynamicFilters[dynamicFilters.length - 1].logicalOperator = '';
