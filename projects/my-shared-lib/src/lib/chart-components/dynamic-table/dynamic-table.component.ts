@@ -126,7 +126,7 @@ private updateTotalBudget() {
   }, 0);
 
   // Format the total budget with 5 decimal places
-  this.totalBudget = parseFloat(this.totalBudget.toFixed(5));
+  this.totalBudget = parseFloat(this.totalBudget.toFixed(1));
 }
 
   // Toggle one row
@@ -213,11 +213,6 @@ private updateTotalBudget() {
           this.data.attributeNames = res[filterKey].attributes || [];
           this.data.headers = res[filterKey].headres || [];
 
-          // Force width for Project Title column
-          this.data.headers = this.data.headers.map((col: any) =>
-            col.name === 'Project Title' ? { ...col, width: 800 } : col,
-            
-          );
           this.filters = {
             ...this.filters,
             ...this.data.additionalFilters.reduce((acc: any, obj: any) => {
@@ -237,6 +232,29 @@ private updateTotalBudget() {
     this.getRows();
   }
 }
+
+availableBudget: number | null = null;
+
+onBudgetInput(event: Event) {
+  const input = event.target as HTMLInputElement;
+
+  // Allow only digits and a single decimal point
+  input.value = input.value
+    .replace(/[^0-9.]/g, '')      // Remove any invalid characters
+    .replace(/(\..*)\./g, '$1');  // Keep only the first decimal point
+
+  if (input.value) {
+    // Convert to float and round to 1 decimal place
+    this.availableBudget = parseFloat(parseFloat(input.value).toFixed(1));
+  } else {
+    this.availableBudget = null;
+  }
+}
+
+
+
+
+
 
 
   getRows() {

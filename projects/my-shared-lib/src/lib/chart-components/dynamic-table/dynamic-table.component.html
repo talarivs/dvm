@@ -55,9 +55,17 @@
       <label>Total Budget for Selected Projects ($M)</label>
       <div class="budget-box">{{ totalBudget || 0 }}</div>
     </div>
-    <div class="budget-item">
-      <label>Available Budget ($M)</label> <input class="budget-box" />
-    </div>
+        <div class="budget-item">
+          <label>Available Budget ($M)</label>
+          <input 
+              class="budget-box" 
+              type="text" 
+              step="1" 
+              (input)="onBudgetInput($event)" 
+              [value]="availableBudget"
+          />
+        </div>
+
 
     <div *ngIf="isEditMode" class="tool-box">
       <mat-icon
@@ -113,7 +121,7 @@
     [scrollbarH]="true"
   >
     <!-- S.No Column (row numbering) -->
-    <ngx-datatable-column name="S.No" [width]="80" [sortable]="false">
+    <ngx-datatable-column name="S.No" [width]="60" [sortable]="false">
       <ng-template ngx-datatable-header-template>
         <div style="display:flex; align-items:center; justify-content:flex-start; font-weight:600;">
           S.No
@@ -153,7 +161,7 @@
       <ngx-datatable-column
         [name]="column.name"
         [prop]="column.prop"
-        [width]="column.width || 180"
+        [width]="column.name === 'Project Title' ? 800 :column.name === 'Model'? 120 : column.name==='Segment'? 120: column.name==='Type' ? 120:column.name==='Platform' ? 120: column.name==='Zone' ? 120:column.name==='' ? 120: (column.width || 180)"
         *ngIf="!column.showOnEdit || (column.showOnEdit && isEditMode)"
       >
         <ng-template ngx-datatable-header-template>
@@ -162,6 +170,7 @@
             style="width: 100%; height: 100%; display: flex; align-items: center;"
           >
             {{ column.name }}
+
             <span *ngIf="column.isNull === false"> **</span>
           </div>
         </ng-template>
