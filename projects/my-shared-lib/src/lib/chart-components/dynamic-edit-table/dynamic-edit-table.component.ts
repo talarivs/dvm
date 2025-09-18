@@ -21,6 +21,7 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
   columns: string[] = [];
   loading = true;
   showAddButton = false;
+  shouldRender = false;
 
   private filterSub?: Subscription;
 
@@ -32,14 +33,51 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     // Subscribe to global filters
     this.filterSub = this.globalFilterService.filter$.subscribe((filters) => {
-      this.loadAndRenderTable(filters);
-      this.checkShowAddButton(filters);
+      this.checkRenderCondition(filters);
+      if (this.shouldRender) {
+        this.loadAndRenderTable(filters);
+        this.checkShowAddButton(filters);
+      }
     });
 
     // Initial load
     const currentFilters = this.globalFilterService.getCurrentFilters();
-    this.loadAndRenderTable(currentFilters);
-    this.checkShowAddButton(currentFilters);
+    this.checkRenderCondition(currentFilters);
+    if (this.shouldRender) {
+      this.loadAndRenderTable(currentFilters);
+      this.checkShowAddButton(currentFilters);
+    }
+  }
+
+  private checkRenderCondition(filters: any): void {
+    const condition = this.data?.renderCondition;
+    if (!condition) {
+      this.shouldRender = true; // Always render if no condition
+      return;
+    }
+
+    if (condition.filter && condition.is) {
+      const requiredValues = Array.isArray(condition.is) ? condition.is : [condition.is];
+      const filterKey = condition.filter;
+      const valueFromFilters = filters?.queryParams?.[filterKey] || filters?.requestParams?.[filterKey];
+
+      if (valueFromFilters === undefined) {
+        // If filter is not set, check if a default state (like 'get_record') should be rendered
+        if (requiredValues.includes('get_record')) {
+          this.shouldRender = true;
+        } else {
+          this.shouldRender = false;
+        }
+        return;
+      }
+
+      const currentValues = Array.isArray(valueFromFilters) ? valueFromFilters : [valueFromFilters];
+      this.shouldRender = currentValues.some(v => requiredValues.includes(v));
+    } else {
+      // Render if condition is malformed, but log an error
+      console.error("Malformed renderCondition in widget config:", this.data);
+      this.shouldRender = true;
+    }
   }
 
   private checkShowAddButton(filters: any): void {
@@ -48,15 +86,8 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
       const requiredValues = Array.isArray(condition.is) ? condition.is : [condition.is];
 
       const filterKey = condition.filter;
-      // Filters can be in queryParams or requestParams, based on `isQueryParam` flag in config.
       const valueFromFilters = filters?.queryParams?.[filterKey] || filters?.requestParams?.[filterKey];
-
-      // The value from the filter service can be a single value or an array. Ensure we check against an array.
       const currentValues = Array.isArray(valueFromFilters) ? valueFromFilters : (valueFromFilters ? [valueFromFilters] : []);
-
-      console.log("currentValue from filters", currentValues);
-
-      // Check if any of the current values from the filter match any of the required values from the config.
       const match = currentValues.some(v => requiredValues.includes(v));
       this.showAddButton = match;
 
@@ -75,11 +106,8 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
 
     this.loading = true;
 
-
-    console.log("filters",filters);
     this.configService.getApi(this.data.apiUrl, filters, this.data, this.data?.method || 'post').subscribe({
       next: (res: any) => {
-        // Use key from config (default to "data")
         const key = this.data?.key || 'data';
         const responseData = res?.[key] || res;
 
@@ -91,7 +119,6 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
               return false;
             }
             const keys = Object.keys(item);
-            // It should handle if value is null or empty
             return keys.length === 1 && (item[keys[0]] === '' || item[keys[0]] === null);
           });
 
@@ -102,9 +129,9 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
         } else {
           this.tableData = Array.isArray(responseData) ? responseData : [];
           if (this.tableData.length > 0) {
-            this.columns = Object.keys(this.tableData[0]); // Dynamic columns
+            this.columns = Object.keys(this.tableData[0]);
           } else {
-            this.columns = []; // if no data then columns should be empty
+            this.columns = [];
           }
         }
         this.loading = false;

@@ -67,6 +67,10 @@
                     "title": "cspec-table",
                     "apiUrl": "assets/table/edit_table.json",
                     "isPagination": true,
+                     "renderCondition": {
+                      "filter": "action_type",
+                      "is": ["Add Record", "Get Record", "Get Satus"]
+                  },
                     "addRowCondition": {
                         "filter": "action_type",
                         "is": "Add Record"
@@ -83,9 +87,13 @@
                     "widgetId": "widgetUploadFiles",
                     "type": "upload-file",
                     "class": "col-12 col-md-6 col-lg-6",
-                    "title": "Upload Supporting Documents",
+                    "title": "Upload Files",
                     "multiple": true,
                     "accept": ".pdf,.docx,.xlsx,.png,.jpg",
+                     "renderCondition": {
+                      "filter": "action_type",
+                      "is": "Upload File"
+                  },
                     "dependsOnFilters": [
                         "action_type",
                         "workflow",

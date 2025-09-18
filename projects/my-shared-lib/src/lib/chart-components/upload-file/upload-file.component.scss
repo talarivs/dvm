@@ -1,3 +1,11 @@
+.host-container {
+  display: flex;
+//   justify-content: center; 
+  align-items: center; /* keeps it at the top, change to center if vertical center */
+  width: 100%;             /* take full available width */
+  padding: 24px 0;         /* optional spacing */
+}
+
 .upload-container {
   border: 2px dashed #d1d5db;
   border-radius: 12px;
@@ -5,6 +13,8 @@
   background: #fff;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
   transition: border-color 0.3s;
+  width: 100%;
+  max-width: 550px; /* limits width so it looks centered and neat */
 }
 
 .upload-title {
@@ -12,6 +22,7 @@
   font-weight: 600;
   margin-bottom: 16px;
   color: #1e293b;
+  text-align: center;
 }
 
 .upload-dropzone {
@@ -30,8 +41,8 @@
 }
 
 .upload-dropzone mat-icon {
-  font-size: 48px;
-  color: #3b82f6;
+  font-size: 24px;
+  color: #000000;
   margin-bottom: 8px;
 }
 
