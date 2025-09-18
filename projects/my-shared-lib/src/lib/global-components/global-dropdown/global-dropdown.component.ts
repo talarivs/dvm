@@ -86,10 +86,13 @@ export class GlobalDropdownComponent
 
   ngOnChanges(changes: SimpleChanges): void {
     if (!!this.data?.apiUrl) {
+      const filters = this.globalFilterService.getCurrentFilters();
+      console.log("c]",filters)
       this.configService
-        .getApi(this.data?.apiUrl, null,this.data, this.data?.method)
+        .getApi(this.data?.apiUrl, filters,this.data, this.data?.method)
         .subscribe({
           next: (res) => {
+            console.log("res",res)
             this.options = res?.data || [];
             this.filteredOptions = this.options;
             this.data.optionsList = this.options;

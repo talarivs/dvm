@@ -24,12 +24,16 @@
                 "options": "workflow",
                 "type": "dropdown",
                 "isMultiSelect": false,
-                "isQueryParam": true
+                "isQueryParam": true,
+            
+                "method": "post"
             },
             {
                 "apiUrl": "assets/filter/data-file.json",
                 "name": "Data File",
                 "isQueryParam": true,
+                "useQueryParam": true,
+                "method": "post",
                 "functionName": "DropdownWorkflowRead",
                     "version": "1.0",
                     "attributeNames": [
@@ -64,6 +68,7 @@
                     "title": "cspec-table",
                     "apiUrl": "assets/table/edit_table.json",
                     "isPagination": true,
+                    "useQueryParam": true,
                     "isEditable": true,
                     "dependsOnFilters": [
                         "action_type",
