@@ -47,6 +47,7 @@
                         {
                             "name": "Project Title",
                             "prop": "title",
+                            "width":800,
                             "editable": true
                         },
                         {

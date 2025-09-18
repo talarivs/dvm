@@ -113,21 +113,8 @@ export class DynamicTableComponent {
     return isParenNegative ? -Math.abs(n) : n;
   }
 
-  /** Recalculate total budget from selected rows' total_cost (robust to strings with commas) */
-private updateTotalBudget() {
-  this.totalBudget = this.selectedRows.reduce((sum, row) => {
-    const cost = this.parseNumeric(row?.total_cost);
 
-    // Convert the cost from millions to the standard number format
-    const convertedCost = cost / 1000000;  // Divide by 1 million to convert to standard format
 
-    // Return the sum of all costs
-    return sum + convertedCost;
-  }, 0);
-
-  // Format the total budget with 5 decimal places
-  this.totalBudget = parseFloat(this.totalBudget.toFixed(1));
-}
 
   // Toggle one row
   toggleRow(row: any) {
@@ -203,8 +190,12 @@ private updateTotalBudget() {
   //     this.getRows();
   //   }
   // }
-  private loadAndRenderChart(filters?: any): void {
+note: boolean = false;
+NotInM: boolean = false;
+
+private loadAndRenderChart(filters?: any): void {
   this.isLoading = true;
+
   if (this.data.multiHeader) {
     this.configService.getConfigData(this.data.headerUrl).subscribe({
       next: (res: any) => {
@@ -213,25 +204,72 @@ private updateTotalBudget() {
           this.data.attributeNames = res[filterKey].attributes || [];
           this.data.headers = res[filterKey].headres || [];
 
+          // Set `note` to true if any column name starts with "DOI -"
+          this.note = this.data.headers.some((col: any) => col.name?.startsWith('DOI -'));
+
+          // Set `NotInM` to true if any column name starts with "Investment Estimate" or "DOI"
+          this.NotInM = this.data.headers.some(
+            (col: any) => col.name?.startsWith('Investment Estimate') || col.name?.startsWith('DOI')
+          );
+
+          console.log('note:', this.note, 'NotInM:', this.NotInM);
+
+          // Merge additional filters and load rows
           this.filters = {
             ...this.filters,
-            ...this.data.additionalFilters.reduce((acc: any, obj: any) => {
-              return { ...acc, ...obj };
-            }, {}),
+            ...this.data.additionalFilters.reduce((acc: any, obj: any) => ({ ...acc, ...obj }), {}),
           };
           this.getRows();
         } else {
           console.log(`No data found for filter key: ${filterKey}`);
           this.data.attributeNames = [];
           this.data.headers = [];
+          this.note = false;
+          this.NotInM = false;
         }
       },
-      error: () => {},
+      error: () => {
+        this.note = false;
+        this.NotInM = false;
+      },
     });
   } else {
     this.getRows();
+    this.note = false;
+    this.NotInM = false;
   }
 }
+
+
+  /** Recalculate total budget from selected rows' total_cost (robust to strings with commas) */
+private updateTotalBudget() {
+  this.totalBudget = this.selectedRows.reduce((sum, row) => {
+
+    if(this.NotInM){
+      console.log('NotInM is true, using cost as-is.');
+                
+      const cost= this.parseNumeric(row?.investment_testing);
+      const finalCost = cost;
+      console.log('Row cost:', row?.investment_testing, 'Parsed cost:', cost, 'Final cost:', finalCost);
+      return sum + finalCost;
+    }
+    else{
+    const cost = this.parseNumeric(row?.total_cost);
+
+    // If NotInM is true, use the cost as-is; otherwise, divide by 1 million
+    const finalCost = cost / 1_000_000;
+    console.log('Row cost:', row?.total_cost, 'Parsed cost:', cost, 'Final cost:', finalCost);
+
+    // Return the sum
+    return sum + finalCost;
+    }
+    // this.totalBudget = parseFloat(this.totalBudget.toFixed(1));
+  }, 0);
+
+  // Format the total budget with 1 decimal place
+  this.totalBudget = parseFloat(this.totalBudget.toFixed(1));
+}
+
 
 availableBudget: number | null = null;
 

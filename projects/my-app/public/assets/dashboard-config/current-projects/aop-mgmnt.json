@@ -96,11 +96,13 @@
                         {
                             "name": "Project Title",
                             "prop": "title",
+                            "width":800,
                             "editable": false
                         },
                         {
                             "name": "Segment",
                             "prop": "cleaned_vertical",
+                            "width":120,
                             "editable": false
                         },
                         {
@@ -111,6 +113,7 @@
                         {
                             "name": "Zone",
                             "prop": "zone",
+                            "width":120,
                             "editable": false
                         },
                         {
@@ -161,6 +164,7 @@
                     ],
                     "editMode": false,
                     "includeMasterFilter":true
+                    
                 }
             ]
         }
