@@ -1,7 +1,9 @@
 <div class="card" *ngIf="showCard">
   <div class="card-header" style="border-bottom: none">
-    <div class="card-title d-flex flex-row justify-content-between align-items-center">
-      <h4 style="margin: 0">{{ title }}</h4>
+    <div
+      class="card-title d-flex flex-row justify-content-between align-items-center"
+    >
+      <h5 style="margin: 0">{{ title }} {{ data.title ? '-'+ data.title : "" }}</h5>
 
       <div class="d-flex align-items-center gap-3">
         <div class="info-box">
@@ -32,10 +34,16 @@
       </div>
     </div>
 
-    <div style="overflow-y: auto;   height:70vh; margin: 4px">
+    <div
+      style="overflow-y: auto; margin: 4px"
+      [style.height]="data.height || '70vh'"
+    >
       <ng-container *ngFor="let node of scoreTree">
         <ng-container
-          *ngTemplateOutlet="renderPanel; context: { $implicit: node, level: 1 }"
+          *ngTemplateOutlet="
+            renderPanel;
+            context: { $implicit: node, level: 1 }
+          "
         ></ng-container>
       </ng-container>
 
@@ -56,10 +64,12 @@
               <input
                 type="text"
                 [class.score-box2]="
-                  node.name === 'Largest OEM' || node.name === 'Certification Config'
+                  node.name === 'Largest OEM' ||
+                  node.name === 'Certification Config'
                 "
                 [class.score-box]="
-                  node.name !== 'Largest OEM' && node.name !== 'Certification Config'
+                  node.name !== 'Largest OEM' &&
+                  node.name !== 'Certification Config'
                 "
                 disabled="true"
                 [value]="node.score"
@@ -98,7 +108,10 @@
               />
 
               <ng-container
-                *ngIf="getTooltipTableData(node.name) as tooltipData; else defaultTooltip"
+                *ngIf="
+                  getTooltipTableData(node.name) as tooltipData;
+                  else defaultTooltip
+                "
               >
                 <mat-icon
                   class="info-icon"
@@ -117,7 +130,10 @@
 
               <ng-template #defaultTooltip>
                 <ng-container
-                  *ngIf="node.name === 'Product Cost $/HP (Reactive Cost)'; else normalIcon"
+                  *ngIf="
+                    node.name === 'Product Cost $/HP (Reactive Cost)';
+                    else normalIcon
+                  "
                 >
                   <a href="assets/product-cost.pdf" download>
                     <mat-icon

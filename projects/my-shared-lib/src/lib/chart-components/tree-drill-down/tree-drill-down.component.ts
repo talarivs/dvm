@@ -21,8 +21,7 @@ import { debounceTime, Subject, Subscription, takeUntil } from 'rxjs';
 import { CommonModule } from '@angular/common';
 import { ConfigService } from '../../shared-services/config.service';
 import { MtxTooltipModule } from '@ng-matero/extensions/tooltip';
-import { TooltiptableComponent } from "../tooltiptable/tooltiptable.component";
-
+import { TooltiptableComponent } from '../tooltiptable/tooltiptable.component';
 
 @Component({
   selector: 'app-tree-drill-down',
@@ -33,7 +32,7 @@ import { TooltiptableComponent } from "../tooltiptable/tooltiptable.component";
     MatTooltipModule,
     FormsModule,
     MtxTooltipModule,
-    TooltiptableComponent
+    TooltiptableComponent,
   ],
   templateUrl: './tree-drill-down.component.html',
   styleUrl: './tree-drill-down.component.scss',
@@ -51,7 +50,7 @@ export class TreeDrillDownComponent implements OnInit {
   def: any;
   scores: any;
   @Input() data: any;
-  constructor(private service: ConfigService, private cdr: ChangeDetectorRef) { }
+  constructor(private service: ConfigService, private cdr: ChangeDetectorRef) {}
   private previousExpansionState: any[] = [];
   @Output() simulate = new EventEmitter<void>();
   private destroy$ = new Subject<void>();
@@ -74,18 +73,18 @@ export class TreeDrillDownComponent implements OnInit {
     });
 
     this.service.drilldownData$.subscribe((newData: any) => {
-      if (newData) {
+      if (newData.data) {
         // Reapply expanded state
         if (this.previousExpansionState.length) {
-          this.reapplyExpandedState(newData, this.previousExpansionState);
+          this.reapplyExpandedState(newData.data, this.previousExpansionState);
         }
-        this.scoreTree = [...newData];
-        this.previousExpansionState = JSON.parse(JSON.stringify(newData)); // Save for future
+        this.scoreTree = [...newData.data];
+        this.previousExpansionState = JSON.parse(JSON.stringify(newData.data)); // Save for future
         this.cdr.detectChanges();
       }
     });
     if (this.data?.close) {
-      this.bubbleClickSub = this.service.bubbleClick$.subscribe(widgetId => {
+      this.bubbleClickSub = this.service.bubbleClick$.subscribe((widgetId) => {
         this.showCard = widgetId === this.data.showOnSelectionOf;
         this.cdr.detectChanges();
       });

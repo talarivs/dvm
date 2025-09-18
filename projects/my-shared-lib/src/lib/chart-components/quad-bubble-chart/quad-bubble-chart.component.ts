@@ -773,7 +773,7 @@ export class QuadBubbleChartComponent implements OnInit {
     this.service.setDrilldownTitle(event);
     this.service.getDrilldown(event).subscribe((resp: any) => {
       const data = resp.responseData[0].drillDownTree;
-      this.service.setDrilldownData(data);
+      this.service.setDrilldownData({data:data,widgetId:this.data.widgetId});
       this.cdr.detectChanges();
       this.bubbleClicked.emit();
     });
