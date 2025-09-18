@@ -1,0 +1,17 @@
+<div class="dialog-container">
+  <div class="dialog-header">
+    <h4>{{ data.title }}</h4>
+    <button mat-icon-button class="close-button" (click)="onDismiss()" matTooltip="Close">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <div class="dialog-content">
+    <p>{{ data.message }}</p>
+  </div>
+
+  <div class="dialog-actions">
+    <button mat-stroked-button class="cancel-button"  (click)="onDismiss()">Cancel</button>
+    <button mat-flat-button class="confirm-button"   (click)="onConfirm()">Confirm</button>
+  </div>
+</div>

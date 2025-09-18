@@ -6,6 +6,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { Subscription } from 'rxjs';
 import { GlobalFilterService } from '../../shared-services/global-filter-service';
+import { ConfirmationDialogService } from '../../shared-services/confirmation-dialog.service';
 
 @Component({
   selector: 'app-upload-file',
@@ -28,7 +29,7 @@ export class UploadFileComponent implements OnInit, OnDestroy {
 
   private filterSub?: Subscription;
 
-  constructor(private globalFilterService: GlobalFilterService, private http: HttpClient) { }
+  constructor(private globalFilterService: GlobalFilterService, private http: HttpClient, private dialogService: ConfirmationDialogService) { }
 
   ngOnInit(): void {
     this.filterSub = this.globalFilterService.filter$.subscribe(filters => {
@@ -116,23 +117,37 @@ export class UploadFileComponent implements OnInit, OnDestroy {
   }
 
   handleAction(action: any): void {
-    if (action.apiUrl) {
-      if (this.files.length === 0) {
-        console.warn('No files selected to upload.');
-        return;
+    const performAction = () => {
+      if (action.apiUrl) {
+        if (this.files.length === 0) {
+          console.warn('No files selected to upload.');
+          return;
+        }
+        const formData = new FormData();
+        this.files.forEach(file => {
+          formData.append('files', file, file.name);
+        });
+        console.log(`Performing action: ${action.label}, uploading to ${action.apiUrl}`);
+        this.http.post(action.apiUrl, formData).subscribe({
+          next: (res) => console.log('Upload successful', res),
+          error: (err) => console.error('Upload failed', err)
+        });
+      } else if (action.label === 'Cancel') {
+        console.log('Cancel action clicked');
+        this.files = [];
       }
-      const formData = new FormData();
-      this.files.forEach(file => {
-        formData.append('files', file, file.name);
+    };
+
+    if (action.confirmation) {
+      this.dialogService.open(action.confirmation).subscribe(confirmed => {
+        if (confirmed) {
+          performAction();
+        } else {
+          console.log('Action was cancelled by user.');
+        }
       });
-      console.log(`Performing action: ${action.label}, uploading to ${action.apiUrl}`);
-      this.http.post(action.apiUrl, formData).subscribe({
-        next: (res) => console.log('Upload successful', res),
-        error: (err) => console.error('Upload failed', err)
-      });
-    } else if (action.label === 'Cancel') {
-      console.log('Cancel action clicked');
-      this.files = [];
+    } else {
+      performAction();
     }
   }
 

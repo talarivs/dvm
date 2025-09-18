@@ -77,12 +77,22 @@
 .component-actions {
   display: flex;
   justify-content: flex-end;
+  color: #000000;
   gap: 16px;
   padding-top: 16px;
   border-top: 1px solid #e2e8f0;
 }
 
-.action-button-black {
-  background-color: #000000;
-  color: #ffffff;
+
+::ng-deep .mat-mdc-raised-button.action-button {
+  background-color: #ffffff !important;
+  color: #070707 !important;
+  border-radius: 10px;
+  transition: background-color 0.3s ease;
+  font-weight: 400;
 }
+
+::ng-deep .mat-mdc-raised-button.action-button:hover {
+  background-color: #cdcdcd !important; /* light gray hover */
+}
+

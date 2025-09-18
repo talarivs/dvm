@@ -7,6 +7,7 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 import { ConfigService } from '../../shared-services/config.service';
 import { GlobalFilterService } from '../../shared-services/global-filter-service';
 import { Subscription } from 'rxjs';
+import { ConfirmationDialogService } from '../../shared-services/confirmation-dialog.service';
 
 @Component({
   selector: 'app-dynamic-edit-table',
@@ -29,7 +30,8 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
   constructor(
     private configService: ConfigService,
     private globalFilterService: GlobalFilterService,
-    private http: HttpClient
+    private http: HttpClient,
+    private dialogService: ConfirmationDialogService
   ) { }
 
   ngOnInit(): void {
@@ -165,16 +167,30 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
   }
 
   handleAction(action: any): void {
-    if (action.apiUrl) {
-      const payload = this.multipleTables;
-      console.log(`Performing action: ${action.label}, sending data to ${action.apiUrl}`, payload);
-      this.http.post(action.apiUrl, payload).subscribe({
-        next: (res) => console.log('Action successful', res),
-        error: (err) => console.error('Action failed', err)
+    const performAction = () => {
+      if (action.apiUrl) {
+        const payload = this.multipleTables;
+        console.log(`Performing action: ${action.label}, sending data to ${action.apiUrl}`, payload);
+        this.http.post(action.apiUrl, payload).subscribe({
+          next: (res) => console.log('Action successful', res),
+          error: (err) => console.error('Action failed', err)
+        });
+      } else if (action.label === 'Cancel') {
+        console.log('Cancel action clicked');
+        this.multipleTables = [];
+      }
+    };
+
+    if (action.confirmation) {
+      this.dialogService.open(action.confirmation).subscribe(confirmed => {
+        if (confirmed) {
+          performAction();
+        } else {
+          console.log('Action was cancelled by user.');
+        }
       });
-    } else if (action.label === 'Cancel') {
-      console.log('Cancel action clicked');
-      this.multipleTables = [];
+    } else {
+      performAction();
     }
   }
 

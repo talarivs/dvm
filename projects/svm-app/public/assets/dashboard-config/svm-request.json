@@ -93,6 +93,10 @@
                             "showOn": {
                                 "filter": "action_type",
                                 "is": "Add Record"
+                            },
+                            "confirmation": {
+                                "title": "Confirm Adding Record",
+                                "message": "Are you sure you want to Add this data? This action cannot be undone."
                             }
                         },
                         {
@@ -101,6 +105,10 @@
                             "showOn": {
                                 "filter": "action_type",
                                 "is": "Add Record"
+                            },
+                            "confirmation": {
+                                "title": "Confirm Submission",
+                                "message": "Are you sure you want to submit this data? This action cannot be undone."
                             }
                         },
                         {
@@ -108,6 +116,10 @@
                             "showOn": {
                                 "filter": "action_type",
                                 "is": "Add Record"
+                            },
+                            "confirmation": {
+                                "title": "Confirm Cancellation",
+                                "message": "Are you sure you want to cancel? All unsaved changes will be lost."
                             }
                         }
                     ]
@@ -129,11 +141,15 @@
                         "data_file"
                     ],
                     "actions": [
-                         {
+                        {
                             "label": "Cancel",
                             "showOn": {
                                 "filter": "action_type",
                                 "is": "Upload File"
+                            },
+                            "confirmation": {
+                                "title": "Confirm Cancellation",
+                                "message": "Are you sure you want to cancel? All unsaved changes will be lost."
                             }
                         },
                         {
@@ -142,6 +158,10 @@
                             "showOn": {
                                 "filter": "action_type",
                                 "is": "Upload File"
+                            },
+                            "confirmation": {
+                                "title": "Confirm Upload",
+                                "message": "Are you sure you want to upload these files?"
                             }
                         },
                         {
@@ -150,9 +170,12 @@
                             "showOn": {
                                 "filter": "action_type",
                                 "is": "Upload File"
+                            },
+                            "confirmation": {
+                                "title": "Confirm Submission",
+                                "message": "Are you sure you want to submit this data? This action cannot be undone."
                             }
                         }
-                       
                     ]
                 }
             ]
