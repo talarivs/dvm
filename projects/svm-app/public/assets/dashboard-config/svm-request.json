@@ -42,7 +42,7 @@
                 "key": "data_file",
                 "options": "data_file",
                 "type": "dropdown",
-                "isMultiSelect": false,
+                "isMultiSelect": true,
                 "is_dependent": [
                     "workflow"
                 ]

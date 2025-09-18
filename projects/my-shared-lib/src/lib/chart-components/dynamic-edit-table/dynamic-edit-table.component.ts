@@ -17,8 +17,7 @@ import { Subscription } from 'rxjs';
 export class DynamicEditTableComponent implements OnInit, OnDestroy {
 
   @Input() data: any;
-  tableData: any[] = [];
-  columns: string[] = [];
+  multipleTables: { tableData: any[]; columns: string[] }[] = [];
   loading = true;
   showAddButton = false;
   shouldRender = false;
@@ -28,7 +27,7 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
   constructor(
     private configService: ConfigService,
     private globalFilterService: GlobalFilterService
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     // Subscribe to global filters
@@ -62,7 +61,6 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
       const valueFromFilters = filters?.queryParams?.[filterKey] || filters?.requestParams?.[filterKey];
 
       if (valueFromFilters === undefined) {
-        // If filter is not set, check if a default state (like 'get_record') should be rendered
         if (requiredValues.includes('get_record')) {
           this.shouldRender = true;
         } else {
@@ -74,7 +72,6 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
       const currentValues = Array.isArray(valueFromFilters) ? valueFromFilters : [valueFromFilters];
       this.shouldRender = currentValues.some(v => requiredValues.includes(v));
     } else {
-      // Render if condition is malformed, but log an error
       console.error("Malformed renderCondition in widget config:", this.data);
       this.shouldRender = true;
     }
@@ -84,21 +81,28 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
     const condition = this.data?.addRowCondition;
     if (condition && condition.filter && condition.is) {
       const requiredValues = Array.isArray(condition.is) ? condition.is : [condition.is];
-
       const filterKey = condition.filter;
       const valueFromFilters = filters?.queryParams?.[filterKey] || filters?.requestParams?.[filterKey];
       const currentValues = Array.isArray(valueFromFilters) ? valueFromFilters : (valueFromFilters ? [valueFromFilters] : []);
       const match = currentValues.some(v => requiredValues.includes(v));
       this.showAddButton = match;
-
     } else {
       this.showAddButton = false;
     }
   }
 
-  addRow(): void {
-    const emptyRow = this.columns.reduce((acc, col) => ({ ...acc, [col]: '' }), {});
-    this.tableData = [...this.tableData, emptyRow];
+  addRow(tableIndex: number): void {
+    if (this.multipleTables[tableIndex]) {
+      const table = this.multipleTables[tableIndex];
+      const emptyRow = table.columns.reduce((acc, col) => ({ ...acc, [col]: '' }), {});
+      const newTableData = [...table.tableData, emptyRow];
+      const newTable = { ...table, tableData: newTableData };
+      this.multipleTables = [
+        ...this.multipleTables.slice(0, tableIndex),
+        newTable,
+        ...this.multipleTables.slice(tableIndex + 1),
+      ];
+    }
   }
 
   private loadAndRenderTable(filters?: any): void {
@@ -111,33 +115,44 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
         const key = this.data?.key || 'data';
         const responseData = res?.[key] || res;
 
-        const isHeaderOnlyResponse =
-          Array.isArray(responseData) &&
-          responseData.length > 0 &&
-          responseData.every(item => {
-            if (typeof item !== 'object' || item === null) {
-              return false;
-            }
+        this.multipleTables = [];
+
+        const isMultiTableResponse = Array.isArray(responseData) && responseData.length > 0 && Array.isArray(responseData[0]);
+        const tableDataSets = isMultiTableResponse ? responseData : [responseData];
+
+        tableDataSets.forEach(tableDataSet => {
+          if (!Array.isArray(tableDataSet)) return;
+
+          const isHeaderOnly = tableDataSet.length > 0 && tableDataSet.every(item => {
+            if (typeof item !== 'object' || item === null) return false;
             const keys = Object.keys(item);
             return keys.length === 1 && (item[keys[0]] === '' || item[keys[0]] === null);
           });
 
-        if (isHeaderOnlyResponse) {
-          this.columns = responseData.map(item => Object.keys(item)[0]);
-          const emptyRow = this.columns.reduce((acc, col) => ({ ...acc, [col]: '' }), {});
-          this.tableData = Array(3).fill(null).map(() => ({ ...emptyRow }));
-        } else {
-          this.tableData = Array.isArray(responseData) ? responseData : [];
-          if (this.tableData.length > 0) {
-            this.columns = Object.keys(this.tableData[0]);
+          let columns: string[] = [];
+          let tableData: any[] = [];
+
+          if (isHeaderOnly) {
+            columns = tableDataSet.map(item => Object.keys(item)[0]);
+            const emptyRow = columns.reduce((acc, col) => ({ ...acc, [col]: '' }), {});
+            tableData = Array(3).fill(null).map(() => ({ ...emptyRow }));
           } else {
-            this.columns = [];
+            tableData = tableDataSet;
+            if (tableData.length > 0 && typeof tableData[0] === 'object' && tableData[0] !== null) {
+              columns = Object.keys(tableData[0]);
+            }
           }
-        }
+
+          if (columns.length > 0 || tableData.length > 0) {
+            this.multipleTables.push({ columns, tableData });
+          }
+        });
+
         this.loading = false;
       },
       error: () => {
         this.loading = false;
+        this.multipleTables = [];
       }
     });
   }
