@@ -20,6 +20,10 @@
     >
       SELECT ALL
     </mat-checkbox>
+    <h6
+    style="margin-left: 200px;margin-top: -20px;font-size: 15px; font-weight: bold;" 
+    *ngIf="note"
+    >*DOI - Division of Investment</h6>
   </div>
 
   <!-- Toolbar -->
@@ -51,7 +55,7 @@
     </mat-radio-group>
 
     <span class="spacer"></span>
-    <div class="budget-item">
+    <div class="budget-item" >
       <label>Total Budget for Selected Projects ($M)</label>
       <div class="budget-box">{{ totalBudget || 0 }}</div>
     </div>
@@ -123,12 +127,12 @@
     <!-- S.No Column (row numbering) -->
     <ngx-datatable-column name="S.No" [width]="60" [sortable]="false">
       <ng-template ngx-datatable-header-template>
-        <div style="display:flex; align-items:center; justify-content:flex-start; font-weight:600;">
+        <div style="display:flex; align-items:center; justify-content:center; font-weight:600;">
           S.No
         </div>
       </ng-template>
       <ng-template ngx-datatable-cell-template let-rowIndex="rowIndex">
-        <div style="display:flex; align-items:center; justify-content:flex-start; font-weight:500;">
+        <div style="display:flex; align-items:center; justify-content:center; font-weight:500;">
           {{ rowIndex + 1 }}
         </div>
       </ng-template>
@@ -138,13 +142,13 @@
    <!-- Select Checkbox Column (Selected) -->
 <ngx-datatable-column [width]="100" [sortable]="false" headerClass="checkbox-header" cellClass="checkbox-cell">
   <ng-template ngx-datatable-header-template>
-    <div style="display:flex; align-items:center; justify-content:flex-start;">
+    <div style="display:flex; align-items:center; justify-content:center;">
       Marked
     </div>
   </ng-template>
 
   <ng-template ngx-datatable-cell-template let-row="row">
-    <div style="display: flex; align-items: center; justify-content: flex-start; width: 100%; height: 100%; overflow: hidden;">
+    <div style="display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; overflow: hidden;">
       <mat-checkbox
         (click)="$event.stopPropagation()"  
         (change)="toggleRow(row)"
@@ -161,15 +165,23 @@
       <ngx-datatable-column
         [name]="column.name"
         [prop]="column.prop"
-        [width]="column.name === 'Project Title' ? 800 :column.name === 'Model'? 120 : column.name==='Segment'? 120: column.name==='Type' ? 120:column.name==='Platform' ? 120: column.name==='Zone' ? 120:column.name==='' ? 120: (column.width || 180)"
+        [width]="column.width || 180"
         *ngIf="!column.showOnEdit || (column.showOnEdit && isEditMode)"
       >
         <ng-template ngx-datatable-header-template>
           <div
             [ngClass]="{ 'auto-column-header': column.auto }"
-            style="width: 100%; height: 100%; display: flex; align-items: center;"
+            style="width: 100%; height: 100%; display: flex; align-items: center;justify-content: center;"
           >
             {{ column.name }}
+
+             <mat-icon
+                *ngIf="isEditMode && column.name==='Project Score' && column.info"
+                matTooltip="Project score should be descriptive and provide a clear understanding of the project's purpose. It should include key details such as the main objective, scope, and any relevant identifiers like project codes or client names. A well-crafted title helps stakeholders quickly grasp the essence of the project and facilitates better communication and documentation."
+                style="font-size: 16px; margin-left: 5px; cursor: pointer;"
+               >
+                info
+            </mat-icon>
 
             <span *ngIf="column.isNull === false"> **</span>
           </div>

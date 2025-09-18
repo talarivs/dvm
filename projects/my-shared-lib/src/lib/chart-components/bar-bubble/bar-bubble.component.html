@@ -3,9 +3,6 @@
       <div class="card-title d-flex flex-column align-items-center">
         <h4 style="margin: 0">{{ data.title }}</h4>
       </div>
-      <div class="card-title d-flex flex-column align-items-center">
-        <h4 style="margin: 0">{{ data.title }}</h4>
-      </div>
     </div>
   
   
@@ -34,11 +31,7 @@
   
       <app-data-error *ngIf="hasError" [message]="errorMessage"></app-data-error>
       <!-- Top-right note (above the chart) -->
-      <div *ngIf="!hasError" class="note note-top-right">
-        <strong>Note:</strong>
-        This page provides an overview of total spend and project count across different cost intervals for a PHI Parameter.
-        Clicking on a bubble displays a project-level breakdown.
-      </div>
+     
   
       <!-- Chart area -->
       <div class="chart-wrap" [hidden]="hasError">

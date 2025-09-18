@@ -4,6 +4,8 @@
             {
                 "name": "Project Title",
                 "prop": "title",
+                "width": 800,
+                "info": true,
                 "editable": true
             },
             {
@@ -11,6 +13,7 @@
                 "prop": "cleaned_vertical",
                 "editable": true,
                 "type": "dropdown",
+                "width": 120,
                 "list": [
                     "DEFENSE",
                     "OIL & GAS",
@@ -23,6 +26,7 @@
                 "name": "Platform",
                 "prop": "final_em",
                 "editable": true,
+                "width": 120,
                 "type": "dropdown",
                 "list": [
                     "K50",
@@ -46,6 +50,7 @@
                 "prop": "zone",
                 "editable": true,
                 "type": "dropdown",
+                "width": 120,
                 "list": [
                     "Zone 1",
                     "Zone 2",
@@ -84,32 +89,37 @@
                 ]
             },
             {
-                "name": "Division of Investment - Parts",
+                "name": "DOI - Parts ($M)",
                 "prop": "investment_parts",
+                "NotInM": true,
                 "editable": true,
                 "type": "number"
             },
             {
-                "name": "Division of Investment - People",
+                "name": "DOI - People ($M)",
                 "prop": "investment_people",
+              
                 "editable": true,
                 "type": "number"
             },
             {
-                "name": "Division of Investment - Testing",
+                "name": "DOI - Testing ($M)",
                 "prop": "investment_testing",
+              
                 "editable": true,
                 "type": "number"
             },
             {
-                "name": "Division of Investment - Total",
+                "name": "DOI - Total ($M)",
                 "prop": "investment_estimate",
+                
                 "editable": true,
                 "type": "number"
             },
             {
                 "name": "PHI parameter impacted",
                 "prop": "final_phi_parameter",
+                "width":200,
                 "editable": true,
                 "type": "dropdown",
                 "list": [
@@ -145,6 +155,7 @@
                 "name": "Payback Period (Years)",
                 "prop": "payback_period",
                 "editable": true,
+                "width":200,
                 "type": "dropdown",
                 "list": [
                     "Payback =< 1 year",
@@ -158,6 +169,7 @@
                 "name": "No.of Hurdle Rates Passed",
                 "prop": "no_of_hurdle_rates_passed",
                 "editable": true,
+                "width": 200,
                 "type": "dropdown",
                 "list": [
                     0,
@@ -170,6 +182,7 @@
             {
                 "name": "Project Score",
                 "prop": "final_score",
+                "info":true,
                 "editable": false,
                 "type": "number",
                 "auto": true
@@ -234,6 +247,7 @@
             {
                 "name": "Program Name",
                 "prop": "title",
+                "width":350,
                 "editable": true
             },
             {
@@ -275,6 +289,7 @@
                 "name": "Zone",
                 "prop": "zone",
                 "editable": true,
+                "width":120,
                 "type": "dropdown",
                 "list": [
                     "Zone 1",
@@ -321,14 +336,17 @@
                 ]
             },
             {
-                "name": "Investment Estimate ($)",
+                "name": "Investment Estimate ($M)",
+                "NotInM": true,
                 "prop": "investment_estimate",
+                "width":200,
                 "editable": true,
                 "type": "number"
             },
             {
                 "name": "PHI parameter impacted",
                 "prop": "final_phi_parameter",
+                "width":200,
                 "editable": true,
                 "type": "dropdown",
                 "list": [
@@ -357,6 +375,7 @@
             {
                 "name": "Payback Period (Years)",
                 "prop": "payback_period",
+                "width":200,
                 "editable": true,
                 "type": "dropdown",
                 "list": [
@@ -411,12 +430,15 @@
         "headres": [
             {
                 "name": "Project Title",
+                "width":800,
                 "prop": "title",
+                "info": true,
                 "editable": true
             },
             {
                 "name": "Segment",
                 "prop": "cleaned_vertical",
+                "width":120,
                 "editable": true,
                 "type": "dropdown",
                 "list": [
@@ -470,7 +492,8 @@
                 "editable": true
             },
             {
-                "name": "Investment Estimate ($)",
+                "name": "Investment Estimate ($M)",
+                "NotInM": true,
                 "prop": "investment_estimate",
                 "editable": true,
                 "type": "number"
@@ -484,6 +507,7 @@
             {
                 "name": "Project Score",
                 "prop": "final_score",
+                "info":true,
                 "editable": false,
                 "type": "number",
                 "auto": true
@@ -543,6 +567,7 @@
             {
                 "name": "Issue Name",
                 "prop": "title",
+                "width":350,
                 "editable": true
             },
             {
@@ -614,7 +639,7 @@
                 ]
             },
             {
-                "name": "Investment Estimate ($)",
+                "name": "Investment Estimate ($M)",
                 "prop": "investment_estimate",
                 "editable": true,
                 "type": "number"

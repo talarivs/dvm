@@ -4,11 +4,13 @@
             {
                 "name": "Project Title",
                 "prop": "title",
+                "width":800,
                 "editable": true
             },
             {
                 "name": "Segment",
                 "prop": "cleaned_vertical",
+                "width":120,
                 "editable": true,
                 "type": "dropdown",
                 "list": [
@@ -25,6 +27,7 @@
                 "name": "Platform",
                 "prop": "final_em",
                 "editable": true,
+                "width":120,
                 "type": "dropdown",
                 "list": [
                     "QST30",
@@ -47,6 +50,7 @@
                 "name": "Zone",
                 "prop": "zone",
                 "editable": true,
+                "width":120,
                 "type": "dropdown",
                 "list": [
                     "Zone 1",
@@ -93,25 +97,25 @@
                 "editable": true
             },
             {
-                "name": "Division of Investment - Parts",
+                "name": "DOI - Parts ($M)",
                 "prop": "investment_parts",
                 "editable": true,
                 "type": "number"
             },
             {
-                "name": "Division of Investment - People",
+                "name": "DOI - People ($M)",
                 "prop": "investment_people",
                 "editable": true,
                 "type": "number"
             },
             {
-                "name": "Division of Investment - Testing",
+                "name": "DOI - Testing ($M)",
                 "prop": "investment_testing",
                 "editable": true,
                 "type": "number"
             },
             {
-                "name": "Division of Investment - Total",
+                "name": "DOI - Total ($M)",
                 "prop": "investment_estimate",
                 "editable": true,
                 "type": "number"
@@ -141,6 +145,7 @@
             {
                 "name": "Payback Period (Years)",
                 "prop": "payback_period",
+                "width":200,
                 "editable": true,
                  "type": "dropdown",
                 "list": [
@@ -154,6 +159,7 @@
             {
                 "name": "No.of Hurdle Rates Passed",
                 "prop": "no_of_hurdle_rates_passed",
+                "width":200,
                 "editable": true,
                 "type": "dropdown",
                 "list": [
@@ -220,10 +226,12 @@
             {
                 "name": "Program Name",
                 "prop": "title",
+                "width":350,
                 "editable": true
             },
             {
                 "name": "Segment",
+                "width":120,
                 "prop": "cleaned_vertical",
                 "editable": true,
                 "type": "dropdown",
@@ -262,6 +270,7 @@
             {
                 "name": "Zone",
                 "prop": "zone",
+                "width":120,
                 "editable": true,
                 "type": "dropdown",
                 "list": [
@@ -299,7 +308,7 @@
                 ]
             },
             {
-                "name": "Investment Estimate ($)",
+                "name": "Investment Estimate ($M)",
                 "prop": "investment_estimate",
                 "editable": true,
                 "type": "number"
@@ -335,6 +344,7 @@
             {
                 "name": "Payback Period (Years)",
                 "prop": "payback_period",
+                "width":200,
                 "editable": true,
                  "type": "dropdown",
                 "list": [
@@ -390,11 +400,13 @@
             {
                 "name": "Project Title",
                 "prop": "title",
+                "width":800,
                 "editable": true
             },
             {
                 "name": "Segment",
                 "prop": "cleaned_vertical",
+                "width":120,
                 "editable": true,
                 "type": "dropdown",
                 "list": [
@@ -409,6 +421,7 @@
             },
             {
                 "name": "Platform",
+                "width":120,
                 "prop": "final_em",
                 "editable": true,
                 "type": "dropdown",
@@ -446,7 +459,7 @@
                 "editable": true
             },
             {
-                "name": "Investment Estimate ($ M)",
+                "name": "Investment Estimate ($M)",
                 "prop": "investment_estimate",
                 "editable": true,
                 "type": "number"
@@ -518,10 +531,12 @@
             {
                 "name": "Project/Issue Name",
                 "prop": "title",
+                "width":350,
                 "editable": true
             },
             {
                 "name": "Segment",
+                "width":120,
                 "prop": "cleaned_vertical",
                 "editable": true,
                 "type": "dropdown",
@@ -581,7 +596,7 @@
                 ]
             },
             {
-                "name": "Investment Estimate ($)",
+                "name": "Investment Estimate ($M)",
                 "prop": "investment_estimate",
                 "editable": true,
                 "type": "number"
