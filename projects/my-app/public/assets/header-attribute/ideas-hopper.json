@@ -1,6 +1,6 @@
 {
     "vpcr": {
-        "headres": [
+        "headers": [
             {
                 "name": "Project Title",
                 "prop": "title",
@@ -225,7 +225,7 @@
         ]
     },
     "vpi": {
-        "headres": [
+        "headers": [
             {
                 "name": "Program Name",
                 "prop": "title",
@@ -399,7 +399,7 @@
         ]
     },
     "pps/implementation": {
-        "headres": [
+        "headers": [
             {
                 "name": "Project Title",
                 "prop": "title",
@@ -530,7 +530,7 @@
         ]
     },
     "fap": {
-        "headres": [
+        "headers": [
             {
                 "name": "Project/Issue Name",
                 "prop": "title",

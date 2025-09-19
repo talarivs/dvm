@@ -170,7 +170,7 @@ export class DynamicTableComponent {
   //         const filterKey = filters.source[0].toLowerCase();
   //         if (res[filterKey]) {
   //           this.data.attributeNames = res[filterKey].attributes || [];
-  //           this.data.headers = res[filterKey].headres || [];
+  //           this.data.headers = res[filterKey].headers || [];
   //           this.filters = {
   //             ...this.filters,
   //             ...this.data.additionalFilters.reduce((acc: any, obj: any) => {
@@ -202,7 +202,7 @@ private loadAndRenderChart(filters?: any): void {
         const filterKey = filters.source[0].toLowerCase();
         if (res[filterKey]) {
           this.data.attributeNames = res[filterKey].attributes || [];
-          this.data.headers = res[filterKey].headres || [];
+          this.data.headers = res[filterKey].headers || [];
 
           // Set `note` to true if any column name starts with "Investment Split -"
           this.note = this.data.headers.some((col: any) => col.name?.startsWith('Investment Split -'));
