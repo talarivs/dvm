@@ -118,31 +118,31 @@
                 ]
             },
             {
-                "name": "Investment needed - 26 ($M)",
+                "name": "Investment - 2026 ($M)",
                 "prop": "investment_year_26",
                 "editable": true,
                 "type": "number"
             },
             {
-                "name": "Investment needed - 27 ($M)",
+                "name": "Investment - 2027 ($M)",
                 "prop": "investment_year_27",
                 "editable": true,
                 "type": "number"
             },
             {
-                "name": "Investment needed - 28 ($M)",
+                "name": "Investment - 2028 ($M)",
                 "prop": "investment_year_28",
                 "editable": true,
                 "type": "number"
             },
             {
-                "name": "Investment needed - 29 ($M)",
+                "name": "Investment - 2029 ($M)",
                 "prop": "investment_year_29",
                 "editable": true,
                 "type": "number"
             },
             {
-                "name": "Investment needed - 30 ($M)",
+                "name": "Investment - 2030 ($M)",
                 "prop": "investment_year_30",
                 "editable": true,
                 "type": "number"

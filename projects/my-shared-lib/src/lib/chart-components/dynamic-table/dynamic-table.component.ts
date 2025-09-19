@@ -76,7 +76,7 @@ export class DynamicTableComponent {
     private snackBar: MatSnackBar,
     private dialog: MatDialog
   ) {}
-
+ 
   ngAfterViewInit() {
 
     this.filterState.filters$
@@ -204,12 +204,12 @@ private loadAndRenderChart(filters?: any): void {
           this.data.attributeNames = res[filterKey].attributes || [];
           this.data.headers = res[filterKey].headres || [];
 
-          // Set `note` to true if any column name starts with "DOI -"
-          this.note = this.data.headers.some((col: any) => col.name?.startsWith('DOI -'));
+          // Set `note` to true if any column name starts with "Investment Split -"
+          this.note = this.data.headers.some((col: any) => col.name?.startsWith('Investment Split -'));
 
-          // Set `NotInM` to true if any column name starts with "Investment Estimate" or "DOI"
+          // Set `NotInM` to true if any column name starts with "Investment Estimate" or "Investment Split"
           this.NotInM = this.data.headers.some(
-            (col: any) => col.name?.startsWith('Investment Estimate') || col.name?.startsWith('DOI')
+            (col: any) => col.name?.startsWith('Investment Estimate') || col.name?.startsWith('Investment Split')
           );
 
           console.log('note:', this.note, 'NotInM:', this.NotInM);
@@ -248,13 +248,27 @@ private updateTotalBudget() {
     if(this.NotInM){
       console.log('NotInM is true, using cost as-is.');
                 
-      const cost= this.parseNumeric(row?.investment_testing);
-      const finalCost = cost;
-      console.log('Row cost:', row?.investment_testing, 'Parsed cost:', cost, 'Final cost:', finalCost);
+      const cost1= this.parseNumeric(row?.investment_testing);
+      const cost2= this.parseNumeric(row?.investment_estimate);
+
+      if(cost2===0){
+        console.log('Parsed investment_testing cost:', cost1);
+         const finalCost = cost1;
+      console.log('Row cost:', row?.investment_testing, 'Parsed cost:', cost1, 'Final cost:', finalCost);
       return sum + finalCost;
+      }
+      else{
+        console.log('Parsed investment_estimate cost:', cost2);
+         const finalCost = cost2;
+      console.log('Row cost:', row?.investment_estimate, 'Parsed cost:', cost2, 'Final cost:', finalCost);
+      return sum + finalCost;
+      }
+      
+     
     }
     else{
     const cost = this.parseNumeric(row?.total_cost);
+    console.log('NotInM is false, using cost in millions.');
 
     // If NotInM is true, use the cost as-is; otherwise, divide by 1 million
     const finalCost = cost / 1_000_000;
@@ -288,6 +302,7 @@ onBudgetInput(event: Event) {
     this.availableBudget = null;
   }
 }
+
 
 
 
@@ -369,6 +384,8 @@ onBudgetInput(event: Event) {
     }
     return cols;
   }
+
+  
 
   onCellValueChange(rowIndex: number, prop: string, type: string, value: any) {
     let parsedValue: any = value;

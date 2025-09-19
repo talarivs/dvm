@@ -1,7 +1,8 @@
 {
     "dashboard-name": "AOP Management",
     "filters": {
-        "layout": "rows"
+        "layout": "rows",
+        "year_2026":false
     },
     "customFilters": {
         "content": [

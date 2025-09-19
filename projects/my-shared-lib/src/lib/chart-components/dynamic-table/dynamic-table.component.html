@@ -1,3 +1,5 @@
+
+
 <div class="table-body-wrapper" style="position: relative">
   <!-- Tabs -->
   <div class="tabs-wrapper" *ngIf="data.editMode">
@@ -20,10 +22,7 @@
     >
       SELECT ALL
     </mat-checkbox>
-    <h6
-    style="margin-left: 200px;margin-top: -20px;font-size: 15px; font-weight: bold;" 
-    *ngIf="note"
-    >*DOI - Division of Investment</h6>
+    
   </div>
 
   <!-- Toolbar -->
@@ -175,13 +174,16 @@
           >
             {{ column.name }}
 
-             <mat-icon
-                *ngIf="isEditMode && column.name==='Project Score' && column.info"
-                matTooltip="Project score should be descriptive and provide a clear understanding of the project's purpose. It should include key details such as the main objective, scope, and any relevant identifiers like project codes or client names. A well-crafted title helps stakeholders quickly grasp the essence of the project and facilitates better communication and documentation."
-                style="font-size: 16px; margin-left: 5px; cursor: pointer;"
-               >
-                info
-            </mat-icon>
+            <mat-icon
+              *ngIf="isEditMode && column.name==='Project Score' && column.info"
+              matTooltip="Project score should be descriptive and provide a clear understanding of the project's purpose..."
+              style="font-size:16px; margin-left:5px; cursor:pointer;"
+             
+                >
+              info
+          </mat-icon>
+
+
 
             <span *ngIf="column.isNull === false"> **</span>
           </div>

@@ -1,3 +1,4 @@
+
 import { CommonModule } from '@angular/common';
 import { Component, Input } from '@angular/core';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -8,6 +9,7 @@ import { FormsModule } from '@angular/forms';
 import { GlobalService } from '../../shared-services/global.service';
 import { SortUtilService } from '../../utils/sort-util.service';
 import { Subscription } from 'rxjs';
+
 @Component({
   selector: 'app-global-filter',
   imports: [
@@ -22,86 +24,112 @@ import { Subscription } from 'rxjs';
   styleUrl: './global-filter.component.scss',
 })
 export class GlobalFilterComponent {
-  selectedMarket = ['All'];
-  selectedEngine = ['All'];
-  selectedYear = ['All'];
-  market = [];
+  selectedMarket: string[] = ['All'];
+  selectedEngine: string[] = ['All'];
+  selectedYear: string[] = ['All'];
+
+  market: any[] = [];
   engine: any = [];
-  year: any = [];
-  filteredEngines = [];
+  year: string[] = [];               // <- years as strings for binding
+  filteredEngines: any[] = [];
+
   @Input() config!: any;
+
   private resetSub!: Subscription;
+
   constructor(
     private service: GlobalService,
     private sortUtil: SortUtilService
   ) {}
-  currentYear: number = new Date().getFullYear();  // Set default to current year
-  nextYear: number = this.currentYear + 1;  
+
+  currentYear: number = new Date().getFullYear();
+  nextYear: number = this.currentYear + 1;
+  Year_Previous: number = this.currentYear;
+
   ngOnInit() {
     this.resetSub = this.service.reset$.subscribe(() => {
       this.resetSelection();
     });
+
+    // Load available years once
+    this.service.getYear().subscribe((data: any) => {
+      this.year = (data.responseData?.[0]?.years || []).map((y: any) => String(y));
+    });
+
     const savedFilters = this.service.getCurrentFilters();
-    this.initializeYear();
-    this.setupYearChange();
+
+    // Market & Engine from saved filters (or All)
     if (savedFilters) {
       this.selectedMarket = savedFilters.filter.cleaned_vertical?.length
         ? savedFilters.filter.cleaned_vertical
         : ['All'];
+
       this.selectedEngine = savedFilters.filter.final_em?.length
         ? savedFilters.filter.final_em
         : ['All'];
-      this.selectedYear = savedFilters.filter.new_year?.length
-        ? savedFilters.filter.new_year
-        : ['All'];
+
+      // YEAR: use saved (if specific), else default from config flag
+      this.selectedYear =
+        (savedFilters.filter.new_year?.length &&
+         !savedFilters.filter.new_year.includes('All'))
+          ? savedFilters.filter.new_year
+          : this.getDefaultYearFromConfig();
     } else {
       this.selectedMarket = ['All'];
       this.selectedEngine = ['All'];
-      this.selectedYear = ['All'];
+      this.selectedYear = this.getDefaultYearFromConfig(); // <- default from config flag
     }
+
+    // Compute current/next year based on the selectedYear
+    this.initializeYear();
+    this.setupYearChange();
+
+    // Market + Engines
     this.service.getMarketSeg().subscribe((data: any) => {
       this.market = data.responseData[0].segments;
       this.getEngine();
     });
-    this.service.getYear().subscribe((data: any) => {
-      this.year = data.responseData[0].years;
-    });
+
+    // (Removed duplicate getYear() call)
   }
 
-    initializeYear() {
-    const savedFilters = this.service.getCurrentFilters();
-    if (savedFilters && savedFilters.filter.new_year?.length) {
-      this.selectedYear = savedFilters.filter.new_year;
-      this.currentYear = parseInt(this.selectedYear[0], 10);
-      this.nextYear = this.currentYear + 1;  // Set next year based on saved data
+  /** Decide default year from config.filters.year_2026 flag. */
+  private getDefaultYearFromConfig(): string[] {
+    console.log('Config object:', this.config);   
+    const flag = this.config?.year_2026;
+    console.log('Config year_2026 flag:', flag);
+    if (flag === true)  return ['2026'];
+    if (flag === false) return ['2025'];
+    return ['All']; // fallback if flag missing
+  }
+
+  initializeYear() {
+    const yr = this.selectedYear?.[0];
+    if (yr && yr !== 'All' && /^\d{4}$/.test(yr)) {
+      this.currentYear = parseInt(yr, 10);
+      this.nextYear = this.currentYear + 1;
     }
   }
-   setupYearChange() {
-    const now = new Date();
-    const nextYearDate = new Date(now.getFullYear() + 1, 0, 1, 0, 0, 0, 0); // First day of next year at 12 AM
 
-    // Calculate time difference in milliseconds
+  setupYearChange() {
+    const now = new Date();
+    const nextYearDate = new Date(now.getFullYear() + 1, 0, 1, 0, 0, 0, 0);
     const timeDiff = nextYearDate.getTime() - now.getTime();
 
     if (timeDiff > 0) {
       setTimeout(() => {
         this.changeYearToNext();
-      }, timeDiff);  // Run at 12 AM on the 1st day of next year
+      }, timeDiff);
     }
   }
 
-
-    // Change year to next year when time comes
+  // Change year to next year when time comes
   changeYearToNext() {
     this.currentYear = new Date().getFullYear();
     this.nextYear = this.currentYear + 1;
     this.selectedYear = [this.nextYear.toString()];
     this.emitFilters();
   }
-
-
-
- 
 
   getEngine() {
     let market: string[] = [];
@@ -174,6 +202,7 @@ export class GlobalFilterComponent {
       return item.trim().toLowerCase().indexOf(text.trim().toLowerCase()) != -1;
     });
   }
+
   resetSelection() {
     this.selectedEngine = ['All'];
     this.selectedMarket = ['All'];
@@ -182,7 +211,7 @@ export class GlobalFilterComponent {
     this.service.resetFilterSelection(false, true);
   }
 
- emitFilters() {
+  emitFilters() {
     this.service.setFilters({
       filter: {
         cleaned_vertical: this.selectedMarket,
