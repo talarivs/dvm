@@ -206,17 +206,17 @@ export class GlobalFilterComponent {
 
 
    valueChange$.subscribe((val) => {
-  // ✅ Always generate query params from form
+  // Always generate query params from form
   const queryParams = this.getQueryParams();
 
-  // ✅ Update URL
+  //  Update URL
   this.router.navigate([], {
     relativeTo: this.route,
     queryParams,
     queryParamsHandling: 'merge',
   });
 
-  // ✅ Call API with query params only
+  // Call API with query params only
   this.configService
     .getDropdownOptions(apiUrl, queryParams) // << payload removed
     .subscribe((res) => {
@@ -231,7 +231,7 @@ export class GlobalFilterComponent {
             currentVal === null ||
             (Array.isArray(currentVal) && currentVal?.length === 0);
 
-          // ✅ Apply default if required
+          //  Apply default if required
           if (options?.length > 0 && !!filter?.isfirstOptionDefault) {
             if (isEmptyValue || this.autoPatchedKeys.has(filter?.key)) {
               const defaultValue = filter.isMultiSelect ? [options[0]] : options[0];
@@ -268,7 +268,7 @@ export class GlobalFilterComponent {
         return filter;
       });
 
-      // ✅ Update local options store
+      // Update local options store
       if (!!res) {
         Object.entries(res).forEach(([key, value]) => {
           if (this.globalFilterService.activeFilter !== key) {
@@ -462,7 +462,7 @@ export class GlobalFilterComponent {
     ];
   }
 
-  // ✅ Collect all filters that have a value
+  // Collect all filters that have a value
   const dynamicFilters = this.config?.content
     .map((elm: any) => {
       const rawVal = this.filterForm.value[elm.key];

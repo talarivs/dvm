@@ -28,6 +28,10 @@
                   @case ('icon') {
             <mat-icon (click)="download(item.apiUrl)" style="cursor:pointer;margin-top: 2.2rem;">download</mat-icon>
             }
+
+             @case ('filter-icon') {
+            <mat-icon (click)="filter(item.apiUrl)" style="cursor:pointer;margin-top: 2.2rem;">filter</mat-icon>
+            }
     
                 @default {} 
               }

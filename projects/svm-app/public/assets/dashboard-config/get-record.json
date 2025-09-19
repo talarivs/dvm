@@ -10,7 +10,22 @@
                 "type": "dropdown",
                 "isQueryParam": true,
                 "method": "get"
-            }
+            },
+            {
+                "apiUrl": "assets/filter/deam.json",
+                "name": "Deam",
+                "key": "deam",
+                "options": "data",
+                "type": "dropdown",
+                "isQueryParam": true,
+                "method": "get"
+            },
+            {
+        "key": "filter",
+        "label": "filter",
+        "type": "filter-icon",
+        "apiUrl":"/off_highway/dashboard/downloadOption?key=excel"
+      }
            
         ]
     },
@@ -36,43 +51,6 @@
                     "isEditable": false,
                     "dependsOnFilters": [
                         "entity"
-                    ],
-                    "actions": [
-                        {
-                            "label": "Add Record",
-                            "apiUrl": "/api/add-record",
-                            "showOn": {
-                                "filter": "action_type",
-                                "is": "Add Record"
-                            },
-                            "confirmation": {
-                                "title": "Confirm Adding Record",
-                                "message": "Are you sure you want to Add this data? This action cannot be undone."
-                            }
-                        },
-                        {
-                            "label": "Submit",
-                            "apiUrl": "/api/add-record",
-                            "showOn": {
-                                "filter": "action_type",
-                                "is": "Add Record"
-                            },
-                            "confirmation": {
-                                "title": "Confirm Submission",
-                                "message": "Are you sure you want to submit this data? This action cannot be undone."
-                            }
-                        },
-                        {
-                            "label": "Cancel",
-                            "showOn": {
-                                "filter": "action_type",
-                                "is": "Add Record"
-                            },
-                            "confirmation": {
-                                "title": "Confirm Cancellation",
-                                "message": "Are you sure you want to cancel? All unsaved changes will be lost."
-                            }
-                        }
                     ]
                 }
             ]
