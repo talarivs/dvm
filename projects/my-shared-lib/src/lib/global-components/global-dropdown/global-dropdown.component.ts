@@ -33,6 +33,7 @@ import {
   NgSelectComponent,
   NgSelectModule,
 } from '@ng-select/ng-select';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-global-dropdown',
@@ -81,7 +82,8 @@ export class GlobalDropdownComponent
   constructor(
     private http: HttpClient,
     private configService: ConfigService,
-    private globalFilterService: GlobalFilterService
+    private globalFilterService: GlobalFilterService,
+    private router: Router
   ) {}
 
   ngOnChanges(changes: SimpleChanges): void {
@@ -147,6 +149,13 @@ export class GlobalDropdownComponent
   }
 
   onChange(event: any): void {
+    if (this.data.navigationRoutes && event) {
+        const navRoute = this.data.navigationRoutes.find((r:any) => r.value === event);
+        if (navRoute) {
+            this.router.navigate([navRoute.route]);
+            return;
+        }
+    }
     
     if (this.suppressSelectionChange) return;
     this.onChangeFn(this.selected);

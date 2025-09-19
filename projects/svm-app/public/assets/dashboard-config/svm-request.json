@@ -9,7 +9,10 @@
                 "options": "data",
                 "type": "dropdown",
                 "isQueryParam": true,
-                "method": "get"
+                "method": "get",
+                "navigationRoutes": [
+                    { "value": "Get Record", "route": "get-record" }
+                ]
             },
             {
                 "apiUrl": "assets/filter/workflow.json",
