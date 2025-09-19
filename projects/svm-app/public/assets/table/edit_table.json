@@ -1,8 +1,111 @@
 [
-  [
-    { "Engine Model": "" },
-    { "Segment": "" },
-    { "Type": "" },
-    { "2025": "" }
-  ]
+  {
+    "option_name": "Engine Upgrade",
+    "current_option_price": 1200,
+    "proposed_option_price": 1500,
+    "difference": 300,
+    "current_markup": "12%",
+    "proposed_markup": "15%"
+  },
+  {
+    "option_name": "GPS System",
+    "current_option_price": 800,
+    "proposed_option_price": 950,
+    "difference": 150,
+    "current_markup": "10%",
+    "proposed_markup": "12%"
+  },
+  {
+    "option_name": "Engine Upgrade",
+    "current_option_price": 1200,
+    "proposed_option_price": 1500,
+    "difference": 300,
+    "current_markup": "12%",
+    "proposed_markup": "15%"
+  },
+  {
+    "option_name": "GPS System",
+    "current_option_price": 800,
+    "proposed_option_price": 950,
+    "difference": 150,
+    "current_markup": "10%",
+    "proposed_markup": "12%"
+  },
+  {
+    "option_name": "Engine Upgrade",
+    "current_option_price": 1200,
+    "proposed_option_price": 1500,
+    "difference": 300,
+    "current_markup": "12%",
+    "proposed_markup": "15%"
+  },
+  {
+    "option_name": "GPS System",
+    "current_option_price": 800,
+    "proposed_option_price": 950,
+    "difference": 150,
+    "current_markup": "10%",
+    "proposed_markup": "12%"
+  },
+  {
+    "option_name": "Engine Upgrade",
+    "current_option_price": 1200,
+    "proposed_option_price": 1500,
+    "difference": 300,
+    "current_markup": "12%",
+    "proposed_markup": "15%"
+  },
+  {
+    "option_name": "GPS System",
+    "current_option_price": 800,
+    "proposed_option_price": 950,
+    "difference": 150,
+    "current_markup": "10%",
+    "proposed_markup": "12%"
+  },{
+    "option_name": "Engine Upgrade",
+    "current_option_price": 1200,
+    "proposed_option_price": 1500,
+    "difference": 300,
+    "current_markup": "12%",
+    "proposed_markup": "15%"
+  },
+  {
+    "option_name": "GPS System",
+    "current_option_price": 800,
+    "proposed_option_price": 950,
+    "difference": 150,
+    "current_markup": "10%",
+    "proposed_markup": "12%"
+  },{
+    "option_name": "Engine Upgrade",
+    "current_option_price": 1200,
+    "proposed_option_price": 1500,
+    "difference": 300,
+    "current_markup": "12%",
+    "proposed_markup": "15%"
+  },
+  {
+    "option_name": "GPS System",
+    "current_option_price": 800,
+    "proposed_option_price": 950,
+    "difference": 150,
+    "current_markup": "10%",
+    "proposed_markup": "12%"
+  },{
+    "option_name": "Engine Upgrade",
+    "current_option_price": 1200,
+    "proposed_option_price": 1500,
+    "difference": 300,
+    "current_markup": "12%",
+    "proposed_markup": "15%"
+  },
+  {
+    "option_name": "GPS System",
+    "current_option_price": 800,
+    "proposed_option_price": 950,
+    "difference": 150,
+    "current_markup": "10%",
+    "proposed_markup": "12%"
+  }
 ]
