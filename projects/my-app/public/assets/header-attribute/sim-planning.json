@@ -4,11 +4,13 @@
             {
                 "name": "Project Title",
                 "prop": "title",
+                "width":800,
                 "editable": true
             },
             {
                 "name": "Segment",
                 "prop": "cleaned_vertical",
+                "widht":120,
                 "editable": true,
                 "type": "dropdown",
                 "list": [
@@ -24,6 +26,7 @@
             {
                 "name": "Platform",
                 "prop": "final_em",
+                "width":120,
                 "editable": true,
                 "type": "dropdown",
                 "list": [
@@ -90,6 +93,7 @@
             {
                 "name": "Project Status",
                 "prop": "status_cleaned",
+
                 "editable": true,
                 "type": "dropdown",
                 "list": [
@@ -102,6 +106,7 @@
             {
                 "name": "Payback Period (Years)",
                 "prop": "payback_period",
+                "width":200,
                 "editable": true,
                 "type": "dropdown",
                 "list": [
@@ -113,31 +118,31 @@
                 ]
             },
             {
-                "name": "Investment needed - 26 ($M)",
+                "name": "Investment - 2026 ($M)",
                 "prop": "investment_year_26",
                 "editable": true,
                 "type": "number"
             },
             {
-                "name": "Investment needed - 27 ($M)",
+                "name": "Investment - 2027 ($M)",
                 "prop": "investment_year_27",
                 "editable": true,
                 "type": "number"
             },
             {
-                "name": "Investment needed - 28 ($M)",
+                "name": "Investment - 2028 ($M)",
                 "prop": "investment_year_28",
                 "editable": true,
                 "type": "number"
             },
             {
-                "name": "Investment needed - 29 ($M)",
+                "name": "Investment - 2029 ($M)",
                 "prop": "investment_year_29",
                 "editable": true,
                 "type": "number"
             },
             {
-                "name": "Investment needed - 30 ($M)",
+                "name": "Investment - 2030 ($M)",
                 "prop": "investment_year_30",
                 "editable": true,
                 "type": "number"
@@ -232,11 +237,13 @@
             {
                 "name": "Project Title",
                 "prop": "title",
+                "width":800,
                 "editable": true
             },
             {
                 "name": "Segment",
                 "prop": "cleaned_vertical",
+                "width":120,
                 "editable": true,
                 "type": "dropdown",
                 "list": [
@@ -252,6 +259,7 @@
             {
                 "name": "Platform",
                 "prop": "final_em",
+                "width":120,
                 "editable": true,
                 "type": "dropdown",
                 "list": [
@@ -274,6 +282,7 @@
             {
                 "name": "Zone",
                 "prop": "zone",
+                "width":120,
                 "editable": true,
                 "type": "dropdown",
                  "list": [
@@ -444,6 +453,7 @@
             {
                 "name": "Project Title",
                 "prop": "title",
+                "width":800,
                 "editable": true
             },
             {
@@ -656,11 +666,13 @@
             {
                 "name": "Project Title",
                 "prop": "title",
+                "width":800,
                 "editable": true
             },
             {
                 "name": "Segment",
                 "prop": "cleaned_vertical",
+                "width":120,
                 "editable": true,
                 "type": "dropdown",
                 "list": [
@@ -677,6 +689,7 @@
                 "name": "Platform",
                 "prop": "final_em",
                 "editable": true,
+                "width":120,
                 "type": "dropdown",
                 "list": [
                     "QST30",
@@ -699,6 +712,7 @@
                 "name": "Zone",
                 "prop": "zone",
                 "editable": true,
+                "width":120,
                 "type": "dropdown",
                   "list": [
                     "Zone 1",

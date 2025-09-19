@@ -5,6 +5,7 @@
       </div>
     </div>
   
+  
     <div class="card-body">
       <!-- Top-right note (above the chart) -->
       <div *ngIf="!hasError" class="note note-top-right">
@@ -29,5 +30,11 @@
       </div>
   
       <app-data-error *ngIf="hasError" [message]="errorMessage"></app-data-error>
+      <!-- Top-right note (above the chart) -->
+     
+  
+     
+      <app-data-error *ngIf="hasError" [message]="errorMessage"></app-data-error>
     </div>
   </div>
+  

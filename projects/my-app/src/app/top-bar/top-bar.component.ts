@@ -33,6 +33,8 @@ export class TopBarComponent {
   private menuTimeout: any;
   private isMenuAreaActive: boolean = false; // New flag to track if mouse is within the menu area
   isLandingPage: boolean = false;
+  currentRoute: string = ''; // Variable to track the current route
+
   menu: Menu = {
     'Product Health': [
       { name: 'Product Metrics', icon: 'bar_chart', path: '/product-metrics' },
@@ -44,12 +46,11 @@ export class TopBarComponent {
        },
       { name: 'KBF Survey', icon: 'list_alt', path: '/survey' },
       { name: 'Audit Survey', icon: 'check_circle', path: '/audit' },
-     
     ],
     'Ideation': [
-      { name: 'AOP Planning', icon: 'assessment', path: '/aop-planning' },
-      { name: 'Sim Planning', icon: 'event_note', path: '/sim-planning' },
       { name: 'Ideas Hopper', icon: 'lightbulb', path: '/ideas-hopper' },
+      { name: 'Sim Planning', icon: 'event_note', path: '/sim-planning' },
+      { name: 'AOP Planning', icon: 'assessment', path: '/aop-planning' },
     ],
     'Current Projects': [
       { name: 'Project List', icon: 'folder_open', path: '/project-list' },
@@ -61,7 +62,6 @@ export class TopBarComponent {
           { name: 'Spend Analysis Projects', icon: 'dashboard', path: '/spend-analysis-view' },
         ]
       },
-
     ],
     'Product Improvement': [
       { name: 'Impact Simulation', icon: 'stacked_line_chart', path: '/' },
@@ -69,21 +69,46 @@ export class TopBarComponent {
     ],
   };
 
+  // Create a routeMap that maps each route (including submenus) to its main menu key
+  routeMap: { [key: string]: string } = {};
+
   constructor(
     private router: Router,
     private keycloakService: KeycloakService,
     private cdr: ChangeDetectorRef
-
   ) {
+    // Generate the routeMap dynamically by iterating over the menu
+    Object.keys(this.menu).forEach(mainMenu => {
+      this.menu[mainMenu].forEach(item => {
+        this.routeMap[item.path] = mainMenu; // Map each path to its main menu
+        if (item.children) {
+          // If the item has children, map each child path as well
+          item.children.forEach(child => {
+            this.routeMap[child.path] = mainMenu;
+          });
+        }
+      });
+    });
+
     this.router.events
       .pipe(filter((event) => event instanceof NavigationEnd))
       .subscribe((event: any) => {
         this.isLandingPage =
           event.urlAfterRedirects === '/' ||
           event.urlAfterRedirects === '/landing-page';
+        this.currentRoute = event.urlAfterRedirects || ''; 
+        console.log('Current Route:', this.currentRoute); // Log to verify route
       });
   }
 
+  // Function to check if the current route matches the routeMap entry for this menu
+  isActive(mainMenu: string): boolean {
+    console.log('Checking main menu:', mainMenu, 'for route:', this.currentRoute);
+    // Check if the current route is mapped to this menu
+     console.log('Route map:', this.routeMap); 
+    return this.routeMap[this.currentRoute] === mainMenu;
+   // Log the routeMap for debugging 
+  }
 
   async ngOnInit(): Promise<void> {
     const isLoggedIn = await this.keycloakService.isLoggedIn();
@@ -121,18 +146,15 @@ export class TopBarComponent {
   }
 
   onMouseEnter(key: string) {
-    if (this.menuTimeout) {
-      clearTimeout(this.menuTimeout);
-    }
     this.hoveredMenu = key;
-    this.isMenuAreaActive = true; // Mouse entered main menu item
+    this.isMenuAreaActive = true;
     this.cdr.detectChanges();
   }
 
   onMouseLeave() {
-    this.isMenuAreaActive = false; // Mouse left main menu item
+    this.isMenuAreaActive = false;
     this.menuTimeout = setTimeout(() => {
-      if (!this.isMenuAreaActive) { // Only close if mouse is not in any part of the menu area
+      if (!this.isMenuAreaActive) {
         this.hoveredMenu = null;
         this.hoveredSubMenu = null;
         this.cdr.detectChanges();

@@ -1,7 +1,8 @@
 {
     "dashboard-name": "AOP Management",
     "filters": {
-        "layout": "rows"
+        "layout": "rows",
+        "year_2026":false
     },
     "customFilters": {
         "content": [
@@ -96,11 +97,13 @@
                         {
                             "name": "Project Title",
                             "prop": "title",
+                            "width":800,
                             "editable": false
                         },
                         {
                             "name": "Segment",
                             "prop": "cleaned_vertical",
+                            "width":120,
                             "editable": false
                         },
                         {
@@ -111,6 +114,7 @@
                         {
                             "name": "Zone",
                             "prop": "zone",
+                            "width":120,
                             "editable": false
                         },
                         {
@@ -161,6 +165,7 @@
                     ],
                     "editMode": false,
                     "includeMasterFilter":true
+                    
                 }
             ]
         }

@@ -25,9 +25,11 @@ export class LandingPageComponent {
       { name: 'Audit Survey', icon: 'check_circle', path: '/audit' },
     ],
     Ideation: [
-      { name: 'AOP Planning', icon: 'assessment', path: '/aop-planning' },
-      { name: 'Sim Planning', icon: 'event_note', path: '/sim-planning' },
       { name: 'Ideas Hopper', icon: 'lightbulb', path: '/ideas-hopper' },
+      { name: 'Sim Planning', icon: 'event_note', path: '/sim-planning' },
+      { name: 'AOP Planning', icon: 'assessment', path: '/aop-planning' },
+      
+      
     ],
     'Current Projects': [
       {

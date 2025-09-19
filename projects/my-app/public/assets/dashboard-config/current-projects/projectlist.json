@@ -1,7 +1,8 @@
 {
     "dashboard-name": "Project List",
     "filters": {
-        "layout": "rows"
+        "layout": "rows",
+        "year_2026":false
     },
     "customFilters": {
         "content": [
@@ -47,6 +48,7 @@
                         {
                             "name": "Project Title",
                             "prop": "title",
+                            "width":800,
                             "editable": true
                         },
                         {

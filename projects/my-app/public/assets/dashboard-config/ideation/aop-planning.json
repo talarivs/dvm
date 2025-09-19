@@ -1,7 +1,8 @@
 {
   "dashboard-name": "AOP Planning",
   "filters": {
-    "layout": "rows"
+    "layout": "rows",
+    "year_2026":true
   },
   "customFilters": {
     "content": [
@@ -11,6 +12,12 @@
         "type": "dropdown",
         "isMultiSelect": false,
         "data": [
+             {
+            "viewValue": "ALL",
+            "source": ["VPCR","VPI","PPS/Implementation","FAP"]
+
+          }
+          ,
           {
             "viewValue": "VPCR",
             "source": ["VPCR"]
@@ -36,6 +43,7 @@
   "pageContent": [
     {
       "id": "row1",
+      
       "columns": [
         {
           "widgetId": "widget1",
@@ -49,7 +57,9 @@
           "uploadUrl" :"/phe/spriced/application/upload",
           "upload":true,
           "editMode": true,
-          "additionalFilters":[{"project_category":["AOP"]},{"is_deleted":[false]}]
+          "additionalFilters":[{"project_category":["AOP"]},{"is_deleted":[false]}],
+          "info":true
+        
         }
       ]
     }

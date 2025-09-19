@@ -44,6 +44,28 @@ export class ProductScoreConfigComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     if (this.data) {
+
+
+      this.configService
+  .getConfig(this.data.apiUrl, this.data)
+      .subscribe({
+        next: (res: any) => {
+          let tableData = res?.options || [];
+          console.log('Table data loaded:', tableData);
+         
+
+          // this.displayedColumns =
+          //   this.data?.headerColumns?.map((col: any) => col.key) || [];
+          // this.columnLabels = Object.fromEntries(
+          //   this.data?.headerColumns?.map((col: any) => [col.key, col.label]) ||
+          //     []
+          // );
+        },
+        error: (err) => {
+          // this.isLoading = false;
+          console.error('Error loading table data', err);
+        },
+      });
       // current scores
       this.currentMarketScore = this.data.currentScores?.market ?? 0;
       this.currentFinancialScore = this.data.currentScores?.financial ?? 0;
