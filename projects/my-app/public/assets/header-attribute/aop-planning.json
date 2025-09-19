@@ -89,30 +89,30 @@
                 ]
             },
             {
-                "name": "DOI - Parts ($M)",
+                "name": "Investment Split - Parts ($M)",
                 "prop": "investment_parts",
+                "width":200,
                 "NotInM": true,
                 "editable": true,
                 "type": "number"
             },
             {
-                "name": "DOI - People ($M)",
+                "name": "Investment Split - People ($M)",
                 "prop": "investment_people",
-              
+                "width":200,
                 "editable": true,
                 "type": "number"
             },
             {
-                "name": "DOI - Testing ($M)",
+                "name": "Investment Split - Testing ($M)",
                 "prop": "investment_testing",
-              
+                "width":200,
                 "editable": true,
                 "type": "number"
             },
             {
-                "name": "DOI - Total ($M)",
+                "name": "Total ($M)",
                 "prop": "investment_estimate",
-                
                 "editable": true,
                 "type": "number"
             },
