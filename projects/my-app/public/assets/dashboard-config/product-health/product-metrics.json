@@ -79,7 +79,9 @@
           ],
           "status": true,
           "download": true,
-          "resize": true
+          "resize": true,
+          "updateOnclick":true,
+          "showYear":true
         },
         {
           "widgetId": "widget12",
@@ -90,7 +92,8 @@
           "definitionUrl": "assets/definitions.json",
           "editable": false,
           "showOnSelectionOf": "widget11",
-          "close": "true"
+          "close": "true",
+          "updateOnclick":true
         }
       ]
     }

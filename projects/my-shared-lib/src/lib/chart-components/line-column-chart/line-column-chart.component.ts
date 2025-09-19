@@ -25,7 +25,6 @@ export class LineColumnChartComponent implements OnDestroy {
   private selectedDataIndex: number | null = null; constructor(
     private configService: ConfigService,
     private filterState: GlobalService,
-    private router: Router
   ) { }
 
   private destroy$ = new Subject<void>();

@@ -83,7 +83,7 @@
     "max": 10,
     "nameRotate": 90,
     "nameLocation": "middle",
-    "nameGap": 50,
+    "nameGap": 30,
     "nameTextStyle": {
       "color": "#000",
       "fontWeight": "bold",
