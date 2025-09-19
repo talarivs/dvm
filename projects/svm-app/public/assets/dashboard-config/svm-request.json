@@ -71,7 +71,6 @@
                         "filter": "action_type",
                         "is": [
                             "Add Record",
-                            "Get Record",
                             "Get Satus"
                         ]
                     },

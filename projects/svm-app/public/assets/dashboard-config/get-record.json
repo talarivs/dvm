@@ -1,0 +1,149 @@
+{
+    "dashboard-name": "Get Record",
+    "filters": {
+        "content": [
+            {
+                "apiUrl": "assets/filter/action-type.json",
+                "name": "Entity",
+                "key": "action_type",
+                "options": "data",
+                "type": "dropdown",
+                "isQueryParam": true,
+                "method": "get"
+            }
+           
+        ]
+    },
+    "pageContent": [
+        {
+            "id": "row1",
+            "title": "File Data",
+            "columns": [
+                {
+                    "widgetId": "widgetTable",
+                    "functionName": "DropdownWorkflowRead",
+                    "version": "1.0",
+                    "attributeNames": [
+                        "workflows"
+                    ],
+                    "entity": "workflow_store",
+                    "type": "dynamic-edit-table",
+                    "class": "col-12 col-md-5 col-sm-12 col-lg-12",
+                    "title": "cspec-table",
+                    "apiUrl": "assets/table/edit_table.json",
+                    "isPagination": true,
+                    "renderCondition": {
+                        "filter": "action_type",
+                        "is": [
+                            "Add Record",
+                            "Get Record",
+                            "Get Satus"
+                        ]
+                    },
+                    "addRowCondition": {
+                        "filter": "action_type",
+                        "is": "Add Record"
+                    },
+                    "useQueryParam": true,
+                    "isEditable": true,
+                    "dependsOnFilters": [
+                        "action_type",
+                        "workflow",
+                        "data_file"
+                    ],
+                    "actions": [
+                        {
+                            "label": "Add Record",
+                            "apiUrl": "/api/add-record",
+                            "showOn": {
+                                "filter": "action_type",
+                                "is": "Add Record"
+                            },
+                            "confirmation": {
+                                "title": "Confirm Adding Record",
+                                "message": "Are you sure you want to Add this data? This action cannot be undone."
+                            }
+                        },
+                        {
+                            "label": "Submit",
+                            "apiUrl": "/api/add-record",
+                            "showOn": {
+                                "filter": "action_type",
+                                "is": "Add Record"
+                            },
+                            "confirmation": {
+                                "title": "Confirm Submission",
+                                "message": "Are you sure you want to submit this data? This action cannot be undone."
+                            }
+                        },
+                        {
+                            "label": "Cancel",
+                            "showOn": {
+                                "filter": "action_type",
+                                "is": "Add Record"
+                            },
+                            "confirmation": {
+                                "title": "Confirm Cancellation",
+                                "message": "Are you sure you want to cancel? All unsaved changes will be lost."
+                            }
+                        }
+                    ]
+                },
+                {
+                    "widgetId": "widgetUploadFiles",
+                    "type": "upload-file",
+                    "class": "col-12 col-md-6 col-lg-12",
+                    "title": "Upload Files",
+                    "multiple": true,
+                    "accept": ".pdf,.docx,.xlsx,.png,.jpg",
+                    "renderCondition": {
+                        "filter": "action_type",
+                        "is": "Upload File"
+                    },
+                    "dependsOnFilters": [
+                        "action_type",
+                        "workflow",
+                        "data_file"
+                    ],
+                    "actions": [
+                        {
+                            "label": "Cancel",
+                            "showOn": {
+                                "filter": "action_type",
+                                "is": "Upload File"
+                            },
+                            "confirmation": {
+                                "title": "Confirm Cancellation",
+                                "message": "Are you sure you want to cancel? All unsaved changes will be lost."
+                            }
+                        },
+                        {
+                            "label": "Upload",
+                            "apiUrl": "/api/add-record",
+                            "showOn": {
+                                "filter": "action_type",
+                                "is": "Upload File"
+                            },
+                            "confirmation": {
+                                "title": "Confirm Upload",
+                                "message": "Are you sure you want to upload these files?"
+                            }
+                        },
+                        {
+                            "label": "Submit",
+                            "apiUrl": "/api/add-record",
+                            "showOn": {
+                                "filter": "action_type",
+                                "is": "Upload File"
+                            },
+                            "confirmation": {
+                                "title": "Confirm Submission",
+                                "message": "Are you sure you want to submit this data? This action cannot be undone."
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

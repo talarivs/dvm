@@ -15,6 +15,13 @@ export const routes: Routes = [
     canActivate: [AuthGuard],
     data: { configFile: 'svm-request.json' },
   },
+   {
+    path: 'get-record',
+    component: DashboardComponent,
+    canActivate: [AuthGuard],
+    data: { configFile: 'get-record.json' },
+  },
+  
   
     {
     path: '**',
