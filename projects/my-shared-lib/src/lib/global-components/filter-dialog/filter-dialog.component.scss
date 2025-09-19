@@ -1,4 +1,116 @@
-/* Styles for the filter dialog */
-mat-dialog-content {
-  min-height: 200px;
+:host {
+  display: block;
 }
+
+.filter-dialog-box {
+  padding: 0;
+}
+
+/* Dialog header */
+h2[mat-dialog-title] {
+  font-weight: 500;
+  font-size: 24px;
+  padding: 20px 28px;
+  margin: 0;
+  background: #f9fafb;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+/* Main content */
+.filter-dialog-content {
+  padding: 28px;
+  background: #ffffff;
+}
+
+/* Root ruleset spacing */
+.ruleset {
+  padding: 24px;
+  background: #f8f9fa;
+  border-radius: 12px;
+  margin-top: 20px;
+  padding-left: 40px;
+  border: 1px solid #e2e8f0;
+  position: relative;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.ruleset::before {
+  content: '';
+  position: absolute;
+  left: 20px;
+  top: 70px;
+  bottom: 24px;
+  width: 2px;
+  background-color: #cbd5e1;
+}
+
+.root-ruleset {
+  border: none;
+  background: transparent;
+  padding: 0;
+  margin-top: 0;
+}
+.root-ruleset::before { display: none; }
+
+/* Header inside ruleset */
+.ruleset-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+/* Toggle group modern look */
+.mat-button-toggle-group {
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid #cbd5e1;
+}
+.mat-button-toggle {
+  font-size: 14px;
+  font-weight: 500;
+  padding: 0 20px;
+}
+.mat-button-toggle-checked {
+  background-color: #3f51b5 !important;
+  color: #fff !important;
+}
+
+/* Rule grid */
+.rule {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr) auto;
+  gap: 20px;
+  align-items: center;
+}
+
+/* Action buttons */
+.ruleset-actions {
+  display: flex;
+  gap: 14px;
+}
+.ruleset-actions button[mat-stroked-button] {
+  color: #3f51b5;
+  border-color: #3f51b5;
+}
+
+/* Footer buttons */
+mat-dialog-actions {
+  justify-content: flex-end;
+  padding: 20px 28px;
+  border-top: 1px solid #e5e7eb;
+  gap: 10px;
+}
+mat-dialog-actions .mat-raised-button.mat-primary {
+  background-color: #3f51b5;
+}
+
+/* Make dialog wider & taller */
+::ng-deep .filter-dialog-panel {
+  max-width: 95vw !important;
+  width: 1000px !important;
+  height: 85vh !important;
+  border-radius: 16px;
+}
+
+

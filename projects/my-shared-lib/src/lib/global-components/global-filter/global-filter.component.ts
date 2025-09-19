@@ -408,7 +408,7 @@ export class GlobalFilterComponent {
 
   filter(apiUrl: string): void {
     const dialogRef = this.dialog.open(FilterDialogComponent, {
-      width: '900px',
+      panelClass: 'filter-dialog-panel',
       data: { filterConfigUrl: apiUrl }
     });
 

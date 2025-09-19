@@ -1,9 +1,73 @@
-<h2 mat-dialog-title>Filters</h2>
-<mat-dialog-content>
-  <p>Filter configuration URL: {{ data.filterConfigUrl }}</p>
-  <p><i>(Filter fields will be rendered here based on the config)</i></p>
-</mat-dialog-content>
-<mat-dialog-actions align="end">
-  <button mat-button (click)="onCancel()">Cancel</button>
-  <button mat-raised-button color="primary" [mat-dialog-close]="true" cdkFocusInitial>Apply</button>
-</mat-dialog-actions>
+
+<div class="filter-dialog-box">
+  <h2 mat-dialog-title>Filter</h2>
+
+  <mat-dialog-content class="filter-dialog-content">
+    <ng-template #ruleSetTemplate let-ruleSet let-parent="parent" let-isRoot="isRoot">
+      <div class="ruleset" [class.root-ruleset]="isRoot">
+        <div class="ruleset-header">
+          <mat-button-toggle-group [(ngModel)]="ruleSet.condition" aria-label="Condition">
+            <mat-button-toggle value="and">And</mat-button-toggle>
+            <mat-button-toggle value="or">Or</mat-button-toggle>
+          </mat-button-toggle-group>
+
+          <div class="ruleset-actions">
+            <button mat-stroked-button class="rule-button" (click)="addRule(ruleSet)">Rule</button>
+            <button mat-stroked-button class="rule-button" (click)="addRuleSet(ruleSet)">Rule set</button>
+            <button mat-icon-button *ngIf="!isRoot" (click)="removeRule(parent, ruleSet)" aria-label="Remove ruleset">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </div>
+        </div>
+
+        <div class="rules-list">
+          <div *ngFor="let rule of ruleSet.rules" class="rule-container">
+            <ng-container *ngIf="!isRuleSet(rule); else ruleSetBlock">
+              <div class="rule">
+                <mat-form-field appearance="outline" class="rule-field">
+                  <mat-select [(ngModel)]="rule.field">
+                    <mat-option *ngFor="let field of fields" [value]="field.value">
+                      {{field.viewValue}}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="rule-operator">
+                  <mat-select [(ngModel)]="rule.operator">
+                    <mat-option *ngFor="let operator of operators" [value]="operator.value">
+                      {{operator.viewValue}}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="rule-value">
+                  <input matInput [(ngModel)]="rule.value">
+                </mat-form-field>
+
+                <button mat-icon-button (click)="removeRule(ruleSet, rule)" aria-label="Remove rule">
+                  <mat-icon>delete</mat-icon>
+                </button>
+              </div>
+            </ng-container>
+
+            <ng-template #ruleSetBlock>
+              <ng-container *ngTemplateOutlet="ruleSetTemplate; context: {$implicit: rule, parent: ruleSet, isRoot: false}"></ng-container>
+            </ng-template>
+          </div>
+        </div>
+      </div>
+    </ng-template>
+
+    <ng-container *ngTemplateOutlet="ruleSetTemplate; context: {$implicit: query, parent: null, isRoot: true}"></ng-container>
+
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-button (click)="onCancel()">Cancel</button>
+    <button mat-stroked-button (click)="onSave()">Save</button>
+    <button mat-raised-button color="primary" (click)="onApply()" cdkFocusInitial>Apply</button>
+  </mat-dialog-actions>
+
+</div>
+
+
