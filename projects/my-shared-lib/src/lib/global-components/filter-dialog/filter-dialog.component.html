@@ -1,0 +1,9 @@
+<h2 mat-dialog-title>Filters</h2>
+<mat-dialog-content>
+  <p>Filter configuration URL: {{ data.filterConfigUrl }}</p>
+  <p><i>(Filter fields will be rendered here based on the config)</i></p>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button (click)="onCancel()">Cancel</button>
+  <button mat-raised-button color="primary" [mat-dialog-close]="true" cdkFocusInitial>Apply</button>
+</mat-dialog-actions>

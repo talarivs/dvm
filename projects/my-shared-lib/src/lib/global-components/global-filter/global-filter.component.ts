@@ -25,6 +25,8 @@ import { GlobalFilterService } from '../../shared-services/global-filter-service
 import { ActivatedRoute, Router } from '@angular/router';
 import { ButtonComponent } from '../button/button.component';
 import saveAs from 'file-saver';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
+import { FilterDialogComponent } from '../filter-dialog/filter-dialog.component';
 
 @Component({
   selector: 'app-global-filter',
@@ -39,6 +41,7 @@ import saveAs from 'file-saver';
     MatSliderComponent,
     MatIcon,
     ButtonComponent,
+    MatDialogModule,
   ],
   templateUrl: './global-filter.component.html',
   styleUrl: './global-filter.component.scss',
@@ -58,7 +61,8 @@ export class GlobalFilterComponent {
     private configService: ConfigService,
     private globalFilterService: GlobalFilterService,
     private route: ActivatedRoute,
-    private router: Router
+    private router: Router,
+    private dialog: MatDialog
   ) {}
 
   ngOnInit(): void {
@@ -129,81 +133,7 @@ export class GlobalFilterComponent {
         )
       );
     }
-    // valueChange$
-    //   .subscribe((val) => {
-    //     const payload = {
-    //       filter: {
-    //         where: this.getWhereCondition(),
-    //         join: {},
-    //         orderBy: {},
-    //       },
-    //     };
-
-    //     this.configService
-    //       .getDropdownOptions(apiUrl, payload)
-    //       .subscribe((res) => {
-    //         this.filters = this.filters.map((filter: any) => {
-    //           if (res.hasOwnProperty(filter.key)) {
-    //             const options = res[filter.key];
-
-    //             const control = this.filterForm.get(filter.key);
-    //             const hasQueryParam = !!queryParams?.[filter.key];
-    //             const currentVal = control?.value;
-
-    //             const isEmptyValue =
-    //               currentVal === null ||
-    //               (Array.isArray(currentVal) && currentVal?.length === 0);
-
-    //         if (options?.length > 0 && !!filter?.isfirstOptionDefault) {
-    //           if (isEmptyValue || this.autoPatchedKeys.has(filter?.key)) {
-    //             const defaultValue = filter.isMultiSelect ? [options[0]] : options[0];
-    //             control?.setValue(defaultValue, { emitEvent: true });
-
-    //             this.globalFilterService.updateFilterSelection(
-    //               filter?.key,
-    //               defaultValue,
-    //               this.filters?.find((elm: any) => elm.key === filter?.key)?.isQueryParam || false
-    //             );
-    //             this.autoPatchedKeys.add(filter?.key);
-    //           }
-
-
-
-              
-    //         if (options?.length && !this.autoPatchedKeys.has('customer_spec') &&  !!queryParams?.[filter?.key]) {
-    //             const defaultValue = filter?.isMultiSelect ? [options[0]] : options[0];
-    //             // control?.setValue(defaultValue, { emitEvent: false });
-
-    //               this.globalFilterService.updateFilterSelection(
-    //                 filter.key,
-    //                 currentVal,
-    //                 this.filters.find((elm: any) => elm.key === filter.key)
-    //                   ?.isQueryParam || false
-    //               );
-
-    //               this.autoPatchedKeys.add('customer_spec');
-    //             }
-    //         }
-
-
-            
-    //             return {
-    //               ...filter,
-    //               optionsList: options,
-    //             };
-    //           }
-    //           return filter;
-    //         });
-    //         if (!!res) {
-    //           Object.entries(res)?.map(([key, value]) => {
-    //             if (this.globalFilterService.activeFilter !== key) {
-    //               this.options[key] = value;
-    //             }
-    //           });
-    //         }
-    //       });
-    //   });
-
+   
 
    valueChange$.subscribe((val) => {
   // Always generate query params from form
@@ -366,83 +296,6 @@ export class GlobalFilterComponent {
 }
 
 
-  // private getWhereCondition(): any[] {
-  //   const currentPath = this.router.url.split('?')[0]; // Remove query params
-  //   const dashboardName = currentPath.startsWith('/')
-  //     ? currentPath.substring(1)
-  //     : currentPath;
-
-  //   let staticFilters: any[] = [];
-
-  //   // Apply filters based on dashboard
-  //   if (dashboardName === 'customer-overview') {
-  //     staticFilters = [
-  //       {
-  //         attributeName: 'customer_name',
-  //         operator: '!=',
-  //         attributeValues: ['NA'],
-  //         logicalOperator: 'AND',
-  //       },
-  //     ];
-  //   } else if (dashboardName !== 'opportunity-overview') {
-  //     staticFilters = [
-  //       {
-  //         attributeName: 'customer_name',
-  //         operator: '!=',
-  //         attributeValues: ['NA'],
-  //         logicalOperator: 'AND',
-  //       },
-  //       {
-  //         attributeName: 'latest_shop_order_flag',
-  //         operator: '=',
-  //         attributeValues: [true],
-  //         logicalOperator: 'AND',
-  //       },
-  //     ];
-  //   }
-
-  //   // Dynamic form filters
-  //   const dependentKeys = this.getDependentKeys();
-  //   const dynamicFilters = this.config?.content
-  //     .filter((elm: any) => {
-  //       const val = this.filterForm.value[elm?.key];
-  //       if (elm?.key === 'customer_spec') return false;
-  //       const isDependent = dependentKeys.has(elm.key);
-  //       return (val !== null && val !== undefined && (isDependent || !elm?.isQueryParam) &&  !this.autoPatchedKeys.has(elm?.key) );
-  //     })
-  //     .map((elm: any) => {
-  //       const rawVal = this.filterForm.value[elm.key];
-  //       const values = Array.isArray(rawVal)
-  //         ? rawVal.filter((v: any) => v !== null)
-  //         : [rawVal];
-
-  //       // Skip filters with empty values
-  //       if (!values?.length || values.every((v) => v === null || v === '')) {
-  //         return null;
-  //       }
-
-  //       return {
-  //         attributeName: elm?.key,
-  //         operator: values?.length > 1 ? 'IN' : '=',
-  //         attributeValues: values,
-  //         logicalOperator: 'AND',
-  //       };
-  //     })
-  //     .filter(Boolean); // Remove nulls from the result
-
-  //   // Handle logicalOperator chaining
-  //   if (dynamicFilters.length > 0) {
-  //     dynamicFilters[dynamicFilters.length - 1].logicalOperator = '';
-  //     if (staticFilters.length > 0)
-  //       staticFilters[staticFilters.length - 1].logicalOperator = 'AND';
-  //   } else {
-  //     if (staticFilters.length > 0)
-  //       staticFilters[staticFilters.length - 1].logicalOperator = '';
-  //   }
-
-  //   return [...staticFilters, ...dynamicFilters];
-  // }
-
   private getWhereCondition(): any[] {
   const currentPath = this.router.url.split('?')[0]; 
   const dashboardName = currentPath.startsWith('/')
@@ -534,7 +387,8 @@ export class GlobalFilterComponent {
   onButtonSelectionChange(key: string) {
     this.selectedKey = key;
   }
-   download(url: string) {
+
+  download(url: string) {
     const payload = {
           filter: {
             where: this.getWhereCondition(),
@@ -548,6 +402,21 @@ export class GlobalFilterComponent {
       },
       error: (err) => {
         console.error('Download failed', err);
+      }
+    });
+  }
+
+  filter(apiUrl: string): void {
+    const dialogRef = this.dialog.open(FilterDialogComponent, {
+      width: '900px',
+      data: { filterConfigUrl: apiUrl }
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      console.log('The dialog was closed', result);
+      if (result) {
+        // Apply the filters from the dialog
+        // This logic will be built out next
       }
     });
   }
