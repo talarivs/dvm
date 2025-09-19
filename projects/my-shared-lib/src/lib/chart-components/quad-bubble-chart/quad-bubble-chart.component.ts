@@ -163,7 +163,76 @@ export class QuadBubbleChartComponent implements OnInit {
     this.generateChart(this.filteredData);
   }
 
+  generateChart(data: any) {
+    this.chartOption = {
+      tooltip: {
+        trigger: 'item',
+        backgroundColor: 'transparent',
+        borderColor: 'transparent',
+        padding: 0,
+        extraCssText: 'box-shadow: none;',
+        formatter: (params: any) => `
+  <div style="padding: 8px 12px; border-radius: 8px; background: rgba(50, 50, 50); color: #fff; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);">
+    <div style="font-size: 14px; font-weight: 600; margin-bottom: 6px; color: #FFD700;">
+      ${params.name}
+    </div>
+    <div><strong>Product Fit:</strong> ${params.value[0]}</div>
+    <div><strong>Financial Significance:</strong> ${params.value[1]}</div>
+    <div><strong>Revenue ($M):</strong> <span style="color: #4CAF50;">${params.value[2]}</span></div>
+    <div><strong>Key Competitor:</strong> ${params.data.keyCompetitor}</div>
+  </div>
+`,
+      },
 
+      grid: {
+        left: '3%',
+        right: '1%',
+        top: '2%',
+        bottom: '5%',
+        containLabel: true,
+      },
+
+      legend: this.config.legend,
+      xAxis: this.getAxisOptions('xAxis'),
+      yAxis: this.getAxisOptions('yAxis'),
+      // dataZoom: [
+      //   {
+      //     type: 'inside',
+      //     xAxisIndex: [0],
+      //     yAxisIndex: [0],
+      //     zoomOnMouseWheel: true,
+      //     moveOnMouseWheel: true,
+      //     moveOnMouseMove: true
+      //   },
+      //   {
+      //     type: 'slider',
+      //     show: true,
+      //     xAxisIndex: 0,
+      //     start: 0,
+      //     end: 100,
+      //     filterMode: 'none'
+      //   },
+      //   {
+      //     type: 'slider',
+      //     show: true,
+      //     yAxisIndex: 0,
+      //     start: 0,
+      //     end: 100,
+      //     filterMode: 'none'
+      //   }
+      // ],
+      dataZoom: [
+        { type: 'inside', xAxisIndex: 0 },
+        { type: 'inside', yAxisIndex: 0 },
+      ],
+      series: [
+        this.getQuadrantAreaSeries(),
+        ...this.buildSeries(data, this.config.bubbleColors),
+        this.getDividerSeries(),
+      ] as SeriesOption[],
+      graphic: this.config.quadrantsLabelStyle,
+    };
+  }
   getStatusTable(data: any) {
     const tableData: any = {
       exceeds: [],
@@ -568,76 +637,6 @@ export class QuadBubbleChartComponent implements OnInit {
     return result;
   }
 
-  generateChart(data: any) {
-    this.chartOption = {
-      tooltip: {
-        trigger: 'item',
-        backgroundColor: 'transparent',
-        borderColor: 'transparent',
-        padding: 0,
-        extraCssText: 'box-shadow: none;',
-        formatter: (params: any) => `
-  <div style="padding: 8px 12px; border-radius: 8px; background: rgba(50, 50, 50); color: #fff; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);">
-    <div style="font-size: 14px; font-weight: 600; margin-bottom: 6px; color: #FFD700;">
-      ${params.name}
-    </div>
-    <div><strong>Product Fit:</strong> ${params.value[0]}</div>
-    <div><strong>Financial Significance:</strong> ${params.value[1]}</div>
-    <div><strong>Revenue ($M):</strong> <span style="color: #4CAF50;">${params.value[2]}</span></div>
-    <div><strong>Key Competitor:</strong> ${params.data.keyCompetitor}</div>
-  </div>
-`,
-      },
-
-      grid: {
-        left: '5%',
-        right: '0%',
-        top: '2%',
-        bottom: '5%',
-        containLabel: true,
-      },
-
-      legend: this.config.legend,
-      xAxis: this.getAxisOptions('xAxis'),
-      yAxis: this.getAxisOptions('yAxis'),
-      // dataZoom: [
-      //   {
-      //     type: 'inside',
-      //     xAxisIndex: [0],
-      //     yAxisIndex: [0],
-      //     zoomOnMouseWheel: true,
-      //     moveOnMouseWheel: true,
-      //     moveOnMouseMove: true
-      //   },
-      //   {
-      //     type: 'slider',
-      //     show: true,
-      //     xAxisIndex: 0,
-      //     start: 0,
-      //     end: 100,
-      //     filterMode: 'none'
-      //   },
-      //   {
-      //     type: 'slider',
-      //     show: true,
-      //     yAxisIndex: 0,
-      //     start: 0,
-      //     end: 100,
-      //     filterMode: 'none'
-      //   }
-      // ],
-      dataZoom: [
-        { type: 'inside', xAxisIndex: 0 },
-        { type: 'inside', yAxisIndex: 0 },
-      ],
-      series: [
-        this.getQuadrantAreaSeries(),
-        ...this.buildSeries(data, this.config.bubbleColors),
-        this.getDividerSeries(),
-      ] as SeriesOption[],
-      graphic: this.config.quadrantsLabelStyle,
-    };
-  }
 
   private getAxisOptions(axisKey: 'xAxis' | 'yAxis') {
     const axis = this.config[axisKey];
@@ -748,6 +747,8 @@ export class QuadBubbleChartComponent implements OnInit {
     );
   }
   onChartInit(chart: any) {
+    if(this.data.updateOnclick)
+    {
     chart.on('click', (params: any) => {
       if (params.seriesType === 'scatter') {
         const { seriesIndex, dataIndex } = params;
@@ -768,12 +769,13 @@ export class QuadBubbleChartComponent implements OnInit {
       }
     });
   }
+  }
   setDrilldown(event: string) {
     this.productId = event;
     this.service.setDrilldownTitle(event);
     this.service.getDrilldown(event).subscribe((resp: any) => {
       const data = resp.responseData[0].drillDownTree;
-      this.service.setDrilldownData(data);
+      this.service.setDrilldownData({data:data,widgetId:this.data.widgetId});
       this.cdr.detectChanges();
       this.bubbleClicked.emit();
     });

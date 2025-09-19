@@ -79,19 +79,21 @@
           ],
           "status": true,
           "download": true,
-          "resize": true
+          "resize": true,
+          "updateOnclick":true,
+          "showYear":true
         },
         {
           "widgetId": "widget12",
           "type": "tree-drill-down",
-          "title": "K3 Mining",
           "value": "responseData",
           "class": "col-12 col-md-6 col-sm-12 col-lg-4",
           "apiUrl": "assets/charts-config/tree.json",
           "definitionUrl": "assets/definitions.json",
           "editable": false,
           "showOnSelectionOf": "widget11",
-          "close": "true"
+          "close": "true",
+          "updateOnclick":true
         }
       ]
     }

@@ -17,12 +17,20 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatIconModule } from '@angular/material/icon';
 import { MatExpansionModule } from '@angular/material/expansion';
 import { FormsModule } from '@angular/forms';
-import { debounceTime, Subject, Subscription, takeUntil } from 'rxjs';
+import {
+  auditTime,
+  debounceTime,
+  filter,
+  Subject,
+  Subscription,
+  takeUntil,
+} from 'rxjs';
 import { CommonModule } from '@angular/common';
 import { ConfigService } from '../../shared-services/config.service';
 import { MtxTooltipModule } from '@ng-matero/extensions/tooltip';
-import { TooltiptableComponent } from "../tooltiptable/tooltiptable.component";
-
+import { TooltiptableComponent } from '../tooltiptable/tooltiptable.component';
+import { GlobalService } from '../../shared-services/global.service';
+import { DataErrorComponent } from '../../global-components/data-error/data-error.component';
 
 @Component({
   selector: 'app-tree-drill-down',
@@ -33,7 +41,8 @@ import { TooltiptableComponent } from "../tooltiptable/tooltiptable.component";
     MatTooltipModule,
     FormsModule,
     MtxTooltipModule,
-    TooltiptableComponent
+    TooltiptableComponent,
+    DataErrorComponent,
   ],
   templateUrl: './tree-drill-down.component.html',
   styleUrl: './tree-drill-down.component.scss',
@@ -45,52 +54,112 @@ import { TooltiptableComponent } from "../tooltiptable/tooltiptable.component";
     ]),
   ],
 })
-export class TreeDrillDownComponent implements OnInit {
+export class TreeDrillDownComponent {
   scoreTree: any;
   title: string = '';
   def: any;
   scores: any;
   @Input() data: any;
-  constructor(private service: ConfigService, private cdr: ChangeDetectorRef) { }
+  filters: any;
+  public hasError = false;
+  public errorMessage = '';
+  productId: any;
+  constructor(
+    private service: ConfigService,
+    private cdr: ChangeDetectorRef,
+    private filterState: GlobalService
+  ) {}
+
+  private destroy$ = new Subject<void>();
   private previousExpansionState: any[] = [];
   @Output() simulate = new EventEmitter<void>();
-  private destroy$ = new Subject<void>();
   private bubbleClickSub?: Subscription;
   showCard = true;
 
-  ngOnInit() {
+  ngAfterViewInit() {
     this.service.getScores().subscribe((scores) => {
       this.scores = scores;
     });
-    this.service.getDef().subscribe((def) => {
-      this.def = def;
-    });
+    if (this.data.updateOnclick) {
+      this.service.getDef().subscribe((def) => {
+        this.def = def;
+      });
 
-    this.service.drilldownTiltle$.subscribe((data: any) => {
-      if (data) {
-        this.title = data;
-        this.cdr.detectChanges();
-      }
-    });
-
-    this.service.drilldownData$.subscribe((newData: any) => {
-      if (newData) {
-        // Reapply expanded state
-        if (this.previousExpansionState.length) {
-          this.reapplyExpandedState(newData, this.previousExpansionState);
+      this.service.drilldownTiltle$.subscribe((data: any) => {
+        if (data) {
+          this.title = data;
+          this.cdr.detectChanges();
         }
-        this.scoreTree = [...newData];
-        this.previousExpansionState = JSON.parse(JSON.stringify(newData)); // Save for future
-        this.cdr.detectChanges();
-      }
-    });
+      });
+
+      this.service.drilldownData$.subscribe((newData: any) => {
+        if (newData?.data) {
+          // Reapply expanded state
+          if (this.previousExpansionState.length) {
+            this.reapplyExpandedState(
+              newData.data,
+              this.previousExpansionState
+            );
+          }
+          this.scoreTree = [...newData.data];
+          this.previousExpansionState = JSON.parse(
+            JSON.stringify(newData.data)
+          ); // Save for future
+          this.cdr.detectChanges();
+        }
+      });
+    } else {
+      this.filterState.filters$
+        .pipe(
+          // short delay to collect rapid emissions
+          auditTime(1000),
+          filter((filters) => filters !== null && filters !== undefined),
+          takeUntil(this.destroy$)
+        )
+        .subscribe((filters) => {
+          this.filters = { ...filters.filter };
+          this.loadAndRenderChart(filters.filter);
+        });
+    }
     if (this.data?.close) {
-      this.bubbleClickSub = this.service.bubbleClick$.subscribe(widgetId => {
+      this.bubbleClickSub = this.service.bubbleClick$.subscribe((widgetId) => {
         this.showCard = widgetId === this.data.showOnSelectionOf;
         this.cdr.detectChanges();
       });
     }
   }
+
+  private loadAndRenderChart(filters?: any): void {
+    this.service.getApi(this.data.apiUrl, filters, this.data).subscribe({
+      next: (res) => {
+        if (!this.data.periodType) {
+          this.scoreTree = this.data?.responseKey
+            ? res[0][this.data.responseKey]
+            : res;
+        } else {
+          this.hasError = false;
+          const match = res.responseData?.find(
+            (item: any) => item?.periodType === this.data.periodType
+          );
+          this.productId=match?.productId;
+          if (match?.drillDownTree) {
+            this.scoreTree = Array.isArray(match.drillDownTree)
+              ? match.drillDownTree
+              : [match.drillDownTree];
+          } else {
+            this.scoreTree = [];
+            this.hasError = true;
+            this.errorMessage = 'No data found for the selected filters.';
+          }
+        }
+      },
+      error: (err) => {
+        this.hasError = true;
+        this.errorMessage = 'No data found for the selected filters.';
+      },
+    });
+  }
+
   ngOnDestroy() {
     this.destroy$.next();
     this.destroy$.complete();

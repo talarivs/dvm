@@ -1,7 +1,13 @@
 <div class="card" *ngIf="showCard">
   <div class="card-header" style="border-bottom: none">
-    <div class="card-title d-flex flex-row justify-content-between align-items-center">
-      <h4 style="margin: 0">{{ title }}</h4>
+    <div
+      class="card-title d-flex flex-row justify-content-between align-items-center"
+    >
+      <h5 style="margin: 0">
+        {{
+          data?.title ? (productId ? productId : "") + "-" + data.title : title
+        }}
+      </h5>
 
       <div class="d-flex align-items-center gap-3">
         <div class="info-box">
@@ -21,142 +27,162 @@
   </div>
 
   <div class="card-body">
-    <div class="custom-legend" *ngIf="data.editable">
-      <div class="legend-item">
-        <div class="color-circle" [style.background-color]="'#adacac90'"></div>
-        <span>Original values and cannot be edited</span>
+    <div *ngIf="!hasError">
+      <div class="custom-legend" *ngIf="data.editable">
+        <div class="legend-item">
+          <div
+            class="color-circle"
+            [style.background-color]="'#adacac90'"
+          ></div>
+          <span>Original values and cannot be edited</span>
+        </div>
+        <div class="legend-item">
+          <div class="color-circle" [style.background-color]="'#ffff'"></div>
+          <span>Values can be edited to see the position of the bubble</span>
+        </div>
       </div>
-      <div class="legend-item">
-        <div class="color-circle" [style.background-color]="'#ffff'"></div>
-        <span>Values can be edited to see the position of the bubble</span>
-      </div>
-    </div>
 
-    <div style="overflow-y: auto;   height:70vh; margin: 4px">
-      <ng-container *ngFor="let node of scoreTree">
-        <ng-container
-          *ngTemplateOutlet="renderPanel; context: { $implicit: node, level: 1 }"
-        ></ng-container>
-      </ng-container>
+      <div
+        style="overflow-y: auto; margin: 4px"
+        [style.height]="data.height || '70vh'"
+      >
+        <ng-container *ngFor="let node of scoreTree">
+          <ng-container
+            *ngTemplateOutlet="
+              renderPanel;
+              context: { $implicit: node, level: 1 }
+            "
+          ></ng-container>
+        </ng-container>
 
-      <ng-template #renderPanel let-node let-level="level">
-        <mat-expansion-panel
-          class="custom-panel level-{{ level }}"
-          hideToggle
-          [expanded]="node.expanded"
-          (opened)="node.expanded = true"
-          (closed)="node.expanded = false"
-        >
-          <mat-expansion-panel-header>
-            <div class="panel-header">
-              <mat-icon class="info-icon" *ngIf="level < 3">
-                subdirectory_arrow_right
-              </mat-icon>
-              <span class="title">{{ node.name }}</span>
-              <input
-                type="text"
-                [class.score-box2]="
-                  node.name === 'Largest OEM' || node.name === 'Certification Config'
-                "
-                [class.score-box]="
-                  node.name !== 'Largest OEM' && node.name !== 'Certification Config'
-                "
-                disabled="true"
-                [value]="node.score"
-                [ngStyle]="
-                  !data.editable && scores?.includes(node.name)
-                    ? {
-                        'background-color':
-                          node.score >= 0 && node.score < 4
-                            ? '#c4312b'
-                            : node.score >= 4 && node.score < 8
-                            ? '#FFFF66'
-                            : node.score >= 8 && node.score <= 10
-                            ? '#4CAF50'
-                            : '#adacac90'
-                      }
-                    : { 'background-color': '#adacac90' }
-                "
-              />
-
-              <input
-                *ngIf="data.editable"
-                class="score-box"
-                type="number"
-                min="0.0"
-                step="any"
-                [attr.max]="scores?.includes(node.name) ? 100 : null"
-                (change)="validateScore($event, node)"
-                [value]="node.simulatedScore || node.score"
-                (click)="$event.stopPropagation()"
-                [disabled]="
-                  (level < 3 && node.name != 'Strategic Importance') ||
-                  node.name === 'Key Market' ||
-                  node.name === 'Largest OEM' ||
-                  node.name === 'Certification Config'
-                "
-              />
-
-              <ng-container
-                *ngIf="getTooltipTableData(node.name) as tooltipData; else defaultTooltip"
-              >
-                <mat-icon
-                  class="info-icon"
-                  [mtxTooltip]="tooltipTpl"
-                  mtxTooltipPosition="left"
-                  matTooltipShowDelay="300"
-                >
-                  help
+        <ng-template #renderPanel let-node let-level="level">
+          <mat-expansion-panel
+            class="custom-panel level-{{ level }}"
+            hideToggle
+            [expanded]="node.expanded"
+            (opened)="node.expanded = true"
+            (closed)="node.expanded = false"
+          >
+            <mat-expansion-panel-header>
+              <div class="panel-header">
+                <mat-icon class="info-icon" *ngIf="level < 3">
+                  subdirectory_arrow_right
                 </mat-icon>
-                <ng-template #tooltipTpl>
-                  <app-tooltiptable
-                    [tableData]="getTooltipTableData(node.name)"
-                  ></app-tooltiptable>
-                </ng-template>
-              </ng-container>
+                <span class="title">{{ node.name }}</span>
+                <input
+                  type="text"
+                  [class.score-box2]="
+                    node.name === 'Largest OEM' ||
+                    node.name === 'Certification Config'
+                  "
+                  [class.score-box]="
+                    node.name !== 'Largest OEM' &&
+                    node.name !== 'Certification Config'
+                  "
+                  disabled="true"
+                  [value]="node.score"
+                  [ngStyle]="
+                    !data.editable && scores?.includes(node.name)
+                      ? {
+                          'background-color':
+                            node.score >= 0 && node.score < 4
+                              ? '#c4312b'
+                              : node.score >= 4 && node.score < 8
+                              ? '#FFFF66'
+                              : node.score >= 8 && node.score <= 10
+                              ? '#4CAF50'
+                              : '#adacac90'
+                        }
+                      : { 'background-color': '#adacac90' }
+                  "
+                />
 
-              <ng-template #defaultTooltip>
+                <input
+                  *ngIf="data.editable"
+                  class="score-box"
+                  type="number"
+                  min="0.0"
+                  step="any"
+                  [attr.max]="scores?.includes(node.name) ? 100 : null"
+                  (change)="validateScore($event, node)"
+                  [value]="node.simulatedScore || node.score"
+                  (click)="$event.stopPropagation()"
+                  [disabled]="
+                    (level < 3 && node.name != 'Strategic Importance') ||
+                    node.name === 'Key Market' ||
+                    node.name === 'Largest OEM' ||
+                    node.name === 'Certification Config'
+                  "
+                />
+
                 <ng-container
-                  *ngIf="node.name === 'Product Cost $/HP (Reactive Cost)'; else normalIcon"
+                  *ngIf="
+                    getTooltipTableData(node.name) as tooltipData;
+                    else defaultTooltip
+                  "
                 >
-                  <a href="assets/product-cost.pdf" download>
+                  <mat-icon
+                    class="info-icon"
+                    [mtxTooltip]="tooltipTpl"
+                    mtxTooltipPosition="left"
+                    matTooltipShowDelay="300"
+                  >
+                    help
+                  </mat-icon>
+                  <ng-template #tooltipTpl>
+                    <app-tooltiptable
+                      [tableData]="getTooltipTableData(node.name)"
+                    ></app-tooltiptable>
+                  </ng-template>
+                </ng-container>
+
+                <ng-template #defaultTooltip>
+                  <ng-container
+                    *ngIf="
+                      node.name === 'Product Cost $/HP (Reactive Cost)';
+                      else normalIcon
+                    "
+                  >
+                    <a href="assets/product-cost.pdf" download>
+                      <mat-icon
+                        class="info-icon"
+                        [matTooltip]="def ? getToolTip(node.name) : ''"
+                        matTooltipPosition="above"
+                        matTooltipShowDelay="300"
+                        style="cursor: pointer"
+                      >
+                        help
+                      </mat-icon>
+                    </a>
+                  </ng-container>
+                  <ng-template #normalIcon>
                     <mat-icon
                       class="info-icon"
                       [matTooltip]="def ? getToolTip(node.name) : ''"
                       matTooltipPosition="above"
                       matTooltipShowDelay="300"
-                      style="cursor: pointer"
                     >
                       help
                     </mat-icon>
-                  </a>
-                </ng-container>
-                <ng-template #normalIcon>
-                  <mat-icon
-                    class="info-icon"
-                    [matTooltip]="def ? getToolTip(node.name) : ''"
-                    matTooltipPosition="above"
-                    matTooltipShowDelay="300"
-                  >
-                    help
-                  </mat-icon>
+                  </ng-template>
                 </ng-template>
-              </ng-template>
-            </div>
-          </mat-expansion-panel-header>
+              </div>
+            </mat-expansion-panel-header>
 
-          <div *ngIf="node.children?.length">
-            <ng-container *ngFor="let child of node.children">
-              <ng-container
-                *ngTemplateOutlet="
-                  renderPanel;
-                  context: { $implicit: child, level: level + 1 }
-                "
-              ></ng-container>
-            </ng-container>
-          </div>
-        </mat-expansion-panel>
-      </ng-template>
+            <div *ngIf="node.children?.length">
+              <ng-container *ngFor="let child of node.children">
+                <ng-container
+                  *ngTemplateOutlet="
+                    renderPanel;
+                    context: { $implicit: child, level: level + 1 }
+                  "
+                ></ng-container>
+              </ng-container>
+            </div>
+          </mat-expansion-panel>
+        </ng-template>
+      </div>
     </div>
+    <app-data-error *ngIf="hasError" [message]="errorMessage"></app-data-error>
   </div>
 </div>

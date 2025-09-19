@@ -29,7 +29,6 @@ export class PopupTableComponent {
 
   ngOnInit() {
     this.isLoading = true;
-
     this.configService
       .getApi(this.data.apiUrl, this.data.filter, this.data)
       .pipe(takeUntil(this.unSubscribe$))

@@ -11,7 +11,7 @@ import { Router } from '@angular/router';
   standalone: true,
   imports: [MatButtonModule, CommonModule],
   templateUrl: './button.component.html',
-  styleUrl: './button.component.scss'
+  styleUrl: './button.component.scss',
 })
 export class ButtonComponent {
   @Input() data!: any;
@@ -20,19 +20,21 @@ export class ButtonComponent {
   tableData: any;
   quadrant = 5;
 
-  constructor(private globalFilterService: GlobalFilterService,private dialog: MatDialog,private route:Router) {
-  }
+  constructor(
+    private dialog: MatDialog,
+    private route: Router
+  ) {}
 
   onClick(value: string) {
     this.selectionChange.emit(value); // Notify parent
 
-    if (this.data && this.data?.type=="popup") {
-      this.openPopUp()
+    if (this.data && this.data?.type == 'popup') {
+      this.openPopUp();
+    }
+    if (this.data && this.data?.type == 'navigate') {
+      this.route.navigate([this.data.url]);
+    }
   }
-  if (this.data && this.data?.type=="navigate") {
-      this.route.navigate([this.data.url])
-  }
-}
 
   openPopUp() {
     const data: any = localStorage.getItem('filteredData');
@@ -41,7 +43,7 @@ export class ButtonComponent {
       data: this.getStatusTable(JSON.parse(data)),
     });
   }
- getStatusTable(data: any) {
+  getStatusTable(data: any) {
     const tableData: any = {
       exceeds: [],
       meets: [],
@@ -100,12 +102,11 @@ export class ButtonComponent {
     this.tableData = tableData;
     return this.tableData;
   }
-    private getQuadrant(x: number, y: number): string {
+  private getQuadrant(x: number, y: number): string {
     if (x > this.quadrant && y > this.quadrant) return 'q2';
     if (x <= this.quadrant && y > this.quadrant) return 'q1';
     if (x <= this.quadrant && y <= this.quadrant) return 'q3';
     if (x > this.quadrant && y <= this.quadrant) return 'q4';
     return '';
   }
-
 }
