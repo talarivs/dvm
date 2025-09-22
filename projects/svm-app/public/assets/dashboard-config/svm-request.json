@@ -11,11 +11,14 @@
                 "isQueryParam": true,
                 "method": "get",
                 "navigationRoutes": [
-                    { "value": "Get Record", "route": "get-record" }
+                    {
+                        "value": "Get Record",
+                        "route": "get-record"
+                    }
                 ]
             },
             {
-                "apiUrl": "assets/filter/workflow.json",
+                "apiUrl": "https://dev-sit-svm.alpha.simadvisory.com/api/v1/svm/workflow",
                 "name": "Workflow",
                 "functionName": "DropdownWorkflowRead",
                 "version": "1.0",
@@ -23,7 +26,7 @@
                     "workflows"
                 ],
                 "entity": "workflow_store",
-                "key": "workflow",
+                "key": "workflowName",
                 "options": "workflow",
                 "type": "dropdown",
                 "isMultiSelect": false,
@@ -31,11 +34,11 @@
                 "method": "post"
             },
             {
-                "apiUrl": "assets/filter/data-file.json",
+                "apiUrl": "https://dev-sit-svm.alpha.simadvisory.com/api/v1/svm/GetFiles",
                 "name": "Data File",
                 "isQueryParam": true,
                 "useQueryParam": true,
-                "method": "post",
+                "method": "get",
                 "functionName": "DropdownWorkflowRead",
                 "version": "1.0",
                 "attributeNames": [
@@ -47,8 +50,12 @@
                 "type": "dropdown",
                 "isMultiSelect": true,
                 "is_dependent": [
-                    "workflow"
-                ]
+                    "workflowName"
+                ],
+                "hideWhen": {
+                    "filter": "action_type",
+                    "is": "Upload File"
+                }
             }
         ]
     },
@@ -68,7 +75,7 @@
                     "type": "dynamic-edit-table",
                     "class": "col-12 col-md-5 col-sm-12 col-lg-12",
                     "title": "cspec-table",
-                    "apiUrl": "assets/table/edit_table.json",
+                    "apiUrl": "https://dev-sit-svm.alpha.simadvisory.com/api/v1/svm/table",
                     "isPagination": true,
                     "renderCondition": {
                         "filter": "action_type",
@@ -85,13 +92,13 @@
                     "isEditable": true,
                     "dependsOnFilters": [
                         "action_type",
-                        "workflow",
+                        "workflowName",
                         "data_file"
                     ],
                     "actions": [
                         {
                             "label": "Add Record",
-                            "apiUrl": "/api/add-record",
+                            "apiUrl": "https://dev-sit-svm.alpha.simadvisory.com/api/v1/svm/AddRecord",
                             "showOn": {
                                 "filter": "action_type",
                                 "is": "Add Record"
@@ -103,7 +110,7 @@
                         },
                         {
                             "label": "Submit",
-                            "apiUrl": "/api/add-record",
+                            "apiUrl": "https://dev-sit-svm.alpha.simadvisory.com/api/v1/svm/submit",
                             "showOn": {
                                 "filter": "action_type",
                                 "is": "Add Record"
@@ -115,6 +122,7 @@
                         },
                         {
                             "label": "Cancel",
+                            "apiUrl": "https://dev-sit-svm.alpha.simadvisory.com/api/v1/svm/cancel",
                             "showOn": {
                                 "filter": "action_type",
                                 "is": "Add Record"
@@ -139,12 +147,12 @@
                     },
                     "dependsOnFilters": [
                         "action_type",
-                        "workflow",
-                        "data_file"
+                        "workflowName"
                     ],
                     "actions": [
                         {
                             "label": "Cancel",
+                            "apiUrl": "https://dev-sit-svm.alpha.simadvisory.com/api/v1/svm/cancel",
                             "showOn": {
                                 "filter": "action_type",
                                 "is": "Upload File"
@@ -156,7 +164,7 @@
                         },
                         {
                             "label": "Upload",
-                            "apiUrl": "/api/add-record",
+                            "apiUrl": "https://dev-sit-svm.alpha.simadvisory.com/api/v1/svm/upload",
                             "showOn": {
                                 "filter": "action_type",
                                 "is": "Upload File"
@@ -168,7 +176,7 @@
                         },
                         {
                             "label": "Submit",
-                            "apiUrl": "/api/add-record",
+                            "apiUrl": "https://dev-sit-svm.alpha.simadvisory.com/api/v1/svm/submit",
                             "showOn": {
                                 "filter": "action_type",
                                 "is": "Upload File"

@@ -369,6 +369,19 @@ export class GlobalFilterComponent {
   }
 
   isFilterVisible(filter: any): boolean {
+    // New logic to hide based on another filter's value
+    if (filter.hideWhen) {
+      const parentControl = this.filterForm.get(filter.hideWhen.filter);
+      if (parentControl) {
+        const parentValue = parentControl.value;
+        const valuesToHide = Array.isArray(filter.hideWhen.is) ? filter.hideWhen.is : [filter.hideWhen.is];
+        if (valuesToHide.includes(parentValue)) {
+          return false; // Hide this filter
+        }
+      }
+    }
+
+    // Existing logic for dependent filters
     if (!filter.is_dependent || filter.is_dependent.length === 0) {
       return true; // Not a dependent filter, so it's visible.
     }

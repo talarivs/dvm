@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Component, Input, OnInit, OnDestroy } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
@@ -170,8 +170,18 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
     const performAction = () => {
       if (action.apiUrl) {
         const payload = this.multipleTables;
+        let options = {};
+
+        if (action.label === 'Add Record') {
+          const queryParams = this.currentFilters.queryParams;
+          if (queryParams) {
+            const httpParams = new HttpParams({ fromObject: queryParams });
+            options = { params: httpParams };
+          }
+        }
+
         console.log(`Performing action: ${action.label}, sending data to ${action.apiUrl}`, payload);
-        this.http.post(action.apiUrl, payload).subscribe({
+        this.http.post(action.apiUrl, payload, options).subscribe({
           next: (res) => console.log('Action successful', res),
           error: (err) => console.error('Action failed', err)
         });

@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Component, EventEmitter, Input, OnDestroy, OnInit, Output } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
@@ -127,8 +127,18 @@ export class UploadFileComponent implements OnInit, OnDestroy {
         this.files.forEach(file => {
           formData.append('files', file, file.name);
         });
+
+        let options = {};
+        if (action.label === 'Upload') {
+            const queryParams = this.currentFilters.queryParams;
+            if (queryParams) {
+                const httpParams = new HttpParams({ fromObject: queryParams });
+                options = { params: httpParams };
+            }
+        }
+
         console.log(`Performing action: ${action.label}, uploading to ${action.apiUrl}`);
-        this.http.post(action.apiUrl, formData).subscribe({
+        this.http.post(action.apiUrl, formData, options).subscribe({
           next: (res) => console.log('Upload successful', res),
           error: (err) => console.error('Upload failed', err)
         });
