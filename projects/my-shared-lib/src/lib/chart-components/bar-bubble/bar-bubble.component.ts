@@ -289,11 +289,9 @@ export class BarBubbleComponent {
               { key: 'total_cost', label: 'Total Cost' }
             ],
             filter: {
-              final_em: filters?.final_em || [],
-              new_year: filters?.new_year || [],
-              cleaned_vertical: filters?.cleaned_vertical || [],
               cost_interval: [this.normalizeCostInterval(params.name)],
-              final_phi_parameter: [yCategories[params.value[1]]]
+              final_phi_parameter: [yCategories[params.value[1]]],
+              ...filters
             },
             apiUrl: this.data.tabelUrl,
             functionName: this.data.tableFunction
