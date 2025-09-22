@@ -7,6 +7,7 @@ import { CommonModule } from '@angular/common';
 import { PopupTableComponent } from '../../global-components/popup-table/popup-table.component';
 import { MatDialog } from '@angular/material/dialog';
 import { GlobalService } from '../../shared-services/global.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'lib-tree-chart',
@@ -32,7 +33,8 @@ export class TreeChartComponent {
   }
   constructor(private configService: ConfigService,
     private service: GlobalService,
-    private dialog: MatDialog
+    private dialog: MatDialog,
+    private router: Router
 
   ) { }
   private loadAndRenderChart(filters?: any): void {
@@ -72,7 +74,7 @@ export class TreeChartComponent {
       });
   }
 
-  private mapToEcharts(node: any, depth: number = 0, index: number = 0): any {
+  private mapToEcharts(node: any, depth: number = 0, index: number = 0, parent: any = null): any {
     const colors = ['#4d4d4d', '#bfbfbf', '#6bbf59', '#007acc', '#f5a623'];
 
     const projectCount = node.projects ?? 0;
@@ -83,11 +85,14 @@ export class TreeChartComponent {
       itemStyle: { color: colors[depth % colors.length] },
       label: { color: '#fff' },
       depth,
+      node: node,
+      parentNode: parent,
       children: node.children?.map((child: any, i: number) =>
-        this.mapToEcharts(child, depth + 1, i)
+        this.mapToEcharts(child, depth + 1, i, node)
       )
     };
   }
+
 
 
 
@@ -133,32 +138,22 @@ export class TreeChartComponent {
     this.myChart.on('click', (params: any) => {
       const nodeDepth = params.data?.depth;
       let filter;
-      console.log(nodeDepth)
       if (nodeDepth == 0) {
         filter = {
-          final_em: this.filters?.final_em || [],
-          cleaned_vertical: this.filters?.cleaned_vertical || [],
-          start_date: this.filters?.start_date || [],
-          end_date: this.filters?.end_date || [],
+          ...this.filters
         }
       }
-     else if (nodeDepth == 1) {
+      else if (nodeDepth == 1) {
         filter = {
-          final_em: this.filters?.final_em || [],
-          cleaned_vertical: this.filters?.cleaned_vertical || [],
-          start_date: this.filters?.start_date || [],
-          end_date: this.filters?.end_date || [],
-          cost_interval: []
+          ...this.filters,
+          cost_interval: params.data.node.filter
         }
       }
-     else if (nodeDepth == 2) {
+      else if (nodeDepth == 2) {
         filter = {
-          final_em: this.filters?.final_em || [],
-          cleaned_vertical: this.filters?.cleaned_vertical || [],
-          start_date: this.filters?.start_date || [],
-          end_date: this.filters?.end_date || [],
-          cost_interval: [],
-          final_phi_parameter: []
+          ...this.filters,
+          cost_interval: params.data.parentNode.filter,
+          final_phi_parameter: [params.data.node.title]
         }
       }
       this.dialog.open(PopupTableComponent, {
@@ -169,7 +164,7 @@ export class TreeChartComponent {
             { key: 'title', label: 'Title', width: 600 },
             { key: 'final_em', label: 'Engine Model' },
             { key: 'cleaned_vertical', label: 'Vertical' },
-            { key: 'savings', label: 'Savings' },
+            { key: 'calculated_annualized_savings', label: 'Savings' },
             { key: 'total_cost', label: 'Total Cost' }
           ],
           filter: filter,
@@ -180,28 +175,12 @@ export class TreeChartComponent {
     });
   }
 
-  private normalizeCostInterval(label: string): string {
-
-    switch (label) {
-      case '0 spend':
-        return '0';
-      case 'Betw. 0 and 50K':
-        return '0-50K';
-      case 'Betw. 50K and 100K':
-        return '50K-100K';
-      case 'Betw. 100K and 500K':
-        return '100K-500K';
-      case 'Betw. 500K and 1M':
-        return '500K-1M';
-      case 'More than 1M':
-        return '>1M';
-      default:
-        return label;
-    }
-  }
-
   private resizeChart = () => {
     this.myChart?.resize();
   };
+
+  onClose() {
+    this.router.navigate([this.data.url]);
+  }
 
 }

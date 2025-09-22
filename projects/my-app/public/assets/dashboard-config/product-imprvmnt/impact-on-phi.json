@@ -11,7 +11,9 @@
                     "apiUrl": "/api/v1/phm",
                     "tableUrl":"/api/v1/phm",
                     "functionName": "ProductDataAnalysis",
-                    "tableFunction":"PopupData"
+                    "tableFunction":"PopupData",
+                    "close":true,
+                    "url":"/impr-tracking"
                 }
             ]
         }

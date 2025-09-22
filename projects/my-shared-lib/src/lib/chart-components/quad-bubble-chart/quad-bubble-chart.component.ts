@@ -729,23 +729,40 @@ export class QuadBubbleChartComponent implements OnInit {
       },
     };
   }
+normalizeSize(value: number, minSize = 10, maxSize = 60) {
+  const allData = [
+    ...this.rawData.q1,
+    ...this.rawData.q2,
+    ...this.rawData.q3,
+    ...this.rawData.q4,
+  ];
+  const allRevenue = allData.map((item) => item.value[2]);
+  const minValue = Math.min(...allRevenue);
+  const maxValue = Math.max(...allRevenue);
 
-  normalizeSize(value: number, minSize = 10, maxSize = 60) {
-    const allData = [
-      ...this.rawData.q1,
-      ...this.rawData.q2,
-      ...this.rawData.q3,
-      ...this.rawData.q4,
-    ];
-    const allRevenue = allData.map((item) => item.value[2]);
-    const minValue = Math.min(...allRevenue);
-    const maxValue = Math.max(...allRevenue);
-    if (maxValue === minValue) return (minSize + maxSize) / 2;
-    return (
-      ((value - minValue) / (maxValue - minValue)) * (maxSize - minSize) +
-      minSize
-    );
+  // If all values are the same, return middle size
+  if (maxValue === minValue) return (minSize + maxSize) / 2;
+
+  // Determine raw linear size
+  const rawSize =
+    ((value - minValue) / (maxValue - minValue)) * (maxSize - minSize) +
+    minSize;
+
+  // Compress differences for  datasets <= 2
+  const dataCount = allRevenue.length;
+   const range = maxValue - minValue;
+  if (dataCount <= 2 || range < 10) {
+    const midSize = (minSize + maxSize) / 2;
+    const diffFactor = 0.12;
+    const diff = (maxSize - minSize) * diffFactor;
+    return minValue === value ? midSize - diff : midSize + diff;
   }
+
+  return rawSize;
+}
+
+
+
   onChartInit(chart: any) {
     if(this.data.updateOnclick)
     {
