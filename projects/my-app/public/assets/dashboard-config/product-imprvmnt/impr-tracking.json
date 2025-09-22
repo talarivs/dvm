@@ -28,7 +28,8 @@
                 "isMultiSelect": false,
                 "apiUrl": "/api/v1/phm",
                 "functionName": "QuarterYearDropdown",
-                "respKey": "quarterYears"
+                "respKey": "quarterYears",
+                "valueType": "quarter"
             },
             {
                 "name": "End Date",
@@ -37,7 +38,8 @@
                 "isMultiSelect": false,
                 "apiUrl": "/api/v1/phm",
                 "functionName": "QuarterYearDropdown",
-                "respKey": "quarterYears"
+                "respKey": "quarterYears",
+                "valueType": "quarter"
             }
         ]
     },

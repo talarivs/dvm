@@ -17,6 +17,7 @@
       <mat-option
         *ngFor="let option of filter.optionsList"
         [value]="option"
+        [disabled]="filter.key === 'end_date' && isEndDateOptionDisabled(option)"
         (click)="handleSelectionChange(filter, option)"
       >
         {{ option?.viewValue || option }}
