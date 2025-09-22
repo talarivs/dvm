@@ -4,6 +4,7 @@ import { Component, EventEmitter, Input, OnDestroy, OnInit, Output } from '@angu
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTooltipModule } from '@angular/material/tooltip';
+import { MatSnackBar } from '@angular/material/snack-bar';
 import { Subscription } from 'rxjs';
 import { GlobalFilterService } from '../../shared-services/global-filter-service';
 import { ConfirmationDialogService } from '../../shared-services/confirmation-dialog.service';
@@ -29,7 +30,7 @@ export class UploadFileComponent implements OnInit, OnDestroy {
 
   private filterSub?: Subscription;
 
-  constructor(private globalFilterService: GlobalFilterService, private http: HttpClient, private dialogService: ConfirmationDialogService) { }
+  constructor(private globalFilterService: GlobalFilterService, private http: HttpClient, private dialogService: ConfirmationDialogService, private snackBar: MatSnackBar) { }
 
   ngOnInit(): void {
     this.filterSub = this.globalFilterService.filter$.subscribe(filters => {
@@ -139,8 +140,17 @@ export class UploadFileComponent implements OnInit, OnDestroy {
 
         console.log(`Performing action: ${action.label}, uploading to ${action.apiUrl}`);
         this.http.post(action.apiUrl, formData, options).subscribe({
-          next: (res) => console.log('Upload successful', res),
-          error: (err) => console.error('Upload failed', err)
+          next: (res) => {
+            console.log('Upload successful', res);
+            this.snackBar.open('Upload successful!', 'Close', { duration: 3000 });
+          },
+          error: (err) => {
+            console.error('Upload failed', err);
+            const errorMessage = err?.error?.message || err?.message || 'An unknown error occurred.';
+            this.snackBar.open(`Upload failed: ${errorMessage}`, 'Close', {
+              duration: 5000
+            });
+          }
         });
       } else if (action.label === 'Cancel') {
         console.log('Cancel action clicked');
@@ -165,3 +175,4 @@ export class UploadFileComponent implements OnInit, OnDestroy {
     this.filterSub?.unsubscribe();
   }
 }
+

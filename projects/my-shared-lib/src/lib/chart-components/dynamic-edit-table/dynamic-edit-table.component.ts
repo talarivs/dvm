@@ -8,6 +8,7 @@ import { ConfigService } from '../../shared-services/config.service';
 import { GlobalFilterService } from '../../shared-services/global-filter-service';
 import { Subscription } from 'rxjs';
 import { ConfirmationDialogService } from '../../shared-services/confirmation-dialog.service';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-dynamic-edit-table',
@@ -31,7 +32,8 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
     private configService: ConfigService,
     private globalFilterService: GlobalFilterService,
     private http: HttpClient,
-    private dialogService: ConfirmationDialogService
+    private dialogService: ConfirmationDialogService,
+    private snackBar: MatSnackBar
   ) { }
 
   ngOnInit(): void {
@@ -182,8 +184,17 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
 
         console.log(`Performing action: ${action.label}, sending data to ${action.apiUrl}`, payload);
         this.http.post(action.apiUrl, payload, options).subscribe({
-          next: (res) => console.log('Action successful', res),
-          error: (err) => console.error('Action failed', err)
+          next: (res) => {
+            console.log('Action successful', res);
+            this.snackBar.open('Action successful!', 'Close', { duration: 3000 });
+          },
+          error: (err) => {
+            console.error('Action failed', err);
+            const errorMessage = err?.error?.message || err?.message || 'An unknown error occurred.';
+            this.snackBar.open(`Action failed: ${errorMessage}`, 'Close', {
+              duration: 5000
+            });
+          }
         });
       } else if (action.label === 'Cancel') {
         console.log('Cancel action clicked');
@@ -208,3 +219,4 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
     this.filterSub?.unsubscribe();
   }
 }
+
