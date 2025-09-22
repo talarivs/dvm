@@ -98,7 +98,7 @@
                             },
                             "confirmation": {
                                 "title": "Confirm Adding Record",
-                                "message": "Are you sure you want to Add this data? This action cannot be undone."
+                                "message": "Are you sure you want to Add this data?"
                             }
                         },
                         {

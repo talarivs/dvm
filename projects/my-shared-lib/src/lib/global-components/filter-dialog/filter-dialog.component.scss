@@ -114,3 +114,85 @@ mat-dialog-actions .mat-raised-button.mat-primary {
 }
 
 
+/* === Dialog container sizing === */
+:host ::ng-deep .filter-dialog-panel {
+  max-width: 95vw !important;
+  width: 1000px !important;
+  height: 85vh !important;
+  border-radius: 16px;
+}
+
+/* === Ruleset with vertical connector === */
+:host ::ng-deep .ruleset {
+  padding: 24px 24px 24px 48px;     /* left space for connectors */
+  background: #f8f9fa;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  position: relative;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+
+:host ::ng-deep .ruleset::before {
+  content: '';
+  position: absolute;
+  left: 24px;          /* aligns vertical line */
+  top: 56px;
+  bottom: 24px;
+  width: 2px;
+  background-color: #cbd5e1;
+  border-radius: 2px;
+}
+
+/* === Horizontal connectors for each rule === */
+:host ::ng-deep .rule-container {
+  position: relative;
+}
+:host ::ng-deep .rule-container::before {
+  content: '';
+  position: absolute;
+  left: 24px;                      /* same as vertical line */
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px;                      /* length of horizontal branch */
+  height: 2px;
+  background-color: #cbd5e1;
+  border-radius: 2px;
+}
+
+/* === Compact rule row === */
+:host ::ng-deep .rule {
+  position: relative;
+  z-index: 1;                        /* sit above connectors */
+  display: grid;
+  grid-template-columns: 170px 150px minmax(120px, 1fr) 40px;
+  gap: 14px;
+  align-items: center;
+}
+
+/* === Smaller form-field height + radius === */
+:host ::ng-deep .mat-form-field-appearance-outline .mat-form-field-flex {
+  min-height: 36px !important;       /* compact height */
+  height: 36px !important;
+  padding: 0 10px !important;
+  border-radius: 6px !important;
+  align-items: center;
+}
+:host ::ng-deep .mat-form-field-appearance-outline .mat-form-field-infix {
+  padding: 0 !important;
+}
+:host ::ng-deep input.mat-input-element,
+:host ::ng-deep .mat-select-trigger,
+:host ::ng-deep .mat-select-value {
+  padding-top: 4px !important;
+  padding-bottom: 4px !important;
+  font-size: 14px !important;
+  line-height: 18px !important;
+}
+
+/* icon alignment */
+:host ::ng-deep .rule button[mat-icon-button] {
+  margin-top: 0;
+}
+
+
+
