@@ -172,26 +172,32 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
     const performAction = () => {
       if (action.apiUrl) {
         const payload = this.multipleTables;
-        let options = {};
+        let options: any = {};
 
         if (action.label === 'Add Record') {
           const queryParams = this.currentFilters.queryParams;
           if (queryParams) {
             const httpParams = new HttpParams({ fromObject: queryParams });
-            options = { params: httpParams };
+            options.params = httpParams;
           }
         }
 
+        // Expect a text response if the API is likely to return a string
+        options.responseType = 'text';
+
         console.log(`Performing action: ${action.label}, sending data to ${action.apiUrl}`, payload);
         this.http.post(action.apiUrl, payload, options).subscribe({
-          next: (res) => {
+          next: (res: any) => {
             console.log('Action successful', res);
-            this.snackBar.open('Action successful!', 'Close', { duration: 3000 });
+            const successMessage = (res && typeof res === 'string') ? res : (res?.message || 'Action successful!');
+            this.snackBar.open(successMessage, 'Close', { duration: 3000 });
           },
           error: (err) => {
             console.error('Action failed', err);
-            const errorMessage = err?.error?.message || err?.message || 'An unknown error occurred.';
-            this.snackBar.open(`Action failed: ${errorMessage}`, 'Close', {
+            const errorMessage = (err.error && typeof err.error === 'string') 
+    ? err.error 
+    : (err.error?.message || err.message || 'An unknown error occurred.');
+            this.snackBar.open(errorMessage, 'Close', {
               duration: 5000
             });
           }
@@ -219,4 +225,3 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
     this.filterSub?.unsubscribe();
   }
 }
-
