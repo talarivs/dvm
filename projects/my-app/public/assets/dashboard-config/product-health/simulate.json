@@ -1,5 +1,6 @@
 {
   "dashboard-name": "Simulate 1.0",
+  "clearGlobalFilters":true,
   "customFilters": {
     "content": [
       {

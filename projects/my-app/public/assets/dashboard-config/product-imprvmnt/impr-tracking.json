@@ -1,5 +1,6 @@
 {
     "dashboard-name": "Improvement Tracking",
+    "clearGlobalFilters":true,
     "customFilters": {
         "content": [
             {

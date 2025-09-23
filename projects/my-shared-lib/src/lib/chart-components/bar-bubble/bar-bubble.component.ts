@@ -1,7 +1,7 @@
 import { Component, Input } from '@angular/core';
 import * as echarts from 'echarts';
 import { ConfigService } from '../../shared-services/config.service';
-import { Subject, takeUntil } from 'rxjs';
+import { auditTime, filter, Subject, takeUntil } from 'rxjs';
 import { GlobalService } from '../../shared-services/global.service';
 import { MatDialog } from '@angular/material/dialog';
 import { PopupTableComponent } from '../../global-components/popup-table/popup-table.component';
@@ -30,7 +30,12 @@ export class BarBubbleComponent {
 
   ngAfterViewInit() {
     this.filterState.filters$
-      .pipe(takeUntil(this.destroy$))
+          .pipe(
+              // short delay to collect rapid emissions
+              auditTime(1000),
+              filter((filters) => filters !== null && filters !== undefined),
+              takeUntil(this.destroy$)
+            )
       .subscribe((filters) => {
         setTimeout(() => this.loadAndRenderChart(filters.filter), 0);
       });

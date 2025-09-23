@@ -69,7 +69,6 @@ export class DashboardComponent implements OnInit {
       requestParams: {},
       widgetId: null,
     });
-    this.service.resetFilterSelection(true);
     this.loadCharts();
   }
 
@@ -77,6 +76,14 @@ export class DashboardComponent implements OnInit {
     const configSub = this.configService
       .getDashboardConfig(this.configFileName)
       .subscribe((response) => {
+        if(response.clearGlobalFilters)
+        {
+        this.service.resetFilterSelection(true,true);
+        }
+        else
+        {
+        this.service.resetFilterSelection(true);
+        }
         this.configurations = response;
       });
     this.subscriptions.add(configSub);

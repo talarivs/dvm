@@ -1,5 +1,6 @@
 {
   "dashboard-name": "Product Metrics",
+  "clearGlobalFilters":true,
   "legendTable": {
     "title": "My Legend",
     "columns": 2,

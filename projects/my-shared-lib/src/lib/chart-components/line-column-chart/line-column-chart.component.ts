@@ -3,7 +3,7 @@ import { Component, Input, OnDestroy } from '@angular/core';
 import * as echarts from 'echarts';
 import { ConfigService } from '../../shared-services/config.service';
 import { DataErrorComponent } from '../../global-components/data-error/data-error.component';
-import { Subject, takeUntil } from 'rxjs';
+import { auditTime, filter, Subject, takeUntil } from 'rxjs';
 import { GlobalService } from '../../shared-services/global.service';
 import { Router } from '@angular/router';
 
@@ -31,7 +31,12 @@ export class LineColumnChartComponent implements OnDestroy {
 
   ngAfterViewInit() {
     this.filterState.filters$
-      .pipe(takeUntil(this.destroy$))
+      .pipe(
+        // short delay to collect rapid emissions
+        auditTime(1000),
+        filter((filters) => filters !== null && filters !== undefined),
+        takeUntil(this.destroy$)
+      )
       .subscribe(filters => {
         if (filters?.widgetId === this.data.widgetId) return;
         setTimeout(() => this.loadAndRenderChart(filters.filter), 0);
