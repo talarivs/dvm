@@ -66,17 +66,14 @@
             "columns": [
                 {
                     "widgetId": "widgetTable",
-                    "functionName": "DropdownWorkflowRead",
-                    "version": "1.0",
-                    "attributeNames": [
-                        "workflows"
-                    ],
-                    "entity": "workflow_store",
+                    
+                    
                     "type": "dynamic-edit-table",
                     "class": "col-12 col-md-5 col-sm-12 col-lg-12",
                     "title": "cspec-table",
                     "apiUrl": "https://dev-sit-svm.alpha.simadvisory.com/api/v1/svm/table",
                     "isPagination": true,
+                    "skipDefaultPayload": true,
                     "renderCondition": {
                         "filter": "action_type",
                         "is": [

@@ -176,27 +176,34 @@ createPayload(filters: { [key: string]: any } = {}, attributeNames: string[] = [
 
 
 getApi(url: string, filters?: any, data?: any, method = 'post'): Observable<any> {
-
-  // const useQueryParams = filters?.useQueryParams === true;
-  
-
-  const payload = {
-    functionName: data?.functionName || '',
-    version: data?.version || '1.0',
-    requestData: {
-      filter: this.createPayload(
-        filters?.requestParams || {},
-        data?.attributeNames || [],
-        data?.entity || ''
-      )
+    let payload;
+    if (data?.skipDefaultPayload) {
+      const requestParams = filters?.requestParams;
+      if (requestParams && Object.keys(requestParams).length > 0) {
+        payload = requestParams;
+      } else {
+        payload = null;
+      }
+    } else {
+      payload = {
+        functionName: data?.functionName || '',
+        version: data?.version || '1.0',
+        requestData: {
+          filter: this.createPayload(
+            filters?.requestParams || {},
+            data?.attributeNames || [],
+            data?.entity || ''
+          )
+        }
+      };
     }
-  };
-
-  const queryParams =this.buildQueryParams(filters?.queryParams || {})
-  return method === 'post'
-    ? this.http.post<any>(url, payload, { params: queryParams })
-    : this.http.get<any>(url, { params: queryParams });
-}
+  
+    const queryParams = this.buildQueryParams(filters?.queryParams || {});
+  
+    return method === 'post'
+      ? this.http.post<any>(url, payload, { params: queryParams })
+      : this.http.get<any>(url, { params: queryParams });
+  }
 
 
 
