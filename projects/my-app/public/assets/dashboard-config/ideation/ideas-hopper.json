@@ -15,7 +15,7 @@
           
           {
             "viewValue": "ALL",
-            "source": ["VPCR","VPI","PPS/Implementation","FAP"]
+            "source": ["VPCR","VPI","FAP"]
 
           }
           ,
@@ -26,10 +26,6 @@
           {
             "viewValue": "VPI",
             "source": ["VPI"]
-          },
-          {
-            "viewValue": "PPS/Implementation",
-            "source": ["PPS/Implementation"]
           },
           {
             "viewValue": "FAP",
