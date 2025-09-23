@@ -1,173 +1,156 @@
 {
-    "dashboard-name": "AOP Management",
-    "filters": {
-        "layout": "rows",
-        "year_2026":false
-    },
-    "customFilters": {
-        "content": [
-            {
-                "name": "PPN",
-                "key": "source",
-                "type": "dropdown",
-                "isMultiSelect": false,
-                "data": [
-                    {
-                        "viewValue": "Quality",
-                        "source": [
-                            "Implementation",
-                            "PPS",
-                            "VPCR"
-                        ],
-                        "vpcr_type": [
-                            "Quality",
-                            "PPS/Quality"
-                        ]
-                    },
-                    {
-                        "viewValue": "Customer Tailoring",
-                        "source": [
-                            "VPCR",
-                            "VPI"
-                        ],
-                        "vpcr_type": [
-                            "Customer Tailoring"
-                        ]
-                    },
-                    {
-                        "viewValue": "Manufacturing",
-                        "source": [
-                            "VPCR"
-                        ],
-                        "vpcr_type": [
-                            "Manufacturing"
-                        ]
-                    },
-                    {
-                        "viewValue": "Sourcing",
-                        "source": [
-                            "VPCR"
-                        ],
-                        "vpcr_type": [
-                            "Sourcing"
-                        ]
-                    },
-                    {
-                        "viewValue": "Others",
-                        "source": [
-                            "Field Action Plan"
-                        ],
-                        "vpcr_type": [
-                            "FAP"
-                        ]
-                    }
-                ]
-            }
+  "dashboard-name": "AOP Management",
+  "filters": {
+    "layout": "rows",
+    "year_2026": false
+  },
+  "customFilters": {
+    "content": [
+      {
+        "name": "PPN",
+        "key": "source",
+        "type": "dropdown",
+        "isMultiSelect": false,
+        "data": [
+          {
+            "viewValue": "Quality",
+            "source": ["Implementation", "PPS", "VPCR"],
+            "vpcr_type": ["Quality", "PPS/Quality"]
+          },
+          {
+            "viewValue": "Customer Tailoring",
+            "source": ["VPCR", "VPI"],
+            "vpcr_type": ["Customer Tailoring"]
+          },
+          {
+            "viewValue": "Manufacturing",
+            "source": ["VPCR"],
+            "vpcr_type": ["Manufacturing"]
+          },
+          {
+            "viewValue": "Sourcing",
+            "source": ["VPCR"],
+            "vpcr_type": ["Sourcing"]
+          },
+          {
+            "viewValue": "Others",
+            "source": ["Field Action Plan"],
+            "vpcr_type": ["FAP"]
+          }
         ]
-    },
-    "pageContent": [
-        {
-            "id": "row1",
-            "columns": [
-                {
-                    "widgetId": "widget1",
-                    "type": "dynamic-table",
-                    "class": " col-12 col-md-12 col-sm-12 col-lg-12",
-                    "apiUrl": "/api/v1/phm",
-                    "respKey": "projectList",
-                    "functionName": "AopListReadService",
-                    "attributeNames": [
-                        "title",
-                        "vpcr_number",
-                        "cleaned_vertical",
-                        "final_em",
-                        "source",
-                        "vpcr_type",
-                        "new_carryover",
-                        "investment_estimate",
-                        "total_cost",
-                        "project_need",
-                        "final_score",
-                        "status_cleaned",
-                        "comment",
-                        "zone",
-                        "final_phi_parameter"
-                    ],
-                    "headers": [
-                        {
-                            "name": "Project Title",
-                            "prop": "title",
-                            "width":800,
-                            "editable": false
-                        },
-                        {
-                            "name": "Segment",
-                            "prop": "cleaned_vertical",
-                            "width":120,
-                            "editable": false
-                        },
-                        {
-                            "name": "Platform",
-                            "prop": "final_em",
-                            "editable": false
-                        },
-                        {
-                            "name": "Zone",
-                            "prop": "zone",
-                            "width":120,
-                            "editable": false
-                        },
-                        {
-                            "name": "Project Type",
-                            "prop": "vpcr_type",
-                            "editable": false
-                        },
-                        {
-                            "name": "Project Number",
-                            "prop": "vpcr_number",
-                            "editable": false
-                        },
-                        {
-                            "name": "New/Carry Over",
-                            "prop": "new_carryover",
-                            "editable": false
-                        },
-                        {
-                            "name": "Investment Estimate ($M)",
-                            "prop": "investment_estimate",
-                            "editable": false
-                        },
-                        {
-                            "name": "Estimated Total Spend ($)",
-                            "prop": "total_cost",
-                            "editable": false
-                        },
-                        {
-                            "name": "PHI parameter impacted",
-                            "prop": "final_phi_parameter",
-                            "editable": false
-                        },
-                        {
-                            "name": "Project Need",
-                            "prop": "project_need",
-                            "editable": false
-                        },
-                        {
-                            "name": "Project Score",
-                            "prop": "final_score",
-                            "editable": false
-                        },
-                        {
-                            "name": "Remarks",
-                            "prop": "comment",
-                            "editable": false
-                        }
-                    ],
-                    "editMode": false,
-                    "includeMasterFilter":true
-                    
-                }
-            ]
-        }
+      }
     ]
+  },
+  "pageContent": [
+    {
+      "id": "row1",
+      "columns": [
+        {
+          "widgetId": "widget1",
+          "type": "dynamic-table",
+          "class": " col-12 col-md-12 col-sm-12 col-lg-12",
+          "apiUrl": "/api/v1/phm",
+          "respKey": "projectList",
+          "functionName": "AopListReadService",
+          "attributeNames": [
+            "title",
+            "vpcr_number",
+            "cleaned_vertical",
+            "final_em",
+            "source",
+            "vpcr_type",
+            "new_carryover",
+            "investment_estimate",
+            "total_cost",
+            "project_need",
+            "final_score",
+            "status_cleaned",
+            "comment",
+            "zone",
+            "final_phi_parameter"
+          ],
+          "headers": [
+            {
+              "name": "Project Title",
+              "prop": "title",
+              "width": 800,
+              "editable": false
+            },
+            {
+              "name": "Segment",
+              "prop": "cleaned_vertical",
+              "width": 120,
+              "editable": false
+            },
+            {
+              "name": "Platform",
+              "prop": "final_em",
+              "editable": false
+            },
+            {
+              "name": "Zone",
+              "prop": "zone",
+              "width": 120,
+              "editable": false
+            },
+            {
+              "name": "Project Type",
+              "prop": "vpcr_type",
+              "editable": false
+            },
+            {
+              "name": "Project Number",
+              "prop": "vpcr_number",
+              "editable": false
+            },
+            {
+              "name": "New/Carry Over",
+              "prop": "new_carryover",
+              "editable": false
+            },
+            {
+              "name": "Investment Estimate ($M)",
+              "prop": "investment_estimate",
+              "editable": false
+            },
+            {
+              "name": "Estimated Total Spend ($)",
+              "prop": "total_cost",
+              "editable": false
+            },
+            {
+              "name": "PHI parameter impacted",
+              "prop": "final_phi_parameter",
+              "editable": false
+            },
+            {
+              "name": "Project Need",
+              "prop": "project_need",
+              "editable": false
+            },
+            {
+              "name": "Project Score",
+              "prop": "final_score",
+              "editable": false,
+              "type": "number",
+              "auto": true,
+              "info": true
+            },
+            {
+              "name": "Project Source",
+              "prop": "sourceEntity ",
+              "editable": false
+            },
+            {
+              "name": "Remarks",
+              "prop": "comment",
+              "editable": false
+            }
+          ],
+          "editMode": false,
+          "includeMasterFilter": true
+        }
+      ]
+    }
+  ]
 }

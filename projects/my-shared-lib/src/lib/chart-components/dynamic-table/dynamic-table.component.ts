@@ -1,10 +1,5 @@
 import { CommonModule } from '@angular/common';
-import {
-  Component,
-  EventEmitter,
-  Input,
-  Output,
-} from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -24,6 +19,8 @@ import { MatRadioModule } from '@angular/material/radio';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { FileUploadDialogComponent } from '../../global-components/file-upload-dialog/file-upload-dialog.component';
 import { MatDialog } from '@angular/material/dialog';
+import { KeycloakService } from 'keycloak-angular';
+import { MtxTooltipModule } from '@ng-matero/extensions/tooltip';
 
 @Component({
   selector: 'lib-dynamic-table',
@@ -41,6 +38,7 @@ import { MatDialog } from '@angular/material/dialog';
     NgxDatatableModule,
     MatTooltipModule,
     MatRadioModule,
+    MtxTooltipModule
   ],
   templateUrl: './dynamic-table.component.html',
   styleUrl: './dynamic-table.component.scss',
@@ -74,11 +72,11 @@ export class DynamicTableComponent {
     private configService: ConfigService,
     private filterState: GlobalService,
     private snackBar: MatSnackBar,
-    private dialog: MatDialog
-  ) {}
- 
-  ngAfterViewInit() {
+    private dialog: MatDialog,
+    private keycloakService: KeycloakService,
+  ) { }
 
+  ngAfterViewInit() {
     this.filterState.filters$
       .pipe(
         // short delay to collect rapid emissions
@@ -90,6 +88,23 @@ export class DynamicTableComponent {
         this.filters = { ...filters.filter };
         this.loadAndRenderChart(filters.filter);
       });
+  }
+
+  ngOnInit() {
+    this.checkEditRoleAccess();
+  }
+
+  checkEditRoleAccess() {
+    const email =
+      this.keycloakService.getKeycloakInstance().idTokenParsed?.['email'];
+    this.configService.getRole(email).subscribe((role: any) => {
+      if (this.data.editRoles?.includes(role) && this.data.editMode) {
+        this.data.editMode = true;
+      } else {
+        this.data.editMode = false;
+      }
+    });
+
   }
 
   /** Safely parse numbers like "5,200", "$1,234.50", "(1,000)", etc. */
@@ -113,9 +128,6 @@ export class DynamicTableComponent {
     return isParenNegative ? -Math.abs(n) : n;
   }
 
-
-
-
   // Toggle one row
   toggleRow(row: any) {
     const idx = this.selectedRows.indexOf(row);
@@ -125,7 +137,8 @@ export class DynamicTableComponent {
       this.selectedRows.push(row); // select
     }
     // keep header checkbox in sync
-    this.selectAllChecked = this.rows?.length > 0 && this.selectedRows.length === this.rows.length;
+    this.selectAllChecked =
+      this.rows?.length > 0 && this.selectedRows.length === this.rows.length;
     // recompute total
     this.updateTotalBudget();
     // emit
@@ -151,7 +164,9 @@ export class DynamicTableComponent {
 
   // For indeterminate UI if you later switch header binding to [indeterminate]
   isAllSelected(): boolean {
-    return this.rows?.length > 0 && this.selectedRows.length === this.rows.length;
+    return (
+      this.rows?.length > 0 && this.selectedRows.length === this.rows.length
+    );
   }
   isIndeterminate(): boolean {
     return this.selectedRows.length > 0 && !this.isAllSelected();
@@ -162,153 +177,138 @@ export class DynamicTableComponent {
     return new Intl.NumberFormat('en-US').format(roundedValue);
   }
 
-  // private loadAndRenderChart(filters?: any): void {
-  //   this.isLoading = true;
-  //   if (this.data.multiHeader) {
-  //     this.configService.getConfigData(this.data.headerUrl).subscribe({
-  //       next: (res: any) => {
-  //         const filterKey = filters.source[0].toLowerCase();
-  //         if (res[filterKey]) {
-  //           this.data.attributeNames = res[filterKey].attributes || [];
-  //           this.data.headers = res[filterKey].headers || [];
-  //           this.filters = {
-  //             ...this.filters,
-  //             ...this.data.additionalFilters.reduce((acc: any, obj: any) => {
-  //               return { ...acc, ...obj };
-  //             }, {}),
-  //           };
-  //           this.getRows();
-  //         } else {
-  //           console.log(`No data found for filter key: ${filterKey}`);
-  //           this.data.attributeNames = [];
-  //           this.data.headers = [];
-  //         }
-  //       },
-  //       error: () => {},
-  //     });
-  //   } else {
-  //     this.getRows();
-  //   }
-  // }
-note: boolean = false;
-NotInM: boolean = false;
 
-private loadAndRenderChart(filters?: any): void {
-  this.isLoading = true;
+  note: boolean = false;
+  NotInM: boolean = false;
 
-  if (this.data.multiHeader) {
-    this.configService.getConfigData(this.data.headerUrl).subscribe({
-      next: (res: any) => {
-        const filterKey = filters.source[0].toLowerCase();
-        if (res[filterKey]) {
-          this.data.attributeNames = res[filterKey].attributes || [];
-          this.data.headers = res[filterKey].headers || [];
+  private loadAndRenderChart(filters?: any): void {
+    this.isLoading = true;
 
-          // Set `note` to true if any column name starts with "Investment Split -"
-          this.note = this.data.headers.some((col: any) => col.name?.startsWith('Investment Split -'));
+    if (this.data.multiHeader) {
+      this.configService.getConfigData(this.data.headerUrl).subscribe({
+        next: (res: any) => {
+          const filterKey = filters.source[0].toLowerCase();
+          if (res[filterKey]) {
+            this.data.attributeNames = res[filterKey].attributes || [];
+            this.data.headers = res[filterKey].headers || [];
 
-          // Set `NotInM` to true if any column name starts with "Investment Estimate" or "Investment Split"
-          this.NotInM = this.data.headers.some(
-            (col: any) => col.name?.startsWith('Investment Estimate') || col.name?.startsWith('Investment Split')
-          );
+            // Set `note` to true if any column name starts with "Investment Split -"
+            this.note = this.data.headers.some((col: any) =>
+              col.name?.startsWith('Investment Split -')
+            );
 
-          console.log('note:', this.note, 'NotInM:', this.NotInM);
+            // Set `NotInM` to true if any column name starts with "Investment Estimate" or "Investment Split"
+            this.NotInM = this.data.headers.some(
+              (col: any) =>
+                col.name?.startsWith('Investment Estimate') ||
+                col.name?.startsWith('Investment Split')
+            );
 
-          // Merge additional filters and load rows
-          this.filters = {
-            ...this.filters,
-            ...this.data.additionalFilters.reduce((acc: any, obj: any) => ({ ...acc, ...obj }), {}),
-          };
-          this.getRows();
-        } else {
-          console.log(`No data found for filter key: ${filterKey}`);
-          this.data.attributeNames = [];
-          this.data.headers = [];
+            // Merge additional filters and load rows
+            this.filters = {
+              ...this.filters,
+              ...this.data.additionalFilters.reduce(
+                (acc: any, obj: any) => ({ ...acc, ...obj }),
+                {}
+              ),
+            };
+            this.getRows();
+          } else {
+            console.log(`No data found for filter key: ${filterKey}`);
+            this.data.attributeNames = [];
+            this.data.headers = [];
+            this.note = false;
+            this.NotInM = false;
+          }
+        },
+        error: () => {
           this.note = false;
           this.NotInM = false;
-        }
-      },
-      error: () => {
-        this.note = false;
-        this.NotInM = false;
-      },
-    });
-  } else {
-    this.getRows();
-    this.note = false;
-    this.NotInM = false;
+        },
+      });
+    } else {
+      this.getRows();
+      this.note = false;
+      this.NotInM = false;
+    }
   }
-}
-
 
   /** Recalculate total budget from selected rows' total_cost (robust to strings with commas) */
-private updateTotalBudget() {
-  this.totalBudget = this.selectedRows.reduce((sum, row) => {
+  private updateTotalBudget() {
+    this.totalBudget = this.selectedRows.reduce((sum, row) => {
+      if (this.NotInM) {
+        console.log('NotInM is true, using cost as-is.');
 
-    if(this.NotInM){
-      console.log('NotInM is true, using cost as-is.');
-                
-      const cost1= this.parseNumeric(row?.investment_testing);
-      const cost2= this.parseNumeric(row?.investment_estimate);
+        const cost1 = this.parseNumeric(row?.investment_testing);
+        const cost2 = this.parseNumeric(row?.investment_estimate);
 
-      if(cost2===0){
-        console.log('Parsed investment_testing cost:', cost1);
-         const finalCost = cost1;
-      console.log('Row cost:', row?.investment_testing, 'Parsed cost:', cost1, 'Final cost:', finalCost);
-      return sum + finalCost;
+        if (cost2 === 0) {
+          console.log('Parsed investment_testing cost:', cost1);
+          const finalCost = cost1;
+          console.log(
+            'Row cost:',
+            row?.investment_testing,
+            'Parsed cost:',
+            cost1,
+            'Final cost:',
+            finalCost
+          );
+          return sum + finalCost;
+        } else {
+          console.log('Parsed investment_estimate cost:', cost2);
+          const finalCost = cost2;
+          console.log(
+            'Row cost:',
+            row?.investment_estimate,
+            'Parsed cost:',
+            cost2,
+            'Final cost:',
+            finalCost
+          );
+          return sum + finalCost;
+        }
+      } else {
+        const cost = this.parseNumeric(row?.total_cost);
+        console.log('NotInM is false, using cost in millions.');
+
+        // If NotInM is true, use the cost as-is; otherwise, divide by 1 million
+        const finalCost = cost / 1_000_000;
+        console.log(
+          'Row cost:',
+          row?.total_cost,
+          'Parsed cost:',
+          cost,
+          'Final cost:',
+          finalCost
+        );
+
+        // Return the sum
+        return sum + finalCost;
       }
-      else{
-        console.log('Parsed investment_estimate cost:', cost2);
-         const finalCost = cost2;
-      console.log('Row cost:', row?.investment_estimate, 'Parsed cost:', cost2, 'Final cost:', finalCost);
-      return sum + finalCost;
-      }
-      
-     
-    }
-    else{
-    const cost = this.parseNumeric(row?.total_cost);
-    console.log('NotInM is false, using cost in millions.');
+      // this.totalBudget = parseFloat(this.totalBudget.toFixed(1));
+    }, 0);
 
-    // If NotInM is true, use the cost as-is; otherwise, divide by 1 million
-    const finalCost = cost / 1_000_000;
-    console.log('Row cost:', row?.total_cost, 'Parsed cost:', cost, 'Final cost:', finalCost);
-
-    // Return the sum
-    return sum + finalCost;
-    }
-    // this.totalBudget = parseFloat(this.totalBudget.toFixed(1));
-  }, 0);
-
-  // Format the total budget with 1 decimal place
-  this.totalBudget = parseFloat(this.totalBudget.toFixed(1));
-}
-
-
-availableBudget: number | null = null;
-
-onBudgetInput(event: Event) {
-  const input = event.target as HTMLInputElement;
-
-  // Allow only digits and a single decimal point
-  input.value = input.value
-    .replace(/[^0-9.]/g, '')      // Remove any invalid characters
-    .replace(/(\..*)\./g, '$1');  // Keep only the first decimal point
-
-  if (input.value) {
-    // Convert to float and round to 1 decimal place
-    this.availableBudget = parseFloat(parseFloat(input.value).toFixed(1));
-  } else {
-    this.availableBudget = null;
+    // Format the total budget with 1 decimal place
+    this.totalBudget = parseFloat(this.totalBudget.toFixed(1));
   }
-}
 
+  availableBudget: number | null = null;
 
+  onBudgetInput(event: Event) {
+    const input = event.target as HTMLInputElement;
 
+    // Allow only digits and a single decimal point
+    input.value = input.value
+      .replace(/[^0-9.]/g, '') // Remove any invalid characters
+      .replace(/(\..*)\./g, '$1'); // Keep only the first decimal point
 
-
-
-
+    if (input.value) {
+      // Convert to float and round to 1 decimal place
+      this.availableBudget = parseFloat(parseFloat(input.value).toFixed(1));
+    } else {
+      this.availableBudget = null;
+    }
+  }
 
   getRows() {
     this.data.costFilter = this.data.costFilter ? this.selectedFilter : null;
@@ -318,8 +318,8 @@ onBudgetInput(event: Event) {
         next: (res) => {
           this.rows = this.data.respKey
             ? res?.responseData?.[0]?.[this.data.respKey] ??
-              res?.[this.data.respKey] ??
-              []
+            res?.[this.data.respKey] ??
+            []
             : res ?? [];
 
           this.rows = this.rows.map((r: any) => ({
@@ -328,7 +328,9 @@ onBudgetInput(event: Event) {
             // NOTE: This formats total_cost to a string with commas for display.
             // Our sum uses parseNumeric so it's safe either way.
             total_cost:
-              r.total_cost != null ? this.formatCost(r.total_cost) : r.total_cost,
+              r.total_cost != null
+                ? this.formatCost(r.total_cost)
+                : r.total_cost,
           }));
 
           // reset selection + totals whenever data reloads
@@ -336,7 +338,8 @@ onBudgetInput(event: Event) {
           this.selectAllChecked = false;
           this.totalBudget = 0;
 
-          this.fullData = res?.responseData?.[0] ?? res?.[this.data.respKey] ?? [];
+          this.fullData =
+            res?.responseData?.[0] ?? res?.[this.data.respKey] ?? [];
           const isEmpty = !this.rows || !this.rows?.length;
           this.isLoading = false;
           if (isEmpty) {
@@ -384,8 +387,6 @@ onBudgetInput(event: Event) {
     }
     return cols;
   }
-
-  
 
   onCellValueChange(rowIndex: number, prop: string, type: string, value: any) {
     let parsedValue: any = value;
@@ -488,7 +489,10 @@ onBudgetInput(event: Event) {
       return;
     }
 
-    if (source === 'vpcr' && this.data.functionName !== 'simulationReadService') {
+    if (
+      source === 'vpcr' &&
+      this.data.functionName !== 'simulationReadService'
+    ) {
       const invalidRows = changedRows.filter(
         (row: any) =>
           !row.is_deleted && (!row['vpcr_type'] || !row['vpcr_number'])
@@ -578,6 +582,38 @@ onBudgetInput(event: Event) {
     link.href = filePath;
     link.click();
   }
+
+downloadData() {
+  this.configService
+    .getApi(this.data.downloadDataUrl, this.filters, this.data, 'post', { responseType: 'blob' as 'json', observe: 'response' as 'body' })
+    .subscribe({
+      next: (response: any) => {
+        const res: Blob = response.body; // The blob data
+
+        //extract filename from headers
+        let filename = 'exported_data.xlsx';
+        const contentDisposition = response.headers?.get('Content-Disposition');
+        if (contentDisposition) {
+          const match = contentDisposition.match(/filename="?(.+)"?/);
+          if (match && match[1]) filename = match[1];
+        }
+
+        // Create download link
+        const blob = new Blob([res], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        window.URL.revokeObjectURL(url);
+      },
+      error: (err) => console.error('Download error:', err),
+    });
+}
+
+
 
   private _getFileExtension(filename: string): string {
     const index = filename.lastIndexOf('.');

@@ -13,7 +13,7 @@
             (mouseleave)="onMouseLeave()" cdkOverlayOrigin #trigger="cdkOverlayOrigin">
 
             <!-- Main Menu Item -->
-            <div class="nav-item">
+            <div class="nav-item" [ngClass]="{ 'active-menu': isActive(key) }">
                 {{ key }}
             </div>
 

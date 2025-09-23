@@ -100,3 +100,10 @@
 .transparent-icon-button:hover .icon {
   transform: scale(1.15);
 }
+
+.active-menu {
+  font-weight: bold;
+  color: #FFFF00;
+  border-bottom: 2px solid #FFFF00;
+  border-radius: 0px;
+}
