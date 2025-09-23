@@ -96,11 +96,6 @@
                             "prop": "revised_implementation_date",
                             "editable": true,
                             "type": "date"
-                        },
-                        {
-                            "name": "Project Source",
-                            "prop": "sourceEntity",
-                            "editable": false
                         }
                     ],
                     "editMode": false,
