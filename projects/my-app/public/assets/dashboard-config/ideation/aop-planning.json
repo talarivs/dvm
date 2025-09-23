@@ -55,7 +55,8 @@
           "editMode": true,
           "editRoles":["g_CPHM_phi_product_managers","g_CPHM_phi_admin"],
           "additionalFilters":[{"project_category":["AOP"]},{"is_deleted":[false]}],
-          "downloadDataUrl":"/phe/spriced/application/ideation-export"
+          "downloadDataUrl":"/phe/spriced/application/ideation-export",
+          "downloadFunctionName":"IdeationExportService"
         }
       ]
     }

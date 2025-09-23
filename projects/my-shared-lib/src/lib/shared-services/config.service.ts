@@ -254,8 +254,9 @@ export class ConfigService {
 
 getApi(
   url: string,
-  filters?: any,
-  data?: any,
+  functionName:string,
+  filters: any,
+  data: any,
   method: 'post' | 'get' = 'post',
   options?: { responseType?: 'blob' | 'json'; observe?: 'body' | 'response' }
 ): Observable<any> {
@@ -264,7 +265,7 @@ getApi(
   let payload: any;
   if (data?.costFilter != null) {
     payload = {
-      functionName: data.functionName || '',
+      functionName:functionName || '',
       version: '1.0',
       requestData: {
         costFilter: data.costFilter || null,
@@ -273,7 +274,7 @@ getApi(
     };
   } else {
     payload = {
-      functionName: data?.functionName || '',
+      functionName: functionName || '',
       version: '1.0',
       requestData: {
         filter: this.createPayload(filters, data?.attributeNames || [], data?.includeMasterFilter || false),

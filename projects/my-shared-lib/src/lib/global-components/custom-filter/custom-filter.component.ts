@@ -44,12 +44,11 @@ export class CustomFilterComponent {
     this.filters.content.forEach((filter: any) => {
       if (filter.apiUrl) {
         const data = {
-          functionName: filter.functionName,
           attributeNames: [filter.key],
         };
         const obs = this.configService
 
-          .getApi(filter.apiUrl, {}, data, filter.method || 'post')
+          .getApi(filter.apiUrl,filter.functionName, {}, data, filter.method || 'post')
 
           .pipe(
             map((res: any) => {
@@ -294,12 +293,11 @@ public isEndDateOptionDisabled(option: string): boolean {
 
   loadDependentFilter(filter: any, parentValue: any) {
     const data = {
-      functionName: filter.functionName,
       attributeNames: [filter.key],
     };
 
     this.configService
-      .getApi(filter.apiUrl, parentValue, data, filter.method || 'post')
+      .getApi(filter.apiUrl,filter.functionName,parentValue, data, filter.method || 'post')
       .pipe(
         map((res: any) => {
           filter.optionsList = filter.respKey
