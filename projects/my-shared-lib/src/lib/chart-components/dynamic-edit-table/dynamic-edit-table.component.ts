@@ -25,6 +25,7 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
   showAddButton = false;
   shouldRender = false;
   currentFilters: any = {};
+  fileName: string | null = null;
 
   private filterSub?: Subscription;
 
@@ -39,6 +40,7 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.filterSub = this.globalFilterService.filter$.subscribe((filters) => {
       this.currentFilters = filters;
+      this.fileName = filters?.requestParams?.dataFile || filters?.queryParams?.dataFile || null;
       this.checkRenderCondition(filters);
       if (this.shouldRender) {
         this.loadAndRenderTable(filters);
@@ -47,6 +49,7 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
     });
 
     this.currentFilters = this.globalFilterService.getCurrentFilters();
+    this.fileName = this.currentFilters?.requestParams?.dataFile || this.currentFilters?.queryParams?.dataFile || null;
     this.checkRenderCondition(this.currentFilters);
     if (this.shouldRender) {
       this.loadAndRenderTable(this.currentFilters);

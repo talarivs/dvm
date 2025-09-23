@@ -1,4 +1,7 @@
 <ng-container *ngIf="shouldRender">
+  <div *ngIf="fileName" class="file-name-display">
+    <h3>{{ fileName }}</h3>
+  </div>
   <ng-container *ngIf="!loading; else loader">
     <div *ngFor="let table of multipleTables; let i = index" class="table-wrapper">
       <div class="table-container">
