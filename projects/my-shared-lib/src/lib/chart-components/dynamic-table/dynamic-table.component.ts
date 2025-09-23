@@ -313,7 +313,7 @@ export class DynamicTableComponent {
   getRows() {
     this.data.costFilter = this.data.costFilter ? this.selectedFilter : null;
     this.configService
-      .getApi(this.data.apiUrl, this.filters, this.data)
+      .getApi(this.data.apiUrl,this.data.functionName, this.filters, this.data)
       .subscribe({
         next: (res) => {
           this.rows = this.data.respKey
@@ -585,7 +585,7 @@ export class DynamicTableComponent {
 
 downloadData() {
   this.configService
-    .getApi(this.data.downloadDataUrl, this.filters, this.data, 'post', { responseType: 'blob' as 'json', observe: 'response' as 'body' })
+    .getApi(this.data.downloadDataUrl,this.data.downloadFunctionName, this.filters, this.data, 'post', { responseType: 'blob' as 'json', observe: 'response' as 'body' })
     .subscribe({
       next: (response: any) => {
         const res: Blob = response.body; // The blob data

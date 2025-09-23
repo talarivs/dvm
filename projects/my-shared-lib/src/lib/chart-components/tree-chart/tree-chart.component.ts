@@ -45,7 +45,7 @@ export class TreeChartComponent {
       this.myChart = echarts.init(chartDom);
     }
     this.myChart.showLoading();
-    this.configService.getApi(this.data.apiUrl, filters, this.data)
+    this.configService.getApi(this.data.apiUrl,this.data.functionName, filters, this.data)
       .pipe(takeUntil(this.unSubscribe$))
       .subscribe({
         next: (res: any) => {

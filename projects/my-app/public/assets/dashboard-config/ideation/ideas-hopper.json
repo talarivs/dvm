@@ -56,7 +56,8 @@
           "editRoles":["g_CPHM_phi_product_managers","g_CPHM_phi_admin"],
           "upload":true,
           "additionalFilters":[{"project_category":["Ideation"]},{"is_deleted":[false]}],
-          "downloadDataUrl":"/phe/spriced/application/ideation-export"
+          "downloadDataUrl":"/phe/spriced/application/ideation-export",
+          "downloadFunctionName":"IdeationExportService"
         }
       ]
     }
