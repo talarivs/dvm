@@ -95,9 +95,7 @@ export class GlobalFilterComponent {
 
   /** Decide default year from config.filters.year_2026 flag. */
   private getDefaultYearFromConfig(): string[] {
-    console.log('Config object:', this.config);   
     const flag = this.config?.year_2026;
-    console.log('Config year_2026 flag:', flag);
     if (flag === true)  return ['2026'];
     if (flag === false) return ['2025'];
     return ['All']; // fallback if flag missing

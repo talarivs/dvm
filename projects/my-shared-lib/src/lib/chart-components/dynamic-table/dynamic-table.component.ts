@@ -204,8 +204,6 @@ export class DynamicTableComponent {
                 col.name?.startsWith('Investment Split')
             );
 
-            console.log('note:', this.note, 'NotInM:', this.NotInM);
-
             // Merge additional filters and load rows
             this.filters = {
               ...this.filters,
@@ -584,6 +582,38 @@ export class DynamicTableComponent {
     link.href = filePath;
     link.click();
   }
+
+downloadData() {
+  this.configService
+    .getApi(this.data.downloadDataUrl, this.filters, this.data, 'post', { responseType: 'blob' as 'json', observe: 'response' as 'body' })
+    .subscribe({
+      next: (response: any) => {
+        const res: Blob = response.body; // The blob data
+
+        //extract filename from headers
+        let filename = 'exported_data.xlsx';
+        const contentDisposition = response.headers?.get('Content-Disposition');
+        if (contentDisposition) {
+          const match = contentDisposition.match(/filename="?(.+)"?/);
+          if (match && match[1]) filename = match[1];
+        }
+
+        // Create download link
+        const blob = new Blob([res], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        window.URL.revokeObjectURL(url);
+      },
+      error: (err) => console.error('Download error:', err),
+    });
+}
+
+
 
   private _getFileExtension(filename: string): string {
     const index = filename.lastIndexOf('.');

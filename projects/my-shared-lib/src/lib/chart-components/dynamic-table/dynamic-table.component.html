@@ -79,6 +79,13 @@
 
     <div *ngIf="isEditMode" class="tool-box">
       <mat-icon
+        class="toolbar-item"
+        matTooltip="Download Data"
+        (click)="downloadData()"
+        style="cursor: pointer;width: 28px;"
+        >cloud_download</mat-icon
+      >
+      <mat-icon
         *ngIf="data.upload"
         class="toolbar-item"
         matTooltip="Download Sample CSV"
@@ -86,7 +93,6 @@
         style="cursor: pointer"
         >download</mat-icon
       >
-
       <mat-icon
         *ngIf="data.upload"
         class="toolbar-item"
