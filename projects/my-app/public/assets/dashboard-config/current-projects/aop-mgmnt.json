@@ -137,6 +137,11 @@
               "info": true
             },
             {
+              "name": "Project Source",
+              "prop": "sourceEntity ",
+              "editable": false
+            },
+            {
               "name": "Remarks",
               "prop": "comment",
               "editable": false
