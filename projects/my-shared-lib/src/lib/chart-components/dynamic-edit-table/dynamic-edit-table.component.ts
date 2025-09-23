@@ -173,6 +173,13 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
 
   handleAction(action: any): void {
     const performAction = () => {
+
+      if (action.label === 'Cancel') {
+        console.log('Cancel action clicked');
+        this.multipleTables = [];
+        return;
+      }
+
       if (action.apiUrl) {
         const payload = action.label === 'Submit' ? {} : this.multipleTables;
         let options: any = {};
@@ -204,9 +211,6 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
             });
           }
         });
-      } else if (action.label === 'Cancel') {
-        console.log('Cancel action clicked');
-        this.multipleTables = [];
       }
     };
 

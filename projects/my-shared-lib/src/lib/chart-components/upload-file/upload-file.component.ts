@@ -119,12 +119,13 @@ export class UploadFileComponent implements OnInit, OnDestroy {
 
   handleAction(action: any): void {
   const performAction = () => {
+    if (action.label === 'Cancel') {
+      console.log('Cancel action clicked → no API call, no params.');
+      this.files = [];
+      return;
+    }
+
     if (!action.apiUrl) {
-      // Handle Cancel explicitly: nothing is sent
-      if (action.label === 'Cancel') {
-        console.log('Cancel action clicked → no API call, no params.');
-        this.files = [];
-      }
       return;
     }
 
@@ -148,9 +149,7 @@ export class UploadFileComponent implements OnInit, OnDestroy {
           const errorMessage = (err.error && typeof err.error === 'string') 
     ? err.error 
     : (err.error?.message || err.message || 'An unknown error occurred.');
-          this.snackBar.open(errorMessage, 'Close', {
-            duration: 5000
-          });
+          this.snackBar.open(errorMessage, 'Close', { duration: 5000 });
         }
       });
       return; // 🚨 Stop here
