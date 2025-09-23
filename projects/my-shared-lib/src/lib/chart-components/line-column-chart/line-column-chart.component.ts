@@ -84,6 +84,16 @@ export class LineColumnChartComponent implements OnDestroy {
   }
 
   private renderChart(fullData: any): void {
+      const series = this.data.series;
+
+  const barMaxAbs = Math.max(
+    1e-9, 
+    ...series
+      .filter((s: any) => s.type === 'bar')
+      .flatMap((s: any) => fullData.values[s.dataKey])
+      .map((v: any) => Math.abs(v))
+  );
+
     const option = {
       tooltip: { trigger: 'axis' },
       legend: {
@@ -110,8 +120,8 @@ export class LineColumnChartComponent implements OnDestroy {
           show: index === 0
         },
         // inverse: index === 1,
-        min: index == 1 ? -Math.max(...fullData.values[s.dataKey]) * 5 : null,
-        max: index == 1 ? Math.max(...fullData.values[s.dataKey]) : null
+        min: index == 1 ? -0.5 * barMaxAbs: null,
+        max: index == 1 ? Math.max(...fullData.values[s.dataKey]) : null,
       })),
       dataZoom: this.data.enableScroll
         ? [
