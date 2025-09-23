@@ -99,7 +99,7 @@
                         },
                         {
                             "name": "Project Source",
-                            "prop": "sourceEntity ",
+                            "prop": "sourceEntity",
                             "editable": false
                         }
                     ],
