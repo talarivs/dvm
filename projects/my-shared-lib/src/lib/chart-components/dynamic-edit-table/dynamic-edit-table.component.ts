@@ -173,25 +173,29 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
 
   handleAction(action: any): void {
     const performAction = () => {
-
-      if (action.label === 'Cancel') {
-        console.log('Cancel action clicked');
-        this.multipleTables = [];
-        return;
-      }
-
       if (action.apiUrl) {
-        const payload = action.label === 'Submit' ? {} : this.multipleTables;
+        let payload;
         let options: any = {};
 
-        if (action.label === 'Submit' || action.label === 'Add Record') {
+        if (action.label === 'Cancel') {
+          payload = null; // No payload
+          // No query params, so options remains {}
+        } else if (action.label === 'Submit') {
+          payload = {};
           const queryParams = this.currentFilters.queryParams;
           if (queryParams) {
             options.params = new HttpParams({ fromObject: queryParams });
           }
+        } else { // Default case for 'Add Record' and others
+          payload = this.multipleTables;
+          if (action.label === 'Add Record') { // This can be more generic if needed
+             const queryParams = this.currentFilters.queryParams;
+             if (queryParams) {
+               options.params = new HttpParams({ fromObject: queryParams });
+             }
+          }
         }
 
-        // Expect a text response if the API is likely to return a string
         options.responseType = 'text';
 
         console.log(`Performing action: ${action.label}, sending data to ${action.apiUrl}`, payload);
@@ -200,6 +204,9 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
             console.log('Action successful', res);
             const successMessage = (res && typeof res === 'string') ? res : (res?.message || 'Action successful!');
             this.snackBar.open(successMessage, 'Close', { duration: 3000 });
+            if (action.label === 'Cancel') {
+              this.multipleTables = [];
+            }
           },
           error: (err) => {
             console.error('Action failed', err);
@@ -211,6 +218,10 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
             });
           }
         });
+      } else if (action.label === 'Cancel') {
+        // This block now only handles Cancel actions WITHOUT an apiUrl.
+        console.log('Cancel action clicked (no API)');
+        this.multipleTables = [];
       }
     };
 
