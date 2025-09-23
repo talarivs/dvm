@@ -184,6 +184,7 @@
       }
     ],
     "attributes": [
+      "revised_implementation_date",
       "uuid",
       "vpcr_number",
       "title",
@@ -345,6 +346,7 @@
       }
     ],
     "attributes": [
+      "revised_implementation_date",
       "uuid",
       "vpcr_number",
       "title",
@@ -472,6 +474,7 @@
       }
     ],
     "attributes": [
+      "revised_implementation_date",
       "uuid",
       "vpcr_number",
       "pps_issue_priority_score",

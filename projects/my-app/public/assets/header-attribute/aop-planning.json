@@ -202,7 +202,8 @@
       "investment_parts",
       "investment_testing",
       "investment_people",
-      "is_deleted"
+      "is_deleted",
+      "revised_implementation_date"
     ]
   },
   "vpi": {
@@ -355,7 +356,8 @@
       "comment",
       "project_category",
       "is_deleted",
-      "new_carryover"
+      "new_carryover",
+      "revised_implementation_date"
     ]
   },
   "pps/implementation": {
@@ -459,6 +461,7 @@
       }
     ],
     "attributes": [
+      "revised_implementation_date",
       "uuid",
       "vpcr_number",
       "pps_issue_priority_score",
@@ -584,6 +587,7 @@
       }
     ],
     "attributes": [
+      "revised_implementation_date",
       "uuid",
       "vpcr_number",
       "title",
@@ -593,7 +597,6 @@
       "number_of_failures",
       "status_cleaned",
       "investment_estimate",
-      "revised_implementation_date",
       "criticality",
       "pm_approval",
       "comment",
