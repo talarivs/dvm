@@ -20,6 +20,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { FileUploadDialogComponent } from '../../global-components/file-upload-dialog/file-upload-dialog.component';
 import { MatDialog } from '@angular/material/dialog';
 import { KeycloakService } from 'keycloak-angular';
+import { MtxTooltipModule } from '@ng-matero/extensions/tooltip';
 
 @Component({
   selector: 'lib-dynamic-table',
@@ -37,6 +38,7 @@ import { KeycloakService } from 'keycloak-angular';
     NgxDatatableModule,
     MatTooltipModule,
     MatRadioModule,
+    MtxTooltipModule
   ],
   templateUrl: './dynamic-table.component.html',
   styleUrl: './dynamic-table.component.scss',
@@ -71,7 +73,7 @@ export class DynamicTableComponent {
     private filterState: GlobalService,
     private snackBar: MatSnackBar,
     private dialog: MatDialog,
-    private keycloakService: KeycloakService
+    private keycloakService: KeycloakService,
   ) { }
 
   ngAfterViewInit() {
