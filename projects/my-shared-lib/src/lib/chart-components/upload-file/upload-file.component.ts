@@ -122,11 +122,6 @@ export class UploadFileComponent implements OnInit, OnDestroy {
 
   handleAction(action: any): void {
     const performAction = () => {
-      if (action.label === 'Cancel') {
-        console.log('Cancel action clicked');
-        this.files = [];
-        return;
-      }
   
       if (!action.apiUrl) {
         return;
