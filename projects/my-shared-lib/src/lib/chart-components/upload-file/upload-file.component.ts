@@ -8,11 +8,13 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { Subscription } from 'rxjs';
 import { GlobalFilterService } from '../../shared-services/global-filter-service';
 import { ConfirmationDialogService } from '../../shared-services/confirmation-dialog.service';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { finalize } from 'rxjs/operators';
 
 @Component({
   selector: 'app-upload-file',
   standalone: true,
-  imports: [CommonModule, MatButtonModule, MatIconModule, MatTooltipModule],
+  imports: [CommonModule, MatButtonModule, MatIconModule, MatTooltipModule, MatProgressSpinnerModule],
   templateUrl: './upload-file.component.html',
   styleUrl: './upload-file.component.scss',
 })
@@ -27,6 +29,7 @@ export class UploadFileComponent implements OnInit, OnDestroy {
   files: File[] = [];
   isDragging = false;
   currentFilters: any = {};
+  isSubmitting = false;
 
   private filterSub?: Subscription;
 
@@ -118,90 +121,85 @@ export class UploadFileComponent implements OnInit, OnDestroy {
   }
 
   handleAction(action: any): void {
-  const performAction = () => {
-    if (action.label === 'Cancel') {
-      console.log('Cancel action clicked → no API call, no params.');
-      this.files = [];
-      return;
-    }
-
-    if (!action.apiUrl) {
-      return;
-    }
-
-    let options: any = {};
-    const queryParams = this.currentFilters.queryParams;
-    if (queryParams) {
-      const httpParams = new HttpParams({ fromObject: queryParams });
-      options = { params: httpParams };
-    }
-
-    if (action.label === 'Submit') {
-      console.log(`Performing action: ${action.label}, calling ${action.apiUrl} with ONLY query params`);
-      this.http.post(action.apiUrl, {}, options).subscribe({
-        next: (res: any) => {
-          console.log('Submit successful', res);
-          const successMessage = (res && typeof res === 'string') ? res : (res?.message || 'Submit successful!');
-          this.snackBar.open(successMessage, 'Close', { duration: 3000 });
-        },
-        error: (err) => {
-          console.error('Submit failed', err);
-          const errorMessage = (err.error && typeof err.error === 'string') 
-    ? err.error 
-    : (err.error?.message || err.message || 'An unknown error occurred.');
-          this.snackBar.open(errorMessage, 'Close', { duration: 5000 });
-        }
-      });
-      return; // 🚨 Stop here
-    }
-
-   
-    if (action.label === 'Upload') {
-      if (this.files.length === 0) {
-        console.warn('No files selected to upload.');
+    const performAction = () => {
+      if (action.label === 'Cancel') {
+        console.log('Cancel action clicked');
+        this.files = [];
         return;
       }
-
-      const formData = new FormData();
-      this.files.forEach(file => {
-        formData.append('files', file, file.name);
-      });
-
-      const uploadOptions: any = {
-        ...options,
-        responseType: 'text',
+  
+      if (!action.apiUrl) {
+        return;
+      }
+  
+      let payload: any = null;
+      let options: any = {
+        responseType: 'text'
       };
+  
+      if (action.label === 'Submit') {
+        payload = {};
+      } else if (action.label === 'Upload') {
+        if (this.files.length === 0) {
+          console.warn('No files selected to upload.');
+          return;
+        }
+        payload = new FormData();
+        this.files.forEach(file => {
+          (payload as FormData).append('files', file, file.name);
+        });
+      }
+  
+      if (action.label !== 'Cancel') {
+        const queryParams = this.currentFilters.queryParams;
+        if (queryParams) {
+          options.params = new HttpParams({ fromObject: queryParams });
+        }
+      }
+  
+      if (action.label === 'Submit') {
+        this.isSubmitting = true;
+      }
 
-      console.log(`Performing action: ${action.label}, uploading to ${action.apiUrl}`);
-      this.http.post(action.apiUrl, formData, uploadOptions).subscribe({
-        next: (res: any) => {
-          console.log('Upload successful', res);
-          const successMessage = (res && typeof res === 'string') ? res : (res?.message || 'Upload successful!');
-          this.snackBar.open(successMessage, 'Close', { duration: 3000 });
-        },
-       error: (err) => {
-            console.error('Upload failed', err);
-            const errorMessage = (err.error && typeof err.error === 'string') 
-    ? err.error 
-    : (err.error?.message || err.message || 'An unknown error occurred.');
-            this.snackBar.open(errorMessage, 'Close', {
-              duration: 5000
-            });
+      console.log(`Performing action: ${action.label}, sending data to ${action.apiUrl}`, payload);
+      this.http.post(action.apiUrl, payload, options).pipe(
+        finalize(() => {
+          if (action.label === 'Submit') {
+            this.isSubmitting = false;
           }
+        })
+      ).subscribe({
+        next: (res: any) => {
+          console.log(`${action.label} successful`, res);
+          const successMessage = (res && typeof res === 'string') ? res : (res?.message || `${action.label} successful!`);
+          this.snackBar.open(successMessage, 'Close', { duration: 3000 });
+          
+          if (action.label === 'Upload' || action.label === 'Cancel') {
+            this.files = [];
+          }
+        },
+        error: (err) => {
+          console.error(`${action.label} failed`, err);
+          const errorMessage = (err.error && typeof err.error === 'string')
+            ? err.error
+            : (err.error?.message || err.message || 'An unknown error occurred.');
+          this.snackBar.open(errorMessage, 'Close', {
+            duration: 5000
+          });
+        }
       });
+    };
+  
+    if (action.confirmation) {
+      this.dialogService.open(action.confirmation).subscribe(confirmed => {
+        if (confirmed) {
+          performAction();
+        }
+      });
+    } else {
+      performAction();
     }
-  };
-
-  //  Handle confirmation dialog (if present)
-  if (action.confirmation) {
-    this.dialogService.open(action.confirmation).subscribe(confirmed => {
-      if (confirmed) performAction();
-      else console.log('Action cancelled by user.');
-    });
-  } else {
-    performAction();
   }
-}
 
 
   ngOnDestroy(): void {
