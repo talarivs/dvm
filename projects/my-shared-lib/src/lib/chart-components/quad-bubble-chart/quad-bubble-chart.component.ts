@@ -80,6 +80,7 @@ export class QuadBubbleChartComponent implements OnInit {
       )
       .subscribe((filters) => {
         this.filters = { ...filters.filter };
+        console.log("from component",this.filters)
         this.getChartData(filters.filter);
       });
     this.service.simulatedData$
