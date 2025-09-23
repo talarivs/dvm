@@ -21,6 +21,12 @@ export const routes: Routes = [
     canActivate: [AuthGuard],
     data: { configFile: 'get-record.json' },
   },
+  {
+    path: 'get-status',
+    component: DashboardComponent,
+    canActivate: [AuthGuard],
+    data: { configFile: 'get-status.json' },
+  },
   
   
     {

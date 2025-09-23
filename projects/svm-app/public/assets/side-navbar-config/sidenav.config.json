@@ -5,5 +5,11 @@
     "icon": "trending_up",
     "path": "svm-request",
     "config_path": "assets/dashboard-config/svm-request.json"
+  },
+   {
+    "name": "Status",
+    "icon": "hourglass_empty",
+    "path": "get-status",
+    "config_path": "assets/dashboard-config/get-status.json"
   }
 ]
