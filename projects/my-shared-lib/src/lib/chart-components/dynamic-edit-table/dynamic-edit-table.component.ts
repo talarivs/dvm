@@ -171,14 +171,13 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
   handleAction(action: any): void {
     const performAction = () => {
       if (action.apiUrl) {
-        const payload = this.multipleTables;
+        const payload = action.label === 'Submit' ? {} : this.multipleTables;
         let options: any = {};
 
-        if (action.label === 'Add Record') {
+        if (action.label === 'Submit' || action.label === 'Add Record') {
           const queryParams = this.currentFilters.queryParams;
           if (queryParams) {
-            const httpParams = new HttpParams({ fromObject: queryParams });
-            options.params = httpParams;
+            options.params = new HttpParams({ fromObject: queryParams });
           }
         }
 
@@ -194,9 +193,9 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
           },
           error: (err) => {
             console.error('Action failed', err);
-            const errorMessage = (err.error && typeof err.error === 'string') 
-    ? err.error 
-    : (err.error?.message || err.message || 'An unknown error occurred.');
+            const errorMessage = (err.error && typeof err.error === 'string')
+              ? err.error
+              : (err.error?.message || err.message || 'An unknown error occurred.');
             this.snackBar.open(errorMessage, 'Close', {
               duration: 5000
             });
