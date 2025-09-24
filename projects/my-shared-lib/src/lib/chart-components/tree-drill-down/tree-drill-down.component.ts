@@ -130,7 +130,7 @@ export class TreeDrillDownComponent {
   }
 
   private loadAndRenderChart(filters?: any): void {
-    this.service.getApi(this.data.apiUrl, filters, this.data).subscribe({
+    this.service.getApi(this.data.apiUrl,this.data.functionName, filters, this.data).subscribe({
       next: (res) => {
         if (!this.data.periodType) {
           this.scoreTree = this.data?.responseKey

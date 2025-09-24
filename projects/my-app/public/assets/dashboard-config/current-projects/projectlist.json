@@ -100,7 +100,9 @@
                     ],
                     "editMode": false,
                     "costFilter": true,
-                    "includeMasterFilter": true
+                    "includeMasterFilter": true,
+                    "downloadDataUrl":"/phe/spriced/application/export",
+                    "downloadFunctionName":"ProjectListExportService"
                 }
             ]
         }
