@@ -31,6 +31,11 @@ export class UploadFileComponent implements OnInit, OnDestroy {
   currentFilters: any = {};
   isSubmitting = false;
 
+  isSubmitDisabled = true;
+  isUploadSuccessful = false;
+  uploadedFileNames: string[] = [];
+  isUploadDisabled = false;
+
   private filterSub?: Subscription;
 
   constructor(private globalFilterService: GlobalFilterService, private http: HttpClient, private dialogService: ConfirmationDialogService, private snackBar: MatSnackBar) { }
@@ -131,46 +136,60 @@ export class UploadFileComponent implements OnInit, OnDestroy {
       let options: any = {
         responseType: 'text'
       };
-  
-      if (action.label === 'Submit') {
-        payload = {};
-      } else if (action.label === 'Upload') {
+
+      if (action.label === 'Upload') {
         if (this.files.length === 0) {
-          console.warn('No files selected to upload.');
+          this.snackBar.open('Please select at least one file to upload.', 'Close', { duration: 3000 });
           return;
         }
         payload = new FormData();
         this.files.forEach(file => {
           (payload as FormData).append('files', file, file.name);
         });
+      } else {
+        payload = {};
       }
-  
+
       if (action.label !== 'Cancel') {
         const queryParams = this.currentFilters.queryParams;
         if (queryParams) {
           options.params = new HttpParams({ fromObject: queryParams });
         }
       }
-  
+
       if (action.label === 'Submit') {
+        this.snackBar.open('workflow submitted', 'Close', { duration: 3000 });
+        this.isUploadSuccessful = false;
+        this.isSubmitDisabled = true;
+        this.uploadedFileNames = [];
         this.isSubmitting = true;
+        this.isUploadDisabled = false;
       }
 
       console.log(`Performing action: ${action.label}, sending data to ${action.apiUrl}`, payload);
       this.http.post(action.apiUrl, payload, options).pipe(
         finalize(() => {
-          if (action.label === 'Submit') {
-            this.isSubmitting = false;
-          }
+          this.isSubmitting = false;
         })
       ).subscribe({
         next: (res: any) => {
           console.log(`${action.label} successful`, res);
-          const successMessage = (res && typeof res === 'string') ? res : (res?.message || `${action.label} successful!`);
-          this.snackBar.open(successMessage, 'Close', { duration: 3000 });
-          
-          if (action.label === 'Upload' || action.label === 'Cancel') {
+
+          if (action.label === 'Upload') {
+            this.isUploadSuccessful = true;
+            this.isSubmitDisabled = false;
+            this.uploadedFileNames = this.files.map(f => f.name);
             this.files = [];
+            this.snackBar.open('File uploaded successfully.', 'Close', { duration: 3000 });
+            this.isUploadDisabled = true;
+          } else if (action.label === 'Cancel') {
+            this.files = [];
+            this.isUploadSuccessful = false;
+            this.isSubmitDisabled = true;
+            this.uploadedFileNames = [];
+            this.isUploadDisabled = false;
+            const successMessage = (res && typeof res === 'string') ? res : (res?.message || `Action successful!`);
+            this.snackBar.open(successMessage, 'Close', { duration: 3000 });
           }
         },
         error: (err) => {
@@ -184,7 +203,7 @@ export class UploadFileComponent implements OnInit, OnDestroy {
         }
       });
     };
-  
+
     if (action.confirmation) {
       this.dialogService.open(action.confirmation).subscribe(confirmed => {
         if (confirmed) {

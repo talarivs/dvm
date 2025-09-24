@@ -98,6 +98,18 @@
                     ],
                     "actions": [
                         {
+                            "label": "Cancel",
+                            "apiUrl": "https://dev-sit-svm.alpha.simadvisory.com/api/v1/svm/cancel",
+                            "showOn": {
+                                "filter": "action_type",
+                                "is": "Add Record"
+                            },
+                            "confirmation": {
+                                "title": "Confirm Cancellation",
+                                "message": "Are you sure you want to cancel? All unsaved changes will be lost."
+                            }
+                        },
+                        {
                             "label": "Add Record",
                             "apiUrl": "https://dev-sit-svm.alpha.simadvisory.com/api/v1/svm/AddRecord",
                             "showOn": {
@@ -120,19 +132,8 @@
                                 "title": "Confirm Submission",
                                 "message": "Are you sure you want to submit this data? This action cannot be undone."
                             }
-                        },
-                        {
-                            "label": "Cancel",
-                            "apiUrl": "https://dev-sit-svm.alpha.simadvisory.com/api/v1/svm/cancel",
-                            "showOn": {
-                                "filter": "action_type",
-                                "is": "Add Record"
-                            },
-                            "confirmation": {
-                                "title": "Confirm Cancellation",
-                                "message": "Are you sure you want to cancel? All unsaved changes will be lost."
-                            }
                         }
+                        
                     ]
                 },
                 {
