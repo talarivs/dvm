@@ -41,7 +41,7 @@ export class TopBarComponent {
       { name: 'Simulate', icon: 'trending_up', path: '/simulate',
         children: [
           { name: 'Simulate 1.0', icon: 'trending_up', path: '/simulate' },
-          { name: 'Simulate 2.0', icon: 'trending_up', path: '/simulate2' }
+          { name: 'Simulate 2.0', icon: 'trending_up', path: '/simulate2' },
         ]
        },
       { name: 'KBF Survey', icon: 'list_alt', path: '/survey' },
@@ -65,12 +65,7 @@ export class TopBarComponent {
     ],
     'Product Improvement': [
       { name: 'Impact Simulation', icon: 'stacked_line_chart', path: '/' },
-      { name: 'Improvement Tracking', icon: 'track_changes', path: '/impr-tracking',
-         children: [
-          { name: 'Improvement Tracking', icon: 'track_changes', path: '/impr-tracking' },
-          {name:'Set Future Expectations', icon: 'trending_up', path: '/set-future-expectations' }
-        ]
-       },
+      { name: 'Improvement Tracking', icon: 'track_changes', path: '/impr-tracking' },
     ],
   };
 
