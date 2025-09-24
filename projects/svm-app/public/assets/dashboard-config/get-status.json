@@ -40,6 +40,7 @@
                     "isPagination": true,
                     "useQueryParam": true,
                     "isEditable": false,
+                    "method":"get",
                     "skipDefaultPayload": true
                     
                     

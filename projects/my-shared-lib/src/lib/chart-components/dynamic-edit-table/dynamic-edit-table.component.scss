@@ -147,10 +147,7 @@
   border-top: 1px solid #e2e8f0;
 }
 
-.action-button-black {
-  background-color: #000000;
-  color: #ffffff;
-}
+
 
 .lock-message {
   background-color: #fffbe6; // A light yellow
@@ -177,8 +174,11 @@
   background-color: #d32f2f !important; /* Darker red on hover */
   cursor: pointer; /* optional: change cursor on hover */
 }
+
+
 .action-button:disabled {
   background-color: #e0e0e0 !important;
   color: rgba(0, 0, 0, 0.38) !important;
 }
+
 

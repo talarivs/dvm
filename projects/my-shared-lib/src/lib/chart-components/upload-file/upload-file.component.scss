@@ -85,16 +85,14 @@
 
 
 ::ng-deep .mat-mdc-raised-button.action-button {
-  background-color: #ffffff !important;
-  color: #070707 !important;
   border-radius: 10px;
   transition: background-color 0.3s ease;
   font-weight: 400;
 }
 
-::ng-deep .mat-mdc-raised-button.action-button:hover {
-  background-color: #eeeeee !important; /* light gray hover */
-}
+// ::ng-deep .mat-mdc-raised-button.action-button:hover {
+//   background-color: #eeeeee !important; /* light gray hover */
+// }
 
 .lock-message {
   background-color: #fffbe6;
