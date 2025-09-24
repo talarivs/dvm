@@ -4,7 +4,7 @@
         "content": [
             {
                 "apiUrl": "https://dev-sit-svm.alpha.simadvisory.com/api/v1/svm/workflow",
-                "name": "Workflow",
+                "name": "Workflow ID",
                 "functionName": "DropdownWorkflowRead",
                 "version": "1.0",
                 "attributeNames": [
@@ -17,30 +17,6 @@
                 "isMultiSelect": false,
                 "isQueryParam": true,
                 "method": "post"
-            },
-            {
-                "apiUrl": "https://dev-sit-svm.alpha.simadvisory.com/api/v1/svm/GetFiles",
-                "name": "Data File",
-                "isQueryParam": true,
-                "useQueryParam": true,
-                "method": "get",
-                "functionName": "DropdownWorkflowRead",
-                "version": "1.0",
-                "attributeNames": [
-                    "workflows"
-                ],
-                "entity": "workflow_store",
-                "key": "data_file",
-                "options": "data_file",
-                "type": "dropdown",
-                "isMultiSelect": true,
-                "is_dependent": [
-                    "workflowName"
-                ],
-                "hideWhen": {
-                    "filter": "action_type",
-                    "is": "Upload File"
-                }
             }
         ]
     },
@@ -64,9 +40,9 @@
                     "isPagination": true,
                     "useQueryParam": true,
                     "isEditable": false,
-                    "dependsOnFilters": [
-                        "data_file"
-                    ]
+                    "skipDefaultPayload": true
+                    
+                    
                 }
             ]
         }

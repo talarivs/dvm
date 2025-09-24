@@ -1,111 +1,58 @@
 [
   {
-    "option_name": "Engine Upgrade",
-    "current_option_price": 1200,
-    "proposed_option_price": 1500,
-    "difference": 300,
-    "current_markup": "12%",
-    "proposed_markup": "15%"
+    "workflow id": "ABC-123",
+    "commit status": "COMMIT_SUCCESS",
+    "transaction start time": "2025-09-23 12:01:12.848216+05:30",
+    "transaction end time": "2025-09-23 12:01:43.499222+05:30",
+    "error stack": "No Error"
   },
   {
-    "option_name": "GPS System",
-    "current_option_price": 800,
-    "proposed_option_price": 950,
-    "difference": 150,
-    "current_markup": "10%",
-    "proposed_markup": "12%"
+    "workflow id": "ABC-123",
+    "commit status": null,
+    "transaction start time": "2025-09-23 11:58:45.32184+05:30",
+    "transaction end time": null,
+    "error stack": null
   },
   {
-    "option_name": "Engine Upgrade",
-    "current_option_price": 1200,
-    "proposed_option_price": 1500,
-    "difference": 300,
-    "current_markup": "12%",
-    "proposed_markup": "15%"
+    "workflow id": "ABC-123",
+    "commit status": "COMMIT_ROLLBACK",
+    "transaction start time": "2025-09-23 04:44:06.230656+05:30",
+    "transaction end time": "2025-09-23 04:44:36.324416+05:30",
+    "error stack": "jOOQ; SQL [insert into \"example_table\" (\"id\", \"type\", \"uuid\") values (?, cast(? as jsonb[]), ?)]; ERROR: duplicate key value violates unique constraint \"example_table_pkey\" Detail: Key (id)=(456) already exists."
   },
   {
-    "option_name": "GPS System",
-    "current_option_price": 800,
-    "proposed_option_price": 950,
-    "difference": 150,
-    "current_markup": "10%",
-    "proposed_markup": "12%"
+    "workflow id": "bhardwaa",
+    "commit status": "COMMIT_SUCCESS",
+    "transaction start time": "2025-09-22 14:31:28.123907+05:30",
+    "transaction end time": "2025-09-22 14:31:58.530607+05:30",
+    "error stack": null
   },
   {
-    "option_name": "Engine Upgrade",
-    "current_option_price": 1200,
-    "proposed_option_price": 1500,
-    "difference": 300,
-    "current_markup": "12%",
-    "proposed_markup": "15%"
+    "workflow id": "bhardwaa",
+    "commit status": "COMMIT_SUCCESS",
+    "transaction start time": null,
+    "transaction end time": null,
+    "error stack": null
   },
   {
-    "option_name": "GPS System",
-    "current_option_price": 800,
-    "proposed_option_price": 950,
-    "difference": 150,
-    "current_markup": "10%",
-    "proposed_markup": "12%"
+    "workflow id": "bhardwaa",
+    "commit status": "COMMIT_ROLLBACK",
+    "transaction start time": "2025-09-23 04:37:55.586802+05:30",
+    "transaction end time": "2025-09-23 04:38:26.637899+05:30",
+    "error stack": "jOOQ; SQL [insert into \"example_table\" (\"id\", \"type\", \"uuid\") values (?, cast(? as jsonb[]), ?)]; ERROR: duplicate key value violates unique constraint \"example_table_pkey\" Detail: Key (id)=(456) already exists."
   },
   {
-    "option_name": "Engine Upgrade",
-    "current_option_price": 1200,
-    "proposed_option_price": 1500,
-    "difference": 300,
-    "current_markup": "12%",
-    "proposed_markup": "15%"
+    "workflow id": "bhardwaa",
+    "commit status": null,
+    "transaction start time": "2025-09-22 14:29:01.959624+05:30",
+    "transaction end time": null,
+    "error stack": null
   },
   {
-    "option_name": "GPS System",
-    "current_option_price": 800,
-    "proposed_option_price": 950,
-    "difference": 150,
-    "current_markup": "10%",
-    "proposed_markup": "12%"
-  },{
-    "option_name": "Engine Upgrade",
-    "current_option_price": 1200,
-    "proposed_option_price": 1500,
-    "difference": 300,
-    "current_markup": "12%",
-    "proposed_markup": "15%"
-  },
-  {
-    "option_name": "GPS System",
-    "current_option_price": 800,
-    "proposed_option_price": 950,
-    "difference": 150,
-    "current_markup": "10%",
-    "proposed_markup": "12%"
-  },{
-    "option_name": "Engine Upgrade",
-    "current_option_price": 1200,
-    "proposed_option_price": 1500,
-    "difference": 300,
-    "current_markup": "12%",
-    "proposed_markup": "15%"
-  },
-  {
-    "option_name": "GPS System",
-    "current_option_price": 800,
-    "proposed_option_price": 950,
-    "difference": 150,
-    "current_markup": "10%",
-    "proposed_markup": "12%"
-  },{
-    "option_name": "Engine Upgrade",
-    "current_option_price": 1200,
-    "proposed_option_price": 1500,
-    "difference": 300,
-    "current_markup": "12%",
-    "proposed_markup": "15%"
-  },
-  {
-    "option_name": "GPS System",
-    "current_option_price": 800,
-    "proposed_option_price": 950,
-    "difference": 150,
-    "current_markup": "10%",
-    "proposed_markup": "12%"
+    "workflow id": "bhardwaa",
+    "commit status": null,
+    "transaction start time": "2025-09-22 14:07:20.772807+05:30",
+    "transaction end time": null,
+    "error stack": null
   }
 ]

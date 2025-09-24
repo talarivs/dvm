@@ -3,11 +3,12 @@
     Please submit the workflow or cancel them to delete the records.
   </div>
 
-  <div *ngIf="fileName" class="file-name-display">
-    <h3>{{ fileName }}</h3>
-  </div>
+ 
   <ng-container *ngIf="!loading; else loader">
     <div *ngFor="let table of multipleTables; let i = index" class="table-wrapper" [class.locked]="isTableLocked">
+       <div *ngIf="table.fileName" class="file-name-display">
+    <h3>{{ table.fileName }}</h3>
+  </div>
       <div class="table-container">
         <div class="table-horizontal-wrapper">
           <table class="custom-table">
@@ -49,7 +50,13 @@
       <button
         *ngIf="isActionVisible(action)"
         mat-raised-button
-        class="action-button action-button-black"
+        class="action-button"
+        [ngClass]="{
+          'btn-cancel': action.label === 'Cancel',
+          'btn-grey': action.label === 'Upload' || action.label === 'Add Record',
+          'btn-submit': action.label === 'Submit',
+          'action-button-black': !['Cancel', 'Upload', 'Add Record', 'Submit'].includes(action.label)
+        }"
         (click)="handleAction(action)"
         [disabled]="(action.label === 'Submit' && isSubmitDisabled) || (action.label === 'Add Record' && isAddRecordDisabled)">
         {{ action.label }}

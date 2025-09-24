@@ -20,7 +20,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 export class DynamicEditTableComponent implements OnInit, OnDestroy {
 
   @Input() data: any;
-  multipleTables: { tableData: any[]; columns: string[] }[] = [];
+  multipleTables: { tableData: any[]; columns: string[]; fileName?: string | null }[] = [];
   loading = true;
   showAddButton = false;
   shouldRender = false;
@@ -47,7 +47,8 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.filterSub = this.globalFilterService.filter$.subscribe((filters) => {
       this.currentFilters = filters;
-      this.fileName = filters?.requestParams?.dataFile || filters?.queryParams?.dataFile || null;
+      const params = { ...filters?.requestParams, ...filters?.queryParams };
+      this.fileName = params.data_file || params.fileName || params.file || null;
       this.checkRenderCondition(filters);
       if (this.shouldRender) {
         this.loadAndRenderTable(filters);
@@ -56,7 +57,9 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
     });
 
     this.currentFilters = this.globalFilterService.getCurrentFilters();
-    this.fileName = this.currentFilters?.requestParams?.dataFile || this.currentFilters?.queryParams?.dataFile || null;
+    // console.log("current",this.currentFilters)
+    const currentParams = { ...this.currentFilters?.requestParams, ...this.currentFilters?.queryParams };
+    this.fileName = currentParams.data_file ;
     this.checkRenderCondition(this.currentFilters);
     if (this.shouldRender) {
       this.loadAndRenderTable(this.currentFilters);
@@ -117,6 +120,24 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
     }
   }
 
+  // private formatFileName(name: string | null): string {
+  //   if (!name) {
+  //     return '';
+  //   }
+  //   const lastDotIndex = name.lastIndexOf('.');
+  //   const baseName = lastDotIndex > 0 ? name.substring(0, lastDotIndex) : name;
+  //   return baseName.replace(/_([a-z])/g, (g) => g[1].toUpperCase());
+  // }
+
+  private formatFileName(name: string | null): string {
+    if (!name) {
+      return '';
+    }
+    const lastDotIndex = name.lastIndexOf('.');
+    const baseName = lastDotIndex > 0 ? name.substring(0, lastDotIndex) : name;
+    return baseName.replace(/_([a-z])/g, (g) => g[1].toUpperCase());
+  }
+
   private loadAndRenderTable(filters?: any): void {
     if (!this.data?.apiUrl) return;
     this.loading = true;
@@ -127,7 +148,9 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
         this.multipleTables = [];
         const isMultiTableResponse = Array.isArray(responseData) && responseData.length > 0 && Array.isArray(responseData[0]);
         const tableDataSets = isMultiTableResponse ? responseData : [responseData];
-        tableDataSets.forEach(tableDataSet => {
+        const fileNames = this.fileName ? (Array.isArray(this.fileName) ? this.fileName : [this.fileName]) : [];
+
+        tableDataSets.forEach((tableDataSet, index) => {
           if (!Array.isArray(tableDataSet)) return;
           const isHeaderOnly = tableDataSet.length > 0 && tableDataSet.every(item => {
             if (typeof item !== 'object' || item === null) return false;
@@ -139,7 +162,7 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
           if (isHeaderOnly) {
             columns = tableDataSet.map(item => Object.keys(item)[0]);
             const emptyRow = columns.reduce((acc, col) => ({ ...acc, [col]: '' }), {});
-            tableData = Array(3).fill(null).map(() => ({ ...emptyRow }));
+            tableData = Array(1).fill(null).map(() => ({ ...emptyRow }));
           } else {
             tableData = tableDataSet;
             if (tableData.length > 0 && typeof tableData[0] === 'object' && tableData[0] !== null) {
@@ -147,7 +170,12 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
             }
           }
           if (columns.length > 0 || tableData.length > 0) {
-            this.multipleTables.push({ columns, tableData });
+            const formattedFileName = this.formatFileName(fileNames[index] || null);
+            this.multipleTables.push({
+              columns,
+              tableData,
+              fileName: formattedFileName
+            });
           }
         });
         this.loading = false;

@@ -68,6 +68,12 @@
         *ngIf="isActionVisible(action)"
         mat-raised-button
         class="action-button"
+        [ngClass]="{
+          'btn-cancel': action.label === 'Cancel',
+          'btn-grey': action.label === 'Upload' || action.label === 'Add Record',
+          'btn-submit': action.label === 'Submit',
+          'action-button-black': !['Cancel', 'Upload', 'Add Record', 'Submit'].includes(action.label)
+        }"
         [disabled]="(action.label === 'Submit' && isSubmitDisabled) || (action.label === 'Upload' && isUploadDisabled)"
         (click)="handleAction(action)">
         {{ action.label }}
