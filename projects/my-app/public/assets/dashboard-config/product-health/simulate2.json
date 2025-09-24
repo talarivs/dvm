@@ -40,13 +40,14 @@
                   "widgetId": "widgetProductScore",
                   "apiUrl":"https://cphm.dev.simadvisory.com/api/v1/simulation",
                   "type": "product-score-config",
+                  "method":"get",
                   "currentScores": {
-                    "market": 6,
-                    "financial": 4.1
+                    "market": 0,
+                    "financial": 0
                   },
                   "initialValues": {
-                    "marketTarget": 1,
-                    "financialTarget": 1,
+                    "marketTarget": 0,
+                    "financialTarget": 0,
                     "tolerance": 0.1
                   },
                   "generationSettings": {
@@ -73,25 +74,7 @@
           "widgetId": "widgetRightColumn",
           "class": "col-12 col-md-7 col-sm-12 col-lg-9",
           "rows": [
-            {
-              "id": "rowScatter",
-              "columns": [
-                {
-                  "widgetId": "widget2",
-                  "type": "scatter-chart",
-                  "title": "Product Scores Simulation",
-                  "class": "col-12",
-                  "apiUrl": "https://cphm.dev.simadvisory.com/api/v1/simulation/bubbles",
-                  "series": "points",
-                  "highlightActual": true,
-                  "ignoreGlobalFilters":"true",
-                  "filterListner": [
-                    "rowTableBelowChart"
-                  ]
-                }
-              ]
-            },
-            {
+             {
               "id": "rowTableBelowChart",
               "columns": [
                 {
@@ -249,7 +232,26 @@
                   ]
                 }
               ]
+            },
+            {
+              "id": "rowScatter",
+              "columns": [
+                {
+                  "widgetId": "widget2",
+                  "type": "scatter-chart",
+                  "title": "Product Scores Simulation",
+                  "class": "col-12",
+                  "apiUrl": "https://cphm.dev.simadvisory.com/api/v1/simulation/bubbles",
+                  "series": "points",
+                  "highlightActual": true,
+                  "ignoreGlobalFilters":"true",
+                  "filterListner": [
+                    "rowTableBelowChart"
+                  ]
+                }
+              ]
             }
+           
           ]
         }
       ]

@@ -17,6 +17,7 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatIconModule } from '@angular/material/icon';
 import { MatExpansionModule } from '@angular/material/expansion';
 import { FormsModule } from '@angular/forms';
+import { Subject, Subscription } from 'rxjs';
 import {
   auditTime,
   debounceTime,
@@ -75,6 +76,14 @@ export class TreeDrillDownComponent {
   @Output() simulate = new EventEmitter<void>();
   private bubbleClickSub?: Subscription;
   showCard = true;
+  productPortfolio: string = '';
+  portfolioOptions: any=  ['GROWTH','CORE/NICHE','CAUTION ZONE','HARVEST','UNKNOWN'];
+
+
+  /** only true for the Set Future Expectations widget */
+  private get isSFE(): boolean {
+    return !!this.data?.SetFutureExpectations;
+  }
 
   ngAfterViewInit() {
     this.service.getScores().subscribe((scores) => {
@@ -92,35 +101,50 @@ export class TreeDrillDownComponent {
         }
       });
 
-      this.service.drilldownData$.subscribe((newData: any) => {
-        if (newData?.data) {
-          // Reapply expanded state
-          if (this.previousExpansionState.length) {
-            this.reapplyExpandedState(
-              newData.data,
-              this.previousExpansionState
-            );
-          }
-          this.scoreTree = [...newData.data];
-          this.previousExpansionState = JSON.parse(
-            JSON.stringify(newData.data)
-          ); // Save for future
-          this.cdr.detectChanges();
-        }
-      });
-    } else {
-      this.filterState.filters$
-        .pipe(
-          // short delay to collect rapid emissions
-          auditTime(1000),
-          filter((filters) => filters !== null && filters !== undefined),
-          takeUntil(this.destroy$)
-        )
-        .subscribe((filters) => {
-          this.filters = { ...filters.filter };
-          this.loadAndRenderChart(filters.filter);
-        });
-    }
+    this.service.drilldownData$.subscribe((newData: any) => {
+      if (!newData) return;
+
+      // SFE: API returns an object keyed by respKey (e.g., "productmetrics-drilldown-read")
+      if (this.isSFE) {
+         const respKey: string | undefined = this.data?.respKey;
+
+  // raw array or { [respKey]: array }
+  const rawArr = Array.isArray(newData)
+    ? newData
+    : (respKey && Array.isArray(newData?.[respKey])) ? newData[respKey] : [];
+
+  // NEW: if the API sends [{ product_portfolio, drillDownTree }], unwrap those
+  const first = rawArr?.[0] || {};
+  const tree = Array.isArray(first?.drillDownTree) ? first.drillDownTree : rawArr;
+
+  // NEW: set productPortfolio from API if present (handles snake/camel)
+// Pre-select portfolio from API only if it matches one of the allowed options
+const pf = first?.product_portfolio ?? first?.productPortfolio;
+if (pf != null && pf !== '') {
+  const opts = (this.data?.portfolioOptions || this.portfolioOptions) as string[];
+  const match = opts.find(o => o.toLowerCase() === String(pf).toLowerCase());
+  this.productPortfolio = match || '';
+}
+
+
+  if (this.previousExpansionState.length) {
+    this.reapplyExpandedState(tree, this.previousExpansionState);
+  }
+  this.scoreTree = [...tree];
+  this.previousExpansionState = JSON.parse(JSON.stringify(tree));
+  this.cdr.detectChanges();
+      }
+
+      // legacy/other dashboards
+      if (this.previousExpansionState.length) {
+        this.reapplyExpandedState(newData, this.previousExpansionState);
+      }
+      this.scoreTree = [...newData];
+      this.previousExpansionState = JSON.parse(JSON.stringify(newData));
+      this.cdr.detectChanges();
+    });
+
+
     if (this.data?.close) {
       this.bubbleClickSub = this.service.bubbleClick$.subscribe((widgetId) => {
         this.showCard = widgetId === this.data.showOnSelectionOf;
@@ -128,6 +152,7 @@ export class TreeDrillDownComponent {
       });
     }
   }
+
 
   private loadAndRenderChart(filters?: any): void {
     this.service.getApi(this.data.apiUrl,this.data.functionName, filters, this.data).subscribe({
@@ -159,7 +184,6 @@ export class TreeDrillDownComponent {
       },
     });
   }
-
   ngOnDestroy() {
     this.destroy$.next();
     this.destroy$.complete();
@@ -167,6 +191,14 @@ export class TreeDrillDownComponent {
       this.bubbleClickSub.unsubscribe();
     }
   }
+  /** SFE: which nodes are text (not numeric)? */
+isTextNode(node: any): boolean {
+  // Add any other string fields here if they appear later
+  return node?.name === 'Largest OEM'
+      || node?.name === 'Key Market'
+      || node?.name === 'Certification Config';
+}
+
 
   reapplyExpandedState(newNodes: any[], oldNodes: any[]) {
     for (let i = 0; i < newNodes.length; i++) {
@@ -183,42 +215,115 @@ export class TreeDrillDownComponent {
   }
 
   getToolTip(name: string): string {
-    return this.def[name] || 'No definition available';
+    return this.def?.[name] || 'No definition available';
   }
 
+ 
   validateScore(eventOrValue: Event | string | number, node: any): void {
-    let value: number;
-
+  // If this is a text field in SFE, just capture the string and return
+  if (this.isSFE && this.isTextNode(node)) {
+    let val: string;
     if (typeof eventOrValue === 'string' || typeof eventOrValue === 'number') {
-      value = Number(eventOrValue);
+      val = String(eventOrValue);
     } else {
-      const input = eventOrValue.target as HTMLInputElement;
-      value = parseFloat(input.value);
+      val = (eventOrValue.target as HTMLInputElement).value;
     }
+    node.simulatedScore = val;
 
-    const hasMax = this.scores?.includes(node.name);
-    const max = hasMax ? 10 : Infinity;
+    // Force change detection-friendly update
+    this.scoreTree = JSON.parse(JSON.stringify(this.scoreTree));
+    this.cdr.detectChanges();
+    this.service.setSimulatedData(this.scoreTree);
+    return;
+  }
 
-    // Clamp value between min and max
-    if (value < 0.1) value = 0.1;
-    else if (value > max) value = max;
+  // ---------- numeric path (original behavior) ----------
+  let value: number;
 
-    // Update the input if it came from an event
+  if (typeof eventOrValue === 'string' || typeof eventOrValue === 'number') {
+    value = Number(eventOrValue);
+  } else {
+    const input = eventOrValue.target as HTMLInputElement;
+    value = parseFloat(input.value);
+  }
+
+  // Guard NaN early (keep previous shown value)
+  if (Number.isNaN(value)) {
     if (eventOrValue instanceof Event) {
       const input = eventOrValue.target as HTMLInputElement;
-      input.value = value.toString(); // will keep decimal values
+      input.value = (node.simulatedScore ?? node.score ?? '').toString();
     }
-    // Assign to correct simulatedScore location
-    if (node.name === 'Actual Revenue ($M)') {
-      this.scoreTree[1].children[0].children[0].simulatedScore = value;
-      this.scoreTree[0].children[2].children[3].simulatedScore = value;
-    } else {
-      node.simulatedScore = value;
-    }
+    return;
+  }
 
-    // Deep copy to trigger change detection (if needed)
-    const updatedTree = JSON.parse(JSON.stringify(this.scoreTree));
-    this.service.setSimulatedData(updatedTree);
+  const hasMax = this.scores?.includes(node.name);
+  const max = hasMax ? 10 : Infinity;
+
+  // Clamp value between min and max
+  if (value < 0.1) value = 0.1;
+  else if (value > max) value = max;
+
+  // Update the input if it came from an event
+  if (eventOrValue instanceof Event) {
+    const input = eventOrValue.target as HTMLInputElement;
+    input.value = value.toString();
+  }
+
+  // Assign to correct simulatedScore location
+  if (node.name === 'Actual Revenue ($M)') {
+    this.scoreTree[1].children[0].children[0].simulatedScore = value;
+    this.scoreTree[0].children[2].children[3].simulatedScore = value;
+  } else {
+    node.simulatedScore = value;
+  }
+
+  // Force change detection-friendly update
+  this.scoreTree = JSON.parse(JSON.stringify(this.scoreTree));
+  this.cdr.detectChanges();
+
+  // Broadcast to any listeners that care
+  this.service.setSimulatedData(this.scoreTree);
+}
+
+
+  /** NEW (SFE): called from the Product Portfolio input in HTML */
+  onPortfolioChange(value: string) {
+    this.productPortfolio = value;
+    // push into SFE meta cache so saves and future calls can use it
+    // (final_em maps to productPortfolio inside the service)
+    if (value && value.trim().length) {
+      this.service.setSfeMetaFromSelections?.({ final_em: [value.trim()] });
+    }
+  }
+
+  onSave(): void {
+    // Only for Set Future Expectations
+    if (!this.isSFE) return;
+
+    // The edited tree (contains the latest values the user typed)
+    const edited = JSON.parse(JSON.stringify(this.scoreTree));
+
+    // Prefer parent-provided filters, then component input, then service cache
+    const cf = this.data?.currentFilters || {};
+    const cache = (this.service as any).sfeMetaCache || {};
+
+    const meta = {
+      quarter_year: cf.quarter_year || cache.quarter_year || '',
+      product_category: cf.product_category || cache.product_category || '',
+      product_platform: cf.product_platform || cache.product_platform || '',
+      productPortfolio:
+        cf.productPortfolio || this.productPortfolio || cache.productPortfolio || '',
+      product_id: cf.product_id || cache.product_id || undefined,
+    };
+
+    const saveUrl: string = this.data?.saveUrl || '/platform/api/v1/tml';
+
+    this.service
+      .saveFutureExpectations(meta, edited, saveUrl)
+      .subscribe({
+        next: (res) => console.log('[SFE] Saved!', res),
+        error: (err) => console.error('[SFE] Save failed', err),
+      });
   }
 
   getTooltipTableData(name: string) {
@@ -239,7 +344,7 @@ export class TreeDrillDownComponent {
             ['> 5%', 1],
           ],
         };
-      // case 'Revenue Score':
+  // case 'Revenue Score':
       // return {
       //   headers: [
       //     'Vertical',
