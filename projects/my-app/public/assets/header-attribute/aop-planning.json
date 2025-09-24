@@ -4,7 +4,7 @@
             {
                 "name": "Project Title",
                 "prop": "title",
-                "width": 800,
+                "width": 500,
                 "info": true,
                 "editable": true
             },

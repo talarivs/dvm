@@ -52,6 +52,12 @@ export const routes: Routes = [
     data: { configFile: 'product-health/simulate2.json' },
   },
   {
+    path: 'set-future-expectations',
+    component: DashboardComponent,
+    canActivate: [AuthGuard],
+    data: { configFile: 'product-health/set-future-expectations.json' },  
+  },
+  {
     path: 'project-list',
     component: DashboardComponent,
     canActivate: [AuthGuard],

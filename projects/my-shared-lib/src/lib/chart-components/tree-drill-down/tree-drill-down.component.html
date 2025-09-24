@@ -8,8 +8,23 @@
           <p style="margin: 0">10 - Highest | 1 - Lowest</p>
         </div>
 
+        <!-- NEW (SFE only): Product Portfolio input -->
+       
+
+        <!-- Save button only for Set Future Expectations and when editable -->
         <button
-          *ngIf="data.close"
+          *ngIf="data?.SetFutureExpectations && data?.editable"
+          type="button"
+          class="btn btn-primary"
+          (click)="onSave()
+          "
+          style="padding: 4px 10px"
+        >
+          Save
+        </button>
+
+        <button
+          *ngIf="data?.close"
           type="button"
           class="btn-close"
           aria-label="Close"
@@ -21,23 +36,36 @@
   </div>
 
   <div class="card-body">
-    <div class="custom-legend" *ngIf="data.editable">
-      <div class="legend-item">
-        <div class="color-circle" [style.background-color]="'#adacac90'"></div>
-        <span>Original values and cannot be edited</span>
-      </div>
-      <div class="legend-item">
-        <div class="color-circle" [style.background-color]="'#ffff'"></div>
-        <span>Values can be edited to see the position of the bubble</span>
-      </div>
-    </div>
 
-    <div style="overflow-y: auto;   height:70vh; margin: 4px">
+    <div style="overflow-y: auto; height:70vh; margin: 4px">
       <ng-container *ngFor="let node of scoreTree">
         <ng-container
           *ngTemplateOutlet="renderPanel; context: { $implicit: node, level: 1 }"
         ></ng-container>
+        
       </ng-container>
+     <div *ngIf="data?.SetFutureExpectations && data?.editable" class="d-flex align-items-center gap-2">
+  <label style="margin: 0; font-weight: 500; font-size:14px;">Product Portfolio:</label>
+
+  <select
+    class="form-select"
+    style="width: 180px; height: 28px; padding: 2px 6px;"
+    [(ngModel)]="productPortfolio"
+    (ngModelChange)="onPortfolioChange($event)"
+  >
+    <!-- placeholder -->
+    <option [ngValue]="''" disabled *ngIf="!productPortfolio">Select…</option>
+
+    <!-- options: from config if provided, else fallback -->
+    <option
+      *ngFor="let opt of (data?.portfolioOptions || ['GROWTH','CORE/NICHE','CAUTION ZONE','HARVEST','UNKNOWN'])"
+      [value]="opt"
+    >
+      {{ opt }}
+    </option>
+  </select>
+</div>
+
 
       <ng-template #renderPanel let-node let-level="level">
         <mat-expansion-panel
@@ -53,49 +81,70 @@
                 subdirectory_arrow_right
               </mat-icon>
               <span class="title">{{ node.name }}</span>
-              <input
-                type="text"
-                [class.score-box2]="
-                  node.name === 'Largest OEM' || node.name === 'Certification Config'
-                "
-                [class.score-box]="
-                  node.name !== 'Largest OEM' && node.name !== 'Certification Config'
-                "
-                disabled="true"
-                [value]="node.score"
-                [ngStyle]="
-                  !data.editable && scores?.includes(node.name)
-                    ? {
-                        'background-color':
-                          node.score >= 0 && node.score < 4
-                            ? '#c4312b'
-                            : node.score >= 4 && node.score < 8
-                            ? '#FFFF66'
-                            : node.score >= 8 && node.score <= 10
-                            ? '#4CAF50'
-                            : '#adacac90'
-                      }
-                    : { 'background-color': '#adacac90' }
-                "
-              />
 
-              <input
-                *ngIf="data.editable"
-                class="score-box"
-                type="number"
-                min="0.0"
-                step="any"
-                [attr.max]="scores?.includes(node.name) ? 100 : null"
-                (change)="validateScore($event, node)"
-                [value]="node.simulatedScore || node.score"
-                (click)="$event.stopPropagation()"
-                [disabled]="
-                  (level < 3 && node.name != 'Strategic Importance') ||
-                  node.name === 'Key Market' ||
-                  node.name === 'Largest OEM' ||
-                  node.name === 'Certification Config'
-                "
-              />
+              <!-- ===== SFE MODE: single (numeric) input only ===== -->
+           <!-- ===== SFE MODE: single input, text for string nodes, number for numeric ===== -->
+<ng-container *ngIf="data?.SetFutureExpectations; else legacyInputs">
+  <input
+    class="score-box"
+    [attr.type]="isTextNode(node) ? 'text' : 'number'"
+    [attr.min]="isTextNode(node) ? null : 0.0"
+    step="any"
+    [attr.max]="!isTextNode(node) && scores?.includes(node.name) ? 100 : null"
+    (change)="validateScore($event, node)"
+    [value]="node.simulatedScore ?? node.score"
+    (click)="$event.stopPropagation()"
+    [disabled]="!data?.editable"  
+  />
+</ng-container>
+
+
+              <!-- ===== LEGACY/NON-SFE: existing two inputs ===== -->
+              <ng-template #legacyInputs>
+                <input
+                  type="text"
+                  [class.score-box2]="
+                    node.name === 'Largest OEM' || node.name === 'Certification Config'
+                  "
+                  [class.score-box]="
+                    node.name !== 'Largest OEM' && node.name !== 'Certification Config'
+                  "
+                  disabled="true"
+                  [value]="node.score"
+                  [ngStyle]="
+                    !data.editable && scores?.includes(node.name)
+                      ? {
+                          'background-color':
+                            node.score >= 0 && node.score < 4
+                              ? '#c4312b'
+                              : node.score >= 4 && node.score < 8
+                              ? '#FFFF66'
+                              : node.score >= 8 && node.score <= 10
+                              ? '#4CAF50'
+                              : '#adacac90'
+                        }
+                      : { 'background-color': '#adacac90' }
+                  "
+                />
+
+                <input
+                  *ngIf="data.editable"
+                  class="score-box"
+                  type="number"
+                  min="0.0"
+                  step="any"
+                  [attr.max]="scores?.includes(node.name) ? 100 : null"
+                  (change)="validateScore($event, node)"
+                  [value]="node.simulatedScore || node.score"
+                  (click)="$event.stopPropagation()"
+                  [disabled]="
+                    (level < 3 && node.name != 'Strategic Importance') ||
+                    node.name === 'Key Market' ||
+                    node.name === 'Largest OEM' ||
+                    node.name === 'Certification Config'
+                  "
+                />
+              </ng-template>
 
               <ng-container
                 *ngIf="getTooltipTableData(node.name) as tooltipData; else defaultTooltip"

@@ -61,6 +61,11 @@ export const users: User[] = [
     "WWID": ""
   },
   {
+    "Role": "g_CPHM_phi_admin",
+    "Email": "raviraj.meena@simadvisorytech.com",
+    "WWID": ""
+  },
+  {
     "Role": "g_CPHM_phi_general_user",
     "Email": "harshwardhan.ratnaparkhi@cummins.com",
     "WWID": ""

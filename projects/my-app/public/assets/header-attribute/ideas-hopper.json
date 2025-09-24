@@ -4,7 +4,7 @@
             {
                 "name": "Project Title",
                 "prop": "title",
-                "width":800,
+                "width":500,
                 "editable": true
             },
             {
@@ -339,7 +339,7 @@
                 ]
             },
             {
-                "name": "NPV ($ M)",
+                "name": "NPV ($M)",
                 "prop": "calculated_npv_for_vpcr",
                 "editable": true,
                 "type": "number"
