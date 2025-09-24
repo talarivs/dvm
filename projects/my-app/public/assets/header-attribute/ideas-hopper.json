@@ -4,7 +4,7 @@
       {
         "name": "Project Title",
         "prop": "title",
-        "width": 500,
+        "width": 800,
         "editable": true
       },
       {
@@ -43,7 +43,8 @@
           "855 GAS",
           "QSK19",
           "QSK38",
-          "K19 GAS"        ]
+          "K19 GAS"
+        ]
       },
       {
         "name": "Zone",
