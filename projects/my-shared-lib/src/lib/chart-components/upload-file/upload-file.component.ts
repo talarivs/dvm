@@ -139,7 +139,12 @@ export class UploadFileComponent implements OnInit, OnDestroy {
 
       if (action.label === 'Upload') {
         if (this.files.length === 0) {
-          this.snackBar.open('Please select at least one file to upload.', 'Close', { duration: 3000 });
+          this.snackBar.open('Please select at least one file to upload.', 'Close', {
+            duration: 3000,
+            horizontalPosition: 'right',
+            verticalPosition: 'bottom',
+            panelClass: ['info-snackbar']
+          });
           return;
         }
         payload = new FormData();
@@ -158,7 +163,12 @@ export class UploadFileComponent implements OnInit, OnDestroy {
       }
 
       if (action.label === 'Submit') {
-        this.snackBar.open('workflow submitted', 'Close', { duration: 3000 });
+        this.snackBar.open('Workflow submitted.', 'Close', {
+          duration: 3000,
+          horizontalPosition: 'right',
+          verticalPosition: 'bottom',
+          panelClass: ['success-snackbar']
+        });
         this.isUploadSuccessful = false;
         this.isSubmitDisabled = true;
         this.uploadedFileNames = [];
@@ -180,7 +190,12 @@ export class UploadFileComponent implements OnInit, OnDestroy {
             this.isSubmitDisabled = false;
             this.uploadedFileNames = this.files.map(f => f.name);
             this.files = [];
-            this.snackBar.open('File uploaded successfully.', 'Close', { duration: 3000 });
+            this.snackBar.open('File uploaded successfully.', 'Close', {
+              duration: 3000,
+              horizontalPosition: 'right',
+              verticalPosition: 'bottom',
+              panelClass: ['success-snackbar']
+            });
             this.isUploadDisabled = true;
           } else if (action.label === 'Cancel') {
             this.files = [];
@@ -189,7 +204,12 @@ export class UploadFileComponent implements OnInit, OnDestroy {
             this.uploadedFileNames = [];
             this.isUploadDisabled = false;
             const successMessage = (res && typeof res === 'string') ? res : (res?.message || `Action successful!`);
-            this.snackBar.open(successMessage, 'Close', { duration: 3000 });
+            this.snackBar.open(successMessage, 'Close', {
+              duration: 3000,
+              horizontalPosition: 'right',
+              verticalPosition: 'bottom',
+              panelClass: ['success-snackbar']
+            });
           }
         },
         error: (err) => {
@@ -198,7 +218,10 @@ export class UploadFileComponent implements OnInit, OnDestroy {
             ? err.error
             : (err.error?.message || err.message || 'An unknown error occurred.');
           this.snackBar.open(errorMessage, 'Close', {
-            duration: 5000
+            duration: 5000,
+            horizontalPosition: 'right',
+            verticalPosition: 'bottom',
+            panelClass: ['error-snackbar']
           });
         }
       });

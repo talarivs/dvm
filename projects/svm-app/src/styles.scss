@@ -10,3 +10,33 @@
   ));
 
 @import "@ng-select/ng-select/themes/default.theme.css";
+
+.success-snackbar {
+  .mdc-snackbar__surface {
+    background-color: #66BB6A !important; // lighter green
+  }
+  .mdc-snackbar__label,
+  .mdc-button {
+    color: white !important;
+  }
+}
+
+.error-snackbar {
+  .mdc-snackbar__surface {
+    background-color: #EF5350 !important; // lighter red
+  }
+  .mdc-snackbar__label,
+  .mdc-button {
+    color: white !important;
+  }
+}
+
+.info-snackbar {
+  .mdc-snackbar__surface {
+    background-color: #9E9E9E !important; // softer grey
+  }
+  .mdc-snackbar__label,
+  .mdc-button {
+    color: white !important;
+  }
+}

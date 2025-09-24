@@ -190,7 +190,12 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
         );
 
         if (areTablesEmpty) {
-          this.snackBar.open('Please add records to add them', 'Close', { duration: 3000 });
+          this.snackBar.open('Please add records to add them', 'Close', {
+            duration: 3000,
+            horizontalPosition: 'right',
+            verticalPosition: 'bottom',
+            panelClass: ['info-snackbar']
+          });
           return;
         }
       }
@@ -221,7 +226,12 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
         options.responseType = 'text';
 
         if (action.label === 'Submit') {
-          this.snackBar.open('workflow submitted', 'Close', { duration: 3000 });
+          this.snackBar.open('workflow submitted', 'Close', {
+            duration: 3000,
+            horizontalPosition: 'right',
+            verticalPosition: 'bottom',
+            panelClass: ['success-snackbar']
+          });
           this.multipleTables = this.multipleTables.map(table => ({
             ...table,
             tableData: []
@@ -237,7 +247,12 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
             console.log('Action successful', res);
             if (action.label !== 'Submit') {
               const successMessage = (res && typeof res === 'string') ? res : (res?.message || 'Action successful!');
-              this.snackBar.open(successMessage, 'Close', { duration: 3000 });
+              this.snackBar.open(successMessage, 'Close', {
+                duration: 3000,
+                horizontalPosition: 'right',
+                verticalPosition: 'bottom',
+                panelClass: ['success-snackbar']
+              });
 
               if (action.label === 'Add Record') {
                 this.isSubmitDisabled = false;
@@ -257,7 +272,10 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
               ? err.error
               : (err.error?.message || err.message || 'An unknown error occurred.');
             this.snackBar.open(errorMessage, 'Close', {
-              duration: 5000
+              duration: 5000,
+              horizontalPosition: 'right',
+              verticalPosition: 'bottom',
+              panelClass: ['error-snackbar']
             });
           }
         });
