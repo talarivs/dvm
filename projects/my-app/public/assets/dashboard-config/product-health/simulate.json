@@ -1,5 +1,6 @@
 {
   "dashboard-name": "Simulate 1.0",
+  "clearGlobalFilters":true,
   "customFilters": {
     "content": [
       {
@@ -42,17 +43,20 @@
             "product_details"
           ],
           "status": false,
-          "setDrillDown": true
+          "setDrillDown": true,
+          "updateOnclick":true,
+          "showYear":true
+
         },
         {
           "widgetId": "widget12",
           "type": "tree-drill-down",
-          "title": "K3 Mining",
           "value": "responseData",
           "class": "col-12 col-md-6 col-sm-12 col-lg-4",
           "apiUrl": "assets/charts-config/tree.json",
           "definitionUrl": "assets/definitions.json",
-          "editable": true
+          "editable": true,
+          "updateOnclick":true
         }
       ]
     }

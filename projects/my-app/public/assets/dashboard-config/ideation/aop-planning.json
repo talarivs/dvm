@@ -14,7 +14,7 @@
         "data": [
              {
             "viewValue": "ALL",
-            "source": ["VPCR","VPI","PPS/Implementation","FAP"]
+            "source": ["VPCR","VPI","FAP"]
 
           }
           ,
@@ -25,10 +25,6 @@
           {
             "viewValue": "VPI",
             "source": ["VPI"]
-          },
-          {
-            "viewValue": "PPS/Implementation",
-            "source": ["PPS/Implementation"]
           },
           {
             "viewValue": "FAP",
@@ -57,9 +53,10 @@
           "uploadUrl" :"/phe/spriced/application/upload",
           "upload":true,
           "editMode": true,
+          "editRoles":["g_CPHM_phi_product_managers","g_CPHM_phi_admin"],
           "additionalFilters":[{"project_category":["AOP"]},{"is_deleted":[false]}],
-          "info":true
-        
+          "downloadDataUrl":"/phe/spriced/application/ideation-export",
+          "downloadFunctionName":"IdeationExportService"
         }
       ]
     }

@@ -15,7 +15,7 @@
           
           {
             "viewValue": "ALL",
-            "source": ["VPCR","VPI","PPS/Implementation","FAP"]
+            "source": ["VPCR","VPI","FAP"]
 
           }
           ,
@@ -26,10 +26,6 @@
           {
             "viewValue": "VPI",
             "source": ["VPI"]
-          },
-          {
-            "viewValue": "PPS/Implementation",
-            "source": ["PPS/Implementation"]
           },
           {
             "viewValue": "FAP",
@@ -57,8 +53,11 @@
           "headerUrl": "assets/header-attribute/ideas-hopper.json",
           "uploadUrl" :"/phe/spriced/application/upload",
           "editMode": true,
+          "editRoles":["g_CPHM_phi_product_managers","g_CPHM_phi_admin"],
           "upload":true,
-          "additionalFilters":[{"project_category":["Ideation"]},{"is_deleted":[false]}]
+          "additionalFilters":[{"project_category":["Ideation"]},{"is_deleted":[false]}],
+          "downloadDataUrl":"/phe/spriced/application/ideation-export",
+          "downloadFunctionName":"IdeationExportService"
         }
       ]
     }

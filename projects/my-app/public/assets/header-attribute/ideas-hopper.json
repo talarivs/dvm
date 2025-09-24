@@ -1,673 +1,619 @@
 {
-    "vpcr": {
-        "headres": [
-            {
-                "name": "Project Title",
-                "prop": "title",
-                "width":500,
-                "editable": true
-            },
-            {
-                "name": "Segment",
-                "prop": "cleaned_vertical",
-                "width":120,
-                "editable": true,
-                "type": "dropdown",
-                "list": [
-                    "DEFENSE",
-                    "OIL & GAS",
-                    "MINING",
-                    "RAIL",
-                    "G Drive",
-                    "MARINE",
-                    "Others"
-                ]
-            },
-            {
-                "name": "Platform",
-                "prop": "final_em",
-                "editable": true,
-                "width":120,
-                "type": "dropdown",
-                "list": [
-                    "QST30",
-                    "K50",
-                    "K19",
-                    "QSK95",
-                    "QSK23",
-                    "K38",
-                    "QSK60",
-                    "QSK78",
-                    "V903",
-                    "QSK50",
-                    "855 GAS",
-                    "QSK19",
-                    "QSK38",
-                    "K19 GAS"
-                ]
-            },
-            {
-                "name": "Zone",
-                "prop": "zone",
-                "editable": true,
-                "width":120,
-                "type": "dropdown",
-                "list": [
-                    "Zone 1",
-                    "Zone 2",
-                    "Zone 3",
-                    "Zone 4"
-                ]
-            },
-            {
-                "name": "Project Type",
-                "prop": "vpcr_type",
-                "editable": true,
-                "type": "dropdown",
-                "list": [
-                    "Quality",
-                    "Sourcing",
-                    "Manufacturing",
-                    "Customer Tailoring",
-                    "Policy",
-                    "FAP",
-                    "VPI",
-                    "PPS/Quality"
-                ]
-            },
-            {
-                "name": "VPCR Number",
-                "prop": "vpcr_number",
-                "editable": true,
-                "type": "text"
-            },
-            {
-                "name": "New/Carry Over",
-                "prop": "new_carryover",
-                "editable": true,
-                "type": "dropdown",
-                "list": [
-                    "New",
-                    "Carryover"
-                ]
-            },
-            {
-                "name": "Project Need",
-                "prop": "project_need",
-                "editable": true
-            },
-            {
-                "name": "Investment Split - Parts ($M)",
-                "width":200,
-                "prop": "investment_parts",
-                "editable": true,
-                "type": "number"
-            },
-            {
-                "name": "Investment Split - People ($M)",
-                "prop": "investment_people",
-                "width":200,
-                "editable": true,
-                "type": "number"
-            },
-            {
-                "name": "Investment Split - Testing ($M)",
-                "prop": "investment_testing",
-                "width":200,
-                "editable": true,
-                "type": "number"
-            },
-            {
-                "name": "Total ($M)",
-                "prop": "investment_estimate",
-                "editable": true,
-                "type": "number"
-            },
-            {
-                "name": "PHI parameter impacted",
-                "prop": "final_phi_parameter",
-                "editable": true,
-                "type": "dropdown",
-                 "list": [
-                    "TCO",
-                    "Affordability",
-                    "Availability",
-                    "Sustainability",
-                    "Productivity",
-                    "Lead Time",
-                    "Quality Cost",
-                    "Revenue",
-                    "Profitability",
-                    "Aftermarket",
-                    "Production Cost",
-                    "Strategic Significance",
-                    "Business Continuity",
-                    "N/A"
-                ]
-            },
-            {
-                "name": "Payback Period (Years)",
-                "prop": "payback_period",
-                "width":200,
-                "editable": true,
-                 "type": "dropdown",
-                "list": [
-                    "Payback =< 1 year",
-                    "1 year < Payback =< 2 years",
-                    "2 year < Payback =< 3 years",
-                    "Payback > 3 years",
-                    "N/A"
-                ]
-            },
-            {
-                "name": "No.of Hurdle Rates Passed",
-                "prop": "no_of_hurdle_rates_passed",
-                "width":200,
-                "editable": true,
-                "type": "dropdown",
-                "list": [
-                    0,
-                    1,
-                    2,
-                    3,
-                    "NA"
-                ]
-            },
-            {
-                "name": "Project Score",
-                "prop": "final_score",
-                "editable": false,
-                "type": "number",
-                "auto": true
-            },
-            {
-                "name": "Remarks",
-                "prop": "comment",
-                "editable": true
-            },
-            {
-                "name": "Move To",
-                "prop": "project_category",
-                "editable": true,
-                "type": "dropdown",
-                "list": [
-                    "AOP",
-                    "Simulation",
-                    "Ideation"
-                ],
-                "selected": "Ideation",
-                "width": "100px",
-                "showOnEdit": true
-            }
-        ],
-        "attributes": [
-            "uuid",
-            "vpcr_number",
-            "title",
-            "cleaned_vertical",
-            "final_em",
-            "zone",
-            "vpcr_type",
-            "new_carryover",
-            "investment_estimate",
-            "final_phi_parameter",
-            "project_need",
-            "final_score",
-            "project_category",
-            "comment",
-            "pm_approval",
-            "investment_parts",
-            "investment_testing",
-            "investment_people",
-            "no_of_hurdle_rates_passed",
-            "is_deleted",
-            "payback_period"
+  "vpcr": {
+    "headers": [
+      {
+        "name": "Project Title",
+        "prop": "title",
+        "width": 500,
+        "editable": true
+      },
+      {
+        "name": "Segment",
+        "prop": "cleaned_vertical",
+        "width": 120,
+        "editable": true,
+        "type": "dropdown",
+        "list": [
+          "DEFENSE",
+          "OIL & GAS",
+          "MINING",
+          "RAIL",
+          "G Drive",
+          "MARINE",
+          "Others"
         ]
-    },
-    "vpi": {
-        "headres": [
-            {
-                "name": "Program Name",
-                "prop": "title",
-                "width":350,
-                "editable": true
-            },
-            {
-                "name": "Segment",
-                "width":120,
-                "prop": "cleaned_vertical",
-                "editable": true,
-                "type": "dropdown",
-                "list": [
-                    "DEFENSE",
-                    "OIL & GAS",
-                    "MINING",
-                    "RAIL",
-                    "G Drive",
-                    "MARINE",
-                    "Others"
-                ]
-            },
-            {
-                "name": "Platform",
-                "prop": "final_em",
-                "editable": true,
-                "type": "dropdown",
-                "list": [
-                    "QST30",
-                    "K50",
-                    "K19",
-                    "QSK95",
-                    "QSK23",
-                    "K38",
-                    "QSK60",
-                    "QSK78",
-                    "V903",
-                    "QSK50",
-                    "855 GAS",
-                    "QSK19",
-                    "QSK38",
-                    "K19 GAS"
-                ]
-            },
-            {
-                "name": "Zone",
-                "prop": "zone",
-                "width":120,
-                "editable": true,
-                "type": "dropdown",
-                "list": [
-                    "Zone2",
-                    "Zone3",
-                    "Zone1",
-                    "Zone4"
-                ]
-            },
-            {
-                "name": "VPI Type",
-                "prop": "type_vpc_lpr_vpi_myc",
-                "editable": true,
-                "type": "dropdown",
-                "list": [
-                    "Profitability improvement",
-                    "Market Share improvement",
-                    "Localization",
-                    "Defend market"
-                ]
-            },
-            {
-                "name": "Status(M-gate)",
-                "prop": "next_m_gate_v_gate",
-                "editable": true,
-                "type": "dropdown",
-                "list": [
-                    "M0",
-                    "M1",
-                    "M2",
-                    "M3",
-                    "M4",
-                    "M5",
-                    "M6"
-                ]
-            },
-            {
-                "name": "Investment Estimate ($M)",
-                "prop": "investment_estimate",
-                "editable": true,
-                "type": "number"
-            },
-            {
-                "name": "PHI parameter impacted",
-                "prop": "final_phi_parameter",
-                "editable": true,
-                "type": "dropdown",
-               "list": [
-                    "TCO",
-                    "Affordability",
-                    "Availability",
-                    "Sustainability",
-                    "Productivity",
-                    "Lead Time",
-                    "Quality Cost",
-                    "Revenue",
-                    "Profitability",
-                    "Aftermarket",
-                    "Production Cost",
-                    "Strategic Significance",
-                    "Business Continuity",
-                    "N/A"
-                ]
-            },
-            {
-                "name": "NPV ($M)",
-                "prop": "calculated_npv_for_vpcr",
-                "editable": true,
-                "type": "number"
-            },
-            {
-                "name": "Payback Period (Years)",
-                "prop": "payback_period",
-                "width":200,
-                "editable": true,
-                 "type": "dropdown",
-                "list": [
-                    "Payback =< 1 year",
-                    "1 year < Payback =< 2 years",
-                    "2 year < Payback =< 3 years",
-                    "Payback > 3 years",
-                    "N/A"
-                ]
-            },
-            {
-                "name": "Remarks",
-                "prop": "comment",
-                "editable": true
-            },
-            {
-                "name": "Move To",
-                "prop": "project_category",
-                "editable": true,
-                "type": "dropdown",
-                "list": [
-                    "AOP",
-                    "Simulation",
-                    "Ideation"
-                ],
-                "selected": "Ideation",
-                "width": "100px",
-                "showOnEdit": true
-            }
-        ],
-        "attributes": [
-            "uuid",
-            "vpcr_number",
-            "title",
-            "cleaned_vertical",
-            "final_em",
-            "zone",
-            "type_vpc_lpr_vpi_myc",
-            "next_m_gate_v_gate",
-            "investment_estimate",
-            "final_phi_parameter",
-            "project_need",
-            "calculated_npv_for_vpcr",
-            "payback_period",
-            "project_category",
-            "pm_approval",
-            "comment",
-            "is_deleted"
+      },
+      {
+        "name": "Platform",
+        "prop": "final_em",
+        "editable": true,
+        "width": 120,
+        "type": "dropdown",
+        "list": [
+          "QST30",
+          "K50",
+          "K19",
+          "QSK95",
+          "QSK23",
+          "K38",
+          "QSK60",
+          "QSK78",
+          "V903",
+          "QSK50",
+          "855 GAS",
+          "QSK19",
+          "QSK38",
+          "K19 GAS"        ]
+      },
+      {
+        "name": "Zone",
+        "prop": "zone",
+        "editable": true,
+        "width": 120,
+        "type": "dropdown",
+        "list": ["Zone 1", "Zone 2", "Zone 3", "Zone 4"]
+      },
+      {
+        "name": "Project Type",
+        "prop": "vpcr_type",
+        "editable": true,
+        "type": "dropdown",
+        "list": [
+          "Quality",
+          "Sourcing",
+          "Manufacturing",
+          "Customer Tailoring",
+          "Policy",
+          "FAP",
+          "VPI",
+          "PPS/Quality"
         ]
-    },
-    "pps/implementation": {
-        "headres": [
-            {
-                "name": "Project Title",
-                "prop": "title",
-                "width":800,
-                "editable": true
-            },
-            {
-                "name": "Segment",
-                "prop": "cleaned_vertical",
-                "width":120,
-                "editable": true,
-                "type": "dropdown",
-                "list": [
-                    "DEFENSE",
-                    "OIL & GAS",
-                    "MINING",
-                    "RAIL",
-                    "G Drive",
-                    "MARINE",
-                    "Others"
-                ]
-            },
-            {
-                "name": "Platform",
-                "width":120,
-                "prop": "final_em",
-                "editable": true,
-                "type": "dropdown",
-                "list": [
-                    "QST30",
-                    "K50",
-                    "K19",
-                    "QSK95",
-                    "QSK23",
-                    "K38",
-                    "QSK60",
-                    "QSK78",
-                    "V903",
-                    "QSK50",
-                    "855 GAS",
-                    "QSK19",
-                    "QSK38",
-                    "K19 GAS"
-                ]
-            },
-            {
-                "name": "Affected Part(5C?)",
-                "prop": "affected_items",
-                "editable": true
-            },
-            {
-                "name": "Days Open",
-                "prop": "days_open",
-                "editable": true,
-                "type": "number"
-            },
-            {
-                "name": "Current Step(0-7)",
-                "prop": "current_step_0_7",
-                "editable": true
-            },
-            {
-                "name": "Investment Estimate ($M)",
-                "prop": "investment_estimate",
-                "editable": true,
-                "type": "number"
-            },
-            {
-                "name": "IPS",
-                "prop": "pps_issue_priority_score",
-                "editable": true,
-                "type": "number"
-            },
-            {
-                "name": "Project Score",
-                "prop": "final_score",
-                "editable": false,
-                "type": "number",
-                "auto": true
-            },
-            {
-                "name": "PM Approval",
-                "prop": "pm_approval",
-                "editable": true,
-                "type": "dropdown",
-                "list": [
-                    "Yes",
-                    "No"
-                ],
-                "width": "100px"
-            },
-            {
-                "name": "Remarks",
-                "prop": "comment",
-                "editable": true
-            },
-            {
-                "name": "Move To",
-                "prop": "project_category",
-                "editable": true,
-                "type": "dropdown",
-                "list": [
-                    "AOP",
-                    "Simulation",
-                    "Ideation"
-                ],
-                "selected": "Ideation",
-                "width": "100px",
-                "showOnEdit": true
-            }
-        ],
-        "attributes": [
-            "uuid",
-            "vpcr_number",
-            "pps_issue_priority_score",
-            "title",
-            "cleaned_vertical",
-            "final_em",
-            "affected_items",
-            "days_open",
-            "current_step_0_7",
-            "investment_estimate",
-            "final_score",
-            "project_category",
-            "comment",
-            "pm_approval",
-            "is_deleted"
+      },
+      {
+        "name": "VPCR Number",
+        "prop": "vpcr_number",
+        "editable": true,
+        "type": "text"
+      },
+      {
+        "name": "New/Carry Over",
+        "prop": "new_carryover",
+        "editable": true,
+        "type": "dropdown",
+        "list": ["New", "Carryover"]
+      },
+      {
+        "name": "Project Need",
+        "prop": "project_need",
+        "editable": true
+      },
+      {
+        "name": "Investment Split - Parts ($M)",
+        "width": 200,
+        "prop": "investment_parts",
+        "editable": true,
+        "type": "number"
+      },
+      {
+        "name": "Investment Split - People ($M)",
+        "prop": "investment_people",
+        "width": 200,
+        "editable": true,
+        "type": "number"
+      },
+      {
+        "name": "Investment Split - Testing ($M)",
+        "prop": "investment_testing",
+        "width": 200,
+        "editable": true,
+        "type": "number"
+      },
+      {
+        "name": "Total ($M)",
+        "prop": "investment_estimate",
+        "editable": true,
+        "type": "number"
+      },
+      {
+        "name": "PHI parameter impacted",
+        "prop": "final_phi_parameter",
+        "editable": true,
+        "type": "dropdown",
+        "list": [
+          "TCO",
+          "Affordability",
+          "Availability",
+          "Sustainability",
+          "Productivity",
+          "Lead Time",
+          "Quality Cost",
+          "Revenue",
+          "Profitability",
+          "Aftermarket",
+          "Production Cost",
+          "Strategic Significance",
+          "Business Continuity",
+          "N/A"
         ]
-    },
-    "fap": {
-        "headres": [
-            {
-                "name": "Project/Issue Name",
-                "prop": "title",
-                "width":350,
-                "editable": true
-            },
-            {
-                "name": "Segment",
-                "width":120,
-                "prop": "cleaned_vertical",
-                "editable": true,
-                "type": "dropdown",
-                "list": [
-                    "DEFENSE",
-                    "OIL & GAS",
-                    "MINING",
-                    "RAIL",
-                    "G Drive",
-                    "MARINE",
-                    "Others"
-                ]
-            },
-            {
-                "name": "Platform",
-                "prop": "final_em",
-                "editable": true,
-                "type": "dropdown",
-                "list": [
-                    "QST30",
-                    "K50",
-                    "K19",
-                    "QSK95",
-                    "QSK23",
-                    "K38",
-                    "QSK60",
-                    "QSK78",
-                    "V903",
-                    "QSK50",
-                    "855 GAS",
-                    "QSK19",
-                    "QSK38",
-                    "K19 GAS"
-                ]
-            },
-            {
-                "name": "Global/Region Deployed/Affected OEM",
-                "prop": "region",
-                "editable": true
-            },
-            {
-                "name": "Covered Volumes",
-                "prop": "number_of_failures",
-                "editable": true,
-                "type": "number"
-            },
-            {
-                "name": "Status",
-                "prop": "status_cleaned",
-                "editable": true,
-                "type": "dropdown",
-                "list": [
-                    "Accrued",
-                    "Approved",
-                    "Paid",
-                    "Processed"
-                ]
-            },
-            {
-                "name": "Investment Estimate ($M)",
-                "prop": "investment_estimate",
-                "editable": true,
-                "type": "number"
-            },
-            {
-                "name": "Estimated Completion Date",
-                "prop": "revised_implementation_date",
-                "editable": true,
-                "type": "date"
-            },
-            {
-                "name": "Criticality",
-                "prop": "criticality",
-                "editable": true,
-                "type": "dropdown",
-                "list": [
-                    "Low",
-                    "Medium",
-                    "High"
-                ]
-            },
-            {
-                "name": "PM Approval",
-                "prop": "pm_approval",
-                "editable": true,
-                "type": "dropdown",
-                "list": [
-                    "Yes",
-                    "No"
-                ],
-                "width": "100px"
-            },
-            {
-                "name": "Remarks",
-                "prop": "comment",
-                "editable": true
-            },
-            {
-                "name": "Move To",
-                "prop": "project_category",
-                "editable": true,
-                "type": "dropdown",
-                "list": [
-                    "AOP",
-                    "Simulation",
-                    "Ideation"
-                ],
-                "selected": "Ideation",
-                "width": "100px",
-                "showOnEdit": true
-            }
-        ],
-        "attributes": [
-            "uuid",
-            "vpcr_number",
-            "title",
-            "cleaned_vertical",
-            "final_em",
-            "region",
-            "status_cleaned",
-            "investment_estimate",
-            "revised_implementation_date",
-            "criticality",
-            "project_category",
-            "comment",
-            "pm_approval",
-            "number_of_failures",
-            "is_deleted"
+      },
+      {
+        "name": "Payback Period (Years)",
+        "prop": "payback_period",
+        "width": 200,
+        "editable": true,
+        "type": "dropdown",
+        "list": [
+          "Payback =< 1 year",
+          "1 year < Payback =< 2 years",
+          "2 year < Payback =< 3 years",
+          "Payback > 3 years",
+          "N/A"
         ]
-    }
+      },
+      {
+        "name": "No.of Hurdle Rates Passed",
+        "prop": "no_of_hurdle_rates_passed",
+        "width": 200,
+        "editable": true,
+        "type": "dropdown",
+        "list": [0, 1, 2, 3, "NA"]
+      },
+      {
+        "name": "Project Score",
+        "prop": "final_score",
+        "editable": false,
+        "type": "number",
+        "auto": true,
+        "info": true
+      },
+      {
+        "name": "Remarks",
+        "prop": "comment",
+        "editable": true
+      },
+      {
+        "name": "Move To",
+        "prop": "project_category",
+        "editable": true,
+        "type": "dropdown",
+        "list": ["AOP", "Simulation", "Ideation"],
+        "selected": "Ideation",
+        "width": "100px",
+        "showOnEdit": true
+      }
+    ],
+    "attributes": [
+      "revised_implementation_date",
+      "uuid",
+      "vpcr_number",
+      "title",
+      "cleaned_vertical",
+      "final_em",
+      "zone",
+      "vpcr_type",
+      "new_carryover",
+      "investment_estimate",
+      "final_phi_parameter",
+      "project_need",
+      "final_score",
+      "project_category",
+      "comment",
+      "pm_approval",
+      "investment_parts",
+      "investment_testing",
+      "investment_people",
+      "no_of_hurdle_rates_passed",
+      "is_deleted",
+      "payback_period"
+    ]
+  },
+  "vpi": {
+    "headers": [
+      {
+        "name": "Program Name",
+        "prop": "title",
+        "width": 350,
+        "editable": true
+      },
+      {
+        "name": "Segment",
+        "width": 120,
+        "prop": "cleaned_vertical",
+        "editable": true,
+        "type": "dropdown",
+        "list": [
+          "DEFENSE",
+          "OIL & GAS",
+          "MINING",
+          "RAIL",
+          "G Drive",
+          "MARINE",
+          "Others"
+        ]
+      },
+      {
+        "name": "Platform",
+        "prop": "final_em",
+        "editable": true,
+        "type": "dropdown",
+        "list": [
+          "QST30",
+          "K50",
+          "K19",
+          "QSK95",
+          "QSK23",
+          "K38",
+          "QSK60",
+          "QSK78",
+          "V903",
+          "QSK50",
+          "855 GAS",
+          "QSK19",
+          "QSK38",
+          "K19 GAS"
+        ]
+      },
+      {
+        "name": "Zone",
+        "prop": "zone",
+        "width": 120,
+        "editable": true,
+        "type": "dropdown",
+        "list": ["Zone2", "Zone3", "Zone1", "Zone4"]
+      },
+      {
+        "name": "VPI Type",
+        "prop": "type_vpc_lpr_vpi_myc",
+        "editable": true,
+        "type": "dropdown",
+        "list": [
+          "Profitability improvement",
+          "Market Share improvement",
+          "Localization",
+          "Defend market"
+        ]
+      },
+      {
+        "name": "Status(M-gate)",
+        "prop": "next_m_gate_v_gate",
+        "editable": true,
+        "type": "dropdown",
+        "list": ["M0", "M1", "M2", "M3", "M4", "M5", "M6"]
+      },
+      {
+        "name": "Investment Estimate ($M)",
+        "prop": "investment_estimate",
+        "editable": true,
+        "type": "number"
+      },
+      {
+        "name": "PHI parameter impacted",
+        "prop": "final_phi_parameter",
+        "editable": true,
+        "type": "dropdown",
+        "list": [
+          "TCO",
+          "Affordability",
+          "Availability",
+          "Sustainability",
+          "Productivity",
+          "Lead Time",
+          "Quality Cost",
+          "Revenue",
+          "Profitability",
+          "Aftermarket",
+          "Production Cost",
+          "Strategic Significance",
+          "Business Continuity",
+          "N/A"
+        ]
+      },
+      {
+        "name": "NPV ($ M)",
+        "prop": "calculated_npv_for_vpcr",
+        "editable": true,
+        "type": "number"
+      },
+      {
+        "name": "Payback Period (Years)",
+        "prop": "payback_period",
+        "width": 200,
+        "editable": true,
+        "type": "dropdown",
+        "list": [
+          "Payback =< 1 year",
+          "1 year < Payback =< 2 years",
+          "2 year < Payback =< 3 years",
+          "Payback > 3 years",
+          "N/A"
+        ]
+      },
+      {
+        "name": "Remarks",
+        "prop": "comment",
+        "editable": true
+      },
+      {
+        "name": "Move To",
+        "prop": "project_category",
+        "editable": true,
+        "type": "dropdown",
+        "list": ["AOP", "Simulation", "Ideation"],
+        "selected": "Ideation",
+        "width": "100px",
+        "showOnEdit": true
+      }
+    ],
+    "attributes": [
+      "revised_implementation_date",
+      "uuid",
+      "vpcr_number",
+      "title",
+      "cleaned_vertical",
+      "final_em",
+      "zone",
+      "type_vpc_lpr_vpi_myc",
+      "next_m_gate_v_gate",
+      "investment_estimate",
+      "final_phi_parameter",
+      "project_need",
+      "calculated_npv_for_vpcr",
+      "payback_period",
+      "project_category",
+      "pm_approval",
+      "comment",
+      "is_deleted"
+    ]
+  },
+  "pps/implementation": {
+    "headers": [
+      {
+        "name": "Project Title",
+        "prop": "title",
+        "width": 800,
+        "editable": true
+      },
+      {
+        "name": "Segment",
+        "prop": "cleaned_vertical",
+        "width": 120,
+        "editable": true,
+        "type": "dropdown",
+        "list": [
+          "DEFENSE",
+          "OIL & GAS",
+          "MINING",
+          "RAIL",
+          "G Drive",
+          "MARINE",
+          "Others"
+        ]
+      },
+      {
+        "name": "Platform",
+        "width": 120,
+        "prop": "final_em",
+        "editable": true,
+        "type": "dropdown",
+        "list": [
+          "QST30",
+          "K50",
+          "K19",
+          "QSK95",
+          "QSK23",
+          "K38",
+          "QSK60",
+          "QSK78",
+          "V903",
+          "QSK50",
+          "855 GAS",
+          "QSK19",
+          "QSK38",
+          "K19 GAS"
+        ]
+      },
+      {
+        "name": "Affected Part(5C?)",
+        "prop": "affected_items",
+        "editable": true
+      },
+      {
+        "name": "Days Open",
+        "prop": "days_open",
+        "editable": true,
+        "type": "number"
+      },
+      {
+        "name": "Current Step(0-7)",
+        "prop": "current_step_0_7",
+        "editable": true
+      },
+      {
+        "name": "Investment Estimate ($M)",
+        "prop": "investment_estimate",
+        "editable": true,
+        "type": "number"
+      },
+      {
+        "name": "IPS",
+        "prop": "pps_issue_priority_score",
+        "editable": true,
+        "type": "number"
+      },
+      {
+        "name": "Project Score",
+        "prop": "final_score",
+        "editable": false,
+        "type": "number",
+        "auto": true,
+        "info": true
+      },
+      {
+        "name": "PM Approval",
+        "prop": "pm_approval",
+        "editable": true,
+        "type": "dropdown",
+        "list": ["Yes", "No"],
+        "width": "100px"
+      },
+      {
+        "name": "Remarks",
+        "prop": "comment",
+        "editable": true
+      },
+      {
+        "name": "Move To",
+        "prop": "project_category",
+        "editable": true,
+        "type": "dropdown",
+        "list": ["AOP", "Simulation", "Ideation"],
+        "selected": "Ideation",
+        "width": "100px",
+        "showOnEdit": true
+      }
+    ],
+    "attributes": [
+      "revised_implementation_date",
+      "uuid",
+      "vpcr_number",
+      "pps_issue_priority_score",
+      "title",
+      "cleaned_vertical",
+      "final_em",
+      "affected_items",
+      "days_open",
+      "current_step_0_7",
+      "investment_estimate",
+      "final_score",
+      "project_category",
+      "comment",
+      "pm_approval",
+      "is_deleted"
+    ]
+  },
+  "fap": {
+    "headers": [
+      {
+        "name": "Project/Issue Name",
+        "prop": "title",
+        "width": 350,
+        "editable": true
+      },
+      {
+        "name": "Segment",
+        "width": 120,
+        "prop": "cleaned_vertical",
+        "editable": true,
+        "type": "dropdown",
+        "list": [
+          "DEFENSE",
+          "OIL & GAS",
+          "MINING",
+          "RAIL",
+          "G Drive",
+          "MARINE",
+          "Others"
+        ]
+      },
+      {
+        "name": "Platform",
+        "prop": "final_em",
+        "editable": true,
+        "type": "dropdown",
+        "list": [
+          "QST30",
+          "K50",
+          "K19",
+          "QSK95",
+          "QSK23",
+          "K38",
+          "QSK60",
+          "QSK78",
+          "V903",
+          "QSK50",
+          "855 GAS",
+          "QSK19",
+          "QSK38",
+          "K19 GAS"
+        ]
+      },
+      {
+        "name": "Global/Region Deployed/Affected OEM",
+        "prop": "region",
+        "editable": true
+      },
+      {
+        "name": "Covered Volumes",
+        "prop": "number_of_failures",
+        "editable": true,
+        "type": "number"
+      },
+      {
+        "name": "Status",
+        "prop": "status_cleaned",
+        "editable": true,
+        "type": "dropdown",
+        "list": ["Accrued", "Approved", "Paid", "Processed"]
+      },
+      {
+        "name": "Investment Estimate ($M)",
+        "prop": "investment_estimate",
+        "editable": true,
+        "type": "number"
+      },
+      {
+        "name": "Estimated Completion Date",
+        "prop": "revised_implementation_date",
+        "editable": true,
+        "type": "date"
+      },
+      {
+        "name": "Criticality",
+        "prop": "criticality",
+        "editable": true,
+        "type": "dropdown",
+        "list": ["Low", "Medium", "High"]
+      },
+      {
+        "name": "PM Approval",
+        "prop": "pm_approval",
+        "editable": true,
+        "type": "dropdown",
+        "list": ["Yes", "No"],
+        "width": "100px"
+      },
+      {
+        "name": "Remarks",
+        "prop": "comment",
+        "editable": true
+      },
+      {
+        "name": "Move To",
+        "prop": "project_category",
+        "editable": true,
+        "type": "dropdown",
+        "list": ["AOP", "Simulation", "Ideation"],
+        "selected": "Ideation",
+        "width": "100px",
+        "showOnEdit": true
+      }
+    ],
+    "attributes": [
+      "uuid",
+      "vpcr_number",
+      "title",
+      "cleaned_vertical",
+      "final_em",
+      "region",
+      "status_cleaned",
+      "investment_estimate",
+      "revised_implementation_date",
+      "criticality",
+      "project_category",
+      "comment",
+      "pm_approval",
+      "number_of_failures",
+      "is_deleted"
+    ]
+  }
 }

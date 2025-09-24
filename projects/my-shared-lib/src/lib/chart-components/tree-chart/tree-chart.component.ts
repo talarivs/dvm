@@ -6,6 +6,8 @@ import { DataErrorComponent } from "../../global-components/data-error/data-erro
 import { CommonModule } from '@angular/common';
 import { PopupTableComponent } from '../../global-components/popup-table/popup-table.component';
 import { MatDialog } from '@angular/material/dialog';
+import { GlobalService } from '../../shared-services/global.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'lib-tree-chart',
@@ -22,12 +24,17 @@ export class TreeChartComponent {
   public hasError = false;
   public errorMessage = '';
   private chartData: any = null;
+  filters: any;
 
   ngAfterViewInit() {
-    this.loadAndRenderChart()
+    const filters = this.service.getAllFilters()
+    this.filters = filters.filter
+    this.loadAndRenderChart(filters.filter)
   }
   constructor(private configService: ConfigService,
-        private dialog: MatDialog
+    private service: GlobalService,
+    private dialog: MatDialog,
+    private router: Router
 
   ) { }
   private loadAndRenderChart(filters?: any): void {
@@ -38,13 +45,11 @@ export class TreeChartComponent {
       this.myChart = echarts.init(chartDom);
     }
     this.myChart.showLoading();
-    // this.configService.getApi(this.data.apiUrl, filters, this.data)
-    this.configService.getData(this.data.apiUrl)
+    this.configService.getApi(this.data.apiUrl,this.data.functionName, filters, this.data)
       .pipe(takeUntil(this.unSubscribe$))
       .subscribe({
-        next: (res:any) => {
-          this.chartData = this.data?.responseKey ? res[0][this.data.responseKey] : res;
-          console.log(this.chartData)
+        next: (res: any) => {
+          this.chartData = this.data?.responseKey ? res[0][this.data.responseKey] : res.responseData[0] ? res.responseData[0] : res;
           const isEmpty =
             !this.chartData
 
@@ -69,88 +74,113 @@ export class TreeChartComponent {
       });
   }
 
-private mapToEcharts(node: any, depth: number = 0, index: number = 0): any {
-  const colors = ['#4d4d4d', '#bfbfbf', '#6bbf59', '#007acc', '#f5a623'];
-  
-  const projectCount = node.projects ?? 0;
-  const amount = node.amount ? ` (${node.amount})` : '';
+  private mapToEcharts(node: any, depth: number = 0, index: number = 0, parent: any = null): any {
+    const colors = ['#4d4d4d', '#bfbfbf', '#6bbf59', '#007acc', '#f5a623'];
 
-  return {
-    name: `${node.title || ''}:\n${projectCount} Project${projectCount === 1 ? '' : 's'}${amount}`,
-    itemStyle: { color: colors[depth % colors.length] },
-    label: { color: '#fff' },
-    children: node.children?.map((child: any, i: number) => this.mapToEcharts(child, depth + 1, i))
-  };
-}
+    const projectCount = node.projects ?? 0;
+    const amount = node.amount ? ` (${node.amount})` : '';
+
+    return {
+      name: `${node.title || ''}:\n${projectCount} Project${projectCount === 1 ? '' : 's'}${amount}`,
+      itemStyle: { color: colors[depth % colors.length] },
+      label: { color: '#fff' },
+      depth,
+      node: node,
+      parentNode: parent,
+      children: node.children?.map((child: any, i: number) =>
+        this.mapToEcharts(child, depth + 1, i, node)
+      )
+    };
+  }
 
 
-private renderChart(): void {
-  const option: echarts.EChartsOption = {
-    tooltip: {
-      trigger: 'item',
-      triggerOn: 'mousemove'
-    },
-    series: [
-      {
-        type: 'tree',
-        data: [this.mapToEcharts(this.chartData)],
-        top: '5%',
-        left: '15%',
-        bottom: '5%',
-        right: '30%',
-        symbol: 'rect',
-        symbolSize: [250, 50],
-        label: {
-          position: 'inside',
-          verticalAlign: 'middle',
-          align: 'center',
-          fontSize: 14,
-          lineHeight: 16
-        },
-        lineStyle: {
-          color: '#999',
-          width: 3   
-        },
-        expandAndCollapse: false,
-        edgeShape: 'polyline',
-        edgeForkPosition: '50%',
-        initialTreeDepth: -1,
-        animationDuration: 500,
-        animationDurationUpdate: 750
+
+
+  private renderChart(): void {
+    const option: echarts.EChartsOption = {
+      tooltip: {
+        trigger: 'item',
+        triggerOn: 'mousemove'
+      },
+      series: [
+        {
+          type: 'tree',
+          data: [this.mapToEcharts(this.chartData)],
+          top: '5%',
+          left: '15%',
+          bottom: '5%',
+          right: '30%',
+          symbol: 'rect',
+          symbolSize: [250, 50],
+          label: {
+            position: 'inside',
+            verticalAlign: 'middle',
+            align: 'center',
+            fontSize: 14,
+            lineHeight: 16
+          },
+          lineStyle: {
+            color: '#999',
+            width: 3
+          },
+          expandAndCollapse: false,
+          edgeShape: 'polyline',
+          edgeForkPosition: '50%',
+          initialTreeDepth: -1,
+          animationDuration: 500,
+          animationDurationUpdate: 750
+        }
+      ]
+    };
+
+    this.myChart.setOption(option);
+    this.myChart.off('click');
+    this.myChart.on('click', (params: any) => {
+      const nodeDepth = params.data?.depth;
+      let filter;
+      if (nodeDepth == 0) {
+        filter = {
+          ...this.filters
+        }
       }
-    ]
-  };
-
-  this.myChart.setOption(option);
-  this.myChart.off('click');
-  this.myChart.on('click', (params: any) => {
-           this.dialog.open(PopupTableComponent, {
-             maxWidth: '100vw',
-             maxHeight: '100vh',
-             data: {
-               headers: [
-                 { key: 'title', label: 'Title', width: 600 },
-                 { key: 'final_em', label: 'Engine Model' },
-                 { key: 'cleaned_vertical', label: 'Vertical' },
-                 { key: 'savings', label: 'Savings' },
-                 { key: 'total_cost', label: 'Total Cost' }
-               ],
-               filter: {
-                //  final_em: filters?.final_em || [],
-                //  new_year: filters?.new_year || [],
-                //  cleaned_vertical: filters?.cleaned_vertical || [],
-                //  cost_interval: [this.normalizeCostInterval(params.name)],
-                //  final_phi_parameter: [yCategories[params.value[1]]]
-               },
-               apiUrl: this.data.tabelUrl,
-               functionName: this.data.tableFunction
-             },
-           });
-  });
-}
+      else if (nodeDepth == 1) {
+        filter = {
+          ...this.filters,
+          cost_interval: params.data.node.filter
+        }
+      }
+      else if (nodeDepth == 2) {
+        filter = {
+          ...this.filters,
+          cost_interval: params.data.parentNode.filter,
+          final_phi_parameter: [params.data.node.title]
+        }
+      }
+      this.dialog.open(PopupTableComponent, {
+        maxWidth: '100vw',
+        maxHeight: '100vh',
+        data: {
+          headers: [
+            { key: 'title', label: 'Title', width: 600 },
+            { key: 'final_em', label: 'Engine Model' },
+            { key: 'cleaned_vertical', label: 'Vertical' },
+            { key: 'calculated_annualized_savings', label: 'Savings' },
+            { key: 'total_cost', label: 'Total Cost' }
+          ],
+          filter: filter,
+          apiUrl: this.data.tabelUrl || this.data.apiUrl,
+          functionName: this.data.tableFunction
+        },
+      });
+    });
+  }
 
   private resizeChart = () => {
     this.myChart?.resize();
   };
+
+  onClose() {
+    this.router.navigate([this.data.url]);
+  }
 
 }

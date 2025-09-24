@@ -102,17 +102,12 @@ export class TopBarComponent {
           event.urlAfterRedirects === '/' ||
           event.urlAfterRedirects === '/landing-page';
         this.currentRoute = event.urlAfterRedirects || ''; 
-        console.log('Current Route:', this.currentRoute); // Log to verify route
       });
   }
 
   // Function to check if the current route matches the routeMap entry for this menu
   isActive(mainMenu: string): boolean {
-    console.log('Checking main menu:', mainMenu, 'for route:', this.currentRoute);
-    // Check if the current route is mapped to this menu
-     console.log('Route map:', this.routeMap); 
     return this.routeMap[this.currentRoute] === mainMenu;
-   // Log the routeMap for debugging 
   }
 
   async ngOnInit(): Promise<void> {

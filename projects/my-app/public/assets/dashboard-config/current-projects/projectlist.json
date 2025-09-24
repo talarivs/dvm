@@ -2,7 +2,7 @@
     "dashboard-name": "Project List",
     "filters": {
         "layout": "rows",
-        "year_2026":false
+        "year_2026": false
     },
     "customFilters": {
         "content": [
@@ -13,11 +13,11 @@
                 "isMultiSelect": false,
                 "apiUrl": "/api/v1/phm",
                 "functionName": "SourceDropdownReadService",
-                "respKey":"sources"
+                "respKey": "sources"
             }
         ]
     },
-       "pageContent": [
+    "pageContent": [
         {
             "id": "row1",
             "columns": [
@@ -26,7 +26,7 @@
                     "type": "dynamic-table",
                     "class": " col-12 col-md-12 col-sm-12 col-lg-12",
                     "apiUrl": "/api/v1/phm",
-                    "respKey":"projectList",
+                    "respKey": "projectList",
                     "functionName": "ProjectListReadService",
                     "attributeNames": [
                         "vpcr_number",
@@ -48,7 +48,7 @@
                         {
                             "name": "Project Title",
                             "prop": "title",
-                            "width":800,
+                            "width": 800,
                             "editable": true
                         },
                         {
@@ -80,13 +80,13 @@
                             "editable": true
                         },
                         {
-                           "name": "Total Cost ($)",
-                           "prop": "total_cost",
-                           "editable": true,
-                           "type": "number",
-                           "format": "number:0,0"
+                            "name": "Total Cost ($)",
+                            "prop": "total_cost",
+                            "editable": true,
+                            "type": "number",
+                            "format": "number:0,0"
                         },
-			{
+                        {
                             "name": "Annual Volumes",
                             "prop": "year_1_volumes",
                             "editable": true
@@ -99,8 +99,10 @@
                         }
                     ],
                     "editMode": false,
-                    "costFilter":true,
-                    "includeMasterFilter":true
+                    "costFilter": true,
+                    "includeMasterFilter": true,
+                    "downloadDataUrl":"/phe/spriced/application/export",
+                    "downloadFunctionName":"ProjectListExportService"
                 }
             ]
         }

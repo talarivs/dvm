@@ -1,6 +1,6 @@
 {
     "vpcr": {
-        "headres": [
+        "headers": [
             {
                 "name": "Project Title",
                 "prop": "title",
@@ -10,7 +10,7 @@
             {
                 "name": "Segment",
                 "prop": "cleaned_vertical",
-                "widht":120,
+                "widht": 120,
                 "editable": true,
                 "type": "dropdown",
                 "list": [
@@ -26,7 +26,7 @@
             {
                 "name": "Platform",
                 "prop": "final_em",
-                "width":120,
+                "width": 120,
                 "editable": true,
                 "type": "dropdown",
                 "list": [
@@ -51,7 +51,7 @@
                 "prop": "zone",
                 "editable": true,
                 "type": "dropdown",
-                 "list": [
+                "list": [
                     "Zone 1",
                     "Zone 2",
                     "Zone 3",
@@ -70,8 +70,7 @@
                     "Customer Tailoring",
                     "Policy",
                     "FAP",
-                    "VPI",
-                    "PPS/Quality"
+                    "VPI"
                 ]
             },
             {
@@ -93,7 +92,6 @@
             {
                 "name": "Project Status",
                 "prop": "status_cleaned",
-
                 "editable": true,
                 "type": "dropdown",
                 "list": [
@@ -106,7 +104,7 @@
             {
                 "name": "Payback Period (Years)",
                 "prop": "payback_period",
-                "width":200,
+                "width": 200,
                 "editable": true,
                 "type": "dropdown",
                 "list": [
@@ -182,7 +180,8 @@
                 "prop": "final_score",
                 "editable": false,
                 "type": "number",
-                "auto": true
+                "auto": true,
+                "info": true
             },
             {
                 "name": "Remarks",
@@ -233,17 +232,17 @@
         ]
     },
     "vpi": {
-        "headres": [
+        "headers": [
             {
                 "name": "Project Title",
                 "prop": "title",
-                "width":800,
+                "width": 800,
                 "editable": true
             },
             {
                 "name": "Segment",
                 "prop": "cleaned_vertical",
-                "width":120,
+                "width": 120,
                 "editable": true,
                 "type": "dropdown",
                 "list": [
@@ -259,7 +258,7 @@
             {
                 "name": "Platform",
                 "prop": "final_em",
-                "width":120,
+                "width": 120,
                 "editable": true,
                 "type": "dropdown",
                 "list": [
@@ -282,10 +281,10 @@
             {
                 "name": "Zone",
                 "prop": "zone",
-                "width":120,
+                "width": 120,
                 "editable": true,
                 "type": "dropdown",
-                 "list": [
+                "list": [
                     "Zone 1",
                     "Zone 2",
                     "Zone 3",
@@ -398,7 +397,8 @@
                 "prop": "final_score",
                 "editable": false,
                 "type": "number",
-                "auto": true
+                "auto": true,
+                "info": true
             },
             {
                 "name": "Remarks",
@@ -449,11 +449,11 @@
         ]
     },
     "pps/implementation": {
-        "headres": [
+        "headers": [
             {
                 "name": "Project Title",
                 "prop": "title",
-                "width":800,
+                "width": 800,
                 "editable": true
             },
             {
@@ -498,7 +498,7 @@
                 "prop": "zone",
                 "editable": true,
                 "type": "dropdown",
-                  "list": [
+                "list": [
                     "Zone 1",
                     "Zone 2",
                     "Zone 3",
@@ -611,7 +611,8 @@
                 "prop": "final_score",
                 "editable": false,
                 "type": "number",
-                "auto": true
+                "auto": true,
+                "info": true
             },
             {
                 "name": "Remarks",
@@ -662,17 +663,17 @@
         ]
     },
     "fap": {
-        "headres": [
+        "headers": [
             {
                 "name": "Project Title",
                 "prop": "title",
-                "width":800,
+                "width": 800,
                 "editable": true
             },
             {
                 "name": "Segment",
                 "prop": "cleaned_vertical",
-                "width":120,
+                "width": 120,
                 "editable": true,
                 "type": "dropdown",
                 "list": [
@@ -689,7 +690,7 @@
                 "name": "Platform",
                 "prop": "final_em",
                 "editable": true,
-                "width":120,
+                "width": 120,
                 "type": "dropdown",
                 "list": [
                     "QST30",
@@ -712,9 +713,9 @@
                 "name": "Zone",
                 "prop": "zone",
                 "editable": true,
-                "width":120,
+                "width": 120,
                 "type": "dropdown",
-                  "list": [
+                "list": [
                     "Zone 1",
                     "Zone 2",
                     "Zone 3",
@@ -827,7 +828,8 @@
                 "prop": "final_score",
                 "editable": false,
                 "type": "number",
-                "auto": true
+                "auto": true,
+                "info": true
             },
             {
                 "name": "Remarks",

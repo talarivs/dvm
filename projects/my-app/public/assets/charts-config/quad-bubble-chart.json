@@ -83,7 +83,7 @@
     "max": 10,
     "nameRotate": 90,
     "nameLocation": "middle",
-    "nameGap": 50,
+    "nameGap": 30,
     "nameTextStyle": {
       "color": "#000",
       "fontWeight": "bold",
@@ -102,7 +102,7 @@
     {
       "background": "#f5f5cf",
       "type": "text",
-      "left": "8.5%",
+      "left": "6%",
       "top": "3%",
       "z": 100,
       "style": {
@@ -115,7 +115,7 @@
     {
       "background": "#98D34F",
       "type": "text",
-      "right": "1%",
+      "right": "2%",
       "top": "3%",
       "z": 100,
       "style": {
@@ -128,7 +128,7 @@
     {
       "background": "#D6D6D6",
       "type": "text",
-      "left": "8.5%",
+      "left": "6%",
       "bottom": "10%",
       "z": 100,
       "style": {
@@ -141,7 +141,7 @@
     {
       "background": "#B2E3FF",
       "type": "text",
-      "right": "1%",
+      "right": "2%",
       "bottom": "10%",
       "z": 100,
       "style": {

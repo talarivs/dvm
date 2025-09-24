@@ -330,38 +330,48 @@ setSfeMetaFromSelections(selections: Record<string, string[]>) {
     return params;
   }
 
-  getApi(url: string, filters?: any, data?: any, method = 'post'): Observable<any> {
-    const useQueryParams = filters?.useQueryParams === true;
-    let payload: any;
-    if (data.costFilter != null) {
-      payload = {
-        "functionName": data.functionName || '',
-        "version": "1.0",
-        "requestData": {
-          costFilter: data.costFilter || null,
-          "filter": this.createPayload(filters, data.attributeNames || [], data.includeMasterFilter || false)
-        }
-      }
-    }
-    else {
-      payload = {
-        "functionName": data.functionName || '',
-        "version": "1.0",
-        "requestData": {
-          "filter": this.createPayload(filters, data.attributeNames || [], data.includeMasterFilter || false)
-        }
-      }
-    }
-    const queryParams = useQueryParams
-      ? this.buildQueryParams(filters?.queryParams || {})
-      : new HttpParams();
+getApi(
+  url: string,
+  functionName:string,
+  filters: any,
+  data: any,
+  method: 'post' | 'get' = 'post',
+  options?: { responseType?: 'blob' | 'json'; observe?: 'body' | 'response' }
+): Observable<any> {
+  const useQueryParams = filters?.useQueryParams === true;
 
-
-
-    return method === 'post'
-      ? this.http.post<any>(this.apiUrl + url, payload, { params: queryParams })
-      : this.http.get(url, { params: queryParams });
+  let payload: any;
+  if (data?.costFilter != null) {
+    payload = {
+      functionName:functionName || '',
+      version: '1.0',
+      requestData: {
+        costFilter: data.costFilter || null,
+        filter: this.createPayload(filters, data.attributeNames || [], data.includeMasterFilter || false),
+      },
+    };
+  } else {
+    payload = {
+      functionName: functionName || '',
+      version: '1.0',
+      requestData: {
+        filter: this.createPayload(filters, data?.attributeNames || [], data?.includeMasterFilter || false),
+      },
+    };
   }
+
+  const queryParams = useQueryParams
+    ? this.buildQueryParams(filters?.queryParams || {})
+    : new HttpParams();
+
+  // Merge extra HTTP options (responseType, observe, headers, etc.)
+  const httpOptions: any = { params: queryParams, ...options };
+  return method === 'post'
+    ? this.http.post(this.apiUrl + url, payload, httpOptions,)
+    : this.http.get(this.apiUrl + url, httpOptions);
+}
+
+
 
 getApi2(
   url: string,

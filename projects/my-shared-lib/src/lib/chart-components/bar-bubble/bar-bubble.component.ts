@@ -1,7 +1,7 @@
 import { Component, Input } from '@angular/core';
 import * as echarts from 'echarts';
 import { ConfigService } from '../../shared-services/config.service';
-import { Subject, takeUntil } from 'rxjs';
+import { auditTime, filter, Subject, takeUntil } from 'rxjs';
 import { GlobalService } from '../../shared-services/global.service';
 import { MatDialog } from '@angular/material/dialog';
 import { PopupTableComponent } from '../../global-components/popup-table/popup-table.component';
@@ -30,7 +30,12 @@ export class BarBubbleComponent {
 
   ngAfterViewInit() {
     this.filterState.filters$
-      .pipe(takeUntil(this.destroy$))
+          .pipe(
+              // short delay to collect rapid emissions
+              auditTime(1000),
+              filter((filters) => filters !== null && filters !== undefined),
+              takeUntil(this.destroy$)
+            )
       .subscribe((filters) => {
         setTimeout(() => this.loadAndRenderChart(filters.filter), 0);
       });
@@ -46,7 +51,7 @@ export class BarBubbleComponent {
 
     this.myChart.showLoading();
 
-    this.configService.getApi(this.data.apiUrl, filters, this.data)
+    this.configService.getApi(this.data.apiUrl,this.data.functionName, filters, this.data)
       .subscribe({
         next: (res) => {
           this.chartData = res;
@@ -289,11 +294,9 @@ export class BarBubbleComponent {
               { key: 'total_cost', label: 'Total Cost' }
             ],
             filter: {
-              final_em: filters?.final_em || [],
-              new_year: filters?.new_year || [],
-              cleaned_vertical: filters?.cleaned_vertical || [],
               cost_interval: [this.normalizeCostInterval(params.name)],
-              final_phi_parameter: [yCategories[params.value[1]]]
+              final_phi_parameter: [yCategories[params.value[1]]],
+              ...filters
             },
             apiUrl: this.data.tabelUrl,
             functionName: this.data.tableFunction

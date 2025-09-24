@@ -115,7 +115,7 @@ export class QuadBubbleChartComponent implements OnInit {
     this.destroy$.complete();
   }
   getChartData(filters?: any) {
-    this.service.getApi(this.data.apiUrl, filters, this.data).subscribe((data: any) => {
+    this.service.getApi(this.data.apiUrl,this.data.functionName, filters, this.data).subscribe((data: any) => {
       this.rawData = data.responseData[0];
       if (this.data.setDrillDown) {
         this.productId = this.extractNames(this.rawData);
@@ -163,7 +163,76 @@ export class QuadBubbleChartComponent implements OnInit {
     this.generateChart(this.filteredData);
   }
 
+  generateChart(data: any) {
+    this.chartOption = {
+      tooltip: {
+        trigger: 'item',
+        backgroundColor: 'transparent',
+        borderColor: 'transparent',
+        padding: 0,
+        extraCssText: 'box-shadow: none;',
+        formatter: (params: any) => `
+  <div style="padding: 8px 12px; border-radius: 8px; background: rgba(50, 50, 50); color: #fff; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);">
+    <div style="font-size: 14px; font-weight: 600; margin-bottom: 6px; color: #FFD700;">
+      ${params.name}
+    </div>
+    <div><strong>Product Fit:</strong> ${params.value[0]}</div>
+    <div><strong>Financial Significance:</strong> ${params.value[1]}</div>
+    <div><strong>Revenue ($M):</strong> <span style="color: #4CAF50;">${params.value[2]}</span></div>
+    <div><strong>Key Competitor:</strong> ${params.data.keyCompetitor}</div>
+  </div>
+`,
+      },
 
+      grid: {
+        left: '3%',
+        right: '1%',
+        top: '2%',
+        bottom: '5%',
+        containLabel: true,
+      },
+
+      legend: this.config.legend,
+      xAxis: this.getAxisOptions('xAxis'),
+      yAxis: this.getAxisOptions('yAxis'),
+      // dataZoom: [
+      //   {
+      //     type: 'inside',
+      //     xAxisIndex: [0],
+      //     yAxisIndex: [0],
+      //     zoomOnMouseWheel: true,
+      //     moveOnMouseWheel: true,
+      //     moveOnMouseMove: true
+      //   },
+      //   {
+      //     type: 'slider',
+      //     show: true,
+      //     xAxisIndex: 0,
+      //     start: 0,
+      //     end: 100,
+      //     filterMode: 'none'
+      //   },
+      //   {
+      //     type: 'slider',
+      //     show: true,
+      //     yAxisIndex: 0,
+      //     start: 0,
+      //     end: 100,
+      //     filterMode: 'none'
+      //   }
+      // ],
+      dataZoom: [
+        { type: 'inside', xAxisIndex: 0 },
+        { type: 'inside', yAxisIndex: 0 },
+      ],
+      series: [
+        this.getQuadrantAreaSeries(),
+        ...this.buildSeries(data, this.config.bubbleColors),
+        this.getDividerSeries(),
+      ] as SeriesOption[],
+      graphic: this.config.quadrantsLabelStyle,
+    };
+  }
   getStatusTable(data: any) {
     const tableData: any = {
       exceeds: [],
@@ -568,76 +637,6 @@ export class QuadBubbleChartComponent implements OnInit {
     return result;
   }
 
-  generateChart(data: any) {
-    this.chartOption = {
-      tooltip: {
-        trigger: 'item',
-        backgroundColor: 'transparent',
-        borderColor: 'transparent',
-        padding: 0,
-        extraCssText: 'box-shadow: none;',
-        formatter: (params: any) => `
-  <div style="padding: 8px 12px; border-radius: 8px; background: rgba(50, 50, 50); color: #fff; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);">
-    <div style="font-size: 14px; font-weight: 600; margin-bottom: 6px; color: #FFD700;">
-      ${params.name}
-    </div>
-    <div><strong>Product Fit:</strong> ${params.value[0]}</div>
-    <div><strong>Financial Significance:</strong> ${params.value[1]}</div>
-    <div><strong>Revenue ($M):</strong> <span style="color: #4CAF50;">${params.value[2]}</span></div>
-    <div><strong>Key Competitor:</strong> ${params.data.keyCompetitor}</div>
-  </div>
-`,
-      },
-
-      grid: {
-        left: '5%',
-        right: '0%',
-        top: '2%',
-        bottom: '5%',
-        containLabel: true,
-      },
-
-      legend: this.config.legend,
-      xAxis: this.getAxisOptions('xAxis'),
-      yAxis: this.getAxisOptions('yAxis'),
-      // dataZoom: [
-      //   {
-      //     type: 'inside',
-      //     xAxisIndex: [0],
-      //     yAxisIndex: [0],
-      //     zoomOnMouseWheel: true,
-      //     moveOnMouseWheel: true,
-      //     moveOnMouseMove: true
-      //   },
-      //   {
-      //     type: 'slider',
-      //     show: true,
-      //     xAxisIndex: 0,
-      //     start: 0,
-      //     end: 100,
-      //     filterMode: 'none'
-      //   },
-      //   {
-      //     type: 'slider',
-      //     show: true,
-      //     yAxisIndex: 0,
-      //     start: 0,
-      //     end: 100,
-      //     filterMode: 'none'
-      //   }
-      // ],
-      dataZoom: [
-        { type: 'inside', xAxisIndex: 0 },
-        { type: 'inside', yAxisIndex: 0 },
-      ],
-      series: [
-        this.getQuadrantAreaSeries(),
-        ...this.buildSeries(data, this.config.bubbleColors),
-        this.getDividerSeries(),
-      ] as SeriesOption[],
-      graphic: this.config.quadrantsLabelStyle,
-    };
-  }
 
   private getAxisOptions(axisKey: 'xAxis' | 'yAxis') {
     const axis = this.config[axisKey];
@@ -730,24 +729,43 @@ export class QuadBubbleChartComponent implements OnInit {
       },
     };
   }
+normalizeSize(value: number, minSize = 10, maxSize = 60) {
+  const allData = [
+    ...this.rawData.q1,
+    ...this.rawData.q2,
+    ...this.rawData.q3,
+    ...this.rawData.q4,
+  ];
+  const allRevenue = allData.map((item) => item.value[2]);
+  const minValue = Math.min(...allRevenue);
+  const maxValue = Math.max(...allRevenue);
 
-  normalizeSize(value: number, minSize = 10, maxSize = 60) {
-    const allData = [
-      ...this.rawData.q1,
-      ...this.rawData.q2,
-      ...this.rawData.q3,
-      ...this.rawData.q4,
-    ];
-    const allRevenue = allData.map((item) => item.value[2]);
-    const minValue = Math.min(...allRevenue);
-    const maxValue = Math.max(...allRevenue);
-    if (maxValue === minValue) return (minSize + maxSize) / 2;
-    return (
-      ((value - minValue) / (maxValue - minValue)) * (maxSize - minSize) +
-      minSize
-    );
+  // If all values are the same, return middle size
+  if (maxValue === minValue) return (minSize + maxSize) / 2;
+
+  // Determine raw linear size
+  const rawSize =
+    ((value - minValue) / (maxValue - minValue)) * (maxSize - minSize) +
+    minSize;
+
+  // Compress differences for  datasets <= 2
+  const dataCount = allRevenue.length;
+   const range = maxValue - minValue;
+  if (dataCount <= 2 || range < 10) {
+    const midSize = (minSize + maxSize) / 2;
+    const diffFactor = 0.12;
+    const diff = (maxSize - minSize) * diffFactor;
+    return minValue === value ? midSize - diff : midSize + diff;
   }
+
+  return rawSize;
+}
+
+
+
   onChartInit(chart: any) {
+    if(this.data.updateOnclick)
+    {
     chart.on('click', (params: any) => {
       if (params.seriesType === 'scatter') {
         const { seriesIndex, dataIndex } = params;
@@ -768,12 +786,13 @@ export class QuadBubbleChartComponent implements OnInit {
       }
     });
   }
+  }
   setDrilldown(event: string) {
     this.productId = event;
     this.service.setDrilldownTitle(event);
     this.service.getDrilldown(event).subscribe((resp: any) => {
       const data = resp.responseData[0].drillDownTree;
-      this.service.setDrilldownData(data);
+      this.service.setDrilldownData({data:data,widgetId:this.data.widgetId});
       this.cdr.detectChanges();
       this.bubbleClicked.emit();
     });

@@ -3,7 +3,7 @@ import { Component, Input, OnDestroy } from '@angular/core';
 import * as echarts from 'echarts';
 import { ConfigService } from '../../shared-services/config.service';
 import { DataErrorComponent } from '../../global-components/data-error/data-error.component';
-import { Subject, takeUntil } from 'rxjs';
+import { auditTime, filter, Subject, takeUntil } from 'rxjs';
 import { GlobalService } from '../../shared-services/global.service';
 import { Router } from '@angular/router';
 
@@ -25,14 +25,18 @@ export class LineColumnChartComponent implements OnDestroy {
   private selectedDataIndex: number | null = null; constructor(
     private configService: ConfigService,
     private filterState: GlobalService,
-    private router: Router
   ) { }
 
   private destroy$ = new Subject<void>();
 
   ngAfterViewInit() {
     this.filterState.filters$
-      .pipe(takeUntil(this.destroy$))
+      .pipe(
+        // short delay to collect rapid emissions
+        auditTime(1000),
+        filter((filters) => filters !== null && filters !== undefined),
+        takeUntil(this.destroy$)
+      )
       .subscribe(filters => {
         if (filters?.widgetId === this.data.widgetId) return;
         setTimeout(() => this.loadAndRenderChart(filters.filter), 0);
@@ -47,7 +51,7 @@ export class LineColumnChartComponent implements OnDestroy {
       this.myChart = echarts.init(chartDom);
     }
     this.myChart.showLoading();
-    this.configService.getApi(this.data.apiUrl, filters, this.data)
+    this.configService.getApi(this.data.apiUrl,this.data.functionName, filters, this.data)
       .pipe(takeUntil(this.unSubscribe$))
       .subscribe({
         next: (res) => {
@@ -80,6 +84,16 @@ export class LineColumnChartComponent implements OnDestroy {
   }
 
   private renderChart(fullData: any): void {
+      const series = this.data.series;
+
+  const barMaxAbs = Math.max(
+    1e-9, 
+    ...series
+      .filter((s: any) => s.type === 'bar')
+      .flatMap((s: any) => fullData.values[s.dataKey])
+      .map((v: any) => Math.abs(v))
+  );
+
     const option = {
       tooltip: { trigger: 'axis' },
       legend: {
@@ -106,8 +120,8 @@ export class LineColumnChartComponent implements OnDestroy {
           show: index === 0
         },
         // inverse: index === 1,
-        min: index == 1 ? -Math.max(...fullData.values[s.dataKey]) * 5 : null,
-        max: index == 1 ? Math.max(...fullData.values[s.dataKey]) : null
+        min: index == 1 ? -0.5 * barMaxAbs: null,
+        max: index == 1 ? Math.max(...fullData.values[s.dataKey]) : null,
       })),
       dataZoom: this.data.enableScroll
         ? [

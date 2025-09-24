@@ -93,6 +93,8 @@ export class CustomFilterComponent {
 
     return fromFiltersRoot || fromFiltersContent || fromPageContent || false;
   }
+    private filterState: GlobalService
+  ) { }
 
   ngOnInit(): void {
     if (!this.filters?.content) return;
@@ -110,11 +112,10 @@ export class CustomFilterComponent {
     this.filters.content.forEach((filter: any) => {
       if (filter.apiUrl) {
         const data = {
-          functionName: filter.functionName,
           attributeNames: [filter.key],
         };
         const obs = this.configService
-          .getApi(filter.apiUrl, {}, data, filter.method || 'post')
+          .getApi(filter.apiUrl,filter.functionName, {}, data, filter.method || 'post')
           .pipe(
             map((res: any) => {
               filter.optionsList = filter.respKey
@@ -157,11 +158,16 @@ export class CustomFilterComponent {
     if (filter.isMultiSelect) {
       this.selectedValues[filter.key] = ['All'];
     } else {
-      const first = filter.optionsList?.[0];
-      this.selectedValues[filter.key] = first;
+      if (filter.key === 'end_date') {
+        // Default to last option for End Date
+        const last = filter.optionsList?.[filter.optionsList.length - 1];
+        this.selectedValues[filter.key] = last ?? null;
+      } else {
+        // Default to first option for everything else
+        const first = filter.optionsList?.[0];
+        this.selectedValues[filter.key] = first ?? null;
+      }
     }
-
-    // Dependent filters
     this.filters.content.forEach((f: any) => {
       if (f.dependsOn === filter.key) {
         const parentValueObj = {
@@ -170,9 +176,37 @@ export class CustomFilterComponent {
         this.loadDependentFilter(f, parentValueObj);
       }
     });
-
+    // Validate start/end dates if both exist
+    if (filter.key === 'start_date' || filter.key === 'end_date') {
+      const startVal = this.selectedValues['start_date'];
+      const endVal = this.selectedValues['end_date'];
+      if (startVal && endVal) this.validateDateRange();
+    }
     if (emit) this.emitSelections();
   }
+
+public isEndDateOptionDisabled(option: string): boolean {
+  const startValue = this.selectedValues['start_date'];
+  if (!startValue) return false;
+
+  const startFilter = this.filters.content.find((f: { key: string; }) => f.key === 'start_date');
+  const endFilter = this.filters.content.find((f: { key: string; }) => f.key === 'end_date');
+
+  if (!startFilter || !endFilter) return false;
+
+  const startComparable = this.getComparableValue(
+    startValue,
+    startFilter.valueType || startFilter.type
+  );
+  const optionComparable = this.getComparableValue(
+    option,
+    endFilter.valueType || endFilter.type
+  );
+
+  // Disable if option <= selected start
+  return optionComparable <= startComparable;
+}
+
 
   public resetSelection(): void {
     if (!this.filters?.content) return;
@@ -297,6 +331,11 @@ export class CustomFilterComponent {
       }
     });
 
+    // **Validate Start/End date whenever selection changes**
+    if (filter.key === 'start_date' || filter.key === 'end_date') {
+      this.validateDateRange();
+    }
+
     this.emitSelections();
   }
 
@@ -342,6 +381,118 @@ export class CustomFilterComponent {
 
         let stillValid: any[] = [];
 
+  private validateDateRange() {
+    const startKey = 'start_date';
+    const endKey = 'end_date';
+
+    const startFilter = this.filters.content.find((f: { key: string; }) => f.key === startKey);
+    const endFilter = this.filters.content.find((f: { key: string; }) => f.key === endKey);
+
+    const startValue = this.selectedValues[startKey];
+    const endValue = this.selectedValues[endKey];
+
+    if (!startValue || !endValue || !startFilter || !endFilter) return;
+
+    const startComparable = this.getComparableValue(startValue, startFilter.valueType || startFilter.type);
+    const endComparable = this.getComparableValue(endValue, endFilter.valueType || endFilter.type);
+
+    if (startComparable > endComparable) {
+      // Adjust end date only if necessary
+      const newEnd = endFilter.optionsList?.find((opt: string) =>
+        this.getComparableValue(opt, endFilter.valueType || endFilter.type) >= startComparable
+      );
+
+      if (newEnd) {
+        this.selectedValues[endKey] = newEnd;
+        console.warn('End Date adjusted to be after Start Date');
+      }
+    }
+  }
+
+
+  private getComparableValue(value: string, type: string): number {
+    if (!value) return -1;
+
+    if (type === 'quarter') {
+      // Q12025 → 2025*10 + 1 = 20251 (sortable number)
+      const match = value.match(/Q([1-4])(\d{4})/);
+      if (match) {
+        const quarter = parseInt(match[1], 10);
+        const year = parseInt(match[2], 10);
+        return year * 10 + quarter;
+      }
+      return -1;
+    } else if (type === 'date') {
+      return new Date(value).getTime(); // timestamp for comparison
+    } else {
+      return parseFloat(value) || -1; // fallback numeric
+    }
+  }
+
+
+  private normalizeSelectedValues(selected: any): any[] {
+    if (Array.isArray(selected)) {
+      if (selected.length === 1 && selected[0] === 'All') {
+        return ['All'];
+      }
+      return selected.map((item) =>
+        typeof item === 'object'
+          ? Object.keys(item)
+            .filter((k) => k !== 'viewValue')
+            .map((k) => item[k])[0]
+          : item
+      );
+    } else if (selected && typeof selected === 'object') {
+      const { viewValue, ...rest } = selected;
+      return Object.values(rest);
+    } else {
+      return [selected];
+    }
+  }
+
+  loadDependentFilter(filter: any, parentValue: any) {
+    const data = {
+      attributeNames: [filter.key],
+    };
+
+    this.configService
+      .getApi(filter.apiUrl,filter.functionName,parentValue, data, filter.method || 'post')
+      .pipe(
+        map((res: any) => {
+          filter.optionsList = filter.respKey
+            ? res.responseData[0][filter.respKey]
+            : res;
+          return filter;
+        }),
+        catchError((err) => {
+          console.error(`Error fetching ${filter.key} options:`, err);
+          filter.optionsList = [];
+          return of(filter);
+        })
+      )
+      .subscribe((updatedFilter) => {
+        const prevSelected = this.selectedValues[updatedFilter.key];
+
+        // If it was "All" and is a multi-select → preserve it
+        if (
+          updatedFilter.isMultiSelect &&
+          Array.isArray(prevSelected) &&
+          prevSelected.includes('All')
+        ) {
+          this.selectedValues[updatedFilter.key] = ['All'];
+          this.emitSelections();
+          return;
+        }
+
+        // Build a list of comparable option values (normalize objects to primitive keys)
+        const optionValues = updatedFilter.optionsList.map((opt: any) =>
+          typeof opt === 'object'
+            ? opt.value ?? opt.id ?? opt.name ?? opt
+            : opt
+        );
+
+        let stillValid: any[] = [];
+
         if (Array.isArray(prevSelected)) {
           // MULTI select
           stillValid = prevSelected.filter((val: any) =>
@@ -356,9 +507,9 @@ export class CustomFilterComponent {
           const normalizedPrev =
             typeof prevSelected === 'object'
               ? prevSelected.value ??
-                prevSelected.id ??
-                prevSelected.name ??
-                prevSelected
+              prevSelected.id ??
+              prevSelected.name ??
+              prevSelected
               : prevSelected;
 
           if (optionValues.includes(normalizedPrev)) {
@@ -375,6 +526,7 @@ export class CustomFilterComponent {
         }
       });
   }
+
 
   // ---------- New-mode (drilldown) helpers ----------
 
@@ -413,6 +565,7 @@ export class CustomFilterComponent {
       version: this.drilldownVersion,
       requestData: requestDataOverride,
     });
+
 
     // Using getApi2 because your service exposes requestDataOverride there
     this.configService.getApi2(

@@ -5,6 +5,7 @@ import { environment } from '../../../../my-app/src/environments/environment';
 
 @Injectable({ providedIn: 'root' })
 export class GlobalService {
+  allFilters: any;
   constructor(private http: HttpClient) { }
   apiUrl = environment.apiUrl;
   defaultWhere: any = { filter: [] };
@@ -21,9 +22,11 @@ export class GlobalService {
   resetNotify() {
     this.resetSubject.next(); 
   }
+
   setFilters(filters: any) {
     this.defaultWhere.filter = { ...filters.filter, ...this.customFilters.filter };
     this.globalFilters = { ...filters }
+    this.allFilters=this.defaultWhere;
     this.filterSubject.next(this.defaultWhere);
   }
 
@@ -34,6 +37,7 @@ export class GlobalService {
   getCurrentFilters() {
     return this.filterSubject.getValue();
   }
+
   getMarketSeg() {
     const payload = {
       functionName: 'DropdownMarketSegmentRead',
@@ -114,6 +118,9 @@ export class GlobalService {
     this.customFilters.filter = {
       ...newFilters
     };
+    
+    this.allFilters= this.customFilters;
+
     // Build final payload
     const payload = {
       filter: where,
@@ -121,7 +128,10 @@ export class GlobalService {
     };
     this.filterSubject.next(payload);
   }
-
+  getAllFilters()
+  {
+    return this.allFilters
+  }
   resetFilterSelection(empty = false, reset = false): void {
     if (reset) {
       const { cleaned_vertical, final_em, new_year, ...remainingFilters } = this.customFilters.filter;
@@ -137,7 +147,6 @@ export class GlobalService {
     if (empty) {
       this.customFilters = { filter: [] };
     }
-
     const filtersToSend = empty ? this.globalFilters : this.customFilters;
 
     this.filterSubject.next({
