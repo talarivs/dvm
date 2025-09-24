@@ -26,8 +26,15 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
   shouldRender = false;
   currentFilters: any = {};
   fileName: string | null = null;
+  isSubmitDisabled = true;
+  isAddRecordDisabled = false;
+  isTableLocked = false;
 
   private filterSub?: Subscription;
+
+  get isEditable(): boolean {
+    return this.data?.isEditable && !this.isTableLocked;
+  }
 
   constructor(
     private configService: ConfigService,
@@ -173,6 +180,21 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
 
   handleAction(action: any): void {
     const performAction = () => {
+      if (action.label === 'Add Record') {
+        const areTablesEmpty = this.multipleTables.every(table =>
+          !table.tableData ||
+          table.tableData.length === 0 ||
+          table.tableData.every(row =>
+            table.columns.every(col => !row[col] || String(row[col]).trim() === '')
+          )
+        );
+
+        if (areTablesEmpty) {
+          this.snackBar.open('Please add records to add them', 'Close', { duration: 3000 });
+          return;
+        }
+      }
+
       if (action.apiUrl) {
         let payload;
         let options: any = {};
@@ -198,14 +220,35 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
 
         options.responseType = 'text';
 
+        if (action.label === 'Submit') {
+          this.snackBar.open('workflow submitted', 'Close', { duration: 3000 });
+          this.multipleTables = this.multipleTables.map(table => ({
+            ...table,
+            tableData: []
+          }));
+          this.isSubmitDisabled = true;
+          this.isAddRecordDisabled = false;
+          this.isTableLocked = false;
+        }
+
         console.log(`Performing action: ${action.label}, sending data to ${action.apiUrl}`, payload);
         this.http.post(action.apiUrl, payload, options).subscribe({
           next: (res: any) => {
             console.log('Action successful', res);
-            const successMessage = (res && typeof res === 'string') ? res : (res?.message || 'Action successful!');
-            this.snackBar.open(successMessage, 'Close', { duration: 3000 });
-            if (action.label === 'Cancel') {
-              this.multipleTables = [];
+            if (action.label !== 'Submit') {
+              const successMessage = (res && typeof res === 'string') ? res : (res?.message || 'Action successful!');
+              this.snackBar.open(successMessage, 'Close', { duration: 3000 });
+
+              if (action.label === 'Add Record') {
+                this.isSubmitDisabled = false;
+                this.isAddRecordDisabled = true;
+                this.isTableLocked = true;
+              } else if (action.label === 'Cancel') {
+                this.multipleTables = [];
+                this.isSubmitDisabled = true;
+                this.isAddRecordDisabled = false;
+                this.isTableLocked = false;
+              }
             }
           },
           error: (err) => {
@@ -222,6 +265,9 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
         // This block now only handles Cancel actions WITHOUT an apiUrl.
         console.log('Cancel action clicked (no API)');
         this.multipleTables = [];
+        this.isSubmitDisabled = true;
+        this.isAddRecordDisabled = false;
+        this.isTableLocked = false;
       }
     };
 

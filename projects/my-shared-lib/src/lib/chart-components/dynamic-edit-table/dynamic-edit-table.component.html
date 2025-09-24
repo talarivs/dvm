@@ -1,9 +1,13 @@
 <ng-container *ngIf="shouldRender">
+  <div *ngIf="isTableLocked" class="lock-message">
+    Please submit the workflow or cancel them to delete the records.
+  </div>
+
   <div *ngIf="fileName" class="file-name-display">
     <h3>{{ fileName }}</h3>
   </div>
   <ng-container *ngIf="!loading; else loader">
-    <div *ngFor="let table of multipleTables; let i = index" class="table-wrapper">
+    <div *ngFor="let table of multipleTables; let i = index" class="table-wrapper" [class.locked]="isTableLocked">
       <div class="table-container">
         <div class="table-horizontal-wrapper">
           <table class="custom-table">
@@ -15,7 +19,7 @@
             <tbody>
               <tr *ngFor="let row of table.tableData">
                 <td *ngFor="let col of table.columns">
-                  <ng-container *ngIf="data?.isEditable; else viewMode">
+                  <ng-container *ngIf="isEditable; else viewMode">
                     <input
                       type="text"
                       class="table-input"
@@ -46,7 +50,8 @@
         *ngIf="isActionVisible(action)"
         mat-raised-button
         class="action-button action-button-black"
-        (click)="handleAction(action)">
+        (click)="handleAction(action)"
+        [disabled]="(action.label === 'Submit' && isSubmitDisabled) || (action.label === 'Add Record' && isAddRecordDisabled)">
         {{ action.label }}
       </button>
     </ng-container>
