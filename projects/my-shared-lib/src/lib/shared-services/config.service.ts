@@ -6,15 +6,66 @@ import { environment } from '../../../../my-app/src/environments/environment';
 import { users } from '../../../../my-app/public/assets/role-map/role-map';
 import { RoleMenu } from '../../../../my-app/public/assets/role-map/user-role';
 
-
+type SfeMeta = {
+  quarter_year: string;
+  product_category?: string;
+  product_platform?: string;
+  productPortfolio?: string;
+  product_id?: string;
+};
 @Injectable({
   providedIn: 'root',
 })
 export class ConfigService {
 
-
+  
   private router = inject(Router);
+  private sfeMetaCache: Partial<SfeMeta> = {};
   apiUrl = environment.apiUrl;
+
+  // Add these private helpers/fields INSIDE the ConfigService class:
+
+/** Cache of last SFE meta derived from requestDataOverride */
+
+private uiToApiKey(k: string): string {
+  // mirror the mapping you used in the filter component
+  const map: Record<string, string> = {
+    productPlatform: 'product_platform',
+    productCategory: 'product_category',
+    quarterYear:     'quarter_year',
+
+    // the two important UI keys from your config:
+    cleaned_vertical: 'product_category',
+    final_em:         'productPortfolio',
+  };
+  return map[k] ?? k;
+}
+
+
+
+private extractSfeMetaFromOverride(override: any): Partial<SfeMeta> {
+  const out: Partial<SfeMeta> = {};
+  const where = override?.filter?.where;
+  if (!Array.isArray(where)) return out;
+
+  for (const cond of where) {
+    const key  = cond?.attributeName as keyof SfeMeta;
+    const vals = cond?.attributeValue;
+    if (!key || !Array.isArray(vals) || vals.length === 0 || vals[0] === 'All') continue;
+    if (['quarter_year','product_platform','product_category','productPortfolio','product_id'].includes(key)) {
+      out[key] = vals[0];
+    }
+  }
+  return out;
+}
+private cacheSfeMetaFromOverride(override: any): void {
+  const meta = this.extractSfeMetaFromOverride(override);
+  // merge only defined keys so we don't overwrite good values with empty
+  this.sfeMetaCache = { ...this.sfeMetaCache, ...meta };
+  console.log('[SFE] meta cached from override:', this.sfeMetaCache);
+}
+
+
 
   constructor(private http: HttpClient) { }
 
@@ -53,6 +104,7 @@ export class ConfigService {
   }
 
   setSimulatedData(data: any) {
+    console.log("input setSimulatedData",data);
     this.simulatedDataSource.next(data);
   }
   setDrilldownTitle(data: any) {
@@ -89,6 +141,7 @@ export class ConfigService {
     };
     return this.http.post(`${this.apiUrl}/api/v1/phm`, payload);
   }
+  
 
   getSimulatedDrilldown(productId: string, data: any) {
     const payload = {
@@ -229,6 +282,31 @@ export class ConfigService {
     };
   }
 
+  // Put inside ConfigService class
+setSfeMetaFromSelections(selections: Record<string, string[]>) {
+  const meta: Partial<SfeMeta> = { ...this.sfeMetaCache };
+
+  for (const [uiKey, vals] of Object.entries(selections)) {
+    const apiKey = this.uiToApiKey(uiKey);
+    // ignore ["All"] and empty
+    const v = Array.isArray(vals) && vals.length > 0 && vals[0] !== 'All' ? vals[0] : undefined;
+
+    if (!v) continue;
+
+    if (apiKey === 'quarter_year'
+      || apiKey === 'product_platform'
+      || apiKey === 'product_category'
+      || apiKey === 'productPortfolio'
+      || apiKey === 'product_id') {
+      meta[apiKey] = v;
+    }
+  }
+
+  this.sfeMetaCache = meta;
+  console.log('[SFE] meta cached from selections:', this.sfeMetaCache);
+}
+
+
   private buildQueryParams(queryParamFilters: any): HttpParams {
     let params = new HttpParams();
     for (const key in queryParamFilters) {
@@ -291,6 +369,72 @@ getApi(
   return method === 'post'
     ? this.http.post(this.apiUrl + url, payload, httpOptions,)
     : this.http.get(this.apiUrl + url, httpOptions);
+}
+
+
+
+getApi2(
+  url: string,
+  filters?: any,
+  data?: {
+    functionName?: string;
+    attributeNames?: string[];
+    includeMasterFilter?: boolean;
+    costFilter?: any;
+    requestDataOverride?: any;
+  },
+  method: 'post' | 'get' = 'post'
+): Observable<any> {
+  console.log('data', data);
+
+  const useQueryParams = filters?.useQueryParams === true;
+  const finalUrl = /^https?:\/\//i.test(url) ? url : this.apiUrl + url;
+
+  let payload: any;
+
+  if (data?.requestDataOverride) {
+    // ✅ Cache SFE meta once
+    this.cacheSfeMetaFromOverride(data.requestDataOverride);
+
+    payload = {
+      functionName: data.functionName || '',
+      version: '1.0',
+      requestData: data.requestDataOverride,
+    };
+  } else if (data?.costFilter != null) {
+    payload = {
+      functionName: data.functionName || '',
+      version: '1.0',
+      requestData: {
+        costFilter: data.costFilter || null,
+        filter: this.createPayload(
+          filters,
+          data.attributeNames || [],
+          data.includeMasterFilter || false
+        ),
+      },
+    };
+  } else {
+    payload = {
+      functionName: data?.functionName || '',
+      version: '1.0',
+      requestData: {
+        filter: this.createPayload(
+          filters,
+          data?.attributeNames || [],
+          data?.includeMasterFilter || false
+        ),
+      },
+    };
+  }
+
+  const queryParams = useQueryParams
+    ? this.buildQueryParams(filters?.queryParams || {})
+    : new HttpParams();
+
+  return method === 'post'
+    ? this.http.post<any>(finalUrl, payload, { params: queryParams })
+    : this.http.get<any>(finalUrl, { params: queryParams });
 }
 
 
@@ -373,6 +517,69 @@ getApi(
     }
     return this.http.post(this.apiUrl + url, finalPayload);
   }
+
+
+
+saveFutureExpectations(meta: SfeMeta, drillDownTree: any[], url: string): Observable<any>;
+saveFutureExpectations(drillDownTree: any[], url: string): Observable<any>;
+
+// IMPLEMENTATION
+saveFutureExpectations(
+  a: SfeMeta | any[],
+  b: any[] | string,
+  c?: string
+): Observable<any> {
+  let noob: Partial<SfeMeta>;
+  let drillDownTree: any[];
+  let url: string;
+
+  if (Array.isArray(a)) {
+    // Called as (drillDownTree, url)
+    drillDownTree = a;
+    url = b as string;
+    // Use cached meta from getApi2(requestDataOverride)
+    noob = this.sfeMetaCache || {};
+  } else {
+    // Called as (meta, drillDownTree, url)
+    noob = a as SfeMeta;
+    drillDownTree = b as any[];
+    url = c as string;
+  }
+
+   const meta = this.sfeMetaCache || {};
+   console.log("meta inside set future expectations" , meta);
+
+  const finalPayload = {
+    stateVariable: {
+      workflowId: 252,
+      transactionStateStore: {}
+    },
+    requestData: {
+      // required
+      quarter_year: meta.quarter_year || '',
+      // optional
+      ...(meta.product_id ? { product_id: meta.product_id } : {}),
+      ...(meta.product_category ? { product_category: meta.product_category } : {}),
+      ...(meta.product_platform ? { product_platform: meta.product_platform } : {}),
+      ...(meta.productPortfolio ? { productPortfolio: meta.productPortfolio } : {}),
+      // tree
+      drillDownTree
+    },
+    responseData: {},
+    entity: 'phi',
+    batchId: '3e2b4f5d-8a1b-49e5-935a-76d9f9cfa2d4',
+    workflowId: 'a6721d71-18fb-4b88-b97b-2337c5438799',
+    endpoints: {
+      Survey_history: [
+        { version: '1.0', functionName: 'ProductMetricsDrilldownInsertUpdate' }
+      ]
+    },
+    communicationType: 'rest',
+    version: '1.0'
+  };
+
+  return this.http.post(this.apiUrl + url, finalPayload);
+}
 
   upload(file: File, url: string): Observable<any> {
     return this.http.post(
