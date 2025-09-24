@@ -9,6 +9,7 @@ import { GlobalFilterService } from '../../shared-services/global-filter-service
 import { Subscription } from 'rxjs';
 import { ConfirmationDialogService } from '../../shared-services/confirmation-dialog.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-dynamic-edit-table',
@@ -41,7 +42,8 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
     private globalFilterService: GlobalFilterService,
     private http: HttpClient,
     private dialogService: ConfirmationDialogService,
-    private snackBar: MatSnackBar
+    private snackBar: MatSnackBar,
+    private router: Router
   ) { }
 
   ngOnInit(): void {
@@ -260,6 +262,9 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
             verticalPosition: 'bottom',
             panelClass: ['success-snackbar']
           });
+          if (action.label === 'Submit') {
+            this.router.navigate(['/get-status']);
+          }
           this.multipleTables = this.multipleTables.map(table => ({
             ...table,
             tableData: []

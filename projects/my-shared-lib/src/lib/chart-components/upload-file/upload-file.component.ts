@@ -10,6 +10,7 @@ import { GlobalFilterService } from '../../shared-services/global-filter-service
 import { ConfirmationDialogService } from '../../shared-services/confirmation-dialog.service';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { finalize } from 'rxjs/operators';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-upload-file',
@@ -38,7 +39,7 @@ export class UploadFileComponent implements OnInit, OnDestroy {
 
   private filterSub?: Subscription;
 
-  constructor(private globalFilterService: GlobalFilterService, private http: HttpClient, private dialogService: ConfirmationDialogService, private snackBar: MatSnackBar) { }
+  constructor(private globalFilterService: GlobalFilterService, private http: HttpClient, private dialogService: ConfirmationDialogService, private snackBar: MatSnackBar, private router: Router) { }
 
   ngOnInit(): void {
     this.filterSub = this.globalFilterService.filter$.subscribe(filters => {
@@ -169,6 +170,9 @@ export class UploadFileComponent implements OnInit, OnDestroy {
           verticalPosition: 'bottom',
           panelClass: ['success-snackbar']
         });
+        if (action.label === 'Submit') {
+            this.router.navigate(['/get-status']);
+          } 
         this.isUploadSuccessful = false;
         this.isSubmitDisabled = true;
         this.uploadedFileNames = [];
