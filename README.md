@@ -96,3 +96,10 @@ APP-NAME
     │   │   └───guards
     │   └───widget-renderer
     └───environments
+
+
+
+
+    It is  configurable for the developers  to choose from which project he wants to create a new project
+    for this 
+   
