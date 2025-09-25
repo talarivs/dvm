@@ -63,12 +63,12 @@ For more information on using the Angular CLI, including detailed command refere
 <!-- run schematics  -->
 npx schematics ./dist/tools/collection.json:create-dvm-app --name=my-dvm-app --dry-run=false
 
-## Create new application
+## Create new application from base project named my-app
 Run this command on terminal:
 
 `npm run create-new-app {APP-NAME}`
 
-After running this command you will get new app created with name specified on the commmand. And folder structure will be like this:
+After running this command you will get new app created with from base app  name specified on the commmand. And folder structure will be like this:
 
 ```text
 APP-NAME
