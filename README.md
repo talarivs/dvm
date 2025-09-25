@@ -60,7 +60,39 @@ For more information on using the Angular CLI, including detailed command refere
 
 
 
+<!-- run schematics  -->
+npx schematics ./dist/tools/collection.json:create-dvm-app --name=my-dvm-app --dry-run=false
 
-## Command to run custom cli commands to create a new app and integraete my app data into new app 
+## Create new application
+Run this command on terminal:
 
-npm run create-new-app my-new-app
+`npm run create-new-app {APP-NAME}`
+
+After running this command you will get new app created with name specified on the commmand. And folder structure will be like this:
+
+```text
+APP-NAME
+├───public
+│   └───assets
+│       ├───chart-listeners-configs
+│       ├───chart-mock-data
+│       ├───charts-config
+│       ├───customer-sales-dropdown-config
+│       ├───dashboard-config
+│       ├───dropdown-filtering-configs
+│       ├───pagination-config
+│       ├───quad-axis-chart-data
+│       ├───side-navbar-config
+│       ├───stats-config
+│       └───table-config
+└───src
+    ├───app
+    │   ├───dashboard
+    │   ├───interceptors
+    │   ├───number-stats
+    │   ├───shared
+    │   │   ├───auth-services
+    │   │   ├───dashboard-payload-services
+    │   │   └───guards
+    │   └───widget-renderer
+    └───environments
