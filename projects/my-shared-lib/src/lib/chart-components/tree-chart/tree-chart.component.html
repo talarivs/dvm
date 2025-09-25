@@ -13,7 +13,8 @@
     </div>
   </div>
   <div class="card-body">
-    <div [id]="data.widgetId" style="height: 80vh;" [hidden]="hasError"></div>
+    <div [id]="data.widgetId" style="height: 75vh;" [hidden]="hasError"></div>
+    <div>Projects with &lt;50K spends are classified as Business continuity projects</div>
     <app-data-error *ngIf="hasError" [message]="errorMessage"></app-data-error>
   </div>
 </div>

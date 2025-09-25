@@ -1,10 +1,40 @@
 {
     "dashboard-name": "Spends Summary - Where is the budget being used",
-    "filters": {
-        "layout": "rows"
-    },
+    "clearGlobalFilters":true,
     "customFilters": {
         "content": [
+            {
+                "name": "Segment",
+                "key": "cleaned_vertical",
+                "type": "dropdown",
+                "isMultiSelect": true,
+                "apiUrl": "/api/v1/phm",
+                "functionName": "SegmentDropdownRead",
+                "respKey": "segments",
+                "includeMasterFilter":true
+            },
+            {
+                "name": "Platform",
+                "key": "final_em",
+                "type": "dropdown",
+                "isMultiSelect": true,
+                "apiUrl": "/api/v1/phm",
+                "functionName": "PlatformDropdownRead",
+                "respKey": "platforms",
+                "dependsOn": "cleaned_vertical",
+                "includeMasterFilter":true
+            },
+            {
+                "name": "Year",
+                "key": "new_year",
+                "type": "dropdown",
+                "isMultiSelect": true,
+                "apiUrl": "/api/v1/phm",
+                "functionName": "YearDropDownReadService",
+                "respKey": "years",
+                "defaultValue": "2025",
+                "includeMasterFilter":true
+            },
             {
                 "name": "Project Type",
                 "key": "source",
@@ -12,7 +42,13 @@
                 "isMultiSelect": true,
                 "apiUrl": "/api/v1/phm",
                 "functionName": "SourceDropdownReadService",
-                "respKey":"sources"
+                "respKey": "sources",
+                "defaultValue": [
+                    "Implementation",
+                    "PPS",
+                    "VPCR",
+                    "VPI"
+                ]
             },
             {
                 "name": "Project Status",
@@ -21,7 +57,7 @@
                 "isMultiSelect": true,
                 "apiUrl": "/api/v1/phm",
                 "functionName": "VpcrStatusDropdownReadService",
-                "respKey":"vpcrStatus"
+                "respKey": "vpcrStatus"
             }
         ]
     },
@@ -55,7 +91,7 @@
                         }
                     ]
                 },
-                   {
+                {
                     "widgetId": "widget2",
                     "type": "line-column-chart",
                     "title": "Spends by Segment",
@@ -82,13 +118,12 @@
                     ]
                 }
             ],
-            "includeMasterFilter":true
+            "includeMasterFilter": true
         },
         {
             "id": "row2",
-             "columns": [
-                
-                  {
+            "columns": [
+                {
                     "widgetId": "widget4",
                     "type": "line-column-chart",
                     "title": "Spends by Range",
@@ -96,7 +131,7 @@
                     "apiUrl": "/phe/spriced/application/list?filter=range",
                     "functionName": "SpendsAnalysisRead",
                     "key": "range",
-                    "responseKey":"spendsForRange",
+                    "responseKey": "spendsForRange",
                     "series": [
                         {
                             "name": "Number of Projects",
@@ -113,7 +148,7 @@
                             "color": "#d9291e"
                         }
                     ],
-                    "includeMasterFilter":true
+                    "includeMasterFilter": true
                 },
                 {
                     "widgetId": "widget3",
@@ -123,7 +158,7 @@
                     "apiUrl": "/phe/spriced/application/list?filter=zone",
                     "functionName": "SpendsAnalysisRead",
                     "key": "zone",
-                    "responseKey":"spendsForZone",
+                    "responseKey": "spendsForZone",
                     "series": [
                         {
                             "name": "Number of Projects",
@@ -140,14 +175,13 @@
                             "color": "#d9291e"
                         }
                     ],
-                    "includeMasterFilter":true
+                    "includeMasterFilter": true
                 }
             ]
         },
-             {
+        {
             "id": "row3",
             "columns": [
-                
                 {
                     "widgetId": "widget6",
                     "type": "line-column-chart",
@@ -156,8 +190,8 @@
                     "apiUrl": "/phe/spriced/application/list?filter=model",
                     "functionName": "SpendsAnalysisRead",
                     "key": "final_em",
-                    "responseKey":"spendsForModel",
-                    "enableScroll":false,
+                    "responseKey": "spendsForModel",
+                    "enableScroll": false,
                     "series": [
                         {
                             "name": "Number of Projects",
@@ -174,9 +208,9 @@
                             "color": "#d9291e"
                         }
                     ],
-                    "includeMasterFilter":true
+                    "includeMasterFilter": true
                 },
-                          {
+                {
                     "widgetId": "widget5",
                     "type": "line-column-chart",
                     "title": "Spends by Portfolio",
@@ -201,7 +235,7 @@
                             "color": "#d9291e"
                         }
                     ],
-                    "includeMasterFilter":true
+                    "includeMasterFilter": true
                 }
             ]
         }

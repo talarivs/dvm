@@ -1,0 +1,54 @@
+export const Menu: any = {
+  'Product Health': [
+    { name: 'Product Metrics', icon: 'bar_chart', path: '/product-metrics' },
+    {
+      name: 'Simulate',
+      icon: 'trending_up',
+      path: '/simulate',
+      children: [
+        { name: 'Basic Simulation', icon: 'timeline', path: '/simulate' },
+        { name: 'Advanced Simulation', icon: 'science', path: '/simulate2' },
+      ],
+    },
+    { name: 'KBF Survey', icon: 'list_alt', path: '/survey' },
+    { name: 'Audit Survey', icon: 'check_circle', path: '/audit' },
+    {
+      name: 'Improvement Tracking',
+      icon: 'track_changes',
+      path: '/impr-tracking',
+    },
+  ],
+  Ideation: [
+    { name: 'Ideas Hopper', icon: 'lightbulb', path: '/ideas-hopper' },
+    { name: 'Sim Planning', icon: 'event_note', path: '/sim-planning' },
+    { name: 'AOP Planning', icon: 'assessment', path: '/aop-planning' },
+  ],
+  'Current Projects': [
+    { name: 'Project List', icon: 'folder_open', path: '/project-list' },
+    { name: 'AOP Management', icon: 'sync', path: '/aop-mgmnt' },
+    {
+      name: 'Spend Analysis',
+      icon: 'request_quote',
+      path: '/spend-analysis',
+      children: [
+        {
+          name: 'Spend Analysis Summary',
+          icon: 'dashboard',
+          path: '/spend-analysis',
+        },
+        {
+          name: 'Spend Analysis Projects',
+          icon: 'dashboard',
+          path: '/spend-analysis-view',
+        },
+      ],
+    },
+  ],
+  'Product Improvement': [
+    {
+      name: 'Spend Effectiveness',
+      icon: 'attach_money',
+      path: '/spend-effectiveness',
+    },
+  ],
+};

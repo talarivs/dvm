@@ -21,7 +21,8 @@
         "isMultiSelect": true,
         "apiUrl": "/api/v1/phm",
         "functionName": "DropdownMarketSegmentRead",
-        "respKey": "segments"
+        "respKey": "segments",
+        "attributeNames": ["cleaned_vertical"]
       },
       {
         "name": "Platform",
@@ -31,7 +32,9 @@
         "apiUrl": "/api/v1/phm",
         "functionName": "DropdownEngineModelRead",
         "respKey": "engineModels",
-        "dependsOn": "cleaned_vertical"
+        "dependsOn": "cleaned_vertical",
+        "attributeNames": ["final_em"]
+
       },
       {
         "name": "Status",

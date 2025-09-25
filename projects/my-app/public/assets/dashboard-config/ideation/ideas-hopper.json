@@ -1,11 +1,30 @@
 {
   "dashboard-name": "Ideas Hopper",
-  "filters": {
-    "layout": "rows",
-    "year_2026":false
-  },
+  "clearGlobalFilters":true,
   "customFilters": {
     "content": [
+      {
+        "name": "Segment",
+        "key": "cleaned_vertical",
+        "type": "dropdown",
+        "isMultiSelect": true,
+        "apiUrl": "/api/v1/phm",
+        "functionName": "SegmentDropdownRead",
+        "respKey": "segments",
+        "includeMasterFilter":true
+
+      },
+      {
+        "name": "Platform",
+        "key": "final_em",
+        "type": "dropdown",
+        "isMultiSelect": true,
+        "apiUrl": "/api/v1/phm",
+        "functionName": "PlatformDropdownRead",
+        "respKey": "platforms",
+        "dependsOn": "cleaned_vertical",
+        "includeMasterFilter":true
+      },
       {
         "name": "Project Type",
         "key": "source",

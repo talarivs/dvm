@@ -52,6 +52,18 @@ export const routes: Routes = [
     data: { configFile: 'product-health/simulate2.json' },
   },
   {
+    path: 'impr-tracking',
+    component: DashboardComponent,
+    canActivate: [AuthGuard],
+    data: { configFile: 'product-health/impr-tracking/impr-tracking.json' },
+  },
+  {
+    path: 'impact-on-phi',
+    component: DashboardComponent,
+    canActivate: [AuthGuard],
+    data: { configFile: 'product-health/impr-tracking/impact-on-phi.json' },
+  },
+  {
     path: 'project-list',
     component: DashboardComponent,
     canActivate: [AuthGuard],
@@ -93,23 +105,12 @@ export const routes: Routes = [
     canActivate: [AuthGuard],
     data: { configFile: 'ideation/ideas-hopper.json' },
   },
+  
   {
-    path: 'impr-tracking',
+    path: 'spend-effectiveness',
     component: DashboardComponent,
     canActivate: [AuthGuard],
-    data: { configFile: 'product-imprvmnt/impr-tracking.json' },
-  },
-  {
-    path: 'spend-effectivness',
-    component: DashboardComponent,
-    canActivate: [AuthGuard],
-    data: { configFile: 'product-imprvmnt/spend-effectivness.json' },
-  },
-  {
-    path: 'impact-on-phi',
-    component: DashboardComponent,
-    canActivate: [AuthGuard],
-    data: { configFile: 'product-imprvmnt/impact-on-phi.json' },
+    data: { configFile: 'product-imprvmnt/spend-effectiveness.json' },
   },
   {
     path: '**',
