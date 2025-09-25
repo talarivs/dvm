@@ -36,15 +36,7 @@ export class BubbleChartComponent implements AfterViewInit, OnDestroy {
       )
       .subscribe((filters) => {
         if (filters?.widgetId === this.data.widgetId) return;
-        // this.loadAndRenderChart(filters.filter);
-        const chartDom = document.getElementById(this.data?.widgetId);
-        if (!chartDom) return;
-
-        if (!this.myChart) {
-          this.myChart = echarts.init(chartDom);
-        }
-        this.myChart.showLoading();
-        this.renderChart();
+        this.loadAndRenderChart(filters.filter);
       });
   }
 
@@ -90,32 +82,6 @@ export class BubbleChartComponent implements AfterViewInit, OnDestroy {
   }
 
   private renderChart(chartData?: any): void {
-    this.chartData = [
-      {
-        x: 0.5,
-        y: 20,
-        label: 'MINING - K50',
-        meta: { segment: 'MINING', model: 'K50' },
-      },
-      {
-        x: 1.0,
-        y: 45,
-        label: 'MINING - QSK95',
-        meta: { segment: 'MINING', model: 'QSK95' },
-      },
-      {
-        x: 2.2,
-        y: 0,
-        label: 'DEFENSE - V903',
-        meta: { segment: 'DEFENSE', model: 'V903' },
-      },
-      {
-        x: 3.0,
-        y: 10,
-        label: 'MINING - QSK60',
-        meta: { segment: 'MINING', model: 'QSK60' },
-      },
-    ];
     const option = {
       xAxis: {
         name: this.data.xAxis,

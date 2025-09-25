@@ -68,7 +68,7 @@ export class TreeDrillDownComponent {
     private service: ConfigService,
     private cdr: ChangeDetectorRef,
     private filterState: GlobalService
-  ) {}
+  ) { }
 
   private destroy$ = new Subject<void>();
   private previousExpansionState: any[] = [];
@@ -130,7 +130,7 @@ export class TreeDrillDownComponent {
   }
 
   private loadAndRenderChart(filters?: any): void {
-    this.service.getApi(this.data.apiUrl,this.data.functionName, filters, this.data).subscribe({
+    this.service.getApi(this.data.apiUrl, this.data.functionName, filters, this.data).subscribe({
       next: (res) => {
         if (!this.data.periodType) {
           this.scoreTree = this.data?.responseKey
@@ -138,18 +138,25 @@ export class TreeDrillDownComponent {
             : res;
         } else {
           this.hasError = false;
-          const match = res.responseData?.find(
-            (item: any) => item?.periodType === this.data.periodType
-          );
-          this.productId=match?.productId;
-          if (match?.drillDownTree) {
-            this.scoreTree = Array.isArray(match.drillDownTree)
-              ? match.drillDownTree
-              : [match.drillDownTree];
-          } else {
-            this.scoreTree = [];
-            this.hasError = true;
-            this.errorMessage = 'No data found for the selected filters.';
+
+          if (this.data.periodType == 'combined') {
+            this.scoreTree=this.mergeDrillDownTrees(res.responseData);
+            this.productId = res.responseData[0]?.productId;
+          }
+          else {
+            const match = res.responseData?.find(
+              (item: any) => item?.periodType === this.data.periodType
+            );
+            this.productId = match?.productId;
+            if (match?.drillDownTree) {
+              this.scoreTree = Array.isArray(match.drillDownTree)
+                ? match.drillDownTree
+                : [match.drillDownTree];
+            } else {
+              this.scoreTree = [];
+              this.hasError = true;
+              this.errorMessage = 'No data found for the selected filters.';
+            }
           }
         }
       },
@@ -159,6 +166,51 @@ export class TreeDrillDownComponent {
       },
     });
   }
+
+ mergeDrillDownTrees(data: any[]) {
+  // Helper function to merge nodes recursively
+  function mergeNodes(startNode: any, endNode: any): any {
+    const merged: any = {
+      name: startNode?.name || endNode?.name,
+      score: startNode?.score ?? null,
+      endScore: endNode?.score ?? null
+    };
+
+    // If node has children, merge them too
+    if (startNode?.children || endNode?.children) {
+      const allNames = new Set([
+        ...(startNode?.children?.map((c: any) => c.name) || []),
+        ...(endNode?.children?.map((c: any) => c.name) || [])
+      ]);
+
+      merged.children = Array.from(allNames).map((name) =>
+        mergeNodes(
+          startNode?.children?.find((c: any) => c.name === name),
+          endNode?.children?.find((c: any) => c.name === name)
+        )
+      );
+    }
+
+    return merged;
+  }
+
+  // Get START and END trees
+  const startTree = data.find((d) => d.periodType === "START")?.drillDownTree || [];
+  const endTree = data.find((d) => d.periodType === "END")?.drillDownTree || [];
+
+  const allNames = new Set([
+    ...startTree.map((n: any) => n.name),
+    ...endTree.map((n: any) => n.name)
+  ]);
+
+  return Array.from(allNames).map((name) =>
+    mergeNodes(
+      startTree.find((n: any) => n.name === name),
+      endTree.find((n: any) => n.name === name)
+    )
+  );
+}
+
 
   ngOnDestroy() {
     this.destroy$.next();

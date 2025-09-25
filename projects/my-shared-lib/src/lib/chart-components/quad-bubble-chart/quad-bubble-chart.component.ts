@@ -79,7 +79,6 @@ export class QuadBubbleChartComponent implements OnInit {
         takeUntil(this.destroy$)
       )
       .subscribe((filters) => {
-        console.log(filters)
         this.filters = { ...filters.filter };
         this.getChartData(filters.filter);
       });
@@ -382,7 +381,7 @@ export class QuadBubbleChartComponent implements OnInit {
         shadowColor: 'rgba(0, 0, 0, 0.35)',
         shadowOffsetY: 10,
       },
-      data: data[key].map((point: any) => {
+      data: data[key]?.map((point: any) => {
         const [x, y] = point.value;
         const actualQuadrant = this.getQuadrant(x, y);
         const expectedQuadrant = key;
