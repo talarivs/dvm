@@ -6,7 +6,7 @@ export interface User {
 
 export const users: User[] = [
   {
-    "Role": "g_CPHM_phi_general_user",
+    "Role": "g_CPHM_phi_product_managers",
     "Email": "alejandro.polanco@cummins.com",
     "WWID": ""
   },
@@ -86,11 +86,6 @@ export const users: User[] = [
     "WWID": ""
   },
   {
-    "Role": "g_CPHM_phi_general_user",
-    "Email": "nagaswetha.ts@cummins.com",
-    "WWID": ""
-  },
-  {
     "Role": "g_CPHM_phi_surveyonly_user",
     "Email": "m.srinivas@cummins.com",
     "WWID": ""
@@ -106,7 +101,7 @@ export const users: User[] = [
     "WWID": ""
   },
   {
-    "Role": "g_CPHM_phi_general_user",
+    "Role": "g_CPHM_phi_product_managers",
     "Email": "scott.a.files@cummins.com",
     "WWID": ""
   },
@@ -116,7 +111,7 @@ export const users: User[] = [
     "WWID": ""
   },
   {
-    "Role": "g_CPHM_phi_general_user",
+    "Role": "g_CPHM_phi_product_managers",
     "Email": "edmonds.brown@cummins.com",
     "WWID": ""
   },
@@ -126,12 +121,12 @@ export const users: User[] = [
     "WWID": ""
   },
   {
-    "Role": "g_CPHM_phi_general_user",
+    "Role": "g_CPHM_phi_product_managers",
     "Email": "chengcheng.gong@cummins.com",
     "WWID": ""
   },
   {
-    "Role": "g_CPHM_phi_general_user",
+    "Role": "g_CPHM_phi_product_managers",
     "Email": "nebil.awad.baqhum@cummins.com",
     "WWID": ""
   },
@@ -141,7 +136,7 @@ export const users: User[] = [
     "WWID": ""
   },
   {
-    "Role": "g_CPHM_phi_general_user",
+    "Role": "g_CPHM_phi_product_managers",
     "Email": "chuka.adibuah@cummins.com",
     "WWID": ""
   },
@@ -151,22 +146,22 @@ export const users: User[] = [
     "WWID": ""
   },
   {
-    "Role": "g_CPHM_phi_general_user",
+    "Role": "g_CPHM_phi_product_managers",
     "Email": "smita.debnath@cummins.com",
     "WWID": ""
   },
   {
-    "Role": "g_CPHM_phi_general_user",
+    "Role": "g_CPHM_phi_product_managers",
     "Email": "venkatesh.tanguturi@cummins.com",
     "WWID": ""
   },
   {
-    "Role": "g_CPHM_phi_general_user",
+    "Role": "g_CPHM_phi_product_managers",
     "Email": "virginia.veruette-maya@cummins.com",
     "WWID": ""
   },
   {
-    "Role": "g_CPHM_phi_general_user",
+    "Role": "g_CPHM_phi_product_managers",
     "Email": "cameron.briggs@cummins.com",
     "WWID": ""
   },
@@ -401,18 +396,18 @@ export const users: User[] = [
     "WWID": ""
   },
   {
-    "Role": "g_CPHM_phi_general_user",
+    "Role": "g_CPHM_phi_product_managers",
     "Email": "nagaswetha.ts@cummins.com",
     "WWID": ""
   },
   {
     "Role": "g_CPHM_phi_surveyonly_user",
-    "Email": "M.Srinivas@cummins.com",
+    "Email": "m.srinivas@cummins.com",
     "WWID": ""
   },
   {
     "Role": "g_CPHM_phi_general_user",
-    "Email": "Justin.D.Blomenberg@cummins.com",
+    "Email": "justin.d.blomenberg@cummins.com",
     "WWID": ""
   },
   {
