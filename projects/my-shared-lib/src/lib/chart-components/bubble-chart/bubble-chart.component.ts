@@ -1,10 +1,13 @@
 import { AfterViewInit, Component, Input, OnDestroy } from '@angular/core';
 import * as echarts from 'echarts';
 import { ConfigService } from '../../shared-services/config.service';
-import { GlobalFilterService } from '../../shared-services/global-filter-service';
+import { auditTime, filter, Subject, takeUntil } from 'rxjs';
+import { GlobalService } from '../../shared-services/global.service';
+import { DataErrorComponent } from "../../global-components/data-error/data-error.component";
+import { CommonModule } from '@angular/common';
 @Component({
   selector: 'app-bubble-chart',
-  imports: [],
+  imports: [DataErrorComponent,CommonModule],
   standalone: true,
   templateUrl: './bubble-chart.component.html',
   styleUrl: './bubble-chart.component.scss'
@@ -12,42 +15,73 @@ import { GlobalFilterService } from '../../shared-services/global-filter-service
 export class BubbleChartComponent implements AfterViewInit, OnDestroy {
   @Input() data!: any;
   private myChart!: echarts.ECharts;
-
+  public hasError = false;
+  public errorMessage = '';
+  private unSubscribe$: Subject<void> = new Subject();
+  private chartData: any = null;
   constructor(
-    private configService: ConfigService,
-    private globalFilterService: GlobalFilterService
+     private configService: ConfigService,
+     private filterState: GlobalService,
    ) {
-    this.globalFilterService.filter$.subscribe((filters) => {
-      if (Object.keys(filters).length !== 0) {
-        this.loadAndRenderChart(filters);
-      }
-    });
+
   }
 
-  ngAfterViewInit(): void {
-    this.loadAndRenderChart();
-  }
-
-  private loadAndRenderChart(filters?: any): void {
-    const chartDom = document.getElementById(this.data.widgetId);
-    if (!chartDom) return;
-
-    if (!this.myChart) {
-      this.myChart = echarts.init(chartDom);
+   private destroy$ = new Subject<void>();
+  
+    ngAfterViewInit() {
+      this.filterState.filters$
+        .pipe(
+          // short delay to collect rapid emissions
+          auditTime(1000),
+          filter((filters) => filters !== null && filters !== undefined),
+          takeUntil(this.destroy$)
+        )
+        .subscribe(filters => {
+          if (filters?.widgetId === this.data.widgetId) return;
+          setTimeout(() => this.loadAndRenderChart(filters.filter), 0);
+        });
     }
+  
 
-    this.myChart.showLoading();
-
-    this.configService.getConfig(this.data.apiUrl, filters).subscribe({
-      next: (res) => {
-        this.renderChart(res?.data);
-        this.addResizeListener();
-      },
-      error: () => {
-        this.myChart.showLoading();
-      }
-    });
-  }
+   private loadAndRenderChart(filters?: any): void {
+     const chartDom = document.getElementById(this.data?.widgetId);
+     if (!chartDom) return;
+ 
+     if (!this.myChart) {
+       this.myChart = echarts.init(chartDom);
+     }
+     this.myChart.showLoading();
+     this.configService.getApi(this.data.apiUrl,this.data.functionName, filters, this.data)
+       .pipe(takeUntil(this.unSubscribe$))
+       .subscribe({
+         next: (res) => {
+           this.chartData = this.data?.responseKey ? res[0][this.data.responseKey] : res;
+           // Handle empty or invalid data
+           const isEmpty =
+             !this.chartData ||
+             !this.chartData.categories?.length;
+ 
+ 
+           if (isEmpty) {
+             this.hasError = true;
+             this.errorMessage = 'No data found for the selected filters.';
+             this.myChart.clear();
+           } else {
+             this.hasError = false;
+             this.renderChart(this.chartData);
+           }
+ 
+           this.myChart.hideLoading();
+           window.addEventListener('resize', this.resizeChart);
+         },
+         error: (err) => {
+           this.hasError = true;
+           this.errorMessage = 'No Data available for the chart.';
+           this.myChart?.clear();
+           this.myChart.hideLoading();
+         }
+       });
+   }
 
   private renderChart(chartData?: { points: any[] }): void {
 

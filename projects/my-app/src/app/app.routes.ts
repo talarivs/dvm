@@ -100,6 +100,12 @@ export const routes: Routes = [
     data: { configFile: 'product-imprvmnt/impr-tracking.json' },
   },
   {
+    path: 'spend-effectivness',
+    component: DashboardComponent,
+    canActivate: [AuthGuard],
+    data: { configFile: 'product-imprvmnt/spend-effectivness.json' },
+  },
+  {
     path: 'impact-on-phi',
     component: DashboardComponent,
     canActivate: [AuthGuard],
