@@ -3,11 +3,11 @@
     "data":
         {
             "min": 0,
-            "max": 3,
+            "max": 5,
             "step": 1,
             "rangeStart": 0,
-            "rangeEnd": 3,
-            "name": "Years Of Price Change"   
+            "rangeEnd": 5,
+            "name": "Years of Price Change"   
         }
 
 }

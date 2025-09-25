@@ -5,7 +5,7 @@ import { ConfigService } from '../../shared-services/config.service';
 import { GlobalFilterService } from '../../shared-services/global-filter-service';
 import { formatStat, commaSeparatedValue, formatDecimalWithCommas } from '../../utils/format.utils';
 import { DataErrorComponent } from '../../global-components/data-error/data-error.component';
-import { Subject, takeUntil } from 'rxjs';
+import { debounceTime, Subject, switchMap, takeUntil } from 'rxjs';
 
 @Component({
   selector: 'app-horizontal-bar-chart',
@@ -31,27 +31,56 @@ export class HorizontalBarChartComponent implements AfterViewInit, OnDestroy {
 
   ngAfterViewInit(): void {    
     this.globalFilterService.filter$
-    .pipe(takeUntil(this.unSubscribe$))
-    .subscribe((filters) => {
-      const triggerWidgetId = filters?.widgetId;
-      const listenerIds = this.data?.filterListner || [];
+      .pipe(
+        takeUntil(this.unSubscribe$),
+        switchMap((filters) => {
+          const triggerWidgetId = filters?.widgetId;
+          const listenerIds = this.data?.filterListner || [];
 
-      if (triggerWidgetId && !listenerIds.includes(triggerWidgetId)) return;
+          if (triggerWidgetId && triggerWidgetId !== this.data.widgetId && !listenerIds.includes(triggerWidgetId)) {
+            return;
+          }
 
-      const filterKey = this.data?.filterKey || 'category';
-      const selected = filters?.requestParams?.[filterKey]?.[0] || null;
-      this.selectedCategory = selected;
+          const filterKey = this.data?.filterKey || 'category';
+          const selected = filters?.requestParams?.[filterKey]?.[0] || null;
+          this.selectedCategory = selected;
 
-      this.loadAndRenderChart(filters);
+          return this.loadAndRenderChart(filters);
 
+          // if (Object.keys(filters).length !== 0) {
+          //   this.loadAndRenderChart(filters);
+          // }
+        })
+      )
+      .subscribe({
+        next: (res: any) => {
+          const chartData = res?.data;
 
-      // if (Object.keys(filters).length !== 0) {
-      //   this.loadAndRenderChart(filters);
-      // }
-    });
+          const isEmpty =
+            !chartData || (Array.isArray(chartData) && chartData.length === 0);
+          if (isEmpty) {
+            this.hasError = true;
+            this.errorMessage = 'No data available for the selected filters.';
+            this.myChart.clear();
+          } else {
+            this.hasError = false;
+            this.renderChart(chartData);
+            this.addResizeListener();
+          }
+
+          this.myChart.hideLoading();
+        },
+        error: (err) => {
+          this.hasError = true;
+          this.errorMessage = 'No Data available for the chart.';
+          this.myChart.clear();
+          this.myChart.hideLoading();
+        },
+      });
   }
 
-  private loadAndRenderChart(filters?: any): void {
+
+  private loadAndRenderChart(filters?: any): any {
     this.currentFilters = filters;
     const chartDom = document.getElementById(this.data?.widgetId);
     if (!chartDom) return;
@@ -62,35 +91,12 @@ export class HorizontalBarChartComponent implements AfterViewInit, OnDestroy {
 
     this.myChart.showLoading();
 
-    this.configService.getConfig(this.data.apiUrl, {
+  return  this.configService.getConfig(this.data.apiUrl, {
       ...filters,
       useQueryParams: this.data?.useQueryParams || false
     })
     .pipe(takeUntil(this.unSubscribe$))
-    .subscribe({
-      next: (res) => {
-        const chartData = res?.data;
-
-        const isEmpty = !chartData || (Array.isArray(chartData) && chartData.length === 0);
-        if (isEmpty) {
-          this.hasError = true;
-          this.errorMessage = 'No data available for the selected filters.';
-          this.myChart.clear();
-        } else {
-          this.hasError = false;
-          this.renderChart(chartData);
-          this.addResizeListener();
-        }
-
-        this.myChart.hideLoading();
-      },
-      error: (err) => {
-        this.hasError = true;
-        this.errorMessage = 'No Data available for the chart.';
-        this.myChart.clear();
-        this.myChart.hideLoading();
-      }
-    });
+    
   }
 
 

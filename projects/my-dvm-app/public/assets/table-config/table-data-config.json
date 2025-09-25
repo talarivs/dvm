@@ -1,0 +1,33 @@
+{
+  "data": [
+    {
+      "option_name": "Option A",
+      "current_option_price": 100,
+      "proposed_option_price": 120,
+      "difference": 20,
+      "common_non_common_uid_segment_desc": "Common"
+    },
+    {
+      "option_name": "Option B",
+      "current_option_price": 150,
+      "proposed_option_price": 140,
+      "difference": -10,
+      "common_non_common_uid_segment_desc": "Non-Common"
+    },
+    {
+      "option_name": "Option C",
+      "current_option_price": 180,
+      "proposed_option_price": 140,
+      "difference": -40,
+      "common_non_common_uid_segment_desc": "Common"
+    },
+    {
+      "option_name": "Option D",
+      "current_option_price": 200,
+      "proposed_option_price": 340,
+      "difference": 140,
+      "common_non_common_uid_segment_desc": "Non-Common"
+    }
+  ]
+}
+
