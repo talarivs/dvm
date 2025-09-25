@@ -75,6 +75,15 @@ function integrateFullApp(options: Schema): Rule {
           source: 'projects/my-app/public',
           target: `${newAppPath}/public`,
         },
+        // Single files
+        {
+          source: 'projects/my-app/src/index.html',
+          target: `${newAppPath}/src/index.html`,
+        },
+        {
+          source: 'projects/my-app/src/styles.scss',
+          target: `${newAppPath}/src/styles.scss`,
+        }
       ];
 
       for (const { source, target } of pathsToCopy) {
