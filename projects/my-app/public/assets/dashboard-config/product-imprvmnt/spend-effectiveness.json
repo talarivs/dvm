@@ -1,0 +1,47 @@
+{
+    "dashboard-name": "Spend Effectiveness",
+    "clearGlobalFilters": true,
+    "customFilters": {
+        "content": [
+            {
+                "name": "Segment",
+                "key": "cleaned_vertical",
+                "type": "dropdown",
+                "isMultiSelect": true,
+                "apiUrl": "/api/v1/phm",
+                "functionName": "SegmentDropdownRead",
+                "respKey": "segments",
+                "includeMasterFilter": true
+            },
+            {
+                "name": "Platform",
+                "key": "final_em",
+                "type": "dropdown",
+                "isMultiSelect": true,
+                "apiUrl": "/api/v1/phm",
+                "functionName": "PlatformDropdownRead",
+                "respKey": "platforms",
+                "dependsOn": "cleaned_vertical",
+                "includeMasterFilter": true
+            }
+        ]
+    },
+    "pageContent": [
+        {
+            "id": "row1",
+            "columns": [
+                {
+                    "widgetId": "bubblechart",
+                    "type": "bubble-chart",
+                    "title": "Spend vs Combined SE with Segment and Engine Model Labels",
+                    "class": " col-12 col-md-6 col-sm-12 col-lg-12",
+                    "apiUrl": "/api/v1/phm",
+                    "functionName": "SpendEffectivenessRead",
+                    "xAxis": "Spend ($M)",
+                    "yAxis": "Combined SE",
+                    "height": "60vh"
+                }
+            ]
+        }
+    ]
+}

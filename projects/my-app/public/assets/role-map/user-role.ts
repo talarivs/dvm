@@ -15,7 +15,8 @@ export const RoleMenu: any = {
     '/spend-analysis-view',    
     '/simulate2',
     '/impr-tracking',
-    '/impact-on-phi'
+    '/impact-on-phi',
+    '/spend-effectiveness'
   ],
   g_CPHM_phi_surveyonly_user: ['/survey','/','/landing-page'],
   g_CPHM_phi_phionly_user: [

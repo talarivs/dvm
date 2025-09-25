@@ -6,6 +6,7 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 import { OverlayModule } from '@angular/cdk/overlay';
 import { KeycloakService } from 'keycloak-angular';
 import { filter } from 'rxjs';
+import { ConfigService } from '../../../../my-shared-lib/src/lib/shared-services/config.service';
 
 // Allow optional children for nested submenus
 interface MenuItem {
@@ -35,39 +36,7 @@ export class TopBarComponent {
   isLandingPage: boolean = false;
   currentRoute: string = ''; // Variable to track the current route
 
-  menu: Menu = {
-    'Product Health': [
-      { name: 'Product Metrics', icon: 'bar_chart', path: '/product-metrics' },
-      { name: 'Simulate', icon: 'trending_up', path: '/simulate',
-        children: [
-          { name: 'Simulate 1.0', icon: 'trending_up', path: '/simulate' },
-          { name: 'Simulate 2.0', icon: 'trending_up', path: '/simulate2' },
-        ]
-       },
-      { name: 'KBF Survey', icon: 'list_alt', path: '/survey' },
-      { name: 'Audit Survey', icon: 'check_circle', path: '/audit' },
-    ],
-    'Ideation': [
-      { name: 'Ideas Hopper', icon: 'lightbulb', path: '/ideas-hopper' },
-      { name: 'Sim Planning', icon: 'event_note', path: '/sim-planning' },
-      { name: 'AOP Planning', icon: 'assessment', path: '/aop-planning' },
-    ],
-    'Current Projects': [
-      { name: 'Project List', icon: 'folder_open', path: '/project-list' },
-      { name: 'AOP Management', icon: 'sync', path: '/aop-mgmnt' },
-      {
-        name: 'Spend Analysis', icon: 'request_quote', path: '/spend-analysis',
-        children: [
-          { name: 'Spend Analysis Summary', icon: 'dashboard', path: '/spend-analysis' },
-          { name: 'Spend Analysis Projects', icon: 'dashboard', path: '/spend-analysis-view' },
-        ]
-      },
-    ],
-    'Product Improvement': [
-      { name: 'Impact Simulation', icon: 'stacked_line_chart', path: '/' },
-      { name: 'Improvement Tracking', icon: 'track_changes', path: '/impr-tracking' },
-    ],
-  };
+  menu:any;
 
   // Create a routeMap that maps each route (including submenus) to its main menu key
   routeMap: { [key: string]: string } = {};
@@ -75,15 +44,17 @@ export class TopBarComponent {
   constructor(
     private router: Router,
     private keycloakService: KeycloakService,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    private service:ConfigService
   ) {
+    this.menu=this.service.getMenuItems();
     // Generate the routeMap dynamically by iterating over the menu
     Object.keys(this.menu).forEach(mainMenu => {
-      this.menu[mainMenu].forEach(item => {
+      this.menu[mainMenu].forEach((item: { path: string | number; children: any[]; }) => {
         this.routeMap[item.path] = mainMenu; // Map each path to its main menu
         if (item.children) {
           // If the item has children, map each child path as well
-          item.children.forEach(child => {
+          item.children.forEach((child: { path: string | number; }) => {
             this.routeMap[child.path] = mainMenu;
           });
         }

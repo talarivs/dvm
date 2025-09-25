@@ -1,11 +1,40 @@
 {
     "dashboard-name": "Project List",
-    "filters": {
-        "layout": "rows",
-        "year_2026": false
-    },
+    "clearGlobalFilters":true,
     "customFilters": {
         "content": [
+            {
+                "name": "Segment",
+                "key": "cleaned_vertical",
+                "type": "dropdown",
+                "isMultiSelect": true,
+                "apiUrl": "/api/v1/phm",
+                "functionName": "SegmentDropdownRead",
+                "respKey": "segments",
+                "includeMasterFilter":true
+            },
+            {
+                "name": "Platform",
+                "key": "final_em",
+                "type": "dropdown",
+                "isMultiSelect": true,
+                "apiUrl": "/api/v1/phm",
+                "functionName": "PlatformDropdownRead",
+                "respKey": "platforms",
+                "dependsOn": "cleaned_vertical",
+                "includeMasterFilter":true
+            },
+            {
+                "name": "Year",
+                "key": "new_year",
+                "type": "dropdown",
+                "isMultiSelect": true,
+                "apiUrl": "/api/v1/phm",
+                "functionName": "YearDropDownReadService",
+                "respKey": "years",
+                "defaultValue": "2025",
+                "includeMasterFilter":true
+            },
             {
                 "name": "Project Type",
                 "key": "source",
@@ -13,7 +42,8 @@
                 "isMultiSelect": false,
                 "apiUrl": "/api/v1/phm",
                 "functionName": "SourceDropdownReadService",
-                "respKey": "sources"
+                "respKey": "sources",
+                "defaultValue": "VPCR"
             }
         ]
     },
@@ -101,8 +131,8 @@
                     "editMode": false,
                     "costFilter": true,
                     "includeMasterFilter": true,
-                    "downloadDataUrl":"/phe/spriced/application/export",
-                    "downloadFunctionName":"ProjectListExportService"
+                    "downloadDataUrl": "/phe/spriced/application/export",
+                    "downloadFunctionName": "ProjectListExportService"
                 }
             ]
         }

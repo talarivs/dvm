@@ -3,6 +3,7 @@ import { Component } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { Router } from '@angular/router';
 import { SideNavbarComponent } from '../../../../my-shared-lib/src/lib/chart-components/side-navbar/side-navbar.component';
+import { ConfigService } from '../../../../my-shared-lib/src/lib/shared-services/config.service';
 // import { GlobalFilterComponent } from '../../../components/global-filter/global-filter.component';
 
 @Component({
@@ -17,50 +18,13 @@ export class LandingPageComponent {
   selectedLabel: any;
   private hideMenuTimer: any;
   menuPosition: string = 'top-right';
-  menu: any = {
-    'Product Health': [
-      { name: 'Product Metrics', icon: 'bar_chart', path: '/product-metrics' },
-      { name: 'Simulate', icon: 'trending_up', path: '/simulate' },
-      { name: 'KBF Survey', icon: 'list_alt', path: '/survey' },
-      { name: 'Audit Survey', icon: 'check_circle', path: '/audit' },
-    ],
-    Ideation: [
-      { name: 'Ideas Hopper', icon: 'lightbulb', path: '/ideas-hopper' },
-      { name: 'Sim Planning', icon: 'event_note', path: '/sim-planning' },
-      { name: 'AOP Planning', icon: 'assessment', path: '/aop-planning' },
-      
-      
-    ],
-    'Current Projects': [
-      {
-        name: 'Project List',
-        icon: 'folder_open',
-        path: '/project-list',
-      },
-      {
-        name: 'Spend Analysis',
-        icon: 'request_quote',
-        path: '/spend-analysis',
-      },
-      {
-        name: 'AOP Management',
-        icon: 'sync',
-        path: '/aop-mgmnt',
-      },
-    ],
-    'Product Improvement': [
-      {
-        name: 'Impact Simulation',
-        icon: 'stacked_line_chart',
-        path: '/',
-      },
-      { name: 'Improvement Tracking', icon: 'track_changes', path: '/impr-tracking' },
-    ],
-  };
+  menu: any;
 
-  constructor(private router: Router) {}
+  constructor(private router: Router,private service:ConfigService) {}
 
   onQuadrantEnter(name: string) {
+    this.menu=this.service.getMenuItems();
+
     if (this.hideMenuTimer) {
       clearTimeout(this.hideMenuTimer);
     }
