@@ -27,12 +27,16 @@
             "columns": [
                 {
                     "widgetId": "widgetTable",
-                    "functionName": "DropdownWorkflowRead",
+                    "functionName": "GetStatus",
                     "version": "1.0",
                     "attributeNames": [
-                        "workflows"
+                        "workflow_id",
+                        "commit_status",
+                        "transaction_start_time",
+                        "transaction_end_time",
+                        "error_stack"
                     ],
-                    "entity": "workflow_store",
+                    "entity": "audit_trace",
                     "type": "dynamic-edit-table",
                     "class": "col-12 col-md-5 col-sm-12 col-lg-12",
                     "title": "cspec-table",
@@ -40,10 +44,7 @@
                     "isPagination": true,
                     "useQueryParam": true,
                     "isEditable": false,
-                    "method":"get",
-                    "skipDefaultPayload": true
-                    
-                    
+                    "method": "post"
                 }
             ]
         }

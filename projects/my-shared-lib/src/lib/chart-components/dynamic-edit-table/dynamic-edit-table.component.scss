@@ -166,6 +166,14 @@
   background: #f9fafb; // A light grey background
 }
 
+.table-wrapper.locked .custom-table tbody tr {
+  background-color: #eeeeee; /* Light grey for locked rows */
+}
+
+.table-wrapper.locked .custom-table tbody tr:hover td {
+  background-color: #eeeeee; /* Ensure hover doesn't change color */
+}
+
 .btn-cancel {
   background-color: #f44336 !important; /* Red */
   color: white !important;
