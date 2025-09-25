@@ -96,6 +96,31 @@
                       : { 'background-color': '#adacac90' }
                   "
                 />
+                <input
+                  *ngIf="
+                    data.periodType === 'combined' &&
+                    node.name !== 'Largest OEM' &&
+                    node.name !== 'Certification Config'
+                  "
+                  class="score-box"
+                  type="text"
+                  [value]="node.endScore"
+                  disabled="true"
+                  [ngStyle]="
+                    !data.editable && scores?.includes(node.name)
+                      ? {
+                          'background-color':
+                            node.score >= 0 && node.score < 4
+                              ? '#c4312b'
+                              : node.score >= 4 && node.score < 8
+                              ? '#FFFF66'
+                              : node.score >= 8 && node.score <= 10
+                              ? '#4CAF50'
+                              : '#adacac90'
+                        }
+                      : { 'background-color': '#adacac90' }
+                  "
+                />
 
                 <input
                   *ngIf="data.editable"

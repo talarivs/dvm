@@ -50,5 +50,10 @@ export const Menu: any = {
       icon: 'attach_money',
       path: '/spend-effectiveness',
     },
+     {
+      name: 'Improvement Tracking',
+      icon: 'track_changes',
+      path: '/',
+    },
   ],
 };
