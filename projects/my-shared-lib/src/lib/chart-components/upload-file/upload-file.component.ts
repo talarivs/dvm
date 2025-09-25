@@ -214,6 +214,7 @@ export class UploadFileComponent implements OnInit, OnDestroy {
               verticalPosition: 'bottom',
               panelClass: ['success-snackbar']
             });
+            this.globalFilterService.clearAllFilters();
           }
         },
         error: (err) => {

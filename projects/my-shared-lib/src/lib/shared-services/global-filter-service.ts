@@ -80,8 +80,9 @@ export class GlobalFilterService {
   }
 
   clearAllFilters() {
-    this.filterSubject.next({ queryParams: {}, requestParams: {}, widgetId: null });
+    this.filters = { queryParams: {}, requestParams: {} };
     this.selectedFilters = {};
+    this.filterSubject.next({ ...this.filters, widgetId: null });
     this.currentSelectedFilter.next('');
   }
 

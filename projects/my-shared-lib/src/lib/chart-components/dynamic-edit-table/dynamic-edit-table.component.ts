@@ -296,7 +296,7 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
                 this.isSubmitDisabled = true;
                 this.isAddRecordDisabled = false;
                 this.isTableLocked = false;
-                setTimeout(() => window.location.reload(), 300);
+                this.globalFilterService.clearAllFilters();
               }
             }
           },
@@ -320,7 +320,7 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
         this.isSubmitDisabled = true;
         this.isAddRecordDisabled = false;
         this.isTableLocked = false;
-        setTimeout(() => window.location.reload(), 500);
+        this.globalFilterService.clearAllFilters();
       }
     };
 

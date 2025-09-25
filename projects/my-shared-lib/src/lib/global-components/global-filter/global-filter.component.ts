@@ -66,6 +66,17 @@ export class GlobalFilterComponent {
   ) {}
 
   ngOnInit(): void {
+    this.globalFilterService.filter$.subscribe(filters => {
+      const queryParams = filters.queryParams || {};
+      const requestParams = filters.requestParams || {};
+      const isReset = Object.keys(queryParams).length === 0 && Object.keys(requestParams).length === 0;
+      if (isReset) {
+          this.filterForm.reset({}, { emitEvent: false });
+          this.selectedKey = '';
+          this.autoPatchedKeys.clear();
+          this.manualSelection.clear();
+      }
+    });
     const { apiUrl } = this.config;
     this.filters = this.config?.content || [];
     const queryParams = this.route?.snapshot?.queryParams;
@@ -351,21 +362,7 @@ export class GlobalFilterComponent {
 
 
   resetButton() {
-    this.filterForm.reset();
-    this.selectedKey = '';
-    this.autoPatchedKeys.clear();
-    this.manualSelection.clear();
-    // Reset GlobalFilterService state
-    const defaultFilters = {
-      queryParams: {},
-      requestParams: {},
-      widgetId: null
-    };
-
-    
-
-    // Notify subscribers (like charts and stat cards) of the reset
-    this.globalFilterService.updateAllFilters(defaultFilters);
+    this.globalFilterService.clearAllFilters();
   }
 
   isFilterVisible(filter: any): boolean {
