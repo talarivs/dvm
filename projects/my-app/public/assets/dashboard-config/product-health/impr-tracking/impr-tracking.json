@@ -10,7 +10,8 @@
                 "isMultiSelect": false,
                 "apiUrl": "/api/v1/phm",
                 "functionName": "DropdownMarketSegmentRead",
-                "respKey": "segments"
+                "respKey": "segments",
+                "attributeNames": ["cleaned_vertical"]
             },
             {
                 "name": "Platform",
@@ -20,7 +21,8 @@
                 "apiUrl": "/api/v1/phm",
                 "functionName": "DropdownEngineModelRead",
                 "respKey": "engineModels",
-                "dependsOn": "cleaned_vertical"
+                "dependsOn": "cleaned_vertical",
+                "attributeNames": ["final_em"]
             },
             {
                 "name": "Start Date",
@@ -80,35 +82,18 @@
                                 {
                                     "widgetId": "startdate",
                                     "type": "tree-drill-down",
-                                    "height":"30vh",
-                                    "title": "Score",
+                                    "height":"70vh",
+                                    "title": "Actual to Actual",
                                     "class": "col-12 col-md-6 col-sm-12 col-lg-12",
                                     "apiUrl": "/api/v1/phm",
                                     "functionName": "ProductDrillDown",
                                     "definitionUrl": "assets/definitions.json",
                                     "editable": false,
-                                    "periodType":"START",
+                                    "periodType":"combined",
                                     "updateOnclick":false
                                 }
                             ]
-                        },
-                        {
-                            "id": "enddaterow",
-                            "columns": [
-                                {
-                                    "widgetId": "enddate",
-                                    "type": "tree-drill-down",
-                                    "height":"30vh",
-                                    "title": "Improved Score",
-                                    "class": "col-12 col-md-6 col-sm-12 col-lg-12",
-                                    "apiUrl": "/api/v1/phm",
-                                    "functionName": "ProductDrillDown",
-                                    "definitionUrl": "assets/definitions.json",
-                                    "editable": false,
-                                    "periodType":"END"
-                                }
-                            ]
-                        }
+                        }   
                     ]
                 }
             ]

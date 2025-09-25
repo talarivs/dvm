@@ -1,11 +1,41 @@
 {
   "dashboard-name": "AOP Management",
-  "filters": {
-    "layout": "rows",
-    "year_2026": false
-  },
+  "clearGlobalFilters":true,
   "customFilters": {
     "content": [
+      {
+        "name": "Segment",
+        "key": "cleaned_vertical",
+        "type": "dropdown",
+        "isMultiSelect": true,
+        "apiUrl": "/api/v1/phm",
+        "functionName": "SegmentDropdownRead",
+        "respKey": "segments",
+        "includeMasterFilter":true
+
+      },
+      {
+        "name": "Platform",
+        "key": "final_em",
+        "type": "dropdown",
+        "isMultiSelect": true,
+        "apiUrl": "/api/v1/phm",
+        "functionName": "PlatformDropdownRead",
+        "respKey": "platforms",
+        "dependsOn": "cleaned_vertical",
+        "includeMasterFilter":true
+      },
+      {
+        "name": "Year",
+        "key": "new_year",
+        "type": "dropdown",
+        "isMultiSelect": true,
+        "apiUrl": "/api/v1/phm",
+        "functionName": "YearDropDownReadService",
+        "respKey": "years",
+        "defaultValue": "2026",
+        "includeMasterFilter":true
+      },
       {
         "name": "PPN",
         "key": "source",
@@ -14,28 +44,52 @@
         "data": [
           {
             "viewValue": "Quality",
-            "source": ["Implementation", "PPS", "VPCR"],
-            "vpcr_type": ["Quality", "PPS/Quality"]
+            "source": [
+              "Implementation",
+              "PPS",
+              "VPCR"
+            ],
+            "vpcr_type": [
+              "Quality",
+              "PPS/Quality"
+            ]
           },
           {
             "viewValue": "Customer Tailoring",
-            "source": ["VPCR", "VPI"],
-            "vpcr_type": ["Customer Tailoring"]
+            "source": [
+              "VPCR",
+              "VPI"
+            ],
+            "vpcr_type": [
+              "Customer Tailoring"
+            ]
           },
           {
             "viewValue": "Manufacturing",
-            "source": ["VPCR"],
-            "vpcr_type": ["Manufacturing"]
+            "source": [
+              "VPCR"
+            ],
+            "vpcr_type": [
+              "Manufacturing"
+            ]
           },
           {
             "viewValue": "Sourcing",
-            "source": ["VPCR"],
-            "vpcr_type": ["Sourcing"]
+            "source": [
+              "VPCR"
+            ],
+            "vpcr_type": [
+              "Sourcing"
+            ]
           },
           {
             "viewValue": "Others",
-            "source": ["Field Action Plan"],
-            "vpcr_type": ["FAP"]
+            "source": [
+              "Field Action Plan"
+            ],
+            "vpcr_type": [
+              "FAP"
+            ]
           }
         ]
       }
@@ -149,8 +203,8 @@
           ],
           "editMode": false,
           "includeMasterFilter": true,
-          "downloadDataUrl":"/phe/spriced/application/export",
-          "downloadFunctionName":"ExcelExportAOPService"
+          "downloadDataUrl": "/phe/spriced/application/export",
+          "downloadFunctionName": "ExcelExportAOPService"
         }
       ]
     }

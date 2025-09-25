@@ -43,12 +43,9 @@ export class CustomFilterComponent {
 
     this.filters.content.forEach((filter: any) => {
       if (filter.apiUrl) {
-        const data = {
-          attributeNames: [filter.key],
-        };
         const obs = this.configService
 
-          .getApi(filter.apiUrl,filter.functionName, {}, data, filter.method || 'post')
+          .getApi(filter.apiUrl,filter.functionName, {}, filter, filter.method || 'post')
 
           .pipe(
             map((res: any) => {
@@ -87,42 +84,56 @@ export class CustomFilterComponent {
   ngOnDestroy() {
     this.resetSub.unsubscribe();
   }
-  public setDefaultSelection(filter: any, emit = true): void {
-    if (filter.isMultiSelect) {
-      this.selectedValues[filter.key] = ['All'];
+
+ public setDefaultSelection(filter: any, emit = true): void {
+  // Case 1: Multi-select
+  if (filter.isMultiSelect) {
+    if (filter.defaultValue) {
+      // Ensure array type for multi-select
+      this.selectedValues[filter.key] = Array.isArray(filter.defaultValue)
+        ? filter.defaultValue
+        : [filter.defaultValue];
     } else {
-      if (filter.key === 'end_date') {
-        // Default to last option for End Date
-        const last = filter.optionsList?.[filter.optionsList.length - 1];
-        this.selectedValues[filter.key] = last ?? null;
-      } else {
-        // Default to first option for everything else
-        const first = filter.optionsList?.[0];
-        this.selectedValues[filter.key] = first ?? null;
-      }
+      this.selectedValues[filter.key] = ['All'];
     }
-
-    // Trigger dependent filters
-    this.filters.content.forEach((f: any) => {
-      if (f.dependsOn === filter.key) {
-        const parentValueObj = {
-          [filter.key]: Array.isArray(this.selectedValues[filter.key])
-            ? this.selectedValues[filter.key]
-            : [this.selectedValues[filter.key]],
-        };
-        this.loadDependentFilter(f, parentValueObj);
-      }
-    });
-
-    // Validate start/end dates if both exist
-    if (filter.key === 'start_date' || filter.key === 'end_date') {
-      const startVal = this.selectedValues['start_date'];
-      const endVal = this.selectedValues['end_date'];
-      if (startVal && endVal) this.validateDateRange();
+  } 
+  // Case 2: Single-select
+  else {
+    if (filter.defaultValue) {
+      this.selectedValues[filter.key] = filter.defaultValue;
+    } else if (filter.key === 'end_date') {
+      // Default to last option for End Date
+      const last = filter.optionsList?.[filter.optionsList.length - 1];
+      this.selectedValues[filter.key] = last ?? null;
+    } else {
+      // Default to first option for everything else
+      const first = filter.optionsList?.[0];
+      this.selectedValues[filter.key] = first ?? null;
     }
-
-    if (emit) this.emitSelections();
   }
+
+  // Trigger dependent filters
+  this.filters.content.forEach((f: any) => {
+    if (f.dependsOn === filter.key) {
+      const parentValueObj = {
+        [filter.key]: Array.isArray(this.selectedValues[filter.key])
+          ? this.selectedValues[filter.key]
+          : [this.selectedValues[filter.key]],
+      };
+      this.loadDependentFilter(f, parentValueObj);
+    }
+  });
+
+  // Validate start/end dates if both exist
+  if (filter.key === 'start_date' || filter.key === 'end_date') {
+    const startVal = this.selectedValues['start_date'];
+    const endVal = this.selectedValues['end_date'];
+    if (startVal && endVal) this.validateDateRange();
+  }
+
+  if (emit) this.emitSelections();
+}
+
 
 public isEndDateOptionDisabled(option: string): boolean {
   const startValue = this.selectedValues['start_date'];

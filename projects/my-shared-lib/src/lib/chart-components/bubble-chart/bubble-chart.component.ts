@@ -1,103 +1,121 @@
 import { AfterViewInit, Component, Input, OnDestroy } from '@angular/core';
 import * as echarts from 'echarts';
 import { ConfigService } from '../../shared-services/config.service';
-import { GlobalFilterService } from '../../shared-services/global-filter-service';
+import { auditTime, filter, Subject, takeUntil } from 'rxjs';
+import { GlobalService } from '../../shared-services/global.service';
+import { DataErrorComponent } from '../../global-components/data-error/data-error.component';
+import { CommonModule } from '@angular/common';
 @Component({
   selector: 'app-bubble-chart',
-  imports: [],
+  imports: [DataErrorComponent, CommonModule],
   standalone: true,
   templateUrl: './bubble-chart.component.html',
-  styleUrl: './bubble-chart.component.scss'
+  styleUrl: './bubble-chart.component.scss',
 })
 export class BubbleChartComponent implements AfterViewInit, OnDestroy {
   @Input() data!: any;
   private myChart!: echarts.ECharts;
-
+  public hasError = false;
+  public errorMessage = '';
+  private unSubscribe$: Subject<void> = new Subject();
+  private chartData: any = null;
   constructor(
     private configService: ConfigService,
-    private globalFilterService: GlobalFilterService
-   ) {
-    this.globalFilterService.filter$.subscribe((filters) => {
-      if (Object.keys(filters).length !== 0) {
-        this.loadAndRenderChart(filters);
-      }
-    });
-  }
+    private filterState: GlobalService
+  ) { }
 
-  ngAfterViewInit(): void {
-    this.loadAndRenderChart();
+  private destroy$ = new Subject<void>();
+
+  ngAfterViewInit() {
+    this.filterState.filters$
+      .pipe(
+        // short delay to collect rapid emissions
+        auditTime(1000),
+        filter((filters) => filters !== null && filters !== undefined),
+        takeUntil(this.destroy$)
+      )
+      .subscribe((filters) => {
+        if (filters?.widgetId === this.data.widgetId) return;
+        this.loadAndRenderChart(filters.filter);
+      });
   }
 
   private loadAndRenderChart(filters?: any): void {
-    const chartDom = document.getElementById(this.data.widgetId);
+    const chartDom = document.getElementById(this.data?.widgetId);
     if (!chartDom) return;
 
     if (!this.myChart) {
       this.myChart = echarts.init(chartDom);
     }
-
     this.myChart.showLoading();
+    this.configService
+      .getApi(this.data.apiUrl, this.data.functionName, filters, this.data)
+      .pipe(takeUntil(this.unSubscribe$))
+      .subscribe({
+        next: (res) => {
+          this.chartData = this.data?.responseKey
+            ? res[0][this.data.responseKey]
+            : res;
 
-    this.configService.getConfig(this.data.apiUrl, filters).subscribe({
-      next: (res) => {
-        this.renderChart(res?.data);
-        this.addResizeListener();
-      },
-      error: () => {
-        this.myChart.showLoading();
-      }
-    });
+          // Handle empty or invalid data
+          const isEmpty = !this.chartData || !this.chartData.categories?.length;
+
+          if (isEmpty) {
+            this.hasError = true;
+            this.errorMessage = 'No data found for the selected filters.';
+            this.myChart.clear();
+          } else {
+            this.hasError = false;
+            this.renderChart(this.chartData);
+          }
+
+          this.myChart.hideLoading();
+          window.addEventListener('resize', this.resizeChart);
+        },
+        error: (err) => {
+          this.hasError = true;
+          this.errorMessage = 'No Data available for the chart.';
+          this.myChart?.clear();
+          this.myChart.hideLoading();
+        },
+      });
   }
 
-  private renderChart(chartData?: { points: any[] }): void {
-
+  private renderChart(chartData?: any): void {
     const option = {
-      tooltip: {
-        trigger: 'item',
-        formatter: function (params: any) {
-          const [gdp, lifeExp, pop, country] = params.data;
-          return `
-          <strong>${country}</strong><br/>
-          GDP: ${gdp}<br/>
-          Life Expectancy: ${lifeExp}<br/>
-          Population: ${pop}
-        `;
-        }
-      },
       xAxis: {
+        name: this.data.xAxis,
         scale: true,
-        min: 0
       },
       yAxis: {
+        name: this.data.yAxis,
         scale: true,
-        min: 60
       },
       series: [
         {
+          symbolSize: 15,
+          data: this.chartData.map((p: any) => [p.x, p.y, p.label]), //map x, y, label
           type: 'scatter',
-          data: chartData?.points,
-          symbolSize: function (data: any[]) {
-            return Math.sqrt(data[2]) / 100;
+          label: {
+            show: true,
+            position: 'top',
+            fontSize: 10,
+            formatter: (params: any) => params.data[2],
           },
-          emphasis: {
-            focus: 'series',
-            label: {
-              show: true,
-              formatter: (param: any) => param.data[3],
-              position: 'top'
-            }
+          itemStyle: {
+            color: new echarts.graphic.RadialGradient(0.4, 0.3, 1, [
+              { offset: 0, color: '#E6F0FF' },   
+              { offset: 0.5, color: '#0066CC' }, 
+              { offset: 1, color: '#00264D' },   
+            ]),
           },
-          itemStyle: { color: '#5470C6' }
-        }
-      ]
+        },
+      ],
     };
 
     this.myChart.setOption(option);
-    setTimeout(() => {
-      this.myChart.hideLoading();
-    }, 1000);
+    setTimeout(() => this.myChart.hideLoading(), 500);
   }
-
 
   private addResizeListener(): void {
     window.addEventListener('resize', this.resizeChart);
@@ -107,7 +125,11 @@ export class BubbleChartComponent implements AfterViewInit, OnDestroy {
   };
 
   ngOnDestroy(): void {
-    window.removeEventListener('resize', this.resizeChart);
+    this.unSubscribe$.next();
+    this.unSubscribe$.complete();
     this.myChart?.dispose();
+    window.removeEventListener('resize', this.resizeChart);
+    this.destroy$.next();
+    this.destroy$.complete();
   }
 }

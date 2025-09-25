@@ -115,7 +115,7 @@ export class QuadBubbleChartComponent implements OnInit {
     this.destroy$.complete();
   }
   getChartData(filters?: any) {
-    this.service.getApi(this.data.apiUrl,this.data.functionName, filters, this.data).subscribe((data: any) => {
+    this.service.getApi(this.data.apiUrl, this.data.functionName, filters, this.data).subscribe((data: any) => {
       this.rawData = data.responseData[0];
       if (this.data.setDrillDown) {
         this.productId = this.extractNames(this.rawData);
@@ -171,17 +171,23 @@ export class QuadBubbleChartComponent implements OnInit {
         borderColor: 'transparent',
         padding: 0,
         extraCssText: 'box-shadow: none;',
-        formatter: (params: any) => `
-  <div style="padding: 8px 12px; border-radius: 8px; background: rgba(50, 50, 50); color: #fff; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);">
-    <div style="font-size: 14px; font-weight: 600; margin-bottom: 6px; color: #FFD700;">
-      ${params.name}
+        formatter: (params: any) => {
+          const competitor = params.data.keyCompetitor
+            ? `<div><strong>Key Competitor:</strong> ${params.data.keyCompetitor}</div>`
+            : '';
+
+          return `
+    <div style="padding: 8px 12px; border-radius: 8px; background: rgba(50, 50, 50); color: #fff; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);">
+      <div style="font-size: 14px; font-weight: 600; margin-bottom: 6px; color: #FFD700;">
+        ${params.name}
+      </div>
+      <div><strong>Product Fit:</strong> ${params.value[0]}</div>
+      <div><strong>Financial Significance:</strong> ${params.value[1]}</div>
+      <div><strong>Revenue ($M):</strong> <span style="color: #4CAF50;">${params.value[2]}</span></div>
+      ${competitor}
     </div>
-    <div><strong>Product Fit:</strong> ${params.value[0]}</div>
-    <div><strong>Financial Significance:</strong> ${params.value[1]}</div>
-    <div><strong>Revenue ($M):</strong> <span style="color: #4CAF50;">${params.value[2]}</span></div>
-    <div><strong>Key Competitor:</strong> ${params.data.keyCompetitor}</div>
-  </div>
-`,
+  `;
+        }
       },
 
       grid: {
@@ -298,7 +304,6 @@ export class QuadBubbleChartComponent implements OnInit {
       this.service
         .getSimulatedData(this.productId, scoreTree)
         .subscribe((data: any) => {
-          console.log(data.responseData[0])
           const rawData = this.extractNonEmptyQuarter(data.responseData[0]);
           this.generateChart(rawData);
           this.service
@@ -360,15 +365,6 @@ export class QuadBubbleChartComponent implements OnInit {
     return ['q1', 'q2', 'q3', 'q4'].map((key, index) => ({
       name: this.config.legend.data[index],
       type: 'scatter',
-      //  labelLine: {
-      //     show: true,
-      //     length: 5,
-      //     length2: 10,
-      //     lineStyle: {
-      //       width: 1,
-      //       color: '#000'
-      //     }
-      //   },
       z: 10,
       selectedMode: 'single',
       emphasis: this.config.emphasis,
@@ -377,29 +373,30 @@ export class QuadBubbleChartComponent implements OnInit {
       labelLayout: { hideOverlap: true, dy: 5 },
       itemStyle: {
         color: new echarts.graphic.RadialGradient(0.35, 0.3, 1, [
-          {
-            offset: 0,
-            color: this.lightenColor(colors[index], 30), //lighter center
-          },
-          {
-            offset: 0.4,
-            color: this.lightenColor(colors[index], 2), // transition
-          },
-          {
-            offset: 1,
-            color: colors[index], // Original bubble color at edge
-          },
+          { offset: 0, color: this.lightenColor(colors[index], 30) },
+          { offset: 0.4, color: this.lightenColor(colors[index], 2) },
+          { offset: 1, color: colors[index] },
         ]),
         shadowBlur: 25,
-        shadowColor: 'rgba(0, 0, 0, 0.35)', // shadow
+        shadowColor: 'rgba(0, 0, 0, 0.35)',
         shadowOffsetY: 10,
       },
-      data: data[key].map((point: any) => {
+      data: data[key]?.map((point: any) => {
         const [x, y] = point.value;
         const actualQuadrant = this.getQuadrant(x, y);
         const expectedQuadrant = key;
+
+        // Add prefix only if periodType exists
+        let displayName = point.name;
+        if (point.periodType === 'START' && this.filters.start_date?.[0]) {
+          displayName = `${this.filters.start_date[0]} - ${point.name}`;
+        } else if (point.periodType === 'END' && this.filters.end_date?.[0]) {
+          displayName = `${this.filters.end_date[0]} - ${point.name}`;
+        }
+
         return {
           ...point,
+          name: displayName, // use prefixed or original name
           itemStyle: this.getItemStyle(colors[index], point.name),
           label: {
             color: this.getBorderColor(actualQuadrant, expectedQuadrant),
@@ -409,6 +406,7 @@ export class QuadBubbleChartComponent implements OnInit {
       symbolSize: (d: any) => this.normalizeSize(d[2]),
     }));
   }
+
 
   private getQuadrant(x: number, y: number): string {
     if (x > this.quadrant && y > this.quadrant) return 'q2';
@@ -729,70 +727,69 @@ export class QuadBubbleChartComponent implements OnInit {
       },
     };
   }
-normalizeSize(value: number, minSize = 10, maxSize = 60) {
-  const allData = [
-    ...this.rawData.q1,
-    ...this.rawData.q2,
-    ...this.rawData.q3,
-    ...this.rawData.q4,
-  ];
-  const allRevenue = allData.map((item) => item.value[2]);
-  const minValue = Math.min(...allRevenue);
-  const maxValue = Math.max(...allRevenue);
+  normalizeSize(value: number, minSize = 10, maxSize = 60) {
+    const allData = [
+      ...this.rawData.q1,
+      ...this.rawData.q2,
+      ...this.rawData.q3,
+      ...this.rawData.q4,
+    ];
+    const allRevenue = allData.map((item) => item.value[2]);
+    const minValue = Math.min(...allRevenue);
+    const maxValue = Math.max(...allRevenue);
 
-  // If all values are the same, return middle size
-  if (maxValue === minValue) return (minSize + maxSize) / 2;
+    // If all values are the same, return middle size
+    if (maxValue === minValue) return (minSize + maxSize) / 2;
 
-  // Determine raw linear size
-  const rawSize =
-    ((value - minValue) / (maxValue - minValue)) * (maxSize - minSize) +
-    minSize;
+    // Determine raw linear size
+    const rawSize =
+      ((value - minValue) / (maxValue - minValue)) * (maxSize - minSize) +
+      minSize;
 
-  // Compress differences for  datasets <= 2
-  const dataCount = allRevenue.length;
-   const range = maxValue - minValue;
-  if (dataCount <= 2 || range < 10) {
-    const midSize = (minSize + maxSize) / 2;
-    const diffFactor = 0.12;
-    const diff = (maxSize - minSize) * diffFactor;
-    return minValue === value ? midSize - diff : midSize + diff;
+    // Compress differences for  datasets <= 2
+    const dataCount = allRevenue.length;
+    const range = maxValue - minValue;
+    if (dataCount <= 2 || range < 10) {
+      const midSize = (minSize + maxSize) / 2;
+      const diffFactor = 0.12;
+      const diff = (maxSize - minSize) * diffFactor;
+      return minValue === value ? midSize - diff : midSize + diff;
+    }
+
+    return rawSize;
   }
-
-  return rawSize;
-}
 
 
 
   onChartInit(chart: any) {
-    if(this.data.updateOnclick)
-    {
-    chart.on('click', (params: any) => {
-      if (params.seriesType === 'scatter') {
-        const { seriesIndex, dataIndex } = params;
+    if (this.data.updateOnclick) {
+      chart.on('click', (params: any) => {
+        if (params.seriesType === 'scatter') {
+          const { seriesIndex, dataIndex } = params;
 
-        if (this.selectedBubbleIndex !== null) {
-          chart.dispatchAction({
-            type: 'unselect',
-            seriesIndex: this.selectedBubbleIndex,
-            dataIndex: this.selectedDataIndex,
-          });
+          if (this.selectedBubbleIndex !== null) {
+            chart.dispatchAction({
+              type: 'unselect',
+              seriesIndex: this.selectedBubbleIndex,
+              dataIndex: this.selectedDataIndex,
+            });
+          }
+
+          chart.dispatchAction({ type: 'select', seriesIndex, dataIndex });
+          this.selectedBubbleIndex = seriesIndex;
+          this.selectedDataIndex = dataIndex;
+          this.setDrilldown(params.data.name);
+          this.service.setBubbleClicked(this.data.widgetId);
         }
-
-        chart.dispatchAction({ type: 'select', seriesIndex, dataIndex });
-        this.selectedBubbleIndex = seriesIndex;
-        this.selectedDataIndex = dataIndex;
-        this.setDrilldown(params.data.name);
-        this.service.setBubbleClicked(this.data.widgetId);
-      }
-    });
-  }
+      });
+    }
   }
   setDrilldown(event: string) {
     this.productId = event;
     this.service.setDrilldownTitle(event);
     this.service.getDrilldown(event).subscribe((resp: any) => {
       const data = resp.responseData[0].drillDownTree;
-      this.service.setDrilldownData({data:data,widgetId:this.data.widgetId});
+      this.service.setDrilldownData({ data: data, widgetId: this.data.widgetId });
       this.cdr.detectChanges();
       this.bubbleClicked.emit();
     });

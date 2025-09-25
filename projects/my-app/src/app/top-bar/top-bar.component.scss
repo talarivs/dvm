@@ -102,8 +102,19 @@
 }
 
 .active-menu {
-  font-weight: bold;
-  color: #FFFF00;
-  border-bottom: 2px solid #FFFF00;
+  font-weight: bold;               /* Bold */
+  color: hsl(0, 0%, 100%);   
+  font-weight: 700;
+  background-color: rgba(255, 255, 255, 0.985);     
+  /* White text */
+  border-bottom: 2px solid #f6f0f0;/* White underline/border */
   border-radius: 0px;
+  box-shadow: 0px 4px 8px rgb(251, 248, 248);  /* Drop shadow */
+
+  /* Shadow / gloss effects */
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.6);  /* Dark shadow */
+  /* Optional glossy look */
+  background: linear-gradient(to top, rgba(6, 0, 0, 0.4) 0%, transparent 60%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: #FFFFFF;
 }

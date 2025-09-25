@@ -5,6 +5,7 @@ import { Router } from '@angular/router';
 import { environment } from '../../../../my-app/src/environments/environment';
 import { users } from '../../../../my-app/public/assets/role-map/role-map';
 import { RoleMenu } from '../../../../my-app/public/assets/role-map/user-role';
+import { Menu } from '../../../../my-app/public/assets/role-map/menu';
 
 
 @Injectable({
@@ -30,6 +31,11 @@ export class ConfigService {
 
   getMenu(role: string): Observable<string[]> {
     return of(RoleMenu[role] || []);
+  }
+
+  getMenuItems(): Observable<string[]> {
+    return Menu;
+    ;
   }
 
 
@@ -252,46 +258,46 @@ export class ConfigService {
     return params;
   }
 
-getApi(
-  url: string,
-  functionName:string,
-  filters: any,
-  data: any,
-  method: 'post' | 'get' = 'post',
-  options?: { responseType?: 'blob' | 'json'; observe?: 'body' | 'response' }
-): Observable<any> {
-  const useQueryParams = filters?.useQueryParams === true;
+  getApi(
+    url: string,
+    functionName: string,
+    filters: any,
+    data: any,
+    method: 'post' | 'get' = 'post',
+    options?: { responseType?: 'blob' | 'json'; observe?: 'body' | 'response' }
+  ): Observable<any> {
+    const useQueryParams = filters?.useQueryParams === true;
 
-  let payload: any;
-  if (data?.costFilter != null) {
-    payload = {
-      functionName:functionName || '',
-      version: '1.0',
-      requestData: {
-        costFilter: data.costFilter || null,
-        filter: this.createPayload(filters, data.attributeNames || [], data.includeMasterFilter || false),
-      },
-    };
-  } else {
-    payload = {
-      functionName: functionName || '',
-      version: '1.0',
-      requestData: {
-        filter: this.createPayload(filters, data?.attributeNames || [], data?.includeMasterFilter || false),
-      },
-    };
+    let payload: any;
+    if (data?.costFilter != null) {
+      payload = {
+        functionName: functionName || '',
+        version: '1.0',
+        requestData: {
+          costFilter: data.costFilter || null,
+          filter: this.createPayload(filters, data.attributeNames || [], data.includeMasterFilter || false),
+        },
+      };
+    } else {
+      payload = {
+        functionName: functionName || '',
+        version: '1.0',
+        requestData: {
+          filter: this.createPayload(filters, data?.attributeNames || [], data?.includeMasterFilter || false),
+        },
+      };
+    }
+
+    const queryParams = useQueryParams
+      ? this.buildQueryParams(filters?.queryParams || {})
+      : new HttpParams();
+
+    // Merge extra HTTP options (responseType, observe, headers, etc.)
+    const httpOptions: any = { params: queryParams, ...options };
+    return method === 'post'
+      ? this.http.post(this.apiUrl + url, payload, httpOptions,)
+      : this.http.get(this.apiUrl + url, httpOptions);
   }
-
-  const queryParams = useQueryParams
-    ? this.buildQueryParams(filters?.queryParams || {})
-    : new HttpParams();
-
-  // Merge extra HTTP options (responseType, observe, headers, etc.)
-  const httpOptions: any = { params: queryParams, ...options };
-  return method === 'post'
-    ? this.http.post(this.apiUrl + url, payload, httpOptions,)
-    : this.http.get(this.apiUrl + url, httpOptions);
-}
 
 
 

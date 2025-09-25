@@ -14,6 +14,7 @@ import { KeycloakService, provideKeycloak } from 'keycloak-angular';
 import { authHeadersInterceptor } from './interceptors/auth-headers.interceptor';
 import { provideNativeDateAdapter } from '@angular/material/core';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
+import { environment } from '../environments/environment';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -35,9 +36,9 @@ export const appConfig: ApplicationConfig = {
     KeycloakService,
      provideKeycloak({
       config: {
-        url: 'https://auth.dev.simadvisory.com/auth',
-        realm: 'D_SPRICED',
-        clientId: 'D_SPRICED_Client'
+        url: environment.KEYCLOAK_URL,
+        realm: environment.KEYCLOAK_REALM,
+        clientId: environment.KEYCLOAK_CLIENT_ID
       },
       initOptions: {
         onLoad: "login-required", // redirects to the login page
