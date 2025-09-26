@@ -32,7 +32,7 @@ export class FilterDialogComponent implements OnInit {
 
   constructor(
     public dialogRef: MatDialogRef<FilterDialogComponent>,
-    @Inject(MAT_DIALOG_DATA) public data: { filterConfigUrl: string },
+    @Inject(MAT_DIALOG_DATA) public data: { filterConfigUrl: string, selectedDeam: string },
     private http: HttpClient,
     private fb: FormBuilder
   ) {}
@@ -44,8 +44,18 @@ export class FilterDialogComponent implements OnInit {
     });
 
     if (this.data.filterConfigUrl) {
-      this.http.get<any[]>(this.data.filterConfigUrl).subscribe(config => {
-        this.initializeForm(config);
+      this.http.get<any>(this.data.filterConfigUrl).subscribe(config => {
+        let rules = config.default || []; // Default to 'default' rules
+
+        // If a specific deam is selected and rules exist for it, use them
+        if (this.data.selectedDeam && config[this.data.selectedDeam]) {
+          rules = config[this.data.selectedDeam];
+        } else if (Array.isArray(config)) {
+          // Fallback for old array-based config
+          rules = config;
+        }
+
+        this.initializeForm(rules);
       });
     }
   }

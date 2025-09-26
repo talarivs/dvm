@@ -417,9 +417,10 @@ export class GlobalFilterComponent {
   }
 
   filter(apiUrl: string): void {
+    const deamValue = this.filterForm.get('deam')?.value;
     const dialogRef = this.dialog.open(FilterDialogComponent, {
       panelClass: 'filter-dialog-panel',
-      data: { filterConfigUrl: apiUrl }
+      data: { filterConfigUrl: apiUrl, selectedDeam: deamValue }
     });
 
     dialogRef.afterClosed().subscribe(result => {

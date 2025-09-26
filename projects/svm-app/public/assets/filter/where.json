@@ -1,31 +1,64 @@
-[
-            {
-              "scope": "",
-              "operator": "<",
-              "attributeName": "region_code",
-              "attributeValue": [],
-              "logicalOperator": "AND"
-            },
-            {
-              "scope": "",
-              "operator": "NOT IN",
-              "attributeName": "channel_type",
-              "attributeValue": [],
-              "logicalOperator": "AND"
-            },
-            {
-              "scope": "(",
-              "operator": "IS",
-              "attributeName": "customer_details",
-              "attributeValue": [],
-              "logicalOperator": "OR"
-            },
-            {
-              "scope": ")",
-              "operator": "=",
-              "attributeName": "customer_details",
-              "attributeValue": [],
-              "logicalOperator": ""
-            }
-]
-    
+{
+  "Deam A": [
+    {
+      "scope": "",
+      "operator": "<",
+      "attributeName": "region_code",
+      "attributeValue": [],
+      "logicalOperator": "AND"
+    },
+    {
+      "scope": "",
+      "operator": "NOT IN",
+      "attributeName": "channel_type",
+      "attributeValue": [],
+      "logicalOperator": "AND"
+    },
+    {
+      "scope": "(",
+      "operator": "IS",
+      "attributeName": "customer_details",
+      "attributeValue": [],
+      "logicalOperator": "OR"
+    },
+    {
+      "scope": ")",
+      "operator": "=",
+      "attributeName": "customer_details",
+      "attributeValue": [],
+      "logicalOperator": ""
+    }
+  ],
+  "Deam B": [
+    {
+      "scope": "",
+      "operator": "=",
+      "attributeName": "status_A",
+      "attributeValue": [],
+      "logicalOperator": "AND"
+    },
+    {
+      "scope": "",
+      "operator": "IN",
+      "attributeName": "category_A",
+      "attributeValue": [],
+      "logicalOperator": ""
+    }
+  ],
+  "Deam C": [
+    {
+      "scope": "",
+      "operator": "IS NOT",
+      "attributeName": "field_C",
+      "attributeValue": [],
+      "logicalOperator": "AND"
+    },
+    {
+      "scope": "",
+      "operator": "LIKE",
+      "attributeName": "description_C",
+      "attributeValue": [],
+      "logicalOperator": ""
+    }
+  ]
+}

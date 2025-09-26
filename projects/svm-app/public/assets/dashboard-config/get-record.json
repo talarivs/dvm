@@ -33,25 +33,7 @@
             "id": "row1",
             "title": "File Data",
             "columns": [
-                {
-                    "widgetId": "widgetTable",
-                    "functionName": "DropdownWorkflowRead",
-                    "version": "1.0",
-                    "attributeNames": [
-                        "workflows"
-                    ],
-                    "entity": "workflow_store",
-                    "type": "dynamic-edit-table",
-                    "class": "col-12 col-md-5 col-sm-12 col-lg-12",
-                    "title": "cspec-table",
-                    "apiUrl": "assets/table/edit_table.json",
-                    "isPagination": true,
-                    "useQueryParam": true,
-                    "isEditable": false,
-                    "dependsOnFilters": [
-                        "entity"
-                    ]
-                }
+                
             ]
         }
     ]
