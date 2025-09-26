@@ -15,7 +15,7 @@ export const Menu: any = {
     {
       name: 'Improvement Tracking',
       icon: 'track_changes',
-      path: '/impr-tracking',
+      path: '/impr-tracking-a-a'
     },
   ],
   Ideation: [
@@ -53,7 +53,7 @@ export const Menu: any = {
      {
       name: 'Improvement Tracking',
       icon: 'track_changes',
-      path: '/',
+      path: '/impr-tracking-a-e',
     },
   ],
 };

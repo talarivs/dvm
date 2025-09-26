@@ -269,25 +269,26 @@ export class ConfigService {
     const useQueryParams = filters?.useQueryParams === true;
 
     let payload: any;
+
+    const requestData: any = {
+      ...this.mergeExtraKeys(data.extraKeys),
+      filter: this.createPayload(
+        filters,
+        data?.attributeNames || [],
+        data?.includeMasterFilter || false,
+        data
+      ),
+    };
+
     if (data?.costFilter != null) {
-      payload = {
-        functionName: functionName || '',
-        version: '1.0',
-        requestData: {
-          costFilter: data.costFilter || null,
-          filter: this.createPayload(filters, data.attributeNames || [], data.includeMasterFilter || false),
-        },
-      };
-    } else {
-      payload = {
-        functionName: functionName || '',
-        version: '1.0',
-        requestData: {
-          filter: this.createPayload(filters, data?.attributeNames || [], data?.includeMasterFilter || false),
-        },
-      };
+      requestData.costFilter = data.costFilter || null;
     }
 
+    payload = {
+      functionName: functionName || '',
+      version: '1.0',
+      requestData,
+    };
     const queryParams = useQueryParams
       ? this.buildQueryParams(filters?.queryParams || {})
       : new HttpParams();
@@ -299,22 +300,27 @@ export class ConfigService {
       : this.http.get(this.apiUrl + url, httpOptions);
   }
 
+  // Helper function
+  private mergeExtraKeys(extraKeys: any[]): any {
+    if (!Array.isArray(extraKeys)) return {};
+    return extraKeys.reduce((acc, obj) => ({ ...acc, ...obj }), {});
+  }
 
-
-  createPayload(filters: { [key: string]: string[] }, attributeNames: string[] = [], includeMasterFilter = false) {
-
+  createPayload(
+    filters: { [key: string]: string[] },
+    attributeNames: string[] = [],
+    includeMasterFilter = false,
+    data: any
+  ) {
     if (includeMasterFilter) {
       filters['masterfilter'] = ['Include'];
-
-    }
-    else {
+    } else {
       delete filters['masterfilter'];
-
     }
 
     const keys = Object.keys(filters);
 
-    const where = keys
+    let where = keys
       .map((key) => {
         let values = filters[key];
         if (!values || values.length === 0 || values.includes('All')) {
@@ -322,7 +328,7 @@ export class ConfigService {
         }
 
         if (key === 'cleaned_vertical') {
-          values = values.map(v =>
+          values = values.map((v) =>
             v.toLowerCase() === 'o&g' ? 'OIL & GAS' : v.toUpperCase()
           );
         }
@@ -340,13 +346,28 @@ export class ConfigService {
         logicalOperator: index === arr.length - 1 ? '' : 'AND'
       }));
 
+    // merge data.customFilters if present
+    if (data?.customFilters?.length) {
+      if (where.length > 0) {
+        where[where.length - 1].logicalOperator = 'AND';
+      }
+
+      const custom = data.customFilters.map((cf: any, index: number) => ({
+        ...cf,
+        logicalOperator:
+          index === data.customFilters.length - 1 ? '' : 'AND'
+      }));
+      where = [...where, ...custom];
+    }
+
     return {
-      attributeNames: attributeNames,
+      attributeNames,
       where,
       join: {},
       orderBy: {}
     };
   }
+
 
   getConfigData(url: string) {
     return this.http.get(url);
