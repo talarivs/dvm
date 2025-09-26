@@ -38,9 +38,9 @@
           </mat-form-field>
 
           <!-- Actions -->
-          <button mat-icon-button color="warn" (click)="removeRule(i)" matTooltip="Remove Rule">
+          <!-- <button mat-icon-button color="warn" (click)="removeRule(i)" matTooltip="Remove Rule">
             <mat-icon>delete_outline</mat-icon>
-          </button>
+          </button> -->
         </div>
 
         <div class="logical-operator-container" *ngIf="i < rules.controls.length - 1 && rule.get('logicalOperator')?.value">
