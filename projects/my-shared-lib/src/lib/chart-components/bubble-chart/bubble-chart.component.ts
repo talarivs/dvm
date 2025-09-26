@@ -295,20 +295,19 @@ export class BubbleChartComponent implements AfterViewInit, OnDestroy {
         "label": "RAIL QST30"
       }
     ]
-    const emAll = this.filters.final_em.includes("All");
-    const verticalAll = this.filters.cleaned_vertical.includes("All");
 
     return data.filter(item => {
-      const parts = item.label.split(" ");
-      const first = parts[0];
-      const second = parts[1];
+      const emAll = this.filters.final_em.includes("All");
+      const verticalAll = this.filters.cleaned_vertical.includes("All");
 
+      let em = "";
+      let vertical = "";
 
-      const isEMFirst = this.filters.final_em.includes(first);
-      const isVerticalFirst = this.filters.cleaned_vertical.includes(first);
+      const emMatch = this.filters.final_em.find((e: string) => item.label.includes(e));
+      const verticalMatch = this.filters.cleaned_vertical.find((v: string) => item.label.includes(v));
 
-      const em = isEMFirst ? first : second;
-      const vertical = isVerticalFirst ? first : second;
+      if (emMatch) em = emMatch;
+      if (verticalMatch) vertical = verticalMatch;
 
       if (emAll && verticalAll) {
         return true;
@@ -320,6 +319,7 @@ export class BubbleChartComponent implements AfterViewInit, OnDestroy {
         return this.filters.final_em.includes(em) && this.filters.cleaned_vertical.includes(vertical);
       }
     });
+
   }
 
 
