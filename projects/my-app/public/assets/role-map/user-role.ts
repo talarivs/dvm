@@ -14,8 +14,10 @@ export const RoleMenu: any = {
     '/spend-analysis',
     '/spend-analysis-view',    
     '/simulate2',
-    '/impr-tracking',
-    '/impact-on-phi',
+    '/impr-tracking-a-a',
+    '/impr-tracking-a-e',
+    '/impact-on-phi-a-a',
+    '/impact-on-phi-a-e',
     '/spend-effectiveness'
   ],
   g_CPHM_phi_surveyonly_user: ['/survey','/','/landing-page'],
@@ -32,8 +34,8 @@ export const RoleMenu: any = {
     '/spend-analysis',
     '/spend-analysis-view',
     '/simulate2',
-    '/impr-tracking',
-    '/impact-on-phi'
+    '/impr-tracking-a-a',
+    '/impact-on-phi-a-a',
   ],
   g_CPHM_phi_general_user: [
     '/product-metrics',
@@ -49,8 +51,8 @@ export const RoleMenu: any = {
     '/spend-analysis',
     '/spend-analysis-view',
     '/simulate2',
-    '/impr-tracking',
-    '/impact-on-phi'
+    '/impr-tracking-a-a',
+    '/impact-on-phi-a-a',
   ],
     g_CPHM_phi_product_managers: [
     '/product-metrics',
@@ -66,7 +68,7 @@ export const RoleMenu: any = {
     '/spend-analysis',
     '/spend-analysis-view',
     '/simulate2',
-    '/impr-tracking',
-    '/impact-on-phi'
+    '/impr-tracking-a-a',
+    '/impact-on-phi-a-a',
   ]
 };
