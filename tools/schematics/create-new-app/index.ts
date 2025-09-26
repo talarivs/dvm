@@ -54,7 +54,7 @@ async function copyAllRecursively(source: string, target: string, context: Schem
 }
 
 /**
- * Copy everything from my-app to new app
+ * Copy everything from my-dvm-app to new app
  */
 function integrateFullApp(options: Schema): Rule {
   return (tree: Tree, _context: SchematicContext) => {
@@ -64,24 +64,24 @@ function integrateFullApp(options: Schema): Rule {
 
       const pathsToCopy = [
         {
-          source: 'projects/my-app/src/app',
+          source: 'projects/my-dvm-app/src/app',
           target: `${newAppPath}/src/app`,
         },
         {
-          source: 'projects/my-app/src/environments',
+          source: 'projects/my-dvm-app/src/environments',
           target: `${newAppPath}/src/environments`,
         },
         {
-          source: 'projects/my-app/public',
+          source: 'projects/my-dvm-app/public',
           target: `${newAppPath}/public`,
         },
         // Single files
         {
-          source: 'projects/my-app/src/index.html',
+          source: 'projects/my-dvm-app/src/index.html',
           target: `${newAppPath}/src/index.html`,
         },
         {
-          source: 'projects/my-app/src/styles.scss',
+          source: 'projects/my-dvm-app/src/styles.scss',
           target: `${newAppPath}/src/styles.scss`,
         }
       ];
