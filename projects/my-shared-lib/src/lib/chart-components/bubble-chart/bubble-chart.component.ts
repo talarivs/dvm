@@ -19,6 +19,7 @@ export class BubbleChartComponent implements AfterViewInit, OnDestroy {
   public errorMessage = '';
   private unSubscribe$: Subject<void> = new Subject();
   private chartData: any = null;
+  filters: any;
   constructor(
     private configService: ConfigService,
     private filterState: GlobalService
@@ -36,6 +37,7 @@ export class BubbleChartComponent implements AfterViewInit, OnDestroy {
       )
       .subscribe((filters) => {
         if (filters?.widgetId === this.data.widgetId) return;
+        this.filters = filters.filter;
         this.loadAndRenderChart(filters.filter);
       });
   }
@@ -48,39 +50,282 @@ export class BubbleChartComponent implements AfterViewInit, OnDestroy {
       this.myChart = echarts.init(chartDom);
     }
     this.myChart.showLoading();
-    this.configService
-      .getApi(this.data.apiUrl, this.data.functionName, filters, this.data)
-      .pipe(takeUntil(this.unSubscribe$))
-      .subscribe({
-        next: (res) => {
-          this.chartData = this.data?.responseKey
-            ? res[this.data.responseKey]
-            : res;
-          // Handle empty or invalid data
-          const isEmpty = !this.chartData || !this.chartData.length;
+    // this.configService
+    //   .getApi(this.data.apiUrl, this.data.functionName, filters, this.data)
+    //   .pipe(takeUntil(this.unSubscribe$))
+    //   .subscribe({
+    //     next: (res) => {
+    //       this.chartData = this.data?.responseKey
+    //         ? res[this.data.responseKey]
+    //         : res;
+    //       // Handle empty or invalid data
+    //       const isEmpty = !this.chartData || !this.chartData.length;
 
-          if (isEmpty) {
-            this.hasError = true;
-            this.errorMessage = 'No data found for the selected filters.';
-            this.myChart.clear();
-          } else {
-            this.hasError = false;
-            this.renderChart(this.chartData);
-          }
+    //       if (isEmpty) {
+    //         this.hasError = true;
+    //         this.errorMessage = 'No data found for the selected filters.';
+    //         this.myChart.clear();
+    //       } else {
+    //         this.hasError = false;
+    //         this.renderChart(this.chartData);
+    //       }
 
-          this.myChart.hideLoading();
-          window.addEventListener('resize', this.resizeChart);
-        },
-        error: (err) => {
-          this.hasError = true;
-          this.errorMessage = 'No Data available for the chart.';
-          this.myChart?.clear();
-          this.myChart.hideLoading();
-        },
-      });
+    //       this.myChart.hideLoading();
+    //       window.addEventListener('resize', this.resizeChart);
+    //     },
+    //     error: (err) => {
+    //       this.hasError = true;
+    //       this.errorMessage = 'No Data available for the chart.';
+    //       this.myChart?.clear();
+    //       this.myChart.hideLoading();
+    //     },
+    //   });
+    this.renderChart()
   }
 
+
+
+
+
+  filterData() {
+    const data = [
+      {
+        "x": 2.21,
+        "y": 0.03,
+        "label": "DEFENSE V903"
+      },
+      {
+        "x": 0.05,
+        "y": 0.55,
+        "label": "MARINE K19"
+      },
+      {
+        "x": 0.11,
+        "y": 16.97,
+        "label": "MARINE K38"
+      },
+      {
+        "x": 0.14,
+        "y": 18.62,
+        "label": "MARINE K50"
+      },
+      {
+        "x": 0.04,
+        "y": 29.93,
+        "label": "MARINE QSK19"
+      },
+      {
+        "x": 0.05,
+        "y": 3.69,
+        "label": "MARINE QSK38"
+      },
+      {
+        "x": 0.06,
+        "y": 7.92,
+        "label": "MARINE QSK50"
+      },
+      {
+        "x": 0.10,
+        "y": -4.67,
+        "label": "MARINE QSK60"
+      },
+      {
+        "x": 0.00,
+        "y": 0.00,
+        "label": "MARINE QSK95"
+      },
+      {
+        "x": 0.02,
+        "y": -2.67,
+        "label": "MINING K19"
+      },
+      {
+        "x": 0.65,
+        "y": 5.75,
+        "label": "MINING K38"
+      },
+      {
+        "x": 0.07,
+        "y": 50.26,
+        "label": "MINING K50"
+      },
+      {
+        "x": 0.15,
+        "y": 10.18,
+        "label": "MINING QSK19"
+      },
+      {
+        "x": 0.55,
+        "y": 0.99,
+        "label": "MINING QSK23"
+      },
+      {
+        "x": 0.30,
+        "y": -0.61,
+        "label": "MINING QSK38"
+      },
+      {
+        "x": 0.70,
+        "y": 3.81,
+        "label": "MINING QSK50"
+      },
+      {
+        "x": 3.01,
+        "y": 1.51,
+        "label": "MINING QSK60"
+      },
+      {
+        "x": 0.95,
+        "y": 15.78,
+        "label": "MINING QSK78"
+      },
+      {
+        "x": 0.81,
+        "y": 46.96,
+        "label": "MINING QSK95"
+      },
+      {
+        "x": 0.28,
+        "y": 17.39,
+        "label": "MINING QST30"
+      },
+      {
+        "x": 0.10,
+        "y": 2.96,
+        "label": "OIL & GAS 855 GAS"
+      },
+      {
+        "x": 0.01,
+        "y": 0.00,
+        "label": "OIL & GAS K19"
+      },
+      {
+        "x": 0.23,
+        "y": 1.81,
+        "label": "OIL & GAS K19 GAS"
+      },
+      {
+        "x": 0.00,
+        "y": 0.00,
+        "label": "OIL & GAS K38"
+      },
+      {
+        "x": 0.00,
+        "y": 0.00,
+        "label": "OIL & GAS K38 GAS"
+      },
+      {
+        "x": 0.00,
+        "y": 0.00,
+        "label": "OIL & GAS K50"
+      },
+      {
+        "x": 0.00,
+        "y": 0.00,
+        "label": "OIL & GAS QSK19"
+      },
+      {
+        "x": 0.00,
+        "y": 0.00,
+        "label": "OIL & GAS QSK23"
+      },
+      {
+        "x": 0.10,
+        "y": 10.07,
+        "label": "OIL & GAS QSK50"
+      },
+      {
+        "x": 0.20,
+        "y": 2.49,
+        "label": "OIL & GAS QSK60"
+      },
+      {
+        "x": 0.00,
+        "y": 0.00,
+        "label": "OIL & GAS QST30"
+      },
+      {
+        "x": 0.02,
+        "y": -13.66,
+        "label": "RAIL K19"
+      },
+      {
+        "x": 0.00,
+        "y": 0.00,
+        "label": "RAIL K38"
+      },
+      {
+        "x": 0.00,
+        "y": 0.00,
+        "label": "RAIL K50"
+      },
+      {
+        "x": 0.05,
+        "y": -28.32,
+        "label": "RAIL QSK19"
+      },
+      {
+        "x": 0.03,
+        "y": -37.06,
+        "label": "RAIL QSK23"
+      },
+      {
+        "x": 0.00,
+        "y": 0.00,
+        "label": "RAIL QSK38"
+      },
+      {
+        "x": 0.04,
+        "y": -17.08,
+        "label": "RAIL QSK50"
+      },
+      {
+        "x": 0.03,
+        "y": 5.36,
+        "label": "RAIL QSK60"
+      },
+      {
+        "x": 0.69,
+        "y": 89.50,
+        "label": "RAIL QSK95"
+      },
+      {
+        "x": 0.27,
+        "y": 4.09,
+        "label": "RAIL QST30"
+      }
+    ]
+    const emAll = this.filters.final_em.includes("All");
+    const verticalAll = this.filters.cleaned_vertical.includes("All");
+
+    return data.filter(item => {
+      const parts = item.label.split(" ");
+      const first = parts[0];
+      const second = parts[1];
+
+
+      const isEMFirst = this.filters.final_em.includes(first);
+      const isVerticalFirst = this.filters.cleaned_vertical.includes(first);
+
+      const em = isEMFirst ? first : second;
+      const vertical = isVerticalFirst ? first : second;
+
+      if (emAll && verticalAll) {
+        return true;
+      } else if (emAll) {
+        return this.filters.cleaned_vertical.includes(vertical);
+      } else if (verticalAll) {
+        return this.filters.final_em.includes(em);
+      } else {
+        return this.filters.final_em.includes(em) && this.filters.cleaned_vertical.includes(vertical);
+      }
+    });
+  }
+
+
+
   private renderChart(chartData?: any): void {
+    this.chartData = this.filterData()
     const option = {
       tooltip: {
         show: true,
