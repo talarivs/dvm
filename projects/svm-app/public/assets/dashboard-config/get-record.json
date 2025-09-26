@@ -21,12 +21,11 @@
                 "method": "get"
             },
             {
-        "key": "filter",
-        "label": "filter",
-        "type": "filter-icon",
-        "apiUrl":"/off_highway/dashboard/downloadOption?key=excel"
-      }
-           
+                "key": "filter",
+                "label": "filter",
+                "type": "filter-icon",
+                "apiUrl": "assets/filter/where.json"
+            }
         ]
     },
     "pageContent": [
