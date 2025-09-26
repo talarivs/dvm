@@ -1,7 +1,7 @@
 export const environment = {
   production: false,
-  KEYCLOAK_URL: 'https://auth.simadvisory.com/auth',
-  KEYCLOAK_REALM: 'SPRICED_NRP',
-  KEYCLOAK_CLIENT_ID: 'PHM_Client',
-  apiUrl:"https://cphm.simadvisory.com"
+  KEYCLOAK_URL: 'https://auth.dev.simadvisory.com/auth',
+  KEYCLOAK_REALM: 'D_SPRICED',
+  KEYCLOAK_CLIENT_ID: 'D_SPRICED_Client',
+  apiUrl:"https://cphm.dev.simadvisory.com"
 };

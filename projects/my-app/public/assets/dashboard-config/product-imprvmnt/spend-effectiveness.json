@@ -39,7 +39,8 @@
                     "functionName": "SpendEffectivenessRead",
                     "xAxis": "Spend ($M)",
                     "yAxis": "Combined SE",
-                    "height": "60vh"
+                    "height": "60vh",
+                    "responseKey":"responseData"
                 }
             ]
         }

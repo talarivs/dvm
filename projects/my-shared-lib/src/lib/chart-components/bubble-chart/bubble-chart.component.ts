@@ -54,11 +54,10 @@ export class BubbleChartComponent implements AfterViewInit, OnDestroy {
       .subscribe({
         next: (res) => {
           this.chartData = this.data?.responseKey
-            ? res[0][this.data.responseKey]
+            ? res[this.data.responseKey]
             : res;
-
           // Handle empty or invalid data
-          const isEmpty = !this.chartData || !this.chartData.categories?.length;
+          const isEmpty = !this.chartData || !this.chartData.length;
 
           if (isEmpty) {
             this.hasError = true;
@@ -83,14 +82,46 @@ export class BubbleChartComponent implements AfterViewInit, OnDestroy {
 
   private renderChart(chartData?: any): void {
     const option = {
+      tooltip: {
+        show: true,
+        trigger: 'item',
+        formatter: (params: any) => {
+          const x = params.value[0];
+          const y = params.value[1];
+          const label = params.value[2];
+          return `
+          <div>
+            <strong>${label || ''}</strong><br/>
+            ${this.data.xAxis}: ${x}<br/>
+            ${this.data.yAxis}: ${y}
+          </div>
+        `;
+        }
+      },
       xAxis: {
         name: this.data.xAxis,
-        scale: true,
+        type: 'value',
+        nameLocation: 'middle',
+        nameGap: 30,
+        nameTextStyle: {
+          fontWeight: 600,
+          fontSize: 14,
+        },
       },
       yAxis: {
         name: this.data.yAxis,
         scale: true,
+        nameLocation: 'middle',
+        nameGap: 50,
+        nameTextStyle: {
+          fontWeight: 600,
+          fontSize: 14,
+        },
       },
+      dataZoom: [
+        { type: 'inside', xAxisIndex: 0 },
+        { type: 'inside', yAxisIndex: 0 },
+      ],
       series: [
         {
           symbolSize: 15,
@@ -104,11 +135,13 @@ export class BubbleChartComponent implements AfterViewInit, OnDestroy {
           },
           itemStyle: {
             color: new echarts.graphic.RadialGradient(0.4, 0.3, 1, [
-              { offset: 0, color: '#E6F0FF' },   
-              { offset: 0.5, color: '#0066CC' }, 
-              { offset: 1, color: '#00264D' },   
+              { offset: 0, color: '#E6F0FF' },
+              { offset: 0.5, color: '#0066CC' },
+              { offset: 1, color: '#00264D' },
             ]),
           },
+          labelLayout: { hideOverlap: true, dy: 5 },
+
         },
       ],
     };
