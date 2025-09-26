@@ -63,6 +63,26 @@ h2[mat-dialog-title] {
   border-left: 3px solid #7e57c2; /* A distinct color for the group */
 }
 
+.scope-start.nested-group-member::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 15px;
+  height: 3px;
+  background-color: #7e57c2;
+}
+
+.scope-end.nested-group-member::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 15px;
+  height: 3px;
+  background-color: #7e57c2;
+}
+
 .rule {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr auto;

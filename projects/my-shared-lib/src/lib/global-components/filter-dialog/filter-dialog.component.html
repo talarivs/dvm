@@ -22,21 +22,13 @@
           <!-- Field Dropdown -->
           <mat-form-field appearance="outline">
             <mat-label>Field</mat-label>
-            <mat-select formControlName="attributeName">
-              <mat-option *ngFor="let field of fields" [value]="field">
-                {{ field }}
-              </mat-option>
-            </mat-select>
+            <input matInput formControlName="attributeName" readonly>
           </mat-form-field>
 
           <!-- Operator Dropdown -->
           <mat-form-field appearance="outline">
             <mat-label>Operator</mat-label>
-            <mat-select formControlName="operator">
-              <mat-option *ngFor="let op of operators" [value]="op">
-                {{ op }}
-              </mat-option>
-            </mat-select>
+            <input matInput formControlName="operator" readonly>
           </mat-form-field>
 
           <!-- Value Input -->
@@ -58,11 +50,7 @@
       </div>
     </div>
 
-    <div class="ruleset-actions">
-        <button mat-stroked-button (click)="addRule()">
-            <mat-icon>add</mat-icon> Add Rule
-        </button>
-    </div>
+
   </div>
 </mat-dialog-content>
 

@@ -30,9 +30,6 @@ import { HttpClient } from '@angular/common/http';
 export class FilterDialogComponent implements OnInit {
   queryForm!: FormGroup;
 
-  fields: string[] = [];
-  operators: string[] = [];
-
   constructor(
     public dialogRef: MatDialogRef<FilterDialogComponent>,
     @Inject(MAT_DIALOG_DATA) public data: { filterConfigUrl: string },
@@ -42,13 +39,12 @@ export class FilterDialogComponent implements OnInit {
 
   ngOnInit(): void {
     this.queryForm = this.fb.group({
-      condition: 'AND', // Default condition for the root
+      condition: [{ value: 'AND', disabled: true }], // Default condition for the root
       rules: this.fb.array([])
     });
 
     if (this.data.filterConfigUrl) {
       this.http.get<any[]>(this.data.filterConfigUrl).subscribe(config => {
-        this.populateFieldAndOperatorLists(config);
         this.initializeForm(config);
       });
     }
@@ -84,23 +80,8 @@ export class FilterDialogComponent implements OnInit {
     });
   }
 
-  populateFieldAndOperatorLists(config: any[]): void {
-      const fieldSet = new Set<string>();
-      const operatorSet = new Set<string>();
-      config.forEach(rule => {
-          fieldSet.add(rule.attributeName);
-          operatorSet.add(rule.operator);
-      });
-      this.fields = [...fieldSet];
-      this.operators = [...operatorSet];
-  }
-
   get rules(): FormArray {
     return this.queryForm.get('rules') as FormArray;
-  }
-
-  addRule(): void {
-    this.rules.push(this.createRuleGroup({}));
   }
 
   removeRule(index: number): void {
