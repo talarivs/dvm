@@ -94,12 +94,6 @@ export class CustomFilterComponent {
   this.drilldownApiUrl = apiObj ? apiObj.drilldownApiUrl : undefined;
   this.drilldownFunctionName = fnObj ? fnObj.drilldownFunctionName : undefined;
   this.drilldownVersion = verObj ? verObj.drilldownVersion : undefined;
-
-  console.log('Derived drilldown config:', );
-  console.log('drilldownApiUrl:', this.drilldownApiUrl);
-  console.log('drilldownFunctionName:', this.drilldownFunctionName);
-
-
 }
 
     
@@ -135,11 +129,8 @@ export class CustomFilterComponent {
 
     this.filters.content.forEach((filter: any) => {
       if (filter.apiUrl && !filter.dependsOn) {
-        const data = {
-          attributeNames: [filter.key],
-        };
         const obs = this.configService
-          .getApi(filter.apiUrl,filter.functionName, {}, data, filter.method || 'post')
+          .getApi(filter.apiUrl, filter.functionName, {}, filter, filter.method || 'post')
           .pipe(
             map((res: any) => {
               filter.optionsList = filter.respKey
@@ -181,9 +172,20 @@ export class CustomFilterComponent {
   public setDefaultSelection(filter: any, emit = true): void {
     // Case 1: Multi-select
     if (filter.isMultiSelect) {
-      this.selectedValues[filter.key] = ['All'];
-    } else {
-      if (filter.key === 'end_date') {
+      if (filter.defaultValue) {
+        // Ensure array type for multi-select
+        this.selectedValues[filter.key] = Array.isArray(filter.defaultValue)
+          ? filter.defaultValue
+          : [filter.defaultValue];
+      } else {
+        this.selectedValues[filter.key] = ['All'];
+      }
+    }
+    // Case 2: Single-select
+    else {
+      if (filter.defaultValue) {
+        this.selectedValues[filter.key] = filter.defaultValue;
+      } else if (filter.key === 'end_date') {
         // Default to last option for End Date
         const last = filter.optionsList?.[filter.optionsList.length - 1];
         this.selectedValues[filter.key] = last ?? null;
@@ -203,6 +205,7 @@ export class CustomFilterComponent {
         this.loadDependentFilter(f, parentValueObj);
       }
     });
+
     // Validate start/end dates if both exist
     if (filter.key === 'start_date' || filter.key === 'end_date') {
       const startVal = this.selectedValues['start_date'];
@@ -454,12 +457,8 @@ public isEndDateOptionDisabled(option: string): boolean {
   }
 
   loadDependentFilter(filter: any, parentValue: any) {
-    const data = {
-      attributeNames: [filter.key],
-    };
-
     this.configService
-      .getApi(filter.apiUrl,filter.functionName,parentValue, data, filter.method || 'post')
+      .getApi(filter.apiUrl, filter.functionName, parentValue, filter, filter.method || 'post')
       .pipe(
         map((res: any) => {
           filter.optionsList = filter.respKey

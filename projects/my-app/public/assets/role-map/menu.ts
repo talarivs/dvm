@@ -55,7 +55,7 @@ export const Menu: any = {
       icon: 'track_changes',
       path: '/impr-tracking-a-e',
        children: [
-        { name: 'Improvement Tracking', icon: 'timeline', path: '/impr-tracking-a-e' },
+        { name: 'Improvement Tracking', icon: 'track_changes', path: '/impr-tracking-a-e' },
         { name: 'Set Future Expectations', icon: 'science', path: '/set-future-expectations' },
       ],
     },

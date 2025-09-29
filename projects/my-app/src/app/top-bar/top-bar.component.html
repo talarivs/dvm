@@ -2,7 +2,7 @@
          position: fixed; top: 0; left: 0; right: 0; z-index: 900; color: white; padding: 0.5rem; height: 50px;">
 
     <!-- Left logo -->
-    <div class="d-flex align-items-center">
+    <div class="d-flex align-items-center" [routerLink]="'/'" style="cursor: pointer;">
         <img src="/image.png" alt="Logo" style="height: 35px; margin-right: 0.5rem;">
         <span class="fw-bold fs-5">PHE</span>
     </div>
@@ -58,6 +58,9 @@
     <div class="d-flex align-items-center gap-3">
         <button mat-icon-button class="transparent-icon-button" title="Home" [routerLink]="'/'">
             <mat-icon class="icon">home</mat-icon>
+        </button>
+        <button mat-icon-button class="transparent-icon-button" title="Help" [routerLink]="'/'">
+            <mat-icon class="icon">help</mat-icon>
         </button>
         <button mat-icon-button class="transparent-icon-button" (click)="logout()" title="Logout">
             <mat-icon class="icon">logout</mat-icon>

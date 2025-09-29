@@ -77,7 +77,7 @@ export class TreeDrillDownComponent implements OnInit, AfterViewInit, OnDestroy 
 
   productPortfolio: string = '';
   portfolioOptions: any = ['GROWTH', 'CORE/NICHE', 'CAUTION ZONE', 'HARVEST', 'UNKNOWN'];
-
+  private sfeSub!: Subscription;
   constructor(
     private service: ConfigService,
     private cdr: ChangeDetectorRef,
@@ -94,7 +94,7 @@ export class TreeDrillDownComponent implements OnInit, AfterViewInit, OnDestroy 
     this.service.getDef().subscribe((def) => (this.def = def));
 
     if(this.isSFE==true){
-     this.service.drilldownData$.subscribe((newData: any) => {
+     this.sfeSub=this.service.drilldownData$.subscribe((newData: any) => {
           console.log('New drilldown data received: in INIT', newData);
         if (!newData) return;
 
@@ -140,7 +140,6 @@ export class TreeDrillDownComponent implements OnInit, AfterViewInit, OnDestroy 
     
     
     });
-    // this.service.drilldownData$(null); // Clear previous data
 
     if (this.data?.close) {
       this.bubbleClickSub = this.service.bubbleClick$.subscribe((widgetId) => {
@@ -233,9 +232,9 @@ export class TreeDrillDownComponent implements OnInit, AfterViewInit, OnDestroy 
 
 private loadAndRenderChart(filters?: any): void {
   // 🚫 Skip API call when SFE is true or undefined
-  if (this.isSFE || this.data?.SetFutureExpectations === undefined) {
-    return;
-  }  
+  // if (this.isSFE || this.data?.SetFutureExpectations === undefined) {
+  //   return;
+  // }  
   this.service.getApi(this.data.apiUrl, this.data.functionName, filters, this.data).subscribe({
     next: (res) => {
       if (!this.data.periodType) {
@@ -269,43 +268,6 @@ private loadAndRenderChart(filters?: any): void {
     },
   });
 }
-
-
-  // private loadAndRenderChart(filters?: any): void {
-  //   this.service.getApi(this.data.apiUrl , this.data.functionName, filters, this.data).subscribe({
-  //     next: (res) => {
-  //       if (!this.data.periodType) {
-  //         this.scoreTree = this.data?.responseKey ? res[0][this.data.responseKey] : res;
-  //       } else {
-  //         this.hasError = false;
-
-  //         if (this.data.periodType == 'combined') {
-  //           this.scoreTree = this.mergeDrillDownTrees(res.responseData);
-  //           this.productId = res.responseData[0]?.productId;
-  //         } else {
-  //           const match = res.responseData?.find(
-  //             (item: any) => item?.periodType === this.data.periodType
-  //           );
-  //           this.productId = match?.productId;
-  //           if (match?.drillDownTree) {
-  //             this.scoreTree = Array.isArray(match.drillDownTree)
-  //               ? match.drillDownTree
-  //               : [match.drillDownTree];
-  //           } else {
-  //             this.scoreTree = [];
-  //             this.hasError = true;
-  //             this.errorMessage = 'No data found for the selected filters.';
-  //           }
-  //         }
-  //       }
-  //     },
-  //     error: () => {
-  //       this.hasError = true;
-  //       this.errorMessage = 'No data found for the selected filters.';
-  //     },
-  //   });
-  // }
-
   mergeDrillDownTrees(data: any[]) {
     function mergeNodes(startNode: any, endNode: any): any {
       const merged: any = {
@@ -408,30 +370,6 @@ private loadAndRenderChart(filters?: any): void {
       this.service.setSfeMetaFromSelections?.({ final_em: [value.trim()] });
     }
   }
-
-  // onSave(): void {
-  //   if (!this.isSFE) return;
-
-  //   const edited = JSON.parse(JSON.stringify(this.scoreTree));
-  //   const cf = this.data?.currentFilters || {};
-  //   const cache = (this.service as any).sfeMetaCache || {};
-
-  //   const meta = {
-  //     quarter_year: cf.quarter_year || cache.quarter_year || '',
-  //     product_category: cf.product_category || cache.product_category || '',
-  //     product_platform: cf.product_platform || cache.product_platform || '',
-  //     productPortfolio:
-  //       cf.productPortfolio || this.productPortfolio || cache.productPortfolio || '',
-  //     product_id: cf.product_id || cache.product_id || undefined,
-  //   };
-
-  //   const saveUrl: string = this.data?.saveUrl || '/platform/api/v1/tml';
-
-  //   this.service.saveFutureExpectations(meta, edited, saveUrl).subscribe({
-  //     next: (res) => console.log('[SFE] Saved!', res),
-  //     error: (err) => console.error('[SFE] Save failed', err),
-  //   });
-  // }
 
   reapplyExpandedState(newNodes: any[], oldNodes: any[]) {
     for (let i = 0; i < newNodes.length; i++) {
@@ -562,6 +500,9 @@ private loadAndRenderChart(filters?: any): void {
   ngOnDestroy() {
     this.destroy$.next();
     this.destroy$.complete();
+    if (this.sfeSub) {
+      this.sfeSub.unsubscribe();
+    }
     if (this.bubbleClickSub) {
       this.bubbleClickSub.unsubscribe();
     }
