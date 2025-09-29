@@ -1,8 +1,9 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
+import { map } from 'rxjs/operators';
 import { Router } from '@angular/router';
-
+import { environment } from '../../../../svm-app/src/environments/environment.dev';
 
 @Injectable({
   providedIn: 'root',
@@ -14,7 +15,31 @@ export class ConfigService {
   constructor(private http: HttpClient) { }
 
   getDashboardConfig(configFileName: string): Observable<any> {
-    return this.http.get(`/assets/dashboard-config/${configFileName}`);
+    return this.http.get(`/assets/dashboard-config/${configFileName}`).pipe(
+      map(config => {
+        this._prependBaseUrl(config);
+        return config;
+      })
+    );
+  }
+
+  private _prependBaseUrl(config: any) {
+    if (!config || typeof config !== 'object') {
+      return;
+    }
+
+    if (Array.isArray(config)) {
+      config.forEach(item => this._prependBaseUrl(item));
+    } else {
+      for (const key in config) {
+        if (Object.prototype.hasOwnProperty.call(config, key)) {
+          if (key === 'apiUrl' && typeof config[key] === 'string' && config[key].startsWith('/')) {
+            config[key] = environment.URL + config[key];
+          }
+          this._prependBaseUrl(config[key]);
+        }
+      }
+    }
   }
 
   private buildPayload(requestParamFilters: any): any {
