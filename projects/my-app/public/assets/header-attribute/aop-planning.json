@@ -4,7 +4,7 @@
       {
         "name": "Project Title",
         "prop": "title",
-        "width": 800,
+        "width": 600,
         "info": false,
         "editable": true
       },
@@ -364,7 +364,7 @@
     "headers": [
       {
         "name": "Project Title",
-        "width": 800,
+        "width": 600,
         "prop": "title",
         "info": true,
         "editable": true
