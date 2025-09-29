@@ -122,15 +122,6 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
     }
   }
 
-  // private formatFileName(name: string | null): string {
-  //   if (!name) {
-  //     return '';
-  //   }
-  //   const lastDotIndex = name.lastIndexOf('.');
-  //   const baseName = lastDotIndex > 0 ? name.substring(0, lastDotIndex) : name;
-  //   return baseName.replace(/_([a-z])/g, (g) => g[1].toUpperCase());
-  // }
-
   private formatFileName(name: string | null): string {
     if (!name) {
       return '';
@@ -234,10 +225,10 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
         let payload;
         let options: any = {};
 
-        if (action.label === 'Cancel') {
-          payload = null; // No payload
+        if (action.label === 'Cancel' || action.label === 'Submit') {
+        // No payload
           // No query params, so options remains {}
-        } else if (action.label === 'Submit') {
+        // } else if (action.label === 'Submit') {
           payload = {};
           const queryParams = this.currentFilters.queryParams;
           if (queryParams) {
@@ -274,7 +265,7 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
           this.isTableLocked = false;
         }
 
-        console.log(`Performing action: ${action.label}, sending data to ${action.apiUrl}`, payload);
+        // console.log(`Performing action: ${action.label}, sending data to ${action.apiUrl}`, payload);
         this.http.post(action.apiUrl, payload, options).subscribe({
           next: (res: any) => {
             console.log('Action successful', res);

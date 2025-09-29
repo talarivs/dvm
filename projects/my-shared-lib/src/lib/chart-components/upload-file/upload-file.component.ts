@@ -126,122 +126,229 @@ export class UploadFileComponent implements OnInit, OnDestroy {
     return currentValues.some(v => requiredValues.includes(v));
   }
 
+  // handleAction(action: any): void {
+  //   const performAction = () => {
+  
+  //     if (!action.apiUrl) {
+  //       return;
+  //     }
+  
+  //     let payload: any = null;
+  //     let options: any = {
+  //       responseType: 'text'
+  //     };
+
+  //     if (action.label === 'Upload') {
+  //       if (this.files.length === 0) {
+  //         this.snackBar.open('Please select at least one file to upload.', 'Close', {
+  //           duration: 3000,
+  //           horizontalPosition: 'right',
+  //           verticalPosition: 'bottom',
+  //           panelClass: ['info-snackbar']
+  //         });
+  //         return;
+  //       }
+  //       payload = new FormData();
+  //       this.files.forEach(file => {
+  //         (payload as FormData).append('files', file, file.name);
+  //       });
+  //     } else {
+  //       payload = {};
+  //     }
+
+  //     if (action.label !== 'Cancel') {
+  //       const queryParams = this.currentFilters.queryParams;
+  //       if (queryParams) {
+  //         options.params = new HttpParams({ fromObject: queryParams });
+  //       }
+  //     }
+
+  //     if (action.label === 'Submit') {
+  //       this.snackBar.open('Workflow submitted.', 'Close', {
+  //         duration: 3000,
+  //         horizontalPosition: 'right',
+  //         verticalPosition: 'bottom',
+  //         panelClass: ['success-snackbar']
+  //       });
+  //       if (action.label === 'Submit') {
+  //           this.router.navigate(['/get-status']);
+  //         } 
+  //       this.isUploadSuccessful = false;
+  //       this.isSubmitDisabled = true;
+  //       this.uploadedFileNames = [];
+  //       this.isSubmitting = true;
+  //       this.isUploadDisabled = false;
+  //     }
+
+  //     console.log(`Performing action: ${action.label}, sending data to ${action.apiUrl}`, payload);
+  //     this.http.post(action.apiUrl, payload, options).pipe(
+  //       finalize(() => {
+  //         this.isSubmitting = false;
+  //       })
+  //     ).subscribe({
+  //       next: (res: any) => {
+  //         console.log(`${action.label} successful`, res);
+
+  //         if (action.label === 'Upload') {
+  //           this.isUploadSuccessful = true;
+  //           this.isSubmitDisabled = false;
+  //           this.uploadedFileNames = this.files.map(f => f.name);
+  //           this.files = [];
+  //           this.snackBar.open('File uploaded successfully.', 'Close', {
+  //             duration: 3000,
+  //             horizontalPosition: 'right',
+  //             verticalPosition: 'bottom',
+  //             panelClass: ['success-snackbar']
+  //           });
+  //           this.isUploadDisabled = true;
+  //         } else if (action.label === 'Cancel') {
+  //           this.files = [];
+  //           this.isUploadSuccessful = false;
+  //           this.isSubmitDisabled = true;
+  //           this.uploadedFileNames = [];
+  //           this.isUploadDisabled = false;
+  //           const successMessage = (res && typeof res === 'string') ? res : (res?.message || `Action successful!`);
+  //           this.snackBar.open(successMessage, 'Close', {
+  //             duration: 3000,
+  //             horizontalPosition: 'right',
+  //             verticalPosition: 'bottom',
+  //             panelClass: ['success-snackbar']
+  //           });
+  //           this.globalFilterService.clearAllFilters();
+  //         }
+  //       },
+  //       error: (err) => {
+  //         console.error(`${action.label} failed`, err);
+  //         const errorMessage = (err.error && typeof err.error === 'string')
+  //           ? err.error
+  //           : (err.error?.message || err.message || 'An unknown error occurred.');
+  //         this.snackBar.open(errorMessage, 'Close', {
+  //           duration: 5000,
+  //           horizontalPosition: 'right',
+  //           verticalPosition: 'bottom',
+  //           panelClass: ['error-snackbar']
+  //         });
+  //       }
+  //     });
+  //   };
+
+  //   if (action.confirmation) {
+  //     this.dialogService.open(action.confirmation).subscribe(confirmed => {
+  //       if (confirmed) {
+  //         performAction();
+  //       }
+  //     });
+  //   } else {
+  //     performAction();
+  //   }
+  // }
+
   handleAction(action: any): void {
-    const performAction = () => {
-  
-      if (!action.apiUrl) {
-        return;
-      }
-  
-      let payload: any = null;
-      let options: any = {
-        responseType: 'text'
-      };
+  const performAction = () => {
+    if (!action.apiUrl) return;
 
-      if (action.label === 'Upload') {
-        if (this.files.length === 0) {
-          this.snackBar.open('Please select at least one file to upload.', 'Close', {
-            duration: 3000,
-            horizontalPosition: 'right',
-            verticalPosition: 'bottom',
-            panelClass: ['info-snackbar']
-          });
-          return;
-        }
-        payload = new FormData();
-        this.files.forEach(file => {
-          (payload as FormData).append('files', file, file.name);
-        });
-      } else {
-        payload = {};
-      }
+    // ---- Common request options ----
+    const options: any = {
+      responseType: 'text',
+      params: new HttpParams({ fromObject: this.currentFilters.queryParams || {} })
+    };
 
-      if (action.label !== 'Cancel') {
-        const queryParams = this.currentFilters.queryParams;
-        if (queryParams) {
-          options.params = new HttpParams({ fromObject: queryParams });
-        }
-      }
-
-      if (action.label === 'Submit') {
-        this.snackBar.open('Workflow submitted.', 'Close', {
+    // ---- Payload only for Upload ----
+    let payload: any = null;
+    if (action.label === 'Upload') {
+      if (this.files.length === 0) {
+        this.snackBar.open('Please select at least one file to upload.', 'Close', {
           duration: 3000,
           horizontalPosition: 'right',
           verticalPosition: 'bottom',
-          panelClass: ['success-snackbar']
+          panelClass: ['info-snackbar']
         });
-        if (action.label === 'Submit') {
-            this.router.navigate(['/get-status']);
-          } 
-        this.isUploadSuccessful = false;
-        this.isSubmitDisabled = true;
-        this.uploadedFileNames = [];
-        this.isSubmitting = true;
-        this.isUploadDisabled = false;
+        return;
       }
+      payload = new FormData();
+      this.files.forEach(file => (payload as FormData).append('files', file, file.name));
+    }
 
-      console.log(`Performing action: ${action.label}, sending data to ${action.apiUrl}`, payload);
-      this.http.post(action.apiUrl, payload, options).pipe(
-        finalize(() => {
-          this.isSubmitting = false;
-        })
-      ).subscribe({
-        next: (res: any) => {
-          console.log(`${action.label} successful`, res);
+    // ---- Submit-specific UI updates ----
+    if (action.label === 'Submit') {
+      this.snackBar.open('Workflow submitted.', 'Close', {
+        duration: 3000,
+        horizontalPosition: 'right',
+        verticalPosition: 'bottom',
+        panelClass: ['success-snackbar']
+      });
+      this.router.navigate(['/get-status']);
+      this.isUploadSuccessful = false;
+      this.isSubmitDisabled = true;
+      this.uploadedFileNames = [];
+      this.isSubmitting = true;
+      this.isUploadDisabled = false;
+    }
 
-          if (action.label === 'Upload') {
-            this.isUploadSuccessful = true;
-            this.isSubmitDisabled = false;
-            this.uploadedFileNames = this.files.map(f => f.name);
-            this.files = [];
-            this.snackBar.open('File uploaded successfully.', 'Close', {
-              duration: 3000,
-              horizontalPosition: 'right',
-              verticalPosition: 'bottom',
-              panelClass: ['success-snackbar']
-            });
-            this.isUploadDisabled = true;
-          } else if (action.label === 'Cancel') {
-            this.files = [];
-            this.isUploadSuccessful = false;
-            this.isSubmitDisabled = true;
-            this.uploadedFileNames = [];
-            this.isUploadDisabled = false;
-            const successMessage = (res && typeof res === 'string') ? res : (res?.message || `Action successful!`);
-            this.snackBar.open(successMessage, 'Close', {
-              duration: 3000,
-              horizontalPosition: 'right',
-              verticalPosition: 'bottom',
-              panelClass: ['success-snackbar']
-            });
-            this.globalFilterService.clearAllFilters();
-          }
-        },
-        error: (err) => {
-          console.error(`${action.label} failed`, err);
-          const errorMessage = (err.error && typeof err.error === 'string')
-            ? err.error
-            : (err.error?.message || err.message || 'An unknown error occurred.');
-          this.snackBar.open(errorMessage, 'Close', {
-            duration: 5000,
+    console.log(`Performing action: ${action.label}, sending data to ${action.apiUrl}`, payload);
+
+    this.http.post(action.apiUrl, payload, options).pipe(
+      finalize(() => { this.isSubmitting = false; })
+    ).subscribe({
+      next: (res: any) => {
+        console.log(`${action.label} successful`, res);
+
+        if (action.label === 'Upload') {
+          this.isUploadSuccessful = true;
+          this.isSubmitDisabled = false;
+          this.uploadedFileNames = this.files.map(f => f.name);
+          this.files = [];
+          this.snackBar.open('File uploaded successfully.', 'Close', {
+            duration: 3000,
             horizontalPosition: 'right',
             verticalPosition: 'bottom',
-            panelClass: ['error-snackbar']
+            panelClass: ['success-snackbar']
           });
+          this.isUploadDisabled = true;
         }
-      });
-    };
 
-    if (action.confirmation) {
-      this.dialogService.open(action.confirmation).subscribe(confirmed => {
-        if (confirmed) {
-          performAction();
+        if (action.label === 'Cancel') {
+          this.files = [];
+          this.isUploadSuccessful = false;
+          this.isSubmitDisabled = true;
+          this.uploadedFileNames = [];
+          this.isUploadDisabled = false;
+          const successMessage = (res && typeof res === 'string')
+            ? res
+            : (res?.message || 'Action successful!');
+          this.snackBar.open(successMessage, 'Close', {
+            duration: 3000,
+            horizontalPosition: 'right',
+            verticalPosition: 'bottom',
+            panelClass: ['success-snackbar']
+          });
+          this.globalFilterService.clearAllFilters();
         }
-      });
-    } else {
-      performAction();
-    }
+      },
+      error: (err) => {
+        console.error(`${action.label} failed`, err);
+        const errorMessage = (err.error && typeof err.error === 'string')
+          ? err.error
+          : (err.error?.message || err.message || 'An unknown error occurred.');
+        this.snackBar.open(errorMessage, 'Close', {
+          duration: 5000,
+          horizontalPosition: 'right',
+          verticalPosition: 'bottom',
+          panelClass: ['error-snackbar']
+        });
+      }
+    });
+  };
+
+  // ---- Optional confirmation dialog ----
+  if (action.confirmation) {
+    this.dialogService.open(action.confirmation).subscribe(confirmed => {
+      if (confirmed) performAction();
+    });
+  } else {
+    performAction();
   }
+}
 
 
   ngOnDestroy(): void {
