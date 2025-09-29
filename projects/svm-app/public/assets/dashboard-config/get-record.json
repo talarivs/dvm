@@ -50,7 +50,24 @@
         {
             "id": "row1",
             "title": "File Data",
-            "columns": []
+            "columns": [
+                 {
+                    "widgetId": "widgetTable",
+                    "type": "dynamic-edit-table",
+                    "class": "col-12 col-md-5 col-sm-12 col-lg-12",
+                    "title": "cspec-table",
+                    "apiUrl": "assets/table/edit_table.json",
+                    "isPagination": true,
+                    "useQueryParam": true,
+                    "isEditable": false,
+                    "method": "post",
+                    "dependsOnFilters": [
+                        "entity",
+                        "deam",
+                        "filter"
+                    ]
+                }
+            ]
         }
     ]
 }

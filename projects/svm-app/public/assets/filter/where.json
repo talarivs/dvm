@@ -1,64 +1,30 @@
-{
-  "Deam A": [
+[
     {
-      "scope": "",
-      "operator": "<",
-      "attributeName": "region_code",
-      "attributeValue": [],
-      "logicalOperator": "AND"
+        "attributeValue": [],
+        "logicalOperator": "AND",
+        "scope": "",
+        "attributeName": "region_code",
+        "operator": "="
     },
     {
-      "scope": "",
-      "operator": "NOT IN",
-      "attributeName": "channel_type",
-      "attributeValue": [],
-      "logicalOperator": "AND"
+        "attributeValue": [],
+        "logicalOperator": "AND",
+        "scope": "",
+        "attributeName": "channel_type",
+        "operator": "IN"
     },
     {
-      "scope": "(",
-      "operator": "IS",
-      "attributeName": "customer_details",
-      "attributeValue": [],
-      "logicalOperator": "OR"
+        "attributeValue": [],
+        "logicalOperator": "OR",
+        "scope": "(",
+        "attributeName": "customer_details",
+        "operator": "IS"
     },
     {
-      "scope": ")",
-      "operator": "=",
-      "attributeName": "customer_details",
-      "attributeValue": [],
-      "logicalOperator": ""
+        "attributeValue": [],
+        "logicalOperator": "",
+        "scope": ")",
+        "attributeName": "customer_details",
+        "operator": "="
     }
-  ],
-  "Deam B": [
-    {
-      "scope": "",
-      "operator": "=",
-      "attributeName": "status_A",
-      "attributeValue": [],
-      "logicalOperator": "AND"
-    },
-    {
-      "scope": "",
-      "operator": "IN",
-      "attributeName": "category_A",
-      "attributeValue": [],
-      "logicalOperator": ""
-    }
-  ],
-  "Deam C": [
-    {
-      "scope": "",
-      "operator": "IS NOT",
-      "attributeName": "field_C",
-      "attributeValue": [],
-      "logicalOperator": "AND"
-    },
-    {
-      "scope": "",
-      "operator": "LIKE",
-      "attributeName": "description_C",
-      "attributeValue": [],
-      "logicalOperator": ""
-    }
-  ]
-}
+]
