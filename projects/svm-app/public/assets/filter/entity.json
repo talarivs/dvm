@@ -1,8 +1,24 @@
 {
     "data": [
-        "Cutomer header",
-        "Invoice header",
-        "Invoice details"
+        "company",
+        "customer_header",
+        "department",
+        "entity_10",
+        "entity_11",
+        "entity_12",
+        "entity_13",
+        "entity_14",
+        "entity_15",
+        "entity_3",
+        "entity_4",
+        "entity_5",
+        "entity_6",
+        "entity_7",
+        "entity_8",
+        "entity_9",
+        "entity_store",
+        "invoice_header",
+        "invoice_line",
+        "transient_table"
     ]
-
 }

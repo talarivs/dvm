@@ -9,7 +9,16 @@
                 "options": "data",
                 "type": "dropdown",
                 "isQueryParam": true,
-                "method": "get"
+                "method": "post",
+                "functionName": "DropdownEntityRead",
+                "version": "1.0",
+                "attributeNames": [
+                    "payload"
+                ],
+                "entity": "entity_store",
+                "orderBy": {
+                    "uuid": "ASC"
+                }
             },
             {
                 "apiUrl": "assets/filter/deam.json",
@@ -18,7 +27,16 @@
                 "options": "data",
                 "type": "dropdown",
                 "isQueryParam": true,
-                "method": "get"
+                "method": "post",
+                "functionName": "DropdownFilterNameRead",
+                "version": "1.0",
+                "attributeNames": [
+                    "payload"
+                ],
+                "entity": "entity_store",
+                "orderBy": {
+                    "uuid": "ASC"
+                }
             },
             {
                 "key": "filter",
@@ -32,9 +50,7 @@
         {
             "id": "row1",
             "title": "File Data",
-            "columns": [
-                
-            ]
+            "columns": []
         }
     ]
 }

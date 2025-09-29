@@ -30,6 +30,11 @@
           <mat-icon>menu</mat-icon>
         </button>
       </div>
+      <div class="flex items-center justify-between px-3 pt-1">
+        <button mat-icon-button (click)="goBack()" title="Go back" style="color: white;">
+          <mat-icon>arrow_back</mat-icon>
+        </button>
+      </div>
       <div>
         <mat-nav-list>
           <a mat-list-item *ngFor="let item of menuItems" class="menuItems flex items-center text-white block px-4" 

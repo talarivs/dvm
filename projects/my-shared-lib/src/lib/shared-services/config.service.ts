@@ -141,7 +141,7 @@ export class ConfigService {
 }
 
 
-createPayload(filters: { [key: string]: any } = {}, attributeNames: string[] = [], entity: string = '') {
+createPayload(filters: { [key: string]: any } = {}, attributeNames: string[] = [], entity: string = '' , orderBy: { [key: string]: {} } = {}): any {
   const keys = Object.keys(filters);
 
   const where = keys
@@ -167,7 +167,7 @@ createPayload(filters: { [key: string]: any } = {}, attributeNames: string[] = [
   return {
     attributeNames,
     filterName: '',
-    orderBy: {},
+    orderBy,
     where,
     join: {},
     entity
@@ -192,7 +192,8 @@ getApi(url: string, filters?: any, data?: any, method = 'post'): Observable<any>
           filter: this.createPayload(
             filters?.requestParams || {},
             data?.attributeNames || [],
-            data?.entity || ''
+            data?.entity || '',
+            data?.orderBy || {}
           )
         }
       };

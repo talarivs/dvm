@@ -1,4 +1,4 @@
-import { CommonModule } from '@angular/common';
+import { CommonModule, Location } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { Component, ViewChild } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
@@ -36,7 +36,8 @@ export class SideNavbarComponent {
 
   constructor(
     private http: HttpClient,
-    private keycloakService: KeycloakService
+    private keycloakService: KeycloakService,
+    private location: Location // Inject Location service
   ) {}
 
   async ngOnInit(): Promise<void> {
@@ -59,6 +60,10 @@ export class SideNavbarComponent {
       .subscribe((data) => {
         this.menuItems = data;
       });
+  }
+
+  goBack(): void {
+    this.location.back(); // Add goBack method
   }
 
   toggleSidebar() {
