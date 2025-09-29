@@ -39,20 +39,27 @@
   </div>
 
   <!-- Year -->
-  <div>
-    <mat-form-field>
-      <mat-label style="color: black; font-size: 1.1rem">Year</mat-label>
-      <mat-select [(ngModel)]="selectedYear" multiple>
-        <!-- keep your All behavior -->
-        <mat-option (click)="toggleAllSelection('Year')" [value]="'All'">All</mat-option>
+<div *ngIf="year_filter">
+  <mat-form-field>
+    <mat-label style="color: black; font-size: 1.1rem">Year</mat-label>
+    <mat-select [(ngModel)]="selectedYear" multiple>
+      <!-- keep your All behavior -->
+      <mat-option (click)="toggleAllSelection('Year')" [value]="'All'">
+        All
+      </mat-option>
 
-        <!-- bind years coming from API -->
-        <mat-option *ngFor="let y of year" [value]="y" (click)="togglePerOneSelection('Year')">
-          {{ y }}
-        </mat-option>
-      </mat-select>
-    </mat-form-field>
-  </div>
+      <!-- bind years coming from API -->
+      <mat-option
+        *ngFor="let y of year"
+        [value]="y"
+        (click)="togglePerOneSelection('Year')"
+      >
+        {{ y }}
+      </mat-option>
+    </mat-select>
+  </mat-form-field>
+</div>
+
 
   <!-- Reset -->
   <!--

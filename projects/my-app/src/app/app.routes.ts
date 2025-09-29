@@ -75,6 +75,12 @@ export const routes: Routes = [
     canActivate: [AuthGuard],
     data: { configFile: 'current-projects/aop-mgmnt.json' },
   },
+    {
+    path: 'set-future-expectations',
+    component: DashboardComponent,
+    canActivate: [AuthGuard],
+    data: { configFile: 'product-imprvmnt/impr-tracking/set-future-expectations.json' },
+  },
   {
     path: 'spend-analysis',
     component: DashboardComponent,
@@ -124,6 +130,7 @@ export const routes: Routes = [
     canActivate: [AuthGuard],
     data: { configFile: 'product-imprvmnt/impr-tracking/impact-on-phi.json' },
   },
+  
   {
     path: '**',
     redirectTo: 'not-found',
