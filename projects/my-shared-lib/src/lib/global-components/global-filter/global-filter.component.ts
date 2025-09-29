@@ -425,9 +425,9 @@ export class GlobalFilterComponent {
 
     dialogRef.afterClosed().subscribe(result => {
       console.log('The dialog was closed', result);
-      if (result) {
-        // Apply the filters from the dialog
-        // This logic will be built out next
+      if (result && result.rules) {
+        // Apply the filters from the dialog by updating the global filter state
+        this.globalFilterService.updateFilterSelection('filter', result.rules, false);
       }
     });
   }
