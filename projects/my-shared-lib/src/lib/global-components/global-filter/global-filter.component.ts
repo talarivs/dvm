@@ -45,11 +45,17 @@ export class GlobalFilterComponent {
   currentYear: number = new Date().getFullYear();
   nextYear: number = this.currentYear + 1;
   Year_Previous: number = this.currentYear;
+  year_filter:Boolean=true;
+  
+  
 
   ngOnInit() {
     this.resetSub = this.service.reset$.subscribe(() => {
       this.resetSelection();
     });
+
+    console.log('GlobalFilter config:', this.config)
+
 
     // Load available years once
     this.service.getYear().subscribe((data: any) => {
@@ -57,6 +63,8 @@ export class GlobalFilterComponent {
     });
 
     const savedFilters = this.service.getCurrentFilters();
+    console.log("year filter flag:", this.config?.year_filter);
+     this.year_filter = this.config?.year_filter ?? true;
 
     // Market & Engine from saved filters (or All)
     if (savedFilters) {

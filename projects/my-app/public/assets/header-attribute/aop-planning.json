@@ -14,7 +14,7 @@
         "editable": true,
         "type": "dropdown",
         "width": 120,
-        "list": ["DEFENSE", "OIL & GAS", "MINING", "RAIL", "MARINE"]
+        "list": ["MINING","OIL & GAS","MARINE","RAIL","DEFENSE"]
       },
       {
         "name": "Platform",
@@ -23,20 +23,20 @@
         "width": 120,
         "type": "dropdown",
         "list": [
-          "K50",
+          "QSK19",
+          "K19 GAS",
           "K19",
-          "K38",
           "QSK23",
+         "QST30",
+          "K38",
+          "QSK38",
+          "K50",
+          "QSK50",
           "QSK60",
           "QSK78",
-          "V903",
-          "QSK50",
-          "855 GAS",
-          "QST30",
           "QSK95",
-          "QSK38",
-          "QSK19",
-          "K19 GAS"
+          "855 GAS",
+          "V903"
         ]
       },
       {
@@ -72,7 +72,7 @@
       {
         "name": "Investment Split - Parts ($M)",
         "prop": "investment_parts",
-        "width": 200,
+        "width": 300,
         "NotInM": true,
         "editable": true,
         "type": "number"
@@ -80,14 +80,14 @@
       {
         "name": "Investment Split - People ($M)",
         "prop": "investment_people",
-        "width": 200,
+        "width": 300,
         "editable": true,
         "type": "number"
       },
       {
         "name": "Investment Split - Testing ($M)",
         "prop": "investment_testing",
-        "width": 200,
+        "width": 300,
         "editable": true,
         "type": "number"
       },
@@ -95,12 +95,13 @@
         "name": "Total ($M)",
         "prop": "investment_estimate",
         "editable": true,
+        "width": 200,
         "type": "number"
       },
       {
         "name": "PHI parameter impacted",
         "prop": "final_phi_parameter",
-        "width": 200,
+        "width": 300,
         "editable": true,
         "type": "dropdown",
         "list": [
@@ -111,9 +112,9 @@
           "Productivity",
           "Lead Time",
           "Quality Cost",
-          "Revenue",
+          "FF Revenue",
           "Profitability",
-          "Aftermarket",
+          "Aftermarket Revenue",
           "Production Cost",
           "Strategic Significance",
           "Business Continuity",
@@ -125,8 +126,12 @@
         "prop": "project_need",
         "editable": true,
         "type": "dropdown",
-        "list": ["GM%", "Market Share", "Localization", "Defend"]
-      },
+        "list": [
+                    "GM%",
+                    "Market Share",
+                    "Localization",
+                    "Defend"
+                ]      },
       {
         "name": "Payback Period (Years)",
         "prop": "payback_period",
@@ -175,7 +180,7 @@
         "prop": "project_category",
         "editable": true,
         "type": "dropdown",
-        "list": ["AOP", "Simulation", "Ideation"],
+        "list": ["Simulation", "Ideation"],
         "selected": "AOP",
         "width": "100px",
         "showOnEdit": true
@@ -219,7 +224,7 @@
         "prop": "cleaned_vertical",
         "editable": true,
         "type": "dropdown",
-        "list": ["DEFENSE", "OIL & GAS", "MINING", "RAIL", "MARINE"]
+        "list": ["MINING","OIL & GAS","MARINE","RAIL","DEFENSE"]
       },
       {
         "name": "Platform",
@@ -227,20 +232,20 @@
         "editable": true,
         "type": "dropdown",
         "list": [
-          "K50",
+          "QSK19",
+          "K19 GAS",
           "K19",
-          "K38",
           "QSK23",
+         "QST30",
+          "K38",
+          "QSK38",
+          "K50",
+          "QSK50",
           "QSK60",
           "QSK78",
-          "V903",
-          "QSK50",
-          "855 GAS",
-          "QST30",
           "QSK95",
-          "QSK38",
-          "QSK19",
-          "K19 GAS"
+          "855 GAS",
+          "V903"
         ]
       },
       {
@@ -276,7 +281,7 @@
         "name": "Investment Estimate ($M)",
         "NotInM": true,
         "prop": "investment_estimate",
-        "width": 200,
+        "width": 300,
         "editable": true,
         "type": "number"
       },
@@ -294,9 +299,9 @@
           "Productivity",
           "Lead Time",
           "Quality Cost",
-          "Revenue",
+          "FF Revenue",
           "Profitability",
-          "Aftermarket",
+          "Aftermarket Revenue",
           "Production Cost",
           "Strategic Significance",
           "Business Continuity",
@@ -333,7 +338,7 @@
         "prop": "project_category",
         "editable": true,
         "type": "dropdown",
-        "list": ["AOP", "Simulation", "Ideation"],
+        "list": ["Simulation", "Ideation"],
         "selected": "AOP",
         "width": "100px",
         "showOnEdit": true
@@ -375,7 +380,7 @@
         "width": 120,
         "editable": true,
         "type": "dropdown",
-        "list": ["DEFENSE", "OIL & GAS", "MINING", "RAIL", "MARINE"]
+        "list": ["MINING","OIL & GAS","MARINE","RAIL","DEFENSE"]
       },
       {
         "name": "Platform",
@@ -383,20 +388,20 @@
         "editable": true,
         "type": "dropdown",
         "list": [
-          "K50",
+          "QSK19",
+          "K19 GAS",
           "K19",
-          "K38",
           "QSK23",
+         "QST30",
+          "K38",
+          "QSK38",
+          "K50",
+          "QSK50",
           "QSK60",
           "QSK78",
-          "V903",
-          "QSK50",
-          "855 GAS",
-          "QST30",
           "QSK95",
-          "QSK38",
-          "QSK19",
-          "K19 GAS"
+          "855 GAS",
+          "V903"
         ]
       },
       {
@@ -420,6 +425,7 @@
         "name": "Investment Estimate ($M)",
         "NotInM": true,
         "prop": "investment_estimate",
+        "width": 300,
         "editable": true,
         "type": "number"
       },
@@ -454,7 +460,7 @@
         "prop": "project_category",
         "editable": true,
         "type": "dropdown",
-        "list": ["AOP", "Simulation", "Ideation"],
+        "list": ["Simulation", "Ideation"],
         "selected": "AOP",
         "width": "100px",
         "showOnEdit": true
@@ -494,7 +500,7 @@
         "prop": "cleaned_vertical",
         "editable": true,
         "type": "dropdown",
-        "list": ["DEFENSE", "OIL & GAS", "MINING", "RAIL", "MARINE"]
+        "list": ["MINING","OIL & GAS","MARINE","RAIL","DEFENSE"]
       },
       {
         "name": "Platform",
@@ -502,20 +508,20 @@
         "editable": true,
         "type": "dropdown",
         "list": [
-          "K50",
+          "V903",
+          "855 GAS",
+          "QSK19",
+          "K19 GAS",
           "K19",
-          "K38",
           "QSK23",
+          "QST30",
+          "K38",
+          "QSK38",
+          "K50",
+          "QSK50",
           "QSK60",
           "QSK78",
-          "V903",
-          "QSK50",
-          "855 GAS",
-          "QST30",
-          "QSK95",
-          "QSK38",
-          "QSK19",
-          "K19 GAS"
+          "QSK95"
         ]
       },
       {
@@ -580,7 +586,7 @@
         "prop": "project_category",
         "editable": true,
         "type": "dropdown",
-        "list": ["AOP", "Simulation", "Ideation"],
+        "list": ["Simulation", "Ideation"],
         "selected": "AOP",
         "width": "100px",
         "showOnEdit": true

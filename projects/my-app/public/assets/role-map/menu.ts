@@ -54,6 +54,10 @@ export const Menu: any = {
       name: 'Improvement Tracking',
       icon: 'track_changes',
       path: '/impr-tracking-a-e',
+       children: [
+        { name: 'Improvement Tracking', icon: 'track_changes', path: '/impr-tracking-a-e' },
+        { name: 'Set Future Expectations', icon: 'science', path: '/set-future-expectations' },
+      ],
     },
   ],
 };

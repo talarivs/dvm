@@ -14,13 +14,11 @@
                 "editable": true,
                 "type": "dropdown",
                 "list": [
-                    "DEFENSE",
-                    "OIL & GAS",
-                    "MINING",
-                    "RAIL",
-                    "G Drive",
-                    "MARINE",
-                    "Others"
+                "MINING",
+                "OIL & GAS",
+                "MARINE",
+                "RAIL",
+                "DEFENSE"
                 ]
             },
             {
@@ -30,20 +28,20 @@
                 "editable": true,
                 "type": "dropdown",
                 "list": [
-                    "QST30",
-                    "K50",
-                    "K19",
-                    "QSK95",
-                    "QSK23",
-                    "K38",
-                    "QSK60",
-                    "QSK78",
                     "V903",
-                    "QSK50",
                     "855 GAS",
                     "QSK19",
+                    "K19 GAS",
+                    "K19",
+                    "QSK23",
+                    "QST30",
+                    "K38",
                     "QSK38",
-                    "K19 GAS"
+                    "K50",
+                    "QSK50",
+                    "QSK60",
+                    "QSK78",
+                    "QSK95"
                 ]
             },
             {
@@ -195,10 +193,8 @@
                 "type": "dropdown",
                 "list": [
                     "AOP",
-                    "Simulation",
                     "Ideation"
                 ],
-                "selected": "Simulation",
                 "width": "100px",
                 "showOnEdit": true
             }
@@ -246,13 +242,11 @@
                 "editable": true,
                 "type": "dropdown",
                 "list": [
-                    "DEFENSE",
-                    "OIL & GAS",
-                    "MINING",
-                    "RAIL",
-                    "G Drive",
-                    "MARINE",
-                    "Others"
+                "MINING",
+                "OIL & GAS",
+                "MARINE",
+                "RAIL",
+                "DEFENSE"
                 ]
             },
             {
@@ -262,20 +256,20 @@
                 "editable": true,
                 "type": "dropdown",
                 "list": [
-                    "QST30",
-                    "K50",
-                    "K19",
-                    "QSK95",
-                    "QSK23",
-                    "K38",
-                    "QSK60",
-                    "QSK78",
                     "V903",
-                    "QSK50",
                     "855 GAS",
                     "QSK19",
+                    "K19 GAS",
+                    "K19",
+                    "QSK23",
+                    "QST30",
+                    "K38",
                     "QSK38",
-                    "K19 GAS"
+                    "K50",
+                    "QSK50",
+                    "QSK60",
+                    "QSK78",
+                    "QSK95"
                 ]
             },
             {
@@ -335,36 +329,42 @@
             {
                 "name": "Investment needed - 26 ($M)",
                 "prop": "investment_year_26",
+                "width": 350,
                 "editable": true,
                 "type": "number"
             },
             {
                 "name": "Investment needed - 27 ($M)",
                 "prop": "investment_year_27",
+                "width": 350,
                 "editable": true,
                 "type": "number"
             },
             {
                 "name": "Investment needed - 28 ($M)",
                 "prop": "investment_year_28",
+                "width": 350,
                 "editable": true,
                 "type": "number"
             },
             {
                 "name": "Investment needed - 29 ($M)",
                 "prop": "investment_year_29",
+                "width": 350,
                 "editable": true,
                 "type": "number"
             },
             {
                 "name": "Investment needed - 30 ($M)",
                 "prop": "investment_year_30",
+                "width": 350,
                 "editable": true,
                 "type": "number"
             },
             {
                 "name": "Investment Estimate ($M)",
                 "prop": "investment_estimate",
+                "width": 350,
                 "type": "number",
                 "editable": true
             },
@@ -412,10 +412,8 @@
                 "type": "dropdown",
                 "list": [
                     "AOP",
-                    "Simulation",
                     "Ideation"
                 ],
-                "selected": "Simulation",
                 "width": "100px",
                 "showOnEdit": true
             }
@@ -462,13 +460,11 @@
                 "editable": true,
                 "type": "dropdown",
                 "list": [
-                    "DEFENSE",
-                    "OIL & GAS",
-                    "MINING",
-                    "RAIL",
-                    "G Drive",
-                    "MARINE",
-                    "Others"
+                "MINING",
+                "OIL & GAS",
+                "MARINE",
+                "RAIL",
+                "DEFENSE"
                 ]
             },
             {
@@ -477,20 +473,20 @@
                 "editable": true,
                 "type": "dropdown",
                 "list": [
-                    "QST30",
-                    "K50",
-                    "K19",
-                    "QSK95",
-                    "QSK23",
-                    "K38",
-                    "QSK60",
-                    "QSK78",
                     "V903",
-                    "QSK50",
                     "855 GAS",
                     "QSK19",
+                    "K19 GAS",
+                    "K19",
+                    "QSK23",
+                    "QST30",
+                    "K38",
                     "QSK38",
-                    "K19 GAS"
+                    "K50",
+                    "QSK50",
+                    "QSK60",
+                    "QSK78",
+                    "QSK95"
                 ]
             },
             {
@@ -549,36 +545,42 @@
             {
                 "name": "Investment needed - 26 ($M)",
                 "prop": "investment_year_26",
+                "width": 350,
                 "editable": true,
                 "type": "number"
             },
             {
                 "name": "Investment needed - 27 ($M)",
                 "prop": "investment_year_27",
+                "width": 350,
                 "editable": true,
                 "type": "number"
             },
             {
                 "name": "Investment needed - 28 ($M)",
                 "prop": "investment_year_28",
+                "width": 350,
                 "editable": true,
                 "type": "number"
             },
             {
                 "name": "Investment needed - 29 ($M)",
                 "prop": "investment_year_29",
+                "width": 350,
                 "editable": true,
                 "type": "number"
             },
             {
                 "name": "Investment needed - 30 ($M)",
                 "prop": "investment_year_30",
+                "width": 350,
                 "editable": true,
                 "type": "number"
             },
             {
                 "name": "Investment Estimate ($M)",
                 "prop": "investment_estimate",
+                "width": 350,
                 "type": "number",
                 "editable": true
             },
@@ -626,10 +628,8 @@
                 "type": "dropdown",
                 "list": [
                     "AOP",
-                    "Simulation",
                     "Ideation"
                 ],
-                "selected": "Simulation",
                 "width": "100px",
                 "showOnEdit": true
             }
@@ -677,13 +677,11 @@
                 "editable": true,
                 "type": "dropdown",
                 "list": [
-                    "DEFENSE",
-                    "OIL & GAS",
-                    "MINING",
-                    "RAIL",
-                    "G Drive",
-                    "MARINE",
-                    "Others"
+                "MINING",
+                "OIL & GAS",
+                "MARINE",
+                "RAIL",
+                "DEFENSE"
                 ]
             },
             {
@@ -693,20 +691,20 @@
                 "width": 120,
                 "type": "dropdown",
                 "list": [
-                    "QST30",
-                    "K50",
-                    "K19",
-                    "QSK95",
-                    "QSK23",
-                    "K38",
-                    "QSK60",
-                    "QSK78",
                     "V903",
-                    "QSK50",
                     "855 GAS",
                     "QSK19",
+                    "K19 GAS",
+                    "K19",
+                    "QSK23",
+                    "QST30",
+                    "K38",
                     "QSK38",
-                    "K19 GAS"
+                    "K50",
+                    "QSK50",
+                    "QSK60",
+                    "QSK78",
+                    "QSK95"
                 ]
             },
             {
@@ -766,36 +764,42 @@
             {
                 "name": "Investment needed - 26 ($M)",
                 "prop": "investment_year_26",
+                "width": 350,
                 "editable": true,
                 "type": "number"
             },
             {
                 "name": "Investment needed - 27 ($M)",
                 "prop": "investment_year_27",
+                "width": 350,
                 "editable": true,
                 "type": "number"
             },
             {
                 "name": "Investment needed - 28 ($M)",
                 "prop": "investment_year_28",
+                "width": 350,
                 "editable": true,
                 "type": "number"
             },
             {
                 "name": "Investment needed - 29 ($M)",
                 "prop": "investment_year_29",
+                "width": 350,
                 "editable": true,
                 "type": "number"
             },
             {
                 "name": "Investment needed - 30 ($M)",
                 "prop": "investment_year_30",
+                "width": 350,
                 "editable": true,
                 "type": "number"
             },
             {
                 "name": "Investment Estimate ($M)",
                 "prop": "investment_estimate",
+                "width": 250,
                 "type": "number",
                 "editable": true
             },
@@ -843,10 +847,8 @@
                 "type": "dropdown",
                 "list": [
                     "AOP",
-                    "Simulation",
                     "Ideation"
                 ],
-                "selected": "Simulation",
                 "width": "100px",
                 "showOnEdit": true
             }

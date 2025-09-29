@@ -18,7 +18,8 @@ export const RoleMenu: any = {
     '/impr-tracking-a-e',
     '/impact-on-phi-a-a',
     '/impact-on-phi-a-e',
-    '/spend-effectiveness'
+    '/spend-effectiveness',
+    '/set-future-expectations'
   ],
   g_CPHM_phi_surveyonly_user: ['/survey','/','/landing-page'],
   g_CPHM_phi_phionly_user: [
