@@ -14,13 +14,11 @@
         "editable": true,
         "type": "dropdown",
         "list": [
-          "DEFENSE",
-          "OIL & GAS",
           "MINING",
-          "RAIL",
-          "G Drive",
+          "OIL & GAS",
           "MARINE",
-          "Others"
+          "RAIL",
+          "DEFENSE"
         ]
       },
       {
@@ -30,20 +28,20 @@
         "width": 120,
         "type": "dropdown",
         "list": [
-          "QST30",
-          "K50",
+          "QSK19",
+          "K19 GAS",
           "K19",
-          "QSK95",
           "QSK23",
+         "QST30",
           "K38",
+          "QSK38",
+          "K50",
+          "QSK50",
           "QSK60",
           "QSK78",
-          "V903",
-          "QSK50",
+          "QSK95",
           "855 GAS",
-          "QSK19",
-          "QSK38",
-          "K19 GAS"
+          "V903"
         ]
       },
       {
@@ -64,10 +62,8 @@
           "Sourcing",
           "Manufacturing",
           "Customer Tailoring",
-          "Policy",
           "FAP",
-          "VPI",
-          "PPS/Quality"
+          "VPI"
         ]
       },
       {
@@ -75,13 +71,6 @@
         "prop": "vpcr_number",
         "editable": true,
         "type": "text"
-      },
-      {
-        "name": "New/Carry Over",
-        "prop": "new_carryover",
-        "editable": true,
-        "type": "dropdown",
-        "list": ["New", "Carryover"]
       },
       {
         "name": "Project Need",
@@ -177,7 +166,7 @@
         "prop": "project_category",
         "editable": true,
         "type": "dropdown",
-        "list": ["AOP", "Simulation", "Ideation"],
+        "list": ["AOP", "Simulation"],
         "selected": "Ideation",
         "width": "100px",
         "showOnEdit": true
@@ -227,9 +216,7 @@
           "OIL & GAS",
           "MINING",
           "RAIL",
-          "G Drive",
-          "MARINE",
-          "Others"
+          "MARINE"
         ]
       },
       {
@@ -238,20 +225,20 @@
         "editable": true,
         "type": "dropdown",
         "list": [
-          "QST30",
-          "K50",
+          "QSK19",
+          "K19 GAS",
           "K19",
-          "QSK95",
           "QSK23",
+         "QST30",
           "K38",
+          "QSK38",
+          "K50",
+          "QSK50",
           "QSK60",
           "QSK78",
-          "V903",
-          "QSK50",
+          "QSK95",
           "855 GAS",
-          "QSK19",
-          "QSK38",
-          "K19 GAS"
+          "V903"
         ]
       },
       {
@@ -260,7 +247,7 @@
         "width": 120,
         "editable": true,
         "type": "dropdown",
-        "list": ["Zone2", "Zone3", "Zone1", "Zone4"]
+        "list": ["Zone 2", "Zone 3", "Zone 1", "Zone 4"]
       },
       {
         "name": "VPI Type",
@@ -339,7 +326,7 @@
         "prop": "project_category",
         "editable": true,
         "type": "dropdown",
-        "list": ["AOP", "Simulation", "Ideation"],
+        "list": ["AOP", "Simulation"],
         "selected": "Ideation",
         "width": "100px",
         "showOnEdit": true
@@ -381,13 +368,11 @@
         "editable": true,
         "type": "dropdown",
         "list": [
-          "DEFENSE",
-          "OIL & GAS",
           "MINING",
-          "RAIL",
-          "G Drive",
+          "OIL & GAS",
           "MARINE",
-          "Others"
+          "RAIL",
+          "DEFENSE"
         ]
       },
       {
@@ -397,20 +382,20 @@
         "editable": true,
         "type": "dropdown",
         "list": [
-          "QST30",
-          "K50",
+          "QSK19",
+          "K19 GAS",
           "K19",
-          "QSK95",
           "QSK23",
+         "QST30",
           "K38",
+          "QSK38",
+          "K50",
+          "QSK50",
           "QSK60",
           "QSK78",
-          "V903",
-          "QSK50",
+          "QSK95",
           "855 GAS",
-          "QSK19",
-          "QSK38",
-          "K19 GAS"
+          "V903"
         ]
       },
       {
@@ -467,7 +452,7 @@
         "prop": "project_category",
         "editable": true,
         "type": "dropdown",
-        "list": ["AOP", "Simulation", "Ideation"],
+        "list": ["AOP", "Simulation"],
         "selected": "Ideation",
         "width": "100px",
         "showOnEdit": true
@@ -507,13 +492,11 @@
         "editable": true,
         "type": "dropdown",
         "list": [
-          "DEFENSE",
+               "MINING",
           "OIL & GAS",
-          "MINING",
-          "RAIL",
-          "G Drive",
           "MARINE",
-          "Others"
+          "RAIL",
+          "DEFENSE"
         ]
       },
       {
@@ -522,20 +505,20 @@
         "editable": true,
         "type": "dropdown",
         "list": [
-          "QST30",
-          "K50",
+          "QSK19",
+          "K19 GAS",
           "K19",
-          "QSK95",
           "QSK23",
+         "QST30",
           "K38",
+          "QSK38",
+          "K50",
+          "QSK50",
           "QSK60",
           "QSK78",
-          "V903",
-          "QSK50",
+          "QSK95",
           "855 GAS",
-          "QSK19",
-          "QSK38",
-          "K19 GAS"
+          "V903"
         ]
       },
       {
@@ -593,7 +576,7 @@
         "prop": "project_category",
         "editable": true,
         "type": "dropdown",
-        "list": ["AOP", "Simulation", "Ideation"],
+        "list": ["AOP", "Simulation"],
         "selected": "Ideation",
         "width": "100px",
         "showOnEdit": true
