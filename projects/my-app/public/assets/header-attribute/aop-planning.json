@@ -126,8 +126,12 @@
         "prop": "project_need",
         "editable": true,
         "type": "dropdown",
-        "list": ["GM%", "Market Share", "Localization", "Defend"]
-      },
+        "list": [
+                    "GM%",
+                    "Market Share",
+                    "Localization",
+                    "Defend"
+                ]      },
       {
         "name": "Payback Period (Years)",
         "prop": "payback_period",

@@ -75,7 +75,13 @@
       {
         "name": "Project Need",
         "prop": "project_need",
-        "editable": true
+        "editable": true,
+        "list": [
+                    "GM%",
+                    "Market Share",
+                    "Localization",
+                    "Defend"
+                ]
       },
       {
         "name": "Investment Split - Parts ($M)",
