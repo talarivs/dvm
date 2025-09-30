@@ -3,20 +3,18 @@
   "customFilters": {
     "content": [
       {
-         "SetFutureExpectations":true,
-
+        "SetFutureExpectations": true,
         "drilldownApiUrl": "/api/v1/phm/metrics-drilldown",
         "drilldownFunctionName": "productmetrics-drilldown-read",
         "drilldownVersion": "1.0",
         "name": "Quater Year",
         "key": "quarter_year",
         "type": "dropdown",
-        "functionName":"productmetrics-drilldown-read",
+        "functionName": "productmetrics-drilldown-read",
         "isMultiSelect": false,
         "data": [
           {
             "viewValue": "Q42025"
-           
           },
           {
             "viewValue": "Q12026"
@@ -28,39 +26,37 @@
             "viewValue": "Q32026"
           },
           {
-             "viewValue": "Q42026"
+            "viewValue": "Q42026"
           }
         ],
         "attributeNames": [],
         "headers": []
-       
       },
-       {
-                "name": "Product Category",
-                "key": "cleaned_vertical",
-                "type": "dropdown",
-                "isMultiSelect": false,
-                "apiUrl": "/api/v1/phm",
-                "functionName": "DropdownMarketSegmentRead",
-                "respKey": "segments",
-                 "attributeNames": [
-                    "cleaned_vertical"
-                ]
-    },
-     {
-                "name": "Product Platform",
-                "key": "final_em",
-                "type": "dropdown",
-                "isMultiSelect": false,
-                "apiUrl": "/api/v1/phm",
-                "functionName": "DropdownEngineModelRead",
-                "respKey": "engineModels",
-                "dependsOn": "cleaned_vertical",
-                 "attributeNames": [
-                    "final_em"
-                ]
-    }
-      
+      {
+        "name": "Product Category",
+        "key": "cleaned_vertical",
+        "type": "dropdown",
+        "isMultiSelect": false,
+        "apiUrl": "/api/v1/phm",
+        "functionName": "DropdownMarketSegmentRead",
+        "respKey": "segments",
+        "attributeNames": [
+          "cleaned_vertical"
+        ]
+      },
+      {
+        "name": "Product Platform",
+        "key": "final_em",
+        "type": "dropdown",
+        "isMultiSelect": false,
+        "apiUrl": "/api/v1/phm",
+        "functionName": "DropdownEngineModelRead",
+        "respKey": "engineModels",
+        "dependsOn": "cleaned_vertical",
+        "attributeNames": [
+          "final_em"
+        ]
+      }
     ]
   },
   "pageContent": [
@@ -72,14 +68,21 @@
           "type": "tree-drill-down",
           "title": "Set Future Expectations",
           "value": "responseData",
-          "class": "col-4 col-md-6 col-sm-6 col-lg-6",
-           "respKey": "productmetrics-drilldown-read",
-          "apiUrl": "/api/v1/phm/metrics-drilldown",
-          "saveUrl":"/platform/api/v1/tml",
+          "class": "col-4 col-md-6 col-sm-6 col-lg-8",
+          "responseKey": "drillDownTree",
+          "apiUrl": "/api/v1/phm/metrics-drilldown-read",
+          "saveUrl": "/platform/api/v1/tml",
           "functionName": "productmetrics-drilldown-read",
-          
-          "SetFutureExpectations": true,
-          "editable": true
+          "attributeNames": [
+            "uuid",
+            "product_id",
+            "product_platform",
+            "quarter_year",
+            "expected_drill_down_tree",
+            "actual_drill_down_tree",
+            "time"
+          ],
+          "SetFutureExpectations": true
         }
       ]
     }
