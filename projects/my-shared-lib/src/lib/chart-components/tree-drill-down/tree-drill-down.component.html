@@ -1,9 +1,13 @@
 <div class="card" *ngIf="showCard">
   <div class="card-header" style="border-bottom: none">
-    <div class="card-title d-flex flex-row justify-content-between align-items-center">
+    <div
+      class="card-title d-flex flex-row justify-content-between align-items-center"
+    >
       <!-- Title: prefer data.title with productId, else fallback -->
       <h5 style="margin: 0">
-        {{ data?.title ? (productId ? productId + '-' : '') + data.title : title }}
+        {{
+          data?.title ? (productId ? productId + "-" : "") + data.title : title
+        }}
       </h5>
 
       <div class="d-flex align-items-center gap-3">
@@ -13,7 +17,7 @@
 
         <!-- Save button (SFE only) -->
         <button
-          *ngIf="data?.SetFutureExpectations && data?.editable"
+          *ngIf="data?.SetFutureExpectations"
           type="button"
           class="btn btn-primary"
           (click)="onSave()"
@@ -35,7 +39,17 @@
   </div>
 
   <div class="card-body">
-    <div *ngIf="!hasError">
+    <div *ngIf="loading && !hasError" class="loader-container">
+      <mat-progress-spinner
+        mode="indeterminate"
+        diameter="50"
+        strokeWidth="5"
+        color="primary"
+      ></mat-progress-spinner>
+      <p>Loading data...</p>
+    </div>
+
+    <div *ngIf="!hasError && !loading">
       <div class="custom-legend" *ngIf="data.editable">
         <div class="legend-item">
           <div
@@ -64,17 +78,24 @@
         </ng-container>
 
         <!-- Product Portfolio (SFE only) -->
-        <div *ngIf="data?.SetFutureExpectations && data?.editable" class="d-flex align-items-center gap-2 mt-2">
-          <label style="margin: 0; font-weight: 500; font-size:14px;">Product Portfolio:</label>
+        <div
+          *ngIf="data?.SetFutureExpectations"
+          class="d-flex align-items-center gap-2 mt-2"
+        >
+          <label style="margin: 0; font-weight: 500; font-size: 14px"
+            >Product Portfolio:</label
+          >
           <select
             class="form-select"
-            style="width: 180px; height: 28px; padding: 2px 6px;"
+            style="width: 180px; height: 28px; padding: 2px 6px"
             [(ngModel)]="productPortfolio"
             (ngModelChange)="onPortfolioChange($event)"
           >
-            <option [ngValue]="''" disabled *ngIf="!productPortfolio">Select…</option>
+            <option [ngValue]="''" disabled *ngIf="!productPortfolio">
+              Select…
+            </option>
             <option
-              *ngFor="let opt of (data?.portfolioOptions || portfolioOptions)"
+              *ngFor="let opt of data?.portfolioOptions || portfolioOptions"
               [value]="opt"
             >
               {{ opt }}
@@ -99,56 +120,59 @@
                 <span class="title">{{ node.name }}</span>
 
                 <!-- ===== SFE MODE ===== -->
-                <ng-container *ngIf="data?.SetFutureExpectations; else legacyInputs">
+                <ng-container
+                  *ngIf="data?.SetFutureExpectations; else legacyInputs"
+                >
                   <input
-                    class="score-box"
-                    [attr.type]="isTextNode(node) ? 'text' : 'number'"
-                    [attr.min]="isTextNode(node) ? null : 0.0"
-                    step="any"
-                    [attr.max]="!isTextNode(node) && scores?.includes(node.name) ? 100 : null"
-                    (change)="validateScore($event, node)"
-                    [value]="node.simulatedScore ?? node.score"
+                    type="number"
+                    [class.score-box2]="
+                      node.name === 'Largest OEM' ||
+                      node.name === 'Certification Config'
+                    "
+                    [class.score-box]="
+                      node.name !== 'Largest OEM' &&
+                      node.name !== 'Certification Config'
+                    "
+                    [value]="node.score"
+                    [(ngModel)]="node.score"
                     (click)="$event.stopPropagation()"
-                    [disabled]="!data?.editable"
                   />
                 </ng-container>
 
-                <!-- ===== LEGACY / NON-SFE ===== -->
                 <ng-template #legacyInputs>
-                  <!-- Base score -->
                   <input
                     type="text"
-                  [class.score-box2]="
-                    node.name === 'Largest OEM' ||
-                    node.name === 'Certification Config'
-                  "
-                  [class.score-box]="
-                    node.name !== 'Largest OEM' &&
-                    node.name !== 'Certification Config'
-                  "
+                    [class.score-box2]="
+                      node.name === 'Largest OEM' ||
+                      node.name === 'Certification Config'
+                    "
+                    [class.score-box]="
+                      node.name !== 'Largest OEM' &&
+                      node.name !== 'Certification Config'
+                    "
                     disabled="true"
                     [value]="node.score"
                     [ngStyle]="
                       !data.editable && scores?.includes(node.name)
                         ? {
                             'background-color':
-                            node.score >= 0 && node.score < 4
-                              ? '#c4312b'
-                              : node.score >= 4 && node.score < 8
-                              ? '#FFFF66'
-                              : node.score >= 8 && node.score <= 10
-                              ? '#4CAF50'
-                              : '#adacac90'
+                              node.score >= 0 && node.score < 4
+                                ? '#c4312b'
+                                : node.score >= 4 && node.score < 8
+                                ? '#FFFF66'
+                                : node.score >= 8 && node.score <= 10
+                                ? '#4CAF50'
+                                : '#adacac90'
                           }
                         : { 'background-color': '#adacac90' }
                     "
                   />
                   <input
-                  *ngIf="
-                    data.periodType === 'combined' &&
-                    node.name !== 'Largest OEM' &&
-                    node.name !== 'Certification Config'
-                  "
+                    *ngIf="
+                      data.periodType === 'combined' &&
+                      node.name !== 'Largest OEM' &&
+                      node.name !== 'Certification Config'
+                    "
                     class="score-box"
                     type="text"
                     [value]="node.endScore"
@@ -157,13 +181,15 @@
                       !data.editable && scores?.includes(node.name)
                         ? {
                             'background-color':
-                             node.endScore != null && node.endScore >= 0 && node.endScore < 4
-                              ? '#c4312b'
-                              : node.endScore >= 4 && node.endScore < 8
-                              ? '#FFFF66'
-                              : node.endScore >= 8 && node.endScore <= 10
-                              ? '#4CAF50'
-                              : '#adacac90'
+                              node.endScore != null &&
+                              node.endScore >= 0 &&
+                              node.endScore < 4
+                                ? '#c4312b'
+                                : node.endScore >= 4 && node.endScore < 8
+                                ? '#FFFF66'
+                                : node.endScore >= 8 && node.endScore <= 10
+                                ? '#4CAF50'
+                                : '#adacac90'
                           }
                         : { 'background-color': '#adacac90' }
                     "
@@ -189,7 +215,12 @@
                 </ng-template>
 
                 <!-- Tooltips -->
-                <ng-container *ngIf="getTooltipTableData(node.name) as tooltipData; else defaultTooltip">
+                <ng-container
+                  *ngIf="
+                    getTooltipTableData(node.name) as tooltipData;
+                    else defaultTooltip
+                  "
+                >
                   <mat-icon
                     class="info-icon"
                     [mtxTooltip]="tooltipTpl"
@@ -199,12 +230,19 @@
                     help
                   </mat-icon>
                   <ng-template #tooltipTpl>
-                    <app-tooltiptable [tableData]="tooltipData"></app-tooltiptable>
+                    <app-tooltiptable
+                      [tableData]="tooltipData"
+                    ></app-tooltiptable>
                   </ng-template>
                 </ng-container>
 
                 <ng-template #defaultTooltip>
-                  <ng-container *ngIf="node.name === 'Product Cost $/HP (Reactive Cost)'; else normalIcon">
+                  <ng-container
+                    *ngIf="
+                      node.name === 'Product Cost $/HP (Reactive Cost)';
+                      else normalIcon
+                    "
+                  >
                     <a href="assets/product-cost.pdf" download>
                       <mat-icon
                         class="info-icon"

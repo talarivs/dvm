@@ -21,104 +21,18 @@ import { map, catchError, of, forkJoin, Subscription } from 'rxjs';
   styleUrl: './custom-filter.component.scss',
 })
 export class CustomFilterComponent {
-  /** Filters config: { content: [...] } */
   @Input() filters!: any;
-
-  /** Optional page config if you want us to auto-detect flag from widgets too */
-  @Input() pageContent?: any;
-
   @Output() filtersChanged = new EventEmitter<any>();
-
-  /** Parent can explicitly force the new behavior; otherwise we auto-detect from config */
-  @Input() setfutureexpectations = false;
-
-
-
-  /** New: drilldown (only used when setfutureexpectations = true) */
-
 
   selectedValues: any = {};
   private resetSub!: Subscription;
 
-  /** Key remaps used by the new mode only */
-  private readonly apiKeyMap: Record<string, string> = {
-    productPlatform: 'product_platform',
-    productCategory: 'product_category',
-    quarterYear: 'quarter_year',
-    final_em: 'product_category',
-    cleaned_vertical: 'product_platform',
-  };
-  private toApiKey(k: string) { return this.apiKeyMap[k] ?? k; }
-
-
- drilldownApiUrl?: string;
-  drilldownFunctionName?: string;
-  drilldownVersion?: string;
-
-  // (kept for completeness)
-  // private readonly drilldownVersion = '1.0';
-  // private readonly drilldownEntity = 'phi';
-  // private readonly drilldownAttributeNames = [
-  //   'uuid',
-  //   'product_id',
-  //   'product_platform',
-  //   'quarter_year',
-  //   'expected_drill_down_tree',
-  //   'actual_drill_down_tree',
-  //   'time',
-  // ];
-
   constructor(
     private configService: ConfigService,
-    private filterState: GlobalService,
-    private http: HttpClient
-  ) {}
-
-  // ---------- Flag derivation ----------
-  /** Decide whether to enable the new behavior */
-  private resolveSetFutureExpectations(): boolean {
-    // 1) Explicit parent override wins if TRUE
-    if (this.setfutureexpectations === true) {
-      return true;
-    }
-
-    // 2) From filters root
-    const fromFiltersRoot = !!this.filters?.SetFutureExpectations;
-
-    // 3) From any item in filters.content[]
-    if (Array.isArray(this.filters?.content)) {
-  const apiObj = this.filters.content.find((x: any) => x?.drilldownApiUrl !== undefined);
-  const fnObj = this.filters.content.find((x: any) => x?.drilldownFunctionName !== undefined);
-  const verObj = this.filters.content.find((x: any) => x?.drilldownVersion !== undefined);
-
-  this.drilldownApiUrl = apiObj ? apiObj.drilldownApiUrl : undefined;
-  this.drilldownFunctionName = fnObj ? fnObj.drilldownFunctionName : undefined;
-  this.drilldownVersion = verObj ? verObj.drilldownVersion : undefined;
-}
-
-    
-    const fromFiltersContent =
-      Array.isArray(this.filters?.content) &&
-      this.filters.content.some((x: any) => x?.SetFutureExpectations === true);
-      
-
-    // 4) From pageContent widgets (optional input)
-    const fromPageContent =
-      Array.isArray(this.pageContent) &&
-      this.pageContent.some((row: any) =>
-        Array.isArray(row?.columns) &&
-        row.columns.some((w: any) => w?.SetFutureExpectations === true)
-      );
-
-    return fromFiltersRoot || fromFiltersContent || fromPageContent || false;
-  }
-
+    private filterState: GlobalService
+  ) { }
   ngOnInit(): void {
     if (!this.filters?.content) return;
-
-
-    // Auto-detect the flag from config if parent didn't explicitly set it to true
-    this.setfutureexpectations = this.resolveSetFutureExpectations();
 
     this.resetSub = this.filterState.reset$.subscribe(() => {
       this.resetSelection();
@@ -130,7 +44,9 @@ export class CustomFilterComponent {
     this.filters.content.forEach((filter: any) => {
       if (filter.apiUrl && !filter.dependsOn) {
         const obs = this.configService
+
           .getApi(filter.apiUrl, filter.functionName, {}, filter, filter.method || 'post')
+
           .pipe(
             map((res: any) => {
               filter.optionsList = filter.respKey
@@ -200,7 +116,9 @@ export class CustomFilterComponent {
     this.filters.content.forEach((f: any) => {
       if (f.dependsOn === filter.key) {
         const parentValueObj = {
-          [filter.key]: this.getNormalizerForDeps(this.selectedValues[filter.key]),
+          [filter.key]: Array.isArray(this.selectedValues[filter.key])
+            ? this.selectedValues[filter.key]
+            : [this.selectedValues[filter.key]],
         };
         this.loadDependentFilter(f, parentValueObj);
       }
@@ -217,33 +135,31 @@ export class CustomFilterComponent {
   }
 
 
-public isEndDateOptionDisabled(option: string): boolean {
-  const startValue = this.selectedValues['start_date'];
-  if (!startValue) return false;
+  public isEndDateOptionDisabled(option: string): boolean {
+    const startValue = this.selectedValues['start_date'];
+    if (!startValue) return false;
 
-  const startFilter = this.filters.content.find((f: { key: string; }) => f.key === 'start_date');
-  const endFilter = this.filters.content.find((f: { key: string; }) => f.key === 'end_date');
+    const startFilter = this.filters.content.find((f: { key: string; }) => f.key === 'start_date');
+    const endFilter = this.filters.content.find((f: { key: string; }) => f.key === 'end_date');
 
-  if (!startFilter || !endFilter) return false;
+    if (!startFilter || !endFilter) return false;
 
-  const startComparable = this.getComparableValue(
-    startValue,
-    startFilter.valueType || startFilter.type
-  );
-  const optionComparable = this.getComparableValue(
-    option,
-    endFilter.valueType || endFilter.type
-  );
+    const startComparable = this.getComparableValue(
+      startValue,
+      startFilter.valueType || startFilter.type
+    );
+    const optionComparable = this.getComparableValue(
+      option,
+      endFilter.valueType || endFilter.type
+    );
 
-  // Disable if option <= selected start
-  return optionComparable <= startComparable;
-}
+    // Disable if option <= selected start
+    return optionComparable <= startComparable;
+  }
 
 
   public resetSelection(): void {
     if (!this.filters?.content) return;
-
-    console.log("insde custom filter" , this.drilldownApiUrl)
 
     this.filters.content.forEach((filter: any) => {
       if (filter.isMultiSelect) {
@@ -260,83 +176,11 @@ public isEndDateOptionDisabled(option: string): boolean {
           this.setDefaultSelection(filter, false); // reset to first option
         }
       } else {
-        this.setDefaultSelection(filter, false);
+        this.setDefaultSelection(filter, false); // single-select reset
       }
     });
 
-    this.emitSelections();
-  }
-
-  /** Always prefer viewValue as the emitted value. */
-  private extractOptionValue(opt: any): string | number | null {
-    if (opt == null) return null;
-    if (typeof opt === 'string' || typeof opt === 'number') return opt;
-    if (opt.viewValue != null && (typeof opt.viewValue === 'string' || typeof opt.viewValue === 'number')) {
-      return opt.viewValue;
-    }
-    const candidates = ['value', 'id', 'code', 'name', 'label'];
-    for (const key of candidates) {
-      if (opt[key] != null && (typeof opt[key] === 'string' || typeof opt[key] === 'number')) {
-        return opt[key];
-      }
-    }
-    return null;
-  }
-
-  /** New-mode helper: normalize to primitives and UPPERCASE strings (except 'All'). */
-  private normalizeToPrimitiveListNew(selected: any): Array<string | number> {
-    const toCaps = (v: string | number | null): string | number | null => {
-      if (v === null || v === undefined) return null;
-      if (typeof v === 'number') return v;
-      if (v === 'All') return v;
-      return v.toUpperCase();
-    };
-
-    if (Array.isArray(selected)) {
-      if (selected.length === 1 && selected[0] === 'All') return [];
-      return selected
-        .map(item => this.extractOptionValue(item))
-        .map(v => toCaps(v))
-        .filter((v): v is string | number => v !== null);
-    }
-
-    if (selected && typeof selected === 'object') {
-      const v = this.extractOptionValue(selected);
-      const out = toCaps(v);
-      return out == null ? [] : [out];
-    }
-
-    if (selected == null) return [];
-    const out = toCaps(selected);
-    return out == null ? [] : [out];
-  }
-
-  /** Legacy helper: original normalization used for dependent filters */
-  private normalizeSelectedValuesLegacy(selected: any): any[] {
-    if (Array.isArray(selected)) {
-      if (selected.length === 1 && selected[0] === 'All') {
-        return ['All'];
-      }
-      return selected.map((item) =>
-        typeof item === 'object'
-          ? Object.keys(item)
-              .filter((k) => k !== 'viewValue')
-              .map((k) => item[k])[0]
-          : item
-      );
-    } else if (selected && typeof selected === 'object') {
-      const { viewValue, ...rest } = selected;
-      return Object.values(rest);
-    } else {
-      return [selected];
-    }
-  }
-
-  /** Which normalizer to use for parent→child dependency calls */
-  private getNormalizerForDeps(selected: any): any[] {
-    return this.setfutureexpectations
-      ? this.normalizeToPrimitiveListNew(selected)
-      : this.normalizeSelectedValuesLegacy(selected);
+    this.emitSelections(); // emit all selections once
   }
 
   handleSelectionChange(filter: any, clickedValue?: any) {
@@ -370,7 +214,9 @@ public isEndDateOptionDisabled(option: string): boolean {
 
     //  Dependent filters reload
     const parentValueObj = {
-      [filter.key]: this.getNormalizerForDeps(this.selectedValues[filter.key]),
+      [filter.key]: this.normalizeSelectedValues(
+        this.selectedValues[filter.key]
+      ),
     };
 
     this.filters.content.forEach((f: any) => {
@@ -531,82 +377,7 @@ public isEndDateOptionDisabled(option: string): boolean {
       });
   }
 
-
-  // ---------- New-mode (drilldown) helpers ----------
-
-  private buildWhereFromSelections(selections: Record<string, string[]>) {
-    const pairs = Object.entries(selections)
-      .filter(([, vals]) => Array.isArray(vals) && !(vals.length === 1 && vals[0] === 'All'))
-      .map(([k, vals]) => [this.toApiKey(k), vals] as const);
-
-    const last = pairs.length - 1;
-    return pairs.map(([attributeName, attributeValue], idx) => ({
-      attributeName,
-      operator: 'IN' as const,
-      attributeValue,
-      logicalOperator: idx < last ? 'AND' : '',
-    }));
-  }
-
-  private postDrilldownPayload(formattedSelections: Record<string, string[]>): void {
-    const where = this.buildWhereFromSelections(formattedSelections);
-    const attributeNames = Array.from(new Set(where.map(w => w.attributeName)));
-
-    const requestDataOverride = {
-      filter: {
-        attributeNames,
-        where,
-        join: {},
-        orderBy: {},
-        entity: 'phe',
-      },
-    };
-
-    // Debug
-    console.log('[drilldown] where:', where);
-    console.log('[drilldown] payload:', {
-      functionName: this.filters.drilldownFunctionName,
-      version: this.filters.drilldownVersion,
-      requestData: requestDataOverride,
-    });
-
-
-    // Using getApi2 because your service exposes requestDataOverride there
-    this.configService.getApi2(
-      
-      this.drilldownApiUrl ?? '',
-      {},
-      {
-        functionName: this.drilldownFunctionName,
-        requestDataOverride,
-      },
-      'post'
-    ).subscribe({
-      next: (res) => {
-        console.log('[drilldown] response inside custom filter :', res);
-         const dataForTree = res?.responseData ?? res; // adjust if your API wraps data
-         console.log('Data for tree:  inside custom filter', dataForTree);
-      this.configService.setDrilldownData(dataForTree);
-      this.configService.setDrilldownTitle('');
-        this.filtersChanged.emit({ payload: requestDataOverride, response: res });
-      },
-      error: (err) => console.error('Drilldown API error:', err),
-    });
-  }
-
-  // ---------- Emission ----------
-
-  /** Dispatcher: choose legacy or new flow */
-  emitSelections() {
-    if (this.setfutureexpectations) {
-      this.emitSelectionsNew();
-    } else {
-      this.emitSelectionsLegacy();
-    }
-  }
-
-  /** Legacy emission: your original behavior */
-  private emitSelectionsLegacy() {
+  emitSelections(emit: boolean = true) {
     const formattedSelections: any = {};
 
     Object.keys(this.selectedValues).forEach((key) => {
@@ -657,35 +428,5 @@ public isEndDateOptionDisabled(option: string): boolean {
       }
     });
     this.filterState.updateFilterSelection(formattedSelections, '');
-    // No drilldown post in legacy mode
-  }
-
-  /** New emission: uppercase + drilldown posting */
-  private emitSelectionsNew() {
-    // 1) Global state: keep ["All"], uppercase real strings
-    const forGlobal: Record<string, string[]> = {};
-    Object.keys(this.selectedValues).forEach((key) => {
-      const list = this.normalizeToPrimitiveListNew(this.selectedValues[key]);
-      const out = list.map(v => typeof v === 'number' ? String(v) : v);
-      forGlobal[key] = out.length ? out as string[] : ['All'];
-    });
-    // this.filterState.updateFilterSelection(forGlobal, '');
-
-    // 2) Drilldown: strip ["All"]
-    // const forWhere: Record<string, string[]> = {};
-    // Object.entries(forGlobal).forEach(([k, vals]) => {
-    //   if (!(vals.length === 1 && vals[0] === 'All')) forWhere[k] = vals;
-    // });
-
-    this.filterState.updateFilterSelection(forGlobal, '');
-    const forWhere: Record<string, string[]> = {};
-    Object.entries(forGlobal).forEach(([k, vals]) => {
-      if (!(vals.length === 1 && vals[0] === 'All')) forWhere[k] = vals;
-    });
-
-this.configService.setSfeMetaFromSelections(forWhere);
-this.postDrilldownPayload(forWhere);
-    
   }
 }
-

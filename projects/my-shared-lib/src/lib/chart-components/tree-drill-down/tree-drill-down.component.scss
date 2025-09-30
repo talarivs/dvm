@@ -135,3 +135,11 @@ mat-expansion-panel.custom-panel {
   border: 1px solid #ccc;
   height: 20px;
 }
+.loader-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 60vh;
+  gap: 10px;
+}
