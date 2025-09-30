@@ -5,6 +5,8 @@
 @if(!!configurations?.filters || !!configurations?.customFilters ||
 !!configurations?.buttons ) {
 <div class="filters-container">
+  <div style="display: flex; align-items: baseline;gap: 8px;"
+>
   @if(!!configurations?.filters) {
   <app-global-filter [config]="configurations?.filters"></app-global-filter>
   } @if(!!configurations?.customFilters) {
@@ -18,6 +20,7 @@
     style="display: flex; align-items: center; cursor: pointer"
   >
     <mat-icon>filter_alt</mat-icon><span>Reset Filter</span>
+  </div>
   </div>
    @if(!!configurations?.buttons) {
   <app-button [data]="configurations?.buttons"></app-button>

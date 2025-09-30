@@ -78,6 +78,7 @@ export class BubbleChartComponent implements AfterViewInit, OnDestroy {
     //       this.errorMessage = 'No Data available for the chart.';
     //       this.myChart?.clear();
     //       this.myChart.hideLoading();
+    // window.addEventListener('resize', this.resizeChart);
     //     },
     //   });
     this.renderChart()
@@ -327,6 +328,11 @@ export class BubbleChartComponent implements AfterViewInit, OnDestroy {
   private renderChart(chartData?: any): void {
     this.chartData = this.filterData()
     const option = {
+      grid: {
+        left: '6%',
+        bottom: '10%',
+        top: '5%'
+      },
       tooltip: {
         show: true,
         trigger: 'item',
