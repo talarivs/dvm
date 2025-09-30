@@ -25,6 +25,9 @@
                 "name": "Deam",
                 "key": "deam",
                 "options": "data",
+                "is_dependent": [
+                    "entity"
+                ],
                 "type": "dropdown",
                 "isQueryParam": true,
                 "method": "post",
@@ -42,7 +45,17 @@
                 "key": "filter",
                 "label": "filter",
                 "type": "filter-icon",
-                "apiUrl": "assets/filter/where.json"
+                "apiUrl": "assets/filter/where.json",
+                "method": "post",
+                "functionName": "WhereClauseRead",
+                "version": "1.0",
+                "entity": "entity_store",
+                "attributeNames": [
+                    "payload"
+                ],
+                "orderBy": {
+                    "uuid": "ASC"
+                }
             }
         ]
     },
@@ -51,7 +64,7 @@
             "id": "row1",
             "title": "File Data",
             "columns": [
-                 {
+                {
                     "widgetId": "widgetTable",
                     "type": "dynamic-edit-table",
                     "class": "col-12 col-md-5 col-sm-12 col-lg-12",
@@ -65,7 +78,8 @@
                         "entity",
                         "deam",
                         "filter"
-                    ]
+                    ],
+                    "skipDefaultPayload": true
                 }
             ]
         }

@@ -417,10 +417,19 @@ export class GlobalFilterComponent {
   }
 
   filter(apiUrl: string): void {
+    const filterConfig = this.filters.find(f => f.apiUrl === apiUrl && f.type === 'filter-icon');
+    if (!filterConfig) {
+      console.error('Filter configuration not found for apiUrl:', apiUrl);
+      return;
+    }
     const deamValue = this.filterForm.get('deam')?.value;
     const dialogRef = this.dialog.open(FilterDialogComponent, {
       panelClass: 'filter-dialog-panel',
-      data: { filterConfigUrl: apiUrl, selectedDeam: deamValue }
+      data: { 
+        ...filterConfig,
+        filterConfigUrl: apiUrl, 
+        selectedDeam: deamValue
+      }
     });
 
     dialogRef.afterClosed().subscribe(result => {
