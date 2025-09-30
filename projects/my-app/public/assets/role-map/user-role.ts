@@ -54,6 +54,7 @@ export const RoleMenu: any = {
     '/simulate2',
     '/impr-tracking-a-a',
     '/impact-on-phi-a-a',
+    '/spend-effectiveness',
   ],
     g_CPHM_phi_product_managers: [
     '/product-metrics',
@@ -71,5 +72,7 @@ export const RoleMenu: any = {
     '/simulate2',
     '/impr-tracking-a-a',
     '/impact-on-phi-a-a',
+    '/spend-effectiveness',
+    '/set-future-expectations'
   ]
 };
