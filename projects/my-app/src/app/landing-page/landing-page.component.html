@@ -1,10 +1,9 @@
 <div class="page-container">
   <div class="sidebar">
-     <app-side-navbar></app-side-navbar>
+    <app-side-navbar></app-side-navbar>
   </div>
- 
+
   <div class="landing-container">
-    
     <div
       class="text-block top-lef"
       [class.active]="selectedLabel === 'Product Health' && menuVisible"
@@ -20,8 +19,9 @@
           [class.active]="selectedLabel === 'Product Health' && menuVisible"
           (mouseenter)="onQuadrantEnter('Product Health')"
           (mouseleave)="onMouseLeave()"
+          (click)="onQuadrantClick('Product Health', $event)"
         >
-          <i class="fas fa-chart-line"></i>
+          <i class="fas fa-tachometer-alt icon"></i>
         </div>
 
         <div
@@ -29,8 +29,9 @@
           [class.active]="selectedLabel === 'Ideation' && menuVisible"
           (mouseenter)="onQuadrantEnter('Ideation')"
           (mouseleave)="onMouseLeave()"
+          (click)="onQuadrantClick('Ideation', $event)"
         >
-          <i class="fas fa-hourglass-half"></i>
+          <i class="fas fa-lightbulb icon"></i>
         </div>
 
         <div
@@ -40,8 +41,9 @@
           "
           (mouseenter)="onQuadrantEnter('Product Improvement')"
           (mouseleave)="onMouseLeave()"
+          (click)="onQuadrantClick('Product Improvement', $event)"
         >
-          <i class="fas fa-calendar-days"></i>
+          <i class="fas fa-gear icon"></i>
         </div>
 
         <div
@@ -49,8 +51,9 @@
           [class.active]="selectedLabel === 'Current Projects' && menuVisible"
           (mouseenter)="onQuadrantEnter('Current Projects')"
           (mouseleave)="onMouseLeave()"
+          (click)="onQuadrantClick('Current Projects', $event)"
         >
-          <i class="fas fa-bullseye"></i>
+          <i class="fas fa-clipboard-check icon"></i>
         </div>
 
         <div class="inner-circle">
@@ -96,7 +99,8 @@
           *ngFor="let item of menu[selectedLabel]"
           (click)="navigate(item.path)"
         >
-          <mat-icon>{{item.icon}}</mat-icon><span>{{item.name}}</span>
+          <mat-icon>{{ item.icon }}</mat-icon
+          ><span>{{ item.name }}</span>
         </li>
       </ul>
     </div>

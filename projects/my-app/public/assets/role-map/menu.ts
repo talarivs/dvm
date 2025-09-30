@@ -47,7 +47,7 @@ export const Menu: any = {
   'Product Improvement': [
     {
       name: 'Spend Effectiveness',
-      icon: 'attach_money',
+      icon: 'price_check',
       path: '/spend-effectiveness',
     },
      {

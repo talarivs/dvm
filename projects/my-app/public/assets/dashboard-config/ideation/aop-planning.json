@@ -1,6 +1,18 @@
 {
   "dashboard-name": "AOP Planning",
   "clearGlobalFilters":true,
+   "legendTable": {
+    "title": "My Legend",
+    "columns": 1,
+    "rows": 2,
+    "options": [
+      "View - Screen to evaluate ROI of ideas before making them live",
+      "Edit - Screen to evaluate/ edit/ approve ideas before making them live "
+    ],
+    "checkPermission":true,
+    "editMode": true,
+    "editRoles":["g_CPHM_phi_product_managers","g_CPHM_phi_admin"]
+  },
   "customFilters": {
     "content": [
       {

@@ -23,7 +23,7 @@
 .filters-container {
   display: flex;
   align-items:start;
-  gap: 1rem; /* spacing between the two filters */
+  justify-content:space-between ;
 }
 
 /* Optional: make each filter shrink to fit content */

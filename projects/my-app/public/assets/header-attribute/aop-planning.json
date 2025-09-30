@@ -14,7 +14,15 @@
         "editable": true,
         "type": "dropdown",
         "width": 120,
-        "list": ["MINING","OIL & GAS","MARINE","RAIL","DEFENSE"]
+        "list": [
+          "MINING",
+          "OIL & GAS",
+          "MARINE",
+          "RAIL",
+          "DEFENSE"
+        ],
+        "info": true,
+        "tooltipText": "Please select one segment which is most affected/ benefitted by the projects/ ideas"
       },
       {
         "name": "Platform",
@@ -27,7 +35,7 @@
           "K19 GAS",
           "K19",
           "QSK23",
-         "QST30",
+          "QST30",
           "K38",
           "QSK38",
           "K50",
@@ -37,7 +45,9 @@
           "QSK95",
           "855 GAS",
           "V903"
-        ]
+        ],
+        "info": true,
+        "tooltipText": "Please select one platform which is most affected/ benefitted by the projects/ ideas"
       },
       {
         "name": "Zone",
@@ -45,14 +55,24 @@
         "editable": true,
         "type": "dropdown",
         "width": 120,
-        "list": ["Zone 1", "Zone 2", "Zone 3", "Zone 4"]
+        "list": [
+          "Zone 1",
+          "Zone 2",
+          "Zone 3",
+          "Zone 4"
+        ]
       },
       {
         "name": "Project  Type",
         "prop": "vpcr_type",
         "editable": true,
         "type": "dropdown",
-        "list": ["Quality", "Sourcing", "Manufacturing", "Customer Tailoring"],
+        "list": [
+          "Quality",
+          "Sourcing",
+          "Manufacturing",
+          "Customer Tailoring"
+        ],
         "isNull": false
       },
       {
@@ -67,7 +87,10 @@
         "prop": "new_carryover",
         "editable": true,
         "type": "dropdown",
-        "list": ["New", "Carryover"]
+        "list": [
+          "New",
+          "Carryover"
+        ]
       },
       {
         "name": "Investment Split - Parts ($M)",
@@ -119,7 +142,9 @@
           "Strategic Significance",
           "Business Continuity",
           "N/A"
-        ]
+        ],
+        "info": true,
+        "tooltipText": "Please select major PHI parameter and NOT multiple"
       },
       {
         "name": "Project Need",
@@ -127,11 +152,12 @@
         "editable": true,
         "type": "dropdown",
         "list": [
-                    "GM%",
-                    "Market Share",
-                    "Localization",
-                    "Defend"
-                ]      },
+          "GM%",
+          "Market Share",
+          "Localization",
+          "Defend"
+        ]
+      },
       {
         "name": "Payback Period (Years)",
         "prop": "payback_period",
@@ -152,7 +178,15 @@
         "editable": true,
         "width": 200,
         "type": "dropdown",
-        "list": [0, 1, 2, 3, "NA"]
+        "list": [
+          0,
+          1,
+          2,
+          3,
+          "NA"
+        ],
+        "tooltip": "imageTooltip",
+        "tooltipUrl": "assets/images/hurdlerate.png"
       },
       {
         "name": "Project Score",
@@ -160,14 +194,19 @@
         "editable": false,
         "type": "number",
         "auto": true,
-        "info": true
+        "info": true,
+        "tooltip": "imageTooltip",
+        "tooltipUrl": "assets/images/projectscore.png"
       },
       {
         "name": "PM Approval",
         "prop": "pm_approval",
         "editable": true,
         "type": "dropdown",
-        "list": ["Yes", "No"],
+        "list": [
+          "Yes",
+          "No"
+        ],
         "width": "100px"
       },
       {
@@ -180,7 +219,10 @@
         "prop": "project_category",
         "editable": true,
         "type": "dropdown",
-        "list": ["Simulation", "Ideation"],
+        "list": [
+          "Simulation",
+          "Ideation"
+        ],
         "selected": "AOP",
         "width": "100px",
         "showOnEdit": true
@@ -224,7 +266,15 @@
         "prop": "cleaned_vertical",
         "editable": true,
         "type": "dropdown",
-        "list": ["MINING","OIL & GAS","MARINE","RAIL","DEFENSE"]
+        "list": [
+          "MINING",
+          "OIL & GAS",
+          "MARINE",
+          "RAIL",
+          "DEFENSE"
+        ],
+        "info": true,
+        "tooltipText": "Please select one segment which is most affected/ benefitted by the projects/ ideas"
       },
       {
         "name": "Platform",
@@ -236,7 +286,7 @@
           "K19 GAS",
           "K19",
           "QSK23",
-         "QST30",
+          "QST30",
           "K38",
           "QSK38",
           "K50",
@@ -254,28 +304,51 @@
         "editable": true,
         "width": 120,
         "type": "dropdown",
-        "list": ["Zone 1", "Zone 2", "Zone 3", "Zone 4"]
+        "list": [
+          "Zone 1",
+          "Zone 2",
+          "Zone 3",
+          "Zone 4"
+        ],
+        "info": true,
+        "tooltipText": "Please select one platform which is most affected/ benefitted by the projects/ ideas"
       },
       {
         "name": "New/Carry Over",
         "prop": "new_carryover",
         "editable": true,
         "type": "dropdown",
-        "list": ["New", "Carryover"]
+        "list": [
+          "New",
+          "Carryover"
+        ]
       },
       {
         "name": "VPI Type",
         "prop": "type_vpc_lpr_vpi_myc",
         "editable": true,
         "type": "dropdown",
-        "list": ["Quality", "Sourcing", "Manufacturing", "Customer Tailoring"]
+        "list": [
+          "Quality",
+          "Sourcing",
+          "Manufacturing",
+          "Customer Tailoring"
+        ]
       },
       {
         "name": "Status(M-gate)",
         "prop": "next_m_gate_v_gate",
         "editable": true,
         "type": "dropdown",
-        "list": ["M0", "M1", "M2", "M3", "M4", "M5", "M6"]
+        "list": [
+          "M0",
+          "M1",
+          "M2",
+          "M3",
+          "M4",
+          "M5",
+          "M6"
+        ]
       },
       {
         "name": "Investment Estimate ($M)",
@@ -306,7 +379,9 @@
           "Strategic Significance",
           "Business Continuity",
           "N/A"
-        ]
+        ],
+        "info": true,
+        "tooltipText": "Please select major PHI parameter and NOT multiple"
       },
       {
         "name": "NPV",
@@ -338,7 +413,10 @@
         "prop": "project_category",
         "editable": true,
         "type": "dropdown",
-        "list": ["Simulation", "Ideation"],
+        "list": [
+          "Simulation",
+          "Ideation"
+        ],
         "selected": "AOP",
         "width": "100px",
         "showOnEdit": true
@@ -372,7 +450,9 @@
         "width": 600,
         "prop": "title",
         "info": true,
-        "editable": true
+        "tooltip": "imageTooltip",
+        "editable": true,
+        "tooltipUrl": "assets/images/projectscore.png"
       },
       {
         "name": "Segment",
@@ -380,7 +460,15 @@
         "width": 120,
         "editable": true,
         "type": "dropdown",
-        "list": ["MINING","OIL & GAS","MARINE","RAIL","DEFENSE"]
+        "list": [
+          "MINING",
+          "OIL & GAS",
+          "MARINE",
+          "RAIL",
+          "DEFENSE"
+        ],
+        "info": true,
+        "tooltipText": "Please select one segment which is most affected/ benefitted by the projects/ ideas"
       },
       {
         "name": "Platform",
@@ -392,7 +480,7 @@
           "K19 GAS",
           "K19",
           "QSK23",
-         "QST30",
+          "QST30",
           "K38",
           "QSK38",
           "K50",
@@ -402,14 +490,19 @@
           "QSK95",
           "855 GAS",
           "V903"
-        ]
+        ],
+        "info": true,
+        "tooltipText": "Please select one platform which is most affected/ benefitted by the projects/ ideas"
       },
       {
         "name": "New/Carry Over",
         "prop": "new_carryover",
         "editable": true,
         "type": "dropdown",
-        "list": ["New", "Carryover"]
+        "list": [
+          "New",
+          "Carryover"
+        ]
       },
       {
         "name": "Affected Parts",
@@ -439,16 +532,21 @@
         "name": "Project Score",
         "prop": "final_score",
         "info": true,
+        "tooltip": "imageTooltip",
         "editable": false,
         "type": "number",
-        "auto": true
+        "auto": true,
+        "tooltipUrl": "assets/images/projectscore.png"
       },
       {
         "name": "PM Approval",
         "prop": "pm_approval",
         "editable": true,
         "type": "dropdown",
-        "list": ["Yes", "No"]
+        "list": [
+          "Yes",
+          "No"
+        ]
       },
       {
         "name": "Remarks",
@@ -460,7 +558,10 @@
         "prop": "project_category",
         "editable": true,
         "type": "dropdown",
-        "list": ["Simulation", "Ideation"],
+        "list": [
+          "Simulation",
+          "Ideation"
+        ],
         "selected": "AOP",
         "width": "100px",
         "showOnEdit": true
@@ -500,7 +601,15 @@
         "prop": "cleaned_vertical",
         "editable": true,
         "type": "dropdown",
-        "list": ["MINING","OIL & GAS","MARINE","RAIL","DEFENSE"]
+        "list": [
+          "MINING",
+          "OIL & GAS",
+          "MARINE",
+          "RAIL",
+          "DEFENSE"
+        ],
+        "info": true,
+        "tooltipText": "Please select one segment which is most affected/ benefitted by the projects/ ideas"
       },
       {
         "name": "Platform",
@@ -522,14 +631,19 @@
           "QSK60",
           "QSK78",
           "QSK95"
-        ]
+        ],
+        "info": true,
+        "tooltipText": "Please select one platform which is most affected/ benefitted by the projects/ ideas"
       },
       {
         "name": "New/Carry Over",
         "prop": "new_carryover",
         "editable": true,
         "type": "dropdown",
-        "list": ["New", "Carryover"]
+        "list": [
+          "New",
+          "Carryover"
+        ]
       },
       {
         "name": "Global/Region Deployed/Affected OEM",
@@ -547,7 +661,12 @@
         "prop": "next_m_gate_v_gate",
         "editable": true,
         "type": "dropdown",
-        "list": ["Accrued", "Approved", "Paid", "Processed"]
+        "list": [
+          "Accrued",
+          "Approved",
+          "Paid",
+          "Processed"
+        ]
       },
       {
         "name": "Investment Estimate ($M)",
@@ -566,14 +685,21 @@
         "prop": "criticality",
         "editable": true,
         "type": "dropdown",
-        "list": ["Low", "Medium", "High"]
+        "list": [
+          "Low",
+          "Medium",
+          "High"
+        ]
       },
       {
         "name": "PM Approval",
         "prop": "pm_approval",
         "editable": true,
         "type": "dropdown",
-        "list": ["Yes", "No"],
+        "list": [
+          "Yes",
+          "No"
+        ],
         "width": "100px"
       },
       {
@@ -586,7 +712,10 @@
         "prop": "project_category",
         "editable": true,
         "type": "dropdown",
-        "list": ["Simulation", "Ideation"],
+        "list": [
+          "Simulation",
+          "Ideation"
+        ],
         "selected": "AOP",
         "width": "100px",
         "showOnEdit": true

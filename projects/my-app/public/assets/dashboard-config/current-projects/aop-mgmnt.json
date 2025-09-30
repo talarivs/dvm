@@ -188,7 +188,9 @@
               "editable": false,
               "type": "number",
               "auto": true,
-              "info": true
+              "info": true,
+              "tooltip":"imageTooltip",
+              "tooltipUrl":"assets/images/projectscore.png"
             },
             {
               "name": "Project Source",
