@@ -7,8 +7,11 @@
   <ng-container *ngIf="!loading; else loader">
     <div *ngFor="let table of multipleTables; let i = index" class="table-wrapper" [class.locked]="isTableLocked">
        <div *ngIf="table.fileName" class="file-name-display">
-    <h3>{{ table.fileName }}</h3>
-  </div>
+        <h3>{{ table.fileName }}</h3>
+        <button mat-icon-button (click)="refreshTable()" matTooltip="Refresh Table">
+          <mat-icon>refresh</mat-icon>
+        </button>
+      </div>
       <div class="table-container">
         <div class="table-horizontal-wrapper">
           <table class="custom-table">
@@ -20,7 +23,7 @@
             <tbody>
               <tr *ngFor="let row of table.tableData">
                 <td *ngFor="let col of table.columns">
-                  <ng-container *ngIf="isEditable; else viewMode">
+                  <ng-container *ngIf="isEditable && !table.isError; else viewMode">
                     <input
                       type="text"
                       class="table-input"
@@ -29,7 +32,7 @@
                     />
                   </ng-container>
                   <ng-template #viewMode>
-                    <div class="view-mode-cell">{{ row[col] }}</div>
+                    <div class="view-mode-cell" [class.error-message]="table.isError">{{ row[col] }}</div>
                   </ng-template>
                 </td>
               </tr>

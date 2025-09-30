@@ -21,7 +21,7 @@ import { Router } from '@angular/router';
 export class DynamicEditTableComponent implements OnInit, OnDestroy {
 
   @Input() data: any;
-  multipleTables: { tableData: any[]; columns: string[]; fileName?: string | null }[] = [];
+  multipleTables: { tableData: any[]; columns: string[]; fileName?: string | null; isError?: boolean }[] = [];
   loading = true;
   showAddButton = false;
   shouldRender = false;
@@ -144,31 +144,50 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
         const fileNames = this.fileName ? (Array.isArray(this.fileName) ? this.fileName : [this.fileName]) : [];
 
         tableDataSets.forEach((tableDataSet, index) => {
-          if (!Array.isArray(tableDataSet)) return;
-          const isHeaderOnly = tableDataSet.length > 0 && tableDataSet.every(item => {
-            if (typeof item !== 'object' || item === null) return false;
-            const keys = Object.keys(item);
-            return keys.length === 1 && (item[keys[0]] === '' || item[keys[0]] === null);
-          });
-          let columns: string[] = [];
-          let tableData: any[] = [];
-          if (isHeaderOnly) {
-            columns = tableDataSet.map(item => Object.keys(item)[0]);
-            const emptyRow = columns.reduce((acc, col) => ({ ...acc, [col]: '' }), {});
-            tableData = Array(1).fill(null).map(() => ({ ...emptyRow }));
-          } else {
-            tableData = tableDataSet;
-            if (tableData.length > 0 && typeof tableData[0] === 'object' && tableData[0] !== null) {
-              columns = Object.keys(tableData[0]);
-            }
-          }
-          if (columns.length > 0 || tableData.length > 0) {
-            const formattedFileName = this.formatFileName(fileNames[index] || null);
+          const formattedFileName = this.formatFileName(fileNames[index] || null);
+
+          const isErrorObjectInArray = Array.isArray(tableDataSet) &&
+                                     tableDataSet.length === 1 &&
+                                     typeof tableDataSet[0] === 'object' &&
+                                     tableDataSet[0] !== null &&
+                                     'error' in tableDataSet[0];
+
+          if (isErrorObjectInArray) {
             this.multipleTables.push({
-              columns,
-              tableData,
-              fileName: formattedFileName
+              columns: ['Error'],
+              tableData: [{ Error: tableDataSet[0].error }],
+              fileName: formattedFileName,
+              isError: true
             });
+          } else if (Array.isArray(tableDataSet)) {
+            const isHeaderOnly = tableDataSet.length > 0 && tableDataSet.every(item => {
+              if (typeof item !== 'object' || item === null) return false;
+              const keys = Object.keys(item);
+              return keys.length === 1 && (item[keys[0]] === '' || item[keys[0]] === null);
+            });
+
+            let columns: string[] = [];
+            let tableData: any[] = [];
+
+            if (isHeaderOnly) {
+              columns = tableDataSet.map(item => Object.keys(item)[0]);
+              const emptyRow = columns.reduce((acc, col) => ({ ...acc, [col]: '' }), {});
+              tableData = Array(1).fill(null).map(() => ({ ...emptyRow }));
+            } else {
+              tableData = tableDataSet;
+              if (tableData.length > 0 && typeof tableData[0] === 'object' && tableData[0] !== null) {
+                columns = Object.keys(tableData[0]);
+              }
+            }
+
+            if (columns.length > 0 || tableData.length > 0) {
+              this.multipleTables.push({
+                columns,
+                tableData,
+                fileName: formattedFileName,
+                isError: false
+              });
+            }
           }
         });
         this.loading = false;
@@ -326,6 +345,10 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
     } else {
       performAction();
     }
+  }
+
+  refreshTable(): void {
+    this.loadAndRenderTable(this.currentFilters);
   }
 
   ngOnDestroy(): void {
