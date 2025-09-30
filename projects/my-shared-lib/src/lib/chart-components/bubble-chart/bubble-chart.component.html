@@ -8,5 +8,6 @@
   <div class="card-body">
     <div [id]="data.widgetId" [style.height]="data.height || '70vh'" [hidden]="hasError"></div>
     <app-data-error *ngIf="hasError" [message]="errorMessage"></app-data-error>
+    <div>Note:<strong>This is a representation of Spend Effectiveness across Q12025 to Q22025.</strong></div>
   </div>
 </div>
