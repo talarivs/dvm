@@ -169,25 +169,49 @@ export class ConfigService {
 createPayload(filters: { [key: string]: any } = {}, attributeNames: string[] = [], entity: string = '' , orderBy: { [key: string]: {} } = {}): any {
   const keys = Object.keys(filters);
 
-  const where = keys
-    .map((key) => {
-      let values = Array.isArray(filters[key]) ? filters[key] : [filters[key]];
-      values = values.filter(v => v !== null && v !== undefined && v !== '' && v !== 'All');
+  const where = keys.flatMap(key => {
+    const value = filters[key];
 
-      if (values.length === 0) return null;
+    // Check if the key is 'filter' and its value is an array of rule objects
+    const isFilterRuleArray = key === 'filter' && 
+                              Array.isArray(value) && 
+                              value.length > 0 && 
+                              typeof value[0] === 'object' && 
+                              value[0] !== null && 
+                              'attributeName' in value[0];
 
-      return {
-        attributeName: key,
-        operator: values.length > 1 ? 'IN' : '=',
-        attributeValues: values,
-        logicalOperator: ''
-      };
-    })
-    .filter(Boolean)
-    .map((condition, index, arr) => ({
-      ...condition!,
-      logicalOperator: index === arr.length - 1 ? '' : 'AND'
-    }));
+    if (isFilterRuleArray) {
+      return value; // It's from the dialog, return the rules directly
+    }
+
+    // Process other simple filters (or a 'filter' that is not a rule array)
+    const values = (Array.isArray(value) ? value : [value])
+      .filter(v => v !== null && v !== undefined && v !== '' && v !== 'All');
+
+    if (values.length === 0) {
+      return [];
+    }
+
+    return [{
+      attributeName: key,
+      operator: values.length > 1 ? 'IN' : '=',
+      attributeValues: values,
+      logicalOperator: 'AND' // Placeholder
+    }];
+  });
+
+  // Now, fix the logical operators for the entire 'where' clause
+  if (where.length > 0) {
+    for (let i = 0; i < where.length - 1; i++) {
+      // If a rule from the dialog already has an operator (like OR), respect it.
+      // Otherwise, set it to AND.
+      if (!where[i].logicalOperator) {
+        where[i].logicalOperator = 'AND';
+      }
+    }
+    // The very last item in the whole clause has no logical operator.
+    where[where.length - 1].logicalOperator = '';
+  }
 
   return {
     attributeNames,
