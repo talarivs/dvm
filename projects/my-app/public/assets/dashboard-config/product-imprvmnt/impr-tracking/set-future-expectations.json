@@ -74,7 +74,7 @@
           "value": "responseData",
           "class": "col-4 col-md-6 col-sm-6 col-lg-6",
            "respKey": "productmetrics-drilldown-read",
-          "apiUrl": "https://cphm.dev.simadvisory.com/api/v1/phm/metrics-drilldown",
+          "apiUrl": "/api/v1/phm/metrics-drilldown",
           "saveUrl":"/platform/api/v1/tml",
           "functionName": "productmetrics-drilldown-read",
           
