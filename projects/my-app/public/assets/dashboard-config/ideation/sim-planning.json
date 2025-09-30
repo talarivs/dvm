@@ -1,6 +1,18 @@
 {
   "dashboard-name": "SIM Planning",
   "clearGlobalFilters":true,
+   "legendTable": {
+    "title": "My Legend",
+    "columns": 1,
+    "rows": 2,
+    "options": [
+      "View - Screen to see budget allocation over 5 years for approved ideas",
+      "Edit - Screen to optimize budget allocation over 5 years for approved ideas"
+    ],
+    "checkPermission":true,
+    "editMode": true,
+    "editRoles":["g_CPHM_phi_product_managers","g_CPHM_phi_admin"]
+  },
   "customFilters": {
     "content": [
         {

@@ -11,27 +11,19 @@
       <div class="flex-spacer"></div>
     </div>
   </div>
-  <div>
-    <mat-checkbox
-      [checked]="isAllSelected()"
-      [indeterminate]="isIndeterminate()"
-      (change)="toggleSelectAll($event.checked)"
-      style="
-        color: white;
-        background-color: rgba(128, 128, 128, 0.179);
-        border-radius: 4px;
-        font-size: 15px;
-        font-weight: bold;
-        margin-bottom: 4px;
-        padding: 0px 4px;
-      "
-    >
-      SELECT ALL
-    </mat-checkbox>
-  </div>
 
   <!-- Toolbar -->
   <div class="table-toolbar">
+    <div>
+      <mat-checkbox
+        [checked]="isAllSelected()"
+        [indeterminate]="isIndeterminate()"
+        (change)="toggleSelectAll($event.checked)"
+      >
+        Select All
+      </mat-checkbox>
+    </div>
+
     <!-- Radio buttons and other toolbar elements -->
     <mat-radio-group
       [value]="selectedFilter"
@@ -132,8 +124,6 @@
     </div>
   </div>
 
-  <!-- Main Select All Checkbox (outside the table) -->
-
   <!-- Data Table -->
   <ngx-datatable
     class="material"
@@ -145,60 +135,26 @@
     [scrollbarH]="true"
   >
     <!-- S.No Column (row numbering) -->
-    <ngx-datatable-column name="S.No" [width]="60" [sortable]="false">
+    <ngx-datatable-column name="S.No" [width]="100" [sortable]="false">
       <ng-template ngx-datatable-header-template>
+        <div>S.No</div>
+      </ng-template>
+      <ng-template
+        ngx-datatable-cell-template
+        let-rowIndex="rowIndex"
+        let-row="row"
+      >
         <div
           style="
             display: flex;
-            align-items: center;
+            align-items: flex-end;
             justify-content: center;
-            font-weight: 600;
+            margin-top: -10px;
           "
         >
-          S.No
-        </div>
-      </ng-template>
-      <ng-template ngx-datatable-cell-template let-rowIndex="rowIndex">
-        <div
-          style="
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 500;
-          "
-        >
-          {{ rowIndex + 1 }}
-        </div>
-      </ng-template>
-    </ngx-datatable-column>
-
-    <!-- Select Checkbox Column (Selected) -->
-    <!-- Select Checkbox Column (Selected) -->
-    <ngx-datatable-column
-      [width]="100"
-      [sortable]="false"
-      headerClass="checkbox-header"
-      cellClass="checkbox-cell"
-    >
-      <ng-template ngx-datatable-header-template>
-        <div
-          style="display: flex; align-items: center; justify-content: center"
-        >
-          Marked
-        </div>
-      </ng-template>
-
-      <ng-template ngx-datatable-cell-template let-row="row">
-        <div
-          style="
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
-          "
-        >
+          <div>
+            {{ rowIndex + 1 }}
+          </div>
           <mat-checkbox
             (click)="$event.stopPropagation()"
             (change)="toggleRow(row)"
@@ -230,22 +186,36 @@
           >
             {{ column.name }}
             <mat-icon
-              *ngIf="column.info"
+              *ngIf="column.info && column.tooltipText && isEditMode"
               style="
                 font-size: 16px;
                 margin-left: 5px;
                 margin-top: 5px;
                 cursor: pointer;
               "
-              [mtxTooltip]="scoreToolTip"
+              [matTooltip]="column.tooltipText"
               mtxTooltipPosition="left"
               matTooltipShowDelay="300"
             >
               info
             </mat-icon>
-            <ng-template #scoreToolTip>
+            <mat-icon
+              *ngIf="column.tooltip && isEditMode"
+              style="
+                font-size: 16px;
+                margin-left: 5px;
+                margin-top: 5px;
+                cursor: pointer;
+              "
+              [mtxTooltip]="imageTooltip"
+              mtxTooltipPosition="left"
+              matTooltipShowDelay="300"
+            >
+              info
+            </mat-icon>
+            <ng-template #imageTooltip>
               <img
-                src="assets/images/projectscore.png"
+                [src]="column.tooltipUrl"
                 style="width: 50vw; height: 50vh"
               />
             </ng-template>
@@ -316,4 +286,7 @@
       diameter="40"
     ></mat-progress-spinner>
   </div>
+</div>
+<div class="note">
+  Note : <strong>**- These fields are mandatory</strong>
 </div>

@@ -104,7 +104,6 @@ export class DynamicTableComponent {
         this.data.editMode = false;
       }
     });
-
   }
 
   /** Safely parse numbers like "5,200", "$1,234.50", "(1,000)", etc. */

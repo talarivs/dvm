@@ -25,6 +25,7 @@ export class SideNavbarComponent implements OnInit {
   }
 
   loadFilters() {
-    this.filters = { layout: 'columns' };
+    this.filters = { layout: 'columns',year_filter:false
+ };
   }
 }

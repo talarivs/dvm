@@ -19,7 +19,9 @@
           "MARINE",
           "RAIL",
           "DEFENSE"
-        ]
+        ],
+        "info":true,
+        "tooltipText":"Please select one segment which is most affected/ benefitted by the projects/ ideas"
       },
       {
         "name": "Platform",
@@ -42,7 +44,9 @@
           "QSK95",
           "855 GAS",
           "V903"
-        ]
+        ],
+        "info":true,
+        "tooltipText":"Please select one platform which is most affected/ benefitted by the projects/ ideas"
       },
       {
         "name": "Zone",
@@ -64,13 +68,15 @@
           "Customer Tailoring",
           "FAP",
           "VPI"
-        ]
+        ],
+        "isNull":false
       },
       {
         "name": "VPCR Number",
         "prop": "vpcr_number",
         "editable": true,
-        "type": "text"
+        "type": "text",
+        "isNull":false
       },
       {
         "name": "Project Need",
@@ -130,7 +136,9 @@
           "Strategic Significance",
           "Business Continuity",
           "N/A"
-        ]
+        ],
+        "info":true,
+        "tooltipText":"Please select major PHI parameter and NOT multiple"
       },
       {
         "name": "Payback Period (Years)",
@@ -152,7 +160,9 @@
         "width": 200,
         "editable": true,
         "type": "dropdown",
-        "list": [0, 1, 2, 3, "NA"]
+        "list": [0, 1, 2, 3, "NA"],
+        "tooltip": "imageTooltip",
+        "tooltipUrl": "assets/images/hurdlerate.png"
       },
       {
         "name": "Project Score",
@@ -160,7 +170,9 @@
         "editable": false,
         "type": "number",
         "auto": true,
-        "info": true
+        "info": true,
+        "tooltip":"imageTooltip",
+              "tooltipUrl":"assets/images/projectscore.png"
       },
       {
         "name": "Remarks",
@@ -223,7 +235,9 @@
           "MINING",
           "RAIL",
           "MARINE"
-        ]
+        ],
+        "info":true,
+        "tooltipText":"Please select one segment which is most affected/ benefitted by the projects/ ideas"
       },
       {
         "name": "Platform",
@@ -245,7 +259,9 @@
           "QSK95",
           "855 GAS",
           "V903"
-        ]
+        ],
+        "info":true,
+        "tooltipText":"Please select one platform which is most affected/ benefitted by the projects/ ideas"
       },
       {
         "name": "Zone",
@@ -300,7 +316,9 @@
           "Strategic Significance",
           "Business Continuity",
           "N/A"
-        ]
+        ],
+        "info":true,
+        "tooltipText":"Please select major PHI parameter and NOT multiple"
       },
       {
         "name": "NPV ($ M)",
@@ -379,7 +397,9 @@
           "MARINE",
           "RAIL",
           "DEFENSE"
-        ]
+        ],
+        "info":true,
+        "tooltipText":"Please select one segment which is most affected/ benefitted by the projects/ ideas"
       },
       {
         "name": "Platform",
@@ -402,7 +422,9 @@
           "QSK95",
           "855 GAS",
           "V903"
-        ]
+        ],
+        "info":true,
+        "tooltipText":"Please select one platform which is most affected/ benefitted by the projects/ ideas"
       },
       {
         "name": "Affected Part(5C?)",
@@ -438,7 +460,9 @@
         "editable": false,
         "type": "number",
         "auto": true,
-        "info": true
+        "info": true,
+        "tooltip":"imageTooltip",
+              "tooltipUrl":"assets/images/projectscore.png"
       },
       {
         "name": "PM Approval",
@@ -503,7 +527,9 @@
           "MARINE",
           "RAIL",
           "DEFENSE"
-        ]
+        ],
+        "info":true,
+        "tooltipText":"Please select one segment which is most affected/ benefitted by the projects/ ideas"
       },
       {
         "name": "Platform",
@@ -525,7 +551,9 @@
           "QSK95",
           "855 GAS",
           "V903"
-        ]
+        ],
+        "info":true,
+        "tooltipText":"Please select one platform which is most affected/ benefitted by the projects/ ideas"
       },
       {
         "name": "Global/Region Deployed/Affected OEM",
