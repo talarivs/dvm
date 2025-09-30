@@ -3,7 +3,7 @@
     "filters": {
         "content": [
             {
-                "apiUrl": "assets/filter/entity.json",
+                "apiUrl": "/api/v1/svm/entity",
                 "name": "Entity",
                 "key": "entity",
                 "options": "data",
@@ -21,9 +21,9 @@
                 }
             },
             {
-                "apiUrl": "assets/filter/deam.json",
+                "apiUrl": "/api/v1/svm/filter",
                 "name": "Deam",
-                "key": "deam",
+                "key": "filterName",
                 "options": "data",
                 "is_dependent": [
                     "entity"
@@ -45,7 +45,7 @@
                 "key": "filter",
                 "label": "filter",
                 "type": "filter-icon",
-                "apiUrl": "assets/filter/where.json",
+                "apiUrl": "/api/v1/svm/where",
                 "method": "post",
                 "functionName": "WhereClauseRead",
                 "version": "1.0",
@@ -76,7 +76,7 @@
                     "method": "post",
                     "dependsOnFilters": [
                         "entity",
-                        "deam",
+                        "filterName",
                         "filter"
                     ],
                     "skipDefaultPayload": true
