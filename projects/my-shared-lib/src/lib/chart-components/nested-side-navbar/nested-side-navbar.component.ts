@@ -110,6 +110,10 @@ export class NestedSideNavbarComponent {
   }
 
   selectWorkflow(workflowName: string): void {
+    // First, clear all existing filters
+    this.globalFilterService.clearAllFilters();
+
+    // Then, update the workflowName
     this.globalFilterService.updateFilterSelection('workflowName', [workflowName], true);
   }
 }

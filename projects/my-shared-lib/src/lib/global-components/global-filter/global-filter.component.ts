@@ -228,41 +228,67 @@ export class GlobalFilterComponent {
       workflowName: 'workflowName',
     };
 
+    let workflowNameFoundInUrl = false; // Flag to track if workflowName was found
+
     if (!!Object.keys(queryParams)?.length) {
       Object.keys(queryParams).forEach((paramKey) => {
         const formKey = paramKeyToFormKeyMap[paramKey];
         const rawValue = queryParams[paramKey];
 
-        if (formKey && this.filterForm.contains(formKey)) {
-          const isMultiSelect = this.config.content.find(
-            (f: any) => f.key === formKey
-          )?.isMultiSelect;
+        if (formKey) { // Check if it's a recognized parameter
+          if (this.filterForm.contains(formKey)) { // If it's a form control
+            const isMultiSelect = this.config.content.find(
+              (f: any) => f.key === formKey
+            )?.isMultiSelect;
 
-          const valueArray = Array.isArray(rawValue)
-            ? rawValue
-            : typeof rawValue === 'string' && rawValue.includes(',')
-            ? rawValue.split(',').map(decodeURIComponent)
-            : isMultiSelect
-            ? [rawValue]
-            : rawValue;
+            const valueArray = Array.isArray(rawValue)
+              ? rawValue
+              : typeof rawValue === 'string' && rawValue.includes(',')
+              ? rawValue.split(',').map(decodeURIComponent)
+              : isMultiSelect
+              ? [rawValue] : rawValue;
 
-          const patchValue = valueArray;
+            const patchValue = valueArray;
 
-          this.filterForm.patchValue(
-            {
-              [formKey]: patchValue,
-            },
-            { emitEvent: true }
-          );
-          // this.globalFilterService.activeFilter = formKey;
-          this.globalFilterService.updateFilterSelection(
-            formKey,
-            patchValue,
-            this.filters?.find((elm: any) => elm.key === formKey)?.isQueryParam ||
-              false
-          );
+            this.filterForm.patchValue(
+              {
+                [formKey]: patchValue,
+              },
+              { emitEvent: true }
+            );
+            this.globalFilterService.updateFilterSelection(
+              formKey,
+              patchValue,
+              this.filters?.find((elm: any) => elm.key === formKey)?.isQueryParam ||
+                false
+            );
+          } else if (formKey === 'workflowName') { // If it's workflowName (not a form control)
+            const isMultiSelect = false; // Workflow is not multi-select
+            const valueArray = Array.isArray(rawValue)
+              ? rawValue
+              : typeof rawValue === 'string' && rawValue.includes(',')
+              ? rawValue.split(',').map(decodeURIComponent)
+              : isMultiSelect
+              ? [rawValue] : rawValue;
+
+            const patchValue = valueArray;
+
+            // Update globalFilterService directly, as it's not a form control
+            this.globalFilterService.updateFilterSelection(
+              formKey,
+              patchValue,
+              true // It's a query parameter
+            );
+            workflowNameFoundInUrl = true; // Set flag
+          }
         }
       });
+      // After processing all query params, if workflowName was found, trigger API call
+      if (workflowNameFoundInUrl) {
+        setTimeout(() => {
+          this.globalFilterService.initialTrigger();
+        }, 0);
+      }
     } else {
       setTimeout(() => {
         this.globalFilterService.initialTrigger();
