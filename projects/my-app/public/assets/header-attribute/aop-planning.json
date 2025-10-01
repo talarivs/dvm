@@ -60,7 +60,10 @@
           "Zone 2",
           "Zone 3",
           "Zone 4"
-        ]
+        ],
+        "info": true,
+        "tooltip": "imageTooltip",
+        "tooltipUrl": "assets/images/zone-definition.png"
       },
       {
         "name": "Project  Type",
@@ -95,7 +98,7 @@
       {
         "name": "Investment Split - Parts ($M)",
         "prop": "investment_parts",
-        "width": 300,
+        "width": 250,
         "NotInM": true,
         "editable": true,
         "type": "number"
@@ -103,14 +106,14 @@
       {
         "name": "Investment Split - People ($M)",
         "prop": "investment_people",
-        "width": 300,
+        "width": 250,
         "editable": true,
         "type": "number"
       },
       {
         "name": "Investment Split - Testing ($M)",
         "prop": "investment_testing",
-        "width": 300,
+        "width": 250,
         "editable": true,
         "type": "number"
       },
@@ -185,6 +188,7 @@
           3,
           "NA"
         ],
+        "info": true,
         "tooltip": "imageTooltip",
         "tooltipUrl": "assets/images/hurdlerate.png"
       },
