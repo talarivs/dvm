@@ -6,7 +6,7 @@
  
   <ng-container *ngIf="!loading; else loader">
     <div *ngFor="let table of multipleTables; let i = index" class="table-wrapper" [class.locked]="isTableLocked">
-       <div *ngIf="table.fileName" class="file-name-display">
+       <div class="file-name-display">
         <h3>{{ table.fileName }}</h3>
         <button *ngIf="!isEditable" mat-icon-button (click)="refreshTable()" matTooltip="Refresh Table">
           <mat-icon>refresh</mat-icon>
