@@ -84,18 +84,22 @@
                         {
                             "name": "Type",
                             "prop": "vpcr_type",
-                            "editable": true
+                            "editable": true,
+                            "width": 150
                         },
                         {
                             "name": "Model",
                             "prop": "final_em",
-                            "editable": true
+                            "editable": true,
+                            "width": 100
+
                         },
                         {
                             "name": "Segment",
                             "prop": "cleaned_vertical",
                             "editable": true,
                             "type": "dropdown",
+                            "width": 120,
                             "list": [
                                 "DEFENSE",
                                 "OIL & GAS",
@@ -107,7 +111,8 @@
                         {
                             "name": "PHI parameter impacted",
                             "prop": "final_phi_parameter",
-                            "editable": true
+                            "editable": true,
+                            "width": 220
                         },
                         {
                             "name": "Total Cost ($)",
@@ -125,7 +130,8 @@
                             "name": "Revised Implementation Date(MM/DD/YYYY)",
                             "prop": "revised_implementation_date",
                             "editable": true,
-                            "type": "date"
+                            "type": "date",
+                            "width": 350
                         }
                     ],
                     "editMode": false,

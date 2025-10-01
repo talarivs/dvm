@@ -10,7 +10,7 @@
             {
                 "name": "Segment",
                 "prop": "cleaned_vertical",
-                "widht": 120,
+                "width": 120,
                 "editable": true,
                 "type": "dropdown",
                 "list": [
@@ -46,7 +46,7 @@
                     "QSK95"
                 ],
                 "info": true,
-                "tooltipText": "Please select one platform which is most affected/ benefitted by the projects/ ideas"
+                "tooltipText": "Please select one platform which is most affected/ benefited by the projects/ ideas"
             },
             {
                 "name": "Zone",
@@ -255,7 +255,7 @@
                     "DEFENSE"
                 ],
                 "info": true,
-                "tooltipText": "Please select one segment which is most affected/ benefitted by the projects/ ideas"
+                "tooltipText": "Please select one segment which is most affected/ benefited by the projects/ ideas"
             },
             {
                 "name": "Platform",
@@ -280,7 +280,7 @@
                     "QSK95"
                 ],
                 "info": true,
-                "tooltipText": "Please select one platform which is most affected/ benefitted by the projects/ ideas"
+                "tooltipText": "Please select one platform which is most affected/ benefited by the projects/ ideas"
             },
             {
                 "name": "Zone",
@@ -479,7 +479,7 @@
                     "DEFENSE"
                 ],
                 "info": true,
-                "tooltipText": "Please select one segment which is most affected/ benefitted by the projects/ ideas"
+                "tooltipText": "Please select one segment which is most affected/ benefited by the projects/ ideas"
             },
             {
                 "name": "Platform",
@@ -503,7 +503,7 @@
                     "QSK95"
                 ],
                 "info": true,
-                "tooltipText": "Please select one platform which is most affected/ benefitted by the projects/ ideas"
+                "tooltipText": "Please select one platform which is most affected/ benefited by the projects/ ideas"
             },
             {
                 "name": "Zone",
@@ -702,7 +702,7 @@
                     "DEFENSE"
                 ],
                 "info": true,
-                "tooltipText": "Please select one segment which is most affected/ benefitted by the projects/ ideas"
+                "tooltipText": "Please select one segment which is most affected/ benefited by the projects/ ideas"
             },
             {
                 "name": "Platform",
@@ -727,7 +727,7 @@
                     "QSK95"
                 ],
                 "info": true,
-                "tooltipText": "Please select one platform which is most affected/ benefitted by the projects/ ideas"
+                "tooltipText": "Please select one platform which is most affected/ benefited by the projects/ ideas"
             },
             {
                 "name": "Zone",

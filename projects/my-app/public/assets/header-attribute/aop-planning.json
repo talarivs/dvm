@@ -60,7 +60,10 @@
           "Zone 2",
           "Zone 3",
           "Zone 4"
-        ]
+        ],
+        "info": true,
+        "tooltip": "imageTooltip",
+        "tooltipUrl": "assets/images/zone-definition.png"
       },
       {
         "name": "Project  Type",
@@ -95,7 +98,7 @@
       {
         "name": "Investment Split - Parts ($M)",
         "prop": "investment_parts",
-        "width": 300,
+        "width": 250,
         "NotInM": true,
         "editable": true,
         "type": "number"
@@ -103,14 +106,14 @@
       {
         "name": "Investment Split - People ($M)",
         "prop": "investment_people",
-        "width": 300,
+        "width": 250,
         "editable": true,
         "type": "number"
       },
       {
         "name": "Investment Split - Testing ($M)",
         "prop": "investment_testing",
-        "width": 300,
+        "width": 250,
         "editable": true,
         "type": "number"
       },
@@ -124,7 +127,7 @@
       {
         "name": "PHI parameter impacted",
         "prop": "final_phi_parameter",
-        "width": 300,
+        "width": 250,
         "editable": true,
         "type": "dropdown",
         "list": [
@@ -138,7 +141,7 @@
           "FF Revenue",
           "Profitability",
           "Aftermarket Revenue",
-          "Production Cost",
+          "Product Cost",
           "Strategic Significance",
           "Business Continuity",
           "N/A"
@@ -162,7 +165,7 @@
         "name": "Payback Period (Years)",
         "prop": "payback_period",
         "editable": true,
-        "width": 200,
+        "width": 220,
         "type": "dropdown",
         "list": [
           "Payback =< 1 year",
@@ -176,7 +179,7 @@
         "name": "No.of Hurdle Rates Passed",
         "prop": "no_of_hurdle_rates_passed",
         "editable": true,
-        "width": 200,
+        "width": 250,
         "type": "dropdown",
         "list": [
           0,
@@ -185,6 +188,7 @@
           3,
           "NA"
         ],
+        "info": true,
         "tooltip": "imageTooltip",
         "tooltipUrl": "assets/images/hurdlerate.png"
       },
@@ -375,7 +379,7 @@
           "FF Revenue",
           "Profitability",
           "Aftermarket Revenue",
-          "Production Cost",
+          "Product Cost",
           "Strategic Significance",
           "Business Continuity",
           "N/A"
