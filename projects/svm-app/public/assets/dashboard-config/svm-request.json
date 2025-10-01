@@ -22,22 +22,6 @@
                 ]
             },
             {
-                "apiUrl": "/api/v1/svm/workflow",
-                "name": "Workflow",
-                "functionName": "DropdownWorkflowRead",
-                "version": "1.0",
-                "attributeNames": [
-                    "workflows"
-                ],
-                "entity": "workflow_store",
-                "key": "workflowName",
-                "options": "workflow",
-                "type": "dropdown",
-                "isMultiSelect": false,
-                "isQueryParam": true,
-                "method": "post"
-            },
-            {
                 "apiUrl": "/api/v1/svm/GetFiles",
                 "name": "Data File",
                 "isQueryParam": true,
@@ -54,7 +38,7 @@
                 "type": "dropdown",
                 "isMultiSelect": true,
                 "is_dependent": [
-                    "workflowName"
+                    "action_type"
                 ],
                 "hideWhen": {
                     "filter": "action_type",

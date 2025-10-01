@@ -225,6 +225,7 @@ export class GlobalFilterComponent {
     //  Handle query param
     const paramKeyToFormKeyMap: { [key: string]: string } = {
       customer_spec: 'customer_spec',
+      workflowName: 'workflowName',
     };
 
     if (!!Object.keys(queryParams)?.length) {

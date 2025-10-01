@@ -1,0 +1,41 @@
+[
+   {
+    "name": "Status",
+    "icon": "hourglass_empty",
+    "path": "get-status",
+    "config_path": "assets/dashboard-config/get-status.json"
+  },
+  {
+    "name": "SVM Request",
+    "icon": "assignment",
+    "path": "/svm-request",
+    "config_path": "assets/dashboard-config/svm-request.json",
+    "apiUrl": "https://dev-sit-svm.alpha.simadvisory.com/api/v1/svm/workflow",
+    "children": [],
+    "functionName": "DropdownWorkflowRead",
+    "version": "1.0",
+    "attributeNames": [
+        "workflows"
+    ],
+    "entity": "workflow_store",
+    "method": "post",
+    "submenuAllOptionName": "All Workflows"
+  },
+  {
+    "name": "Get Record",
+    "icon": "assignment",
+    "path": "get-record",
+    "config_path": "assets/dashboard-config/get-record.json",
+    "apiUrl": "https://dev-sit-svm.alpha.simadvisory.com/api/v1/svm/entity",
+    "children": [],
+    "functionName": "DropdownEntityRead",
+                "version": "1.0",
+                "attributeNames": [
+                    "payload"
+                ],
+                "entity": "entity_store",
+                "orderBy": {
+                    "uuid": "ASC"
+                }
+  }
+]
