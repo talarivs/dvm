@@ -36,6 +36,7 @@
                 "entity": "entity_store",
                 "orderBy": {
                     "uuid": "ASC"
-                }
+                },
+    "submenuAllOptionName": "Entity"
   }
 ]

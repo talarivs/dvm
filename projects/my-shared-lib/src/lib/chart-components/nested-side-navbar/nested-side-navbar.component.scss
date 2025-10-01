@@ -1,4 +1,6 @@
-/* Toolbar */
+/* ============================= */
+/* Toolbar                       */
+/* ============================= */
 .mat-toolbar-row,
 .mat-toolbar-single-row {
   height: 40px;
@@ -8,27 +10,24 @@
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
 }
 
-.menuItems, 
-.submenu .menuItems {
-  box-sizing: border-box;        /* include padding/margin in width calculation */
-  width: 100%;                   /* full width of sidenav */
-  padding-right: 12px;           /* extra space for arrow */
-}
-
-
-/* Sidenav base */
+/* ============================= */
+/* Sidenav Base                   */
+/* ============================= */
 .sidenav {
   border-radius: 0;
   background-color: #000000ec !important;
   box-shadow: 4px 0 10px rgba(0, 0, 0, 0.2);
   display: flex;
   flex-direction: column;
-    overflow-x: hidden !important;
+  overflow-x: hidden !important;
 }
 
-/* Reset Angular Material padding */
 ::ng-deep .mdc-list {
   padding: 0 !important;
+}
+
+::ng-deep .mat-drawer-inner-container {
+  overflow-x: hidden !important;
 }
 
 /* Remove default hover ripple background */
@@ -37,59 +36,60 @@
 }
 
 /* ============================= */
+/* Common Menu Item Styles       */
+/* ============================= */
+.menu-item-base {
+  box-sizing: border-box;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px; /* Consistent spacing */
+  padding: 10px 12px;
+  border-radius: 2px;
+  margin: 2px 6px;
+  color: white !important;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+    transform: translateX(2px);
+  }
+
+  mat-icon {
+    font-size: 20px;
+    min-width: 24px; /* Align icons */
+    text-align: center;
+    line-height: 1;
+    color: white;
+  }
+
+  .menu-item-text {
+    flex-grow: 1; /* Allow text to take available space */
+    min-width: 0; /* Allow text to shrink */
+    white-space: normal; /* Allow text to wrap */
+    word-break: break-word; /* Ensure long words break */
+    color: aliceblue;
+  }
+}
+
+/* ============================= */
 /* Main Menu Items (Parent level) */
 /* ============================= */
 .menuItems {
-  display: flex;
-  align-items: center;             /* vertically center all icons + text + arrow */
-  /* Removed justify-content: space-between; to keep arrow next to text */
-  gap: 12px;                       /* spacing between icon and text */
-  padding: 10px 12px;
-  border-radius: 6px;
-  margin: 2px 6px;
-  color: white !important;
+  @extend .menu-item-base;
   font-weight: 500;
-  white-space: nowrap;             /* single line */
+  white-space: nowrap;
   overflow: hidden;
-  text-overflow: ellipsis;        /* show ... if text is too long */
+  text-overflow: ellipsis;
 }
 
-.menuItems:hover {
-  background-color: rgba(255, 255, 255, 0.12);
-  transform: translateX(2px);
-}
-
-/* Active menu item */
+/* Active main menu item */
 .active-link {
   background-color: #d82d2d !important;
   border-radius: 6px;
   font-weight: 600;
   box-shadow: inset 3px 0 0 white;
-}
-
-/* ============================= */
-/* Icons                         */
-/* ============================= */
-.menuItems mat-icon {
-  font-size: 20px;
-  min-width: 24px;                /* aligns all icons in same column */
-  text-align: center;
-  line-height: 1;
-  color: white;
-}
-
-/* Arrow icon for submenu */
-.submenu-arrow {
-  flex-shrink: 0;   
-  padding-top: 10px;               /* prevent shrinking */
-  margin-left: 8px; 
-  font-size: 20px;
-  color: white;
-  transition: transform 0.3s ease;
-}
-
-.submenu-arrow.rotated {
-  transform: rotate(180deg);
 }
 
 /* ============================= */
@@ -100,67 +100,76 @@
   border-left: 2px solid rgba(255, 255, 255, 0.1);
   padding-left: 8px;
   transition: max-height 0.3s ease;
-  background: transparent;         /* removed grey background */
+  background: transparent;
   max-height: 500px;
-  overflow-y: auto;      
-   overflow-x: hidden;            /* only submenu scrolls */
+  overflow-y: auto;
+  overflow-x: hidden;
   scrollbar-width: thin;
 }
 
 .submenu-name {
-  display: block;               /* full width */
-  padding-left: 44px;           /* align with child items / icon + spacing */
+  display: block;
+  padding-left: 36px;
   padding-top: 4px;
   padding-bottom: 4px;
   font-size: 1rem;
   font-weight: 600;
-  color: #d90303;             /* slightly lighter white for distinction */
-  white-space: nowrap;          /* single line */
+  color: #d90303;
+  white-space: normal; /* Allow wrapping for submenu name */
+  word-break: break-word;
   overflow: hidden;
-  text-overflow: ellipsis;      /* show "..." if text too long */
-  cursor: default;              /* optional: pointer only on hover items */
+  text-overflow: ellipsis; /* Still show ellipsis if it's a single line and too long */
   transition: color 0.2s ease;
 }
 
 .submenu-name:hover {
-  color: #d90303;               /* highlight on hover */
+  color: #d90303;
 }
 
 /* ============================= */
 /* Submenu Items                 */
 /* ============================= */
 .submenu .menuItems {
+  @extend .menu-item-base;
   font-size: 0.9rem;
   font-weight: 400;
-  padding: 8px 12px 8px 36px;     /* indents submenu under parent */
-  border-radius: 4px;
-  margin: 2px 6px;
+  padding: 8px 12px 8px 24px; /* Reduced indentation to 24px */
   gap: 10px;
-  color: white !important;
-  white-space: nowrap;             /* single line */
-  overflow: hidden;
-  text-overflow: ellipsis;         /* show ... if too long */
+  /* Removed white-space: normal; and word-break: break-word; from here */
+  overflow: visible; /* Allow content to wrap */
+  text-overflow: clip; /* No ellipsis for wrapped text */
+  height: auto; /* Allow height to adjust */
+  min-height: 40px; /* Ensure a minimum height */
+  align-items: flex-start; /* Align text to top if it wraps */
 }
 
-.submenu .menuItems:hover {
-  background-color: rgba(255, 255, 255, 0.08);
+.inline-submenu-icon {
+  font-size: 20px;
+  vertical-align: middle;       /* align with text */
+  margin-left: 4px;             /* small spacing from name */
+  color: rgba(255, 255, 255, 0.7); /* subtle shade */
+  transition: transform 0.3s ease;
 }
+
+/* Optional: rotate when submenu is expanded */
+.menuItems.parent-item .inline-submenu-icon.rotated {
+  transform: rotate(180deg);
+}
+
+
+
 
 /* ============================= */
-/* Collapse / Expand toggle btn  */
+/* Buttons & Collapse Toggle      */
 /* ============================= */
 .menu-button {
   transition: 300ms ease-in-out;
-  transform: rotate(0deg);
 }
 
 .menu-button.rotated {
   transform: rotate(180deg);
 }
 
-/* ============================= */
-/* Generic Buttons reset         */
-/* ============================= */
 button {
   background: transparent;
   border: none;
@@ -169,7 +178,7 @@ button {
 }
 
 /* ============================= */
-/* Collapsed Sidebar tweaks      */
+/* Collapsed Sidebar tweaks       */
 /* ============================= */
 .justify-center {
   justify-content: center;
@@ -179,7 +188,6 @@ button {
   margin-right: 0;
 }
 
-/* Fix for horizontal scrollbar */
-::ng-deep .mat-drawer-inner-container {
-  overflow-x: hidden !important;
+.red-text {
+  color: red !important;
 }

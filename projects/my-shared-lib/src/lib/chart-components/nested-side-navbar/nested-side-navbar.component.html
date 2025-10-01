@@ -33,20 +33,24 @@
         <mat-nav-list>
           <div *ngFor="let item of menuItems">
             <!-- If item has children, it's an expandable menu -->
-            <a mat-list-item (click)="item.children ? toggleSubMenu(item) : null" 
-               [routerLink]="item.children ? null : item.path"
-               [class.parent-item]="item.children" 
-               [ngClass]="{'justify-center': isCollapsed}" 
-               [matTooltip]="item.name" [matTooltipPosition]="'right'"
-               class="menuItems flex items-center text-white block px-4">
-              <mat-icon style="color:white; height:20px;" class="mt-4" [ngClass]="{'mr-0': isCollapsed}">{{ item.icon }}</mat-icon>
-              <span style="padding-left: 20px; font-weight: 500; color: white;" [ngClass]="{'hidden': isCollapsed}">{{ item.name
-                }}</span>
-              <mat-icon *ngIf="item.children && !isCollapsed" class="submenu-arrow" [class.rotated]="isSubMenuExpanded(item)">
-                expand_more
-              </mat-icon>
-              
-            </a>
+            <a mat-list-item 
+   (click)="item.children ? toggleSubMenu(item) : null" 
+   [routerLink]="item.children ? null : item.path"
+   [class.parent-item]="item.children" 
+   [ngClass]="{'justify-center': isCollapsed}" 
+   [matTooltip]="item.name" [matTooltipPosition]="'right'"
+   class="menuItems flex items-center text-white block px-4">
+
+  <mat-icon style="color:white; height:20px;" class="mt-0" [ngClass]="{'mr-0': isCollapsed}">{{ item.icon }}</mat-icon>
+  
+  <span style="padding-left: 12px; font-weight: 500; color: white;" [ngClass]="{'hidden': isCollapsed}">
+    {{ item.name }}
+    <!-- Inline submenu indicator -->
+    <mat-icon *ngIf="item.children" class="inline-submenu-icon">arrow_drop_down</mat-icon>
+  </span>
+
+</a>
+
             
             
             
@@ -58,9 +62,10 @@
                 <a *ngFor="let child of item.children" mat-list-item [routerLink]="child.path" [queryParams]="child.queryParams" 
                   routerLinkActive="active-link" [routerLinkActiveOptions]="{exact: true}"
                   [matTooltip]="child.name" [matTooltipPosition]="'right'"
-                  class="menuItems flex items-center text-white block px-4">
+                  class="menuItems flex items-center text-white block px-4" (click)="selectWorkflow(child.queryParams?.workflowName)"
+                  [ngClass]="{'red-text': child.isParentLink}">
                   
-                  <span style="padding-left: 40px; font-weight: 400; color: white;" [ngClass]="{'hidden': isCollapsed}">{{ child.name }}</span>
+                  <span class="menu-item-text" [ngClass]="{'hidden': isCollapsed}">{{ child.name }}</span>
                 </a>
               </mat-nav-list>
             </div>
