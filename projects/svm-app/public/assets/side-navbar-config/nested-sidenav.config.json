@@ -1,5 +1,5 @@
 [
-   {
+  {
     "name": "Status",
     "icon": "hourglass_empty",
     "path": "get-status",
@@ -15,7 +15,7 @@
     "functionName": "DropdownWorkflowRead",
     "version": "1.0",
     "attributeNames": [
-        "workflows"
+      "workflows"
     ],
     "entity": "workflow_store",
     "method": "post",
@@ -29,14 +29,14 @@
     "apiUrl": "https://dev-sit-svm.alpha.simadvisory.com/api/v1/svm/entity",
     "children": [],
     "functionName": "DropdownEntityRead",
-                "version": "1.0",
-                "attributeNames": [
-                    "payload"
-                ],
-                "entity": "entity_store",
-                "orderBy": {
-                    "uuid": "ASC"
-                },
+    "version": "1.0",
+    "attributeNames": [
+      "payload"
+    ],
+    "entity": "entity_store",
+    "orderBy": {
+      "uuid": "ASC"
+    },
     "submenuAllOptionName": "Entity"
   }
 ]

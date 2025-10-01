@@ -33,9 +33,8 @@
         <mat-nav-list>
           <div *ngFor="let item of menuItems">
             <!-- If item has children, it's an expandable menu -->
-            <a mat-list-item 
-   (click)="item.children ? toggleSubMenu(item) : null" 
-   [routerLink]="item.children ? null : item.path"
+            <a mat-list-item (click)="item.children && !isCollapsed ? toggleSubMenu(item) : null" 
+               [routerLink]="item.children ? null : item.path"
    [class.parent-item]="item.children" 
    [ngClass]="{'justify-center': isCollapsed}" 
    [matTooltip]="item.name" [matTooltipPosition]="'right'"
