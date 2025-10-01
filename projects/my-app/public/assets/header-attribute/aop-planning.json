@@ -124,7 +124,7 @@
       {
         "name": "PHI parameter impacted",
         "prop": "final_phi_parameter",
-        "width": 300,
+        "width": 250,
         "editable": true,
         "type": "dropdown",
         "list": [
@@ -138,7 +138,7 @@
           "FF Revenue",
           "Profitability",
           "Aftermarket Revenue",
-          "Production Cost",
+          "Product Cost",
           "Strategic Significance",
           "Business Continuity",
           "N/A"
@@ -162,7 +162,7 @@
         "name": "Payback Period (Years)",
         "prop": "payback_period",
         "editable": true,
-        "width": 200,
+        "width": 220,
         "type": "dropdown",
         "list": [
           "Payback =< 1 year",
@@ -176,7 +176,7 @@
         "name": "No.of Hurdle Rates Passed",
         "prop": "no_of_hurdle_rates_passed",
         "editable": true,
-        "width": 200,
+        "width": 250,
         "type": "dropdown",
         "list": [
           0,
@@ -375,7 +375,7 @@
           "FF Revenue",
           "Profitability",
           "Aftermarket Revenue",
-          "Production Cost",
+          "Product Cost",
           "Strategic Significance",
           "Business Continuity",
           "N/A"
