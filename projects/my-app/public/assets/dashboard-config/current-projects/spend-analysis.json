@@ -44,10 +44,7 @@
                 "functionName": "SourceDropdownReadService",
                 "respKey": "sources",
                 "defaultValue": [
-                    "Implementation",
-                    "PPS",
-                    "VPCR",
-                    "VPI"
+                    "VPCR"
                 ]
             },
             {
