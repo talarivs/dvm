@@ -11,15 +11,15 @@
             {
                 "name": "Segment",
                 "prop": "cleaned_vertical",
-                "width": 120,
+                "width": 130,
                 "editable": true,
                 "type": "dropdown",
                 "list": [
-                    "MINING",
-                    "OIL & GAS",
-                    "MARINE",
-                    "RAIL",
-                    "DEFENSE"
+                  "MINING",
+                  "OIL & GAS",
+                  "RAIL",
+                  "DEFENSE",
+                  "MARINE"
                 ],
                 "info": true,
                 "tooltipText": "Please select one segment which is most affected/ benefitted by the projects/ ideas"
@@ -27,24 +27,25 @@
             {
                 "name": "Platform",
                 "prop": "final_em",
-                "width": 120,
+                "width": 140,
                 "editable": true,
                 "type": "dropdown",
                 "list": [
-                    "V903",
                     "855 GAS",
-                    "QSK19",
-                    "K19 GAS",
+                    "HSK 78",
                     "K19",
-                    "QSK23",
-                    "QST30",
+                    "K19 GAS",
                     "K38",
-                    "QSK38",
                     "K50",
+                    "QSK19",
+                    "QSK23",
+                    "QSK38",
                     "QSK50",
                     "QSK60",
                     "QSK78",
-                    "QSK95"
+                    "QSK95",
+                    "QST30",   
+                    "V903"
                 ],
                 "info": true,
                 "tooltipText": "Please select one platform which is most affected/ benefited by the projects/ ideas"
@@ -59,7 +60,10 @@
                     "Zone 2",
                     "Zone 3",
                     "Zone 4"
-                ]
+                ],
+                "info": true,
+                "tooltip": "imageTooltip",
+                "tooltipUrl": "assets/images/zone-definition.png"
             },
             {
                 "name": "Project Type",
@@ -107,7 +111,7 @@
             {
                 "name": "Payback Period (Years)",
                 "prop": "payback_period",
-                "width": 200,
+                "width": 230,
                 "editable": true,
                 "type": "dropdown",
                 "list": [
@@ -122,37 +126,43 @@
                 "name": "Investment - 2026 ($M)",
                 "prop": "investment_year_26",
                 "editable": true,
-                "type": "number"
+                "type": "number",
+                "width": 230
             },
             {
                 "name": "Investment - 2027 ($M)",
                 "prop": "investment_year_27",
                 "editable": true,
-                "type": "number"
+                "type": "number",
+                "width": 230
             },
             {
                 "name": "Investment - 2028 ($M)",
                 "prop": "investment_year_28",
                 "editable": true,
-                "type": "number"
+                "type": "number",
+                "width": 230
             },
             {
                 "name": "Investment - 2029 ($M)",
                 "prop": "investment_year_29",
                 "editable": true,
-                "type": "number"
+                "type": "number",
+                "width": 230
             },
             {
                 "name": "Investment - 2030 ($M)",
                 "prop": "investment_year_30",
                 "editable": true,
-                "type": "number"
+                "type": "number",
+                "width": 230
             },
             {
                 "name": "Investment Estimate ($M)",
                 "prop": "investment_estimate",
                 "type": "number",
-                "editable": true
+                "editable": true,
+                "width": 280
             },
             {
                 "name": "Project Need",
@@ -191,7 +201,8 @@
             {
                 "name": "Remarks",
                 "prop": "comment",
-                "editable": true
+                "editable": true,
+                "width": 400
             },
             {
                 "name": "Move To",
@@ -250,11 +261,11 @@
                 "editable": true,
                 "type": "dropdown",
                 "list": [
-                    "MINING",
-                    "OIL & GAS",
-                    "MARINE",
-                    "RAIL",
-                    "DEFENSE"
+                  "MINING",
+                  "OIL & GAS",
+                  "RAIL",
+                  "DEFENSE",
+                  "MARINE"
                 ],
                 "info": true,
                 "tooltipText": "Please select one segment which is most affected/ benefited by the projects/ ideas"
@@ -266,20 +277,21 @@
                 "editable": true,
                 "type": "dropdown",
                 "list": [
-                    "V903",
                     "855 GAS",
-                    "QSK19",
-                    "K19 GAS",
+                    "HSK 78",
                     "K19",
-                    "QSK23",
-                    "QST30",
+                    "K19 GAS",
                     "K38",
-                    "QSK38",
                     "K50",
+                    "QSK19",
+                    "QSK23",
+                    "QSK38",
                     "QSK50",
                     "QSK60",
                     "QSK78",
-                    "QSK95"
+                    "QSK95",
+                    "QST30",   
+                    "V903"
                 ],
                 "info": true,
                 "tooltipText": "Please select one platform which is most affected/ benefited by the projects/ ideas"
@@ -475,11 +487,11 @@
                 "editable": true,
                 "type": "dropdown",
                 "list": [
-                    "MINING",
-                    "OIL & GAS",
-                    "MARINE",
-                    "RAIL",
-                    "DEFENSE"
+                  "MINING",
+                  "OIL & GAS",
+                  "RAIL",
+                  "DEFENSE",
+                  "MARINE"
                 ],
                 "info": true,
                 "tooltipText": "Please select one segment which is most affected/ benefited by the projects/ ideas"
@@ -490,20 +502,21 @@
                 "editable": true,
                 "type": "dropdown",
                 "list": [
-                    "V903",
-                    "855 GAS",
-                    "QSK19",
-                    "K19 GAS",
-                    "K19",
-                    "QSK23",
-                    "QST30",
-                    "K38",
-                    "QSK38",
-                    "K50",
-                    "QSK50",
-                    "QSK60",
-                    "QSK78",
-                    "QSK95"
+                "855 GAS",
+                "HSK 78",  
+                "K19",
+                "K19 GAS",
+                "K38",
+                "K50",
+                "QSK19",
+                "QSK23",
+                "QSK38",
+                "QSK50",
+                "QSK60",
+                "QSK78",
+                "QSK95",
+                "QST30",   
+                "V903"
                 ],
                 "info": true,
                 "tooltipText": "Please select one platform which is most affected/ benefited by the projects/ ideas"
@@ -518,7 +531,10 @@
                     "Zone 2",
                     "Zone 3",
                     "Zone 4"
-                ]
+                ],
+                "info": true,
+                "tooltip": "imageTooltip",
+                "tooltipUrl": "assets/images/zone-definition.png"
             },
             {
                 "name": "Emissions",
@@ -699,11 +715,11 @@
                 "editable": true,
                 "type": "dropdown",
                 "list": [
-                    "MINING",
-                    "OIL & GAS",
-                    "MARINE",
-                    "RAIL",
-                    "DEFENSE"
+                  "MINING",
+                  "OIL & GAS",
+                  "RAIL",
+                  "DEFENSE",
+                  "MARINE"
                 ],
                 "info": true,
                 "tooltipText": "Please select one segment which is most affected/ benefited by the projects/ ideas"
@@ -715,20 +731,21 @@
                 "width": 120,
                 "type": "dropdown",
                 "list": [
-                    "V903",
-                    "855 GAS",
-                    "QSK19",
-                    "K19 GAS",
-                    "K19",
-                    "QSK23",
-                    "QST30",
-                    "K38",
-                    "QSK38",
-                    "K50",
-                    "QSK50",
-                    "QSK60",
-                    "QSK78",
-                    "QSK95"
+                            "855 GAS",
+                            "HSK 78",  
+                            "K19",
+                            "K19 GAS",
+                            "K38",
+                            "K50",
+                            "QSK19",
+                            "QSK23",
+                            "QSK38",
+                            "QSK50",
+                            "QSK60",
+                            "QSK78",
+                            "QSK95",
+                            "QST30",   
+                            "V903"
                 ],
                 "info": true,
                 "tooltipText": "Please select one platform which is most affected/ benefited by the projects/ ideas"
