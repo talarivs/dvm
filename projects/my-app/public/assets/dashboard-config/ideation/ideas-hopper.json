@@ -1,18 +1,6 @@
 {
   "dashboard-name": "Ideas Hopper",
   "clearGlobalFilters":true,
-  "legendTable": {
-    "title": "My Legend",
-    "columns": 1,
-    "rows": 2,
-    "options": [
-      "View - View all the ideas",
-      "Edit - Add/ Edit an idea to the hopper"
-    ],
-    "checkPermission":true,
-    "editMode": true,
-    "editRoles":["g_CPHM_phi_product_managers","g_CPHM_phi_admin"]
-  },
   "customFilters": {
     "content": [
       {
@@ -88,7 +76,10 @@
           "upload":true,
           "additionalFilters":[{"project_category":["Ideation"]},{"is_deleted":[false]}],
           "downloadDataUrl":"/phe/spriced/application/ideation-export",
-          "downloadFunctionName":"IdeationExportService"
+          "downloadFunctionName":"IdeationExportService",
+          "note":"** - Mandatory fields ; Project score is auto calculated",
+          "viewNote":"View all the ideas",
+          "editNote":"Add/ Edit an idea to the hopper"
         }
       ]
     }

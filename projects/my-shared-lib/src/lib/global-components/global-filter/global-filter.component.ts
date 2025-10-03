@@ -54,16 +54,12 @@ export class GlobalFilterComponent {
       this.resetSelection();
     });
 
-    console.log('GlobalFilter config:', this.config)
-
-
     // Load available years once
     this.service.getYear().subscribe((data: any) => {
       this.year = (data.responseData?.[0]?.years || []).map((y: any) => String(y));
     });
 
     const savedFilters = this.service.getCurrentFilters();
-    console.log("year filter flag:", this.config?.year_filter);
      this.year_filter = this.config?.year_filter ?? true;
 
     // Market & Engine from saved filters (or All)

@@ -1,18 +1,6 @@
 {
   "dashboard-name": "SIM Planning (2026-2030)",
   "clearGlobalFilters":true,
-   "legendTable": {
-    "title": "My Legend",
-    "columns": 1,
-    "rows": 2,
-    "options": [
-      "View - View budget allocation over 5 years for approved ideas",
-      "Edit - Optimize budget allocation over 5 years for approved ideas"
-    ],
-    "checkPermission":true,
-    "editMode": true,
-    "editRoles":["g_CPHM_phi_product_managers","g_CPHM_phi_admin"]
-  },
   "customFilters": {
     "content": [
         {
@@ -35,17 +23,6 @@
         "functionName": "PlatformDropdownRead",
         "respKey": "platforms",
         "dependsOn": "cleaned_vertical",
-        "includeMasterFilter":true
-      },
-      {
-        "name": "Year",
-        "key": "new_year",
-        "type": "dropdown",
-        "isMultiSelect": true,
-        "apiUrl": "/api/v1/phm",
-        "functionName": "YearDropDownReadService",
-        "respKey": "years",
-        "defaultValue": "2026",
         "includeMasterFilter":true
       },
       {
@@ -97,7 +74,10 @@
           "upload":true,
           "additionalFilters":[{"project_category":["Simulation"]},{"is_deleted":[false]}],
           "downloadDataUrl":"/phe/spriced/application/ideation-export",
-          "downloadFunctionName":"IdeationExportService"
+          "downloadFunctionName":"IdeationExportService",
+          "note":"** - Mandatory fields ; Project score is auto calculated",
+          "viewNote":"View budget allocation over 5 years for approved ideas",
+          "editNote":"Optimize budget allocation over 5 years for approved ideas"
         }
       ]
     }

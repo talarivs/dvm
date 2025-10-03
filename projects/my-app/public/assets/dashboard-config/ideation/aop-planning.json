@@ -1,18 +1,6 @@
 {
   "dashboard-name": "AOP Planning",
   "clearGlobalFilters":true,
-   "legendTable": {
-    "title": "My Legend",
-    "columns": 1,
-    "rows": 2,
-    "options": [
-      "View - Evaluate ROI of ideas before making them live",
-      "Edit - Evaluate/ edit/ approve ideas before making them live"
-    ],
-    "checkPermission":true,
-    "editMode": true,
-    "editRoles":["g_CPHM_phi_product_managers","g_CPHM_phi_admin"]
-  },
   "customFilters": {
     "content": [
       {
@@ -87,7 +75,10 @@
           "editRoles":["g_CPHM_phi_product_managers","g_CPHM_phi_admin"],
           "additionalFilters":[{"project_category":["AOP"]},{"is_deleted":[false]}],
           "downloadDataUrl":"/phe/spriced/application/ideation-export",
-          "downloadFunctionName":"IdeationExportService"
+          "downloadFunctionName":"IdeationExportService",
+          "note":"** - Mandatory fields ; Project score is auto calculated",
+          "viewNote":"Evaluate ROI of ideas before making them live",
+          "editNote":"Evaluate/ edit/ approve ideas before making them live"
         }
       ]
     }

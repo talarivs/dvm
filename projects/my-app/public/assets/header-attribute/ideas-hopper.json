@@ -3,6 +3,7 @@
     "headers": [
       {
         "name": "Project Title",
+"text_align":"left",
         "prop": "title",
         "width": 500,
         "editable": true
@@ -389,6 +390,7 @@
     "headers": [
       {
         "name": "Project Title",
+"text_align":"left",
         "prop": "title",
         "width": 600,
         "editable": true

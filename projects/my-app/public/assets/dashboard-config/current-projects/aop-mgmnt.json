@@ -126,6 +126,7 @@
           "headers": [
             {
               "name": "Project Title",
+"text_align":"left",
               "prop": "title",
               "width": 600,
               "editable": false
@@ -210,7 +211,8 @@
           "editMode": false,
           "includeMasterFilter": true,
           "downloadDataUrl": "/phe/spriced/application/export",
-          "downloadFunctionName": "ExcelExportAOPService"
+          "downloadFunctionName": "ExcelExportAOPService",
+          "note":"All projects with spend <$50k have been categorized as Business continuity projects"
         }
       ]
     }

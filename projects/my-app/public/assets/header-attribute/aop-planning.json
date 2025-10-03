@@ -3,6 +3,7 @@
     "headers": [
       {
         "name": "Project Title",
+"text_align":"left",
         "prop": "title",
         "width": 600,
         "info": false,
@@ -453,6 +454,7 @@
     "headers": [
       {
         "name": "Project Title",
+"text_align":"left",
         "width": 600,
         "prop": "title",
         "info": true,
