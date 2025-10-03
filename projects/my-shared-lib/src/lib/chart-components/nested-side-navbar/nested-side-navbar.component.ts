@@ -10,6 +10,7 @@ import { Router, RouterModule } from '@angular/router';
 import { ConfigService } from '../../shared-services/config.service';
 import { GlobalFilterService } from '../../shared-services/global-filter-service';
 import { KeycloakService } from 'keycloak-angular';
+import { MatMenuModule } from '@angular/material/menu';
 
 @Component({
   selector: 'app-nested-side-navbar',
@@ -22,6 +23,7 @@ import { KeycloakService } from 'keycloak-angular';
     MatListModule,
     MatTooltipModule,
     RouterModule,
+    MatMenuModule,
   ],
   templateUrl: './nested-side-navbar.component.html',
   styleUrl: './nested-side-navbar.component.scss',
@@ -58,7 +60,6 @@ export class NestedSideNavbarComponent {
   }
 
   loadSidenavConfig() {
-    // This will be updated to point to the new config file
     this.http
       .get<any[]>('assets/side-navbar-config/nested-sidenav.config.json')
       .subscribe((data) => {
@@ -72,28 +73,49 @@ export class NestedSideNavbarComponent {
   }
 
   loadSubMenuItems(parentItem: any) {
-    console.log('parentItem', parentItem);
-    // The `getApi` service is expected to handle payload construction from the parentItem.
-    // Passing empty object for filters as this menu doesn't depend on other active filters.
-    this.configService.getApi(parentItem.apiUrl, {}, parentItem, parentItem.method)
-      .subscribe(response => {
-        const workflowNames = response.data || [];
-        parentItem.children = workflowNames.map((name: string) => ({
-          name: name,
-          path: parentItem.path, // Main path
-          queryParams: { workflowName: name } // Sub-path as query param
-        }));
+    // For "Get Record", the API URL now points to a local JSON file
+    // that contains the entity-deam mapping.
+    if (parentItem.name === 'Get Record') {
+      this.http.get<any>(parentItem.apiUrl).subscribe(response => {
+        const entities = Object.keys(response);
+        parentItem.children = entities.map((entityName: string) => {
+          const deams = response[entityName];
+          const child: any = {
+            name: entityName,
+            path: parentItem.path,
+            queryParams: { entity: entityName } // Use 'entity' as the key
+          };
+
+          if (deams && deams.length > 0) {
+            child.deams = deams.map((deam: any) => ({
+              name: deam.name,
+              path: child.path,
+              queryParams: { entity: entityName, deam: deam.name }
+            }));
+          }
+          return child;
+        });
       });
+    } else {
+      // For other items, use the existing logic with configService
+      this.configService.getApi(parentItem.apiUrl, {}, parentItem, parentItem.method)
+        .subscribe(response => {
+          const items = response.data || [];
+          parentItem.children = items.map((name: string) => ({
+            name: name,
+            path: parentItem.path,
+            queryParams: { workflowName: name }
+          }));
+        });
+    }
   }
 
   toggleSubMenu(item: any): void {
     if (this.expandedMenuItems.has(item.name)) {
-      // If already expanded, close it
       this.expandedMenuItems.delete(item.name);
     } else {
-      // If not expanded, close all others and open this one
-      this.expandedMenuItems.clear(); // Close all other submenus
-      this.expandedMenuItems.add(item.name); // Open the clicked submenu
+      this.expandedMenuItems.clear();
+      this.expandedMenuItems.add(item.name);
     }
   }
 
@@ -110,10 +132,22 @@ export class NestedSideNavbarComponent {
   }
 
   selectWorkflow(workflowName: string): void {
-    // First, clear all existing filters
     this.globalFilterService.clearAllFilters();
-
-    // Then, update the workflowName
     this.globalFilterService.updateFilterSelection('workflowName', [workflowName], true);
   }
+
+  selectEntity(queryParams: any): void {
+    this.globalFilterService.clearAllFilters();
+    if (queryParams.entity) { // Use 'entity' as the key
+      this.globalFilterService.updateFilterSelection('entity', [queryParams.entity], true);
+    }
+    if (queryParams.deam) {
+      this.globalFilterService.updateFilterSelection('deam', [queryParams.deam], true);
+    }
+  }
+
+  getDeamNames(child: any): string {
+  return child.deams?.map((d: any) => d.name).join(', ') || child.name;
+}
+
 }

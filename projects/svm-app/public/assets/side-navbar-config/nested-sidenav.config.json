@@ -26,7 +26,7 @@
     "icon": "assignment",
     "path": "get-record",
     "config_path": "assets/dashboard-config/get-record.json",
-    "apiUrl": "https://dev-sit-svm.alpha.simadvisory.com/api/v1/svm/entity",
+    "apiUrl": "assets/filter/deam.json",
     "children": [],
     "functionName": "DropdownEntityRead",
     "version": "1.0",

@@ -1,5 +1,27 @@
 {
-    "data": [
-        "filterA"
+    
+    "customer": [
+        {
+            "name": "Customer Deam 1"
+        },
+        {
+            "name": "Customer Deam 2"
+        }
+    ],
+    "product": [
+        {
+            "name": "Product Deam 1"
+        }
+    ],
+    "sales": [
+        {
+            "name": "Sales Deam 1"
+        },
+        {
+            "name": "Sales Deam 2"
+        },
+        {
+            "name": "Sales Deam 3"
+        }
     ]
 }
