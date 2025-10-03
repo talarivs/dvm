@@ -10,7 +10,7 @@
       {
         "name": "Segment",
         "prop": "cleaned_vertical",
-        "width": 120,
+        "width": 150,
         "editable": true,
         "type": "dropdown",
         "list": [
@@ -21,13 +21,13 @@
           "DEFENSE"
         ],
         "info":true,
-        "tooltipText":"Please select one segment which is most affected/ benefitted by the projects/ ideas"
+        "tooltipText":"Please select one segment which is most affected/ benefited by the projects/ ideas"
       },
       {
         "name": "Platform",
         "prop": "final_em",
         "editable": true,
-        "width": 120,
+        "width": 130,
         "type": "dropdown",
         "list": [
           "QSK19",
@@ -46,13 +46,13 @@
           "V903"
         ],
         "info":true,
-        "tooltipText":"Please select one platform which is most affected/ benefitted by the projects/ ideas"
+        "tooltipText":"Please select one platform which is most affected/ benefited by the projects/ ideas"
       },
       {
         "name": "Zone",
         "prop": "zone",
         "editable": true,
-        "width": 120,
+        "width": 130,
         "type": "dropdown",
         "list": ["Zone 1", "Zone 2", "Zone 3", "Zone 4"]
       },
@@ -75,9 +75,7 @@
         "name": "VPCR Number",
         "prop": "vpcr_number",
         "editable": true,
-        "type": "text",
-        "isNull":false
-      },
+        "type": "text"      },
       {
         "name": "Project Need",
         "prop": "project_need",
@@ -91,7 +89,7 @@
       },
       {
         "name": "Investment Split - Parts ($M)",
-        "width": 200,
+        "width": 260,
         "prop": "investment_parts",
         "editable": true,
         "type": "number"
@@ -99,14 +97,14 @@
       {
         "name": "Investment Split - People ($M)",
         "prop": "investment_people",
-        "width": 200,
+        "width": 260,
         "editable": true,
         "type": "number"
       },
       {
         "name": "Investment Split - Testing ($M)",
         "prop": "investment_testing",
-        "width": 200,
+        "width": 260,
         "editable": true,
         "type": "number"
       },
@@ -138,12 +136,13 @@
           "N/A"
         ],
         "info":true,
+        "width": 240,
         "tooltipText":"Please select major PHI parameter and NOT multiple"
       },
       {
         "name": "Payback Period (Years)",
         "prop": "payback_period",
-        "width": 200,
+        "width": 220,
         "editable": true,
         "type": "dropdown",
         "list": [
@@ -157,7 +156,7 @@
       {
         "name": "No.of Hurdle Rates Passed",
         "prop": "no_of_hurdle_rates_passed",
-        "width": 200,
+        "width": 240,
         "editable": true,
         "type": "dropdown",
         "list": [0, 1, 2, 3, "NA"],
@@ -177,7 +176,8 @@
       {
         "name": "Remarks",
         "prop": "comment",
-        "editable": true
+        "editable": true,
+        "width": 500
       },
       {
         "name": "Move To",
@@ -237,7 +237,7 @@
           "MARINE"
         ],
         "info":true,
-        "tooltipText":"Please select one segment which is most affected/ benefitted by the projects/ ideas"
+        "tooltipText":"Please select one segment which is most affected/ benefited by the projects/ ideas"
       },
       {
         "name": "Platform",
@@ -261,7 +261,7 @@
           "V903"
         ],
         "info":true,
-        "tooltipText":"Please select one platform which is most affected/ benefitted by the projects/ ideas"
+        "tooltipText":"Please select one platform which is most affected/ benefited by the projects/ ideas"
       },
       {
         "name": "Zone",
@@ -399,7 +399,7 @@
           "DEFENSE"
         ],
         "info":true,
-        "tooltipText":"Please select one segment which is most affected/ benefitted by the projects/ ideas"
+        "tooltipText":"Please select one segment which is most affected/ benefited by the projects/ ideas"
       },
       {
         "name": "Platform",
@@ -424,7 +424,7 @@
           "V903"
         ],
         "info":true,
-        "tooltipText":"Please select one platform which is most affected/ benefitted by the projects/ ideas"
+        "tooltipText":"Please select one platform which is most affected/ benefited by the projects/ ideas"
       },
       {
         "name": "Affected Part(5C?)",
@@ -529,7 +529,7 @@
           "DEFENSE"
         ],
         "info":true,
-        "tooltipText":"Please select one segment which is most affected/ benefitted by the projects/ ideas"
+        "tooltipText":"Please select one segment which is most affected/ benefited by the projects/ ideas"
       },
       {
         "name": "Platform",
@@ -553,7 +553,7 @@
           "V903"
         ],
         "info":true,
-        "tooltipText":"Please select one platform which is most affected/ benefitted by the projects/ ideas"
+        "tooltipText":"Please select one platform which is most affected/ benefited by the projects/ ideas"
       },
       {
         "name": "Global/Region Deployed/Affected OEM",
