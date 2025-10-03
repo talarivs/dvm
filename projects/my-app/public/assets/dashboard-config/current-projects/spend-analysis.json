@@ -86,7 +86,8 @@
                             "dataKey": "spend_in_m",
                             "color": "#d9291e"
                         }
-                    ]
+                    ],
+                     "includeMasterFilter": true
                 },
                 {
                     "widgetId": "widget2",
@@ -112,10 +113,10 @@
                             "dataKey": "spend_in_m",
                             "color": "#d9291e"
                         }
-                    ]
+                    ],
+                    "includeMasterFilter": true
                 }
-            ],
-            "includeMasterFilter": true
+            ]
         },
         {
             "id": "row2",
