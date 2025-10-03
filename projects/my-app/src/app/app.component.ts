@@ -24,6 +24,7 @@ import { SideNavbarComponent } from '../../../my-shared-lib/src/lib/chart-compon
 import { NgxEchartsModule } from 'ngx-echarts';
 import { KeycloakService } from 'keycloak-angular';
 import { Router } from '@angular/router';
+import { PlatformService } from '../../../my-shared-lib/src/lib/shared-services/platform.service';
 
 @Component({
   selector: 'app-root',
@@ -44,14 +45,30 @@ import { Router } from '@angular/router';
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
 })
-export class AppComponent {
+export class AppComponent implements OnInit {
+  data: any;
+
   constructor(
     private keycloakService: KeycloakService,
-    private router: Router
+    private router: Router,
+    private dvmService: PlatformService
   ) {
     this.init();
   }
 
+  ngOnInit(): void {}
+
+  fetchData() {
+    this.dvmService.getDvmMap('oh', 'customer-overview').subscribe({
+      next: (res) => {
+        this.data = res;
+        console.log('API Response:', res);
+      },
+      error: (err) => {
+        console.error('Error:', err);
+      }
+    });
+  }
   async init() {
     const loggedIn = await this.keycloakService.isLoggedIn();
     if (!loggedIn) {
