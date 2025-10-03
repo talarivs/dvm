@@ -78,7 +78,7 @@
                         {
                             "name": "Project Title",
                             "prop": "title",
-                            "width": 600,
+                            "width": 500,
                             "editable": true
                         },
                         {
@@ -91,7 +91,7 @@
                             "name": "Model",
                             "prop": "final_em",
                             "editable": true,
-                            "width": 100
+                            "width": 110
 
                         },
                         {
@@ -99,7 +99,7 @@
                             "prop": "cleaned_vertical",
                             "editable": true,
                             "type": "dropdown",
-                            "width": 120,
+                            "width": 130,
                             "list": [
                                 "MINING",
                                 "OIL & GAS",
@@ -112,7 +112,7 @@
                             "name": "PHI parameter impacted",
                             "prop": "final_phi_parameter",
                             "editable": true,
-                            "width": 220
+                            "width": 240
                         },
                         {
                             "name": "Total Cost ($)",
@@ -124,14 +124,17 @@
                         {
                             "name": "Annual Volumes",
                             "prop": "year_1_volumes",
-                            "editable": true
+                            "editable": true,
+                            "info": true,
+                            "tooltipText": "Please select one platform which is most affected/ benefitted by the projects/ ideas"
+
                         },
                         {
                             "name": "Revised Implementation Date(MM/DD/YYYY)",
                             "prop": "revised_implementation_date",
                             "editable": true,
                             "type": "date",
-                            "width": 350
+                            "width": 390
                         }
                     ],
                     "editMode": false,

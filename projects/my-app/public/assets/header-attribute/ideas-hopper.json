@@ -93,7 +93,7 @@
       },
       {
         "name": "Investment Split - Parts ($M)",
-        "width": 260,
+        "width": 280,
         "prop": "investment_parts",
         "editable": true,
         "type": "number"
@@ -101,14 +101,14 @@
       {
         "name": "Investment Split - People ($M)",
         "prop": "investment_people",
-        "width": 260,
+        "width": 280,
         "editable": true,
         "type": "number"
       },
       {
         "name": "Investment Split - Testing ($M)",
         "prop": "investment_testing",
-        "width": 260,
+        "width": 280,
         "editable": true,
         "type": "number"
       },
@@ -140,13 +140,13 @@
           "N/A"
         ],
         "info":true,
-        "width": 240,
+        "width": 250,
         "tooltipText":"Please select major PHI parameter and NOT multiple"
       },
       {
         "name": "Payback Period (Years)",
         "prop": "payback_period",
-        "width": 220,
+        "width": 240,
         "editable": true,
         "type": "dropdown",
         "list": [
@@ -160,7 +160,7 @@
       {
         "name": "No.of Hurdle Rates Passed",
         "prop": "no_of_hurdle_rates_passed",
-        "width": 240,
+        "width": 260,
         "editable": true,
         "type": "dropdown",
         "list": [0, 1, 2, 3, "NA"],
