@@ -11,6 +11,9 @@ import { ConfigService } from '../../shared-services/config.service';
 import { GlobalFilterService } from '../../shared-services/global-filter-service';
 import { KeycloakService } from 'keycloak-angular';
 import { MatMenuModule } from '@angular/material/menu';
+import { CdkOverlayOrigin, CdkConnectedOverlay, ConnectedPosition } from '@angular/cdk/overlay';
+import { OverlayModule } from '@angular/cdk/overlay';
+
 
 @Component({
   selector: 'app-nested-side-navbar',
@@ -24,6 +27,9 @@ import { MatMenuModule } from '@angular/material/menu';
     MatTooltipModule,
     RouterModule,
     MatMenuModule,
+    OverlayModule,
+    CdkOverlayOrigin,
+    CdkConnectedOverlay
   ],
   templateUrl: './nested-side-navbar.component.html',
   styleUrl: './nested-side-navbar.component.scss',
@@ -35,6 +41,13 @@ export class NestedSideNavbarComponent {
 
   menuItems: any[] = [];
   expandedMenuItems = new Set<string>();
+
+  hoveredChild: any = null; // Currently hovered menu item
+  hoveredDeam: any = null;  // Currently hovered deam (nested level)
+  isOverlayHovered: boolean = false;
+  private hideOverlayTimer: any;
+
+
 
   constructor(
     private http: HttpClient,
@@ -142,12 +155,38 @@ export class NestedSideNavbarComponent {
       this.globalFilterService.updateFilterSelection('entity', [queryParams.entity], true);
     }
     if (queryParams.deam) {
-      this.globalFilterService.updateFilterSelection('deam', [queryParams.deam], true);
+      this.globalFilterService.updateFilterSelection('filterName', [queryParams.deam], true);
     }
   }
 
   getDeamNames(child: any): string {
   return child.deams?.map((d: any) => d.name).join(', ') || child.name;
 }
+
+onChildMouseEnter(child: any) {
+  clearTimeout(this.hideOverlayTimer);
+  // console.log('Hover enter:', child.name, child.deams);
+  this.hoveredChild = child;
+}
+
+onChildMouseLeave() {
+  // Delay closing to allow mouse to move into overlay
+  this.hideOverlayTimer = setTimeout(() => {
+    if (!this.isOverlayHovered) {
+      this.hoveredChild = null;
+    }
+  }, 100);
+}
+
+onOverlayMouseEnter() {
+  clearTimeout(this.hideOverlayTimer);
+  this.isOverlayHovered = true;
+}
+
+onOverlayMouseLeave() {
+  this.isOverlayHovered = false;
+  this.hoveredChild = null;
+}
+
 
 }

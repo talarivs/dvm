@@ -58,17 +58,48 @@
               <span class="submenu-name">{{item.submenuAllOptionName}}</span>
               <mat-nav-list>
 
-                <a *ngFor="let child of item.children" mat-list-item [routerLink]="child.path"
-                  [queryParams]="child.queryParams" routerLinkActive="active-link"
-                  [routerLinkActiveOptions]="{exact: true}" [matTooltip]="getDeamNames(child)"
-                  [matTooltipPosition]="'right'" class="menuItems flex items-center text-white block px-4" (click)="child.queryParams?.entity 
-             ? selectEntity(child.queryParams) 
-             : selectWorkflow(child.queryParams?.workflowName)" [ngClass]="{'red-text': child.isParentLink}">
+               <!-- Child menu item -->
+<div *ngFor="let child of item.children" 
+     cdkOverlayOrigin 
+     #childTrigger="cdkOverlayOrigin"
+     (mouseenter)="onChildMouseEnter(child)" 
+     (mouseleave)="onChildMouseLeave()"
+     class="menuItems flex items-center text-white block px-4">
 
-                  <span class="menu-item-text" [ngClass]="{'hidden': isCollapsed}">
-                    {{ child.name }}
-                  </span>
-                </a>
+  <span [ngClass]="{'hidden': isCollapsed}">
+    {{ child.name }}
+    <mat-icon *ngIf="child.deams" class="inline-submenu-icon">arrow_drop_down</mat-icon>
+  </span>
+
+  <!-- Hover Overlay -->
+ <ng-template cdkConnectedOverlay 
+             [cdkConnectedOverlayOrigin]="childTrigger"
+             [cdkConnectedOverlayOpen]="hoveredChild === child"
+             [cdkConnectedOverlayPositions]="[
+               { originX: 'end', originY: 'top', overlayX: 'start', overlayY: 'top' }
+             ]">
+
+  <div class="deam-overlay p-2 bg-black rounded shadow-lg"
+       style="min-width: 160px; z-index: 2000;"
+       (mouseenter)="onOverlayMouseEnter()"
+       (mouseleave)="onOverlayMouseLeave()">
+    <button *ngFor="let deam of child.deams"
+            mat-button
+            style="display: block; width: 100%; text-align: left; text-transform: none; margin-bottom: 4px;"
+            (click)="selectEntity(deam.queryParams)"
+            [routerLink]="child.path"
+            [queryParams]="deam.queryParams"
+            class="deam_name">
+      {{ deam.name }}
+    </button>
+  </div>
+
+</ng-template>
+
+</div>
+
+
+
 
 
               </mat-nav-list>

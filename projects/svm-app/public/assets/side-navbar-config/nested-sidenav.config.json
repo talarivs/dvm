@@ -24,7 +24,7 @@
   {
     "name": "Get Record",
     "icon": "assignment",
-    "path": "get-record",
+    "path": "/get-record",
     "config_path": "assets/dashboard-config/get-record.json",
     "apiUrl": "assets/filter/deam.json",
     "children": [],

@@ -2,45 +2,7 @@
     "dashboard-name": "Get Record",
     "filters": {
         "content": [
-            {
-                "apiUrl": "/api/v1/svm/entity",
-                "name": "Entity",
-                "key": "entity",
-                "options": "data",
-                "type": "dropdown",
-                "isQueryParam": true,
-                "method": "post",
-                "functionName": "DropdownEntityRead",
-                "version": "1.0",
-                "attributeNames": [
-                    "payload"
-                ],
-                "entity": "entity_store",
-                "orderBy": {
-                    "uuid": "ASC"
-                }
-            },
-            {
-                "apiUrl": "/api/v1/svm/filter",
-                "name": "Deam",
-                "key": "filterName",
-                "options": "data",
-                "is_dependent": [
-                    "entity"
-                ],
-                "type": "dropdown",
-                "isQueryParam": true,
-                "method": "post",
-                "functionName": "DropdownFilterNameRead",
-                "version": "1.0",
-                "attributeNames": [
-                    "payload"
-                ],
-                "entity": "entity_store",
-                "orderBy": {
-                    "uuid": "ASC"
-                }
-            },
+           
             {
                 "key": "filter",
                 "label": "filter",
