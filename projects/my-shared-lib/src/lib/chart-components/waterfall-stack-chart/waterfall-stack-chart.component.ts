@@ -1,8 +1,10 @@
 import { Component, Input } from '@angular/core';
 import * as echarts from 'echarts';
-import { Subject, Subscription, takeUntil } from 'rxjs';
+import { debounceTime, distinctUntilChanged, Subject, Subscription, switchMap, takeUntil } from 'rxjs';
 import { ConfigService } from '../../shared-services/config.service';
 import { GlobalFilterService } from '../../shared-services/global-filter-service';
+import { formatDecimalWithCommas, formatStat, formatStatOneDecimal, oneDecimalWithCommas } from '../../utils/format.utils';
+import { CustomPayloadService } from '../../../../../my-app/src/app/shared/dashboard-payload-services/custom-payload.service';
 
 @Component({
   selector: 'lib-waterfall-stack-chart',
@@ -19,34 +21,19 @@ export class WaterfallStackChartComponent {
   private resizeHandler = () => this.myChart?.resize();
 
   constructor(
-    private configService: ConfigService,
+    private configService: CustomPayloadService,
     private globalFilterService: GlobalFilterService
   ) { }
 
   ngAfterViewInit(): void {
     this.globalFilterService.filter$
-      .pipe(takeUntil(this.unSubscribe$))
-      .subscribe((filters) => {
-        this.loadAndRenderChart(filters);
-        // if (Object.keys(filters).length !== 0) {
-        //   this.loadAndRenderChart(filters);
-        // }
-      });
-  }
-
-  private loadAndRenderChart(filters?: any): void {
-    const chartDom = document.getElementById(this.data?.widgetId);
-    if (!chartDom) return;
-
-    if (!this.myChart) {
-      this.myChart = echarts.init(chartDom);
-    }
-
-    this.myChart.showLoading();
-    this.configService.getConfig(this.data.apiUrl, filters)
-      .pipe(takeUntil(this.unSubscribe$))
+      .pipe(
+        takeUntil(this.unSubscribe$),
+        debounceTime(500), // small delay to batch rapid updates
+        switchMap((filters) => this.loadAndRenderChart(filters))
+      )
       .subscribe({
-        next: (res) => {
+        next: (res: any) => {
           this.renderChart(res);
           this.addResizeListener();
         },
@@ -56,12 +43,25 @@ export class WaterfallStackChartComponent {
       });
   }
 
+  private loadAndRenderChart(filters?: any): any {
+    const chartDom = document.getElementById(this.data?.widgetId);
+    if (!chartDom) return;
+
+    if (!this.myChart) {
+      this.myChart = echarts.init(chartDom);
+    }
+
+    this.myChart.showLoading();
+    return this.configService.getConfig(this.data.apiUrl, filters)
+      .pipe(takeUntil(this.unSubscribe$))
+  }
+
   private renderChart(chartData?: { category: string[]; series: any[] }): void {
     const apiResponse: any = chartData;
 
     const categories = [
       'PID',
-      'ACO',
+      'TO',
       'EBU Disc',
       'CES DN',
       'CES Disc',
@@ -69,12 +69,12 @@ export class WaterfallStackChartComponent {
       'DBU Cost',
       'DBU Mar',
       'DBU Imp',
-      'Final Prices',
+      'DBU Out',
     ];
 
     // map category labels to series keys
     const labelToSeriesKey: Record<string, string> = {
-      ACO: 'aco',
+      'TO': 'aco',
       'EBU Disc': 'ebu_disc',
       'CES DN': 'ces_dn',
       'CES Disc': 'ces_disc',
@@ -108,15 +108,15 @@ export class WaterfallStackChartComponent {
           break;
         }
 
-        case 'Final Prices': {
+        case 'DBU Out': {
           const finalBase = apiResponse?.base.final_prices?.current_price;
           const finalDelta =
             apiResponse.base.final_prices.proposed_price - finalBase;
 
           // stacked bars
-          waterfallData.push(['Final Prices', 0, finalBase, 2]);
+          waterfallData.push(['DBU Out', 0, finalBase, 2]);
           waterfallData.push([
-            'Final Prices',
+            'DBU Out',
             finalBase,
             finalBase + finalDelta,
             1,
@@ -135,43 +135,86 @@ export class WaterfallStackChartComponent {
     }
 
     const dbuTotal = apiResponse.base.dbu_prices.dbu_proposed_price <= apiResponse.base.dbu_prices.dbu_current_price ? apiResponse.base.dbu_prices.dbu_current_price : apiResponse.base.dbu_prices.dbu_proposed_price;
-    const finalTotal = apiResponse.base.final_prices.proposed_price<= apiResponse.base.final_prices.current_price ? apiResponse.base.final_prices.current_price : apiResponse.base.final_prices.proposed_price;
+    const finalTotal = apiResponse.base.final_prices.proposed_price <= apiResponse.base.final_prices.current_price ? apiResponse.base.final_prices.current_price : apiResponse.base.final_prices.proposed_price;
     const option = {
       tooltip: {
         trigger: 'item',
+
+
         formatter: (params: any) => {
-          const diff = params.data[2] - params.data[1];
-          return `${params.data[0]}<br/>Value: ${diff === 0 ? 0 : diff.toLocaleString()
-            }`;
+          // Custom tooltip case (chart inside tooltip)
+          if (
+            this.data?.tooltip === 'custom' &&
+            params.value[0] === 'EBU + CES Imp'
+          ) {
+            setTimeout(() => {
+              this.renderTooltipChart(params, apiResponse.popover); // reuse helper
+            }, 0);
+
+            return `
+      <div id="tooltip-chart" style="width:250px;height:300px;"></div>
+      <div style="font-size:12px;color:#555;"></div>
+    `;
+          }
+
+          // Safety check
+          if (params.componentType !== 'series' || !Array.isArray(params.value)) {
+            return '';
+          }
+
+          // For the main waterfall bars (seriesIndex 0)
+          if (params.seriesIndex === 0) {
+            if (params.value.length < 3) {
+              return '';
+            }
+            const diff = params.value[2] - params.value[1];
+            return `${params.value[0]}<br/>Value: ${oneDecimalWithCommas(diff)}`;
+          }
+
+          // For top labels on 'DBU Cost' and 'DBU Out' (seriesIndex 1)
+          if (params.seriesIndex === 1) {
+            if (params.value.length < 4) {
+              return '';
+            }
+            const value = params.value[3]; // Raw value from data
+            return `${params.value[0]}<br/>Value: ${oneDecimalWithCommas(value)}`;
+          }
+
+          return '';
         },
+
         backgroundColor: '#fafcfe',
       },
       dataset: {
         source: waterfallData,
       },
-    xAxis: {
-  type: 'category',
-  axisLabel: {
-    fontSize: 10,
-    color: '#000',
-    formatter: function (value: string) {
-      return value.split(' ').join('\n');
-    },
-  },
-  axisLine: { show: false },
-  axisTick: { show: false },
-},
+      xAxis: {
+        type: 'category',
+        axisLabel: {
+          fontSize: 10,
+          color: '#000',
+          formatter: function (value: string) {
+            return value.split(' ').join('\n');
+          },
+        },
+        axisLine: { show: false },
+        axisTick: { show: false },
+      },
 
       yAxis: {
         type: 'value',
         name: 'ESP ($)',
+        axisLabel: {
+          formatter: (value: number) => formatStat(value)
+        },
+        
         nameLocation: 'center',
-        nameGap: 50,
+        nameGap: 40,
         splitLine: { show: true },
       },
       grid: {
         right: '5%',
-        left:'4%',
+        left: '6%',
         containLabel: true,
       },
       series: [
@@ -230,10 +273,12 @@ export class WaterfallStackChartComponent {
             position: 'inside',
             formatter: (params: any) => {
               const value = params.value[2] - params.value[1];
-              return value.toLocaleString('en-US', {
-                minimumFractionDigits: 0,
-                maximumFractionDigits: 0,
-              });
+              // return value.toLocaleString('en-US', {
+              //   minimumFractionDigits: 0,
+              //   maximumFractionDigits: 0,
+              // });
+              return formatStatOneDecimal(value);
+
             },
             fontSize: 10,
             fontWeight: 'bold',
@@ -271,18 +316,14 @@ export class WaterfallStackChartComponent {
             [
               'DBU Cost',
               dbuTotal,
-              Number(apiResponse.base.dbu_prices.dbu_proposed_price).toLocaleString('en-US', {
-                minimumFractionDigits: 0,
-                maximumFractionDigits: 0,
-              })
+              formatStatOneDecimal(apiResponse.base.dbu_prices.dbu_proposed_price),
+              apiResponse.base.dbu_prices.dbu_proposed_price
             ],
             [
-              'Final Prices',
+              'DBU Out',
               finalTotal,
-              Number(apiResponse.base.final_prices.proposed_price).toLocaleString('en-US', {
-                minimumFractionDigits: 0,
-                maximumFractionDigits: 0,
-              })
+              formatStatOneDecimal(apiResponse.base.final_prices.proposed_price),
+              apiResponse.base.final_prices.proposed_price
             ]
           ]
 
@@ -294,7 +335,7 @@ export class WaterfallStackChartComponent {
           {
             type: 'group',
             right: '0%',
-            top: 0,
+            top: '0%',
             children: [
               {
                 type: 'rect',
@@ -335,6 +376,63 @@ export class WaterfallStackChartComponent {
       this.myChart.hideLoading();
     }, 1000);
   }
+
+
+  private renderTooltipChart(params: any, popover: any) {
+    const tooltipDom = document.getElementById('tooltip-chart');
+    if (!tooltipDom) return;
+
+    const tooltipChart = echarts.init(tooltipDom);
+
+    const stackLabels = Object.keys(popover);
+    const stackValues = Object.values(popover);
+
+    const seriesData = stackValues.map((v, i) => ({
+      type: 'bar',
+      stack: 'total',
+      name: stackLabels[i],
+      barWidth: 50,
+      data: [v],
+      label: {
+        show: true,
+        position: 'inside',
+        formatter: (val: any) => oneDecimalWithCommas(val.data),
+        fontSize: 10,
+        color: '#fff',
+        fontWeight: 'bold'
+      }
+    }));
+
+    tooltipChart.setOption({
+      color: ['#00578A', '#424242', '#AB8B43', '#64AC97'],
+      tooltip: { trigger: 'axis' },
+      legend: {
+
+        data: stackLabels,
+        top: 0,
+        textStyle: { fontSize: 10 },
+        orient: 'horizontal',
+        itemGap: 10,
+        // formatter: (name: string) => name.replace(/_/g, ' ').toUpperCase()
+        formatter: (name: string) => {
+          const customMap: Record<string, string> = {
+            pid_change: "PID Change ",
+            pba_ebu: "PBA EBU",
+            pba_ces: "PBA CES",
+            option_change: "Option Change"
+          };
+          return customMap[name] || name;
+        }
+      },
+      xAxis: {
+        type: 'category',
+        data: [params.value[0]],
+      },
+      yAxis: { type: 'value', show: false },
+      series: seriesData,
+    });
+  }
+
 
   private addResizeListener(): void {
     window.addEventListener('resize', this.handleResize);

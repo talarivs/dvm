@@ -9,7 +9,7 @@ import {
   ViewChild,
 } from '@angular/core';
 import * as echarts from 'echarts';
-import { Subject, Subscription, takeUntil } from 'rxjs';
+import { debounceTime, Subject, Subscription, switchMap, takeUntil } from 'rxjs';
 import { ConfigService } from '../../shared-services/config.service';
 import { GlobalFilterService } from '../../shared-services/global-filter-service';
 import {
@@ -17,6 +17,7 @@ import {
   formatDecimalWithCommas,
 } from '../../utils/format.utils';
 import { DataErrorComponent } from '../../global-components/data-error/data-error.component';
+import { CustomPayloadService } from '../../../../../my-app/src/app/shared/dashboard-payload-services/custom-payload.service';
 
 @Component({
   selector: 'app-tree-map-chart',
@@ -52,9 +53,9 @@ export class TreemapChartComponent implements AfterViewInit, OnDestroy {
   public activeLegend: string | null = null;
 
   constructor(
-    private configService: ConfigService,
+    private configService: CustomPayloadService,
     private globalFilterService: GlobalFilterService
-  ) {}
+  ) { }
 
   ngAfterViewChecked(): void {
     setTimeout(() => this.updateArrowVisibility(), 0);
@@ -62,18 +63,54 @@ export class TreemapChartComponent implements AfterViewInit, OnDestroy {
 
   ngAfterViewInit(): void {
     this.filterSub = this.globalFilterService.filter$
-      .pipe(takeUntil(this.unSubscribe$))
-      .subscribe((filters) => {
-        if (filters?.widgetId === this.widgetId) return;
+      .pipe(
+        takeUntil(this.unSubscribe$),
+        switchMap((filters) => {
+          const customer = filters?.requestParams?.['customer_name']?.[0];
 
-        const customer = filters?.requestParams?.['customer_name']?.[0];
+          // sync local state with filter
+          this.selectedCustomer = customer || null;
 
-        if (customer) {
-          this.highlightNode(customer);
-        } else {
-          this.resetHighlight();
-        }
-        this.loadAndRenderChart(filters);
+          if (this.selectedCustomer) {
+            this.highlightNode(this.selectedCustomer);
+          } else {
+            this.resetHighlight();
+          }
+
+          return this.loadAndRenderChart(filters);
+        })
+      )
+
+      .subscribe({
+        next: (res) => {
+          const treeData = this.resolvePath(res, this.data.series);
+          this.originalTreemapData = JSON.parse(JSON.stringify(treeData));
+
+          const isEmpty =
+            !treeData || (Array.isArray(treeData) && treeData.length === 0);
+
+          if (isEmpty) {
+            this.hasError = true;
+            this.errorMessage = 'No data found for the selected filters.';
+            this.myChart.clear();
+          } else if (this.hasOnlyNonPositiveValues(treeData)) {
+            this.hasError = true;
+            this.errorMessage =
+              'Data (-ve or zero) is not appropriate for chart.';
+            // this.myChart.clear();
+          } else {
+            this.hasError = false;
+            this.renderChart(treeData);
+          }
+
+          this.myChart.hideLoading();
+        },
+        error: () => {
+          this.hasError = true;
+          this.errorMessage = 'No Data available for the chart.';
+          this.myChart?.clear();
+          this.myChart.hideLoading();
+        },
       });
   }
 
@@ -104,7 +141,7 @@ export class TreemapChartComponent implements AfterViewInit, OnDestroy {
     this.showRightArrow = scrollWidth - scrollLeft - clientWidth > 1;
   }
 
-  private loadAndRenderChart(filters?: any): void {
+  private loadAndRenderChart(filters?: any): any {
     const chartDom = document.getElementById(this.widgetId);
     if (!chartDom) return;
 
@@ -114,42 +151,12 @@ export class TreemapChartComponent implements AfterViewInit, OnDestroy {
 
     this.myChart.showLoading();
 
-    this.configService
+    return this.configService
       .getConfig(this.data?.apiUrl, {
         ...filters,
         useQueryParams: this.data?.useQueryParams || false,
       })
-      .pipe(takeUntil(this.unSubscribe$))
-      .subscribe({
-        next: (res) => {
-          const treeData = this.resolvePath(res, this.data.series);
-          this.originalTreemapData = JSON.parse(JSON.stringify(treeData));
-
-          const isEmpty =
-            !treeData || (Array.isArray(treeData) && treeData.length === 0);
-
-          if (isEmpty) {
-  this.hasError = true;
-  this.errorMessage = 'No data found for the selected filters.';
-  this.myChart.clear();
-} else if (this.hasOnlyNonPositiveValues(treeData)) {
-  this.hasError = true;
-  this.errorMessage = 'Data (-ve or zero) is not appropriate for chart.';
-  // this.myChart.clear();
-} else {
-  this.hasError = false;
-  this.renderChart(treeData);
-}
-
-          this.myChart.hideLoading();
-        },
-        error: () => {
-          this.hasError = true;
-          this.errorMessage = 'No Data available for the chart.';
-          this.myChart?.clear();
-          this.myChart.hideLoading();
-        },
-      });
+      .pipe(takeUntil(this.unSubscribe$));
   }
 
   private renderChart(treeData: any): void {
@@ -286,23 +293,22 @@ export class TreemapChartComponent implements AfterViewInit, OnDestroy {
   }
 
   private hasOnlyNonPositiveValues(treeData: any[]): boolean {
-  const allValues: number[] = [];
+    const allValues: number[] = [];
 
-  const traverse = (nodes: any[]) => {
-    for (const node of nodes) {
-      if (typeof node.value === 'number') {
-        allValues.push(node.value);
+    const traverse = (nodes: any[]) => {
+      for (const node of nodes) {
+        if (typeof node.value === 'number') {
+          allValues.push(node.value);
+        }
+        if (node.children) {
+          traverse(node.children);
+        }
       }
-      if (node.children) {
-        traverse(node.children);
-      }
-    }
-  };
+    };
 
-  traverse(treeData);
-  return allValues.length > 0 && allValues.every(val => val <= 0);
-}
-
+    traverse(treeData);
+    return allValues.length > 0 && allValues.every((val) => val <= 0);
+  }
 
   private setupChartClickEvent(): void {
     this.myChart.off('click');
@@ -315,10 +321,10 @@ export class TreemapChartComponent implements AfterViewInit, OnDestroy {
 
       // toggle logic if clicked again on same, reset
       if (this.selectedCustomer === customer) {
+        this.selectedCustomer = null; // clear state first
         this.resetHighlight();
         this.globalFilterService.resetFilterSelection('application_id');
         this.globalFilterService.resetFilterSelection('customer_name');
-        this.selectedCustomer = null;
         return;
       }
 

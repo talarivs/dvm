@@ -4,8 +4,9 @@ import * as echarts from 'echarts';
 import { ConfigService } from '../../shared-services/config.service';
 import { GlobalFilterService } from '../../shared-services/global-filter-service';
 import { DataErrorComponent } from '../../global-components/data-error/data-error.component';
-import { roundToNearestInteger, formatDecimalWithCommas, formatStat } from '../../utils/format.utils';
-import { Subject, takeUntil } from 'rxjs';
+import { roundToNearestInteger, formatDecimalWithCommas, formatStat, formatStatOneDecimal } from '../../utils/format.utils';
+import { debounceTime, distinctUntilChanged, Subject, switchMap, takeUntil } from 'rxjs';
+import { CustomPayloadService } from '../../../../../my-app/src/app/shared/dashboard-payload-services/custom-payload.service';
 
 @Component({
   selector: 'app-line-column-chart',
@@ -27,85 +28,138 @@ export class LineColumnChartComponent implements AfterViewInit, OnDestroy {
   private currentFilters: any = {}; // Store current filters for reuse
 
   constructor(
-    private configService: ConfigService,
+    private configService: CustomPayloadService,
     private globalFilterService: GlobalFilterService,
     private renderer: Renderer2
   ) { }
 
   ngAfterViewInit(): void {
     this.globalFilterService.filter$
-      .pipe(takeUntil(this.unSubscribe$))
-      .subscribe((filters) => this.loadAndRenderChart(filters));
-  }
+      .pipe(
+        takeUntil(this.unSubscribe$),
+        switchMap((filters) => this.loadAndRenderChart(filters))
+      )
+      .subscribe({
+        next: (res: any) => {
+          this.chartData = this.data?.dataKey ? res[this.data.dataKey] : res;
 
-  private loadAndRenderChart(filters?: any): void {
-  const chartDom = document.getElementById(this.data?.widgetId);
-  if (!chartDom) return;
+          // Store editable array
+          this.editable = this.resolvePath(this.chartData, 'editable') || [];
 
-  if (!this.myChart) {
-    this.myChart = echarts.init(chartDom);
-  }
-  this.myChart.showLoading();
+          // Handle empty or invalid data
+          const isEmpty =
+            !this.chartData ||
+            !this.resolvePath(this.chartData, this.data.xAxis)?.length;
 
-  // Store filters for reuse in handleLabelClick, preserve original filters
-  this.currentFilters = { ...filters, useQueryParams: this.data?.useQueryParams || false };
+          if (isEmpty) {
+            this.hasError = true;
+            this.errorMessage = 'No data found for the selected filters.';
+            this.myChart.clear();
+          } else {
+            this.hasError = false;
+            this.renderChart(this.chartData);
+          }
 
-  // Add customer_spec from dropdown to requestParams
-  const selectedFilters = this.globalFilterService.getCurrentFilters();
-
-  let customerSpecValue = selectedFilters.requestParams?.customer_spec || selectedFilters.queryParams?.customer_spec;
-
-
-  // Fallback to ensure customer_spec is set if configured as default
-  if (!customerSpecValue && this.data && this.data.config && this.data.config.content) {
-    const customerSpecConfig = this.data.config.content.find((item: any) => item.key === 'customer_spec');
-    if (customerSpecConfig?.isfirstOptionDefault && selectedFilters.options?.['customer_spec']?.length > 0) {
-      customerSpecValue = selectedFilters.options['customer_spec'][0];
-   
-    }
-  }
-
-  if (customerSpecValue) {
-    this.currentFilters.requestParams = {
-      ...this.currentFilters.requestParams,
-      customer_spec: customerSpecValue
-    };
-  }
-
-  this.configService.getConfig(this.data.apiUrl, this.currentFilters)
-    .pipe(takeUntil(this.unSubscribe$))
-    .subscribe({
-      next: (res) => {
-        this.chartData = this.data?.dataKey ? res[this.data.dataKey] : res;
-
-        // Store editable array
-        this.editable = this.resolvePath(this.chartData, 'editable') || [];
-
-        // Handle empty or invalid data
-        const isEmpty =
-          !this.chartData ||
-          !this.resolvePath(this.chartData, this.data.xAxis)?.length;
-
-        if (isEmpty) {
+          this.myChart.hideLoading();
+          window.addEventListener('resize', this.resizeChart);
+        },
+        error: (err) => {
           this.hasError = true;
-          this.errorMessage = 'No data found for the selected filters.';
-          this.myChart.clear();
-        } else {
-          this.hasError = false;
-          this.renderChart(this.chartData);
+          this.errorMessage = 'No Data available for the chart.';
+          this.myChart?.clear();
+          this.myChart.hideLoading();
         }
+      });
+  }
 
-        this.myChart.hideLoading();
-        window.addEventListener('resize', this.resizeChart);
-      },
-      error: (err) => {
-        this.hasError = true;
-        this.errorMessage = 'No Data available for the chart.';
-        this.myChart?.clear();
-        this.myChart.hideLoading();
+  private loadAndRenderChart(filters?: any): any {
+    const chartDom = document.getElementById(this.data?.widgetId);
+    if (!chartDom) return;
+
+    if (!this.myChart) {
+      this.myChart = echarts.init(chartDom);
+    }
+    this.myChart.showLoading();
+
+    // Store filters for reuse in handleLabelClick, preserve original filters
+    this.currentFilters = { ...filters, useQueryParams: this.data?.useQueryParams || false };
+
+    // Add customer_spec from dropdown to requestParams
+    const selectedFilters = this.globalFilterService.getCurrentFilters();
+
+    let customerSpecValue = selectedFilters.requestParams?.customer_spec || selectedFilters.queryParams?.customer_spec;
+
+
+    // Fallback to ensure customer_spec is set if configured as default
+    if (!customerSpecValue && this.data && this.data.config && this.data.config.content) {
+      const customerSpecConfig = this.data.config.content.find((item: any) => item.key === 'customer_spec');
+      if (customerSpecConfig?.isfirstOptionDefault && selectedFilters.options?.['customer_spec']?.length > 0) {
+        customerSpecValue = selectedFilters.options['customer_spec'][0];
+
       }
-    });
-}
+    }
+
+    if (customerSpecValue) {
+      this.currentFilters.requestParams = {
+        ...this.currentFilters.requestParams,
+        customer_spec: customerSpecValue
+      };
+    }
+
+
+
+
+    // added logic for submit button on chart api trigger send alloptions list in Payload
+
+    // preserve existing filters
+    this.currentFilters = { ...filters, useQueryParams: this.data?.useQueryParams || false };
+
+    // check if this chart call was triggered by some widget
+    const triggeredWidgetId = this.currentFilters?.queryParams?.widgetId;
+    const filterListeners: string[] = this.data?.filterListner || [];
+
+    //  check if triggeredWidgetId matches any listener
+    const isTriggeredByListener = (() => {
+      if (!triggeredWidgetId || !filterListeners?.length) return false;
+      if (Array.isArray(triggeredWidgetId)) {
+        return triggeredWidgetId.some((id: string) => filterListeners.includes(id));
+      }
+      return filterListeners.includes(triggeredWidgetId);
+    })();
+
+    // If widget config asked to "send all options" and the call was triggered by a listener
+    if (isTriggeredByListener && Array.isArray(this.data?.sendAllOptionsField)) {
+      this.data?.sendAllOptionsField.forEach((field: string) => {
+        // get list from global dropdown
+        const allOptions = this.globalFilterService.dropdownOptions?.[field] || selectedFilters?.options?.[field];
+
+        if (Array.isArray(allOptions) && !!allOptions.length) {
+          const normalized = allOptions.map((opt: any) => {
+            if (opt == null) return opt;
+            return (typeof opt === 'object') ? (opt.value ?? opt.key ?? opt.id ?? opt) : opt;
+          });
+
+          this.currentFilters.requestParams = {
+            ...(this.currentFilters.requestParams || {}),
+            [field]: normalized
+          };
+        }
+      });
+    }
+    else {
+      //  use currently selected single value existing behavior
+      const customerSpecValue = selectedFilters.requestParams?.customer_spec || selectedFilters.queryParams?.customer_spec;
+      if (customerSpecValue) {
+        this.currentFilters.requestParams = {
+          ...(this.currentFilters.requestParams || {}),
+          customer_spec: customerSpecValue
+        };
+      }
+    }
+
+    return this.configService.getConfig(this.data.apiUrl, this.currentFilters)
+      .pipe(takeUntil(this.unSubscribe$))
+  }
 
   private renderChart(fullData: any): void {
     if (!fullData) return;
@@ -120,10 +174,16 @@ export class LineColumnChartComponent implements AfterViewInit, OnDestroy {
     }
 
     // Compute max bar value from original data (before scaling)
-    const rawBarData = barData.map((v: any) => +v);
-    const maxBarValue = Math.max(...rawBarData);
-    const scaledBarMax = maxBarValue / 1000;
-    const rightAxisMax = scaledBarMax * 2;
+    // const rawBarData = barData.map((v: any) => +v);
+    // const maxBarValue = Math.max(...rawBarData);
+    // const scaledBarMax = maxBarValue / 1000;
+    // const rightAxisMax = scaledBarMax * 2;
+    const maxBarValue = Math.max(...lineData);
+    const defaultMax = 10;
+
+    const rightAxisMax =
+      maxBarValue > defaultMax ? maxBarValue * 3 : defaultMax * 2;
+
 
     const option: echarts.EChartsOption = {
       tooltip: {
@@ -157,7 +217,10 @@ export class LineColumnChartComponent implements AfterViewInit, OnDestroy {
           position: 'left',
           splitLine: { show: false },
           axisLine: { show: true },
-          axisTick: { show: true }
+          axisTick: { show: true },
+          axisLabel: {
+            formatter: (value: number) => formatStat(value)
+          }
         },
         {
           type: 'value',
@@ -183,7 +246,7 @@ export class LineColumnChartComponent implements AfterViewInit, OnDestroy {
           label: {
             show: true,
             position: 'top',
-            formatter: (params: any) => `$${roundToNearestInteger(+params.value).toLocaleString()}`
+            formatter: (params: any) => `${formatStatOneDecimal(+params.value).toLocaleString()}`
           },
           barWidth: '40%'
         },

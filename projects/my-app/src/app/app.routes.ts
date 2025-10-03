@@ -23,6 +23,12 @@ export const routes: Routes = [
   },
   
     {
+    path: 'cspec-sales-bridge',
+    component: DashboardComponent,
+    data: { configFile: 'cspec-sales-bridge.json' },
+    canActivate: [AuthGuard],
+    },
+    {
     path: '**',
     redirectTo: 'example-dashboard',
   },

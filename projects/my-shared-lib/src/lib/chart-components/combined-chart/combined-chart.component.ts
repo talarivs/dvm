@@ -3,6 +3,8 @@ import * as echarts from 'echarts';
 import { ConfigService } from '../../shared-services/config.service';
 import { GlobalFilterService } from '../../shared-services/global-filter-service';
 import { Subject, Subscription, takeUntil } from 'rxjs';
+import { formatStatOneDecimal } from '../../utils/format.utils';
+import { CustomPayloadService } from '../../../../../my-app/src/app/shared/dashboard-payload-services/custom-payload.service';
 
 @Component({
   selector: 'lib-combined-chart',
@@ -28,7 +30,7 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
   private selectedDataIndex: number | null = null;
 
   constructor(
-    private configService: ConfigService,
+    private configService: CustomPayloadService,
     private globalFilterService: GlobalFilterService
   ) { }
 
@@ -217,7 +219,43 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
       },
 
       tooltip: {
-        position: 'right',
+          trigger: 'item',
+          confine: false,
+          position: (
+            point: [number, number],
+            params: any,
+            dom: HTMLElement,
+            rect: any,
+            size: { viewSize: number[]; contentSize: number[] }
+          ) => {
+            const [x, y] = point;
+            const viewWidth = size.viewSize[0];
+            const viewHeight = size.viewSize[1];
+            const boxWidth = size.contentSize[0];
+            const boxHeight = size.contentSize[1];
+
+            let posX = x + 20;
+            let posY = y + 20;
+
+            // Prevent bottom overflow
+            if (posY + boxHeight > viewHeight) {
+              posY = y - boxHeight - 20;
+            }
+            // Prevent right overflow
+            // if (posX + boxWidth > viewWidth) {
+            //   posX = x - boxWidth - 20;
+            // }
+            // //  Prevent left overflow
+            // if (posX < 0) {
+            //   posX = 10; // small padding from left edge
+            // }
+            //  Prevent top overflow
+            if (posY < 0) {
+              posY = 10; // small padding from top edge
+            }
+
+            return [posX, posY];
+          },
         formatter: (params: any) => {
           if (!config || config.tooltip !== 'custom') {
             return `${params.seriesName}<br/>${params.name}: ${params.value}`;
@@ -228,42 +266,40 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
           }, 0);
 
           return `
-        <div style="
-          width: 420px; padding: 0px;
-          font-family: Arial; font-size: 13px;
-          background: white; border-radius: 8px;
-        ">
-          <div id="tooltip-chart" style="width: 100%; height: 350px;"></div>
+  <div style="
+    width: 600px; padding: 0px;
+    font-family: Arial; font-size: 13px;
+    background: white; border-radius: 8px;
+  ">
+    <div id="tooltip-chart" style="width: 100%; height: 350px;"></div>
 
-          <div style="font-size: 16px; font-weight: bold">${params.data.appId || '-'
-            }</div>
-          <div style="font-size: 12px; color: #666; margin-bottom: 10px;">Application ID</div>
-
-          <div style="display: flex; justify-content: space-between; font-weight: bold; font-size: 16px;">
-            <div>${params.data.displacement || '-'}</div>
-            <div style="text-align: center;">${params.data.certification || '-'
-            }</div>
-             <div style="text-align: center;">${params.data.volumes || '-'
-            }</div>
-            <div>
-  ${params.data.impact != null
+   <!-- Values Row -->
+<div style="display: flex; font-weight: bold; font-size: 16px; margin-top: 8px; text-align: center;">
+  <div style="flex: 1;">${params.data.appId || '-'}</div>
+  <div style="flex: 1;">${params.data.displacement || '-'}</div>
+  <div style="flex: 1;">${params.data.certification || '-'}</div>
+  <div style="flex: 1;">${params.data.volumes || '-'}</div>
+  <div style="flex: 1;">
+    ${params.data.impact != null
               ? Number(params.data.impact).toLocaleString('en-US', {
                 minimumFractionDigits: 0,
                 maximumFractionDigits: 0,
               })
-              : '-'
-            }
-</div>       
-              </div>
+              : '-'}
+  </div>
+</div>
 
-          <div style="display: flex; justify-content: space-between; font-size: 12px; color: #666;">
-            <div>Displacement</div>
-            <div>Certification</div>
-            <div>Volumes (2024)</div>
-            <div>Total Impact</div>
-          </div>
-        </div>
-      `;
+<!-- Labels Row -->
+<div style="display: flex; font-size: 12px; color: #666; text-align: center;">
+  <div style="flex: 1;">Application ID</div>
+  <div style="flex: 1;">Displacement</div>
+  <div style="flex: 1;">Certification</div>
+  <div style="flex: 1;">Volumes (2024)</div>
+  <div style="flex: 1;">Total Impact</div>
+</div>
+
+`;
+
         },
       },
 
@@ -428,111 +464,165 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
     }
 
     const chart = echarts.init(container);
+    const maxChange = Math.max(data.priceChange, data.price_change_2);
+
 
     const option = {
-      // tooltip: {
-      //   trigger: 'axis',
-      //   axisPointer: {
-      //     type: 'shadow',
-      //   },
-      // },
       legend: {
-        data: ['Current Price', 'Proposed Price', 'Price Change %'],
+        data: [
+          'Current ESP', 'Proposed ESP', 'ESP Price Change %',
+          'Current Spec Price', 'Proposed Spec Price', 'Spec Price Change %'
+        ],
         top: 0,
+        left: 2,
+        textStyle: { fontSize: 10 }
+      },
+      grid: {
+        top: 80,
+        containLabel: true,
       },
       xAxis: {
-        type: 'category',
-        data: [data.company],
-        axisLabel: {
-          interval: 0,
-          lineHeight: 16,
-          align: 'center',
-        },
+        type: 'value',
+        min: 1,
+        max: 4.5,
+        splitLine: { show: false },
+        axisLabel: { show: false },
+        name: data.company,
+        nameLocation: 'middle',
+        nameGap: 30,
+        nameTextStyle: {
+          fontSize: 14,
+          fontWeight: 'bold'
+        }
       },
       yAxis: [
         {
           type: 'value',
           name: 'Prices',
           position: 'left',
-          axisLabel: {
-            formatter: (v: any) => (v >= 1000 ? v / 1000 + 'K' : v),
-          },
-          splitLine: {
-            show: false,
-          },
+          splitLine: { show: false },
+          axisLabel: { formatter: (v: number) => (v >= 1000 ? v / 1000 + 'K' : v) },
+
         },
         {
           type: 'value',
           name: '% Change',
           position: 'right',
           min: 0,
-          axisLabel: {
-            formatter: '{value} %',
-          },
-          splitLine: {
-            show: false,
-          },
-        },
+          max: Math.ceil(maxChange * 1.8) || 10,
+          axisLabel: { formatter: '{value} %' },
+          splitLine: { show: false },
+          label: {
+            show: true,
+            formatter: (params: any) => `${Number(params.value).toFixed(1)}%`,
+            position: 'top', fontSize: 10, backgroundColor: '#ccc',
+            borderRadius: 4,
+            padding: [2, 6],
+          }
+        }
       ],
       series: [
+        // Group 1
         {
-          name: 'Current Price',
+          name: 'Current ESP',
           type: 'bar',
-          data: [data.minPrice],
-          barWidth: 40,
-          itemStyle: {
-            color: '#1E90FF',
-          },
+          barWidth: 50,
+          data: [[2.4, data.minPrice]],
+          itemStyle: { color: '#1E90FF' },
+          barGap: 0,
           label: {
-            show: true,
-            position: 'top',
-            formatter: (val: any) => `${(val.value / 1000).toFixed(1)}K`,
-            backgroundColor: '#ccc',
+            show: true, position: 'top',
+            // formatter: (params: any) => `${Math.round(params.value[1])}`,
+            formatter: (params: any) => formatStatOneDecimal(params.value[1]),
+            fontSize: 10, backgroundColor: '#ccc',
             borderRadius: 4,
             padding: [2, 6],
-            fontSize: 10,
-          },
+          }
+
         },
         {
-          name: 'Proposed Price',
+          name: 'Proposed ESP',
           type: 'bar',
-          data: [data.maxPrice],
-          barWidth: 40,
-          barGap: '-1%',
-          itemStyle: {
-            color: '#00008B',
-          },
+          barWidth: 50,
+          barGap: 0,
+          data: [[2.4, data.maxPrice]],
+          itemStyle: { color: '#00008B' },
           label: {
-            show: true,
-            position: 'top',
-            formatter: (val: any) => `${(val.value / 1000).toFixed(1)}K`,
-            backgroundColor: '#ccc',
+            show: true, position: 'top',
+            formatter: (params: any) => formatStatOneDecimal(params.value[1]),
+            fontSize: 10, backgroundColor: '#ccc',
             borderRadius: 4,
             padding: [2, 6],
-            fontSize: 10,
-          },
+          }
+
         },
         {
-          name: 'Price Change %',
+          name: 'ESP Price Change %',
           type: 'scatter',
           yAxisIndex: 1,
-          data: [data.priceChange],
-          symbolSize: 14,
-          itemStyle: {
-            color: '#ff5722',
-          },
+          data: [[2.07, data.priceChange]],
+          symbolSize: 20,
+          itemStyle: { color: '#ff5722' },
           label: {
             show: true,
-            formatter: '{c}%',
-            position: 'top',
-            backgroundColor: '#ccc',
+            formatter: (params: any) => `${Number(params.value[1]).toFixed(1)}%`,
+            position: 'top', fontSize: 10, backgroundColor: '#ccc',
             borderRadius: 4,
             padding: [2, 6],
-            fontSize: 10,
-          },
+          }
         },
-      ],
+
+        // Group 2
+        {
+          name: 'Current Spec Price',
+          type: 'bar',
+          barWidth: 40,
+          barGap: 0,
+          data: [[3, data.current_spec_price_with_dbu_upfits]],
+          itemStyle: { color: '#BFC59B' },
+          label: {
+            show: true, position: 'top',
+            formatter: (params: any) => formatStatOneDecimal(params.value[1]),
+            fontSize: 10, backgroundColor: '#ccc',
+            borderRadius: 4,
+            padding: [2, 6],
+          }
+
+        },
+        {
+          name: 'Proposed Spec Price',
+          type: 'bar',
+          barWidth: 40,
+          barGap: 0,
+          data: [[3, data.proposed_spec_price_with_dbu_upfits]],
+          itemStyle: { color: '#595F37' },
+          label: {
+            show: true, position: 'top',
+            formatter: (params: any) => formatStatOneDecimal(params.value[1]),
+            fontSize: 10, backgroundColor: '#ccc',
+            borderRadius: 4,
+            padding: [2, 6],
+          }
+
+        },
+        {
+          name: 'Spec Price Change %',
+          type: 'scatter',
+          yAxisIndex: 1,
+          data: [[3.43, data.price_change_2]],
+          symbolSize: 20,
+          itemStyle: { color: '#FCD12A' },
+          label: {
+            show: true,
+            formatter: (params: any) => `${Number(params.value[1]).toFixed(1)}%`,
+            position: 'top', fontSize: 10, backgroundColor: '#ccc',
+            borderRadius: 4,
+            padding: [2, 6],
+          }
+        }
+      ]
     };
+
 
     chart.setOption(option);
   }
