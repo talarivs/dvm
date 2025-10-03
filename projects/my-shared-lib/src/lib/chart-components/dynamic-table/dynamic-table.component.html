@@ -1,36 +1,33 @@
 <div class="table-body-wrapper" style="position: relative">
   <!-- Tabs -->
-<div class="table-body-wrapper" style="position: relative">
-  <!-- Tabs -->
-  <div class="tabs-wrapper" *ngIf="data.editMode">
-    <div class="custom-tab-container">
-      
-      <div class="tab-group">
-        <div
-          class="custom-tab"
-          [class.active]="!isEditMode"
-          (click)="exitEdit()"
-        >
-          View
+  <div class="table-body-wrapper" style="position: relative">
+    <!-- Tabs -->
+    <div class="tabs-wrapper" *ngIf="data.editMode">
+      <div class="custom-tab-container">
+        <div class="tab-group">
+          <div
+            class="custom-tab"
+            [class.active]="!isEditMode"
+            (click)="exitEdit()"
+          >
+            View
+          </div>
+          <div class="tab-description">{{ data.viewNote }}</div>
         </div>
-        <div class="tab-description">{{ data.viewNote }}</div>
-      </div>
 
-      <div class="tab-group">
-        <div
-          class="custom-tab"
-          [class.active]="isEditMode"
-          (click)="enterEdit()"
-        >
-          Edit
+        <div class="tab-group">
+          <div
+            class="custom-tab"
+            [class.active]="isEditMode"
+            (click)="enterEdit()"
+          >
+            Edit
+          </div>
+          <div class="tab-description">{{ data.editNote }}</div>
         </div>
-        <div class="tab-description">{{ data.editNote }}</div>
       </div>
-
     </div>
   </div>
-</div>
-
 
   <div style="display: flex; justify-content: flex-end" *ngIf="note">
     Note:<strong class="note">{{ note }}</strong>
@@ -268,8 +265,11 @@
               [(ngModel)]="rows[rowIndex][column.prop]"
               (ngModelChange)="updateCell(rowIndex, column.prop, $event)"
             >
-              <option *ngFor="let option of column.list" [value]="option">
-                {{ option }}
+              <option
+                *ngFor="let option of column.list"
+                [value]="option.value ? option.value : option"
+              >
+                {{ option.viewValue ? option.viewValue : option }}
               </option>
             </select>
 

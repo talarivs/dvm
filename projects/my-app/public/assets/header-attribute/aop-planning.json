@@ -3,7 +3,7 @@
     "headers": [
       {
         "name": "Project Title",
-"text_align":"left",
+        "text_align": "left",
         "prop": "title",
         "width": 600,
         "info": false,
@@ -16,11 +16,11 @@
         "type": "dropdown",
         "width": 150,
         "list": [
-            "MINING",
-            "OIL & GAS",
-            "RAIL",
-            "DEFENSE",
-            "MARINE"
+          "MINING",
+          "OIL & GAS",
+          "RAIL",
+          "DEFENSE",
+          "MARINE"
         ],
         "info": true,
         "tooltipText": "Please select one segment which is most affected/ benefitted by the projects/ ideas"
@@ -33,7 +33,7 @@
         "type": "dropdown",
         "list": [
           "855 GAS",
-          "HSK 78", 
+          "HSK 78",
           "K19",
           "K19 GAS",
           "K38",
@@ -45,7 +45,7 @@
           "QSK60",
           "QSK78",
           "QSK95",
-          "QST30",    
+          "QST30",
           "V903"
         ],
         "info": true,
@@ -68,15 +68,35 @@
         "tooltipUrl": "assets/images/zone-definition.png"
       },
       {
-        "name": "Project  Type",
+        "name": "Project Type",
         "prop": "vpcr_type",
         "editable": true,
         "type": "dropdown",
         "list": [
-          "Quality",
-          "Sourcing",
-          "Manufacturing",
-          "Customer Tailoring"
+          {
+            "value": "Customer Tailoring",
+            "viewValue": "VPCR - CT"
+          },
+          {
+            "value": "Sourcing",
+            "viewValue": "VPCR - Sourcing"
+          },
+          {
+            "value": "Quality",
+            "viewValue": "VPCR - Quality"
+          },
+          {
+            "value": "Manufacturing",
+            "viewValue": "VPCR - Manufacturing"
+          },
+          {
+            "value": "FAP",
+            "viewValue": "FAP"
+          },
+          {
+            "value": "VPI",
+            "viewValue": "VPI"
+          }
         ],
         "isNull": false
       },
@@ -133,11 +153,26 @@
         "editable": true,
         "type": "dropdown",
         "list": [
-          "TCO",
-          "Affordability",
-          "Availability",
-          "Sustainability",
-          "Productivity",
+          {
+            "value": "TCO",
+            "viewValue": "KBF - TCO"
+          },
+          {
+            "value": "Affordability",
+            "viewValue": "KBF - Affordability"
+          },
+          {
+            "value": "Availability",
+            "viewValue": "KBF - Availability"
+          },
+          {
+            "value": "Sustainability",
+            "viewValue": "KBF - Sustainability"
+          },
+          {
+            "value": "Productivity",
+            "viewValue": "KBF - Productivity"
+          },
           "Lead Time",
           "Quality Cost",
           "FF Revenue",
@@ -273,11 +308,11 @@
         "editable": true,
         "type": "dropdown",
         "list": [
-              "MINING",
-              "OIL & GAS",
-              "RAIL",
-              "DEFENSE",
-              "MARINE"
+          "MINING",
+          "OIL & GAS",
+          "RAIL",
+          "DEFENSE",
+          "MARINE"
         ],
         "info": true,
         "tooltipText": "Please select one segment which is most affected/ benefitted by the projects/ ideas"
@@ -289,7 +324,7 @@
         "type": "dropdown",
         "list": [
           "855 GAS",
-          "HSK 78",  
+          "HSK 78",
           "K19",
           "K19 GAS",
           "K38",
@@ -301,7 +336,7 @@
           "QSK60",
           "QSK78",
           "QSK95",
-          "QST30",   
+          "QST30",
           "V903"
         ]
       },
@@ -371,12 +406,27 @@
         "width": 200,
         "editable": true,
         "type": "dropdown",
-        "list": [
-          "TCO",
-          "Affordability",
-          "Availability",
-          "Sustainability",
-          "Productivity",
+         "list": [
+          {
+            "value": "TCO",
+            "viewValue": "KBF - TCO"
+          },
+          {
+            "value": "Affordability",
+            "viewValue": "KBF - Affordability"
+          },
+          {
+            "value": "Availability",
+            "viewValue": "KBF - Availability"
+          },
+          {
+            "value": "Sustainability",
+            "viewValue": "KBF - Sustainability"
+          },
+          {
+            "value": "Productivity",
+            "viewValue": "KBF - Productivity"
+          },
           "Lead Time",
           "Quality Cost",
           "FF Revenue",
@@ -454,7 +504,7 @@
     "headers": [
       {
         "name": "Project Title",
-"text_align":"left",
+        "text_align": "left",
         "width": 600,
         "prop": "title",
         "info": true,
@@ -485,7 +535,7 @@
         "type": "dropdown",
         "list": [
           "855 GAS",
-          "HSK 78",  
+          "HSK 78",
           "K19",
           "K19 GAS",
           "K38",
@@ -497,7 +547,7 @@
           "QSK60",
           "QSK78",
           "QSK95",
-          "QST30",   
+          "QST30",
           "V903"
         ],
         "info": true,
@@ -611,11 +661,11 @@
         "editable": true,
         "type": "dropdown",
         "list": [
-            "MINING",
-            "OIL & GAS",
-            "RAIL",
-            "DEFENSE",
-            "MARINE"
+          "MINING",
+          "OIL & GAS",
+          "RAIL",
+          "DEFENSE",
+          "MARINE"
         ],
         "info": true,
         "tooltipText": "Please select one segment which is most affected/ benefitted by the projects/ ideas"
@@ -627,7 +677,7 @@
         "type": "dropdown",
         "list": [
           "855 GAS",
-          "HSK 78",            
+          "HSK 78",
           "K19",
           "K19 GAS",
           "K38",
@@ -639,7 +689,7 @@
           "QSK60",
           "QSK78",
           "QSK95",
-          "QST30",   
+          "QST30",
           "V903"
         ],
         "info": true,

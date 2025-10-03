@@ -3,7 +3,7 @@
     "headers": [
       {
         "name": "Project Title",
-"text_align":"left",
+        "text_align": "left",
         "prop": "title",
         "width": 500,
         "editable": true
@@ -15,14 +15,14 @@
         "editable": true,
         "type": "dropdown",
         "list": [
-                  "MINING",
-                  "OIL & GAS",
-                  "RAIL",
-                  "DEFENSE",
-                  "MARINE"
+          "MINING",
+          "OIL & GAS",
+          "RAIL",
+          "DEFENSE",
+          "MARINE"
         ],
-        "info":true,
-        "tooltipText":"Please select one segment which is most affected/ benefited by the projects/ ideas"
+        "info": true,
+        "tooltipText": "Please select one segment which is most affected/ benefited by the projects/ ideas"
       },
       {
         "name": "Platform",
@@ -32,7 +32,7 @@
         "type": "dropdown",
         "list": [
           "855 GAS",
-          "HSK 78",  
+          "HSK 78",
           "K19",
           "K19 GAS",
           "K38",
@@ -44,11 +44,11 @@
           "QSK60",
           "QSK78",
           "QSK95",
-          "QST30",   
+          "QST30",
           "V903"
         ],
-        "info":true,
-        "tooltipText":"Please select one platform which is most affected/ benefited by the projects/ ideas"
+        "info": true,
+        "tooltipText": "Please select one platform which is most affected/ benefited by the projects/ ideas"
       },
       {
         "name": "Zone",
@@ -56,7 +56,12 @@
         "editable": true,
         "width": 130,
         "type": "dropdown",
-        "list": ["Zone 1", "Zone 2", "Zone 3", "Zone 4"],
+        "list": [
+          "Zone 1",
+          "Zone 2",
+          "Zone 3",
+          "Zone 4"
+        ],
         "info": true,
         "tooltip": "imageTooltip",
         "tooltipUrl": "assets/images/zone-definition.png"
@@ -67,30 +72,49 @@
         "editable": true,
         "type": "dropdown",
         "list": [
-          "Quality",
-          "Sourcing",
-          "Manufacturing",
-          "Customer Tailoring",
-          "FAP",
-          "VPI"
+          {
+            "value": "Customer Tailoring",
+            "viewValue": "VPCR - CT"
+          },
+          {
+            "value": "Sourcing",
+            "viewValue": "VPCR - Sourcing"
+          },
+          {
+            "value": "Quality",
+            "viewValue": "VPCR - Quality"
+          },
+          {
+            "value": "Manufacturing",
+            "viewValue": "VPCR - Manufacturing"
+          },
+          {
+            "value": "FAP",
+            "viewValue": "FAP"
+          },
+          {
+            "value": "VPI",
+            "viewValue": "VPI"
+          }
         ],
-        "isNull":false
+        "isNull": false
       },
       {
         "name": "VPCR Number",
         "prop": "vpcr_number",
         "editable": true,
-        "type": "text"      },
+        "type": "text"
+      },
       {
         "name": "Project Need",
         "prop": "project_need",
         "editable": true,
         "list": [
-                    "GM%",
-                    "Market Share",
-                    "Localization",
-                    "Defend"
-                ]
+          "GM%",
+          "Market Share",
+          "Localization",
+          "Defend"
+        ]
       },
       {
         "name": "Investment Split - Parts ($M)",
@@ -124,12 +148,27 @@
         "prop": "final_phi_parameter",
         "editable": true,
         "type": "dropdown",
-        "list": [
-          "TCO",
-          "Affordability",
-          "Availability",
-          "Sustainability",
-          "Productivity",
+            "list": [
+          {
+            "value": "TCO",
+            "viewValue": "KBF - TCO"
+          },
+          {
+            "value": "Affordability",
+            "viewValue": "KBF - Affordability"
+          },
+          {
+            "value": "Availability",
+            "viewValue": "KBF - Availability"
+          },
+          {
+            "value": "Sustainability",
+            "viewValue": "KBF - Sustainability"
+          },
+          {
+            "value": "Productivity",
+            "viewValue": "KBF - Productivity"
+          },
           "Lead Time",
           "Quality Cost",
           "FF Revenue",
@@ -140,9 +179,9 @@
           "Business Continuity",
           "N/A"
         ],
-        "info":true,
+        "info": true,
         "width": 250,
-        "tooltipText":"Please select major PHI parameter and NOT multiple"
+        "tooltipText": "Please select major PHI parameter and NOT multiple"
       },
       {
         "name": "Payback Period (Years)",
@@ -164,7 +203,13 @@
         "width": 260,
         "editable": true,
         "type": "dropdown",
-        "list": [0, 1, 2, 3, "NA"],
+        "list": [
+          0,
+          1,
+          2,
+          3,
+          "NA"
+        ],
         "tooltip": "imageTooltip",
         "tooltipUrl": "assets/images/hurdlerate.png"
       },
@@ -175,8 +220,8 @@
         "type": "number",
         "auto": true,
         "info": true,
-        "tooltip":"imageTooltip",
-              "tooltipUrl":"assets/images/projectscore.png"
+        "tooltip": "imageTooltip",
+        "tooltipUrl": "assets/images/projectscore.png"
       },
       {
         "name": "Remarks",
@@ -189,7 +234,10 @@
         "prop": "project_category",
         "editable": true,
         "type": "dropdown",
-        "list": ["AOP", "Simulation"],
+        "list": [
+          "AOP",
+          "Simulation"
+        ],
         "selected": "Ideation",
         "width": "100px",
         "showOnEdit": true
@@ -235,14 +283,14 @@
         "editable": true,
         "type": "dropdown",
         "list": [
-              "MINING",
-              "OIL & GAS",
-              "RAIL",
-              "DEFENSE",
-              "MARINE"
+          "MINING",
+          "OIL & GAS",
+          "RAIL",
+          "DEFENSE",
+          "MARINE"
         ],
-        "info":true,
-        "tooltipText":"Please select one segment which is most affected/ benefited by the projects/ ideas"
+        "info": true,
+        "tooltipText": "Please select one segment which is most affected/ benefited by the projects/ ideas"
       },
       {
         "name": "Platform",
@@ -251,7 +299,7 @@
         "type": "dropdown",
         "list": [
           "855 GAS",
-          "HSK 78",  
+          "HSK 78",
           "K19",
           "K19 GAS",
           "K38",
@@ -263,11 +311,11 @@
           "QSK60",
           "QSK78",
           "QSK95",
-          "QST30",   
+          "QST30",
           "V903"
         ],
-        "info":true,
-        "tooltipText":"Please select one platform which is most affected/ benefited by the projects/ ideas"
+        "info": true,
+        "tooltipText": "Please select one platform which is most affected/ benefited by the projects/ ideas"
       },
       {
         "name": "Zone",
@@ -275,7 +323,12 @@
         "width": 120,
         "editable": true,
         "type": "dropdown",
-        "list": ["Zone 2", "Zone 3", "Zone 1", "Zone 4"],
+        "list": [
+          "Zone 2",
+          "Zone 3",
+          "Zone 1",
+          "Zone 4"
+        ],
         "info": true,
         "tooltip": "imageTooltip",
         "tooltipUrl": "assets/images/zone-definition.png"
@@ -297,7 +350,15 @@
         "prop": "next_m_gate_v_gate",
         "editable": true,
         "type": "dropdown",
-        "list": ["M0", "M1", "M2", "M3", "M4", "M5", "M6"]
+        "list": [
+          "M0",
+          "M1",
+          "M2",
+          "M3",
+          "M4",
+          "M5",
+          "M6"
+        ]
       },
       {
         "name": "Investment Estimate ($M)",
@@ -310,12 +371,27 @@
         "prop": "final_phi_parameter",
         "editable": true,
         "type": "dropdown",
-        "list": [
-          "TCO",
-          "Affordability",
-          "Availability",
-          "Sustainability",
-          "Productivity",
+         "list": [
+          {
+            "value": "TCO",
+            "viewValue": "KBF - TCO"
+          },
+          {
+            "value": "Affordability",
+            "viewValue": "KBF - Affordability"
+          },
+          {
+            "value": "Availability",
+            "viewValue": "KBF - Availability"
+          },
+          {
+            "value": "Sustainability",
+            "viewValue": "KBF - Sustainability"
+          },
+          {
+            "value": "Productivity",
+            "viewValue": "KBF - Productivity"
+          },
           "Lead Time",
           "Quality Cost",
           "FF Revenue",
@@ -326,8 +402,8 @@
           "Business Continuity",
           "N/A"
         ],
-        "info":true,
-        "tooltipText":"Please select major PHI parameter and NOT multiple"
+        "info": true,
+        "tooltipText": "Please select major PHI parameter and NOT multiple"
       },
       {
         "name": "NPV ($ M)",
@@ -359,7 +435,10 @@
         "prop": "project_category",
         "editable": true,
         "type": "dropdown",
-        "list": ["AOP", "Simulation"],
+        "list": [
+          "AOP",
+          "Simulation"
+        ],
         "selected": "Ideation",
         "width": "100px",
         "showOnEdit": true
@@ -390,7 +469,7 @@
     "headers": [
       {
         "name": "Project Title",
-"text_align":"left",
+        "text_align": "left",
         "prop": "title",
         "width": 600,
         "editable": true
@@ -402,14 +481,14 @@
         "editable": true,
         "type": "dropdown",
         "list": [
-              "MINING",
-              "OIL & GAS",
-              "RAIL",
-              "DEFENSE",
-              "MARINE"
+          "MINING",
+          "OIL & GAS",
+          "RAIL",
+          "DEFENSE",
+          "MARINE"
         ],
-        "info":true,
-        "tooltipText":"Please select one segment which is most affected/ benefited by the projects/ ideas"
+        "info": true,
+        "tooltipText": "Please select one segment which is most affected/ benefited by the projects/ ideas"
       },
       {
         "name": "Platform",
@@ -419,7 +498,7 @@
         "type": "dropdown",
         "list": [
           "855 GAS",
-          "HSK 78",  
+          "HSK 78",
           "K19",
           "K19 GAS",
           "K38",
@@ -431,11 +510,11 @@
           "QSK60",
           "QSK78",
           "QSK95",
-          "QST30",   
+          "QST30",
           "V903"
         ],
-        "info":true,
-        "tooltipText":"Please select one platform which is most affected/ benefited by the projects/ ideas"
+        "info": true,
+        "tooltipText": "Please select one platform which is most affected/ benefited by the projects/ ideas"
       },
       {
         "name": "Affected Part(5C?)",
@@ -472,15 +551,18 @@
         "type": "number",
         "auto": true,
         "info": true,
-        "tooltip":"imageTooltip",
-              "tooltipUrl":"assets/images/projectscore.png"
+        "tooltip": "imageTooltip",
+        "tooltipUrl": "assets/images/projectscore.png"
       },
       {
         "name": "PM Approval",
         "prop": "pm_approval",
         "editable": true,
         "type": "dropdown",
-        "list": ["Yes", "No"],
+        "list": [
+          "Yes",
+          "No"
+        ],
         "width": "100px"
       },
       {
@@ -493,7 +575,10 @@
         "prop": "project_category",
         "editable": true,
         "type": "dropdown",
-        "list": ["AOP", "Simulation"],
+        "list": [
+          "AOP",
+          "Simulation"
+        ],
         "selected": "Ideation",
         "width": "100px",
         "showOnEdit": true
@@ -533,14 +618,14 @@
         "editable": true,
         "type": "dropdown",
         "list": [
-              "MINING",
-              "OIL & GAS",
-              "RAIL",
-              "DEFENSE",
-              "MARINE"
+          "MINING",
+          "OIL & GAS",
+          "RAIL",
+          "DEFENSE",
+          "MARINE"
         ],
-        "info":true,
-        "tooltipText":"Please select one segment which is most affected/ benefited by the projects/ ideas"
+        "info": true,
+        "tooltipText": "Please select one segment which is most affected/ benefited by the projects/ ideas"
       },
       {
         "name": "Platform",
@@ -549,7 +634,7 @@
         "type": "dropdown",
         "list": [
           "855 GAS",
-          "HSK 78",  
+          "HSK 78",
           "K19",
           "K19 GAS",
           "K38",
@@ -561,11 +646,11 @@
           "QSK60",
           "QSK78",
           "QSK95",
-          "QST30",   
+          "QST30",
           "V903"
         ],
-        "info":true,
-        "tooltipText":"Please select one platform which is most affected/ benefited by the projects/ ideas"
+        "info": true,
+        "tooltipText": "Please select one platform which is most affected/ benefited by the projects/ ideas"
       },
       {
         "name": "Global/Region Deployed/Affected OEM",
@@ -583,7 +668,12 @@
         "prop": "status_cleaned",
         "editable": true,
         "type": "dropdown",
-        "list": ["Accrued", "Approved", "Paid", "Processed"]
+        "list": [
+          "Accrued",
+          "Approved",
+          "Paid",
+          "Processed"
+        ]
       },
       {
         "name": "Investment Estimate ($M)",
@@ -602,14 +692,21 @@
         "prop": "criticality",
         "editable": true,
         "type": "dropdown",
-        "list": ["Low", "Medium", "High"]
+        "list": [
+          "Low",
+          "Medium",
+          "High"
+        ]
       },
       {
         "name": "PM Approval",
         "prop": "pm_approval",
         "editable": true,
         "type": "dropdown",
-        "list": ["Yes", "No"],
+        "list": [
+          "Yes",
+          "No"
+        ],
         "width": "100px"
       },
       {
@@ -622,7 +719,10 @@
         "prop": "project_category",
         "editable": true,
         "type": "dropdown",
-        "list": ["AOP", "Simulation"],
+        "list": [
+          "AOP",
+          "Simulation"
+        ],
         "selected": "Ideation",
         "width": "100px",
         "showOnEdit": true
