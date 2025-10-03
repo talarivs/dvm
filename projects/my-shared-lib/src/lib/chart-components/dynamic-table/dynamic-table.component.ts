@@ -67,6 +67,7 @@ export class DynamicTableComponent {
   isLoading = true;
   fullData: any;
   selectedFiles: File[] = [];
+  note: string = '';
 
   constructor(
     private configService: ConfigService,
@@ -177,7 +178,6 @@ export class DynamicTableComponent {
   }
 
 
-  note: boolean = false;
   NotInM: boolean = false;
 
   private loadAndRenderChart(filters?: any): void {
@@ -191,10 +191,7 @@ export class DynamicTableComponent {
             this.data.attributeNames = res[filterKey].attributes || [];
             this.data.headers = res[filterKey].headers || [];
 
-            // Set `note` to true if any column name starts with "Investment Split -"
-            this.note = this.data.headers.some((col: any) =>
-              col.name?.startsWith('Investment Split -')
-            );
+
 
             // Set `NotInM` to true if any column name starts with "Investment Estimate" or "Investment Split"
             this.NotInM = this.data.headers.some(
@@ -216,18 +213,15 @@ export class DynamicTableComponent {
             console.log(`No data found for filter key: ${filterKey}`);
             this.data.attributeNames = [];
             this.data.headers = [];
-            this.note = false;
             this.NotInM = false;
           }
         },
         error: () => {
-          this.note = false;
           this.NotInM = false;
         },
       });
     } else {
       this.getRows();
-      this.note = false;
       this.NotInM = false;
     }
   }
@@ -312,7 +306,7 @@ export class DynamicTableComponent {
   getRows() {
     this.data.costFilter = this.data.costFilter ? this.selectedFilter : null;
     this.configService
-      .getApi(this.data.apiUrl,this.data.functionName, this.filters, this.data)
+      .getApi(this.data.apiUrl, this.data.functionName, this.filters, this.data)
       .subscribe({
         next: (res) => {
           this.rows = this.data.respKey
@@ -324,7 +318,7 @@ export class DynamicTableComponent {
           this.rows = this.rows.map((r: any) => ({
             ...r,
             row_status: 'unchanged',
-            // NOTE: This formats total_cost to a string with commas for display.
+            // This formats total_cost to a string with commas for display.
             // Our sum uses parseNumeric so it's safe either way.
             total_cost:
               r.total_cost != null
@@ -429,12 +423,14 @@ export class DynamicTableComponent {
       const x5 = row['investment_year_30'] || 0;
       row['investment_estimate'] = x1 + x2 + x3 + x4 + x5;
     }
+    this.note = 'Record is not saved until save button is clicked'
   }
 
   deleteRow(index: number) {
     this.rows[index].is_deleted = true;
     this.rows = [...this.rows];
     this.rows[index].row_status = 'deleted';
+    this.note = 'Record is not saved until save button is clicked'
   }
 
   addRow() {
@@ -455,6 +451,7 @@ export class DynamicTableComponent {
     });
     newRow['row_status'] = 'new';
     this.rows = [...this.rows, newRow];
+    this.note = 'Record is not saved until save button is clicked'
   }
 
   onDateChange(rowIndex: number, prop: string, date: Date | null) {
@@ -543,15 +540,6 @@ export class DynamicTableComponent {
   refresh() {
     this.loadAndRenderChart(this.filters);
   }
-
-  getFormattedDate(value: any): string {
-    if (!(value instanceof Date)) return '';
-    const d = value.getDate();
-    const m = value.getMonth() + 1;
-    const y = value.getFullYear();
-    return `${d}.${m}.${y}`;
-  }
-
   ngOnDestroy(): void {
     this.destroy$.next();
     this.destroy$.complete();
@@ -582,35 +570,35 @@ export class DynamicTableComponent {
     link.click();
   }
 
-downloadData() {
-  this.configService
-    .getApi(this.data.downloadDataUrl,this.data.downloadFunctionName, this.filters, this.data, 'post', { responseType: 'blob' as 'json', observe: 'response' as 'body' })
-    .subscribe({
-      next: (response: any) => {
-        const res: Blob = response.body; // The blob data
+  downloadData() {
+    this.configService
+      .getApi(this.data.downloadDataUrl, this.data.downloadFunctionName, this.filters, this.data, 'post', { responseType: 'blob' as 'json', observe: 'response' as 'body' })
+      .subscribe({
+        next: (response: any) => {
+          const res: Blob = response.body; // The blob data
 
-        //extract filename from headers
-        let filename = 'exported_data.xlsx';
-        const contentDisposition = response.headers?.get('Content-Disposition');
-        if (contentDisposition) {
-          const match = contentDisposition.match(/filename="?(.+)"?/);
-          if (match && match[1]) filename = match[1];
-        }
+          //extract filename from headers
+          let filename = 'exported_data.xlsx';
+          const contentDisposition = response.headers?.get('Content-Disposition');
+          if (contentDisposition) {
+            const match = contentDisposition.match(/filename="?(.+)"?/);
+            if (match && match[1]) filename = match[1];
+          }
 
-        // Create download link
-        const blob = new Blob([res], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
-        const url = window.URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = filename;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        window.URL.revokeObjectURL(url);
-      },
-      error: (err) => console.error('Download error:', err),
-    });
-}
+          // Create download link
+          const blob = new Blob([res], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+          const url = window.URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          window.URL.revokeObjectURL(url);
+        },
+        error: (err) => console.error('Download error:', err),
+      });
+  }
 
 
 
@@ -657,4 +645,11 @@ downloadData() {
       });
     });
   }
+  getHeaderClass(column: any) {
+    return column.auto ? 'auto-header' : '';
+  }
+  getCellClass(column: any) {
+    const align = column.text_align || 'center'; // default to center if not set
+    return `align-${align}`;
+}
 }
