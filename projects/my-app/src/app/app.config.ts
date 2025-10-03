@@ -7,7 +7,7 @@ import {
 import { provideRouter } from '@angular/router';
 
 import { routes } from './app.routes';
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { NgxEchartsModule } from 'ngx-echarts';
 import { KeycloakInitService } from './shared/auth-services/keycloak-init.service';
 import { KeycloakService } from 'keycloak-angular';
@@ -21,7 +21,7 @@ export const appConfig: ApplicationConfig = {
       NgxEchartsModule.forRoot({ echarts: () => import('echarts') })
     ),
     provideRouter(routes),
-    provideHttpClient(), // <- interceptor removed
+    provideHttpClient(withInterceptors([authHeadersInterceptor])),
 
     // Keycloak initializer
     {
@@ -35,7 +35,7 @@ export const appConfig: ApplicationConfig = {
     // Platform API initializer
     {
       provide: APP_INITIALIZER,
-      useFactory: (platformService: PlatformService) => () => platformService.getDvmMap('yourEntity', 'yourFilterName'),
+      useFactory: (platformService: PlatformService) => () => platformService.getDvmMap('oh', 'customer-overview').toPromise(),
       multi: true,
       deps: [PlatformService],
     },

@@ -55,8 +55,9 @@ export class AppComponent implements OnInit {
   ) {
     this.init();
   }
-
-  ngOnInit(): void {}
+   ngOnInit(): void {
+    this.fetchData(); 
+   }
 
   fetchData() {
     this.dvmService.getDvmMap('oh', 'customer-overview').subscribe({
