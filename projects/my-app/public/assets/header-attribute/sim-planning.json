@@ -14,11 +14,11 @@
                 "editable": true,
                 "type": "dropdown",
                 "list": [
-                    "MINING",
-                    "OIL & GAS",
-                    "MARINE",
-                    "RAIL",
-                    "DEFENSE"
+                  "MINING",
+                  "OIL & GAS",
+                  "RAIL",
+                  "DEFENSE",
+                  "MARINE"
                 ],
                 "info": true,
                 "tooltipText": "Please select one segment which is most affected/ benefitted by the projects/ ideas"
@@ -248,11 +248,11 @@
                 "editable": true,
                 "type": "dropdown",
                 "list": [
-                    "MINING",
-                    "OIL & GAS",
-                    "MARINE",
-                    "RAIL",
-                    "DEFENSE"
+                  "MINING",
+                  "OIL & GAS",
+                  "RAIL",
+                  "DEFENSE",
+                  "MARINE"
                 ],
                 "info": true,
                 "tooltipText": "Please select one segment which is most affected/ benefited by the projects/ ideas"
@@ -472,11 +472,11 @@
                 "editable": true,
                 "type": "dropdown",
                 "list": [
-                    "MINING",
-                    "OIL & GAS",
-                    "MARINE",
-                    "RAIL",
-                    "DEFENSE"
+                  "MINING",
+                  "OIL & GAS",
+                  "RAIL",
+                  "DEFENSE",
+                  "MARINE"
                 ],
                 "info": true,
                 "tooltipText": "Please select one segment which is most affected/ benefited by the projects/ ideas"
@@ -695,11 +695,11 @@
                 "editable": true,
                 "type": "dropdown",
                 "list": [
-                    "MINING",
-                    "OIL & GAS",
-                    "MARINE",
-                    "RAIL",
-                    "DEFENSE"
+                  "MINING",
+                  "OIL & GAS",
+                  "RAIL",
+                  "DEFENSE",
+                  "MARINE"
                 ],
                 "info": true,
                 "tooltipText": "Please select one segment which is most affected/ benefited by the projects/ ideas"
