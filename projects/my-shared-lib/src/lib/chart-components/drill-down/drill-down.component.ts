@@ -14,6 +14,7 @@ import { MatMenuModule } from '@angular/material/menu';
 import { debounceTime, EMPTY, Subject, Subscription, switchMap, takeUntil } from 'rxjs';
 import { GlobalFilterService } from '../../shared-services/global-filter-service';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { CustomPayloadService } from '../../../../../my-app/src/app/shared/dashboard-payload-services/custom-payload.service';
 @Component({
   selector: 'lib-drill-down',
   imports: [
@@ -60,7 +61,7 @@ export class DrillDownComponent implements AfterViewInit, OnDestroy {
   customerSpecKeys: Set<string> = new Set();
   private unSubscribe$: Subject<void> = new Subject();
   constructor(
-    private configService: ConfigService,
+    private configService: CustomPayloadService,
     private globalFilterService: GlobalFilterService
   ) {
 

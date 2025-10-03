@@ -6,6 +6,7 @@ import { GlobalFilterService } from '../../shared-services/global-filter-service
 import { DataErrorComponent } from '../../global-components/data-error/data-error.component';
 import { roundToNearestInteger, formatDecimalWithCommas, formatStat, formatStatOneDecimal } from '../../utils/format.utils';
 import { debounceTime, distinctUntilChanged, Subject, switchMap, takeUntil } from 'rxjs';
+import { CustomPayloadService } from '../../../../../my-app/src/app/shared/dashboard-payload-services/custom-payload.service';
 
 @Component({
   selector: 'app-line-column-chart',
@@ -27,7 +28,7 @@ export class LineColumnChartComponent implements AfterViewInit, OnDestroy {
   private currentFilters: any = {}; // Store current filters for reuse
 
   constructor(
-    private configService: ConfigService,
+    private configService: CustomPayloadService,
     private globalFilterService: GlobalFilterService,
     private renderer: Renderer2
   ) { }
