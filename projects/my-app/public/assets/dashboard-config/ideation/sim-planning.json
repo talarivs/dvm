@@ -6,8 +6,8 @@
     "columns": 1,
     "rows": 2,
     "options": [
-      "View - Screen to see budget allocation over 5 years for approved ideas",
-      "Edit - Screen to optimize budget allocation over 5 years for approved ideas"
+      "View - View budget allocation over 5 years for approved ideas",
+      "Edit - Optimize budget allocation over 5 years for approved ideas"
     ],
     "checkPermission":true,
     "editMode": true,
