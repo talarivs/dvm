@@ -165,17 +165,21 @@
             {
               "name": "Investment Estimate ($M)",
               "prop": "investment_estimate",
-              "editable": false
+              "editable": false,
+              "width": 240
             },
             {
               "name": "Estimated Total Spend ($)",
               "prop": "total_cost",
-              "editable": false
+              "editable": false,
+              "width": 240
+
             },
             {
               "name": "PHI parameter impacted",
               "prop": "final_phi_parameter",
-              "editable": false
+              "editable": false,
+              "width": 240
             },
             {
               "name": "Project Need",
