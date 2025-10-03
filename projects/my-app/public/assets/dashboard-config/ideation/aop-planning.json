@@ -6,8 +6,8 @@
     "columns": 1,
     "rows": 2,
     "options": [
-      "View - Screen to evaluate ROI of ideas before making them live",
-      "Edit - Screen to evaluate/ edit/ approve ideas before making them live "
+      "View - Evaluate ROI of ideas before making them live",
+      "Edit - Evaluate/ edit/ approve ideas before making them live"
     ],
     "checkPermission":true,
     "editMode": true,

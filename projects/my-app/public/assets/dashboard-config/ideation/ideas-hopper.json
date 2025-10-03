@@ -6,8 +6,8 @@
     "columns": 1,
     "rows": 2,
     "options": [
-      "View - Screen to look at all the ideas",
-      "Edit - Screen to add/ edit an idea to the hopper"
+      "View - View all the ideas",
+      "Edit - Add/ Edit an idea to the hopper"
     ],
     "checkPermission":true,
     "editMode": true,

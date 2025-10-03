@@ -101,10 +101,10 @@
                             "type": "dropdown",
                             "width": 120,
                             "list": [
-                                "DEFENSE",
-                                "OIL & GAS",
                                 "MINING",
+                                "OIL & GAS",
                                 "RAIL",
+                                "DEFENSE",
                                 "MARINE"
                             ]
                         },
