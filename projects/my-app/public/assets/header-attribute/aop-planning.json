@@ -32,6 +32,7 @@
         "type": "dropdown",
         "list": [
           "855 GAS",
+          "HSK 78", 
           "K19",
           "K19 GAS",
           "K38",
@@ -43,8 +44,7 @@
           "QSK60",
           "QSK78",
           "QSK95",
-          "QST30",   
-          "HSK 78",  
+          "QST30",    
           "V903"
         ],
         "info": true,
@@ -288,6 +288,7 @@
         "type": "dropdown",
         "list": [
           "855 GAS",
+          "HSK 78",  
           "K19",
           "K19 GAS",
           "K38",
@@ -300,7 +301,6 @@
           "QSK78",
           "QSK95",
           "QST30",   
-          "HSK 78",  
           "V903"
         ]
       },
@@ -482,7 +482,8 @@
         "editable": true,
         "type": "dropdown",
         "list": [
-            "855 GAS",
+          "855 GAS",
+          "HSK 78",  
           "K19",
           "K19 GAS",
           "K38",
@@ -495,7 +496,6 @@
           "QSK78",
           "QSK95",
           "QST30",   
-          "HSK 78",  
           "V903"
         ],
         "info": true,
@@ -625,6 +625,7 @@
         "type": "dropdown",
         "list": [
           "855 GAS",
+          "HSK 78",            
           "K19",
           "K19 GAS",
           "K38",
@@ -637,7 +638,6 @@
           "QSK78",
           "QSK95",
           "QST30",   
-          "HSK 78",  
           "V903"
         ],
         "info": true,
