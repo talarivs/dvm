@@ -7,7 +7,8 @@
         "prop": "title",
         "width": 600,
         "info": false,
-        "editable": true
+        "editable": true,
+        "isNull": false
       },
       {
         "name": "Segment",
@@ -180,11 +181,11 @@
           "Aftermarket Revenue",
           "Product Cost",
           "Strategic Significance",
-          "Business Continuity",
-          "N/A"
+          "Business Continuity"
         ],
         "info": true,
-        "tooltipText": "Please select major PHI parameter and NOT multiple"
+        "tooltipText": "Please select major PHI parameter and NOT multiple",
+        "isNull": false
       },
       {
         "name": "Project Need",
@@ -437,11 +438,11 @@
           "Aftermarket Revenue",
           "Product Cost",
           "Strategic Significance",
-          "Business Continuity",
-          "N/A"
+          "Business Continuity"
         ],
         "info": true,
-        "tooltipText": "Please select major PHI parameter and NOT multiple"
+        "tooltipText": "Please select major PHI parameter and NOT multiple",
+        "isNull": false
       },
       {
         "name": "NPV",
@@ -514,7 +515,8 @@
         "info": true,
         "tooltip": "imageTooltip",
         "editable": true,
-        "tooltipUrl": "assets/images/projectscore.png"
+        "tooltipUrl": "assets/images/projectscore.png",
+        "isNull": false
       },
       {
         "name": "Segment",

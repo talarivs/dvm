@@ -491,7 +491,8 @@ export class DynamicTableComponent {
       this.data.functionName !== 'simulationReadService'
     ) {
       const invalidRows = changedRows.filter(
-        (row: any) => !row.is_deleted && !row['vpcr_type']
+        (row: any) =>
+          !row.is_deleted && (!row['vpcr_type'] && (!row['title'] || row['title'].trim() === '') && !row['phi_parameter_impacted'])
       );
       if (invalidRows.length > 0) {
         this.isLoading = false;

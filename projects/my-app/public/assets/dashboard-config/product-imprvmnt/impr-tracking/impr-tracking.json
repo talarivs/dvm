@@ -11,6 +11,7 @@
                 "apiUrl": "/api/v1/phm",
                 "functionName": "DropdownMarketSegmentRead",
                 "respKey": "segments",
+                "defaultValue": "Mining",
                 "attributeNames": [
                     "cleaned_vertical"
                 ]
@@ -24,6 +25,7 @@
                 "functionName": "DropdownEngineModelRead",
                 "respKey": "engineModels",
                 "dependsOn": "cleaned_vertical",
+                "defaultValue": "QSK60",
                 "attributeNames": [
                     "final_em"
                 ]
