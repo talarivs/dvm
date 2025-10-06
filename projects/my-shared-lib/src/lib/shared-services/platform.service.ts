@@ -1,7 +1,7 @@
 // src/app/shared/services/platform.service.ts
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { firstValueFrom, Observable } from 'rxjs';
+import { Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
@@ -11,11 +11,17 @@ export class PlatformService {
 
   constructor(private http: HttpClient) {}
 
-  getDvmMap(projectId: string, workflowAppId: string): Observable<any> {
-    const body = {
+  // Existing (local file) method
+  getDashboardConfig(filePath: string): Observable<any> {
+    return this.http.get(filePath);
+  }
+
+  // get dashboard from API  method
+  getDashboardConfigFromApi(projectId: string, dvmWorkflowAppId: string): Observable<any> {
+    const payload = {
       project_id: projectId,
-      dvm_workflow_app_id: workflowAppId
+      dvm_workflow_app_id: dvmWorkflowAppId
     };
-    return this.http.post<any>(this.apiUrl, body);
+    return this.http.post<any>(this.apiUrl, payload);
   }
 }

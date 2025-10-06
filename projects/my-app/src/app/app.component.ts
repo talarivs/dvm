@@ -51,25 +51,12 @@ export class AppComponent implements OnInit {
   constructor(
     private keycloakService: KeycloakService,
     private router: Router,
-    private dvmService: PlatformService
   ) {
     this.init();
   }
    ngOnInit(): void {
-    this.fetchData(); 
    }
 
-  fetchData() {
-    this.dvmService.getDvmMap('oh', 'customer-overview').subscribe({
-      next: (res) => {
-        this.data = res;
-        console.log('API Response:', res);
-      },
-      error: (err) => {
-        console.error('Error:', err);
-      }
-    });
-  }
   async init() {
     const loggedIn = await this.keycloakService.isLoggedIn();
     if (!loggedIn) {

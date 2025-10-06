@@ -33,14 +33,14 @@ export const appConfig: ApplicationConfig = {
     },
 
     // Platform API initializer
-    {
-      provide: APP_INITIALIZER,
-      useFactory: (platformService: PlatformService) => () => platformService.getDvmMap('oh', 'customer-overview').toPromise(),
-      multi: true,
-      deps: [PlatformService],
-    },
+    // {
+    //   provide: APP_INITIALIZER,
+    //   useFactory: (platformService: PlatformService) => () => platformService.getDashboardConfigFromApi('oh', 'customer-overview').toPromise(),
+    //   multi: true,
+    //   deps: [PlatformService],
+    // },
 
     KeycloakService,
-    PlatformService,
+    // PlatformService,
   ],
 };

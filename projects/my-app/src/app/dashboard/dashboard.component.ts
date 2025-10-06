@@ -1,6 +1,6 @@
 import { Component, OnInit, QueryList, ViewChild, ViewChildren, ViewContainerRef } from '@angular/core';
 import { HttpClient, HttpClientModule } from '@angular/common/http';
-import { CommonModule } from '@angular/common';
+import { CommonModule, PlatformLocation } from '@angular/common';
 import { WidgetRendererComponent } from '../widget-renderer/widget-renderer.component';
 import { ChartRendererService } from '../../../../my-shared-lib/src/lib/shared-services/chart-renderer.service';
 import { ActivatedRoute } from '@angular/router';
@@ -8,6 +8,7 @@ import { ConfigService } from '../../../../my-shared-lib/src/lib/shared-services
 import { GlobalFilterComponent } from '../../../../my-shared-lib/src/lib/global-components/global-filter/global-filter.component';
 import { Subscription } from 'rxjs';
 import { GlobalFilterService } from '../../../../my-shared-lib/src/lib/shared-services/global-filter-service';
+import { PlatformService } from '../../../../my-shared-lib/src/lib/shared-services/platform.service';
 
 @Component({
   selector: 'app-dashboard',
@@ -35,14 +36,15 @@ export class DashboardComponent implements OnInit {
   constructor(
     public configService: ConfigService,
     private route: ActivatedRoute,
-    private globalFilterService: GlobalFilterService
+    private globalFilterService: GlobalFilterService,
+    private platformService: PlatformService
   ) {}
 
   ngOnInit() {
-    const data = this.route.snapshot.data;
-    if (data['configFile']) {
-      this.configFileName = data['configFile'];
-    }
+    //  const data = this.route.snapshot.data;
+    // if (data['configFile']) {
+    //   this.configFileName = data['configFile'];
+    // }
     this.globalFilterService.updateAllFilters({
       queryParams: {},
       requestParams: {},
@@ -51,15 +53,29 @@ export class DashboardComponent implements OnInit {
     this.globalFilterService.activeFilter = null;
 
     this.globalFilterService.resetFilterSelection('customer_spec');
-    this.loadCharts();
+
+  //  Load dashboard config from API
+  this.loadDashboardFromApi();
   }
 
-  loadCharts() {
-    const configSub = this.configService
-      .getDashboardConfig(this.configFileName)
-      .subscribe((response) => (this.configurations = response));
-    this.subscriptions.add(configSub);
-  }
+  loadDashboardFromApi() {
+    const projectId = 'oh';
+    const dvmWorkflowAppId = this.route?.snapshot?.routeConfig?.path || 'customer-overview';
+
+    const configSub = this.platformService
+    .getDashboardConfigFromApi(projectId, dvmWorkflowAppId)
+    .subscribe({
+      next: (response) => {
+        //  API returns an array like:
+        if (response?.length) {
+          this.configurations = response[0].dvm_workflow_map;
+        }
+      },
+      error: (err) => console.error('Error loading dashboard config:', err),
+    });
+
+  this.subscriptions.add(configSub);
+}
 
   ngOnDestroy() {
     this.subscriptions.unsubscribe();
