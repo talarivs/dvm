@@ -291,7 +291,8 @@ export class BarBubbleComponent {
               { key: 'final_em', label: 'Engine Model' },
               { key: 'cleaned_vertical', label: 'Vertical' },
               { key: 'savings', label: 'Savings' },
-              { key: 'total_cost', label: 'Total Cost' }
+              { key: 'total_cost', label: 'Total Cost' },
+              { key: 'VPCR NUMBER', label: 'VPCR Number' }
             ],
             filter: {
               cost_interval: [this.normalizeCostInterval(params.name)],

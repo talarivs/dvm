@@ -20,6 +20,7 @@ export class GlobalService {
   private resetSubject = new Subject<void>();
   reset$ = this.resetSubject.asObservable();
   resetNotify() {
+    this.allFilters={};
     this.resetSubject.next(); 
   }
 
@@ -105,8 +106,8 @@ export class GlobalService {
     widgetId?: string,
   ): void {
     // Ensure we always work inside the filter object
-    const where: any = this.defaultWhere?.filter
-      ? { ...this.defaultWhere.filter }
+    const where: any = this.allFilters?.filter
+      ? { ...this.allFilters.filter }
       : {};
 
     // Merge new filters into filter

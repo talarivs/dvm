@@ -38,7 +38,7 @@ import { MtxTooltipModule } from '@ng-matero/extensions/tooltip';
     NgxDatatableModule,
     MatTooltipModule,
     MatRadioModule,
-    MtxTooltipModule
+    MtxTooltipModule,
   ],
   templateUrl: './dynamic-table.component.html',
   styleUrl: './dynamic-table.component.scss',
@@ -68,14 +68,15 @@ export class DynamicTableComponent {
   fullData: any;
   selectedFiles: File[] = [];
   note: string = '';
+  changed = false;
 
   constructor(
     private configService: ConfigService,
     private filterState: GlobalService,
     private snackBar: MatSnackBar,
     private dialog: MatDialog,
-    private keycloakService: KeycloakService,
-  ) { }
+    private keycloakService: KeycloakService
+  ) {}
 
   ngAfterViewInit() {
     this.filterState.filters$
@@ -177,7 +178,6 @@ export class DynamicTableComponent {
     return new Intl.NumberFormat('en-US').format(roundedValue);
   }
 
-
   NotInM: boolean = false;
 
   private loadAndRenderChart(filters?: any): void {
@@ -190,8 +190,6 @@ export class DynamicTableComponent {
           if (res[filterKey]) {
             this.data.attributeNames = res[filterKey].attributes || [];
             this.data.headers = res[filterKey].headers || [];
-
-
 
             // Set `NotInM` to true if any column name starts with "Investment Estimate" or "Investment Split"
             this.NotInM = this.data.headers.some(
@@ -311,8 +309,8 @@ export class DynamicTableComponent {
         next: (res) => {
           this.rows = this.data.respKey
             ? res?.responseData?.[0]?.[this.data.respKey] ??
-            res?.[this.data.respKey] ??
-            []
+              res?.[this.data.respKey] ??
+              []
             : res ?? [];
 
           this.rows = this.rows.map((r: any) => ({
@@ -423,14 +421,16 @@ export class DynamicTableComponent {
       const x5 = row['investment_year_30'] || 0;
       row['investment_estimate'] = x1 + x2 + x3 + x4 + x5;
     }
-    this.note = 'Record is not saved until save button is clicked'
+    this.note = 'Record is not saved until save button is clicked';
+    this.changed = true;
   }
 
   deleteRow(index: number) {
     this.rows[index].is_deleted = true;
     this.rows = [...this.rows];
     this.rows[index].row_status = 'deleted';
-    this.note = 'Record is not saved until save button is clicked'
+    this.note = 'Record is not saved until save button is clicked';
+    this.changed = true;
   }
 
   addRow() {
@@ -451,7 +451,8 @@ export class DynamicTableComponent {
     });
     newRow['row_status'] = 'new';
     this.rows = [...this.rows, newRow];
-    this.note = 'Record is not saved until save button is clicked'
+    this.note = 'Record is not saved until save button is clicked';
+    this.changed = true;
   }
 
   onDateChange(rowIndex: number, prop: string, date: Date | null) {
@@ -522,6 +523,7 @@ export class DynamicTableComponent {
             verticalPosition: 'top',
             panelClass: ['snackbar-success'],
           });
+          this.changed = false;
           this.getRows();
         },
         error: (err) => {
@@ -572,21 +574,32 @@ export class DynamicTableComponent {
 
   downloadData() {
     this.configService
-      .getApi(this.data.downloadDataUrl, this.data.downloadFunctionName, this.filters, this.data, 'post', { responseType: 'blob' as 'json', observe: 'response' as 'body' })
+      .getApi(
+        this.data.downloadDataUrl,
+        this.data.downloadFunctionName,
+        this.filters,
+        this.data,
+        'post',
+        { responseType: 'blob' as 'json', observe: 'response' as 'body' }
+      )
       .subscribe({
         next: (response: any) => {
           const res: Blob = response.body; // The blob data
 
           //extract filename from headers
           let filename = 'exported_data.xlsx';
-          const contentDisposition = response.headers?.get('Content-Disposition');
+          const contentDisposition = response.headers?.get(
+            'Content-Disposition'
+          );
           if (contentDisposition) {
             const match = contentDisposition.match(/filename="?(.+)"?/);
             if (match && match[1]) filename = match[1];
           }
 
           // Create download link
-          const blob = new Blob([res], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+          const blob = new Blob([res], {
+            type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+          });
           const url = window.URL.createObjectURL(blob);
           const a = document.createElement('a');
           a.href = url;
@@ -599,8 +612,6 @@ export class DynamicTableComponent {
         error: (err) => console.error('Download error:', err),
       });
   }
-
-
 
   private _getFileExtension(filename: string): string {
     const index = filename.lastIndexOf('.');
@@ -651,5 +662,5 @@ export class DynamicTableComponent {
   getCellClass(column: any) {
     const align = column.text_align || 'center'; // default to center if not set
     return `align-${align}`;
-}
+  }
 }

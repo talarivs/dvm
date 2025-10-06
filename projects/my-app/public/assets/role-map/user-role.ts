@@ -19,7 +19,8 @@ export const RoleMenu: any = {
     '/impact-on-phi-a-a',
     '/impact-on-phi-a-e',
     '/spend-effectiveness',
-    '/set-future-expectations'
+    '/set-future-expectations',
+    '/spend-allocation'
   ],
   g_CPHM_phi_surveyonly_user: ['/survey','/','/landing-page'],
   g_CPHM_phi_phionly_user: [
