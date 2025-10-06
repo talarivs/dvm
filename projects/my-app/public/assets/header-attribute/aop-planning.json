@@ -2,6 +2,12 @@
   "vpcr": {
     "headers": [
       {
+        "name": "Source",
+        "prop": "source",
+        "width": 100,
+        "editable": false
+      },
+      {
         "name": "Project Title",
         "text_align": "left",
         "prop": "title",
@@ -271,6 +277,7 @@
       }
     ],
     "attributes": [
+      "source",
       "uuid",
       "vpcr_number",
       "title",
@@ -297,6 +304,12 @@
   },
   "vpi": {
     "headers": [
+      {
+        "name": "Source",
+        "prop": "source",
+        "width": 100,
+        "editable": false
+      },
       {
         "name": "Program Name",
         "prop": "title",
@@ -485,6 +498,7 @@
       }
     ],
     "attributes": [
+      "source",
       "uuid",
       "vpcr_number",
       "title",
@@ -656,6 +670,12 @@
   "fap": {
     "headers": [
       {
+        "name": "Source",
+        "prop": "source",
+        "width": 100,
+        "editable": false
+      },
+      {
         "name": "Issue Name",
         "prop": "title",
         "width": 350,
@@ -791,6 +811,7 @@
       }
     ],
     "attributes": [
+      "source",
       "revised_implementation_date",
       "uuid",
       "vpcr_number",

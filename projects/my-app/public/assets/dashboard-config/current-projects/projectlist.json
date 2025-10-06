@@ -43,7 +43,8 @@
                 "apiUrl": "/api/v1/phm",
                 "functionName": "SourceDropdownReadService",
                 "respKey": "sources",
-                "defaultValue": "VPCR"
+                "defaultValue": "VPCR",
+                "includeMasterFilter":true
             }
         ]
     },

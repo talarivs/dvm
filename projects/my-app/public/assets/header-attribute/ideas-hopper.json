@@ -2,6 +2,12 @@
   "vpcr": {
     "headers": [
       {
+        "name": "Source",
+        "prop": "source",
+        "width": 100,
+        "editable": false
+      },
+      {
         "name": "Project Title",
         "text_align": "left",
         "prop": "title",
@@ -273,14 +279,22 @@
   "vpi": {
     "headers": [
       {
+        "name": "Source",
+        "prop": "source",
+        "width": 200,
+        "editable": false
+      },
+      {
         "name": "Program Name",
         "prop": "title",
-        "width": 350,
-        "editable": true
+        "width": 500,
+        "editable": true,
+        "isNull": false
+
       },
       {
         "name": "Segment",
-        "width": 120,
+        "width": 140,
         "prop": "cleaned_vertical",
         "editable": true,
         "type": "dropdown",
@@ -298,6 +312,7 @@
         "name": "Platform",
         "prop": "final_em",
         "editable": true,
+        "width": 140,
         "type": "dropdown",
         "list": [
           "855 GAS",
@@ -366,7 +381,8 @@
         "name": "Investment Estimate ($M)",
         "prop": "investment_estimate",
         "editable": true,
-        "type": "number"
+        "type": "number",
+        "width": 240
       },
       {
         "name": "PHI parameter impacted",
@@ -405,7 +421,7 @@
         ],
         "info": true,
         "isNull": false,
-        "width": 250,
+        "width": 270,
         "tooltipText": "Please select major PHI parameter and NOT multiple"
       },
       {
@@ -417,7 +433,7 @@
       {
         "name": "Payback Period (Years)",
         "prop": "payback_period",
-        "width": 200,
+        "width": 240,
         "editable": true,
         "type": "dropdown",
         "list": [
@@ -431,7 +447,8 @@
       {
         "name": "Remarks",
         "prop": "comment",
-        "editable": true
+        "editable": true,
+        "width": 500
       },
       {
         "name": "Move To",
@@ -448,6 +465,7 @@
       }
     ],
     "attributes": [
+      "source",
       "revised_implementation_date",
       "uuid",
       "vpcr_number",
@@ -589,6 +607,7 @@
       }
     ],
     "attributes": [
+      "source",
       "revised_implementation_date",
       "uuid",
       "vpcr_number",
@@ -609,6 +628,12 @@
   },
   "fap": {
     "headers": [
+      {
+        "name": "Source",
+        "prop": "source",
+        "width": 100,
+        "editable": false
+      },
       {
         "name": "Project/Issue Name",
         "prop": "title",
@@ -659,13 +684,15 @@
       {
         "name": "Global/Region Deployed/Affected OEM",
         "prop": "region",
-        "editable": true
+        "editable": true,
+        "width": 400
       },
       {
         "name": "Covered Volumes",
         "prop": "number_of_failures",
         "editable": true,
-        "type": "number"
+        "type": "number",
+        "width": 180
       },
       {
         "name": "Status",
@@ -683,13 +710,15 @@
         "name": "Investment Estimate ($M)",
         "prop": "investment_estimate",
         "editable": true,
-        "type": "number"
+        "type": "number",
+        "width": 280
       },
       {
         "name": "Estimated Completion Date",
         "prop": "revised_implementation_date",
         "editable": true,
-        "type": "date"
+        "type": "date",
+        "width": 280
       },
       {
         "name": "Criticality",
@@ -716,7 +745,8 @@
       {
         "name": "Remarks",
         "prop": "comment",
-        "editable": true
+        "editable": true,
+        "width": 450
       },
       {
         "name": "Move To",
@@ -733,6 +763,7 @@
       }
     ],
     "attributes": [
+      "source",
       "uuid",
       "vpcr_number",
       "title",

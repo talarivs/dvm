@@ -194,6 +194,7 @@
               "type": "number",
               "auto": true,
               "info": true,
+              "width": 230,
               "tooltip":"imageTooltip",
               "tooltipUrl":"assets/images/projectscore.png"
             },
@@ -205,7 +206,8 @@
             {
               "name": "Remarks",
               "prop": "comment",
-              "editable": false
+              "editable": false,
+              "width": 700
             }
           ],
           "editMode": false,
