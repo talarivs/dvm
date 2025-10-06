@@ -244,6 +244,7 @@
       }
     ],
     "attributes": [
+      "source",
       "revised_implementation_date",
       "uuid",
       "vpcr_number",
