@@ -1,5 +1,5 @@
 {
-    "dashboard-name": "Spends Summary - projects' linkage to PHI parameters",
+    "dashboard-name": "Spends summary - How is the budget being used",
     "clearGlobalFilters":true,
     "customFilters": {
         "content": [
@@ -70,7 +70,7 @@
                 {
                     "widgetId": "widget1",
                     "type": "bar-bubble",
-                    "title": "Spends Summary",
+                    "title": "Projects spend distribution across PHI Parameters",
                     "class": " col-12 col-md-12 col-sm-12 col-lg-12",
                     "apiUrl": "/phe/spriced/application/phe-spend",
                     "tabelUrl":"/phe/spriced/application/phe-spend",

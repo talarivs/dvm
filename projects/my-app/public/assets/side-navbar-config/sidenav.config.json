@@ -6,7 +6,7 @@
     "config_path": "assets/dashboard-config/spend-analysis.json"
   },
   {
-    "name": "Spend Analysis Projects",
+    "name": "Spends Analysis by PHI Parameters",
     "icon": "assignment",
     "path": "spend-analysis-view",
     "config_path": "assets/dashboard-config/spend-analysis-view.json"

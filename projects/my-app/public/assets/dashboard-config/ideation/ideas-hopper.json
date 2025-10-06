@@ -78,8 +78,8 @@
           "downloadDataUrl":"/phe/spriced/application/ideation-export",
           "downloadFunctionName":"IdeationExportService",
           "note":"** - Mandatory fields ; Project score is auto calculated",
-          "viewNote":"View all the ideas",
-          "editNote":"Add/ Edit an idea to the hopper"
+          "viewNote":"View and compare projects",
+          "editNote":"Add/delete/modify projects"
         }
       ]
     }
