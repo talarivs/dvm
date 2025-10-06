@@ -1,29 +1,31 @@
 <div class="container">
   <div class="close-btn">
-      <ngx-datatable
-        class="material"
-        [rows]="rows?.[0]?.records || rows"
-        [columnMode]="columnMode"
-        [headerHeight]="30"
-        [footerHeight]="20"
-        rowHeight="auto"
-      >
-        <ng-container *ngFor="let header of data.headers">
-          <ngx-datatable-column
-            [name]="header.label"
-            [prop]="header.key"
-            [flexGrow]="header.flexGrow || 1"
-            [width]="header.width || 160"
-          >
-          </ngx-datatable-column>
-        </ng-container>
-      </ngx-datatable>
-
-      <!-- Spinner overlay -->
-      <div class="spinner-overlay" *ngIf="isLoading">
-        <mat-progress-spinner mode="indeterminate" diameter="40"></mat-progress-spinner>
-      </div>
-
     <mat-icon mat-dialog-close>close</mat-icon>
   </div>
+  <ngx-datatable
+    class="material"
+    [rows]="rows?.[0]?.records || rows"
+    [columnMode]="columnMode"
+    [headerHeight]="30"
+    [footerHeight]="20"
+    rowHeight="auto"
+  >
+    <ng-container *ngFor="let header of data.headers">
+      <ngx-datatable-column
+        [name]="header.label"
+        [prop]="header.key"
+        [width]="header.width || 180"
+      >
+      </ngx-datatable-column>
+    </ng-container>
+  </ngx-datatable>
+
+  <!-- Spinner overlay -->
+  <div class="spinner-overlay" *ngIf="isLoading">
+    <mat-progress-spinner
+      mode="indeterminate"
+      diameter="40"
+    ></mat-progress-spinner>
+  </div>
 </div>
+<!-- </div> -->

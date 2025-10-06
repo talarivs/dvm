@@ -20,7 +20,7 @@ import { Subject, takeUntil } from 'rxjs';
 })
 export class PopupTableComponent {
   grandTotal: number = 0;
-  columnMode: ColumnMode = ColumnMode.standard;
+  columnMode: ColumnMode = ColumnMode.force;
   rows: any;
   private unSubscribe$: Subject<void> = new Subject();
 

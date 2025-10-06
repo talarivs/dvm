@@ -27,6 +27,7 @@ import { LegendTableComponent } from '../global-components/legend-table/legend-t
 import { ScatterChartComponent } from '../chart-components/scatter-chart/scatter-chart.component';
 import { ProductScoreConfigComponent } from '../chart-components/product-score-config/product-score-config.component';
 import { TreeChartComponent } from '../chart-components/tree-chart/tree-chart.component';
+import { HorizontalGroupedBarChartComponent } from '../chart-components/horizontal-grouped-bar-chart/horizontal-grouped-bar-chart.component';
 
 @Injectable({
     providedIn: 'root'
@@ -76,7 +77,7 @@ export class ChartRendererService {
                 break;
             case 'tree-drill-down':
                 component = TreeDrillDownComponent;
-                break;    
+                break;
             case 'horizontal-bar-chart':
                 component = HorizontalBarChartComponent;
                 break;
@@ -113,10 +114,10 @@ export class ChartRendererService {
             case 'dynamic-table':
                 component = DynamicTableComponent;
                 break;
-                 
+
             case 'sidebar':
                 component = SideNavbarComponent;
-                break;  
+                break;
             case 'legend-table':
                 component = LegendTableComponent;
                 break;
@@ -128,6 +129,9 @@ export class ChartRendererService {
                 break;
             case 'tree-chart':
                 component = TreeChartComponent;
+                break;
+            case 'horizontal-grouped-bar-chart':
+                component = HorizontalGroupedBarChartComponent;
                 break;
             default:
                 console.error(`Unknown chart type: ${type}`);

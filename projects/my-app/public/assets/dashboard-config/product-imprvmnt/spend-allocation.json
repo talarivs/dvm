@@ -1,0 +1,48 @@
+{
+    "dashboard-name": "Spend Allocation Realization",
+    "clearGlobalFilters": true,
+    "customFilters": {
+        "content": [
+            {
+                "name": "Segment",
+                "key": "cleaned_vertical",
+                "type": "dropdown",
+                "isMultiSelect": true,
+                "apiUrl": "/api/v1/phm",
+                "functionName": "SegmentDropdownRead",
+                "respKey": "segments",
+                "includeMasterFilter": true
+            },
+            {
+                "name": "Platform",
+                "key": "final_em",
+                "type": "dropdown",
+                "isMultiSelect": true,
+                "apiUrl": "/api/v1/phm",
+                "functionName": "PlatformDropdownRead",
+                "respKey": "platforms",
+                "dependsOn": "cleaned_vertical",
+                "includeMasterFilter": true
+            }
+        ]
+    },
+    "pageContent": [
+        {
+            "id": "row2",
+            "columns": [
+                {
+                    "widgetId": "barchart",
+                    "type": "horizontal-grouped-bar-chart",
+                    "title": "Spend Allocation Realization",
+                    "class": " col-12 col-md-6 col-sm-12 col-lg-12",
+                    "apiUrl": "/api/v1/phm",
+                    "functionName": "SpendEffectivenessRead",
+                    "xAxis": "Spend ($M)",
+                    "yAxis": "Combined SE",
+                    "height": "60vh",
+                    "responseKey":"responseData"
+                }
+            ]
+        }
+    ]
+}
