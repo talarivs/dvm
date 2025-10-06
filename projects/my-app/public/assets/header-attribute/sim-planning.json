@@ -6,7 +6,8 @@
                 "text_align": "left",
                 "prop": "title",
                 "width": 600,
-                "editable": true
+                "editable": true,
+                "isNull": false
             },
             {
                 "name": "Segment",
@@ -269,7 +270,8 @@
                 "text_align": "left",
                 "prop": "title",
                 "width": 600,
-                "editable": true
+                "editable": true,
+                "isNull": false
             },
             {
                 "name": "Segment",
@@ -496,7 +498,8 @@
                 "text_align": "left",
                 "prop": "title",
                 "width": 600,
-                "editable": true
+                "editable": true,
+                "isNull": false
             },
             {
                 "name": "Segment",
@@ -723,7 +726,8 @@
                 "text_align": "left",
                 "prop": "title",
                 "width": 600,
-                "editable": true
+                "editable": true,
+                "isNull": false
             },
             {
                 "name": "Segment",

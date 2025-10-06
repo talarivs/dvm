@@ -99,18 +99,18 @@
         style="cursor: pointer; width: 28px"
         >cloud_download</mat-icon
       >
-      <mat-icon
+      <!-- <mat-icon
         *ngIf="data.upload && isEditMode"
         class="toolbar-item"
         matTooltip="Download Sample CSV"
         (click)="downloadCSV()"
         style="cursor: pointer"
         >download</mat-icon
-      >
+      > -->
       <mat-icon
         *ngIf="data.upload && isEditMode"
         class="toolbar-item"
-        matTooltip="Upload File"
+        matTooltip="Upload File in CSV Format"
         (click)="upload()"
         style="cursor: pointer"
         >upload</mat-icon

@@ -11,9 +11,9 @@ export const Menu: any = {
       ],
     },
     { name: 'KBF Survey', icon: 'list_alt', path: '/survey' },
-    { name: 'Audit Survey', icon: 'check_circle', path: '/audit' },
+    //{ name: 'Audit Survey', icon: 'check_circle', path: '/audit' },
     {
-      name: 'Improvement Tracking',
+      name: 'PHI Comparision',
       icon: 'track_changes',
       path: '/impr-tracking-a-a'
     },
