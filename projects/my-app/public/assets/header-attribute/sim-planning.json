@@ -2,6 +2,12 @@
     "vpcr": {
         "headers": [
             {
+                "name": "Source",
+                "prop": "source",
+                "width": 110,
+                "editable": false
+            },
+            {
                 "name": "Project Title",
                 "text_align": "left",
                 "prop": "title",
@@ -236,6 +242,7 @@
             }
         ],
         "attributes": [
+            "source",
             "uuid",
             "vpcr_number",
             "title",
@@ -265,6 +272,12 @@
     },
     "vpi": {
         "headers": [
+            {
+                "name": "Source",
+                "prop": "source",
+                "width": 110,
+                "editable": false
+            },
             {
                 "name": "Project Title",
                 "text_align": "left",
@@ -326,7 +339,10 @@
                     "Zone 2",
                     "Zone 3",
                     "Zone 4"
-                ]
+                ],
+                "info": true,
+                "tooltip": "imageTooltip",
+                "tooltipUrl": "assets/images/zone-definition.png"
             },
             {
                 "name": "Emissions",
@@ -361,6 +377,7 @@
                 "prop": "payback_period",
                 "editable": true,
                 "type": "dropdown",
+                "width": 230,
                 "list": [
                     "Payback =< 1 year",
                     "1 year < Payback =< 2 years",
@@ -464,6 +481,7 @@
             }
         ],
         "attributes": [
+            "source",
             "uuid",
             "vpcr_number",
             "title",
@@ -493,6 +511,12 @@
     },
     "pps/implementation": {
         "headers": [
+            {
+                "name": "Source",
+                "prop": "source",
+                "width": 110,
+                "editable": false
+            },
             {
                 "name": "Project Title",
                 "text_align": "left",
@@ -589,6 +613,7 @@
                 "prop": "payback_period",
                 "editable": true,
                 "type": "dropdown",
+                "width": 230,
                 "list": [
                     "Payback =< 1 year",
                     "1 year < Payback =< 2 years",
@@ -692,6 +717,7 @@
             }
         ],
         "attributes": [
+            "source",
             "uuid",
             "vpcr_number",
             "title",
@@ -721,6 +747,12 @@
     },
     "fap": {
         "headers": [
+            {
+                "name": "Source",
+                "prop": "source",
+                "width": 110,
+                "editable": false
+            },
             {
                 "name": "Project Title",
                 "text_align": "left",
@@ -782,7 +814,10 @@
                     "Zone 2",
                     "Zone 3",
                     "Zone 4"
-                ]
+                ],
+                "info": true,
+                "tooltip": "imageTooltip",
+                "tooltipUrl": "assets/images/zone-definition.png"
             },
             {
                 "name": "Emissions",
@@ -920,6 +955,7 @@
             }
         ],
         "attributes": [
+            "source",
             "uuid",
             "vpcr_number",
             "title",

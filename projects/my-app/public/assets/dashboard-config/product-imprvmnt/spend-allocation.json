@@ -4,16 +4,6 @@
     "customFilters": {
         "content": [
             {
-                "name": "Segment",
-                "key": "cleaned_vertical",
-                "type": "dropdown",
-                "isMultiSelect": true,
-                "apiUrl": "/api/v1/phm",
-                "functionName": "SegmentDropdownRead",
-                "respKey": "segments",
-                "includeMasterFilter": true
-            },
-            {
                 "name": "Platform",
                 "key": "final_em",
                 "type": "dropdown",
@@ -21,8 +11,29 @@
                 "apiUrl": "/api/v1/phm",
                 "functionName": "PlatformDropdownRead",
                 "respKey": "platforms",
-                "dependsOn": "cleaned_vertical",
                 "includeMasterFilter": true
+            },
+            {
+                "name": "Start Quarter",
+                "key": "start_quarter",
+                "type": "dropdown",
+                "data": [
+                {
+                    "viewValue": "Q1 2025",
+                    "quarter_year": ["Q1 2025"]
+
+                }]
+            },
+            {
+                "name": "End Quarter",
+                "key": "end+quarter",
+                "type": "dropdown",
+                "data": [
+                {
+                    "viewValue": "Q2 2025",
+                    "quarter_year": ["Q2 2025"]
+
+                }]
             }
         ]
     },
@@ -38,7 +49,7 @@
                     "apiUrl": "/api/v1/phm",
                     "functionName": "SpendEffectivenessRead",
                     "xAxis": "Spend ($M)",
-                    "yAxis": "Combined SE",
+                    "yAxis": "Spend Effectiveness",
                     "height": "60vh",
                     "responseKey":"responseData"
                 }
