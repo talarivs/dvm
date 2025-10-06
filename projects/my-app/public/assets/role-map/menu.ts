@@ -37,7 +37,7 @@ export const Menu: any = {
           path: '/spend-analysis',
         },
         {
-          name: 'Spend Analysis Projects',
+          name: 'Spends analysis by PHI Parameters',
           icon: 'dashboard',
           path: '/spend-analysis-view',
         },
