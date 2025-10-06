@@ -29,8 +29,20 @@
     </div>
   </div>
 
-  <div style="display: flex; justify-content: flex-end" *ngIf="note">
-    Note:<strong class="note">{{ note }}</strong>
+  <div style="display: flex; justify-content: flex-end;gap:4px;margin-bottom: 4px;">
+    <div *ngIf="note">
+      Note:<strong class="note">{{ note }}</strong>
+    </div>
+    <button
+      *ngIf="isEditMode"
+      matTooltip="Save"
+      (click)="save()"
+      class="btn"
+      [disabled]="!changed"
+      style="cursor: pointer"
+    >
+      Save
+    </button>
   </div>
 
   <!-- Toolbar -->
@@ -125,14 +137,14 @@
         >add</mat-icon
       >
 
-      <mat-icon
+      <!-- <mat-icon
         *ngIf="isEditMode"
         class="toolbar-item"
         matTooltip="Save"
         (click)="save()"
         style="cursor: pointer"
         >save</mat-icon
-      >
+      > -->
 
       <mat-icon
         *ngIf="isEditMode"

@@ -119,6 +119,12 @@ export const routes: Routes = [
     data: { configFile: 'product-imprvmnt/spend-effectiveness.json' },
   },
   {
+    path: 'spend-allocation',
+    component: DashboardComponent,
+    canActivate: [AuthGuard],
+    data: { configFile: 'product-imprvmnt/spend-allocation.json' },
+  },
+  {
     path: 'impr-tracking-a-e',
     component: DashboardComponent,
     canActivate: [AuthGuard],

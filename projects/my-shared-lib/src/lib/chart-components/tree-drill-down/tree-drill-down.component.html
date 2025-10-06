@@ -50,6 +50,11 @@
     </div>
 
     <div *ngIf="!hasError && !loading">
+     <div *ngIf="data.periodType === 'combined'" style="display: flex;justify-content: flex-end; margin-bottom: 10px; font-weight: 500; color: #333;gap: 5%;">
+  <span style="font-weight: 600;">{{filters?.start_date}}</span> |
+  <span style="font-weight: 600;">{{filters?.end_date}}</span>
+</div>
+
       <div class="custom-legend" *ngIf="data.editable">
         <div class="legend-item">
           <div
