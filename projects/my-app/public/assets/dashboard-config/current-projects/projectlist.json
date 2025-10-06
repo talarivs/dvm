@@ -39,7 +39,7 @@
                 "name": "Project Type",
                 "key": "source",
                 "type": "dropdown",
-                "isMultiSelect": false,
+                "isMultiSelect": true,
                 "apiUrl": "/api/v1/phm",
                 "functionName": "SourceDropdownReadService",
                 "respKey": "sources",
@@ -77,7 +77,7 @@
                         },
                         {
                             "name": "Project Title",
-"text_align":"left",
+                            "text_align":"left",
                             "prop": "title",
                             "width": 500,
                             "editable": true
@@ -127,7 +127,7 @@
                             "prop": "year_1_volumes",
                             "editable": true,
                             "info": true,
-                            "tooltipText": "Please select one platform which is most affected/ benefitted by the projects/ ideas"
+                            "tooltipText": "Refers to engine volumes or affected part volumes as entered in Clarity"
 
                         },
                         {

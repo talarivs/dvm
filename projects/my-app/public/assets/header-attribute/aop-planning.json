@@ -338,7 +338,9 @@
           "QSK95",
           "QST30",
           "V903"
-        ]
+        ],
+        "info": true,
+        "tooltipText": "Please select one platform which is most affected/ benefitted by the projects/ ideas"
       },
       {
         "name": "Zone",
@@ -353,7 +355,8 @@
           "Zone 4"
         ],
         "info": true,
-        "tooltipText": "Please select one platform which is most affected/ benefitted by the projects/ ideas"
+        "tooltip": "imageTooltip",
+        "tooltipUrl": "assets/images/zone-definition.png"
       },
       {
         "name": "New/Carry Over",
@@ -403,7 +406,7 @@
       {
         "name": "PHI parameter impacted",
         "prop": "final_phi_parameter",
-        "width": 200,
+        "width": 240,
         "editable": true,
         "type": "dropdown",
          "list": [
@@ -449,7 +452,7 @@
       {
         "name": "Payback Period (Years)",
         "prop": "payback_period",
-        "width": 200,
+        "width": 230,
         "editable": true,
         "type": "dropdown",
         "list": [
@@ -463,7 +466,8 @@
       {
         "name": "Remarks",
         "prop": "comment",
-        "editable": true
+        "editable": true,
+        "width": 400
       },
       {
         "name": "Move To",
@@ -505,7 +509,7 @@
       {
         "name": "Project Title",
         "text_align": "left",
-        "width": 600,
+        "width": 500,
         "prop": "title",
         "info": true,
         "tooltip": "imageTooltip",
@@ -708,7 +712,8 @@
       {
         "name": "Global/Region Deployed/Affected OEM",
         "prop": "region",
-        "editable": true
+        "editable": true,
+        "width": 380
       },
       {
         "name": "Covered Volumes",
@@ -732,13 +737,15 @@
         "name": "Investment Estimate ($M)",
         "prop": "investment_estimate",
         "editable": true,
-        "type": "number"
+        "type": "number",
+        "width": 240
       },
       {
         "name": "Estimated Completion Date",
         "prop": "revised_implementation_date",
         "editable": true,
-        "type": "date"
+        "type": "date",
+        "width": 250
       },
       {
         "name": "Criticality",

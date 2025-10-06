@@ -73,7 +73,6 @@ export const RoleMenu: any = {
     '/simulate2',
     '/impr-tracking-a-a',
     '/impact-on-phi-a-a',
-    '/spend-effectiveness',
-    '/set-future-expectations'
-  ]
+    '/spend-effectiveness'
+    ]
 };
