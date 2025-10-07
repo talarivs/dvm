@@ -10,8 +10,13 @@
    
     <div class="d-flex align-items-center gap-3">
        <div style="font-weight: 500;">Welcome, {{ username }} </div>
-        <div class="vl hidden lg:block mt-2"></div>
-      <button mat-icon-button (click)="logout()" title="Logout" class="text-black" style="color: white;">
+        <div class="vl hidden lg:block"></div>
+
+        <button mat-icon-button style="color: white;" title="Help" (click)="goToLink()">
+          <mat-icon class="icon-size_home">help_outline</mat-icon>
+        </button>
+
+      <button mat-icon-button (click)="logout()" title="Logout"  style="color: white;">
         <mat-icon>logout</mat-icon>
       </button>
     </div>
