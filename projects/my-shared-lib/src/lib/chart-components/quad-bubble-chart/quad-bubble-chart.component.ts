@@ -175,7 +175,10 @@ export class QuadBubbleChartComponent implements OnInit {
           const competitor = params.data.keyCompetitor
             ? `<div><strong>Key Competitor:</strong> ${params.data.keyCompetitor}</div>`
             : '';
-
+          const marketShare =
+            params.data.marketShare !== null && params.data.marketShare !== undefined
+              ? `<div><strong>Market Share:</strong> ${params.data.marketShare}</div>`
+              : '';
           return `
     <div style="padding: 8px 12px; border-radius: 8px; background: rgba(50, 50, 50); color: #fff; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);">
       <div style="font-size: 14px; font-weight: 600; margin-bottom: 6px; color: #FFD700;">
@@ -185,6 +188,7 @@ export class QuadBubbleChartComponent implements OnInit {
       <div><strong>Financial Significance:</strong> ${params.value[1]}</div>
       <div><strong>Revenue ($M):</strong> <span style="color: #4CAF50;">${params.value[2]}</span></div>
       ${competitor}
+      ${marketShare}
     </div>
   `;
         }
@@ -313,7 +317,7 @@ export class QuadBubbleChartComponent implements OnInit {
                 simultedData,
                 resp.responseData[0].simulation
               );
-              this.service.setDrilldownData(combinedDrillDownData);
+              this.service.setDrilldownData({ data: combinedDrillDownData });
             });
           this.cdr.detectChanges();
         });
