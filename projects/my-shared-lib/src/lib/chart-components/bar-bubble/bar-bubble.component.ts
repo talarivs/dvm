@@ -287,12 +287,12 @@ export class BarBubbleComponent {
           maxHeight: '100vh',
           data: {
             headers: [
+              { key: 'VPCR NUMBER', label: 'VPCR Number' },
               { key: 'title', label: 'Title', width: 600 },
               { key: 'final_em', label: 'Engine Model' },
               { key: 'cleaned_vertical', label: 'Vertical' },
               { key: 'savings', label: 'Savings' },
               { key: 'total_cost', label: 'Total Cost' },
-              { key: 'VPCR NUMBER', label: 'VPCR Number' }
             ],
             filter: {
               cost_interval: [this.normalizeCostInterval(params.name)],

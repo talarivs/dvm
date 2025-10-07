@@ -48,7 +48,7 @@ export class HorizontalGroupedBarChartComponent {
       this.myChart = echarts.init(chartDom);
     }
     this.myChart.showLoading();
-    this.renderChart();
+    this.renderChart(filters);
     // this.configService.getApi(this.data.apiUrl, this.data.functionName, filters, this.data)
     //   .pipe(takeUntil(this.unSubscribe$))
     //   .subscribe({
@@ -80,10 +80,10 @@ export class HorizontalGroupedBarChartComponent {
     //   });
   }
 
-  private renderChart(): void {
+  private renderChart(filters?: any): void {
     this.myChart.hideLoading();
 
-    const data = [
+    const rawdata = [
       {
         model: '855 GAS',
         type: 'Core/Niche',
@@ -175,6 +175,9 @@ export class HorizontalGroupedBarChartComponent {
         planned: { ct: 10, sourcing: 35, mfg: 20, quality: 35 },
       },
     ];
+    const selectedModels = filters.final_em;
+
+    const data = selectedModels.includes('All','') ? rawdata : rawdata.filter(item => selectedModels.includes(item.model));
     const typeColors: Record<string, string> = {
       Growth: '#3BA272', // Green
       'Core/Niche': '#4A90E2', // Blue
@@ -507,7 +510,6 @@ export class HorizontalGroupedBarChartComponent {
         { ...createPlannedSeries('quality', 2, 2, 2) },
         { ...createPlannedSeries('mfg', 3, 3, 3) },
       ],
-     
       tooltip: {
         trigger: 'axis',
         axisPointer: { type: 'shadow' },
