@@ -9,6 +9,7 @@ import { GlobalFilterComponent } from '../../../../my-shared-lib/src/lib/global-
 import { Subscription } from 'rxjs';
 import { GlobalFilterService } from '../../../../my-shared-lib/src/lib/shared-services/global-filter-service';
 import { PlatformService } from '../../../../my-shared-lib/src/lib/shared-services/platform.service';
+import { environment } from '../../environments/environment';
 
 @Component({
   selector: 'app-dashboard',
@@ -45,7 +46,7 @@ export class DashboardComponent implements OnInit {
     // if (data['configFile']) {
     //   this.configFileName = data['configFile'];
     // }
-  const projectId = 'oh';
+  const projectId = environment.PROJECT_ID;
   const appId = this.route.snapshot.data['dvmWorkflowAppId'] || 'customer-overview';
 
     this.globalFilterService.updateAllFilters({
