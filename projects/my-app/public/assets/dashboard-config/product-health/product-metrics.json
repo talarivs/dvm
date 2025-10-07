@@ -85,7 +85,8 @@
           "download": true,
           "resize": true,
           "updateOnclick":true,
-          "showYear":true
+          "showYear":true,
+          "note1":true
         },
         {
           "widgetId": "widget12",

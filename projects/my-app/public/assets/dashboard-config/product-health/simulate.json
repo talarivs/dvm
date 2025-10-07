@@ -47,8 +47,9 @@
           "status": false,
           "setDrillDown": true,
           "updateOnclick":true,
-          "showYear":true
-
+          "showYear":true,
+          "note2":true,
+          "note3":true
         },
         {
           "widgetId": "widget12",
