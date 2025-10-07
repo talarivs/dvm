@@ -38,7 +38,7 @@
         <span *ngIf="item.key == 'under'">Underperforming</span>
       </div>
     </div>
-    <div class="chart-note">
+    <div class="chart-note" *ngIf="data.note1 || data.note2 || data.note3">
       <strong>Notes:</strong>
       <ul style="margin: 4px 0 0 16px; padding: 0">
         <li *ngIf="data.note1">
