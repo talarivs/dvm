@@ -60,7 +60,7 @@
                     "apiUrl": "/api/v1/phm",
                     "functionName": "SpendEffectivenessRead",
                     "xAxis": "Spend ($M)",
-                    "yAxis": "Change Effectiveness",
+                    "yAxis": "Spend Effectiveness",
                     "height": "60vh",
                     "responseKey":"responseData"
                 }
