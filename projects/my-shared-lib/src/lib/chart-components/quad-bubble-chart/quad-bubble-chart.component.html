@@ -3,18 +3,21 @@
     <div
       class="card-title d-flex flex-row justify-content-between align-items-center"
     >
-    <div>
-      <strong *ngIf="data.showYear">Q2 2025</strong>
-      
-    </div>
+      <div>
+        <strong *ngIf="data.showYear">Q2 2025</strong>
+      </div>
       <h4 style="margin: 0">{{ data.title }}</h4>
-      <mat-icon *ngIf="data.download" style="cursor: pointer;" matTooltip="Download scores" (click)="download()"
+      <mat-icon
+        *ngIf="data.download"
+        style="cursor: pointer"
+        matTooltip="Download scores"
+        (click)="download()"
         >download</mat-icon
       >
       <div *ngIf="!data.download"></div>
     </div>
   </div>
-<div class="card-body">
+  <div class="card-body">
     <div *ngIf="editable" class="year"><strong>Q2 2025</strong></div>
     <div
       echarts
@@ -36,10 +39,16 @@
       </div>
     </div>
     <div class="chart-note">
-      <strong>Note: </strong>Only the engine models that are sold in this
-      quarter are displayed.Revenue and Aftermarket revenue have different
-      intervals for mining and non-mining.
+      <strong>Notes:</strong>
+      <ul style="margin: 4px 0 0 16px; padding: 0">
+        <li *ngIf="data.note1">
+          Only the engine models that are sold in this quarter are displayed.
+          Revenue and Aftermarket revenue have different intervals for mining
+          and non-mining.
+        </li>
+        <li *ngIf="data.note2">S_Xx labelled one is the simulated bubble.</li>
+        <li *ngIf="data.note3">The least level values are editable.</li>
+      </ul>
     </div>
   </div>
 </div>
-
