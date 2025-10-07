@@ -1,27 +1,46 @@
 {
-    
-    "customer": [
+    "company": [],
+    "department": [],
+    "entity_3": [],
+    "entity_4": [],
+    "entity_5": [],
+    "entity_6": [],
+    "entity_7": [],
+    "entity_8": [],
+    "entity_9": [],
+    "entity_10": [],
+    "entity_11": [],
+    "entity_12": [],
+    "entity_13": [],
+    "entity_14": [],
+    "entity_15": [],
+    "entity1": [],
+    "workflow_store": [
         {
-            "name": "Customer Deam 1"
-        },
-        {
-            "name": "Customer Deam 2"
+            "name": "filterA"
         }
     ],
-    "product": [
+    "customer_header": [
         {
-            "name": "Product Deam 1"
+            "name": "filterA"
         }
     ],
-    "sales": [
+    "transient_table": [],
+    "audit_trace": [
         {
-            "name": "Sales Deam 1"
-        },
+            "name": "get_status"
+        }
+    ],
+    "invoice_header": [],
+    "invoice_line": [],
+    "example_table": [
         {
-            "name": "Sales Deam 2"
-        },
+            "name": "filterB"
+        }
+    ],
+    "entity_store": [
         {
-            "name": "Sales Deam 3"
+            "name": "filterA"
         }
     ]
 }

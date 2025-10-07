@@ -34,6 +34,11 @@
                     "apiUrl": "/api/v1/svm/data",
                     "isPagination": true,
                     "useQueryParam": true,
+                    "embedQueryParams": true,
+                    "embeddedParams": [
+                        "entity",
+                        "filterName"
+                    ],
                     "isEditable": false,
                     "method": "post",
                     "dependsOnFilters": [

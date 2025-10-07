@@ -222,13 +222,33 @@ createPayload(filters: { [key: string]: any } = {}, entity: string = '', filterN
 
 
 getApi(url: string, filters?: any, data?: any, method = 'post'): Observable<any> {
+    const queryParamsForHttp = { ...(filters?.queryParams || {}) };
+
+    if (data?.embedQueryParams && Array.isArray(data.embeddedParams)) {
+      const embeddedParts = [];
+      for (const paramName of data.embeddedParams) {
+        if (queryParamsForHttp[paramName]) {
+          embeddedParts.push(queryParamsForHttp[paramName]);
+          delete queryParamsForHttp[paramName]; // Remove from query params copy
+        }
+      }
+      if (embeddedParts.length > 0) {
+        // Ensure there are no trailing slashes on the base url
+        const baseUrl = url.endsWith('/') ? url.slice(0, -1) : url;
+        url = [baseUrl, ...embeddedParts].join('/');
+      }
+    }
     let payload;
     if (data?.skipDefaultPayload) {
-      const requestParams = filters?.requestParams;
-      if (requestParams && Object.keys(requestParams).length > 0) {
-        payload = requestParams;
+      if (data.customPayload) {
+        payload = data.customPayload;
       } else {
-        payload = null;
+        const requestParams = filters?.requestParams;
+        if (requestParams && Object.keys(requestParams).length > 0) {
+          payload = requestParams;
+        } else {
+          payload = null;
+        }
       }
     } else {
       payload = {
@@ -245,7 +265,7 @@ getApi(url: string, filters?: any, data?: any, method = 'post'): Observable<any>
       };
     }
   
-    const queryParams = this.buildQueryParams(filters?.queryParams || {});
+    const queryParams = this.buildQueryParams(queryParamsForHttp);
   
     return method === 'post'
       ? this.http.post<any>(url, payload, { params: queryParams })

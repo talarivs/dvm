@@ -10,7 +10,7 @@
     "icon": "assignment",
     "path": "/svm-request",
     "config_path": "assets/dashboard-config/svm-request.json",
-    "apiUrl": "https://dev-sit-svm.alpha.simadvisory.com/api/v1/svm/workflow",
+    "apiUrl": "https://dev-sit-svm.alpha.simadvisory.com/api/v1/svm/platform/workflow_store/filterA/workflows",
     "children": [],
     "functionName": "DropdownWorkflowRead",
     "version": "1.0",
@@ -30,6 +30,7 @@
     "children": [],
     "functionName": "DropdownEntityRead",
     "version": "1.0",
+    "method": "post",
     "attributeNames": [
       "payload"
     ],

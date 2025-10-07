@@ -50,10 +50,12 @@
   color: white !important;
   cursor: pointer;
   transition: transform 0.2s ease, background-color 0.2s ease;
+  text-decoration: none;
 
   &:hover {
     background-color: rgba(255, 255, 255, 0.12);
     transform: translateX(2px);
+    text-decoration: none;
   }
 
   mat-icon {
@@ -135,7 +137,8 @@
   font-weight: 400;
   padding: 8px 12px 8px 24px; /* Reduced indentation to 24px */
   gap: 10px;
-  /* Removed white-space: normal; and word-break: break-word; from here */
+  white-space: normal; /* Allow text to wrap to the next line */
+  word-break: break-word; /* Break long words that would overflow */
   overflow: visible; /* Allow content to wrap */
   text-overflow: clip; /* No ellipsis for wrapped text */
   height: auto; /* Allow height to adjust */

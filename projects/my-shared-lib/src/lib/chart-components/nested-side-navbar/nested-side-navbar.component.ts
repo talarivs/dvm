@@ -113,7 +113,7 @@ export class NestedSideNavbarComponent {
       // For other items, use the existing logic with configService
       this.configService.getApi(parentItem.apiUrl, {}, parentItem, parentItem.method)
         .subscribe(response => {
-          const items = response.data || [];
+          const items = (Array.isArray(response) && response[0]?.data) || response?.data || [];
           parentItem.children = items.map((name: string) => ({
             name: name,
             path: parentItem.path,

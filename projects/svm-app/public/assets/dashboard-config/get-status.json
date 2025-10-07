@@ -27,24 +27,27 @@
             "columns": [
                 {
                     "widgetId": "widgetTable",
-                    "functionName": "GetStatus",
-                    "version": "1.0",
-                    "attributeNames": [
-                        "workflow_id",
-                        "commit_status",
-                        "transaction_start_time",
-                        "transaction_end_time",
-                        "error_stack"
-                    ],
-                    "entity": "audit_trace",
                     "type": "dynamic-edit-table",
                     "class": "col-12 col-md-5 col-sm-12 col-lg-12",
                     "title": "cspec-table",
-                    "apiUrl": "/api/v1/svm/get-status",
+                    "apiUrl": "/spriced/platform/audit_trace/get_status",
                     "isPagination": true,
                     "useQueryParam": true,
+                    "embedQueryParams": true,
+                    "embeddedParams": [
+                        "workflowName"
+                    ],
                     "isEditable": false,
-                    "method": "post"
+                    "method": "post",
+                    "skipDefaultPayload": true,
+                    "customPayload": {
+                        "commit_status": [
+                            [
+                                "COMMIT_SUCCESS",
+                                "COMMIT_ROLLBACK"
+                            ]
+                        ]
+                    }
                 }
             ]
         }
