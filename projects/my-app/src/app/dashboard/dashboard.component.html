@@ -22,6 +22,16 @@
     <mat-icon>filter_alt</mat-icon><span>Reset Filter</span>
   </div>
   </div>
+    @if(!!configurations?.notes) {
+   <div class="note">
+      <strong>Notes:</strong>
+      <ul style="margin: 4px 0 0 16px; padding: 0">
+        <li *ngFor="let item of configurations.notes">
+          {{item}}
+        </li>
+      </ul>
+    </div>
+  }
    @if(!!configurations?.buttons) {
   <app-button [data]="configurations?.buttons"></app-button>
   }

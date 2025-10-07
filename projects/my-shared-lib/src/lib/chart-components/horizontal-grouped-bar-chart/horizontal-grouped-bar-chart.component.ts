@@ -4,10 +4,11 @@ import { Subject, auditTime, filter, takeUntil } from 'rxjs';
 import { ConfigService } from '../../shared-services/config.service';
 import { GlobalService } from '../../shared-services/global.service';
 import * as echarts from 'echarts';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'lib-horizontal-grouped-bar-chart',
-  imports: [DataErrorComponent],
+  imports: [DataErrorComponent, CommonModule],
   templateUrl: './horizontal-grouped-bar-chart.component.html',
   styleUrl: './horizontal-grouped-bar-chart.component.scss',
 })
@@ -176,13 +177,28 @@ export class HorizontalGroupedBarChartComponent {
       },
     ];
     const selectedModels = filters.final_em;
+    const selectedTypes = filters.product_portfolio;
+    const data = rawdata.filter(item => {
+      const modelMatches =
+        selectedModels.includes('All') || selectedModels.length === 0
+          ? true
+          : selectedModels.includes(item.model);
 
-    const data = selectedModels.includes('All','') ? rawdata : rawdata.filter(item => selectedModels.includes(item.model));
-    const typeColors: Record<string, string> = {
-      Growth: '#3BA272', // Green
-      'Core/Niche': '#4A90E2', // Blue
-      Harvest: '#8B0000', // Orange
-    };
+      const typeMatches =
+        selectedTypes.includes('All') || selectedTypes.length === 0
+          ? true
+          : selectedTypes.includes(item.type);
+
+      return modelMatches && typeMatches;
+    });
+    if(data.length==0)
+    {
+      this.hasError=true
+       this.errorMessage = 'No Data available for the chart.';
+    }
+    else{
+      this.hasError=false
+    }
 
     // const createPlannedSeries = (metric: string, xAxisIndex: number, yAxisIndex: number, gridIndex: number) => ({
     //   name: `Planned`, // Same name for legend grouping
@@ -440,7 +456,7 @@ export class HorizontalGroupedBarChartComponent {
           yAxisIndex: 0,
           itemStyle: {
             color: (params: any) =>
-              typeColors[data[params.dataIndex].type] || '#3BA272',
+              this.typeColors[data[params.dataIndex].type] || '#3BA272',
           },
           barWidth: 20,
           label: {
@@ -458,7 +474,7 @@ export class HorizontalGroupedBarChartComponent {
           yAxisIndex: 1,
           itemStyle: {
             color: (params: any) =>
-              typeColors[data[params.dataIndex].type] || '#3BA272',
+              this.typeColors[data[params.dataIndex].type] || '#3BA272',
           },
           barWidth: 20,
           label: {
@@ -476,7 +492,7 @@ export class HorizontalGroupedBarChartComponent {
           yAxisIndex: 2,
           itemStyle: {
             color: (params: any) =>
-              typeColors[data[params.dataIndex].type] || '#3BA272',
+              this.typeColors[data[params.dataIndex].type] || '#3BA272',
           },
           barWidth: 20,
           label: {
@@ -494,7 +510,7 @@ export class HorizontalGroupedBarChartComponent {
           yAxisIndex: 3,
           itemStyle: {
             color: (params: any) =>
-              typeColors[data[params.dataIndex].type] || '#3BA272',
+              this.typeColors[data[params.dataIndex].type] || '#3BA272',
           },
           barWidth: 20,
           label: {
@@ -545,4 +561,15 @@ export class HorizontalGroupedBarChartComponent {
     this.destroy$.next();
     this.destroy$.complete();
   }
+
+  typeColors: Record<string, string> = {
+    Growth: '#3BA272', // Green
+    'Core/Niche': '#4A90E2', // Blue
+    Harvest: '#8B0000', // Orange
+  };
+
+  typeKeys(): string[] {
+    return Object.keys(this.typeColors);
+  }
+
 }

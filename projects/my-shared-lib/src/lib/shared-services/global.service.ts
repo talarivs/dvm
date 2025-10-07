@@ -101,34 +101,39 @@ export class GlobalService {
     };
     return this.http.post(`${this.apiUrl}/api/v1/phm`, payload);
   }
-  updateFilterSelection(
-    newFilters: { [key: string]: string[] } = {},
-    widgetId?: string,
-  ): void {
-    // Ensure we always work inside the filter object
-    const where: any = this.allFilters?.filter
-      ? { ...this.allFilters.filter }
-      : {};
+updateFilterSelection(
+  newFilters: { [key: string]: string[] } = {},
+  widgetId?: string,
+): void {
+  // Ensure base filter objects exist
+  const existingFilters = this.allFilters?.filter || {};
+  const mergedFilters: any = { ...existingFilters };
 
-    // Merge new filters into filter
-    Object.keys(newFilters).forEach((key) => {
-      const values = newFilters[key];
-      where[key] = values;
-    });
+  // Merge new filters into existing ones
+  Object.keys(newFilters).forEach((key) => {
+    const values = newFilters[key];
 
-    this.customFilters.filter = {
-      ...newFilters
-    };
-    
-    this.allFilters= this.customFilters;
+    if (values && values.length > 0) {
+      mergedFilters[key] = values;
+    } else {
+      // If empty, remove the filter key
+      delete mergedFilters[key];
+    }
+  });
 
-    // Build final payload
-    const payload = {
-      filter: where,
-      widgetId
-    };
-    this.filterSubject.next(payload);
-  }
+  // Update both local filter holders
+  this.customFilters.filter = mergedFilters;
+  this.allFilters = { ...this.allFilters, filter: mergedFilters };
+
+  // Emit final payload
+  const payload = {
+    filter: mergedFilters,
+    widgetId,
+  };
+
+  this.filterSubject.next(payload);
+}
+
   getAllFilters()
   {
     return this.allFilters
@@ -149,7 +154,7 @@ export class GlobalService {
       this.customFilters = { filter: [] };
     }
     const filtersToSend = empty ? this.globalFilters : this.customFilters;
-
+    this.allFilters=filtersToSend;
     this.filterSubject.next({
       ...filtersToSend,
       widgetId: '',

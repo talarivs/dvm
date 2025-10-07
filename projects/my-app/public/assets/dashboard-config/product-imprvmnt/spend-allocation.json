@@ -14,26 +14,50 @@
                 "includeMasterFilter": true
             },
             {
+                "name": "Product Portfolio",
+                "key": "product_portfolio",
+                "type": "dropdown",
+                "isMultiSelect": true,
+                "data": [
+                    {
+                        "viewValue": "Harvest",
+                        "product_portfolio": "Harvest"
+                    },
+                    {
+                        "viewValue": "Core/Niche",
+                        "product_portfolio": "Core/Niche"
+                    },
+                    {
+                        "viewValue": "Growth",
+                        "product_portfolio": "Growth"
+                    }
+                ]
+            },
+            {
                 "name": "Start Quarter",
                 "key": "start_quarter",
                 "type": "dropdown",
                 "data": [
-                {
-                    "viewValue": "Q1 2025",
-                    "quarter_year": ["Q1 2025"]
-
-                }]
+                    {
+                        "viewValue": "Q1 2025",
+                        "quarter_year": [
+                            "Q1 2025"
+                        ]
+                    }
+                ]
             },
             {
                 "name": "End Quarter",
                 "key": "end+quarter",
                 "type": "dropdown",
                 "data": [
-                {
-                    "viewValue": "Q2 2025",
-                    "quarter_year": ["Q2 2025"]
-
-                }]
+                    {
+                        "viewValue": "Q2 2025",
+                        "quarter_year": [
+                            "Q2 2025"
+                        ]
+                    }
+                ]
             }
         ]
     },
@@ -51,7 +75,7 @@
                     "xAxis": "Spend ($M)",
                     "yAxis": "Spend Effectiveness",
                     "height": "60vh",
-                    "responseKey":"responseData"
+                    "responseKey": "responseData"
                 }
             ]
         }
