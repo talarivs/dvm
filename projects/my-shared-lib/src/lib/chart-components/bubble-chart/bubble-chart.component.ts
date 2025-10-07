@@ -84,10 +84,6 @@ export class BubbleChartComponent implements AfterViewInit, OnDestroy {
     this.renderChart()
   }
 
-
-
-
-
   filterData() {
     const data = [
       {
@@ -320,8 +316,8 @@ export class BubbleChartComponent implements AfterViewInit, OnDestroy {
         },
       },
       dataZoom: [
-        { type: 'inside', xAxisIndex: 0 },
-        { type: 'inside', yAxisIndex: 0 },
+        { type: 'inside', xAxisIndex: 0, zoomSpeed: 0.2, },
+        { type: 'inside', yAxisIndex: 0, zoomSpeed: 0.2, },
       ],
       series: [
         {
