@@ -177,7 +177,7 @@ export class QuadBubbleChartComponent implements OnInit {
             : '';
           const marketShare =
             params.data.marketShare !== null && params.data.marketShare !== undefined
-              ? `<div><strong>Market Share:</strong> ${params.data.marketShare}</div>`
+              ? `<div><strong>Market Share:</strong> ${params.data.marketShare}%</div>`
               : '';
           return `
     <div style="padding: 8px 12px; border-radius: 8px; background: rgba(50, 50, 50); color: #fff; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);">
