@@ -144,7 +144,7 @@
                     "includeMasterFilter": true,
                     "downloadDataUrl": "/phe/spriced/application/export",
                     "downloadFunctionName": "ProjectListExportService",
-                    "note":"All projects with spend <$50k have been categorized as Business continuity projects"
+                    "note":["All projects with spend <$50k have been categorized as Business continuity projects"]
 
                 }
             ]
