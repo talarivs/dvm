@@ -15,9 +15,8 @@
         "apiUrl": "/api/v1/phm",
         "functionName": "DropdownMarketSegmentRead",
         "respKey": "segments",
-        "attributeNames": [
-          "cleaned_vertical"
-        ]
+        "attributeNames": ["cleaned_vertical"],
+        "defaultValue": "Mining"
       },
       {
         "name": "Platform",
@@ -28,9 +27,8 @@
         "functionName": "DropdownEngineModelRead",
         "respKey": "engineModels",
         "dependsOn": "cleaned_vertical",
-        "attributeNames": [
-          "final_em"
-        ]
+        "attributeNames": ["final_em"],
+        "defaultValue": "QSK60"
       }
     ]
   },

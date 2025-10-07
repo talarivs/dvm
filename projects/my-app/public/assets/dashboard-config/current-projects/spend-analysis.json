@@ -45,7 +45,8 @@
                 "respKey": "sources",
                 "defaultValue": [
                     "VPCR"
-                ]
+                ],
+                "includeMasterFilter":true
             },
             {
                 "name": "Project Status",
@@ -54,7 +55,8 @@
                 "isMultiSelect": true,
                 "apiUrl": "/api/v1/phm",
                 "functionName": "VpcrStatusDropdownReadService",
-                "respKey": "vpcrStatus"
+                "respKey": "vpcrStatus",
+                "includeMasterFilter":true
             }
         ]
     },
