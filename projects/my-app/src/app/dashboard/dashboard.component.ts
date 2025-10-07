@@ -45,6 +45,9 @@ export class DashboardComponent implements OnInit {
     // if (data['configFile']) {
     //   this.configFileName = data['configFile'];
     // }
+  const projectId = 'oh';
+  const appId = this.route.snapshot.data['dvmWorkflowAppId'] || 'customer-overview';
+
     this.globalFilterService.updateAllFilters({
       queryParams: {},
       requestParams: {},
@@ -55,15 +58,12 @@ export class DashboardComponent implements OnInit {
     this.globalFilterService.resetFilterSelection('customer_spec');
 
   //  Load dashboard config from API
-  this.loadDashboardFromApi();
+  this.loadDashboardFromApi(projectId, appId);
   }
 
-  loadDashboardFromApi() {
-    const projectId = 'oh';
-    const dvmWorkflowAppId = this.route?.snapshot?.routeConfig?.path || 'customer-overview';
-
+  loadDashboardFromApi(projectId: string, appId: string) {
     const configSub = this.platformService
-    .getDashboardConfigFromApi(projectId, dvmWorkflowAppId)
+    .getDashboardConfigFromApi(projectId, appId)
     .subscribe({
       next: (response) => {
         //  API returns an array like:
