@@ -3,20 +3,18 @@
     "filters": {
         "content": [
             {
-                "apiUrl": "/api/v1/svm/workflow",
+                "apiUrl": "/api/v1/svm/workflow_store/filterA/workflows",
                 "name": "Workflow ID",
-                "functionName": "DropdownWorkflowRead",
-                "version": "1.0",
-                "attributeNames": [
-                    "workflows"
-                ],
-                "entity": "workflow_store",
                 "key": "workflowName",
                 "options": "workflow",
                 "type": "dropdown",
                 "isMultiSelect": false,
                 "isQueryParam": true,
-                "method": "post"
+                "method": "post",
+                "skipDefaultPayload": true,
+    "customPayload": {
+                         "functionName": "DropdownWorkflowRead"
+                    }
             }
         ]
     },

@@ -10,7 +10,7 @@
     "icon": "assignment",
     "path": "/svm-request",
     "config_path": "assets/dashboard-config/svm-request.json",
-    "apiUrl": "https://dev-sit-svm.alpha.simadvisory.com/api/v1/svm/workflow_store/filterA/workflows",
+    "apiUrl": "/api/v1/svm/workflow_store/filterA/workflows",
     "children": [],
     "method": "post",
     "submenuAllOptionName": "All Workflows",
@@ -27,11 +27,11 @@
     "icon": "assignment",
     "path": "/get-record",
     "config_path": "assets/dashboard-config/get-record.json",
-    "apiUrl": "https://dev-sit-svm.alpha.simadvisory.com/api/v1/svm/entity_store/filterA/entities",
+    "apiUrl": "/api/v1/svm/entity_store/filterA/entities",
     "children": [],
     "version": "1.0",
     "method": "post",
-    "uuid":[["456", "789", "123", "ABC", "CDE", "EFG", "HIJ"]],
+    "submenuAllOptionName": "Entities",
     "skipDefaultPayload": true,
     "customPayload": {
                          "uuid":[["456", "789", "123", "ABC", "CDE", "EFG", "HIJ"]]

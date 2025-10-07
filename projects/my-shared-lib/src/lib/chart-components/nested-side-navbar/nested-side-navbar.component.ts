@@ -73,8 +73,8 @@ export class NestedSideNavbarComponent {
   }
 
   loadSidenavConfig() {
-    this.http
-      .get<any[]>('assets/side-navbar-config/nested-sidenav.config.json')
+    this.configService
+      .getSidenavConfig('nested-sidenav.config.json')
       .subscribe((data) => {
         this.menuItems = data;
         this.menuItems.forEach(item => {

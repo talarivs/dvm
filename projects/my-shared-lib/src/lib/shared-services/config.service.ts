@@ -23,6 +23,15 @@ export class ConfigService {
     );
   }
 
+  getSidenavConfig(configFileName: string): Observable<any> {
+    return this.http.get(`/assets/side-navbar-config/${configFileName}`).pipe(
+      map(config => {
+        this._prependBaseUrl(config);
+        return config;
+      })
+    );
+  }
+
   private _prependBaseUrl(config: any) {
     if (!config || typeof config !== 'object') {
       return;
