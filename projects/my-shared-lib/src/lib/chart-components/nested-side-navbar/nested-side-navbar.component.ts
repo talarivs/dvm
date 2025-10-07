@@ -35,7 +35,7 @@ import { OverlayModule } from '@angular/cdk/overlay';
   styleUrl: './nested-side-navbar.component.scss',
 })
 export class NestedSideNavbarComponent {
-  isCollapsed = true;
+  isCollapsed = false;
   windowWidth = window.innerWidth;
   username!: string;
 
