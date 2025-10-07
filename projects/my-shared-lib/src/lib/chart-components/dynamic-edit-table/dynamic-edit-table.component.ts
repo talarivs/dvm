@@ -48,6 +48,11 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.filterSub = this.globalFilterService.filter$.subscribe((filters) => {
+      const relevantFilterChanged = this.data.dependsOnFilters?.includes(filters.changedFilterKey);
+      if (!relevantFilterChanged) {
+        return; // Not for us, ignore it
+      }
+
       this.currentFilters = filters;
       const params = { ...filters?.requestParams, ...filters?.queryParams };
       this.fileName = params.data_file || params.fileName || params.file || null;

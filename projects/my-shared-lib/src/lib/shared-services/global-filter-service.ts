@@ -42,6 +42,7 @@ export class GlobalFilterService {
     this.filterSubject.next({
       ...this.filters,
       widgetId: this.widgetId,
+      changedFilterKey: key
     });
     this.currentSelectedFilter.next({ key });
   }

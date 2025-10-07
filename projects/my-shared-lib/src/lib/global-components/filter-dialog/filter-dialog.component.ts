@@ -30,6 +30,7 @@ import { GlobalFilterService } from '../../shared-services/global-filter-service
 })
 export class FilterDialogComponent implements OnInit {
   queryForm!: FormGroup;
+  
 
   constructor(
     public dialogRef: MatDialogRef<FilterDialogComponent>,
@@ -105,6 +106,38 @@ export class FilterDialogComponent implements OnInit {
   }
 
   onApply(): void {
-    this.dialogRef.close(this.queryForm.value);
+    const rules = this.queryForm.value.rules;
+    const payload: { [key: string]: any } = {};
+
+    const grouped = rules.reduce((acc: { [x: string]: any[]; }, rule: { attributeName: any; attributeValue: any; }) => {
+      const name = rule.attributeName;
+      const value = rule.attributeValue;
+      
+      if (!acc[name]) {
+        acc[name] = [];
+      }
+      
+      const numericValue = /^\d+$/.test(value) ? parseInt(value, 10) : value;
+      acc[name].push(numericValue);
+      
+      return acc;
+    }, {} as { [key: string]: (string | number)[] });
+
+    for (const key in grouped) {
+      if (Object.prototype.hasOwnProperty.call(grouped, key)) {
+        const values = grouped[key];
+        if (values.length > 1) {
+          payload[key] = [values];
+        } else {
+          payload[key] = values[0];
+        }
+      }
+    }
+
+    // Update the global filter service so any component that depends on the 'filter' key will be updated.
+    this.globalFilterService.updateFilterSelection('filter', [payload], false);
+    this.dialogRef.close();
   }
 }
+
+

@@ -2,21 +2,19 @@
     "dashboard-name": "Get Record",
     "filters": {
         "content": [
-           
             {
                 "key": "filter",
                 "label": "filter",
                 "type": "filter-icon",
-                "apiUrl": "/api/v1/svm/where",
+                "apiUrl": "assets/filter/where.json",
                 "method": "post",
-                "functionName": "WhereClauseRead",
-                "version": "1.0",
-                "entity": "entity_store",
-                "attributeNames": [
-                    "payload"
-                ],
-                "orderBy": {
-                    "uuid": "ASC"
+                "skipDefaultPayload": true,
+                "customPayload": {
+                    "uuid": [
+                        [
+                            "ABC"
+                        ]
+                    ]
                 }
             }
         ]
@@ -31,9 +29,11 @@
                     "type": "dynamic-edit-table",
                     "class": "col-12 col-md-5 col-sm-12 col-lg-12",
                     "title": "cspec-table",
-                    "apiUrl": "/api/v1/svm/data",
+                    "apiUrl": "/spriced/platform",
                     "isPagination": true,
-                    "useQueryParam": true,
+                    "useQueryParam": false,
+
+                    "skipDefaultPayload": true,
                     "embedQueryParams": true,
                     "embeddedParams": [
                         "entity",
