@@ -10,34 +10,33 @@
     "icon": "assignment",
     "path": "/svm-request",
     "config_path": "assets/dashboard-config/svm-request.json",
-    "apiUrl": "https://dev-sit-svm.alpha.simadvisory.com/api/v1/svm/platform/workflow_store/filterA/workflows",
+    "apiUrl": "https://dev-sit-svm.alpha.simadvisory.com/api/v1/svm/workflow_store/filterA/workflows",
     "children": [],
-    "functionName": "DropdownWorkflowRead",
-    "version": "1.0",
-    "attributeNames": [
-      "workflows"
-    ],
-    "entity": "workflow_store",
     "method": "post",
-    "submenuAllOptionName": "All Workflows"
+    "submenuAllOptionName": "All Workflows",
+    "skipDefaultPayload": true,
+    "customPayload": {
+                         "functionName": "DropdownWorkflowRead"
+                    }
+
+    
   },
+  
   {
     "name": "Get Record",
     "icon": "assignment",
     "path": "/get-record",
     "config_path": "assets/dashboard-config/get-record.json",
-    "apiUrl": "assets/filter/deam.json",
+    "apiUrl": "https://dev-sit-svm.alpha.simadvisory.com/api/v1/svm/entity_store/filterA/entities",
     "children": [],
-    "functionName": "DropdownEntityRead",
     "version": "1.0",
     "method": "post",
-    "attributeNames": [
-      "payload"
-    ],
-    "entity": "entity_store",
-    "orderBy": {
-      "uuid": "ASC"
-    },
-    "submenuAllOptionName": "Entity"
+    "uuid":[["456", "789", "123", "ABC", "CDE", "EFG", "HIJ"]],
+    "skipDefaultPayload": true,
+    "customPayload": {
+                         "uuid":[["456", "789", "123", "ABC", "CDE", "EFG", "HIJ"]]
+                    }
+
+    
   }
 ]

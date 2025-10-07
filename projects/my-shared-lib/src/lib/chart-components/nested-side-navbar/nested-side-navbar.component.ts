@@ -89,7 +89,7 @@ export class NestedSideNavbarComponent {
     // For "Get Record", the API URL now points to a local JSON file
     // that contains the entity-deam mapping.
     if (parentItem.name === 'Get Record') {
-      this.http.get<any>(parentItem.apiUrl).subscribe(response => {
+      this.configService.getApi(parentItem.apiUrl, {}, parentItem, parentItem.method).subscribe(response => {
         const entities = Object.keys(response);
         parentItem.children = entities.map((entityName: string) => {
           const deams = response[entityName];
