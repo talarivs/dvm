@@ -6,7 +6,7 @@ import { environment } from '../../../../my-app/src/environments/environment';
 @Injectable({ providedIn: 'root' })
 export class GlobalService {
   allFilters: any;
-  constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient) {}
   apiUrl = environment.apiUrl;
   defaultWhere: any = { filter: [] };
   globalFilters: any = { filter: [] };
@@ -20,14 +20,17 @@ export class GlobalService {
   private resetSubject = new Subject<void>();
   reset$ = this.resetSubject.asObservable();
   resetNotify() {
-    this.allFilters={};
-    this.resetSubject.next(); 
+    this.allFilters = {};
+    this.resetSubject.next();
   }
 
   setFilters(filters: any) {
-    this.defaultWhere.filter = { ...filters.filter, ...this.customFilters.filter };
-    this.globalFilters = { ...filters }
-    this.allFilters=this.defaultWhere;
+    this.defaultWhere.filter = {
+      ...filters.filter,
+      ...this.customFilters.filter,
+    };
+    this.globalFilters = { ...filters };
+    this.allFilters = this.defaultWhere;
     this.filterSubject.next(this.defaultWhere);
   }
 
@@ -101,50 +104,50 @@ export class GlobalService {
     };
     return this.http.post(`${this.apiUrl}/api/v1/phm`, payload);
   }
-updateFilterSelection(
-  newFilters: { [key: string]: string[] } = {},
-  widgetId?: string,
-): void {
-  // Ensure base filter objects exist
-  const existingFilters = this.allFilters?.filter || {};
-  const mergedFilters: any = { ...existingFilters };
+  updateFilterSelection(
+    newFilters: { [key: string]: string[] } = {},
+    widgetId?: string
+  ): void {
+    // Ensure base filter objects exist
+    const existingFilters = this.allFilters?.filter || {};
+    const mergedFilters: any = { ...existingFilters };
 
-  // Merge new filters into existing ones
-  Object.keys(newFilters).forEach((key) => {
-    const values = newFilters[key];
+    // Merge new filters into existing ones
+    Object.keys(newFilters).forEach((key) => {
+      const values = newFilters[key];
 
-    if (values && values.length > 0) {
-      mergedFilters[key] = values;
-    } else {
-      // If empty, remove the filter key
-      delete mergedFilters[key];
-    }
-  });
+      if (values && values.length > 0) {
+        mergedFilters[key] = values;
+      } else {
+        // If empty, remove the filter key
+        delete mergedFilters[key];
+      }
+    });
 
-  // Update both local filter holders
-  this.customFilters.filter = mergedFilters;
-  this.allFilters = { ...this.allFilters, filter: mergedFilters };
+    // Update both local filter holders
+    this.customFilters.filter = mergedFilters;
+    this.allFilters = { ...this.allFilters, filter: mergedFilters };
 
-  // Emit final payload
-  const payload = {
-    filter: mergedFilters,
-    widgetId,
-  };
+    // Emit final payload
+    const payload = {
+      filter: mergedFilters,
+      widgetId,
+    };
 
-  this.filterSubject.next(payload);
-}
+    this.filterSubject.next(payload);
+  }
 
-  getAllFilters()
-  {
-    return this.allFilters
+  getAllFilters() {
+    return this.allFilters;
   }
   resetFilterSelection(empty = false, reset = false): void {
     if (reset) {
-      const { cleaned_vertical, final_em, new_year, ...remainingFilters } = this.customFilters.filter;
+      const { cleaned_vertical, final_em, new_year, ...remainingFilters } =
+        this.customFilters.filter;
 
       this.customFilters = {
         ...this.customFilters,
-        filter: { ...remainingFilters }
+        filter: { ...remainingFilters },
       };
       this.defaultWhere = { filter: [] };
       this.globalFilters = { filter: [] };
@@ -154,7 +157,7 @@ updateFilterSelection(
       this.customFilters = { filter: [] };
     }
     const filtersToSend = empty ? this.globalFilters : this.customFilters;
-    this.allFilters=filtersToSend;
+    this.allFilters = filtersToSend;
     this.filterSubject.next({
       ...filtersToSend,
       widgetId: '',

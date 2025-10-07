@@ -3,9 +3,8 @@ import { Component, Input, OnDestroy } from '@angular/core';
 import * as echarts from 'echarts';
 import { ConfigService } from '../../shared-services/config.service';
 import { DataErrorComponent } from '../../global-components/data-error/data-error.component';
-import { auditTime, filter, Subject, takeUntil } from 'rxjs';
+import { auditTime, filter, Subject, Subscription, takeUntil } from 'rxjs';
 import { GlobalService } from '../../shared-services/global.service';
-import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-line-column-chart',
@@ -21,8 +20,9 @@ export class LineColumnChartComponent implements OnDestroy {
   public errorMessage = '';
   private unSubscribe$: Subject<void> = new Subject();
   private chartData: any = null;
-  private selectedBubbleIndex: number | null = null;
-  private selectedDataIndex: number | null = null; constructor(
+  private selectedItems: Map<string, boolean> = new Map();
+  private resetSub!: Subscription;
+  constructor(
     private configService: ConfigService,
     private filterState: GlobalService,
   ) { }
@@ -41,7 +41,28 @@ export class LineColumnChartComponent implements OnDestroy {
         if (filters?.widgetId === this.data.widgetId) return;
         setTimeout(() => this.loadAndRenderChart(filters.filter), 0);
       });
+    this.resetSub = this.filterState.reset$
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(() => {
+        this.clearSelections();
+      });
   }
+
+  private clearSelections(): void {
+    // Clear internal selection tracking
+    if (this.selectedItems) {
+      this.selectedItems.forEach((_, key) => {
+        const [seriesIndex, dataIndex] = key.split('-').map(Number);
+        this.myChart?.dispatchAction({
+          type: 'unselect',
+          seriesIndex,
+          dataIndex,
+        });
+      });
+      this.selectedItems.clear();
+    }
+  }
+
 
   private loadAndRenderChart(filters?: any): void {
     const chartDom = document.getElementById(this.data?.widgetId);
@@ -51,7 +72,7 @@ export class LineColumnChartComponent implements OnDestroy {
       this.myChart = echarts.init(chartDom);
     }
     this.myChart.showLoading();
-    this.configService.getApi(this.data.apiUrl,this.data.functionName, filters, this.data)
+    this.configService.getApi(this.data.apiUrl, this.data.functionName, filters, this.data)
       .pipe(takeUntil(this.unSubscribe$))
       .subscribe({
         next: (res) => {
@@ -84,15 +105,15 @@ export class LineColumnChartComponent implements OnDestroy {
   }
 
   private renderChart(fullData: any): void {
-      const series = this.data.series;
+    const series = this.data.series;
 
-  const barMaxAbs = Math.max(
-    1e-9, 
-    ...series
-      .filter((s: any) => s.type === 'bar')
-      .flatMap((s: any) => fullData.values[s.dataKey])
-      .map((v: any) => Math.abs(v))
-  );
+    const barMaxAbs = Math.max(
+      1e-9,
+      ...series
+        .filter((s: any) => s.type === 'bar')
+        .flatMap((s: any) => fullData.values[s.dataKey])
+        .map((v: any) => Math.abs(v))
+    );
 
     const option = {
       tooltip: { trigger: 'axis' },
@@ -105,22 +126,15 @@ export class LineColumnChartComponent implements OnDestroy {
         axisLabel: {
           interval: 0,
           hideOverlap: true,
-          formatter: function (value: string) {
-            return value.split(" ").join("\n"); // break at space
-          }
+          formatter: (value: string) => value.split(" ").join("\n")
         }
       },
       yAxis: this.data.series.map((s: any, index: number) => ({
         type: "value",
         name: s.name,
-        splitLine: {
-          show: index === 0
-        },
-        axisLabel: {
-          show: index === 0
-        },
-        // inverse: index === 1,
-        min: index == 1 ? -0.5 * barMaxAbs: null,
+        splitLine: { show: index === 0 },
+        axisLabel: { show: index === 0 },
+        min: index == 1 ? -0.5 * barMaxAbs : null,
         max: index == 1 ? Math.max(...fullData.values[s.dataKey]) : null,
       })),
       dataZoom: this.data.enableScroll
@@ -135,7 +149,6 @@ export class LineColumnChartComponent implements OnDestroy {
           },
         ]
         : [],
-
       series: this.data.series.map((s: any, index: number) => ({
         name: s.name,
         type: s.type,
@@ -143,14 +156,8 @@ export class LineColumnChartComponent implements OnDestroy {
         yAxisIndex: s.yAxisIndex,
         barWidth: 20,
         color: s.color,
-        label: {
-          show: index === 1,
-          formatter: (params: any) => {
-            const val = typeof params.value === 'number' ? params.value : Number(params.value);
-            return isNaN(val) ? '-' : val.toFixed(1);
-          }
-        },
-        selectedMode: 'single',
+        // Allow multi-select
+        selectedMode: 'multiple',
         select: {
           itemStyle: {
             color: '#ff7f50',
@@ -158,61 +165,71 @@ export class LineColumnChartComponent implements OnDestroy {
             borderWidth: 2
           }
         },
-        emphasis: {
-          itemStyle: {
-            color: '#ff7f50',
-            borderColor: '#000',
-            borderWidth: 2
+        // emphasis: {
+        //   itemStyle: {
+        //     color: '#908c8bff',
+        //     borderColor: '#000',
+        //     borderWidth: 2
+        //   }
+        // },
+        label: {
+          show: index === 1,
+          formatter: (params: any) => {
+            const val = typeof params.value === 'number' ? params.value : Number(params.value);
+            return isNaN(val) ? '-' : val.toFixed(1);
           }
         }
       }))
-
     };
-    if (this.selectedBubbleIndex !== null && this.selectedDataIndex !== null) {
-      this.myChart.dispatchAction({
-        type: 'unselect',
-        seriesIndex: this.selectedBubbleIndex,
-        dataIndex: this.selectedDataIndex,
-      });
-      this.selectedBubbleIndex = null;
-      this.selectedDataIndex = null;
-    }
 
     this.myChart.setOption(option);
+
+    // --- Multi-select logic ---
     this.myChart.off('click');
     this.myChart.on('click', (params: any) => {
       if (params.seriesType === 'bar' || params.seriesType === 'line') {
+        const { seriesIndex, dataIndex, name } = params;
+        const key = `${seriesIndex}-${dataIndex}`;
 
-        const { seriesIndex, dataIndex } = params;
+        // Initialize selection map if missing
+        if (!this.selectedItems) this.selectedItems = new Map<string, boolean>();
 
+        const isAlreadySelected = this.selectedItems.get(key);
 
-        // Unhighlight previously selected bubble
-        if (this.selectedBubbleIndex !== null && this.selectedDataIndex !== null) {
+        if (isAlreadySelected) {
+          // Unselect the clicked bar
           this.myChart.dispatchAction({
             type: 'unselect',
-            seriesIndex: this.selectedBubbleIndex,
-            dataIndex: this.selectedDataIndex,
+            seriesIndex,
+            dataIndex,
           });
+          this.selectedItems.delete(key);
+        } else {
+          // Select the clicked bar
+          this.myChart.dispatchAction({
+            type: 'select',
+            seriesIndex,
+            dataIndex,
+          });
+          this.selectedItems.set(key, true);
         }
 
-        // Highlight the current clicked bubble
-        this.myChart.dispatchAction({
-          type: 'select',
-          seriesIndex,
-          dataIndex,
-        });
+        const selectedLabels = Array.from(this.selectedItems.keys())
+          .map(k => {
+            const [sIdx, dIdx] = k.split('-').map(Number);
+            const label = fullData?.categories?.[dIdx];
+            return typeof label === 'string' && label.trim() !== '' ? label : null;
+          })
+          .filter((label): label is string => label !== null);
 
-        // Save selection
-        this.selectedBubbleIndex = seriesIndex;
-        this.selectedDataIndex = dataIndex;
+        // Update filter state safely
         this.filterState.updateFilterSelection(
-          { [this.data.key]: [params.name] },
+          { [this.data.key]: selectedLabels },
           this.data.widgetId
         );
       }
     });
   }
-
 
   private resizeChart = () => {
     this.myChart?.resize();
@@ -225,5 +242,6 @@ export class LineColumnChartComponent implements OnDestroy {
     window.removeEventListener('resize', this.resizeChart);
     this.destroy$.next();
     this.destroy$.complete();
+    this.resetSub.unsubscribe();
   }
 }

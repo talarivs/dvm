@@ -75,7 +75,7 @@
           "additionalFilters":[{"project_category":["Simulation"]},{"is_deleted":[false]}],
           "downloadDataUrl":"/phe/spriced/application/ideation-export",
           "downloadFunctionName":"IdeationExportService",
-          "note":"** - Mandatory fields ; Project score is auto calculated",
+          "note":["** - Mandatory fields" , "Project score is auto calculated"],
           "viewNote":"View and compare projects",
           "editNote":"Add/delete/modify projects"
         }

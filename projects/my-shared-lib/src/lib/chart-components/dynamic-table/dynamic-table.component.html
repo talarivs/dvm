@@ -29,7 +29,14 @@
     </div>
   </div>
 
-  <div style="display: flex; justify-content: flex-end;gap:4px;margin-bottom: 4px;">
+  <div
+    style="
+      display: flex;
+      justify-content: flex-end;
+      gap: 4px;
+      margin-bottom: 4px;
+    "
+  >
     <div *ngIf="note">
       Note:<strong class="note">{{ note }}</strong>
     </div>
@@ -329,6 +336,11 @@
     ></mat-progress-spinner>
   </div>
 </div>
-<div>
-  Note : <strong class="note">{{ data.note }}</strong>
+<div class="note">
+  <strong>Notes:</strong>
+  <ul style="margin: 4px 0 0 16px; padding: 0">
+    <li *ngFor="let item of data.note">
+      {{item}}
+    </li>
+  </ul>
 </div>
