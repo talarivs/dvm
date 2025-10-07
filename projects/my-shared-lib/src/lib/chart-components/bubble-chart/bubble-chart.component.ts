@@ -131,11 +131,6 @@ export class BubbleChartComponent implements AfterViewInit, OnDestroy {
         "label": "MARINE QSK60"
       },
       {
-        "x": 0.00,
-        "y": 0.00,
-        "label": "MARINE QSK95"
-      },
-      {
         "x": 0.02,
         "y": -2.67,
         "label": "MINING K19"
@@ -206,31 +201,6 @@ export class BubbleChartComponent implements AfterViewInit, OnDestroy {
         "label": "OIL & GAS K19 GAS"
       },
       {
-        "x": 0.00,
-        "y": 0.00,
-        "label": "OIL & GAS K38"
-      },
-      {
-        "x": 0.00,
-        "y": 0.00,
-        "label": "OIL & GAS K38 GAS"
-      },
-      {
-        "x": 0.00,
-        "y": 0.00,
-        "label": "OIL & GAS K50"
-      },
-      {
-        "x": 0.00,
-        "y": 0.00,
-        "label": "OIL & GAS QSK19"
-      },
-      {
-        "x": 0.00,
-        "y": 0.00,
-        "label": "OIL & GAS QSK23"
-      },
-      {
         "x": 0.10,
         "y": 10.07,
         "label": "OIL & GAS QSK50"
@@ -241,24 +211,9 @@ export class BubbleChartComponent implements AfterViewInit, OnDestroy {
         "label": "OIL & GAS QSK60"
       },
       {
-        "x": 0.00,
-        "y": 0.00,
-        "label": "OIL & GAS QST30"
-      },
-      {
         "x": 0.02,
         "y": -13.66,
         "label": "RAIL K19"
-      },
-      {
-        "x": 0.00,
-        "y": 0.00,
-        "label": "RAIL K38"
-      },
-      {
-        "x": 0.00,
-        "y": 0.00,
-        "label": "RAIL K50"
       },
       {
         "x": 0.05,
@@ -269,11 +224,6 @@ export class BubbleChartComponent implements AfterViewInit, OnDestroy {
         "x": 0.03,
         "y": -37.06,
         "label": "RAIL QSK23"
-      },
-      {
-        "x": 0.00,
-        "y": 0.00,
-        "label": "RAIL QSK38"
       },
       {
         "x": 0.04,
