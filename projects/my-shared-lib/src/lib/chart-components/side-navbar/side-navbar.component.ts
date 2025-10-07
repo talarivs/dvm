@@ -75,4 +75,8 @@ export class SideNavbarComponent {
       this.isShowing = false;
     }
   }
+
+  goToLink() {
+   
+  }
 }
