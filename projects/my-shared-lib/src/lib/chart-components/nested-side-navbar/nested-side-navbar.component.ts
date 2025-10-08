@@ -170,7 +170,12 @@ export class NestedSideNavbarComponent {
   selectEntity(deam: any): void {
   this.globalFilterService.clearAllFilters();
 
-  
+  if (deam.queryParams.entity) { // Use 'entity' as the key
+    this.globalFilterService.updateFilterSelection('entity', [deam.queryParams.entity], true);
+  }
+  if (deam.queryParams.deam) {
+    this.globalFilterService.updateFilterSelection('filterName', [deam.queryParams.deam], true);
+  }
   // API params
   if (deam.requestParams?.uuid) {
     this.globalFilterService.updateFilterSelection('uuid', [deam.requestParams.uuid], false);

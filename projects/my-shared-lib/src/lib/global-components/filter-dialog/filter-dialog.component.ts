@@ -49,25 +49,24 @@ export class FilterDialogComponent implements OnInit {
     });
 
     if (this.data.filterConfigUrl) {
-      const filters = this.globalFilterService.getCurrentFilters();
+      const currentFilters = this.globalFilterService.getCurrentFilters();
+      const filtersForWhereApi = JSON.parse(JSON.stringify(currentFilters));
+
+      if (filtersForWhereApi.queryParams) {
+        delete filtersForWhereApi.queryParams.entity;
+        delete filtersForWhereApi.queryParams.filterName;
+      }
+
       const uuid = this.globalFilterService.getFilterSelection('uuid');
-
       if (uuid) {
-    if (!filters.requestParams) {
-      filters.requestParams = {};
-    }
-
-    // Only set uuid directly, without customPayload
-    filters.requestParams['uuid'] = [[uuid]];
-
-    // Remove customPayload key if it exists
-    if (filters.requestParams.customPayload) {
-      delete filters.requestParams.customPayload;
-    }
-  }
+        if (!filtersForWhereApi.requestParams) {
+          filtersForWhereApi.requestParams = {};
+        }
+        filtersForWhereApi.requestParams['uuid'] = [[uuid]];
+      }
 
       this.configService
-        .getApi(this.data.filterConfigUrl, filters, this.data, this.data?.method || 'POST')
+        .getApi(this.data.filterConfigUrl, filtersForWhereApi, this.data, this.data?.method || 'POST')
         .subscribe({
           next: (config: any) => {
             let rules = config.default || [];
