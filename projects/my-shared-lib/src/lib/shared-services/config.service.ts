@@ -298,7 +298,7 @@ export class ConfigService {
       ),
     };
 
-    if (data?.costFilter != null) {
+    if (data?.costFilter != null && data.costFilter.length > 0) {
       requestData.costFilter = data.costFilter || null;
     }
 
