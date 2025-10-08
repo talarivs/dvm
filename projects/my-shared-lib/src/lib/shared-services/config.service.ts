@@ -252,10 +252,15 @@ getApi(url: string, filters?: any, data?: any, method = 'post'): Observable<any>
       if (data.customPayload) {
         payload = data.customPayload;
       } else {
-        const requestParams = filters?.requestParams;
-        if (requestParams && Object.keys(requestParams).length > 0) {
-          payload = requestParams;
+        const requestParams = { ...(filters?.requestParams || {}) };
+        if (requestParams.filter) {
+          const { filter, ...otherParams } = requestParams;
+          const filterPayload = Array.isArray(filter) ? (filter[0] || {}) : filter;
+          payload = { ...otherParams, ...filterPayload };
         } else {
+          payload = requestParams;
+        }
+        if (Object.keys(payload).length === 0) {
           payload = null;
         }
       }

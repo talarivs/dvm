@@ -86,42 +86,46 @@ export class NestedSideNavbarComponent {
   }
 
   loadSubMenuItems(parentItem: any) {
-    // For "Get Record", the API URL now points to a local JSON file
-    // that contains the entity-deam mapping.
-    if (parentItem.name === 'Get Record') {
-      this.configService.getApi(parentItem.apiUrl, {}, parentItem, parentItem.method).subscribe(response => {
-        const entities = Object.keys(response);
-        parentItem.children = entities.map((entityName: string) => {
-          const deams = response[entityName];
-          const child: any = {
-            name: entityName,
-            path: parentItem.path,
-            queryParams: { entity: entityName } // Use 'entity' as the key
-          };
+  if (parentItem.name === 'Get Record') {
+    this.configService.getApi(parentItem.apiUrl, {}, parentItem, parentItem.method).subscribe(response => {
+      const entities = Object.keys(response);
+      parentItem.children = entities.map((entityName: string) => {
+        const deams = response[entityName];
+        const child: any = {
+          name: entityName,
+          path: parentItem.path,
+          queryParams: { entity: entityName }
+        };
 
-          if (deams && deams.length > 0) {
-            child.deams = deams.map((deam: any) => ({
+        // Only add deams if there is at least one with a proper name
+        if (deams && deams.length > 0) {
+          const namedDeams = deams.filter((deam: any) => !!deam.name);
+          if (namedDeams.length > 0) {
+            child.deams = namedDeams.map((deam: any) => ({
               name: deam.name,
               path: child.path,
               queryParams: { entity: entityName, deam: deam.name }
             }));
           }
-          return child;
-        });
+        }
+
+        return child;
       });
-    } else {
-      // For other items, use the existing logic with configService
-      this.configService.getApi(parentItem.apiUrl, {}, parentItem, parentItem.method)
-        .subscribe(response => {
-          const items = (Array.isArray(response) && response[0]?.data) || response?.data || [];
-          parentItem.children = items.map((name: string) => ({
-            name: name,
-            path: parentItem.path,
-            queryParams: { workflowName: name }
-          }));
-        });
-    }
+    });
+  } else {
+    // Existing logic for other items
+    this.configService.getApi(parentItem.apiUrl, {}, parentItem, parentItem.method)
+      .subscribe(response => {
+        const items = (Array.isArray(response) && response[0]?.data) || response?.data || [];
+        parentItem.children = items.map((name: string) => ({
+          name: name,
+          path: parentItem.path,
+          queryParams: { workflowName: name }
+        }));
+      });
   }
+}
+
 
   toggleSubMenu(item: any): void {
     if (this.expandedMenuItems.has(item.name)) {

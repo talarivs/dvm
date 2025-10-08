@@ -197,9 +197,18 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
         });
         this.loading = false;
       },
-      error: () => {
+      error: (err) => {
         this.loading = false;
         this.multipleTables = [];
+        const errorMessage = (err.error && typeof err.error === 'string')
+              ? err.error
+              : (err.error?.message || err.message || 'An unknown error occurred.');
+        this.snackBar.open(errorMessage, 'Close', {
+            duration: 5000,
+            horizontalPosition: 'right',
+            verticalPosition: 'bottom',
+            panelClass: ['error-snackbar']
+        });
       }
     });
   }

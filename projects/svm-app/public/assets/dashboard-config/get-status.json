@@ -3,7 +3,7 @@
     "filters": {
         "content": [
             {
-                "apiUrl": "/api/v1/svm/workflow_store/filterA/workflows",
+                "apiUrl": "/api/v1/svm/workflow_store",
                 "name": "Workflow ID",
                 "key": "workflowName",
                 "options": "workflow",

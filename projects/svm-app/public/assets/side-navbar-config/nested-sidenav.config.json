@@ -27,7 +27,7 @@
     "icon": "assignment",
     "path": "/get-record",
     "config_path": "assets/dashboard-config/get-record.json",
-    "apiUrl": "/api/v1/svm/entity_store/filterA/entities",
+    "apiUrl": "assets/filter/entity.json",
     "children": [],
     "version": "1.0",
     "method": "post",

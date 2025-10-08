@@ -106,8 +106,8 @@ export class FilterDialogComponent implements OnInit {
   }
 
   onApply(): void {
-    const rules = this.queryForm.value.rules;
-    const payload: { [key: string]: any } = {};
+  const rules = this.queryForm.value.rules;
+  const payload: { [key: string]: any } = {};
 
     const grouped = rules.reduce((acc: { [x: string]: any[]; }, rule: { attributeName: any; attributeValue: any; }) => {
       const name = rule.attributeName;
