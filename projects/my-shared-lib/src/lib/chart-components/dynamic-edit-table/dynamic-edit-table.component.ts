@@ -32,6 +32,7 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
   isTableLocked = false;
 
   private filterSub?: Subscription;
+  private static tableDataCache = new Map<string, any[]>();
 
   get isEditable(): boolean {
     return this.data?.isEditable && !this.isTableLocked;
@@ -48,6 +49,16 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.filterSub = this.globalFilterService.filter$.subscribe((filters) => {
+      const isReset = !filters.changedFilterKey &&
+                      Object.keys(filters.queryParams).length === 0 &&
+                      Object.keys(filters.requestParams).length === 0;
+
+      if (isReset) {
+        DynamicEditTableComponent.tableDataCache.clear();
+        this.multipleTables = [];
+        return;
+      }
+
       const relevantFilterChanged = this.data.dependsOnFilters?.includes(filters.changedFilterKey);
       if (!relevantFilterChanged) {
         return; // Not for us, ignore it
@@ -64,7 +75,6 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
     });
 
     this.currentFilters = this.globalFilterService.getCurrentFilters();
-    // console.log("current",this.currentFilters)
     const currentParams = { ...this.currentFilters?.requestParams, ...this.currentFilters?.queryParams };
     this.fileName = currentParams.data_file ;
     this.checkRenderCondition(this.currentFilters);
@@ -87,14 +97,16 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
       if (valueFromFilters === undefined) {
         if (requiredValues.includes('get_record')) {
           this.shouldRender = true;
-        } else {
+        }
+        else {
           this.shouldRender = false;
         }
         return;
       }
       const currentValues = Array.isArray(valueFromFilters) ? valueFromFilters : [valueFromFilters];
       this.shouldRender = currentValues.some(v => requiredValues.includes(v));
-    } else {
+    }
+    else {
       console.error("Malformed renderCondition:", this.data);
       this.shouldRender = true;
     }
@@ -108,7 +120,8 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
       const valueFromFilters = filters?.queryParams?.[filterKey] || filters?.requestParams?.[filterKey];
       const currentValues = Array.isArray(valueFromFilters) ? valueFromFilters : (valueFromFilters ? [valueFromFilters] : []);
       this.showAddButton = currentValues.some(v => requiredValues.includes(v));
-    } else {
+    }
+    else {
       this.showAddButton = false;
     }
   }
@@ -139,62 +152,81 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
   private loadAndRenderTable(filters?: any): void {
     if (!this.data?.apiUrl) return;
     this.loading = true;
+
+    // Check cache first
+    // The cache key could be more complex if filters affect the data significantly
+    const cacheKey = this.data.apiUrl + JSON.stringify(filters);
+    if (DynamicEditTableComponent.tableDataCache.has(cacheKey)) {
+      this.multipleTables = DynamicEditTableComponent.tableDataCache.get(cacheKey)!;
+      this.loading = false;
+      return;
+    }
+
     this.configService.getApi(this.data.apiUrl, filters, this.data, this.data?.method || 'post').subscribe({
       next: (res: any) => {
         const key = this.data?.key || 'data';
         const responseData = res?.[key] || res;
-        this.multipleTables = [];
+        const newTableCollection: any[] = [];
+
         const isMultiTableResponse = Array.isArray(responseData) && responseData.length > 0 && Array.isArray(responseData[0]);
         const tableDataSets = isMultiTableResponse ? responseData : [responseData];
         const fileNames = this.fileName ? (Array.isArray(this.fileName) ? this.fileName : [this.fileName]) : [];
 
-        tableDataSets.forEach((tableDataSet, index) => {
-          const formattedFileName = this.formatFileName(fileNames[index] || null);
+        tableDataSets.forEach((apiTableData, index) => {
+          const rawFileName = fileNames[index] || null;
+          const formattedFileName = this.formatFileName(rawFileName);
 
-          const isErrorObjectInArray = Array.isArray(tableDataSet) &&
-                                     tableDataSet.length === 1 &&
-                                     typeof tableDataSet[0] === 'object' &&
-                                     tableDataSet[0] !== null &&
-                                     'error' in tableDataSet[0];
+          let columns: string[] = [];
+          let initialTableData: any[] = [];
+          let isError = false;
+
+          const isErrorObjectInArray = Array.isArray(apiTableData) &&
+                                     apiTableData.length === 1 &&
+                                     typeof apiTableData[0] === 'object' &&
+                                     apiTableData[0] !== null &&
+                                     'error' in apiTableData[0];
 
           if (isErrorObjectInArray) {
-            this.multipleTables.push({
-              columns: ['Error'],
-              tableData: [{ Error: tableDataSet[0].error }],
-              fileName: formattedFileName,
-              isError: true
-            });
-          } else if (Array.isArray(tableDataSet)) {
-            const isHeaderOnly = tableDataSet.length > 0 && tableDataSet.every(item => {
+            columns = ['Error'];
+            initialTableData = [{ Error: apiTableData[0].error }];
+            isError = true;
+          } else if (Array.isArray(apiTableData)) {
+            const isHeaderOnly = apiTableData.length > 0 && apiTableData.every(item => {
               if (typeof item !== 'object' || item === null) return false;
               const keys = Object.keys(item);
               return keys.length === 1 && (item[keys[0]] === '' || item[keys[0]] === null);
             });
 
-            let columns: string[] = [];
-            let tableData: any[] = [];
-
             if (isHeaderOnly) {
-              columns = tableDataSet.map(item => Object.keys(item)[0]);
+              columns = apiTableData.map(item => Object.keys(item)[0]);
               const emptyRow = columns.reduce((acc, col) => ({ ...acc, [col]: '' }), {});
-              tableData = Array(1).fill(null).map(() => ({ ...emptyRow }));
+              initialTableData = Array(1).fill(null).map(() => ({ ...emptyRow }));
             } else {
-              tableData = tableDataSet;
-              if (tableData.length > 0 && typeof tableData[0] === 'object' && tableData[0] !== null) {
-                columns = Object.keys(tableData[0]);
+              initialTableData = apiTableData;
+              if (initialTableData.length > 0 && typeof initialTableData[0] === 'object' && initialTableData[0] !== null) {
+                columns = Object.keys(initialTableData[0]);
               }
             }
+          }
 
-            if (columns.length > 0 || tableData.length > 0) {
-              this.multipleTables.push({
-                columns,
-                tableData,
-                fileName: formattedFileName,
-                isError: false
-              });
+          const preservedData = DynamicEditTableComponent.tableDataCache.get(formattedFileName);
+          const finalTableData = preservedData || initialTableData;
+
+          if (columns.length > 0 || finalTableData.length > 0) {
+            newTableCollection.push({
+              columns,
+              tableData: finalTableData,
+              fileName: formattedFileName,
+              isError: isError
+            });
+            if (!preservedData) {
+              DynamicEditTableComponent.tableDataCache.set(formattedFileName, finalTableData);
             }
           }
         });
+
+        DynamicEditTableComponent.tableDataCache.set(cacheKey, newTableCollection); // Cache the entire collection
+        this.multipleTables = newTableCollection;
         this.loading = false;
       },
       error: (err) => {
@@ -259,9 +291,6 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
         let options: any = {};
 
         if (action.label === 'Cancel' || action.label === 'Submit') {
-        // No payload
-          // No query params, so options remains {}
-        // } else if (action.label === 'Submit') {
           payload = {};
           const queryParams = this.currentFilters.queryParams;
           if (queryParams) {
@@ -279,7 +308,6 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
 
         options.responseType = 'text';
 
-        // console.log(`Performing action: ${action.label}, sending data to ${action.apiUrl}`, payload);
         this.http.post(action.apiUrl, payload, options).subscribe({
           next: (res: any) => {
             console.log('Action successful', res);
@@ -291,10 +319,8 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
                 panelClass: ['success-snackbar']
               });
               this.router.navigate(['/get-status']);
-              this.multipleTables = this.multipleTables.map(table => ({
-                ...table,
-                tableData: []
-              }));
+              this.multipleTables = [];
+              DynamicEditTableComponent.tableDataCache.clear();
               this.isSubmitDisabled = true;
               this.isAddRecordDisabled = false;
               this.isTableLocked = false;
@@ -313,6 +339,7 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
                 this.isTableLocked = true;
               } else if (action.label === 'Cancel') {
                 this.multipleTables = [];
+                DynamicEditTableComponent.tableDataCache.clear();
                 this.isSubmitDisabled = true;
                 this.isAddRecordDisabled = false;
                 this.isTableLocked = false;
@@ -334,9 +361,9 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
           }
         });
       } else if (action.label === 'Cancel') {
-        // This block now only handles Cancel actions WITHOUT an apiUrl.
         console.log('Cancel action clicked (no API)');
         this.multipleTables = [];
+        DynamicEditTableComponent.tableDataCache.clear();
         this.isSubmitDisabled = true;
         this.isAddRecordDisabled = false;
         this.isTableLocked = false;
@@ -348,11 +375,13 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
       this.dialogService.open(action.confirmation).subscribe(confirmed => {
         if (confirmed) {
           performAction();
-        } else {
+        }
+        else {
           console.log('Action was cancelled by user.');
         }
       });
-    } else {
+    }
+    else {
       performAction();
     }
   }

@@ -250,7 +250,8 @@ getApi(url: string, filters?: any, data?: any, method = 'post'): Observable<any>
     let payload;
     if (data?.skipDefaultPayload) {
       if (data.customPayload) {
-        payload = data.customPayload;
+        const requestParams = { ...(filters?.requestParams || {}) };
+        payload = { ...data.customPayload, ...requestParams };
       } else {
         const requestParams = { ...(filters?.requestParams || {}) };
         if (requestParams.filter) {
@@ -279,7 +280,10 @@ getApi(url: string, filters?: any, data?: any, method = 'post'): Observable<any>
       };
     }
   
-    const queryParams = this.buildQueryParams(queryParamsForHttp);
+    const useQueryParams = data?.useQueryParam !== false; // Default to true if not specified
+    const queryParams = useQueryParams
+      ? this.buildQueryParams(queryParamsForHttp)
+      : new HttpParams();
   
     return method === 'post'
       ? this.http.post<any>(url, payload, { params: queryParams })
