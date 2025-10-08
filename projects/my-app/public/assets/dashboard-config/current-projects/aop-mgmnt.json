@@ -40,7 +40,7 @@
         "name": "PPN",
         "key": "source",
         "type": "dropdown",
-        "isMultiSelect": false,
+        "isMultiSelect": true,
         "data": [
           {
             "viewValue": "Quality",
