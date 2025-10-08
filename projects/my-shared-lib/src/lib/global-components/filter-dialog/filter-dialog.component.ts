@@ -1,3 +1,4 @@
+import { HttpClient } from '@angular/common/http';
 import { Component, Inject, OnInit } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef, MatDialogModule } from '@angular/material/dialog';
 import { CommonModule } from '@angular/common';
@@ -37,7 +38,8 @@ export class FilterDialogComponent implements OnInit {
     @Inject(MAT_DIALOG_DATA) public data: { filterConfigUrl: string; selectedDeam: string; method?: string },
     private fb: FormBuilder,
     private configService: ConfigService,
-    private globalFilterService: GlobalFilterService
+    private globalFilterService: GlobalFilterService,
+    private http: HttpClient
   ) {}
 
   ngOnInit(): void {
@@ -121,36 +123,61 @@ export class FilterDialogComponent implements OnInit {
   }
 
   onApply(): void {
-  const rules = this.queryForm.value.rules;
-  const payload: { [key: string]: any } = {};
+    const rules = this.queryForm.value.rules;
+    const payload: { [key: string]: any } = {};
 
-    const grouped = rules.reduce((acc: { [x: string]: any[]; }, rule: { attributeName: any; attributeValue: any; }) => {
+    const grouped = rules.reduce((acc: { [x: string]: any; }, rule: { attributeName: any; attributeValue: any; operator: any; }) => {
       const name = rule.attributeName;
       const value = rule.attributeValue;
-      
+      const operator = rule.operator;
+
       if (!acc[name]) {
-        acc[name] = [];
+        acc[name] = { values: [], operator: operator };
       }
-      
-      const numericValue = /^\d+$/.test(value) ? parseInt(value, 10) : value;
-      acc[name].push(numericValue);
-      
+
+      let processedValues: any[] = [];
+      if (typeof value === 'string') {
+        processedValues = value.split(',').map(v => v.trim()).filter(v => v !== '');
+      } else if (value !== null && value !== undefined) {
+        processedValues = [value];
+      }
+
+      for (const val of processedValues) {
+        const numericValue = (typeof val === 'string' && /^\d+$/.test(val)) ? parseInt(val, 10) : val;
+        acc[name].values.push(numericValue);
+      }
+
       return acc;
-    }, {} as { [key: string]: (string | number)[] });
+    }, {} as { [key: string]: { values: any[], operator: string } });
 
     for (const key in grouped) {
       if (Object.prototype.hasOwnProperty.call(grouped, key)) {
-        const values = grouped[key];
-        if (values.length > 1) {
+        const item = grouped[key];
+        const values = item.values;
+        const operator = item.operator;
+
+        if (operator === 'IN' || values.length > 1) {
           payload[key] = [values];
+        } else if (values.length === 1) {
+          payload[key] = values;
         } else {
-          payload[key] = values[0];
+          payload[key] = [];
         }
       }
     }
 
-    // Update the global filter service so any component that depends on the 'filter' key will be updated.
-    this.globalFilterService.updateFilterSelection('filter', [payload], false);
+    this.globalFilterService.updateFilterSelection('filter', [payload], false, undefined, true);
+    this.configService.getDashboardConfig('get-record.json').subscribe(config => {
+      const tableWidget = config.pageContent[0].columns.find((c: any) => c.type === 'dynamic-edit-table');
+      if (tableWidget) {
+        const currentFilters = this.globalFilterService.getCurrentFilters();
+        const filtersForTable = JSON.parse(JSON.stringify(currentFilters));
+        if (filtersForTable.requestParams && filtersForTable.requestParams.uuid) {
+          delete filtersForTable.requestParams.uuid;
+        }
+        this.configService.getApi(tableWidget.apiUrl, filtersForTable, tableWidget, tableWidget.method || 'post').subscribe();
+      }
+    });
     this.dialogRef.close();
   }
 }

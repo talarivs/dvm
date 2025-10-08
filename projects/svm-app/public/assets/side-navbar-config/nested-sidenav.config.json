@@ -16,12 +16,9 @@
     "submenuAllOptionName": "All Workflows",
     "skipDefaultPayload": true,
     "customPayload": {
-                         "functionName": "DropdownWorkflowRead"
-                    }
-
-    
+      "functionName": "DropdownWorkflowRead"
+    }
   },
-  
   {
     "name": "Get Record",
     "icon": "assignment",
@@ -34,9 +31,17 @@
     "submenuAllOptionName": "Entities",
     "skipDefaultPayload": true,
     "customPayload": {
-                         "uuid":[["456", "789", "123", "ABC", "CDE", "EFG", "HIJ"]]
-                    }
-
-    
+      "uuid": [
+        [
+          "456",
+          "789",
+          "123",
+          "ABC",
+          "CDE",
+          "EFG",
+          "HIJ"
+        ]
+      ]
+    }
   }
 ]

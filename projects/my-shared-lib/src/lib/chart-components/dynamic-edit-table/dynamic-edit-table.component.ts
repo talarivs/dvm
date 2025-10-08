@@ -279,30 +279,26 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
 
         options.responseType = 'text';
 
-        if (action.label === 'Submit') {
-          this.snackBar.open('workflow submitted', 'Close', {
-            duration: 3000,
-            horizontalPosition: 'right',
-            verticalPosition: 'bottom',
-            panelClass: ['success-snackbar']
-          });
-          if (action.label === 'Submit') {
-            this.router.navigate(['/get-status']);
-          }
-          this.multipleTables = this.multipleTables.map(table => ({
-            ...table,
-            tableData: []
-          }));
-          this.isSubmitDisabled = true;
-          this.isAddRecordDisabled = false;
-          this.isTableLocked = false;
-        }
-
         // console.log(`Performing action: ${action.label}, sending data to ${action.apiUrl}`, payload);
         this.http.post(action.apiUrl, payload, options).subscribe({
           next: (res: any) => {
             console.log('Action successful', res);
-            if (action.label !== 'Submit') {
+            if (action.label === 'Submit') {
+              this.snackBar.open('workflow submitted successfully, you can refresh the status to see its status', 'Close', {
+                duration: 10000,
+                horizontalPosition: 'right',
+                verticalPosition: 'bottom',
+                panelClass: ['success-snackbar']
+              });
+              this.router.navigate(['/get-status']);
+              this.multipleTables = this.multipleTables.map(table => ({
+                ...table,
+                tableData: []
+              }));
+              this.isSubmitDisabled = true;
+              this.isAddRecordDisabled = false;
+              this.isTableLocked = false;
+            } else {
               const successMessage = (res && typeof res === 'string') ? res : (res?.message || 'Action successful!');
               this.snackBar.open(successMessage, 'Close', {
                 duration: 3000,
