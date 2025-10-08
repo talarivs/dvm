@@ -48,7 +48,7 @@ export class DynamicTableComponent {
   @Input() isEditMode = false;
   @Input() loading: boolean = false;
   @Input() data!: any;
-  selectedFilter: string = '=0'; // default
+  selectedFilters: any = []; // default
   @Output() rowsSelected = new EventEmitter<any[]>();
   columnMode: ColumnMode = ColumnMode.force;
 
@@ -76,7 +76,7 @@ export class DynamicTableComponent {
     private snackBar: MatSnackBar,
     private dialog: MatDialog,
     private keycloakService: KeycloakService
-  ) {}
+  ) { }
 
   ngAfterViewInit() {
     this.filterState.filters$
@@ -302,15 +302,15 @@ export class DynamicTableComponent {
   }
 
   getRows() {
-    this.data.costFilter = this.data.costFilter ? this.selectedFilter : null;
+    this.data.costFilter = this.data.costFilter ? this.selectedFilters : null;
     this.configService
       .getApi(this.data.apiUrl, this.data.functionName, this.filters, this.data)
       .subscribe({
         next: (res) => {
           this.rows = this.data.respKey
             ? res?.responseData?.[0]?.[this.data.respKey] ??
-              res?.[this.data.respKey] ??
-              []
+            res?.[this.data.respKey] ??
+            []
             : res ?? [];
 
           this.rows = this.rows.map((r: any) => ({
@@ -459,9 +459,22 @@ export class DynamicTableComponent {
     this.rows[rowIndex][prop] = date; // keep as Date object
   }
 
-  selectFilter(filter: string) {
-    this.selectedFilter = filter;
-    this.loadAndRenderChart(this.filters);
+  selectFilter(filter: string, checked: boolean) {
+    if (checked) {
+      // Add filter if not already present
+      if (!this.selectedFilters.includes(filter)) {
+        this.selectedFilters.push(filter);
+      }
+    } else {
+      // Remove unchecked filter
+      this.selectedFilters = this.selectedFilters.filter((f: any) => f !== filter);
+    }
+
+    // Reload your chart with the updated active filters
+    this.loadAndRenderChart({
+      ...this.filters,
+      activeFilters: [...this.selectedFilters], // spread to avoid mutation
+    });
   }
 
   save() {

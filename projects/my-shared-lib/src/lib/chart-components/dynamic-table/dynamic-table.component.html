@@ -54,44 +54,28 @@
 
   <!-- Toolbar -->
   <div class="table-toolbar">
-    <div>
+    <div *ngIf="data.costFilter" class="budget-item">
       <mat-checkbox
-        [checked]="isAllSelected()"
-        [indeterminate]="isIndeterminate()"
-        (change)="toggleSelectAll($event.checked)"
+        [checked]="selectedFilters.includes('=0')"
+        (change)="selectFilter('=0', $event.checked)"
       >
-        Select All
+        Project cost = 0 or NULL ({{ fullData?.projectsWithZeroCost || 0 }})
+      </mat-checkbox>
+
+      <mat-checkbox
+        [checked]="selectedFilters.includes('<50k')"
+        (change)="selectFilter('<50k', $event.checked)"
+      >
+        Project cost < $50k ({{ fullData?.projectsLessThan50k || 0 }})
+      </mat-checkbox>
+
+      <mat-checkbox
+        [checked]="selectedFilters.includes('>50k')"
+        (change)="selectFilter('>50k', $event.checked)"
+      >
+        Project cost > $50k ({{ fullData?.projectsGreaterThan50k || 0 }})
       </mat-checkbox>
     </div>
-
-    <!-- Radio buttons and other toolbar elements -->
-    <mat-radio-group
-      [value]="selectedFilter"
-      (change)="selectFilter($event.value)"
-      *ngIf="data.costFilter"
-      class="budget-item"
-    >
-      <mat-radio-button value="=0">
-        <label
-          >Project cost = 0 or NULL ({{
-            fullData?.projectsWithZeroCost || 0
-          }})</label
-        >
-      </mat-radio-button>
-      <mat-radio-button value="<50k">
-        <label
-          >Project cost < $50k ({{ fullData?.projectsLessThan50k || 0 }})</label
-        >
-      </mat-radio-button>
-
-      <mat-radio-button value=">50k">
-        <label
-          >Project cost > $50k({{
-            fullData?.projectsGreaterThan50k || 0
-          }})</label
-        >
-      </mat-radio-button>
-    </mat-radio-group>
 
     <span class="spacer"></span>
     <div class="budget-item">
@@ -177,8 +161,19 @@
     <!-- S.No Column (row numbering) -->
     <ngx-datatable-column name="S.No" [width]="100" [sortable]="false">
       <ng-template ngx-datatable-header-template>
-        <div>S.No</div>
+        <div
+          style="display: flex; align-items: center; justify-content: center"
+        >
+          <span style="font-weight: 600">S.No</span>
+          <mat-checkbox
+            [checked]="isAllSelected()"
+            [indeterminate]="isIndeterminate()"
+            (change)="toggleSelectAll($event.checked)"
+            style="margin-top: -20px"
+          ></mat-checkbox>
+        </div>
       </ng-template>
+
       <ng-template
         ngx-datatable-cell-template
         let-rowIndex="rowIndex"
@@ -340,7 +335,7 @@
   <strong>Notes:</strong>
   <ul style="margin: 4px 0 0 16px; padding: 0">
     <li *ngFor="let item of data.note">
-      {{item}}
+      {{ item }}
     </li>
   </ul>
 </div>
