@@ -104,7 +104,8 @@ export class NestedSideNavbarComponent {
             child.deams = namedDeams.map((deam: any) => ({
               name: deam.name,
               path: child.path,
-              queryParams: { entity: entityName, deam: deam.name }
+              queryParams: { entity: entityName, deam: deam.name },
+              requestParams:{uuid: deam.uuid }
             }));
           }
         }
@@ -153,15 +154,29 @@ export class NestedSideNavbarComponent {
     this.globalFilterService.updateFilterSelection('workflowName', [workflowName], true);
   }
 
-  selectEntity(queryParams: any): void {
-    this.globalFilterService.clearAllFilters();
-    if (queryParams.entity) { // Use 'entity' as the key
-      this.globalFilterService.updateFilterSelection('entity', [queryParams.entity], true);
-    }
-    if (queryParams.deam) {
-      this.globalFilterService.updateFilterSelection('filterName', [queryParams.deam], true);
-    }
+  // selectEntity(queryParams: any): void {
+  //   this.globalFilterService.clearAllFilters();
+  //   if (queryParams.entity) { // Use 'entity' as the key
+  //     this.globalFilterService.updateFilterSelection('entity', [queryParams.entity], true);
+  //   }
+  //   if (queryParams.deam) {
+  //     this.globalFilterService.updateFilterSelection('filterName', [queryParams.deam], true);
+  //   }
+  //   if (queryParams.uuid) {
+  //     this.globalFilterService.updateFilterSelection('uuid', [queryParams.uuid], true);
+  //   }
+  // }
+
+  selectEntity(deam: any): void {
+  this.globalFilterService.clearAllFilters();
+
+  
+  // API params
+  if (deam.requestParams?.uuid) {
+    this.globalFilterService.updateFilterSelection('uuid', [deam.requestParams.uuid], false);
   }
+}
+
 
   getDeamNames(child: any): string {
   return child.deams?.map((d: any) => d.name).join(', ') || child.name;

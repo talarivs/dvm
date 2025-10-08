@@ -48,6 +48,12 @@ export class GlobalFilterService {
   }
   }
 
+  getFilterSelection(key: string): string | null {
+     console.log(this.selectedFilters[key]);
+    return this.selectedFilters[key];
+   
+
+  }
 
   resetFilterSelection(key: string, isQueryParam = false): void {
     delete this.selectedFilters[key];

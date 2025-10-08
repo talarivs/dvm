@@ -6,16 +6,11 @@
                 "key": "filter",
                 "label": "filter",
                 "type": "filter-icon",
-                "apiUrl": "assets/filter/where.json",
+                "apiUrl": "/api/v1/svm/entity_store/filterA/where",
                 "method": "post",
                 "skipDefaultPayload": true,
-                "customPayload": {
-                    "uuid": [
-                        [
-                            "ABC"
-                        ]
-                    ]
-                }
+                "useQueryParam": false
+                
             }
         ]
     },

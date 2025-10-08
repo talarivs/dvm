@@ -48,6 +48,21 @@ export class FilterDialogComponent implements OnInit {
 
     if (this.data.filterConfigUrl) {
       const filters = this.globalFilterService.getCurrentFilters();
+      const uuid = this.globalFilterService.getFilterSelection('uuid');
+
+      if (uuid) {
+    if (!filters.requestParams) {
+      filters.requestParams = {};
+    }
+
+    // Only set uuid directly, without customPayload
+    filters.requestParams['uuid'] = [[uuid]];
+
+    // Remove customPayload key if it exists
+    if (filters.requestParams.customPayload) {
+      delete filters.requestParams.customPayload;
+    }
+  }
 
       this.configService
         .getApi(this.data.filterConfigUrl, filters, this.data, this.data?.method || 'POST')

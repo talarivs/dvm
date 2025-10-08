@@ -88,15 +88,16 @@
                       style="min-width: 160px; z-index: 2000;"
                       (mouseenter)="onOverlayMouseEnter()"
                       (mouseleave)="onOverlayMouseLeave()">
-                   <button *ngFor="let deam of child.deams"
-                           mat-button
-                           style="display: block; width: 100%; text-align: left; text-transform: none; margin-bottom: 4px;"
-                           (click)="selectEntity(deam.queryParams)"
-                           [routerLink]="child.path"
-                           [queryParams]="deam.queryParams"
-                           class="deam_name">
-                     {{ deam.name }}
-                   </button>
+                <button *ngFor="let deam of child.deams"
+        mat-button
+        style="display: block; width: 100%; text-align: left; text-transform: none; margin-bottom: 4px;"
+        (click)="selectEntity(deam)"  
+        [routerLink]="child.path"
+        [queryParams]="{ entity: deam.queryParams.entity, deam: deam.queryParams.deam }"  
+        class="deam_name">
+  {{ deam.name }}
+</button>
+
                  </div>
                
                </ng-template>
