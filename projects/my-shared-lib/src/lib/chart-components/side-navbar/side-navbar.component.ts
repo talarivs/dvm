@@ -8,6 +8,7 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { Router, RouterModule } from '@angular/router';
 import { KeycloakService } from 'keycloak-angular';
+import { environment } from '../../../../../my-app/src/environments/environment';
 
 @Component({
   selector: 'app-side-navbar',
@@ -77,6 +78,7 @@ export class SideNavbarComponent {
   }
 
   goToLink() {
-   
-  }
+  const helpUrl = environment.HELP_URL || 'https://default.help.com';
+  window.open(helpUrl, '_blank');
+}
 }
