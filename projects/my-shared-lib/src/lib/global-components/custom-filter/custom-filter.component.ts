@@ -383,32 +383,44 @@ export class CustomFilterComponent {
     Object.keys(this.selectedValues).forEach((key) => {
       const value = this.selectedValues[key];
 
-      //  If it's already ["All"], pass it as-is
+      // If it's ["All"], pass it as-is
       if (Array.isArray(value) && value.length === 1 && value[0] === 'All') {
         formattedSelections[key] = value;
         return;
       }
 
       if (Array.isArray(value)) {
-        const collected: any[] = [];
+        // MULTI-SELECT: merge all keys
+        const merged: any = {};
 
         value.forEach((item) => {
           if (item && typeof item === 'object') {
-            Object.keys(item).forEach((k) => {
-              if (k !== 'viewValue') collected.push(item[k]);
+            Object.keys(item).forEach((innerKey) => {
+              if (innerKey === 'viewValue') return; // skip viewValue
+              if (!merged[innerKey]) merged[innerKey] = [];
+              merged[innerKey] = merged[innerKey].concat(item[innerKey]);
             });
           } else if (typeof item === 'string') {
-            collected.push(item); // <-- handle plain strings like "O&G"
+            if (!merged[key]) merged[key] = [];
+            merged[key].push(item);
           }
         });
 
-        formattedSelections[key] = collected;
+        // Remove duplicates
+        Object.keys(merged).forEach((innerKey) => {
+          merged[innerKey] = Array.from(new Set(merged[innerKey]));
+        });
+
+        // Assign merged values to formattedSelections
+        Object.keys(merged).forEach((innerKey) => {
+          formattedSelections[innerKey] = merged[innerKey];
+        });
+
       } else if (value && typeof value === 'object') {
         // SINGLE-SELECT: object
         const { viewValue, ...rest } = value;
 
         if (Object.keys(rest).length > 0) {
-          // Object has other keys → emit them separately
           Object.keys(rest).forEach((innerKey) => {
             const innerVal = rest[innerKey];
             formattedSelections[innerKey] = Array.isArray(innerVal)
@@ -416,10 +428,8 @@ export class CustomFilterComponent {
               : [innerVal];
           });
         } else if (viewValue != null) {
-          // Only viewValue exists
           formattedSelections[key] = [viewValue];
         } else {
-          // Empty object → fallback to "All"
           formattedSelections[key] = ['All'];
         }
       } else {
