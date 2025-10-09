@@ -32,6 +32,8 @@ export class SideNavbarComponent {
   isCollapsed = true;
   windowWidth = window.innerWidth;
   username!: string;
+  logo = environment.COMPANY_LOGO_SRC;
+  companyText = environment.COMPANY_LOGO_TEXT
 
   menuItems: any[] = [];
 

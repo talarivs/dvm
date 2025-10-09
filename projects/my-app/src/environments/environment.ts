@@ -3,5 +3,7 @@ export const environment = {
   KEYCLOAK_REALM: 'D_SPRICED',
   KEYCLOAK_CLIENT_ID: 'D_SPRICED_Client',
   PROJECT_ID: 'oh',
-  HELP_URL: "https://google.com"
+  HELP_URL: "https://google.com",
+  COMPANY_LOGO_SRC: "assets/image.png",
+  COMPANY_LOGO_TEXT: "CIPAT - Insights and Planning"
 };
