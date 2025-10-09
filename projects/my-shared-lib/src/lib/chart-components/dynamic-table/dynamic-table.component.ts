@@ -676,4 +676,14 @@ export class DynamicTableComponent {
     const align = column.text_align || 'center'; // default to center if not set
     return `align-${align}`;
   }
+  getColumnTotal(columnKey: string): number {
+    const data = this.selectedRows && this.selectedRows.length > 0 ? this.selectedRows : this.rows;
+    if (data.length === 0) return 0;
+
+    return data.reduce((sum: number, row: any) => {
+      const value = parseFloat(row[columnKey]) || 0;
+      return sum + value;
+    }, 0);
+  }
+
 }

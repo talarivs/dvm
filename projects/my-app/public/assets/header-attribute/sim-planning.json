@@ -151,42 +151,48 @@
                 "prop": "investment_year_26",
                 "editable": true,
                 "type": "number",
-                "width": 230
+                "width": 380,
+                "showTotal": true
             },
             {
                 "name": "Investment - 2027 ($M)",
                 "prop": "investment_year_27",
                 "editable": true,
                 "type": "number",
-                "width": 230
+                "width": 380,
+                "showTotal": true
             },
             {
                 "name": "Investment - 2028 ($M)",
                 "prop": "investment_year_28",
                 "editable": true,
                 "type": "number",
-                "width": 230
+                "width": 380,
+                "showTotal": true
             },
             {
                 "name": "Investment - 2029 ($M)",
                 "prop": "investment_year_29",
                 "editable": true,
                 "type": "number",
-                "width": 230
+                "width": 380,
+                "showTotal": true
             },
             {
                 "name": "Investment - 2030 ($M)",
                 "prop": "investment_year_30",
                 "editable": true,
                 "type": "number",
-                "width": 230
+                "width": 380,
+                "showTotal": true
             },
             {
                 "name": "Investment Estimate ($M)",
                 "prop": "investment_estimate",
                 "type": "number",
                 "editable": true,
-                "width": 280
+                "width": 380,
+                "showTotal": true
             },
             {
                 "name": "Project Need",

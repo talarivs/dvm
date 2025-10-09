@@ -221,6 +221,16 @@
             "
           >
             {{ column.name }}
+            <!-- Show total if enabled -->
+            <div
+              *ngIf="column.showTotal && column.type === 'number'"
+              style="display: flex; align-items: center; margin-left: 8px"
+            >
+              &Sigma;:
+              <div class="budget-box">
+                {{ getColumnTotal(column.prop) | number : "1.0-2" }}
+              </div>
+            </div>
             <mat-icon
               *ngIf="column.info && column.tooltipText"
               style="
