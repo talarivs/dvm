@@ -125,30 +125,35 @@
       },
       {
         "name": "Investment Split - Parts ($M)",
-        "width": 280,
+        "width": 380,
         "prop": "investment_parts",
         "editable": true,
-        "type": "number"
+        "type": "number",
+        "showTotal":true
       },
       {
         "name": "Investment Split - People ($M)",
         "prop": "investment_people",
-        "width": 280,
+        "width": 380,
         "editable": true,
-        "type": "number"
+        "type": "number",
+        "showTotal":true
       },
       {
         "name": "Investment Split - Testing ($M)",
         "prop": "investment_testing",
-        "width": 280,
+        "width": 380,
         "editable": true,
-        "type": "number"
+        "type": "number",
+        "showTotal":true
       },
       {
         "name": "Total ($M)",
         "prop": "investment_estimate",
+        "width": 200,
         "editable": true,
-        "type": "number"
+        "type": "number",
+        "showTotal":true
       },
       {
         "name": "PHI parameter impacted",
@@ -637,7 +642,7 @@
       {
         "name": "Project/Issue Name",
         "prop": "title",
-        "width": 350,
+        "width": 380,
         "editable": true
       },
       {

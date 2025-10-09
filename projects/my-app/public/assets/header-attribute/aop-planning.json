@@ -127,31 +127,35 @@
       {
         "name": "Investment Split - Parts ($M)",
         "prop": "investment_parts",
-        "width": 270,
         "NotInM": true,
         "editable": true,
-        "type": "number"
+        "type": "number",
+        "width": 380,
+        "showTotal": true
       },
       {
         "name": "Investment Split - People ($M)",
         "prop": "investment_people",
-        "width": 270,
         "editable": true,
-        "type": "number"
+        "type": "number",
+        "width": 380,
+        "showTotal": true
       },
       {
         "name": "Investment Split - Testing ($M)",
         "prop": "investment_testing",
-        "width": 270,
         "editable": true,
-        "type": "number"
+        "type": "number",
+        "width": 380,
+        "showTotal": true
       },
       {
         "name": "Total ($M)",
         "prop": "investment_estimate",
         "editable": true,
-        "width": 210,
-        "type": "number"
+        "type": "number",
+        "width": 250,
+        "showTotal": true
       },
       {
         "name": "PHI parameter impacted",
@@ -423,7 +427,7 @@
         "width": 240,
         "editable": true,
         "type": "dropdown",
-         "list": [
+        "list": [
           {
             "value": "TCO",
             "viewValue": "KBF - TCO"

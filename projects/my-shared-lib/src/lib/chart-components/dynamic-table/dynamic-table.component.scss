@@ -1,6 +1,7 @@
 .tabs-wrapper {
   display: flex;
-  flex-direction: column; /* stack tabs and description */
+  flex-direction: column;
+  /* stack tabs and description */
   align-items: center;
   margin-bottom: 1rem;
 }
@@ -48,44 +49,26 @@
 }
 
 /* ngx-data-table */
-::ng-deep
-  .ngx-datatable.material.single-selection
-  .datatable-body-row.active:hover,
-.ngx-datatable.material.single-selection
-  .datatable-body-row.active
-  .datatable-body-cell {
+::ng-deep .ngx-datatable.material.single-selection .datatable-body-row.active:hover,
+.ngx-datatable.material.single-selection .datatable-body-row.active .datatable-body-cell {
   color: #656565;
 }
 
-::ng-deep
-  .ngx-datatable.material.single-selection
-  .datatable-body-row.active:focus,
-.ngx-datatable.material.single-selection
-  .datatable-body-row.active:focus
-  .datatable-row-group,
+::ng-deep .ngx-datatable.material.single-selection .datatable-body-row.active:focus,
+.ngx-datatable.material.single-selection .datatable-body-row.active:focus .datatable-row-group,
 .ngx-datatable.material.multi-selection .datatable-body-row.active:focus,
-.ngx-datatable.material.multi-selection
-  .datatable-body-row.active:focus
-  .datatable-row-group,
+.ngx-datatable.material.multi-selection .datatable-body-row.active:focus .datatable-row-group,
 .ngx-datatable.material.multi-click-selection .datatable-body-row.active:focus,
-.ngx-datatable.material.multi-click-selection
-  .datatable-body-row.active:focus
-  .datatable-row-group {
+.ngx-datatable.material.multi-click-selection .datatable-body-row.active:focus .datatable-row-group {
   background-color: #656565;
 }
 
 ::ng-deep .ngx-datatable.material.single-selection .datatable-body-row.active,
-.ngx-datatable.material.single-selection
-  .datatable-body-row.active
-  .datatable-row-group,
+.ngx-datatable.material.single-selection .datatable-body-row.active .datatable-row-group,
 .ngx-datatable.material.multi-selection .datatable-body-row.active,
-.ngx-datatable.material.multi-selection
-  .datatable-body-row.active
-  .datatable-row-group,
+.ngx-datatable.material.multi-selection .datatable-body-row.active .datatable-row-group,
 .ngx-datatable.material.multi-click-selection .datatable-body-row.active,
-.ngx-datatable.material.multi-click-selection
-  .datatable-body-row.active
-  .datatable-row-group {
+.ngx-datatable.material.multi-click-selection .datatable-body-row.active .datatable-row-group {
   background-color: #656565;
 }
 
@@ -93,11 +76,7 @@
   padding: 0.1rem 1.2rem !important;
 }
 
-::ng-deep
-  .ngx-datatable.fixed-header
-  .datatable-header
-  .datatable-header-inner
-  .datatable-header-cell {
+::ng-deep .ngx-datatable.fixed-header .datatable-header .datatable-header-inner .datatable-header-cell {
   color: #ffff;
   font-size: 15px;
   background-color: #1f1e1e;
@@ -132,21 +111,13 @@
   padding-top: 2.5px;
 }
 
-::ng-deep
-  .ngx-datatable
-  .datatable-header
-  .datatable-header-cell
-  .datatable-header-cell-template-wrap {
+::ng-deep .ngx-datatable .datatable-header .datatable-header-cell .datatable-header-cell-template-wrap {
   display: flex;
   justify-content: space-between;
 }
 
-::ng-deep
-  .ngx-datatable.material.single-selection
-  .datatable-body-row.active:hover,
-.ngx-datatable.material.single-selection
-  .datatable-body-row.active
-  .datatable-body-cell {
+::ng-deep .ngx-datatable.material.single-selection .datatable-body-row.active:hover,
+.ngx-datatable.material.single-selection .datatable-body-row.active .datatable-body-cell {
   background-color: #d3d3d3 !important;
 }
 
@@ -175,11 +146,14 @@
 
 .spinner-overlay {
   position: absolute;
-  top: 0; /* top of the table body */
+  top: 0;
+  /* top of the table body */
   left: 0;
   width: 100%;
-  height: 100%; /* covers only the table body */
-  background: rgba(255, 255, 255, 0.6); /* semi-transparent overlay */
+  height: 100%;
+  /* covers only the table body */
+  background: rgba(255, 255, 255, 0.6);
+  /* semi-transparent overlay */
   display: flex;
   justify-content: center;
   align-items: center;
@@ -241,8 +215,8 @@
 
 .budget-box {
   border: 1px solid #ccc;
-  padding: 4px 12px;
-  border-radius: 6px;
+  padding: 1px 3px;
+  border-radius: 4px;
   background-color: #f9f9f9;
   width: 80px;
   text-align: center;
@@ -275,6 +249,7 @@
   height: auto !important;
   overflow: visible !important;
 }
+
 ::ng-deep .mat-mdc-checkbox label {
   color: #fff !important;
 }
@@ -293,9 +268,11 @@
 ::ng-deep .align-left {
   text-align: left !important;
 }
+
 ::ng-deep .align-center {
   text-align: center !important;
 }
+
 ::ng-deep .align-right {
   text-align: right !important;
 }
@@ -303,7 +280,8 @@
 /* Make checkbox background white */
 ::ng-deep .mdc-checkbox .mdc-checkbox__background {
   background-color: white !important;
-  border: 2px solid #000 !important; /* keep a border for visibility */
+  border: 2px solid #000 !important;
+  /* keep a border for visibility */
 }
 
 /* Make checkmark black (or any visible color) */
@@ -321,5 +299,6 @@
 
 /* Checked inner dot */
 ::ng-deep .mat-mdc-radio-button .mdc-radio__background::after {
-  background-color: red !important; /* or black, depending on your theme */
+  background-color: red !important;
+  /* or black, depending on your theme */
 }
