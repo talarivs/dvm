@@ -20,7 +20,7 @@
                 "isMultiSelect": true,
                 "data": [
                     {
-                        "viewValue": "Harvest",
+                        "viewValue": "Harvest/Transition",
                         "product_portfolio": "Harvest"
                     },
                     {
