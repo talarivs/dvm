@@ -2,8 +2,39 @@
   "header-configuration": {
     "company_logo": "assets/image.png",
     "company_text": "CIPAT - Insights and Planning",
+    "header_background_color": "#FFFFFF",  
+    "font_color": "#000000",  
+    "font_size": "16px",  
+    "font_type": "Arial, sans-serif",  
     "help_link": "https://google.com",
-    "enable_help_link": true
+    "help_link_icon": "help-circle",  
+    "enable_help_link": true,
+    "widgets": [
+      {
+        "name": "Feedback",
+        "icon": "message-square",
+        "path": "feedback",
+        "tooltip_enabled": true  
+      },
+      {
+        "name": "Notifications",
+        "icon": "bell",
+        "path": "notifications",
+        "tooltip_enabled": true  
+      },
+      {
+        "name": "User Manual",
+        "icon": "book-open",
+        "path": "user-manual",
+        "tooltip_enabled": true  
+      },
+      {
+        "name": "Log Out",
+        "icon": "log-out",
+        "path": "logout",
+        "tooltip_enabled": true  
+      }
+    ]
   },
 
   "sidebar-configuration": [

@@ -33,7 +33,7 @@ export class SideNavbarComponent {
   windowWidth = window.innerWidth;
   username!: string;
   logo = environment.COMPANY_LOGO_SRC;
-  companyText = environment.COMPANY_LOGO_TEXT
+  companyText = environment.COMPANY_LOGO_TEXT;
 
   menuItems: any[] = [];
 
@@ -79,8 +79,17 @@ export class SideNavbarComponent {
     }
   }
 
-  goToLink() {
-  const helpUrl = environment.HELP_URL || 'https://default.help.com';
-  window.open(helpUrl, '_blank');
-}
+  goToHelp() {
+    const helpUrl = environment.HELP_URL || 'https://default.help.com';
+    window.open(helpUrl, '_blank');
+  }
+
+  goToFeedback() {
+    const feedbackUrl = environment.FEEDBACK_URL;
+    if (feedbackUrl) window.open(feedbackUrl, '_blank');
+  }
+
+  showNotifications() {
+    alert('Notifications clicked!');
+  }
 }
