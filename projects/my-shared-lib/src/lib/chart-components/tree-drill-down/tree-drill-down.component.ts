@@ -32,6 +32,7 @@ import { GlobalService } from '../../shared-services/global.service';
 import { DataErrorComponent } from '../../global-components/data-error/data-error.component';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { version } from 'echarts';
 
 @Component({
   selector: 'app-tree-drill-down',
@@ -138,6 +139,10 @@ export class TreeDrillDownComponent {
 
   private loadAndRenderChart(filters?: any): void {
     this.loading=true;
+    if(this.data.SetFutureExpectations)
+    {
+      this.data.extraKeys=[{"version": filters.version[0]}];
+    }
     this.service.getApi(this.data.apiUrl, this.data.functionName, filters, this.data).subscribe({
       next: (res) => {
         if (!this.data.periodType) {
@@ -399,6 +404,7 @@ export class TreeDrillDownComponent {
       cleaned_vertical: cf.cleaned_vertical[0] || '',
       final_em: cf.final_em[0] || '',
       productPortfolio: this.productPortfolio || '',
+      version:this.filters.version[0],
       drillDownTree: this.scoreTree
     };
 
@@ -422,8 +428,5 @@ export class TreeDrillDownComponent {
           });
         },
       });
-  }
-  onPortfolioChange(value: string) {
-    this.productPortfolio = value;
   }
 }

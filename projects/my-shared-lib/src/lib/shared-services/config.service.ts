@@ -22,7 +22,7 @@ export class ConfigService {
   private sfeMetaCache: Partial<SfeMeta> = {};
   apiUrl = environment.apiUrl;
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient) { }
 
   getDashboardConfig(configFileName: string): Observable<any> {
     return this.http.get(`/assets/dashboard-config/${configFileName}`);
@@ -164,7 +164,7 @@ export class ConfigService {
   getScores() {
     return this.http.get('/assets/scores.json');
   }
-  
+
   getDef() {
     return this.http.get('/assets/definitions.json');
   }
@@ -287,6 +287,14 @@ export class ConfigService {
     const useQueryParams = filters?.useQueryParams === true;
 
     let payload: any;
+    // Remove keys listed in deleteKeys
+    if (data?.deleteKeys && Array.isArray(data.deleteKeys)) {
+      data.deleteKeys.forEach((key: string) => {
+        if (filters && key in filters) {
+          delete filters[key];
+        }
+      });
+    }
 
     const requestData: any = {
       ...this.mergeExtraKeys(data.extraKeys),
@@ -307,16 +315,18 @@ export class ConfigService {
       version: '1.0',
       requestData,
     };
+
     const queryParams = useQueryParams
       ? this.buildQueryParams(filters?.queryParams || {})
       : new HttpParams();
 
-    // Merge extra HTTP options (responseType, observe, headers, etc.)
     const httpOptions: any = { params: queryParams, ...options };
+
     return method === 'post'
       ? this.http.post(this.apiUrl + url, payload, httpOptions)
       : this.http.get(this.apiUrl + url, httpOptions);
   }
+
 
   // Helper function
   private mergeExtraKeys(extraKeys: any[]): any {
