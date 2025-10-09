@@ -115,6 +115,13 @@ export class QuadBubbleChartComponent implements OnInit {
     this.destroy$.complete();
   }
   getChartData(filters?: any) {
+    if (this.data.setExtrakey) {
+      this.data.extraKeys = [
+        { version: filters.version[0] },
+        ...((this.data.extraKeys ?? []) as any[]),
+      ];
+    }
+
     this.service.getApi(this.data.apiUrl, this.data.functionName, filters, this.data).subscribe((data: any) => {
       this.rawData = data.responseData[0];
       if (this.data.setDrillDown) {

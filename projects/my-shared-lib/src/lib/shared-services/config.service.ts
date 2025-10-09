@@ -22,7 +22,7 @@ export class ConfigService {
   private sfeMetaCache: Partial<SfeMeta> = {};
   apiUrl = environment.apiUrl;
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient) { }
 
   getDashboardConfig(configFileName: string): Observable<any> {
     return this.http.get(`/assets/dashboard-config/${configFileName}`);
@@ -164,7 +164,7 @@ export class ConfigService {
   getScores() {
     return this.http.get('/assets/scores.json');
   }
-  
+
   getDef() {
     return this.http.get('/assets/definitions.json');
   }
@@ -276,47 +276,61 @@ export class ConfigService {
     return params;
   }
 
-  getApi(
-    url: string,
-    functionName: string,
-    filters: any,
-    data: any,
-    method: 'post' | 'get' = 'post',
-    options?: { responseType?: 'blob' | 'json'; observe?: 'body' | 'response' }
-  ): Observable<any> {
-    const useQueryParams = filters?.useQueryParams === true;
+getApi(
+  url: string,
+  functionName: string,
+  filters: any,
+  data: any,
+  method: 'post' | 'get' = 'post',
+  options?: { responseType?: 'blob' | 'json'; observe?: 'body' | 'response' }
+): Observable<any> {
+  const useQueryParams = filters?.useQueryParams === true;
 
-    let payload: any;
+  // clone filters to avoid modifying the original
+  const filterCopy = { ...filters };
 
-    const requestData: any = {
-      ...this.mergeExtraKeys(data.extraKeys),
-      filter: this.createPayload(
-        filters,
-        data?.attributeNames || [],
-        data?.includeMasterFilter || false,
-        data
-      ),
-    };
-
-    if (data?.costFilter != null && data.costFilter.length > 0) {
-      requestData.costFilter = data.costFilter || null;
-    }
-
-    payload = {
-      functionName: functionName || '',
-      version: '1.0',
-      requestData,
-    };
-    const queryParams = useQueryParams
-      ? this.buildQueryParams(filters?.queryParams || {})
-      : new HttpParams();
-
-    // Merge extra HTTP options (responseType, observe, headers, etc.)
-    const httpOptions: any = { params: queryParams, ...options };
-    return method === 'post'
-      ? this.http.post(this.apiUrl + url, payload, httpOptions)
-      : this.http.get(this.apiUrl + url, httpOptions);
+  // Remove keys listed in deleteKeys
+  if (data?.deleteKeys && Array.isArray(data.deleteKeys)) {
+    data.deleteKeys.forEach((key: string) => {
+      if (key in filterCopy) {
+        delete filterCopy[key];
+      }
+    });
   }
+
+  // Use the cloned version from here onward
+  const requestData: any = {
+    ...this.mergeExtraKeys(data.extraKeys),
+    filter: this.createPayload(
+      filterCopy,
+      data?.attributeNames || [],
+      data?.includeMasterFilter || false,
+      data
+    ),
+  };
+
+  if (data?.costFilter?.length > 0) {
+    requestData.costFilter = data.costFilter;
+  }
+
+  const payload = {
+    functionName: functionName || '',
+    version: '1.0',
+    requestData,
+  };
+
+  const queryParams = useQueryParams
+    ? this.buildQueryParams(filterCopy?.queryParams || {})
+    : new HttpParams();
+
+  const httpOptions: any = { params: queryParams, ...options };
+
+  return method === 'post'
+    ? this.http.post(this.apiUrl + url, payload, httpOptions)
+    : this.http.get(this.apiUrl + url, httpOptions);
+}
+
+
 
   // Helper function
   private mergeExtraKeys(extraKeys: any[]): any {
@@ -400,7 +414,7 @@ export class ConfigService {
         Survey_history: [
           {
             version: '1.0',
-            functionName: 'ProductMetricsDrilldownInsertUpdate',
+            functionName: 'ProductMetricsDrilldownInsertAndUpdateService',
           },
         ],
       },

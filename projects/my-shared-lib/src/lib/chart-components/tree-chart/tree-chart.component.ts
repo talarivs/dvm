@@ -2,7 +2,7 @@ import { Component, Input } from '@angular/core';
 import * as echarts from 'echarts';
 import { ConfigService } from '../../shared-services/config.service';
 import { Subject, takeUntil } from 'rxjs';
-import { DataErrorComponent } from "../../global-components/data-error/data-error.component";
+import { DataErrorComponent } from '../../global-components/data-error/data-error.component';
 import { CommonModule } from '@angular/common';
 import { PopupTableComponent } from '../../global-components/popup-table/popup-table.component';
 import { MatDialog } from '@angular/material/dialog';
@@ -13,11 +13,9 @@ import { Router } from '@angular/router';
   selector: 'lib-tree-chart',
   imports: [DataErrorComponent, CommonModule],
   templateUrl: './tree-chart.component.html',
-  styleUrl: './tree-chart.component.scss'
+  styleUrl: './tree-chart.component.scss',
 })
-
 export class TreeChartComponent {
-
   @Input() data!: any;
   private myChart!: echarts.ECharts;
   private unSubscribe$: Subject<void> = new Subject();
@@ -27,15 +25,15 @@ export class TreeChartComponent {
   filters: any;
 
   ngAfterViewInit() {
-    const filters = this.service.getAllFilters()
-    this.filters = filters.filter
-    this.loadAndRenderChart(filters.filter)
+    const filters = this.service.getAllFilters();
+    this.filters = filters.filter;
+    this.loadAndRenderChart(filters.filter);
   }
-  constructor(private configService: ConfigService,
+  constructor(
+    private configService: ConfigService,
     private service: GlobalService,
     private dialog: MatDialog,
     private router: Router
-
   ) { }
   private loadAndRenderChart(filters?: any): void {
     const chartDom = document.getElementById(this.data?.widgetId);
@@ -45,13 +43,24 @@ export class TreeChartComponent {
       this.myChart = echarts.init(chartDom);
     }
     this.myChart.showLoading();
-    this.configService.getApi(this.data.apiUrl,this.data.functionName, filters, this.data)
+    if (this.data.setExtrakey) {
+      this.data.extraKeys = [
+        { version: filters.version[0] },
+        ...((this.data.extraKeys ?? []) as any[]),
+      ];
+    }
+
+    this.configService
+      .getApi(this.data.apiUrl, this.data.functionName, filters, this.data)
       .pipe(takeUntil(this.unSubscribe$))
       .subscribe({
         next: (res: any) => {
-          this.chartData = this.data?.responseKey ? res[0][this.data.responseKey] : res.responseData[0] ? res.responseData[0] : res;
-          const isEmpty =
-            !this.chartData
+          this.chartData = this.data?.responseKey
+            ? res[0][this.data.responseKey]
+            : res.responseData[0]
+              ? res.responseData[0]
+              : res;
+          const isEmpty = !this.chartData;
 
           if (isEmpty) {
             this.hasError = true;
@@ -70,18 +79,24 @@ export class TreeChartComponent {
           this.errorMessage = 'No Data available for the chart.';
           this.myChart?.clear();
           this.myChart.hideLoading();
-        }
+        },
       });
   }
 
-  private mapToEcharts(node: any, depth: number = 0, index: number = 0, parent: any = null): any {
+  private mapToEcharts(
+    node: any,
+    depth: number = 0,
+    index: number = 0,
+    parent: any = null
+  ): any {
     const colors = ['#4d4d4d', '#bfbfbf', '#6bbf59', '#007acc', '#f5a623'];
 
     const projectCount = node.projects ?? 0;
     const amount = node.amount ? ` (${node.amount})` : '';
 
     return {
-      name: `${node.title || ''}:\n${projectCount} Project${projectCount === 1 ? '' : 's'}${amount}`,
+      name: `${node.title || ''}:\n${projectCount} Project${projectCount === 1 ? '' : 's'
+        }${amount}`,
       itemStyle: { color: colors[depth % colors.length] },
       label: { color: '#fff' },
       depth,
@@ -89,18 +104,15 @@ export class TreeChartComponent {
       parentNode: parent,
       children: node.children?.map((child: any, i: number) =>
         this.mapToEcharts(child, depth + 1, i, node)
-      )
+      ),
     };
   }
-
-
-
 
   private renderChart(): void {
     const option: echarts.EChartsOption = {
       tooltip: {
         trigger: 'item',
-        triggerOn: 'mousemove'
+        triggerOn: 'mousemove',
       },
       series: [
         {
@@ -117,20 +129,20 @@ export class TreeChartComponent {
             verticalAlign: 'middle',
             align: 'center',
             fontSize: 14,
-            lineHeight: 16
+            lineHeight: 16,
           },
           lineStyle: {
             color: '#999',
-            width: 3
+            width: 3,
           },
           expandAndCollapse: false,
           edgeShape: 'polyline',
           edgeForkPosition: '50%',
           initialTreeDepth: -1,
           animationDuration: 500,
-          animationDurationUpdate: 750
-        }
-      ]
+          animationDurationUpdate: 750,
+        },
+      ],
     };
 
     this.myChart.setOption(option);
@@ -140,22 +152,25 @@ export class TreeChartComponent {
       let filter;
       if (nodeDepth == 0) {
         filter = {
-          ...this.filters
-        }
-      }
-      else if (nodeDepth == 1) {
+          ...this.filters,
+        };
+      } else if (nodeDepth == 1) {
         filter = {
           ...this.filters,
-          cost_interval: params.data.node.filter
-        }
-      }
-      else if (nodeDepth == 2) {
+          cost_interval: params.data.node.filter,
+        };
+      } else if (nodeDepth == 2) {
         filter = {
           ...this.filters,
           cost_interval: params.data.parentNode.filter,
-          final_phi_parameter: [params.data.node.title]
-        }
+          final_phi_parameter: [params.data.node.title],
+        };
       }
+      const tableFilter = { ...filter };
+      if ('version' in tableFilter) {
+        delete tableFilter.version;
+      }
+
       this.dialog.open(PopupTableComponent, {
         maxWidth: '100vw',
         maxHeight: '100vh',
@@ -165,11 +180,11 @@ export class TreeChartComponent {
             { key: 'final_em', label: 'Engine Model' },
             { key: 'cleaned_vertical', label: 'Vertical' },
             { key: 'calculated_annualized_savings', label: 'Savings' },
-            { key: 'total_cost', label: 'Total Cost' }
+            { key: 'total_cost', label: 'Total Cost' },
           ],
-          filter: filter,
+          filter: tableFilter,
           apiUrl: this.data.tabelUrl || this.data.apiUrl,
-          functionName: this.data.tableFunction
+          functionName: this.data.tableFunction,
         },
       });
     });
@@ -182,5 +197,4 @@ export class TreeChartComponent {
   onClose() {
     this.router.navigate([this.data.url]);
   }
-
 }
