@@ -1,0 +1,30 @@
+[
+    {
+        "attributeValue": [],
+        "logicalOperator": "AND",
+        "scope": "",
+        "attributeName": "region_code",
+        "operator": "="
+    },
+    {
+        "attributeValue": [],
+        "logicalOperator": "AND",
+        "scope": "",
+        "attributeName": "channel_type",
+        "operator": "IN"
+    },
+    {
+        "attributeValue": [],
+        "logicalOperator": "OR",
+        "scope": "(",
+        "attributeName": "customer_details",
+        "operator": "IS"
+    },
+    {
+        "attributeValue": [],
+        "logicalOperator": "",
+        "scope": ")",
+        "attributeName": "customer_details",
+        "operator": "="
+    }
+]

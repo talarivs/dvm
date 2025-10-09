@@ -10,9 +10,10 @@ export const routes: Routes = [
     pathMatch: 'full',
   },
   {
-    path: 'example-dashboard',
+    path: 'svm-request',
     component: DashboardComponent,
     canActivate: [AuthGuard],
+
     data: { dvmWorkflowAppId: 'opportunity-simulator-config' },
   },
   {
@@ -20,6 +21,7 @@ export const routes: Routes = [
     component: DashboardComponent,
     canActivate: [AuthGuard],
     data: { dvmWorkflowAppId: 'opportunity-overview-config' },
+
   },
   {
     path: 'sales-overview',

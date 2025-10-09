@@ -1,0 +1,57 @@
+{
+    "dashboard-name": "Get Record",
+    "filters": {
+        "content": [
+            {
+                "key": "filter",
+                "label": "filter",
+                "type": "filter-icon",
+                "apiUrl": "/api/v1/svm/entity_store/filterA/where",
+                "method": "post",
+                "skipDefaultPayload": true,
+                "useQueryParam": false
+                
+            }
+        ]
+    },
+    "pageContent": [
+        {
+            "id": "row1",
+            "title": "File Data",
+            "columns": [
+                {
+                    "widgetId": "widgetTable",
+                    "type": "dynamic-edit-table",
+                    "class": "col-12 col-md-5 col-sm-12 col-lg-12",
+                    "title": "cspec-table",
+                    "apiUrl": "/spriced/platform",
+                    "isPagination": true,
+                    "useQueryParam": false,
+
+                    "skipDefaultPayload": true,
+                    "embedQueryParams": true,
+                    "embeddedParams": [
+                        "entity",
+                        "filterName"
+                    ],
+                    "isEditable": false,
+                    "method": "post",
+                    "dependsOnFilters": [
+                        "entity",
+                        "filterName",
+                        "filter"
+                    ],
+                    "functionName": "TableDataRead",
+                    "version": "1.0",
+                    "attributeNames": [
+                        "customer_id",
+                        "customer_name"
+                    ],
+                    "orderBy": {
+                        "customer_id": "ASC"
+                    }
+                }
+            ]
+        }
+    ]
+}

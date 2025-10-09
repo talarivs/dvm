@@ -34,6 +34,7 @@ import {
   NgSelectModule,
 } from '@ng-select/ng-select';
 import { MatIcon } from '@angular/material/icon';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-global-dropdown',
@@ -84,7 +85,8 @@ export class GlobalDropdownComponent
   constructor(
     private http: HttpClient,
     private configService: ConfigService,
-    private globalFilterService: GlobalFilterService
+    private globalFilterService: GlobalFilterService,
+    private router: Router
   ) {}
 
 
@@ -105,18 +107,46 @@ export class GlobalDropdownComponent
 
   ngOnChanges(changes: SimpleChanges): void {
     if (!!this.data?.apiUrl) {
+      const filters = this.globalFilterService.getCurrentFilters();
+     
       this.configService
-        .getConfig(this.data?.apiUrl, null, this.data?.method)
+        .getApi(this.data?.apiUrl, filters,this.data, this.data?.method)
         .subscribe({
           next: (res) => {
+         
             this.options = res?.data || [];
             this.filteredOptions = this.options;
             this.data.optionsList = this.options;
+            this.handleSelectAll();
           },
           error: (err) => console.error(err),
         });
     } else {
       this.filteredOptions = this.options || [];
+      this.handleSelectAll();
+    }
+  }
+
+  handleSelectAll() {
+    if (this.data?.isSelectAll && this.data?.isMultiSelect) {
+      if (this.filteredOptions.length > 0) {
+        this.selected = [...this.filteredOptions];
+        this.onChangeFn(this.selected);
+        this.onTouchedFn();
+        const valueToEmit = this.data?.isMultiSelect
+          ? this.selected
+          : [this.selected];
+        this.filterChanged.emit(valueToEmit);
+
+        if (this.data?.key) {
+          this.globalFilterService.activeFilter = this.data.key;
+          this.globalFilterService.updateFilterSelection(
+            this.data.key,
+            valueToEmit,
+            this.data?.isQueryParam
+          );
+        }
+      }
     }
   }
 
@@ -164,6 +194,14 @@ export class GlobalDropdownComponent
   }
 
   onChange(event: any): void {
+    if (this.data.navigationRoutes && event) {
+        const navRoute = this.data.navigationRoutes.find((r:any) => r.value === event);
+        if (navRoute) {
+            this.router.navigate([navRoute.route]);
+            return;
+        }
+    }
+    
     if (this.suppressSelectionChange) return;
     this.onChangeFn(this.selected);
     this.onTouchedFn();
@@ -171,6 +209,7 @@ export class GlobalDropdownComponent
     const valueToEmit = this.data?.isMultiSelect
       ? this.selected
       : [this.selected];
+   
 
     if (this.data?.key) {
       this.globalFilterService.activeFilter = this.data?.key;
@@ -185,14 +224,16 @@ export class GlobalDropdownComponent
   }
 
   onItemClick(item: any): void {
+
     if (!this.data?.isMultiSelect) {
       if (this.selected === item) {
         // Unselect if same item clicked again
-         this.selected = [];
+        this.selected = [];
         this.onChangeFn(this.selected);
         this.onTouchedFn();
 
         const valueToEmit = [this.selected];
+       
 
         if (this.data?.key) {
           this.globalFilterService.activeFilter = this.data?.key;
@@ -218,8 +259,18 @@ export class GlobalDropdownComponent
 }
 
   writeValue(value: any): void {
-    // this.selected = value ?? (this.data?.isMultiSelect ? [] : '');
-    this.selected = value || [];
+    if (value !== null && value !== undefined) {
+      this.selected = value;
+    } else {
+      // If the value is null/undefined, and 'isSelectAll' is enabled,
+      // and options are already loaded, re-apply 'select all'.
+      // Otherwise, just clear the selection.
+      if (this.data?.isSelectAll && this.data?.isMultiSelect && this.filteredOptions.length > 0) {
+        this.handleSelectAll();
+      } else {
+        this.selected = [];
+      }
+    }
   }
 
   registerOnChange(fn: any): void {

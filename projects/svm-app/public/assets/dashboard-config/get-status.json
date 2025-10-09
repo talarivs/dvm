@@ -1,0 +1,50 @@
+{
+    "dashboard-name": "SVM Status",
+    "filters": {
+        "content": [
+            {
+                "apiUrl": "/api/v1/svm/workflow_store/filterA/workflows",
+                "name": "Workflow ID",
+                "key": "workflow_id",
+                "options": "workflow",
+                "type": "dropdown",
+                "isMultiSelect": true,
+                "isSelectAll": true,
+                "isQueryParam": false,
+                "method": "post",
+                "skipDefaultPayload": true,
+                "customPayload": {
+                    "functionName": "DropdownWorkflowRead"
+                }
+            }
+        ]
+    },
+    "pageContent": [
+        {
+            "id": "row1",
+            "title": "File Data",
+            "columns": [
+                {
+                    "widgetId": "widgetTable",
+                    "type": "dynamic-edit-table",
+                    "class": "col-12 col-md-5 col-sm-12 col-lg-12",
+                    "title": "cspec-table",
+                    "apiUrl": "/spriced/platform/audit_trace/get_status",
+                    "isPagination": true,
+                    "useQueryParam": false,
+                    "isEditable": false,
+                    "method": "post",
+                    "skipDefaultPayload": true,
+                    "customPayload": {
+                        "commit_status": [
+                            [
+                                "COMMIT_SUCCESS",
+                                "COMMIT_ROLLBACK"
+                            ]
+                        ]
+                    }
+                }
+            ]
+        }
+    ]
+}

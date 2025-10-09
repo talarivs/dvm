@@ -4,8 +4,8 @@
     style="background-image: linear-gradient(to right, rgb(216, 45, 45), #8b0000); position: fixed; top: 0; left: 0; right: 0; z-index: 1001; color: white; padding: 0.5rem;">
     
     <div class="d-flex align-items-center">
-       <img [src]="logo" alt="Logo" style="height: 30px; margin-right: 0.5rem;">
-        <span class="fw-bold fs-5"> {{ companyText }}</span>
+        <!-- <img src="/image.png" alt="Logo" style="height: 30px; margin-right: 0.5rem;"> -->
+        <span class="fw-bold fs-5">SVM Tool</span>
     </div>
    
     <div class="d-flex align-items-center gap-3">
@@ -35,11 +35,16 @@
           <mat-icon>menu</mat-icon>
         </button>
       </div>
+      <div class="flex items-center justify-between px-3 pt-1">
+        <button mat-icon-button (click)="goBack()" title="Go back" style="color: white;">
+          <mat-icon>arrow_back</mat-icon>
+        </button>
+      </div>
       <div>
         <mat-nav-list>
           <a mat-list-item *ngFor="let item of menuItems" class="menuItems flex items-center text-white block px-4" 
             [routerLink]="item.path" [ngClass]="{'justify-center': isCollapsed}" [matTooltip]="item.name" [matTooltipPosition]="'right'">
-            <mat-icon style="color: white;" class="pt-2" [ngClass]="{'mr-0': isCollapsed}">{{ item.icon }}</mat-icon>
+            <mat-icon style="color:white; height:20px;" class=" mt-4 " [ngClass]="{'mr-0': isCollapsed}">{{ item.icon }}</mat-icon>
             <span style="padding-left: 20px; font-weight: 500; color: white;" [ngClass]="{'hidden': isCollapsed}">{{ item.name
               }}</span>
           </a>

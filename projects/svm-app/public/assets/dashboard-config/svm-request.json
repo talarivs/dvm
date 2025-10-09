@@ -1,0 +1,180 @@
+{
+    "dashboard-name": "SVM Request",
+    "filters": {
+        "content": [
+            {
+                "apiUrl": "assets/filter/action-type.json",
+                "name": "Action Type",
+                "key": "action_type",
+                "options": "data",
+                "type": "dropdown",
+                "isQueryParam": true,
+                "method": "get",
+                "navigationRoutes": [
+                    {
+                        "value": "Get Record",
+                        "route": "get-record"
+                    },
+                    {
+                        "value": "Get Status",
+                        "route": "get-status"
+                    }
+                ]
+            },
+            {
+                "apiUrl": "/api/v1/svm/GetFiles",
+                "name": "Data File",
+                "isQueryParam": true,
+                "useQueryParam": true,
+                "method": "get",
+                "functionName": "DropdownWorkflowRead",
+                "version": "1.0",
+                "attributeNames": [
+                    "workflows"
+                ],
+                "entity": "workflow_store",
+                "key": "data_file",
+                "options": "data_file",
+                "type": "dropdown",
+                "isMultiSelect": true,
+                "is_dependent": [
+                    "action_type"
+                ],
+                "hideWhen": {
+                    "filter": "action_type",
+                    "is": "Upload File"
+                }
+            }
+        ]
+    },
+    "pageContent": [
+        {
+            "id": "row1",
+            "title": "File Data",
+            "columns": [
+                {
+                    "widgetId": "widgetTable",
+                    
+                    
+                    "type": "dynamic-edit-table",
+                    "class": "col-12 col-md-5 col-sm-12 col-lg-12",
+                    "title": "cspec-table",
+                    "apiUrl": "/api/v1/svm/table",
+                    "isPagination": true,
+                    "skipDefaultPayload": true,
+                    "renderCondition": {
+                        "filter": "action_type",
+                        "is": [
+                            "Add Record",
+                            "Get Satus"
+                        ]
+                    },
+                    "addRowCondition": {
+                        "filter": "action_type",
+                        "is": "Add Record"
+                    },
+                    "useQueryParam": true,
+                    "isEditable": true,
+                    "dependsOnFilters": [
+                        "action_type",
+                        "workflowName",
+                        "data_file"
+                    ],
+                    "actions": [
+                        {
+                            "label": "Cancel",
+                            "apiUrl": "/api/v1/svm/cancel",
+                            "showOn": {
+                                "filter": "action_type",
+                                "is": "Add Record"
+                            },
+                            "confirmation": {
+                                "title": "Confirm Cancellation",
+                                "message": "Are you sure you want to cancel? All unsaved changes will be lost."
+                            }
+                        },
+                        {
+                            "label": "Add Record",
+                            "apiUrl": "/api/v1/svm/AddRecord",
+                            "showOn": {
+                                "filter": "action_type",
+                                "is": "Add Record"
+                            },
+                            "confirmation": {
+                                "title": "Confirm Adding Record",
+                                "message": "Are you sure you want to Add this data?"
+                            }
+                        },
+                        {
+                            "label": "Submit",
+                            "apiUrl": "/api/v1/svm/submit",
+                            "showOn": {
+                                "filter": "action_type",
+                                "is": "Add Record"
+                            },
+                            "confirmation": {
+                                "title": "Confirm Submission",
+                                "message": "Are you sure you want to submit this data? This action cannot be undone."
+                            }
+                        }
+                        
+                    ]
+                },
+                {
+                    "widgetId": "widgetUploadFiles",
+                    "type": "upload-file",
+                    "class": "col-12 col-md-6 col-lg-12",
+                    "title": "Upload Files",
+                    "multiple": true,
+                    "accept": ".pdf,.docx,.xlsx,.png,.jpg",
+                    "renderCondition": {
+                        "filter": "action_type",
+                        "is": "Upload File"
+                    },
+                    "dependsOnFilters": [
+                        "action_type",
+                        "workflowName"
+                    ],
+                    "actions": [
+                        {
+                            "label": "Cancel",
+                            "apiUrl": "/api/v1/svm/cancel",
+                            "showOn": {
+                                "filter": "action_type",
+                                "is": "Upload File"
+                            },
+                            "confirmation": {
+                                "title": "Confirm Cancellation",
+                                "message": "Are you sure you want to cancel? All unsaved changes will be lost."
+                            }
+                        },
+                        {
+                            "label": "Upload",
+                            "apiUrl": "/api/v1/svm/upload",
+                            "showOn": {
+                                "filter": "action_type",
+                                "is": "Upload File"
+                            },
+                            "confirmation": {
+                                "title": "Confirm Upload",
+                                "message": "Are you sure you want to upload these files?"
+                            }
+                        },
+                        {
+                            "label": "Submit",
+                            "apiUrl": "/api/v1/svm/submit",
+                            "showOn": {
+                                "filter": "action_type",
+                                "is": "Upload File"
+                            },
+                            "confirmation": {
+                                "title": "Confirm Submission",
+                                "message": "Are you sure you want to submit this data? This action cannot be undone."
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
