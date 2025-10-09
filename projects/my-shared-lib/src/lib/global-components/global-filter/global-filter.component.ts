@@ -120,7 +120,7 @@ export class GlobalFilterComponent {
 
     // Listen to valueChanges AFTER local dropdowns are pre-loaded
     let valueChange$ = this.filterForm.valueChanges.pipe(
-      debounceTime(200), // avoid back-to-back calls
+      debounceTime(0), // avoid back-to-back calls
       distinctUntilChanged(
         (prev, curr) => JSON.stringify(prev) === JSON.stringify(curr)
       )

@@ -98,11 +98,36 @@ export class GlobalDropdownComponent
             this.options = res?.data || [];
             this.filteredOptions = this.options;
             this.data.optionsList = this.options;
+            this.handleSelectAll();
           },
           error: (err) => console.error(err),
         });
     } else {
       this.filteredOptions = this.options || [];
+      this.handleSelectAll();
+    }
+  }
+
+  handleSelectAll() {
+    if (this.data?.isSelectAll && this.data?.isMultiSelect) {
+      if (this.filteredOptions.length > 0) {
+        this.selected = [...this.filteredOptions];
+        this.onChangeFn(this.selected);
+        this.onTouchedFn();
+        const valueToEmit = this.data?.isMultiSelect
+          ? this.selected
+          : [this.selected];
+        this.filterChanged.emit(valueToEmit);
+
+        if (this.data?.key) {
+          this.globalFilterService.activeFilter = this.data.key;
+          this.globalFilterService.updateFilterSelection(
+            this.data.key,
+            valueToEmit,
+            this.data?.isQueryParam
+          );
+        }
+      }
     }
   }
 
@@ -210,8 +235,18 @@ export class GlobalDropdownComponent
   }
 
   writeValue(value: any): void {
-    // this.selected = value ?? (this.data?.isMultiSelect ? [] : '');
-    this.selected = value || [];
+    if (value !== null && value !== undefined) {
+      this.selected = value;
+    } else {
+      // If the value is null/undefined, and 'isSelectAll' is enabled,
+      // and options are already loaded, re-apply 'select all'.
+      // Otherwise, just clear the selection.
+      if (this.data?.isSelectAll && this.data?.isMultiSelect && this.filteredOptions.length > 0) {
+        this.handleSelectAll();
+      } else {
+        this.selected = [];
+      }
+    }
   }
 
   registerOnChange(fn: any): void {

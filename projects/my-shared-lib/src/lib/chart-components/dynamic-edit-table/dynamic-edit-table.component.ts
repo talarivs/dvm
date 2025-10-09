@@ -32,7 +32,6 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
   isTableLocked = false;
 
   private filterSub?: Subscription;
-  private static tableDataCache = new Map<string, any[]>();
 
   get isEditable(): boolean {
     return this.data?.isEditable && !this.isTableLocked;
@@ -54,19 +53,17 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
                       Object.keys(filters.requestParams).length === 0;
 
       if (isReset) {
-        DynamicEditTableComponent.tableDataCache.clear();
         this.multipleTables = [];
         return;
       }
 
       const relevantFilterChanged = this.data.dependsOnFilters?.includes(filters.changedFilterKey);
-      if (!relevantFilterChanged) {
-        return; // Not for us, ignore it
-      }
+      if (!relevantFilterChanged) return;
 
       this.currentFilters = filters;
       const params = { ...filters?.requestParams, ...filters?.queryParams };
       this.fileName = params.data_file || params.fileName || params.file || null;
+
       this.checkRenderCondition(filters);
       if (this.shouldRender) {
         this.loadAndRenderTable(filters);
@@ -95,18 +92,12 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
       const filterKey = condition.filter;
       const valueFromFilters = filters?.queryParams?.[filterKey] || filters?.requestParams?.[filterKey];
       if (valueFromFilters === undefined) {
-        if (requiredValues.includes('get_record')) {
-          this.shouldRender = true;
-        }
-        else {
-          this.shouldRender = false;
-        }
+        this.shouldRender = requiredValues.includes('get_record');
         return;
       }
       const currentValues = Array.isArray(valueFromFilters) ? valueFromFilters : [valueFromFilters];
       this.shouldRender = currentValues.some(v => requiredValues.includes(v));
-    }
-    else {
+    } else {
       console.error("Malformed renderCondition:", this.data);
       this.shouldRender = true;
     }
@@ -120,8 +111,7 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
       const valueFromFilters = filters?.queryParams?.[filterKey] || filters?.requestParams?.[filterKey];
       const currentValues = Array.isArray(valueFromFilters) ? valueFromFilters : (valueFromFilters ? [valueFromFilters] : []);
       this.showAddButton = currentValues.some(v => requiredValues.includes(v));
-    }
-    else {
+    } else {
       this.showAddButton = false;
     }
   }
@@ -131,19 +121,16 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
       const table = this.multipleTables[tableIndex];
       const emptyRow = table.columns.reduce((acc, col) => ({ ...acc, [col]: '' }), {});
       const newTableData = [...table.tableData, emptyRow];
-      const newTable = { ...table, tableData: newTableData };
       this.multipleTables = [
         ...this.multipleTables.slice(0, tableIndex),
-        newTable,
+        { ...table, tableData: newTableData },
         ...this.multipleTables.slice(tableIndex + 1),
       ];
     }
   }
 
   private formatFileName(name: string | null): string {
-    if (!name) {
-      return '';
-    }
+    if (!name) return '';
     const lastDotIndex = name.lastIndexOf('.');
     const baseName = lastDotIndex > 0 ? name.substring(0, lastDotIndex) : name;
     return baseName.replace(/_([a-z])/g, (g) => g[1].toUpperCase());
@@ -152,15 +139,6 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
   private loadAndRenderTable(filters?: any): void {
     if (!this.data?.apiUrl) return;
     this.loading = true;
-
-    // Check cache first
-    // The cache key could be more complex if filters affect the data significantly
-    const cacheKey = this.data.apiUrl + JSON.stringify(filters);
-    if (DynamicEditTableComponent.tableDataCache.has(cacheKey)) {
-      this.multipleTables = DynamicEditTableComponent.tableDataCache.get(cacheKey)!;
-      this.loading = false;
-      return;
-    }
 
     this.configService.getApi(this.data.apiUrl, filters, this.data, this.data?.method || 'post').subscribe({
       next: (res: any) => {
@@ -209,23 +187,14 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
             }
           }
 
-          const preservedData = DynamicEditTableComponent.tableDataCache.get(formattedFileName);
-          const finalTableData = preservedData || initialTableData;
-
-          if (columns.length > 0 || finalTableData.length > 0) {
-            newTableCollection.push({
-              columns,
-              tableData: finalTableData,
-              fileName: formattedFileName,
-              isError: isError
-            });
-            if (!preservedData) {
-              DynamicEditTableComponent.tableDataCache.set(formattedFileName, finalTableData);
-            }
-          }
+          newTableCollection.push({
+            columns,
+            tableData: initialTableData,
+            fileName: formattedFileName,
+            isError: isError
+          });
         });
 
-        DynamicEditTableComponent.tableDataCache.set(cacheKey, newTableCollection); // Cache the entire collection
         this.multipleTables = newTableCollection;
         this.loading = false;
       },
@@ -251,80 +220,49 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
 
   isActionVisible(action: any): boolean {
     const condition = action.showOn;
-    if (!condition || !condition.filter || !condition.is) {
-      return true;
-    }
+    if (!condition || !condition.filter || !condition.is) return true;
     const requiredValues = Array.isArray(condition.is) ? condition.is : [condition.is];
     const filterKey = condition.filter;
     const valueFromFilters = this.currentFilters?.queryParams?.[filterKey] || this.currentFilters?.requestParams?.[filterKey];
-    if (valueFromFilters === undefined) {
-      return false;
-    }
+    if (valueFromFilters === undefined) return false;
     const currentValues = Array.isArray(valueFromFilters) ? valueFromFilters : [valueFromFilters];
     return currentValues.some(v => requiredValues.includes(v));
   }
 
   handleAction(action: any): void {
     const performAction = () => {
-      if (action.label === 'Add Record') {
-        const areTablesEmpty = this.multipleTables.every(table =>
-          !table.tableData ||
-          table.tableData.length === 0 ||
-          table.tableData.every(row =>
-            table.columns.every(col => !row[col] || String(row[col]).trim() === '')
-          )
-        );
-
-        if (areTablesEmpty) {
-          this.snackBar.open('Please add records to add them', 'Close', {
-            duration: 3000,
-            horizontalPosition: 'right',
-            verticalPosition: 'bottom',
-            panelClass: ['info-snackbar']
-          });
-          return;
-        }
-      }
+      let payload: any = {};
+      const options: any = {};
 
       if (action.apiUrl) {
-        let payload;
-        let options: any = {};
-
+        // Prepare payload and query params
         if (action.label === 'Cancel' || action.label === 'Submit') {
-          payload = {};
           const queryParams = this.currentFilters.queryParams;
-          if (queryParams) {
-            options.params = new HttpParams({ fromObject: queryParams });
-          }
-        } else { // Default case for 'Add Record' and others
+          if (queryParams) options.params = new HttpParams({ fromObject: queryParams });
+        } else {
           payload = this.multipleTables;
-          if (action.label === 'Add Record') { // This can be more generic if needed
-             const queryParams = this.currentFilters.queryParams;
-             if (queryParams) {
-               options.params = new HttpParams({ fromObject: queryParams });
-             }
-          }
+          const queryParams = this.currentFilters.queryParams;
+          if (queryParams) options.params = new HttpParams({ fromObject: queryParams });
         }
 
         options.responseType = 'text';
 
         this.http.post(action.apiUrl, payload, options).subscribe({
           next: (res: any) => {
-            console.log('Action successful', res);
+            // Restore all custom snackbars
             if (action.label === 'Submit') {
-              this.snackBar.open('workflow submitted successfully, you can refresh the status to see its status', 'Close', {
+              this.snackBar.open('Workflow submitted successfully, you can refresh the status to see its status', 'Close', {
                 duration: 10000,
                 horizontalPosition: 'right',
                 verticalPosition: 'bottom',
                 panelClass: ['success-snackbar']
               });
-              this.router.navigate(['/get-status']);
               this.multipleTables = [];
-              DynamicEditTableComponent.tableDataCache.clear();
               this.isSubmitDisabled = true;
               this.isAddRecordDisabled = false;
               this.isTableLocked = false;
-            } else {
+              this.router.navigate(['/get-status']);
+            } else if (action.label === 'Add Record') {
               const successMessage = (res && typeof res === 'string') ? res : (res?.message || 'Action successful!');
               this.snackBar.open(successMessage, 'Close', {
                 duration: 3000,
@@ -332,23 +270,24 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
                 verticalPosition: 'bottom',
                 panelClass: ['success-snackbar']
               });
-
-              if (action.label === 'Add Record') {
-                this.isSubmitDisabled = false;
-                this.isAddRecordDisabled = true;
-                this.isTableLocked = true;
-              } else if (action.label === 'Cancel') {
-                this.multipleTables = [];
-                DynamicEditTableComponent.tableDataCache.clear();
-                this.isSubmitDisabled = true;
-                this.isAddRecordDisabled = false;
-                this.isTableLocked = false;
-                this.globalFilterService.clearAllFilters();
-              }
+              this.isSubmitDisabled = false;
+              this.isAddRecordDisabled = true;
+              this.isTableLocked = true;
+            } else if (action.label === 'Cancel') {
+              this.multipleTables = [];
+              this.isSubmitDisabled = true;
+              this.isAddRecordDisabled = false;
+              this.isTableLocked = false;
+              this.globalFilterService.clearAllFilters();
+              this.snackBar.open('Action cancelled', 'Close', {
+                duration: 3000,
+                horizontalPosition: 'right',
+                verticalPosition: 'bottom',
+                panelClass: ['info-snackbar']
+              });
             }
           },
           error: (err) => {
-            console.error('Action failed', err);
             const errorMessage = (err.error && typeof err.error === 'string')
               ? err.error
               : (err.error?.message || err.message || 'An unknown error occurred.');
@@ -361,30 +300,28 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
           }
         });
       } else if (action.label === 'Cancel') {
-        console.log('Cancel action clicked (no API)');
         this.multipleTables = [];
-        DynamicEditTableComponent.tableDataCache.clear();
         this.isSubmitDisabled = true;
         this.isAddRecordDisabled = false;
         this.isTableLocked = false;
         this.globalFilterService.clearAllFilters();
+        this.snackBar.open('Action cancelled', 'Close', {
+          duration: 3000,
+          horizontalPosition: 'right',
+          verticalPosition: 'bottom',
+          panelClass: ['info-snackbar']
+        });
       }
     };
 
     if (action.confirmation) {
       this.dialogService.open(action.confirmation).subscribe(confirmed => {
-        if (confirmed) {
-          performAction();
-        }
-        else {
-          console.log('Action was cancelled by user.');
-        }
+        if (confirmed) performAction();
       });
-    }
-    else {
+    } else {
       performAction();
     }
-  }
+}
 
   refreshTable(): void {
     this.loadAndRenderTable(this.currentFilters);

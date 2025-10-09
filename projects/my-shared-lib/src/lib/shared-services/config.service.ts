@@ -250,9 +250,16 @@ getApi(url: string, filters?: any, data?: any, method = 'post'): Observable<any>
     let payload;
     if (data?.skipDefaultPayload) {
       if (data.customPayload) {
-        const requestParams = { ...(filters?.requestParams || {}) };
-        payload = { ...data.customPayload, ...requestParams };
-      } else {
+    const requestParams = { ...(filters?.requestParams || {}) };
+    // Wrap workflow_id in extra array before merging
+    for (const key in requestParams) {
+        if (key === 'workflow_id' && Array.isArray(requestParams[key])) {
+            requestParams[key] = [ [...requestParams[key]] ];
+        }
+    }
+    payload = { ...data.customPayload, ...requestParams };
+}
+ else {
         const requestParams = { ...(filters?.requestParams || {}) };
         if (requestParams.filter) {
           const { filter, ...otherParams } = requestParams;

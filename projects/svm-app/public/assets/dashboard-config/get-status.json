@@ -8,13 +8,14 @@
                 "key": "workflow_id",
                 "options": "workflow",
                 "type": "dropdown",
-                "isMultiSelect": false,
+                "isMultiSelect": true,
+                "isSelectAll": true,
                 "isQueryParam": false,
                 "method": "post",
                 "skipDefaultPayload": true,
-    "customPayload": {
-                         "functionName": "DropdownWorkflowRead"
-                    }
+                "customPayload": {
+                    "functionName": "DropdownWorkflowRead"
+                }
             }
         ]
     },
