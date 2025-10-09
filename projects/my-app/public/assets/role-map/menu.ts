@@ -7,11 +7,11 @@ export const Menu: any = {
       path: '/simulate',
       children: [
         { name: 'Basic Simulation', icon: 'timeline', path: '/simulate' },
-        //{ name: 'Advanced Simulation', icon: 'science', path: '/simulate2' },
+        { name: 'Advanced Simulation', icon: 'science', path: '/simulate2' },
       ],
     },
     { name: 'KBF Survey', icon: 'list_alt', path: '/survey' },
-    //{ name: 'Audit Survey', icon: 'check_circle', path: '/audit' },
+    { name: 'Audit Survey', icon: 'check_circle', path: '/audit' },
     {
       name: 'PHI Comparision',
       icon: 'track_changes',
@@ -59,7 +59,7 @@ export const Menu: any = {
       path: '/impr-tracking-a-e',
        children: [
         { name: 'Improvement Tracking', icon: 'track_changes', path: '/impr-tracking-a-e' },
-        //{ name: 'Set Future Expectations', icon: 'science', path: '/set-future-expectations' },
+        { name: 'Set Future Expectations', icon: 'science', path: '/set-future-expectations' },
       ],
     },
   ],
