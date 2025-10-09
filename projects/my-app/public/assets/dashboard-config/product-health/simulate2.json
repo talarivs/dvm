@@ -1,8 +1,29 @@
 {
   "dashboard-name": "Advanced Simulation",
-  "filters": {
-    "layout": "rows",
-    "year_filter":false
+  "customFilters": {
+    "content": [
+      {
+        "name": "Segment",
+        "key": "cleaned_vertical",
+        "type": "dropdown",
+        "isMultiSelect": false,
+        "apiUrl": "/api/v1/phm",
+        "functionName": "DropdownMarketSegmentRead",
+        "respKey": "segments",
+        "attributeNames": ["cleaned_vertical"]
+      },
+      {
+        "name": "Platform",
+        "key": "final_em",
+        "type": "dropdown",
+        "isMultiSelect": false,
+        "apiUrl": "/api/v1/phm",
+        "functionName": "DropdownEngineModelRead",
+        "respKey": "engineModels",
+        "dependsOn": "cleaned_vertical",
+        "attributeNames": ["final_em"]
+      }
+    ]
   },
   "pageContent": [
     {
@@ -19,7 +40,7 @@
                   "widgetId": "widgetTableabove",
                   "type": "table",
                   "title": "Additional Data",
-                  "apiUrl": "/api/v1/simulation",
+                  "apiUrl": "https://cphm.dev.simadvisory.com/api/v1/simulation",
                   "method":"get",
                   "headerColumns": [
                     {
@@ -39,7 +60,7 @@
               "columns": [
                 {
                   "widgetId": "widgetProductScore",
-                  "apiUrl":"/api/v1/simulation",
+                  "apiUrl":"https://cphm.dev.simadvisory.com/api/v1/simulation",
                   "type": "product-score-config",
                   "currentScores": {
                     "market": 0,
@@ -83,7 +104,7 @@
                   "title": "Additional Data",
                    "ignoreGlobalFilters":"true",
                   "class": "col-12",
-                  "apiUrl": "/api/v1/simulation/generate-scenarios/",
+                  "apiUrl": "https://cphm.dev.simadvisory.com/api/v1/simulation/generate-scenarios/",
                   "headerColumns": [
                     {
                       "key": "productId",
@@ -241,7 +262,7 @@
                   "type": "scatter-chart",
                   "title": "Product Scores Simulation",
                   "class": "col-12",
-                  "apiUrl": "/api/v1/simulation/bubbles",
+                  "apiUrl": "https://cphm.dev.simadvisory.com/api/v1/simulation/bubbles",
                   "series": "points",
                   "highlightActual": true,
                   "ignoreGlobalFilters":"true",

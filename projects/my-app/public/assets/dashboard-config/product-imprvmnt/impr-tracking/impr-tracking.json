@@ -63,6 +63,23 @@
                         "attributeValue": "NULL"
                     }
                 ]
+            },
+            {
+                "name": "Version",
+                "key": "version",
+                "type": "dropdown",
+                "isMultiSelect": false,
+                "data": [
+                    {
+                        "viewValue": "Project+Forecast"
+                    },
+                    {
+                        "viewValue": "Project"
+                    },
+                    {
+                        "viewValue": "Forecast"
+                    }
+                ]
             }
         ]
     },
@@ -92,7 +109,15 @@
                     "setDrillDown": false,
                     "updateOnclick": false,
                     "showYear": false,
-                    "extraKeys":[{"compareKey": "expected"}]
+                    "extraKeys": [
+                        {
+                            "compareKey": "expected"
+                        }
+                    ],
+                    "setExtrakey": true,
+                    "deleteKeys": [
+                        "version"
+                    ]
                 },
                 {
                     "rows": [
@@ -111,7 +136,15 @@
                                     "editable": false,
                                     "periodType": "combined",
                                     "updateOnclick": false,
-                                    "extraKeys":[{"compareKey": "expected"}]
+                                    "extraKeys": [
+                                        {
+                                            "compareKey": "expected"
+                                        }
+                                    ],
+                                    "setExtrakey": true,
+                                    "deleteKeys": [
+                                        "version"
+                                    ]
                                 }
                             ]
                         }
