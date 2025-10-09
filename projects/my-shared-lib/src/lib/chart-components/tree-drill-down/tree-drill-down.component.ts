@@ -69,7 +69,7 @@ export class TreeDrillDownComponent {
   productId: any;
   portfolioOptions: any = ['UNKNOWN', 'GROWTH', 'CORE/NICHE', 'CAUTION ZONE', 'HARVEST'];
   productPortfolio: string = 'UNKNOWN';
-  loading=false;
+  loading = false;
 
   constructor(
     private service: ConfigService,
@@ -138,11 +138,14 @@ export class TreeDrillDownComponent {
   }
 
   private loadAndRenderChart(filters?: any): void {
-    this.loading=true;
-    if(this.data.SetFutureExpectations)
-    {
-      this.data.extraKeys=[{"version": filters.version[0]}];
+    this.loading = true;
+    if (this.data.setExtrakey) {
+      this.data.extraKeys = [
+        { version: filters.version[0] },
+        ...((this.data.extraKeys ?? []) as any[]),
+      ];
     }
+
     this.service.getApi(this.data.apiUrl, this.data.functionName, filters, this.data).subscribe({
       next: (res) => {
         if (!this.data.periodType) {
@@ -173,11 +176,11 @@ export class TreeDrillDownComponent {
             }
           }
         }
-       this.loading=false;
+        this.loading = false;
       },
       error: (err) => {
         this.hasError = true;
-        this.loading=false;
+        this.loading = false;
         this.errorMessage = 'No data found for the selected filters.';
       },
     });
@@ -404,7 +407,7 @@ export class TreeDrillDownComponent {
       cleaned_vertical: cf.cleaned_vertical[0] || '',
       final_em: cf.final_em[0] || '',
       productPortfolio: this.productPortfolio || '',
-      version:this.filters.version[0],
+      version: this.filters.version[0],
       drillDownTree: this.scoreTree
     };
 
