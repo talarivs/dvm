@@ -87,25 +87,25 @@ export class HorizontalGroupedBarChartComponent {
     const rawdata = [
       {
         model: 'K19',
-        type: 'Harvest',
+        type: 'Harvest/Transition',
         actual: { ct: 58, sourcing: 8, mfg: 21, quality: 14 },
         planned: { ct: 10, sourcing: 35, mfg: 20, quality: 35 },
       },
       {
         model: 'K38',
-        type: 'Harvest',
+        type: 'Harvest/Transition',
         actual: { ct: 43, sourcing: 10, mfg: 30, quality: 17 },
         planned: { ct: 10, sourcing: 35, mfg: 20, quality: 35 },
       },
       {
         model: 'QSK23',
-        type: 'Harvest',
+        type: 'Harvest/Transition',
         actual: { ct: 36, sourcing: 11, mfg: 34, quality: 19 },
         planned: { ct: 10, sourcing: 35, mfg: 20, quality: 35 },
       },
       {
         model: 'QST30',
-        type: 'Harvest',
+        type: 'Harvest/Transition',
         actual: { ct: 83, sourcing: 4, mfg: 5, quality: 8 },
         planned: { ct: 10, sourcing: 35, mfg: 20, quality: 35 },
       },
@@ -565,7 +565,7 @@ export class HorizontalGroupedBarChartComponent {
   typeColors: Record<string, string> = {
     'Growth': '#98d34f', // Green
     'Core/Niche': '#7eccfaff', // Blue
-    'Harvest': '#d6d6d6', // Orange
+    'Harvest/Transition': '#d6d6d6', // Orange
   };
 
   typeKeys(): string[] {
