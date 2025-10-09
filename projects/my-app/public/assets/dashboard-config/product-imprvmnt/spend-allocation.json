@@ -20,8 +20,8 @@
                 "isMultiSelect": true,
                 "data": [
                     {
-                        "viewValue": "Harvest",
-                        "product_portfolio": "Harvest"
+                        "viewValue": "Harvest/Transition",
+                        "product_portfolio": "Harvest/Transition"
                     },
                     {
                         "viewValue": "Core/Niche",

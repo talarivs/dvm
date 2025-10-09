@@ -48,6 +48,7 @@ export const Menu: any = {
     {
       name: 'Spend Effectiveness',
       icon: 'price_check',
+      path: '/spend-effectiveness',
       children: [
         { name: 'Spend Effectiveness', icon: 'price_check', path: '/spend-effectiveness'},
         { name: 'Spend Allocation', icon: 'stacked_bar_chart', path: '/spend-allocation' },
