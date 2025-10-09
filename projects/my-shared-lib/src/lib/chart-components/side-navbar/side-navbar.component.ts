@@ -8,6 +8,7 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { Router, RouterModule } from '@angular/router';
 import { KeycloakService } from 'keycloak-angular';
+import { environment } from '../../../../../my-app/src/environments/environment';
 
 @Component({
   selector: 'app-side-navbar',
@@ -31,6 +32,8 @@ export class SideNavbarComponent {
   isCollapsed = true;
   windowWidth = window.innerWidth;
   username!: string;
+  logo = environment.COMPANY_LOGO_SRC;
+  companyText = environment.COMPANY_LOGO_TEXT
 
   menuItems: any[] = [];
 
@@ -75,4 +78,9 @@ export class SideNavbarComponent {
       this.isShowing = false;
     }
   }
+
+  goToLink() {
+  const helpUrl = environment.HELP_URL || 'https://default.help.com';
+  window.open(helpUrl, '_blank');
+}
 }

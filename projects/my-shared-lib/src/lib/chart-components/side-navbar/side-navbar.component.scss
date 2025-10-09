@@ -17,6 +17,10 @@
   transition: 300ms ease-in-out;
   transform: rotate(0deg);
 }
+.vl {
+  border-left: 2px solid white;
+  height: 2rem;
+}
 
 .menu-button.rotated {
   transform: rotate(180deg);
