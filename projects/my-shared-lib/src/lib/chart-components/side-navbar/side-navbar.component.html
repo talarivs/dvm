@@ -10,6 +10,15 @@
    
     <div class="d-flex align-items-center gap-3">
        <div style="font-weight: 500;">Welcome, {{ username }} </div>
+
+       <button mat-icon-button style="color: white;" title="Feedback">
+        <mat-icon class="material-symbols-outlined">feedback</mat-icon>
+      </button>
+      
+      <button mat-icon-button style="color: white;" title="Notifications">
+        <mat-icon class="material-symbols-outlined">notifications</mat-icon>
+      </button>
+      
         <div class="vl hidden lg:block"></div>
 
         <button mat-icon-button style="color: white;" title="Help" (click)="goToLink()">
