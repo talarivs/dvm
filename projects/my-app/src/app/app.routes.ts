@@ -4,6 +4,7 @@ import { AuthGuard } from './shared/guards/auth.guard';
 import { SurveyComponent } from './product-health/survey/survey.component';
 import { AuditComponent } from './product-health/audit/audit.component';
 import { NotFoundComponent } from './not-found/not-found.component';
+import { ConfigFormComponent } from '../../../my-shared-lib/src/lib/global-components/config-form/config-form.component';
 
 export const routes: Routes = [
   {
@@ -75,7 +76,7 @@ export const routes: Routes = [
     canActivate: [AuthGuard],
     data: { configFile: 'current-projects/aop-mgmnt.json' },
   },
-    {
+  {
     path: 'set-future-expectations',
     component: DashboardComponent,
     canActivate: [AuthGuard],
@@ -111,7 +112,7 @@ export const routes: Routes = [
     canActivate: [AuthGuard],
     data: { configFile: 'ideation/ideas-hopper.json' },
   },
-  
+
   {
     path: 'spend-effectiveness',
     component: DashboardComponent,
@@ -130,13 +131,18 @@ export const routes: Routes = [
     canActivate: [AuthGuard],
     data: { configFile: 'product-imprvmnt/impr-tracking/impr-tracking.json' },
   },
-    {
+  {
     path: 'impact-on-phi-a-e',
     component: DashboardComponent,
     canActivate: [AuthGuard],
     data: { configFile: 'product-imprvmnt/impr-tracking/impact-on-phi.json' },
   },
-  
+  {
+    path: 'config',
+    component: ConfigFormComponent,
+    canActivate: [AuthGuard],
+  },
+
   {
     path: '**',
     redirectTo: 'not-found',

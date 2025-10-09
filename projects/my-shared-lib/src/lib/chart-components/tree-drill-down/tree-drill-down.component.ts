@@ -141,8 +141,8 @@ export class TreeDrillDownComponent {
     this.loading = true;
     if (this.data.setExtrakey) {
       this.data.extraKeys = [
-        { version: filters.version[0] },
         ...((this.data.extraKeys ?? []) as any[]),
+        { version: filters.version[0] },
       ];
     }
 

@@ -1,5 +1,20 @@
 <button
   class="btn"
-  (click)="onClick(data.type)">
+  *ngIf="data.tooltipUrl"
+  [mtxTooltip]="imageTooltip"
+  mtxTooltipPosition="below"
+  matTooltipShowDelay="300"
+>
   {{ data.label }}
 </button>
+<button
+  class="btn"
+  *ngIf="!data.tooltipUrl"
+  (click)="onClick(data.type)"
+>
+  {{ data.label }}
+</button>
+
+<ng-template #imageTooltip>
+  <img [src]="data.tooltipUrl" style="width: 70vw; height: 70vh" />
+</ng-template>

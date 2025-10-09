@@ -1,5 +1,10 @@
 {
   "dashboard-name": "Advanced Simulation",
+  "buttons": {
+    "label": "Configurations",
+    "type": "navigate",
+    "url":"/config"
+  },
   "customFilters": {
     "content": [
       {
@@ -10,7 +15,9 @@
         "apiUrl": "/api/v1/phm",
         "functionName": "DropdownMarketSegmentRead",
         "respKey": "segments",
-        "attributeNames": ["cleaned_vertical"]
+        "attributeNames": [
+          "cleaned_vertical"
+        ]
       },
       {
         "name": "Platform",
@@ -21,7 +28,9 @@
         "functionName": "DropdownEngineModelRead",
         "respKey": "engineModels",
         "dependsOn": "cleaned_vertical",
-        "attributeNames": ["final_em"]
+        "attributeNames": [
+          "final_em"
+        ]
       }
     ]
   },
@@ -41,7 +50,7 @@
                   "type": "table",
                   "title": "Additional Data",
                   "apiUrl": "https://cphm.dev.simadvisory.com/api/v1/simulation",
-                  "method":"get",
+                  "method": "get",
                   "headerColumns": [
                     {
                       "key": "Metric",
@@ -60,7 +69,7 @@
               "columns": [
                 {
                   "widgetId": "widgetProductScore",
-                  "apiUrl":"https://cphm.dev.simadvisory.com/api/v1/simulation",
+                  "apiUrl": "https://cphm.dev.simadvisory.com/api/v1/simulation",
                   "type": "product-score-config",
                   "currentScores": {
                     "market": 0,
@@ -102,7 +111,7 @@
                   "widgetId": "widgetTableBelow",
                   "type": "table",
                   "title": "Additional Data",
-                   "ignoreGlobalFilters":"true",
+                  "ignoreGlobalFilters": "true",
                   "class": "col-12",
                   "apiUrl": "https://cphm.dev.simadvisory.com/api/v1/simulation/generate-scenarios/",
                   "headerColumns": [
@@ -265,14 +274,13 @@
                   "apiUrl": "https://cphm.dev.simadvisory.com/api/v1/simulation/bubbles",
                   "series": "points",
                   "highlightActual": true,
-                  "ignoreGlobalFilters":"true",
+                  "ignoreGlobalFilters": "true",
                   "filterListner": [
                     "rowTableBelowChart"
                   ]
                 }
               ]
             }
-            
           ]
         }
       ]
