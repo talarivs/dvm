@@ -1,15 +1,15 @@
 import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { CommonModule } from '@angular/common';
-import { GlobalFilterService } from '../../shared-services/global-filter-service';
 import { MatDialog } from '@angular/material/dialog';
 import { DetailsPopUpComponent } from '../../chart-components/details-pop-up/details-pop-up.component';
 import { Router } from '@angular/router';
+import { MtxTooltipModule } from '@ng-matero/extensions/tooltip';
 
 @Component({
   selector: 'app-button',
   standalone: true,
-  imports: [MatButtonModule, CommonModule],
+  imports: [MatButtonModule, CommonModule,MtxTooltipModule],
   templateUrl: './button.component.html',
   styleUrl: './button.component.scss',
 })
@@ -43,6 +43,8 @@ export class ButtonComponent {
       data: this.getStatusTable(JSON.parse(data)),
     });
   }
+
+
   getStatusTable(data: any) {
     const tableData: any = {
       exceeds: [],

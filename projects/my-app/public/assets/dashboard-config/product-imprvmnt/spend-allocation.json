@@ -1,6 +1,11 @@
 {
     "dashboard-name": "Spend Allocation Realization",
     "clearGlobalFilters": true,
+    "buttons": {
+        "label": "Spend threshold details",
+        "type": "imagePopup",
+        "tooltipUrl":"assets/images/spendthresholddetails.png"
+    },
     "customFilters": {
         "content": [
             {
