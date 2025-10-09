@@ -1,0 +1,36 @@
+{
+  "header-configuration": {
+    "company_logo": "assets/image.png",
+    "company_text": "CIPAT - Insights and Planning",
+    "help_link": "https://google.com",
+    "enable_help_link": true
+  },
+
+  "sidebar-configuration": [
+    {
+      "page_name": "page1",
+      "page_icon": "timeline",
+      "page_path": "opportunity-overview",
+      "config_path": "assets/dashboard-config/opprtunity-overview.json"
+    },
+    {
+      "name": "Example Dashboard",
+      "icon": "dashboard",
+      "path": "example-dashboard",
+      "children": [
+        {
+          "page_name": "page1",
+          "page_icon": "timeline",
+          "page_path": "opportunity-overview",
+          "config_path": "assets/dashboard-config/opprtunity-overview.json"
+        },
+        {
+          "page_name": "page2",
+          "page_icon": "timeline",
+          "page_path": "page2",
+          "config_path": "assets/dashboard-config/page2.json"
+        }
+      ]
+    }
+  ]
+}
