@@ -276,61 +276,66 @@ export class ConfigService {
     return params;
   }
 
-getApi(
-  url: string,
-  functionName: string,
-  filters: any,
-  data: any,
-  method: 'post' | 'get' = 'post',
-  options?: { responseType?: 'blob' | 'json'; observe?: 'body' | 'response' }
-): Observable<any> {
-  const useQueryParams = filters?.useQueryParams === true;
+  getApi(
+    url: string,
+    functionName: string,
+    filters: any,
+    data: any,
+    method: 'post' | 'get' = 'post',
+    options?: { responseType?: 'blob' | 'json'; observe?: 'body' | 'response' }
+  ): Observable<any> {
+    const useQueryParams = filters?.useQueryParams === true;
 
-  // clone filters to avoid modifying the original
-  const filterCopy = { ...filters };
+    // clone filters to avoid modifying the original
+    const filterCopy = { ...filters };
 
-  // Remove keys listed in deleteKeys
-  if (data?.deleteKeys && Array.isArray(data.deleteKeys)) {
-    data.deleteKeys.forEach((key: string) => {
-      if (key in filterCopy) {
-        delete filterCopy[key];
-      }
-    });
+    // Remove keys listed in deleteKeys
+    if (data?.deleteKeys && Array.isArray(data.deleteKeys)) {
+      data.deleteKeys.forEach((key: string) => {
+        if (key in filterCopy) {
+          delete filterCopy[key];
+        }
+      });
+    }
+
+    // Use the cloned version from here onward
+    const requestData: any = {
+      ...this.mergeExtraKeys(data.extraKeys),
+      filter: this.createPayload(
+        filterCopy,
+        data?.attributeNames || [],
+        data?.includeMasterFilter || false,
+        data
+      ),
+    };
+
+    if (data?.costFilter?.length > 0) {
+      requestData.costFilter = data.costFilter;
+    }
+
+    const payload = {
+      functionName: functionName || '',
+      version: '1.0',
+      requestData,
+    };
+
+    const queryParams = useQueryParams
+      ? this.buildQueryParams(filterCopy?.queryParams || {})
+      : new HttpParams();
+
+    const httpOptions: any = { params: queryParams, ...options };
+
+    return method === 'post'
+      ? this.http.post(this.apiUrl + url, payload, httpOptions)
+      : this.http.get(this.apiUrl + url, httpOptions);
   }
 
-  // Use the cloned version from here onward
-  const requestData: any = {
-    ...this.mergeExtraKeys(data.extraKeys),
-    filter: this.createPayload(
-      filterCopy,
-      data?.attributeNames || [],
-      data?.includeMasterFilter || false,
-      data
-    ),
-  };
-
-  if (data?.costFilter?.length > 0) {
-    requestData.costFilter = data.costFilter;
+  getSimulateConfigData() {
+    return this.http.get(this.apiUrl + '/api/v1/phm/config');
   }
-
-  const payload = {
-    functionName: functionName || '',
-    version: '1.0',
-    requestData,
-  };
-
-  const queryParams = useQueryParams
-    ? this.buildQueryParams(filterCopy?.queryParams || {})
-    : new HttpParams();
-
-  const httpOptions: any = { params: queryParams, ...options };
-
-  return method === 'post'
-    ? this.http.post(this.apiUrl + url, payload, httpOptions)
-    : this.http.get(this.apiUrl + url, httpOptions);
-}
-
-
+  saveSimulateConfigData(data:any) {
+    return this.http.post(this.apiUrl + '/api/v1/phm/config',data);
+  }
 
   // Helper function
   private mergeExtraKeys(extraKeys: any[]): any {
