@@ -134,7 +134,7 @@
             {
               "name": "Segment",
               "prop": "cleaned_vertical",
-              "width": 120,
+              "width": 160,
               "editable": false
             },
             {
@@ -145,7 +145,7 @@
             {
               "name": "Zone",
               "prop": "zone",
-              "width": 120,
+              "width": 150,
               "editable": false
             },
             {
@@ -180,7 +180,7 @@
               "name": "PHI parameter impacted",
               "prop": "final_phi_parameter",
               "editable": false,
-              "width": 240
+              "width": 250
             },
             {
               "name": "Project Need",

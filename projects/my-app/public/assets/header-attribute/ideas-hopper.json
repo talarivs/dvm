@@ -4,7 +4,7 @@
       {
         "name": "Source",
         "prop": "source",
-        "width": 100,
+        "width": 120,
         "editable": false
       },
       {
@@ -18,7 +18,7 @@
       {
         "name": "Segment",
         "prop": "cleaned_vertical",
-        "width": 150,
+        "width": 160,
         "editable": true,
         "type": "dropdown",
         "list": [
@@ -35,7 +35,7 @@
         "name": "Platform",
         "prop": "final_em",
         "editable": true,
-        "width": 130,
+        "width": 160,
         "type": "dropdown",
         "list": [
           "855 GAS",
@@ -61,7 +61,7 @@
         "name": "Zone",
         "prop": "zone",
         "editable": true,
-        "width": 130,
+        "width": 150,
         "type": "dropdown",
         "list": [
           "Zone 1",
@@ -150,7 +150,7 @@
       {
         "name": "Total ($M)",
         "prop": "investment_estimate",
-        "width": 200,
+        "width": 280,
         "editable": true,
         "type": "number",
         "showTotal":true
@@ -286,7 +286,7 @@
       {
         "name": "Source",
         "prop": "source",
-        "width": 200,
+        "width": 120,
         "editable": false
       },
       {
@@ -299,7 +299,7 @@
       },
       {
         "name": "Segment",
-        "width": 140,
+        "width": 160,
         "prop": "cleaned_vertical",
         "editable": true,
         "type": "dropdown",
@@ -317,7 +317,7 @@
         "name": "Platform",
         "prop": "final_em",
         "editable": true,
-        "width": 140,
+        "width": 160,
         "type": "dropdown",
         "list": [
           "855 GAS",
@@ -342,7 +342,7 @@
       {
         "name": "Zone",
         "prop": "zone",
-        "width": 120,
+        "width": 150,
         "editable": true,
         "type": "dropdown",
         "list": [
@@ -504,7 +504,7 @@
       {
         "name": "Segment",
         "prop": "cleaned_vertical",
-        "width": 120,
+        "width": 160,
         "editable": true,
         "type": "dropdown",
         "list": [
@@ -519,7 +519,7 @@
       },
       {
         "name": "Platform",
-        "width": 120,
+        "width": 160,
         "prop": "final_em",
         "editable": true,
         "type": "dropdown",
@@ -636,7 +636,7 @@
       {
         "name": "Source",
         "prop": "source",
-        "width": 100,
+        "width": 120,
         "editable": false
       },
       {
@@ -647,7 +647,7 @@
       },
       {
         "name": "Segment",
-        "width": 120,
+        "width": 160,
         "prop": "cleaned_vertical",
         "editable": true,
         "type": "dropdown",
@@ -684,7 +684,8 @@
           "V903"
         ],
         "info": true,
-        "tooltipText": "Please select one platform which is most affected/ benefited by the projects/ ideas"
+        "tooltipText": "Please select one platform which is most affected/ benefited by the projects/ ideas",
+        "width":160
       },
       {
         "name": "Global/Region Deployed/Affected OEM",

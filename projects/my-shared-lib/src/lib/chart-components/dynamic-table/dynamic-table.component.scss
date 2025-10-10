@@ -215,12 +215,11 @@
 
 .budget-box {
   border: 1px solid #ccc;
-  padding: 1px 3px;
   border-radius: 4px;
   background-color: #f9f9f9;
   width: 80px;
   text-align: center;
-  font-size: 14px;
+  font-size: 12px;
   font-weight: 500;
   color: #000;
 }
@@ -248,10 +247,6 @@
   width: auto !important;
   height: auto !important;
   overflow: visible !important;
-}
-
-::ng-deep .mat-mdc-checkbox label {
-  color: #fff !important;
 }
 
 .note {
@@ -291,14 +286,13 @@
   fill: black !important;
 }
 
-/* Unchecked border & background */
-// ::ng-deep .mat-mdc-radio-button .mdc-radio__background {
-//   background-color: white !important;
-//   border: 2px solid black !important; /* so it's visible */
-// }
+.icon {
+  cursor: pointer;
+  font-size: 15px;
+  padding-top: 0.3rem;
+  margin-left: 6px;
+}
 
-/* Checked inner dot */
-::ng-deep .mat-mdc-radio-button .mdc-radio__background::after {
-  background-color: red !important;
-  /* or black, depending on your theme */
+::ng-deep .mat-mdc-menu-content {
+  background-color: white !important;
 }

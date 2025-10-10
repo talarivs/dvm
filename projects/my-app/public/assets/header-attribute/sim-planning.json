@@ -4,7 +4,7 @@
             {
                 "name": "Source",
                 "prop": "source",
-                "width": 110,
+                "width": 120,
                 "editable": false
             },
             {
@@ -18,7 +18,7 @@
             {
                 "name": "Segment",
                 "prop": "cleaned_vertical",
-                "width": 130,
+                "width": 160,
                 "editable": true,
                 "type": "dropdown",
                 "list": [
@@ -34,7 +34,7 @@
             {
                 "name": "Platform",
                 "prop": "final_em",
-                "width": 140,
+                "width": 160,
                 "editable": true,
                 "type": "dropdown",
                 "list": [
@@ -70,7 +70,8 @@
                 ],
                 "info": true,
                 "tooltip": "imageTooltip",
-                "tooltipUrl": "assets/images/zone-definition.png"
+                "tooltipUrl": "assets/images/zone-definition.png",
+                "width":150
             },
             {
                 "name": "Project Type",
@@ -281,7 +282,7 @@
             {
                 "name": "Source",
                 "prop": "source",
-                "width": 110,
+                "width": 120,
                 "editable": false
             },
             {
@@ -295,7 +296,7 @@
             {
                 "name": "Segment",
                 "prop": "cleaned_vertical",
-                "width": 120,
+                "width": 160,
                 "editable": true,
                 "type": "dropdown",
                 "list": [
@@ -311,7 +312,7 @@
             {
                 "name": "Platform",
                 "prop": "final_em",
-                "width": 120,
+                "width": 160,
                 "editable": true,
                 "type": "dropdown",
                 "list": [
@@ -337,7 +338,7 @@
             {
                 "name": "Zone",
                 "prop": "zone",
-                "width": 120,
+                "width": 150,
                 "editable": true,
                 "type": "dropdown",
                 "list": [
@@ -520,7 +521,7 @@
             {
                 "name": "Source",
                 "prop": "source",
-                "width": 110,
+                "width": 120,
                 "editable": false
             },
             {
@@ -544,7 +545,8 @@
                     "MARINE"
                 ],
                 "info": true,
-                "tooltipText": "Please select one segment which is most affected/ benefited by the projects/ ideas"
+                "tooltipText": "Please select one segment which is most affected/ benefited by the projects/ ideas",
+                "width":150
             },
             {
                 "name": "Platform",
@@ -569,7 +571,8 @@
                     "V903"
                 ],
                 "info": true,
-                "tooltipText": "Please select one platform which is most affected/ benefited by the projects/ ideas"
+                "tooltipText": "Please select one platform which is most affected/ benefited by the projects/ ideas",
+                "width":160
             },
             {
                 "name": "Zone",
@@ -584,7 +587,8 @@
                 ],
                 "info": true,
                 "tooltip": "imageTooltip",
-                "tooltipUrl": "assets/images/zone-definition.png"
+                "tooltipUrl": "assets/images/zone-definition.png",
+                "width":150
             },
             {
                 "name": "Emissions",
@@ -756,7 +760,7 @@
             {
                 "name": "Source",
                 "prop": "source",
-                "width": 110,
+                "width": 120,
                 "editable": false
             },
             {
@@ -770,7 +774,7 @@
             {
                 "name": "Segment",
                 "prop": "cleaned_vertical",
-                "width": 120,
+                "width": 160,
                 "editable": true,
                 "type": "dropdown",
                 "list": [
@@ -787,7 +791,7 @@
                 "name": "Platform",
                 "prop": "final_em",
                 "editable": true,
-                "width": 120,
+                "width": 160,
                 "type": "dropdown",
                 "list": [
                     "855 GAS",
@@ -813,7 +817,7 @@
                 "name": "Zone",
                 "prop": "zone",
                 "editable": true,
-                "width": 120,
+                "width": 150,
                 "type": "dropdown",
                 "list": [
                     "Zone 1",
