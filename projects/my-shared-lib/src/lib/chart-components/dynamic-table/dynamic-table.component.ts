@@ -757,21 +757,21 @@ export class DynamicTableComponent {
   }
 
   activeTrigger: MatMenuTrigger | null = null;
-openFilter(column: any, trigger: MatMenuTrigger, event: MouseEvent) {
-  event.stopPropagation();
+  openFilter(column: any, trigger: MatMenuTrigger, event: MouseEvent) {
+    event.stopPropagation();
 
-  // Close any previously open filter menu
-  if (this.activeTrigger && this.activeTrigger !== trigger) {
-    this.activeTrigger.closeMenu();
+    // Close any previously open filter menu
+    if (this.activeTrigger && this.activeTrigger !== trigger) {
+      this.activeTrigger.closeMenu();
+    }
+
+    this.activeColumn = column;
+    this.activeTrigger = trigger;
+    this.searchText = '';
+
+    // Open the new menu
+    trigger.openMenu();
   }
-
-  this.activeColumn = column;
-  this.activeTrigger = trigger;
-  this.searchText = '';
-
-  // Open the new menu
-  trigger.openMenu();
-}
 
 
   closeMenu(event?: Event) {
