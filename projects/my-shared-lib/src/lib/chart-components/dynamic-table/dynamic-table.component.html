@@ -264,6 +264,7 @@
               (click)="openFilter(column, trigger, $event)"
               [matMenuTriggerFor]="filterMenu"
               class="icon"
+              [ngClass]="{ 'active-filter': columnFilters[column.prop]?.length > 0 }"
               >filter_list</mat-icon
             >
 
