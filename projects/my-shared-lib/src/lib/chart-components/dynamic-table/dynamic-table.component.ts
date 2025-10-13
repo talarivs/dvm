@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, ViewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -21,6 +21,7 @@ import { FileUploadDialogComponent } from '../../global-components/file-upload-d
 import { MatDialog } from '@angular/material/dialog';
 import { KeycloakService } from 'keycloak-angular';
 import { MtxTooltipModule } from '@ng-matero/extensions/tooltip';
+import { MatMenuModule, MatMenuTrigger } from '@angular/material/menu';
 
 @Component({
   selector: 'lib-dynamic-table',
@@ -39,6 +40,7 @@ import { MtxTooltipModule } from '@ng-matero/extensions/tooltip';
     MatTooltipModule,
     MatRadioModule,
     MtxTooltipModule,
+    MatMenuModule
   ],
   templateUrl: './dynamic-table.component.html',
   styleUrl: './dynamic-table.component.scss',
@@ -69,6 +71,8 @@ export class DynamicTableComponent {
   selectedFiles: File[] = [];
   note: string = '';
   changed = false;
+  filteredRows: any[] = [];
+  columnFilters: any = {};
 
   constructor(
     private configService: ConfigService,
@@ -182,7 +186,7 @@ export class DynamicTableComponent {
 
   private loadAndRenderChart(filters?: any): void {
     this.isLoading = true;
-
+    this.columnFilters={};
     if (this.data.multiHeader) {
       this.configService.getConfigData(this.data.headerUrl).subscribe({
         next: (res: any) => {
@@ -323,7 +327,7 @@ export class DynamicTableComponent {
                 ? this.formatCost(r.total_cost)
                 : r.total_cost,
           }));
-
+          this.filteredRows = [...this.rows];
           // reset selection + totals whenever data reloads
           this.selectedRows = [];
           this.selectAllChecked = false;
@@ -354,6 +358,7 @@ export class DynamicTableComponent {
     this.selectedRows = [];
     this.selectAllChecked = false;
     this.totalBudget = 0;
+    this.clearAllFilters();
   }
 
   exitEdit() {
@@ -363,6 +368,7 @@ export class DynamicTableComponent {
     this.selectAllChecked = false;
     this.totalBudget = 0;
     this.loadAndRenderChart(this.filters);
+    this.clearAllFilters();
   }
 
   get displayedColumns(): string[] {
@@ -684,6 +690,98 @@ export class DynamicTableComponent {
       const value = parseFloat(row[columnKey]) || 0;
       return sum + value;
     }, 0);
+  }
+
+  applyFilters(event?: string) {
+    this.filteredRows = this.rows.filter(row => {
+      return Object.keys(this.columnFilters).every(col => {
+        const selectedValues = this.columnFilters[col];
+        if (!selectedValues || selectedValues.length === 0) return true;
+        return selectedValues.includes(row[col]);
+      });
+    });
+    if (event == "close") {
+      this.closeMenu();
+    }
+  }
+  clearAllFilters() {
+    Object.keys(this.columnFilters).forEach(key => {
+      this.columnFilters[key] = [];
+    });
+    this.searchText = '';
+    this.uniqueValuesCache = {};
+    this.applyFilters();
+  }
+
+  clearFilter(columnProp: string | undefined) {
+    if (!columnProp) return;
+    this.columnFilters[columnProp] = [];
+    this.searchText = '';
+    this.uniqueValuesCache = {};
+  }
+
+  onFilterChange(column: any, value: any, checked: boolean) {
+    if (!this.columnFilters[column]) this.columnFilters[column] = [];
+    if (checked) {
+      this.columnFilters[column].push(value);
+    } else {
+      this.columnFilters[column] = this.columnFilters[column].filter((v: any) => v !== value);
+    }
+  }
+
+  searchText: string = '';
+  uniqueValuesCache: { [key: string]: any[] } = {};
+  activeColumn: any = null;
+
+  filterSearch(columnProp: string | undefined, event: any): void {
+    if (!columnProp) return;
+    this.searchText = (event.target.value || '').toLowerCase();
+  }
+
+  getUniqueValues(columnProp: string | undefined): any[] {
+    if (!columnProp) return [];
+    if (!this.uniqueValuesCache[columnProp]) {
+      const allValues = this.rows.map((row: any) => row[columnProp]);
+      this.uniqueValuesCache[columnProp] = Array.from(new Set(allValues));
+    }
+    const allUnique = this.uniqueValuesCache[columnProp];
+    if (!this.searchText) return allUnique;
+    return allUnique.filter((v) =>
+      (v ?? '').toString().toLowerCase().includes(this.searchText)
+    );
+  }
+
+  isValueChecked(columnProp: string | undefined, value: any): boolean {
+    if (!columnProp) return false;
+    return this.columnFilters[columnProp]?.includes(value) ?? false;
+  }
+
+  activeTrigger: MatMenuTrigger | null = null;
+  openFilter(column: any, trigger: MatMenuTrigger, event: MouseEvent) {
+    event.stopPropagation();
+
+    // Close any previously open filter menu
+    if (this.activeTrigger && this.activeTrigger !== trigger) {
+      this.activeTrigger.closeMenu();
+    }
+
+    this.activeColumn = column;
+    this.activeTrigger = trigger;
+    this.searchText = '';
+
+    // Open the new menu
+    trigger.openMenu();
+  }
+
+
+  closeMenu(event?: Event) {
+    event?.stopPropagation();
+    if (this.activeTrigger) {
+      this.activeTrigger.closeMenu();
+      this.activeTrigger = null;
+    }
+    this.activeColumn = null;
+    this.searchText = '';
   }
 
 }

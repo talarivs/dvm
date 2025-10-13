@@ -101,7 +101,7 @@
                             "prop": "cleaned_vertical",
                             "editable": true,
                             "type": "dropdown",
-                            "width": 130,
+                            "width": 160,
                             "list": [
                                 "MINING",
                                 "OIL & GAS",
@@ -114,7 +114,7 @@
                             "name": "PHI parameter impacted",
                             "prop": "final_phi_parameter",
                             "editable": true,
-                            "width": 240
+                            "width": 250
                         },
                         {
                             "name": "Total Cost ($)",

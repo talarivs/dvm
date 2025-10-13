@@ -4,7 +4,7 @@
       {
         "name": "Source",
         "prop": "source",
-        "width": 100,
+        "width": 120,
         "editable": false
       },
       {
@@ -21,7 +21,7 @@
         "prop": "cleaned_vertical",
         "editable": true,
         "type": "dropdown",
-        "width": 150,
+        "width": 160,
         "list": [
           "MINING",
           "OIL & GAS",
@@ -36,7 +36,7 @@
         "name": "Platform",
         "prop": "final_em",
         "editable": true,
-        "width": 150,
+        "width": 180,
         "type": "dropdown",
         "list": [
           "855 GAS",
@@ -63,7 +63,7 @@
         "prop": "zone",
         "editable": true,
         "type": "dropdown",
-        "width": 140,
+        "width": 150,
         "list": [
           "Zone 1",
           "Zone 2",
@@ -154,7 +154,7 @@
         "prop": "investment_estimate",
         "editable": true,
         "type": "number",
-        "width": 250,
+        "width": 280,
         "showTotal": true
       },
       {
@@ -311,7 +311,7 @@
       {
         "name": "Source",
         "prop": "source",
-        "width": 100,
+        "width": 120,
         "editable": false
       },
       {
@@ -333,7 +333,8 @@
           "MARINE"
         ],
         "info": true,
-        "tooltipText": "Please select one segment which is most affected/ benefitted by the projects/ ideas"
+        "tooltipText": "Please select one segment which is most affected/ benefitted by the projects/ ideas",
+        "width":150
       },
       {
         "name": "Platform",
@@ -358,13 +359,14 @@
           "V903"
         ],
         "info": true,
-        "tooltipText": "Please select one platform which is most affected/ benefitted by the projects/ ideas"
+        "tooltipText": "Please select one platform which is most affected/ benefitted by the projects/ ideas",
+        "width":160
       },
       {
         "name": "Zone",
         "prop": "zone",
         "editable": true,
-        "width": 120,
+        "width": 150,
         "type": "dropdown",
         "list": [
           "Zone 1",
@@ -424,7 +426,7 @@
       {
         "name": "PHI parameter impacted",
         "prop": "final_phi_parameter",
-        "width": 240,
+        "width": 250,
         "editable": true,
         "type": "dropdown",
         "list": [
@@ -539,7 +541,7 @@
       {
         "name": "Segment",
         "prop": "cleaned_vertical",
-        "width": 120,
+        "width": 160,
         "editable": true,
         "type": "dropdown",
         "list": [
@@ -575,7 +577,8 @@
           "V903"
         ],
         "info": true,
-        "tooltipText": "Please select one platform which is most affected/ benefitted by the projects/ ideas"
+        "tooltipText": "Please select one platform which is most affected/ benefitted by the projects/ ideas",
+        "width":160
       },
       {
         "name": "New/Carry Over",
@@ -676,7 +679,7 @@
       {
         "name": "Source",
         "prop": "source",
-        "width": 100,
+        "width": 120,
         "editable": false
       },
       {
@@ -698,7 +701,8 @@
           "MARINE"
         ],
         "info": true,
-        "tooltipText": "Please select one segment which is most affected/ benefitted by the projects/ ideas"
+        "tooltipText": "Please select one segment which is most affected/ benefitted by the projects/ ideas",
+        "width":150
       },
       {
         "name": "Platform",
@@ -723,7 +727,8 @@
           "V903"
         ],
         "info": true,
-        "tooltipText": "Please select one platform which is most affected/ benefitted by the projects/ ideas"
+        "tooltipText": "Please select one platform which is most affected/ benefitted by the projects/ ideas",
+        "width":160
       },
       {
         "name": "New/Carry Over",
