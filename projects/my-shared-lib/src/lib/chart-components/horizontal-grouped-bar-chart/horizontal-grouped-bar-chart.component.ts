@@ -84,101 +84,10 @@ export class HorizontalGroupedBarChartComponent {
   private renderChart(filters?: any): void {
     this.myChart.hideLoading();
 
-    const rawdata = [
-      {
-        model: 'K19',
-        type: 'Harvest/Transition',
-        actual: { ct: 58, sourcing: 8, mfg: 21, quality: 14 },
-        planned: { ct: 10, sourcing: 35, mfg: 20, quality: 35 },
-      },
-      {
-        model: 'K38',
-        type: 'Harvest/Transition',
-        actual: { ct: 43, sourcing: 10, mfg: 30, quality: 17 },
-        planned: { ct: 10, sourcing: 35, mfg: 20, quality: 35 },
-      },
-      {
-        model: 'QSK23',
-        type: 'Harvest/Transition',
-        actual: { ct: 36, sourcing: 11, mfg: 34, quality: 19 },
-        planned: { ct: 10, sourcing: 35, mfg: 20, quality: 35 },
-      },
-      {
-        model: 'QST30',
-        type: 'Harvest/Transition',
-        actual: { ct: 83, sourcing: 4, mfg: 5, quality: 8 },
-        planned: { ct: 10, sourcing: 35, mfg: 20, quality: 35 },
-      },
-      {
-        model: '855 GAS',
-        type: 'Core/Niche',
-        actual: { ct: 5, sourcing: 4, mfg: 7, quality: 84 },
-        planned: { ct: 20, sourcing: 40, mfg: 20, quality: 20 },
-      },
-      {
-        model: 'K19 GAS',
-        type: 'Core/Niche',
-        actual: { ct: 5, sourcing: 4, mfg: 7, quality: 84 },
-        planned: { ct: 20, sourcing: 40, mfg: 20, quality: 20 },
-      },
-      {
-        model: 'K38 GAS',
-        type: 'Core/Niche',
-        actual: { ct: 0, sourcing: 0, mfg: 0, quality: 0 },
-        planned: { ct: 20, sourcing: 40, mfg: 20, quality: 20 },
-      },
-      {
-        model: 'K50',
-        type: 'Core/Niche',
-        actual: { ct: 67, sourcing: 6, mfg: 15, quality: 11 },
-        planned: { ct: 20, sourcing: 40, mfg: 20, quality: 20 },
-      },
-      {
-        model: 'QSK19',
-        type: 'Core/Niche',
-        actual: { ct: 44, sourcing: 10, mfg: 29, quality: 17 },
-        planned: { ct: 20, sourcing: 40, mfg: 20, quality: 20 },
-      },
-      {
-        model: 'QSK38',
-        type: 'Core/Niche',
-        actual: { ct: 42, sourcing: 10, mfg: 30, quality: 17 },
-        planned: { ct: 20, sourcing: 40, mfg: 20, quality: 20 },
-      },
-      {
-        model: 'QSK50',
-        type: 'Core/Niche',
-        actual: { ct: 39, sourcing: 11, mfg: 32, quality: 18 },
-        planned: { ct: 20, sourcing: 40, mfg: 20, quality: 20 },
-      },
-      {
-        model: 'QSK78',
-        type: 'Core/Niche',
-        actual: { ct: 5, sourcing: 4, mfg: 7, quality: 84 },
-        planned: { ct: 20, sourcing: 40, mfg: 20, quality: 20 },
-      },
-      {
-        model: 'V903',
-        type: 'Core/Niche',
-        actual: { ct: 26, sourcing: 67, mfg: 6, quality: 0 },
-        planned: { ct: 20, sourcing: 40, mfg: 20, quality: 20 },
-      },
-      {
-        model: 'QSK60',
-        type: 'Growth',
-        actual: { ct: 7, sourcing: 4, mfg: 7, quality: 82 },
-        planned: { ct: 30, sourcing: 10, mfg: 30, quality: 30 },
-      },
-      {
-        model: 'QSK95',
-        type: 'Growth',
-        actual: { ct: 5, sourcing: 4, mfg: 7, quality: 84 },
-        planned: { ct: 30, sourcing: 10, mfg: 30, quality: 30 },
-      }
-    ];
+    const rawdata:any = this.data.rawData;
     const selectedModels = filters.final_em;
     const selectedTypes = filters.product_portfolio;
-    const data = rawdata.filter(item => {
+    const data = rawdata.filter((item:any) => {
       const modelMatches =
         selectedModels.includes('All') || selectedModels.length === 0
           ? true
@@ -317,7 +226,7 @@ export class HorizontalGroupedBarChartComponent {
           ],
         };
       },
-      data: data.map((d: any, i) => [i, d.planned[metric], d.actual[metric]]),
+      data: data.map((d: any, i: any) => [i, d.planned[metric], d.actual[metric]]),
       silent: true,
     });
 
@@ -379,7 +288,7 @@ export class HorizontalGroupedBarChartComponent {
       yAxis: [
         {
           type: 'category',
-          data: data.map((d) => d.model),
+          data: data.map((d: { model: any; }) => d.model),
           gridIndex: 0,
           show: true, // must be true for split lines
           axisTick: { show: false }, // hide ticks
@@ -400,7 +309,7 @@ export class HorizontalGroupedBarChartComponent {
         },
         {
           type: 'category',
-          data: data.map((d) => d.model),
+          data: data.map((d: { model: any; }) => d.model),
           gridIndex: 1,
           show: true,
           axisLabel: { show: false },
@@ -416,7 +325,7 @@ export class HorizontalGroupedBarChartComponent {
         },
         {
           type: 'category',
-          data: data.map((d) => d.model),
+          data: data.map((d: { model: any; }) => d.model),
           gridIndex: 2,
           show: true,
           axisLabel: { show: false },
@@ -432,7 +341,7 @@ export class HorizontalGroupedBarChartComponent {
         },
         {
           type: 'category',
-          data: data.map((d) => d.model),
+          data: data.map((d: { model: any; }) => d.model),
           gridIndex: 3,
           show: true,
           axisLabel: { show: false },
@@ -451,7 +360,7 @@ export class HorizontalGroupedBarChartComponent {
         {
           name: 'CT Actual',
           type: 'bar',
-          data: data.map((d) => d.actual.ct),
+          data: data.map((d: { actual: { ct: any; }; }) => d.actual.ct),
           xAxisIndex: 0,
           yAxisIndex: 0,
           itemStyle: {
@@ -469,7 +378,7 @@ export class HorizontalGroupedBarChartComponent {
         {
           name: 'Sourcing Actual',
           type: 'bar',
-          data: data.map((d) => d.actual.sourcing),
+          data: data.map((d: { actual: { sourcing: any; }; }) => d.actual.sourcing),
           xAxisIndex: 1,
           yAxisIndex: 1,
           itemStyle: {
@@ -487,7 +396,7 @@ export class HorizontalGroupedBarChartComponent {
         {
           name: 'Quality Actual',
           type: 'bar',
-          data: data.map((d) => d.actual.quality),
+          data: data.map((d: { actual: { quality: any; }; }) => d.actual.quality),
           xAxisIndex: 2,
           yAxisIndex: 2,
           itemStyle: {
@@ -505,7 +414,7 @@ export class HorizontalGroupedBarChartComponent {
         {
           name: 'Mfg Actual',
           type: 'bar',
-          data: data.map((d) => d.actual.mfg),
+          data: data.map((d: { actual: { mfg: any; }; }) => d.actual.mfg),
           xAxisIndex: 3,
           yAxisIndex: 3,
           itemStyle: {

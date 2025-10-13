@@ -4,7 +4,7 @@
     "buttons": {
         "label": "Spend threshold details",
         "type": "imagePopup",
-        "tooltipUrl":"assets/images/spendthresholddetails.png"
+        "tooltipUrl": "assets/images/spendthresholddetails.png"
     },
     "customFilters": {
         "content": [
@@ -71,16 +71,286 @@
             "id": "row2",
             "columns": [
                 {
-                    "widgetId": "barchart",
+                    "widgetId": "growth",
                     "type": "horizontal-grouped-bar-chart",
-                    "title": "Spend Allocation Realization",
+                    "title": "Spend Allocation Realization-Growth",
                     "class": " col-12 col-md-6 col-sm-12 col-lg-12",
                     "apiUrl": "/api/v1/phm",
                     "functionName": "SpendEffectivenessRead",
                     "xAxis": "Spend ($M)",
                     "yAxis": "Spend Effectiveness",
                     "height": "60vh",
-                    "responseKey": "responseData"
+                    "responseKey": "responseData",
+                    "rawData": [
+                        {
+                            "model": "QSK60",
+                            "type": "Growth",
+                            "actual": {
+                                "ct": 7,
+                                "sourcing": 4,
+                                "mfg": 7,
+                                "quality": 82
+                            },
+                            "planned": {
+                                "ct": 30,
+                                "sourcing": 10,
+                                "mfg": 30,
+                                "quality": 30
+                            }
+                        },
+                        {
+                            "model": "QSK95",
+                            "type": "Growth",
+                            "actual": {
+                                "ct": 5,
+                                "sourcing": 4,
+                                "mfg": 7,
+                                "quality": 84
+                            },
+                            "planned": {
+                                "ct": 30,
+                                "sourcing": 10,
+                                "mfg": 30,
+                                "quality": 30
+                            }
+                        }
+                    ]
+                },
+                {
+                    "widgetId": "core/niche",
+                    "type": "horizontal-grouped-bar-chart",
+                    "title": "Spend Allocation Realization -Core/Niche",
+                    "class": " col-12 col-md-6 col-sm-12 col-lg-12",
+                    "apiUrl": "/api/v1/phm",
+                    "functionName": "SpendEffectivenessRead",
+                    "xAxis": "Spend ($M)",
+                    "yAxis": "Spend Effectiveness",
+                    "height": "60vh",
+                    "responseKey": "responseData",
+                    "rawData": [
+                        {
+                            "model": "855 GAS",
+                            "type": "Core/Niche",
+                            "actual": {
+                                "ct": 5,
+                                "sourcing": 4,
+                                "mfg": 7,
+                                "quality": 84
+                            },
+                            "planned": {
+                                "ct": 20,
+                                "sourcing": 40,
+                                "mfg": 20,
+                                "quality": 20
+                            }
+                        },
+                        {
+                            "model": "K19 GAS",
+                            "type": "Core/Niche",
+                            "actual": {
+                                "ct": 5,
+                                "sourcing": 4,
+                                "mfg": 7,
+                                "quality": 84
+                            },
+                            "planned": {
+                                "ct": 20,
+                                "sourcing": 40,
+                                "mfg": 20,
+                                "quality": 20
+                            }
+                        },
+                        {
+                            "model": "K38 GAS",
+                            "type": "Core/Niche",
+                            "actual": {
+                                "ct": 0,
+                                "sourcing": 0,
+                                "mfg": 0,
+                                "quality": 0
+                            },
+                            "planned": {
+                                "ct": 20,
+                                "sourcing": 40,
+                                "mfg": 20,
+                                "quality": 20
+                            }
+                        },
+                        {
+                            "model": "K50",
+                            "type": "Core/Niche",
+                            "actual": {
+                                "ct": 67,
+                                "sourcing": 6,
+                                "mfg": 15,
+                                "quality": 11
+                            },
+                            "planned": {
+                                "ct": 20,
+                                "sourcing": 40,
+                                "mfg": 20,
+                                "quality": 20
+                            }
+                        },
+                        {
+                            "model": "QSK19",
+                            "type": "Core/Niche",
+                            "actual": {
+                                "ct": 44,
+                                "sourcing": 10,
+                                "mfg": 29,
+                                "quality": 17
+                            },
+                            "planned": {
+                                "ct": 20,
+                                "sourcing": 40,
+                                "mfg": 20,
+                                "quality": 20
+                            }
+                        },
+                        {
+                            "model": "QSK38",
+                            "type": "Core/Niche",
+                            "actual": {
+                                "ct": 42,
+                                "sourcing": 10,
+                                "mfg": 30,
+                                "quality": 17
+                            },
+                            "planned": {
+                                "ct": 20,
+                                "sourcing": 40,
+                                "mfg": 20,
+                                "quality": 20
+                            }
+                        },
+                        {
+                            "model": "QSK50",
+                            "type": "Core/Niche",
+                            "actual": {
+                                "ct": 39,
+                                "sourcing": 11,
+                                "mfg": 32,
+                                "quality": 18
+                            },
+                            "planned": {
+                                "ct": 20,
+                                "sourcing": 40,
+                                "mfg": 20,
+                                "quality": 20
+                            }
+                        },
+                        {
+                            "model": "QSK78",
+                            "type": "Core/Niche",
+                            "actual": {
+                                "ct": 5,
+                                "sourcing": 4,
+                                "mfg": 7,
+                                "quality": 84
+                            },
+                            "planned": {
+                                "ct": 20,
+                                "sourcing": 40,
+                                "mfg": 20,
+                                "quality": 20
+                            }
+                        },
+                        {
+                            "model": "V903",
+                            "type": "Core/Niche",
+                            "actual": {
+                                "ct": 26,
+                                "sourcing": 67,
+                                "mfg": 6,
+                                "quality": 0
+                            },
+                            "planned": {
+                                "ct": 20,
+                                "sourcing": 40,
+                                "mfg": 20,
+                                "quality": 20
+                            }
+                        }
+                    ]
+                },
+                {
+                    "widgetId": "harvest/transition",
+                    "type": "horizontal-grouped-bar-chart",
+                    "title": "Spend Allocation Realization-Harvest/Transition",
+                    "class": " col-12 col-md-6 col-sm-12 col-lg-12",
+                    "apiUrl": "/api/v1/phm",
+                    "functionName": "SpendEffectivenessRead",
+                    "xAxis": "Spend ($M)",
+                    "yAxis": "Spend Effectiveness",
+                    "height": "60vh",
+                    "responseKey": "responseData",
+                    "rawData": [
+                        {
+                            "model": "K19",
+                            "type": "Harvest/Transition",
+                            "actual": {
+                                "ct": 58,
+                                "sourcing": 8,
+                                "mfg": 21,
+                                "quality": 14
+                            },
+                            "planned": {
+                                "ct": 10,
+                                "sourcing": 35,
+                                "mfg": 20,
+                                "quality": 35
+                            }
+                        },
+                        {
+                            "model": "K38",
+                            "type": "Harvest/Transition",
+                            "actual": {
+                                "ct": 43,
+                                "sourcing": 10,
+                                "mfg": 30,
+                                "quality": 17
+                            },
+                            "planned": {
+                                "ct": 10,
+                                "sourcing": 35,
+                                "mfg": 20,
+                                "quality": 35
+                            }
+                        },
+                        {
+                            "model": "QSK23",
+                            "type": "Harvest/Transition",
+                            "actual": {
+                                "ct": 36,
+                                "sourcing": 11,
+                                "mfg": 34,
+                                "quality": 19
+                            },
+                            "planned": {
+                                "ct": 10,
+                                "sourcing": 35,
+                                "mfg": 20,
+                                "quality": 35
+                            }
+                        },
+                        {
+                            "model": "QST30",
+                            "type": "Harvest/Transition",
+                            "actual": {
+                                "ct": 83,
+                                "sourcing": 4,
+                                "mfg": 5,
+                                "quality": 8
+                            },
+                            "planned": {
+                                "ct": 10,
+                                "sourcing": 35,
+                                "mfg": 20,
+                                "quality": 35
+                            }
+                        }
+                    ]
                 }
             ]
         }
