@@ -49,7 +49,7 @@
                   "widgetId": "widgetTableabove",
                   "type": "table",
                   "title": "Additional Data",
-                  "apiUrl": "https://cphm.dev.simadvisory.com/api/v1/simulation",
+                  "apiUrl": "/api/v1/simulation",
                   "method": "get",
                   "headerColumns": [
                     {
@@ -69,7 +69,7 @@
               "columns": [
                 {
                   "widgetId": "widgetProductScore",
-                  "apiUrl": "https://cphm.dev.simadvisory.com/api/v1/simulation",
+                  "apiUrl": "/api/v1/simulation",
                   "type": "product-score-config",
                   "currentScores": {
                     "market": 0,
@@ -113,7 +113,7 @@
                   "title": "Additional Data",
                   "ignoreGlobalFilters": "true",
                   "class": "col-12",
-                  "apiUrl": "https://cphm.dev.simadvisory.com/api/v1/simulation/generate-scenarios/",
+                  "apiUrl": "/api/v1/simulation/generate-scenarios/",
                   "headerColumns": [
                     {
                       "key": "productId",
@@ -271,7 +271,7 @@
                   "type": "scatter-chart",
                   "title": "Product Scores Simulation",
                   "class": "col-12",
-                  "apiUrl": "https://cphm.dev.simadvisory.com/api/v1/simulation/bubbles",
+                  "apiUrl": "/api/v1/simulation/bubbles",
                   "series": "points",
                   "highlightActual": true,
                   "ignoreGlobalFilters": "true",
