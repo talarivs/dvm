@@ -186,7 +186,7 @@ export class DynamicTableComponent {
 
   private loadAndRenderChart(filters?: any): void {
     this.isLoading = true;
-
+    this.columnFilters={};
     if (this.data.multiHeader) {
       this.configService.getConfigData(this.data.headerUrl).subscribe({
         next: (res: any) => {
