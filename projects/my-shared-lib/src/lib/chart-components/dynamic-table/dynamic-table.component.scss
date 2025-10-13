@@ -296,3 +296,10 @@
 ::ng-deep .mat-mdc-menu-content {
   background-color: white !important;
 }
+
+.icon.active-filter {
+  color: #1976d2;
+  font-weight: bold;
+  transform: scale(1.1);
+  transition: all 0.2s ease;
+}
