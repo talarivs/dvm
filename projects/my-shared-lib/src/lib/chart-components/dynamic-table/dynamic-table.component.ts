@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, Input, Output, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, EventEmitter, Input, Output, ViewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -79,7 +79,8 @@ export class DynamicTableComponent {
     private filterState: GlobalService,
     private snackBar: MatSnackBar,
     private dialog: MatDialog,
-    private keycloakService: KeycloakService
+    private keycloakService: KeycloakService,
+    private cdr: ChangeDetectorRef
   ) { }
 
   ngAfterViewInit() {
@@ -186,7 +187,7 @@ export class DynamicTableComponent {
 
   private loadAndRenderChart(filters?: any): void {
     this.isLoading = true;
-    this.columnFilters={};
+    this.columnFilters = {};
     if (this.data.multiHeader) {
       this.configService.getConfigData(this.data.headerUrl).subscribe({
         next: (res: any) => {
@@ -289,21 +290,33 @@ export class DynamicTableComponent {
 
   availableBudget: number | null = null;
 
+  @ViewChild('table') table: any;
+
   onBudgetInput(event: Event) {
     const input = event.target as HTMLInputElement;
-
-    // Allow only digits and a single decimal point
-    input.value = input.value
-      .replace(/[^0-9.]/g, '') // Remove any invalid characters
-      .replace(/(\..*)\./g, '$1'); // Keep only the first decimal point
-
-    if (input.value) {
-      // Convert to float and round to 1 decimal place
-      this.availableBudget = parseFloat(parseFloat(input.value).toFixed(1));
+    const value = input.value;
+    
+    // Allow only valid number
+    if (value) {
+      this.availableBudget = parseFloat(parseFloat(value).toFixed(1));
     } else {
       this.availableBudget = null;
     }
+
+    // Force table refresh
+    if (this.table) {
+      this.table.recalculate();
+      this.table.bodyComponent.updateRows();
+    }
+
+    this.cdr.detectChanges();
   }
+
+  getRowClass = (row: any) => {
+    if (this.availableBudget == null || !this.data.highlightKey) return '';
+    const value = parseFloat(row[this.data.highlightKey]);
+    return value <= this.availableBudget ? 'highlight-row' : '';
+  };
 
   getRows() {
     this.data.costFilter = this.data.costFilter ? this.selectedFilters : null;

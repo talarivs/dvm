@@ -48,29 +48,6 @@
   text-align: center;
 }
 
-/* ngx-data-table */
-::ng-deep .ngx-datatable.material.single-selection .datatable-body-row.active:hover,
-.ngx-datatable.material.single-selection .datatable-body-row.active .datatable-body-cell {
-  color: #656565;
-}
-
-::ng-deep .ngx-datatable.material.single-selection .datatable-body-row.active:focus,
-.ngx-datatable.material.single-selection .datatable-body-row.active:focus .datatable-row-group,
-.ngx-datatable.material.multi-selection .datatable-body-row.active:focus,
-.ngx-datatable.material.multi-selection .datatable-body-row.active:focus .datatable-row-group,
-.ngx-datatable.material.multi-click-selection .datatable-body-row.active:focus,
-.ngx-datatable.material.multi-click-selection .datatable-body-row.active:focus .datatable-row-group {
-  background-color: #656565;
-}
-
-::ng-deep .ngx-datatable.material.single-selection .datatable-body-row.active,
-.ngx-datatable.material.single-selection .datatable-body-row.active .datatable-row-group,
-.ngx-datatable.material.multi-selection .datatable-body-row.active,
-.ngx-datatable.material.multi-selection .datatable-body-row.active .datatable-row-group,
-.ngx-datatable.material.multi-click-selection .datatable-body-row.active,
-.ngx-datatable.material.multi-click-selection .datatable-body-row.active .datatable-row-group {
-  background-color: #656565;
-}
 
 ::ng-deep .ngx-datatable.material .datatable-header .datatable-header-cell {
   padding: 0.1rem 1.2rem !important;
@@ -114,11 +91,6 @@
 ::ng-deep .ngx-datatable .datatable-header .datatable-header-cell .datatable-header-cell-template-wrap {
   display: flex;
   justify-content: space-between;
-}
-
-::ng-deep .ngx-datatable.material.single-selection .datatable-body-row.active:hover,
-.ngx-datatable.material.single-selection .datatable-body-row.active .datatable-body-cell {
-  background-color: #d3d3d3 !important;
 }
 
 ::ng-deep .datatable-row-odd {
@@ -305,4 +277,9 @@
 }
 ::ng-deep .budget-item .mdc-label {
   color: white !important;
+}
+
+::ng-deep .highlight-row {
+  background-color: #5a87be  !important;
+  transition: background-color 0.3s ease;
 }

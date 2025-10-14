@@ -79,7 +79,7 @@
     <label>Available Budget ($M)</label>
     <input
       class="budget-box"
-      type="text"
+      type="number"
       step="1"
       (input)="onBudgetInput($event)"
       [value]="availableBudget"
@@ -143,6 +143,7 @@
 
 <!-- Data Table -->
 <ngx-datatable
+  #table
   class="material"
   [rows]="filteredRows"
   [columnMode]="columnMode"
@@ -150,6 +151,7 @@
   [footerHeight]="20"
   [rowHeight]="'auto'"
   [scrollbarH]="true"
+  [rowClass]="getRowClass"
 >
   <!-- S.No Column (row numbering) -->
   <ngx-datatable-column name="S.No" [width]="100" [sortable]="false">

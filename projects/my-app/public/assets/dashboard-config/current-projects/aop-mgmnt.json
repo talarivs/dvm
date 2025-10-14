@@ -1,6 +1,6 @@
 {
   "dashboard-name": "AOP Management",
-  "clearGlobalFilters":true,
+  "clearGlobalFilters": true,
   "customFilters": {
     "content": [
       {
@@ -11,8 +11,7 @@
         "apiUrl": "/api/v1/phm",
         "functionName": "SegmentDropdownRead",
         "respKey": "segments",
-        "includeMasterFilter":true
-
+        "includeMasterFilter": true
       },
       {
         "name": "Platform",
@@ -23,7 +22,7 @@
         "functionName": "PlatformDropdownRead",
         "respKey": "platforms",
         "dependsOn": "cleaned_vertical",
-        "includeMasterFilter":true
+        "includeMasterFilter": true
       },
       {
         "name": "Year",
@@ -34,7 +33,7 @@
         "functionName": "YearDropDownReadService",
         "respKey": "years",
         "defaultValue": "2025",
-        "includeMasterFilter":true
+        "includeMasterFilter": true
       },
       {
         "name": "PPN",
@@ -126,7 +125,7 @@
           "headers": [
             {
               "name": "Project Title",
-"text_align":"left",
+              "text_align": "left",
               "prop": "title",
               "width": 600,
               "editable": false
@@ -174,7 +173,6 @@
               "prop": "total_cost",
               "editable": false,
               "width": 240
-
             },
             {
               "name": "PHI parameter impacted",
@@ -195,8 +193,8 @@
               "auto": true,
               "info": true,
               "width": 230,
-              "tooltip":"imageTooltip",
-              "tooltipUrl":"assets/images/projectscore.png"
+              "tooltip": "imageTooltip",
+              "tooltipUrl": "assets/images/projectscore.png"
             },
             {
               "name": "Project Source",
@@ -214,7 +212,10 @@
           "includeMasterFilter": true,
           "downloadDataUrl": "/phe/spriced/application/export",
           "downloadFunctionName": "ExcelExportAOPService",
-          "note":["All projects with spend <$50k have been categorized as Business continuity projects","Year refers to the probable implementation period"]
+          "note": [
+            "All projects with spend <$50k have been categorized as Business continuity projects",
+            "Year refers to the probable implementation period"
+          ]
         }
       ]
     }
