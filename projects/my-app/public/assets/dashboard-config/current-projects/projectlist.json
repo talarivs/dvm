@@ -128,7 +128,8 @@
                             "prop": "year_1_volumes",
                             "editable": true,
                             "info": true,
-                            "tooltipText": "Refers to engine volumes or affected part volumes as entered in Clarity"
+                            "tooltipText": "Refers to engine volumes or affected part volumes as entered in Clarity",
+                            "width":220
 
                         },
                         {
