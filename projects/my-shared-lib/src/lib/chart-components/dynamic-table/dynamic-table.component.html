@@ -376,19 +376,46 @@
           "
         >
           <!-- Dropdown -->
-          <select
-            *ngIf="column.type === 'dropdown'; else textInput"
-            class="cell-input"
-            [(ngModel)]="rows[rowIndex][column.prop]"
-            (ngModelChange)="updateCell(rowIndex, column.prop, $event)"
-          >
-            <option
-              *ngFor="let option of column.list"
-              [value]="option.value ? option.value : option"
+          <ng-container *ngIf="column.type === 'dropdown'; else textInput">
+            <!--Use mat-select for MULTISELECT -->
+            <mat-form-field
+              appearance="outline"
+              *ngIf="column.isMultiSelect; else normalSelect"
+              class="cell-input"
             >
-              {{ option.viewValue ? option.viewValue : option }}
-            </option>
-          </select>
+              <mat-select
+                [multiple]="true"
+                [(ngModel)]="rows[rowIndex][column.prop]"
+                (selectionChange)="
+                  updateCell(rowIndex, column.prop, $event.value)
+                "
+              >
+                <mat-option
+                  *ngFor="let option of column.list"
+                  [value]="option.value ? option.value : option"
+                >
+                  {{ option.viewValue ? option.viewValue : option }}
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+
+            <!-- Use native select for SINGLE SELECT -->
+            <ng-template #normalSelect>
+              <select
+                *ngIf="column.type === 'dropdown'"
+                class="cell-input"
+                [(ngModel)]="rows[rowIndex][column.prop]"
+                (ngModelChange)="updateCell(rowIndex, column.prop, $event)"
+              >
+                <option
+                  *ngFor="let option of column.list"
+                  [value]="option.value ? option.value : option"
+                >
+                  {{ option.viewValue ? option.viewValue : option }}
+                </option>
+              </select>
+            </ng-template>
+          </ng-container>
 
           <ng-template #textInput>
             <input

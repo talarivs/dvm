@@ -396,6 +396,17 @@ export class DynamicTableComponent {
     this.updateCell(rowIndex, prop, parsedValue);
   }
 
+  onSelectChange(event: any, rowIndex: number, prop: string, column: any): void {
+    if (column.isMultiSelect) {
+      this.rows[rowIndex][prop] = Array.isArray(event) ? event : [event];
+    } else {
+      this.rows[rowIndex][prop] = event;
+    }
+
+    this.updateCell(rowIndex, prop, this.rows[rowIndex][prop]);
+  }
+
+
   updateCell(rowIndex: number, prop: string, value: any) {
     this.rows[rowIndex][prop] = value;
     if (this.rows[rowIndex].row_status !== 'new') {

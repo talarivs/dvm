@@ -166,7 +166,7 @@
               "prop": "total_cost",
               "editable": false,
               "width": 240,
-              "type":"number"
+              "type": "number"
             },
             {
               "name": "PHI parameter impacted",
@@ -210,7 +210,15 @@
             "All projects with spend <$50k have been categorized as Business continuity projects",
             "Year refers to the probable implementation period"
           ],
-          "highlightKey":"total_cost"
+          "highlightKey": "total_cost",
+          "orderBy": {
+            "attributeNames": [
+              "final_score"
+            ],
+            "orderType": [
+              "DESC"
+            ]
+          }
         }
       ]
     }

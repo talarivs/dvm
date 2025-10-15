@@ -21,7 +21,7 @@
         "prop": "cleaned_vertical",
         "editable": true,
         "type": "dropdown",
-        "width": 160,
+        "width": 200,
         "list": [
           "MINING",
           "OIL & GAS",
@@ -29,14 +29,12 @@
           "DEFENSE",
           "MARINE"
         ],
-        "info": true,
-        "tooltipText": "Please select one segment which is most affected/ benefitted by the projects/ ideas"
+        "isMultiSelect": true
       },
       {
         "name": "Platform",
         "prop": "final_em",
         "editable": true,
-        "width": 180,
         "type": "dropdown",
         "list": [
           "855 GAS",
@@ -55,8 +53,8 @@
           "QST30",
           "V903"
         ],
-        "info": true,
-        "tooltipText": "Please select one platform which is most affected/ benefitted by the projects/ ideas"
+        "isMultiSelect": true,
+        "width": 200
       },
       {
         "name": "Zone",
@@ -332,9 +330,8 @@
           "DEFENSE",
           "MARINE"
         ],
-        "info": true,
-        "tooltipText": "Please select one segment which is most affected/ benefitted by the projects/ ideas",
-        "width":150
+        "isMultiSelect": true,
+        "width": 200
       },
       {
         "name": "Platform",
@@ -358,9 +355,8 @@
           "QST30",
           "V903"
         ],
-        "info": true,
-        "tooltipText": "Please select one platform which is most affected/ benefitted by the projects/ ideas",
-        "width":160
+        "isMultiSelect": true,
+        "width": 200
       },
       {
         "name": "Zone",
@@ -541,7 +537,6 @@
       {
         "name": "Segment",
         "prop": "cleaned_vertical",
-        "width": 160,
         "editable": true,
         "type": "dropdown",
         "list": [
@@ -551,8 +546,8 @@
           "DEFENSE",
           "MARINE"
         ],
-        "info": true,
-        "tooltipText": "Please select one segment which is most affected/ benefitted by the projects/ ideas"
+        "isMultiSelect": true,
+        "width": 200
       },
       {
         "name": "Platform",
@@ -576,9 +571,8 @@
           "QST30",
           "V903"
         ],
-        "info": true,
-        "tooltipText": "Please select one platform which is most affected/ benefitted by the projects/ ideas",
-        "width":160
+        "isMultiSelect": true,
+        "width": 200
       },
       {
         "name": "New/Carry Over",
@@ -700,9 +694,8 @@
           "DEFENSE",
           "MARINE"
         ],
-        "info": true,
-        "tooltipText": "Please select one segment which is most affected/ benefitted by the projects/ ideas",
-        "width":150
+        "isMultiSelect": true,
+        "width": 200
       },
       {
         "name": "Platform",
@@ -726,9 +719,8 @@
           "QST30",
           "V903"
         ],
-        "info": true,
-        "tooltipText": "Please select one platform which is most affected/ benefitted by the projects/ ideas",
-        "width":160
+        "isMultiSelect": true,
+        "width": 200
       },
       {
         "name": "New/Carry Over",

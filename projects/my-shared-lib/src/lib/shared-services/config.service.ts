@@ -400,8 +400,8 @@ export class ConfigService {
       attributeNames,
       where,
       join: {},
-      orderBy: {},
-    };
+      orderBy: data.orderBy || {},
+    };  
   }
 
   saveFutureExpectations(payload: any, url: string) {
