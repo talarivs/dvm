@@ -1,9 +1,15 @@
 [
   
   {
-    "name": "SVM Request",
-    "icon": "trending_up",
-    "path": "svm-request",
-    "config_path": "assets/dashboard-config/svm-request.json"
+    "name": "Example Dashboard",
+    "icon": "dashboard",
+    "path": "example-dashboard",
+    "config_path": "assets/dashboard-config/example.json"
+  },
+  {
+    "name": "Opportunity Overview",
+    "icon": "timeline",
+    "path": "opportunity-overview",
+    "config_path": "assets/dashboard-config/opprtunity-overview.json"
   }
 ]

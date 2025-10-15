@@ -25,8 +25,6 @@ import { GlobalFilterService } from '../../shared-services/global-filter-service
 import { ActivatedRoute, Router } from '@angular/router';
 import { ButtonComponent } from '../button/button.component';
 import saveAs from 'file-saver';
-import { MatDialog, MatDialogModule } from '@angular/material/dialog';
-import { FilterDialogComponent } from '../filter-dialog/filter-dialog.component';
 
 @Component({
   selector: 'app-global-filter',
@@ -41,7 +39,6 @@ import { FilterDialogComponent } from '../filter-dialog/filter-dialog.component'
     MatSliderComponent,
     MatIcon,
     ButtonComponent,
-    MatDialogModule,
   ],
   templateUrl: './global-filter.component.html',
   styleUrl: './global-filter.component.scss',
@@ -61,23 +58,10 @@ export class GlobalFilterComponent {
     private configService: ConfigService,
     private globalFilterService: GlobalFilterService,
     private route: ActivatedRoute,
-
-    private router: Router,
-    private dialog: MatDialog
-  ) {}
+    private router: Router
+  ) { }
 
   ngOnInit(): void {
-    this.globalFilterService.filter$.subscribe(filters => {
-      const queryParams = filters.queryParams || {};
-      const requestParams = filters.requestParams || {};
-      const isReset = Object.keys(queryParams).length === 0 && Object.keys(requestParams).length === 0;
-      if (isReset) {
-          this.filterForm.reset({}, { emitEvent: false });
-          this.selectedKey = '';
-          this.autoPatchedKeys.clear();
-          this.manualSelection.clear();
-      }
-    });
     const { apiUrl } = this.config;
     this.filters = this.config?.content || [];
     const queryParams = this.route?.snapshot?.queryParams;
@@ -121,7 +105,7 @@ export class GlobalFilterComponent {
 
     // Listen to valueChanges AFTER local dropdowns are pre-loaded
     let valueChange$ = this.filterForm.valueChanges.pipe(
-      debounceTime(0), // avoid back-to-back calls
+      debounceTime(200), // avoid back-to-back calls
       distinctUntilChanged(
         (prev, curr) => JSON.stringify(prev) === JSON.stringify(curr)
       )
@@ -148,157 +132,169 @@ export class GlobalFilterComponent {
         debounceTime(200), // avoid back-to-back calls
       );
     }
-   
+    valueChange$
+      .subscribe((val) => {
+        const payload = {
+          filter: {
+            where: this.getWhereCondition(),
+            join: {},
+            orderBy: {},
+          },
+        };
 
-   valueChange$.subscribe((val) => {
-  // Always generate query params from form
-  const queryParams = this.getQueryParams();
+        this.configService
+          .getDropdownOptions(apiUrl, payload)
+          .subscribe((res) => {
+            this.filters = this.filters.map((filter: any) => {
+              if (res.hasOwnProperty(filter.key)) {
+                const options = res[filter.key];
 
-  //  Update URL
-  this.router.navigate([], {
-    relativeTo: this.route,
-    queryParams,
-    queryParamsHandling: 'merge',
-  });
+                const control = this.filterForm.get(filter.key);
+                const hasQueryParam = !!queryParams?.[filter.key];
+                const currentVal = control?.value;
 
-  // Call API with query params only
-  this.configService
-    .getDropdownOptions(apiUrl, queryParams) // << payload removed
-    .subscribe((res) => {
-      this.filters = this.filters.map((filter: any) => {
-        if (res.hasOwnProperty(filter.key)) {
-          const options = res[filter.key];
+                const isEmptyValue =
+                  currentVal === null ||
+                  (Array.isArray(currentVal) && currentVal?.length === 0);
 
-          const control = this.filterForm.get(filter.key);
-          const currentVal = control?.value;
+                if (options?.length > 0 && !!filter?.isfirstOptionDefault) {
+                  if (isEmptyValue || this.autoPatchedKeys.has(filter?.key)) {
+                    const defaultValue = filter.isMultiSelect ? [options[0]] : options[0];
+                    control?.setValue(defaultValue, { emitEvent: false });
+
+                    this.globalFilterService.updateFilterSelection(
+                      filter?.key,
+                      defaultValue,
+                      this.filters?.find((elm: any) => elm.key === filter?.key)?.isQueryParam || false
+                    );
+                    this.autoPatchedKeys.add(filter?.key);
+                  }
+
+              //  added logic for update patching value on select all 
+               
+                  if (filter?.key === 'customer_name') {
+                 const selectedSpecs = this.filterForm.get('customer_spec')?.value || [];
+                 const allSpecs = this.options['customer_spec'] || []; // all available specs
+
+                 // If user selected more than one spec BUT not ALL specs
+                 if (
+                   Array.isArray(selectedSpecs) &&
+                   selectedSpecs?.length > 0 && // more than one
+                   selectedSpecs?.length < allSpecs.length // not ALL
+                 ) {
+                   const patchValue = [...options]; // select ALL available customer names
+                   control?.setValue(patchValue, { emitEvent: false });
+
+                   this.globalFilterService.updateFilterSelection(
+                     filter.key,
+                     patchValue,
+                     filter?.isQueryParam || false
+                   );
+
+                   this.autoPatchedKeys.add(filter.key);
+                 }
+               }
 
 
-          const isEmptyValue =
-            currentVal === null ||
-            (Array.isArray(currentVal) && currentVal?.length === 0);
 
-          //  Apply default if required
-          if (options?.length > 0 && !!filter?.isfirstOptionDefault) {
-            if (isEmptyValue || this.autoPatchedKeys.has(filter?.key)) {
-              const defaultValue = filter.isMultiSelect ? [options[0]] : options[0];
-              control?.setValue(defaultValue, { emitEvent: true });
+                  if (options?.length && !this.autoPatchedKeys.has(filter?.key) && !!queryParams?.[filter?.key]) {
+                    const defaultValue = filter?.isMultiSelect ? [options[0]] : options[0];
+                    // control?.setValue(defaultValue, { emitEvent: false });
 
-              this.globalFilterService.updateFilterSelection(
-                filter?.key,
-                defaultValue,
-                this.filters?.find((elm: any) => elm.key === filter?.key)?.isQueryParam || false
-              );
-              this.autoPatchedKeys.add(filter?.key);
+                    this.globalFilterService.updateFilterSelection(
+                      filter.key,
+                      currentVal,
+                      this.filters.find((elm: any) => elm.key === filter.key)
+                        ?.isQueryParam || false
+                    );
+
+                    this.autoPatchedKeys.add('customer_spec');
+                  }
+                }
+
+
+
+                return {
+                  ...filter,
+                  optionsList: options,
+                };
+              }
+              return filter;
+            });
+            if (!!res) {
+              Object.entries(res)?.map(([key, value]) => {
+                if (this.globalFilterService.activeFilter !== key) {
+                  this.options[key] = value;
+                }
+              });
             }
 
-            // Special case for customer_spec
-            if (
-              options?.length &&
-              !this.autoPatchedKeys.has('customer_spec') &&
-              !!queryParams?.[filter?.key]
-            ) {
-              this.globalFilterService.updateFilterSelection(
-                filter.key,
-                currentVal,
-                this.filters.find((elm: any) => elm.key === filter.key)?.isQueryParam || false
-              );
-              this.autoPatchedKeys.add('customer_spec');
-            }
-          }
+            this.globalFilterService.dropdownOptions = this.options;
 
-          return {
-            ...filter,
-            optionsList: options,
-          };
-        }
-        return filter;
+            // added logic to update the  customer name list as per customer spec selection 
 
+            // const latestCustomerNames = this.globalFilterService.dropdownOptions['customer_name'] || [];
+            // const currentCustomerNames = this.filterForm.get('customer_name')?.value || [];
+
+            // const validSelection = Array.isArray(currentCustomerNames)
+            //   ? currentCustomerNames.filter((name: string) =>
+            //     latestCustomerNames.includes(name)
+            //   )
+            //   : latestCustomerNames.includes(currentCustomerNames)
+            //     ? currentCustomerNames
+            //     : null;
+
+            // if (JSON.stringify(validSelection) !== JSON.stringify(currentCustomerNames)) {
+            //   this.filterForm.get('customer_name')?.setValue(validSelection, { emitEvent: false });
+            //   this.globalFilterService.updateFilterSelection(
+            //     'customer_name',
+            //     validSelection,
+            //     this.filters?.find(elm => elm.key === 'customer_name')?.isQueryParam || false
+            //   );
+
+            // }
+          });
       });
-
-      // Update local options store
-      if (!!res) {
-        Object.entries(res).forEach(([key, value]) => {
-          if (this.globalFilterService.activeFilter !== key) {
-            this.options[key] = value;
-          }
-        });
-      }
-    });
-});
-
-
 
     //  Handle query param
     const paramKeyToFormKeyMap: { [key: string]: string } = {
       customer_spec: 'customer_spec',
-
-      workflowName: 'workflowName',
-
+      customer_name: 'customer_name'
     };
-
-    let workflowNameFoundInUrl = false; // Flag to track if workflowName was found
 
     if (!!Object.keys(queryParams)?.length) {
       Object.keys(queryParams).forEach((paramKey) => {
         const formKey = paramKeyToFormKeyMap[paramKey];
         const rawValue = queryParams[paramKey];
 
+        if (formKey && this.filterForm.contains(formKey)) {
+          const isMultiSelect = this.config.content.find(
+            (f: any) => f.key === formKey
+          )?.isMultiSelect;
 
-        if (formKey) { // Check if it's a recognized parameter
-          if (this.filterForm.contains(formKey)) { // If it's a form control
-            const isMultiSelect = this.config.content.find(
-              (f: any) => f.key === formKey
-            )?.isMultiSelect;
+          const valueArray:any = Array.isArray(rawValue)
+          ? rawValue.map((v: string) => decodeURIComponent(v))
+          : isMultiSelect
+            ? [decodeURIComponent(rawValue)]
+            : decodeURIComponent(rawValue);
 
-            const valueArray = Array.isArray(rawValue)
-              ? rawValue
-              : typeof rawValue === 'string' && rawValue.includes(',')
-              ? rawValue.split(',').map(decodeURIComponent)
-              : isMultiSelect
-              ? [rawValue] : rawValue;
+          const patchValue = valueArray;
 
-            const patchValue = valueArray;
-
-            this.filterForm.patchValue(
-              {
-                [formKey]: patchValue,
-              },
-              { emitEvent: true }
-            );
-            this.globalFilterService.updateFilterSelection(
-              formKey,
-              patchValue,
-              this.filters?.find((elm: any) => elm.key === formKey)?.isQueryParam ||
-                false
-            );
-          } else if (formKey === 'workflowName') { // If it's workflowName (not a form control)
-            const isMultiSelect = false; // Workflow is not multi-select
-            const valueArray = Array.isArray(rawValue)
-              ? rawValue
-              : typeof rawValue === 'string' && rawValue.includes(',')
-              ? rawValue.split(',').map(decodeURIComponent)
-              : isMultiSelect
-              ? [rawValue] : rawValue;
-
-            const patchValue = valueArray;
-
-            // Update globalFilterService directly, as it's not a form control
-            this.globalFilterService.updateFilterSelection(
-              formKey,
-              patchValue,
-              true // It's a query parameter
-            );
-            workflowNameFoundInUrl = true; // Set flag
-          }
-
+          this.filterForm.patchValue(
+            {
+              [formKey]: patchValue,
+            },
+            { emitEvent: true }
+          );
+          // this.globalFilterService.activeFilter = formKey;
+          this.globalFilterService.updateFilterSelection(
+            formKey,
+            patchValue,
+            this.filters?.find((elm: any) => elm.key === formKey)?.isQueryParam ||
+            false
+          );
         }
       });
-      // After processing all query params, if workflowName was found, trigger API call
-      if (workflowNameFoundInUrl) {
-        setTimeout(() => {
-          this.globalFilterService.initialTrigger();
-        }, 0);
-      }
     } else {
       setTimeout(() => {
         this.globalFilterService.initialTrigger();
@@ -306,138 +302,154 @@ export class GlobalFilterComponent {
     }
   }
 
-
-
-  private getDependentKeys(): Set<string> {
-    const dependentKeys = new Set<string>();
-    if (this.config?.content) {
-      this.config.content.forEach((filter: any) => {
-        if (filter.is_dependent && Array.isArray(filter.is_dependent)) {
-          filter.is_dependent.forEach((key: string) => {
-            dependentKeys.add(key);
-          });
-
-        }
-      });
-    }
-    return dependentKeys;
+  // helper function to check query params 
+  private isQueryParamValue(key: string, value: any): boolean {
+    const paramValue = this.route.snapshot.queryParamMap.get(key);
+    return paramValue !== null && paramValue == value;
   }
-
-
-  private getQueryParams(): { [key: string]: string } {
-  const queryParams: { [key: string]: string } = {};
-
-  this.config?.content.forEach((elm: any) => {
-    const val = this.filterForm.value[elm.key];
-
-    if (val !== null && val !== undefined && val !== '') {
-      if (Array.isArray(val)) {
-        queryParams[elm.key] = val.join(','); // e.g. region=IN,US
-      } else {
-        queryParams[elm.key] = val;
-      }
-    }
-  });
- 
-
-  return queryParams;
-  
-}
-
 
   private getWhereCondition(): any[] {
-  const currentPath = this.router.url.split('?')[0]; 
-  const dashboardName = currentPath.startsWith('/')
-    ? currentPath.substring(1)
-    : currentPath;
+    const currentPath = this.router.url.split('?')[0]; // Remove query params
+    const dashboardName = currentPath.startsWith('/')
+      ? currentPath.substring(1)
+      : currentPath;
 
-  let staticFilters: any[] = [];
-
-  if (dashboardName === 'customer-overview') {
-    staticFilters = [
-      { attributeName: 'customer_name', operator: '!=', attributeValues: ['NA'], logicalOperator: 'AND' }
-    ];
-  } else if (dashboardName !== 'opportunity-overview') {
-    staticFilters = [
-      { attributeName: 'customer_name', operator: '!=', attributeValues: ['NA'], logicalOperator: 'AND' },
-      { attributeName: 'latest_shop_order_flag', operator: '=', attributeValues: [true], logicalOperator: 'AND' }
-    ];
-  }
-
-  // Collect all filters that have a value
-  const dynamicFilters = this.config?.content
-    .map((elm: any) => {
-      const rawVal = this.filterForm.value[elm.key];
-      if (rawVal === null || rawVal === undefined || rawVal === '' ||
-          (Array.isArray(rawVal) && rawVal.length === 0)) {
-        return null;
+    let staticFilters: any[] = [];
+    const customerNameValue = this.filterForm.value['customer_name'];
+    // Apply filters based on dashboard
+    if (dashboardName === 'customer-overview') {
+      // added condition to filter out default customername in payload if customer name is selected 
+      if (!customerNameValue || (Array.isArray(customerNameValue) && customerNameValue?.length === 0)) {
+        staticFilters = [
+          {
+            attributeName: 'customer_name',
+            operator: '!=',
+            attributeValues: ['NA'],
+            logicalOperator: 'AND',
+          },
+        ];
       }
-
-      const values = Array.isArray(rawVal) ? rawVal : [rawVal];
-      return {
-        attributeName: elm?.key,
-        operator: values.length > 1 ? 'IN' : '=',
-        attributeValues: values,
-        logicalOperator: 'AND',
-      };
-    })
-    .filter(Boolean);
-
-
-   
-  // Fix chaining of logicalOperator
-  if (dynamicFilters.length > 0) {
-    dynamicFilters[dynamicFilters.length - 1].logicalOperator = '';
-    if (staticFilters.length > 0) {
-      staticFilters[staticFilters.length - 1].logicalOperator = 'AND';
     }
-  } else if (staticFilters.length > 0) {
-    staticFilters[staticFilters.length - 1].logicalOperator = '';
+    else if(dashboardName === 'cspec-sales-bridge'){
+      if (!customerNameValue && (!Array.isArray(customerNameValue) || customerNameValue.length > 0)) {
+        staticFilters = [
+
+          {
+            attributeName: 'customer_name',
+            operator: '!=',
+            attributeValues: ['NA'],
+            logicalOperator: 'AND',
+          },
+        ];
+      }}
+       else if (dashboardName !== 'opportunity-overview' && dashboardName !== 'cspec-sales-bridge') {
+      if (!customerNameValue || (Array.isArray(customerNameValue) && customerNameValue?.length === 0)) {
+        staticFilters = [
+          {
+            attributeName: 'customer_name',
+            operator: '!=',
+            attributeValues: ['NA'],
+            logicalOperator: 'AND',
+          },
+          {
+            attributeName: 'latest_shop_order_flag',
+            operator: '=',
+            attributeValues: [true],
+            logicalOperator: 'AND',
+          },
+        ];
+      }
+    }
+
+    // Dynamic form filters
+    const dynamicFilters = this.config?.content
+      .filter((elm: any) => {
+        const val = this.filterForm.value[elm?.key];
+        if ((elm?.key === 'customer_spec' || elm?.key === 'customer_name') && this.isQueryParamValue(elm?.key, val)) {
+          return false; // skip in payload  only if the value came from query params and retains the full option list 
+        }
+
+        return (val !== null && val !== undefined && !elm?.isQueryParam && !this.autoPatchedKeys.has(elm?.key));
+      })
+      .map((elm: any) => {
+        const rawVal = this.filterForm.value[elm.key];
+        const values = Array.isArray(rawVal)
+          ? rawVal.filter((v: any) => v !== null)
+          : [rawVal];
+
+        // Skip filters with empty values
+        if (!values?.length || values.every((v) => v === null || v === '')) {
+          return null;
+        }
+
+        return {
+          attributeName: elm?.key,
+          operator: values?.length > 1 ? 'IN' : '=',
+          attributeValues: values,
+          logicalOperator: 'AND',
+        };
+      })
+      .filter(Boolean); // Remove nulls from the result
+
+    // Handle logicalOperator chaining
+    if (dynamicFilters.length > 0) {
+      dynamicFilters[dynamicFilters.length - 1].logicalOperator = '';
+      if (staticFilters.length > 0)
+        staticFilters[staticFilters.length - 1].logicalOperator = 'AND';
+    } else {
+      if (staticFilters.length > 0)
+        staticFilters[staticFilters.length - 1].logicalOperator = '';
+    }
+
+    return [...staticFilters, ...dynamicFilters];
   }
-
-  return [...staticFilters, ...dynamicFilters];
-}
-
 
   resetButton() {
+    this.filterForm.reset();
+    this.selectedKey = '';
+    this.autoPatchedKeys.clear();
+    this.manualSelection.clear();
+    // Reset GlobalFilterService state
+    const defaultFilters = {
+      queryParams: {},
+      requestParams: {},
+      widgetId: null
+    };
+    this.sliders.forEach(slider => slider.reset());
+    // Notify subscribers (like charts and stat cards) of the reset
+    this.globalFilterService.updateAllFilters(defaultFilters);
 
-    this.globalFilterService.clearAllFilters();
+    //  API call again to refresh dropdowns list ui on reset
+    const payload = {
+      filter: {
+        where: this.getWhereCondition(),
+        join: {},
+        orderBy: {},
+      },
+    };
+
+    this.configService
+      .getDropdownOptions(this.config.apiUrl, payload)
+      .subscribe((res) => {
+        this.filters = this.filters.map((filter: any) => {
+          if (res.hasOwnProperty(filter.key)) {
+            return {
+              ...filter,
+              optionsList: res[filter.key], //refresh UI dropdown list
+            };
+          }
+          return filter;
+        });
+        this.options = { ...this.options, ...res };
+        this.globalFilterService.dropdownOptions = this.options;
+      });
   }
 
-  isFilterVisible(filter: any): boolean {
-    // New logic to hide based on another filter's value
-    if (filter.hideWhen) {
-      const parentControl = this.filterForm.get(filter.hideWhen.filter);
-      if (parentControl) {
-        const parentValue = parentControl.value;
-        const valuesToHide = Array.isArray(filter.hideWhen.is) ? filter.hideWhen.is : [filter.hideWhen.is];
-        if (valuesToHide.includes(parentValue)) {
-          return false; // Hide this filter
-        }
-      }
-    }
 
-    // Existing logic for dependent filters
-    if (!filter.is_dependent || filter.is_dependent.length === 0) {
-      return true; // Not a dependent filter, so it's visible.
-    }
-
-    // It's a dependent filter. Check if all its parents have a value.
-    return filter.is_dependent.every((depKey: any) => {
-      const parentControl = this.filterForm.get(depKey);
-      if (!parentControl) {
-        return false;
-      }
-      const parentValue = parentControl.value;
-      return parentValue !== null && parentValue !== undefined && parentValue !== '' && (!Array.isArray(parentValue) || parentValue.length > 0);
-    });
-  }
 
   onButtonSelectionChange(key: string) {
     this.selectedKey = key;
   }
-
-
   download(url: string) {
     const payload = {
       filter: {
@@ -452,31 +464,6 @@ export class GlobalFilterComponent {
       },
       error: (err) => {
         console.error('Download failed', err);
-      }
-    });
-  }
-
-  filter(apiUrl: string): void {
-    const filterConfig = this.filters.find(f => f.apiUrl === apiUrl && f.type === 'filter-icon');
-    if (!filterConfig) {
-      console.error('Filter configuration not found for apiUrl:', apiUrl);
-      return;
-    }
-    const deamValue = this.filterForm.get('deam')?.value;
-    const dialogRef = this.dialog.open(FilterDialogComponent, {
-      panelClass: 'filter-dialog-panel',
-      data: { 
-        ...filterConfig,
-        filterConfigUrl: apiUrl, 
-        selectedDeam: deamValue
-      }
-    });
-
-    dialogRef.afterClosed().subscribe(result => {
-      console.log('The dialog was closed', result);
-      if (result && result.rules) {
-        // Apply the filters from the dialog by updating the global filter state
-        this.globalFilterService.updateFilterSelection('filter', result.rules, false);
       }
     });
   }

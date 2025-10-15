@@ -19,8 +19,7 @@ import { InputBoxComponent } from '../global-components/input-box/input-box.comp
 import { TableComponent } from '../global-components/table/table.component';
 import { EditableTableComponent } from '../chart-components/editable-table/editable-table.component';
 import { StackBarChartComponent } from '../chart-components/stack-bar-chart/stack-bar-chart.component';
-import { DynamicEditTableComponent } from '../chart-components/dynamic-edit-table/dynamic-edit-table.component';
-import { UploadFileComponent } from '../chart-components/upload-file/upload-file.component';
+
 
 @Injectable({
     providedIn: 'root'
@@ -98,13 +97,6 @@ export class ChartRendererService {
             case 'stack-bar-chart':
                 component = StackBarChartComponent;
                 break;
-            case 'dynamic-edit-table':
-                component = DynamicEditTableComponent;
-                break;
-            case 'upload-file':
-                component = UploadFileComponent;
-                break;    
-            
             default:
                 console.error(`Unknown chart type: ${type}`);
                 return;

@@ -43,18 +43,11 @@ export class GlobalFilterService {
     this.filterSubject.next({
       ...this.filters,
       widgetId: this.widgetId,
-      changedFilterKey: key
     });
     this.currentSelectedFilter.next({ key });
   }
   }
 
-  getFilterSelection(key: string): string | null {
-     console.log(this.selectedFilters[key]);
-    return this.selectedFilters[key];
-   
-
-  }
 
   resetFilterSelection(key: string, isQueryParam = false): void {
     delete this.selectedFilters[key];
@@ -88,9 +81,8 @@ export class GlobalFilterService {
   }
 
   clearAllFilters() {
-    this.filters = { queryParams: {}, requestParams: {} };
+    this.filterSubject.next({ queryParams: {}, requestParams: {}, widgetId: null });
     this.selectedFilters = {};
-    this.filterSubject.next({ ...this.filters, widgetId: null });
     this.currentSelectedFilter.next('');
   }
 
