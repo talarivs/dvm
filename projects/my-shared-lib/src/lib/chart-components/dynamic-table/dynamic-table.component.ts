@@ -53,7 +53,7 @@ export class DynamicTableComponent {
   selectedFilters: any = []; // default
   @Output() rowsSelected = new EventEmitter<any[]>();
   columnMode: ColumnMode = ColumnMode.force;
-
+  Number = Number;
   // (legacy) selection model — kept to avoid breaking other code
   selection = new SelectionModel<any>(true, []);
 
@@ -178,10 +178,6 @@ export class DynamicTableComponent {
     return this.selectedRows.length > 0 && !this.isAllSelected();
   }
 
-  formatCost(value: number): string {
-    const roundedValue = Math.round(value);
-    return new Intl.NumberFormat('en-US').format(roundedValue);
-  }
 
   NotInM: boolean = false;
 
@@ -295,7 +291,7 @@ export class DynamicTableComponent {
   onBudgetInput(event: Event) {
     const input = event.target as HTMLInputElement;
     const value = input.value;
-    
+
     // Allow only valid number
     if (value) {
       this.availableBudget = parseFloat(parseFloat(value).toFixed(1));
@@ -333,12 +329,6 @@ export class DynamicTableComponent {
           this.rows = this.rows.map((r: any) => ({
             ...r,
             row_status: 'unchanged',
-            // This formats total_cost to a string with commas for display.
-            // Our sum uses parseNumeric so it's safe either way.
-            total_cost:
-              r.total_cost != null
-                ? this.formatCost(r.total_cost)
-                : r.total_cost,
           }));
           this.filteredRows = [...this.rows];
           // reset selection + totals whenever data reloads

@@ -113,7 +113,6 @@
             "source",
             "vpcr_type",
             "new_carryover",
-            "investment_estimate",
             "total_cost",
             "project_need",
             "final_score",
@@ -163,16 +162,11 @@
               "editable": false
             },
             {
-              "name": "Investment Estimate ($M)",
-              "prop": "investment_estimate",
-              "editable": false,
-              "width": 240
-            },
-            {
               "name": "Estimated Total Spend ($)",
               "prop": "total_cost",
               "editable": false,
-              "width": 240
+              "width": 240,
+              "type":"number"
             },
             {
               "name": "PHI parameter impacted",
@@ -215,7 +209,8 @@
           "note": [
             "All projects with spend <$50k have been categorized as Business continuity projects",
             "Year refers to the probable implementation period"
-          ]
+          ],
+          "highlightKey":"total_cost"
         }
       ]
     }
