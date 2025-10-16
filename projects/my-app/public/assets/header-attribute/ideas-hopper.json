@@ -18,7 +18,6 @@
       {
         "name": "Segment",
         "prop": "cleaned_vertical",
-        "width": 160,
         "editable": true,
         "type": "dropdown",
         "list": [
@@ -28,14 +27,13 @@
           "DEFENSE",
           "MARINE"
         ],
-        "info": true,
-        "tooltipText": "Please select one segment which is most affected/ benefited by the projects/ ideas"
+        "isMultiSelect": true,
+        "width": 200
       },
       {
         "name": "Platform",
         "prop": "final_em",
         "editable": true,
-        "width": 160,
         "type": "dropdown",
         "list": [
           "855 GAS",
@@ -54,8 +52,8 @@
           "QST30",
           "V903"
         ],
-        "info": true,
-        "tooltipText": "Please select one platform which is most affected/ benefited by the projects/ ideas"
+        "isMultiSelect": true,
+        "width": 200
       },
       {
         "name": "Zone",
@@ -129,7 +127,7 @@
         "prop": "investment_parts",
         "editable": true,
         "type": "number",
-        "showTotal":true
+        "showTotal": true
       },
       {
         "name": "Investment Split - People ($M)",
@@ -137,7 +135,7 @@
         "width": 380,
         "editable": true,
         "type": "number",
-        "showTotal":true
+        "showTotal": true
       },
       {
         "name": "Investment Split - Testing ($M)",
@@ -145,7 +143,7 @@
         "width": 380,
         "editable": true,
         "type": "number",
-        "showTotal":true
+        "showTotal": true
       },
       {
         "name": "Total ($M)",
@@ -153,7 +151,7 @@
         "width": 280,
         "editable": true,
         "type": "number",
-        "showTotal":true
+        "showTotal": true
       },
       {
         "name": "PHI parameter impacted",
@@ -161,7 +159,7 @@
         "editable": true,
         "isNull": false,
         "type": "dropdown",
-            "list": [
+        "list": [
           {
             "value": "TCO",
             "viewValue": "KBF - TCO"
@@ -295,11 +293,9 @@
         "width": 500,
         "editable": true,
         "isNull": false
-
       },
       {
         "name": "Segment",
-        "width": 160,
         "prop": "cleaned_vertical",
         "editable": true,
         "type": "dropdown",
@@ -310,14 +306,13 @@
           "DEFENSE",
           "MARINE"
         ],
-        "info": true,
-        "tooltipText": "Please select one segment which is most affected/ benefited by the projects/ ideas"
+        "isMultiSelect": true,
+        "width": 200
       },
       {
         "name": "Platform",
         "prop": "final_em",
         "editable": true,
-        "width": 160,
         "type": "dropdown",
         "list": [
           "855 GAS",
@@ -336,8 +331,8 @@
           "QST30",
           "V903"
         ],
-        "info": true,
-        "tooltipText": "Please select one platform which is most affected/ benefited by the projects/ ideas"
+        "isMultiSelect": true,
+        "width": 200
       },
       {
         "name": "Zone",
@@ -394,7 +389,7 @@
         "prop": "final_phi_parameter",
         "editable": true,
         "type": "dropdown",
-         "list": [
+        "list": [
           {
             "value": "TCO",
             "viewValue": "KBF - TCO"
@@ -504,7 +499,6 @@
       {
         "name": "Segment",
         "prop": "cleaned_vertical",
-        "width": 160,
         "editable": true,
         "type": "dropdown",
         "list": [
@@ -514,12 +508,11 @@
           "DEFENSE",
           "MARINE"
         ],
-        "info": true,
-        "tooltipText": "Please select one segment which is most affected/ benefited by the projects/ ideas"
+        "isMultiSelect": true,
+        "width": 200
       },
       {
         "name": "Platform",
-        "width": 160,
         "prop": "final_em",
         "editable": true,
         "type": "dropdown",
@@ -540,8 +533,8 @@
           "QST30",
           "V903"
         ],
-        "info": true,
-        "tooltipText": "Please select one platform which is most affected/ benefited by the projects/ ideas"
+        "isMultiSelect": true,
+        "width": 200
       },
       {
         "name": "Affected Part(5C?)",
@@ -647,7 +640,6 @@
       },
       {
         "name": "Segment",
-        "width": 160,
         "prop": "cleaned_vertical",
         "editable": true,
         "type": "dropdown",
@@ -658,8 +650,8 @@
           "DEFENSE",
           "MARINE"
         ],
-        "info": true,
-        "tooltipText": "Please select one segment which is most affected/ benefited by the projects/ ideas"
+        "isMultiSelect": true,
+        "width": 200
       },
       {
         "name": "Platform",
@@ -683,9 +675,8 @@
           "QST30",
           "V903"
         ],
-        "info": true,
-        "tooltipText": "Please select one platform which is most affected/ benefited by the projects/ ideas",
-        "width":160
+        "isMultiSelect": true,
+        "width": 200
       },
       {
         "name": "Global/Region Deployed/Affected OEM",

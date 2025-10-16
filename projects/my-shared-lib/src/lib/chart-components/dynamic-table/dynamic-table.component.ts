@@ -326,10 +326,30 @@ export class DynamicTableComponent {
             []
             : res ?? [];
 
-          this.rows = this.rows.map((r: any) => ({
-            ...r,
-            row_status: 'unchanged',
-          }));
+          this.rows = this.rows.map((r: any) => {
+            // make a shallow copy
+            const updatedRow = { ...r, row_status: 'unchanged' };
+
+            // normalize all multi-select columns
+            this.data.headers.forEach((col: any) => {
+              if (col.isMultiSelect) {
+                const val = updatedRow[col.prop];
+
+                if (Array.isArray(val)) {
+                  // already an array — do nothing
+                  return;
+                } else if (typeof val === 'string') {
+                  updatedRow[col.prop] = val ? [val] : [];
+                } else {
+                  // for null, undefined, or other invalid types
+                  updatedRow[col.prop] = [];
+                }
+              }
+            });
+
+            return updatedRow;
+          });
+
           this.filteredRows = [...this.rows];
           // reset selection + totals whenever data reloads
           this.selectedRows = [];
@@ -395,6 +415,17 @@ export class DynamicTableComponent {
     }
     this.updateCell(rowIndex, prop, parsedValue);
   }
+
+  onSelectChange(event: any, rowIndex: number, prop: string, column: any): void {
+    if (column.isMultiSelect) {
+      this.rows[rowIndex][prop] = Array.isArray(event) ? event : [event];
+    } else {
+      this.rows[rowIndex][prop] = event;
+    }
+
+    this.updateCell(rowIndex, prop, this.rows[rowIndex][prop]);
+  }
+
 
   updateCell(rowIndex: number, prop: string, value: any) {
     this.rows[rowIndex][prop] = value;
@@ -695,18 +726,30 @@ export class DynamicTableComponent {
     }, 0);
   }
 
-  applyFilters(event?: string) {
-    this.filteredRows = this.rows.filter(row => {
-      return Object.keys(this.columnFilters).every(col => {
-        const selectedValues = this.columnFilters[col];
-        if (!selectedValues || selectedValues.length === 0) return true;
-        return selectedValues.includes(row[col]);
-      });
+ applyFilters(event?: string) {
+  this.filteredRows = this.rows.filter(row => {
+    return Object.keys(this.columnFilters).every(col => {
+      const selectedValues = this.columnFilters[col];
+      if (!selectedValues || selectedValues.length === 0) return true;
+
+      const cellValue = row[col];
+
+      // If the cell has multiple values (multi-select)
+      if (Array.isArray(cellValue)) {
+        // Check if any selected value matches any in cellValue
+        return cellValue.some(v => selectedValues.includes(v));
+      }
+
+      // For single values, simple includes check
+      return selectedValues.includes(cellValue);
     });
-    if (event == "close") {
-      this.closeMenu();
-    }
+  });
+
+  if (event === 'close') {
+    this.closeMenu();
   }
+}
+
   clearAllFilters() {
     Object.keys(this.columnFilters).forEach(key => {
       this.columnFilters[key] = [];
@@ -741,18 +784,36 @@ export class DynamicTableComponent {
     this.searchText = (event.target.value || '').toLowerCase();
   }
 
-  getUniqueValues(columnProp: string | undefined): any[] {
-    if (!columnProp) return [];
-    if (!this.uniqueValuesCache[columnProp]) {
-      const allValues = this.rows.map((row: any) => row[columnProp]);
-      this.uniqueValuesCache[columnProp] = Array.from(new Set(allValues));
-    }
-    const allUnique = this.uniqueValuesCache[columnProp];
-    if (!this.searchText) return allUnique;
-    return allUnique.filter((v) =>
-      (v ?? '').toString().toLowerCase().includes(this.searchText)
-    );
+getUniqueValues(columnProp: string | undefined): any[] {
+  if (!columnProp) return [];
+
+  if (!this.uniqueValuesCache[columnProp]) {
+    // Flatten values safely, supporting arrays and primitives
+    const allValues = this.rows.flatMap((row: any) => {
+      const value = row[columnProp];
+
+      if (Array.isArray(value)) {
+        return value; // multi-select → expand values
+      } else if (value !== null && value !== undefined) {
+        return [value]; // single value
+      } else {
+        return []; // skip null/undefined
+      }
+    });
+
+    // Deduplicate while keeping primitives clean
+    this.uniqueValuesCache[columnProp] = Array.from(new Set(allValues));
   }
+
+  const allUnique = this.uniqueValuesCache[columnProp];
+
+  // Apply case-insensitive search if needed
+  if (!this.searchText) return allUnique;
+  return allUnique.filter((v) =>
+    (v ?? '').toString().toLowerCase().includes(this.searchText.toLowerCase())
+  );
+}
+
 
   isValueChecked(columnProp: string | undefined, value: any): boolean {
     if (!columnProp) return false;
