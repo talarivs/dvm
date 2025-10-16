@@ -102,15 +102,7 @@
           ],
           "viewNote": "View and compare projects",
           "editNote": "Add/delete/modify projects",
-          "highlightKey": "investment_estimate",
-          "orderBy": {
-            "attributeNames": [
-              "final_score"
-            ],
-            "orderType": [
-              "DESC"
-            ]
-          }
+          "highlightKey": "investment_estimate"
         }
       ]
     }
