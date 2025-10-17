@@ -803,7 +803,7 @@ export class DynamicTableComponent {
 
     if (!this.uniqueValuesCache[columnProp]) {
       // Flatten values safely, supporting arrays and primitives
-      const allValues = this.rows.flatMap((row: any) => {
+      const allValues = this.originalRows.flatMap((row: any) => {
         const value = row[columnProp];
 
         if (Array.isArray(value)) {
