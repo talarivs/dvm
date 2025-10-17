@@ -229,51 +229,20 @@ export class DynamicTableComponent {
   private updateTotalBudget() {
     this.totalBudget = this.selectedRows.reduce((sum, row) => {
       if (this.NotInM) {
-        console.log('NotInM is true, using cost as-is.');
-
         const cost1 = this.parseNumeric(row?.investment_testing);
         const cost2 = this.parseNumeric(row?.investment_estimate);
 
         if (cost2 === 0) {
-          console.log('Parsed investment_testing cost:', cost1);
           const finalCost = cost1;
-          console.log(
-            'Row cost:',
-            row?.investment_testing,
-            'Parsed cost:',
-            cost1,
-            'Final cost:',
-            finalCost
-          );
           return sum + finalCost;
         } else {
-          console.log('Parsed investment_estimate cost:', cost2);
           const finalCost = cost2;
-          console.log(
-            'Row cost:',
-            row?.investment_estimate,
-            'Parsed cost:',
-            cost2,
-            'Final cost:',
-            finalCost
-          );
           return sum + finalCost;
         }
       } else {
         const cost = this.parseNumeric(row?.total_cost);
-        console.log('NotInM is false, using cost in millions.');
-
         // If NotInM is true, use the cost as-is; otherwise, divide by 1 million
         const finalCost = cost / 1_000_000;
-        console.log(
-          'Row cost:',
-          row?.total_cost,
-          'Parsed cost:',
-          cost,
-          'Final cost:',
-          finalCost
-        );
-
         // Return the sum
         return sum + finalCost;
       }
@@ -284,7 +253,7 @@ export class DynamicTableComponent {
     this.totalBudget = parseFloat(this.totalBudget.toFixed(1));
   }
 
-  availableBudget: number | null = null;
+  availableBudget: any;
 
   @ViewChild('table') table: any;
 
@@ -292,27 +261,69 @@ export class DynamicTableComponent {
     const input = event.target as HTMLInputElement;
     const value = input.value;
 
-    // Allow only valid number
-    if (value) {
-      this.availableBudget = parseFloat(parseFloat(value).toFixed(1));
-    } else {
-      this.availableBudget = null;
-    }
-
+    this.availableBudget = value;
     // Force table refresh
     if (this.table) {
       this.table.recalculate();
       this.table.bodyComponent.updateRows();
     }
-
+    this.computeHighlightIndex();
     this.cdr.detectChanges();
   }
 
+
+  highlightIndex = -1;
+  indexMap = new Map<string, number>();
+
+  computeHighlightIndex() {
+    if (this.availableBudget == null || !this.data.highlightKey || !this.rows?.length) {
+      this.highlightIndex = -1;
+      this.indexMap.clear();
+      return;
+    }
+
+    // Sort rows by final_score descending 
+    this.rows.sort((a, b) => {
+      const scoreA = parseFloat(a.final_score);
+      const scoreB = parseFloat(b.final_score);
+      // Handle NaN gracefully
+      if (isNaN(scoreA)) return 1;
+      if (isNaN(scoreB)) return -1;
+      return scoreB - scoreA; // descending order
+    });
+    // Find the last row index where value <= availableBudget
+    let lastIndex = -1;
+    for (let i = 0; i < this.rows.length; i++) {
+      const value = parseFloat(this.rows[i][this.data.highlightKey]);
+      if (isNaN(value) || value > this.availableBudget!) {
+        break; // Stop when value exceeds availableBudget
+      }
+      lastIndex = i;
+    }
+
+    this.highlightIndex = lastIndex;
+
+    // Build fast lookup map: uuid -> rowIndex
+    this.indexMap.clear();
+    this.rows.forEach((row, i) => {
+      this.indexMap.set(row.uuid, i);
+    });
+
+    // Force table refresh if needed
+    this.rows = [...this.rows];
+  }
+
+
+  // Called by ngx-datatable for each row
   getRowClass = (row: any) => {
-    if (this.availableBudget == null || !this.data.highlightKey) return '';
-    const value = parseFloat(row[this.data.highlightKey]);
-    return value <= this.availableBudget ? 'highlight-row' : '';
+    if (this.highlightIndex === -1 || !row?.uuid) return '';
+
+    const index = this.indexMap.get(row.uuid);
+    if (index === undefined) return '';
+
+    return index <= this.highlightIndex ? 'highlight-row' : '';
   };
+
 
   getRows() {
     this.data.costFilter = this.data.costFilter ? this.selectedFilters : null;
@@ -366,6 +377,7 @@ export class DynamicTableComponent {
           } else {
             this.hasError = false;
           }
+          this.computeHighlightIndex();
         },
         error: () => {
           this.hasError = true;
@@ -567,7 +579,7 @@ export class DynamicTableComponent {
     changedRows = changedRows.map(({ row_status, ...rest }) => rest);
 
     this.configService
-      .saveData(changedRows, this.filters?.source?.[0], this.data.saveUrl)
+      .saveData(changedRows, this.filters?.source?.[0], this.data)
       .subscribe({
         next: () => {
           this.snackBar.open('Records updated successfully!', 'Close', {
@@ -726,29 +738,29 @@ export class DynamicTableComponent {
     }, 0);
   }
 
- applyFilters(event?: string) {
-  this.filteredRows = this.rows.filter(row => {
-    return Object.keys(this.columnFilters).every(col => {
-      const selectedValues = this.columnFilters[col];
-      if (!selectedValues || selectedValues.length === 0) return true;
+  applyFilters(event?: string) {
+    this.filteredRows = this.rows.filter(row => {
+      return Object.keys(this.columnFilters).every(col => {
+        const selectedValues = this.columnFilters[col];
+        if (!selectedValues || selectedValues.length === 0) return true;
 
-      const cellValue = row[col];
+        const cellValue = row[col];
 
-      // If the cell has multiple values (multi-select)
-      if (Array.isArray(cellValue)) {
-        // Check if any selected value matches any in cellValue
-        return cellValue.some(v => selectedValues.includes(v));
-      }
+        // If the cell has multiple values (multi-select)
+        if (Array.isArray(cellValue)) {
+          // Check if any selected value matches any in cellValue
+          return cellValue.some(v => selectedValues.includes(v));
+        }
 
-      // For single values, simple includes check
-      return selectedValues.includes(cellValue);
+        // For single values, simple includes check
+        return selectedValues.includes(cellValue);
+      });
     });
-  });
 
-  if (event === 'close') {
-    this.closeMenu();
+    if (event === 'close') {
+      this.closeMenu();
+    }
   }
-}
 
   clearAllFilters() {
     Object.keys(this.columnFilters).forEach(key => {
@@ -784,35 +796,35 @@ export class DynamicTableComponent {
     this.searchText = (event.target.value || '').toLowerCase();
   }
 
-getUniqueValues(columnProp: string | undefined): any[] {
-  if (!columnProp) return [];
+  getUniqueValues(columnProp: string | undefined): any[] {
+    if (!columnProp) return [];
 
-  if (!this.uniqueValuesCache[columnProp]) {
-    // Flatten values safely, supporting arrays and primitives
-    const allValues = this.rows.flatMap((row: any) => {
-      const value = row[columnProp];
+    if (!this.uniqueValuesCache[columnProp]) {
+      // Flatten values safely, supporting arrays and primitives
+      const allValues = this.rows.flatMap((row: any) => {
+        const value = row[columnProp];
 
-      if (Array.isArray(value)) {
-        return value; // multi-select → expand values
-      } else if (value !== null && value !== undefined) {
-        return [value]; // single value
-      } else {
-        return []; // skip null/undefined
-      }
-    });
+        if (Array.isArray(value)) {
+          return value; // multi-select → expand values
+        } else if (value !== null && value !== undefined) {
+          return [value]; // single value
+        } else {
+          return []; // skip null/undefined
+        }
+      });
 
-    // Deduplicate while keeping primitives clean
-    this.uniqueValuesCache[columnProp] = Array.from(new Set(allValues));
+      // Deduplicate while keeping primitives clean
+      this.uniqueValuesCache[columnProp] = Array.from(new Set(allValues));
+    }
+
+    const allUnique = this.uniqueValuesCache[columnProp];
+
+    // Apply case-insensitive search if needed
+    if (!this.searchText) return allUnique;
+    return allUnique.filter((v) =>
+      (v ?? '').toString().toLowerCase().includes(this.searchText.toLowerCase())
+    );
   }
-
-  const allUnique = this.uniqueValuesCache[columnProp];
-
-  // Apply case-insensitive search if needed
-  if (!this.searchText) return allUnique;
-  return allUnique.filter((v) =>
-    (v ?? '').toString().toLowerCase().includes(this.searchText.toLowerCase())
-  );
-}
 
 
   isValueChecked(columnProp: string | undefined, value: any): boolean {
