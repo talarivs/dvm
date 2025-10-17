@@ -71,7 +71,7 @@ export class DynamicTableComponent {
   selectedFiles: File[] = [];
   note: string = '';
   changed = false;
-  filteredRows: any[] = [];
+  originalRows: any[] = [];
   columnFilters: any = {};
 
   constructor(
@@ -361,7 +361,7 @@ export class DynamicTableComponent {
             return updatedRow;
           });
 
-          this.filteredRows = [...this.rows];
+          this.originalRows = [...this.rows];
           // reset selection + totals whenever data reloads
           this.selectedRows = [];
           this.selectAllChecked = false;
@@ -393,7 +393,7 @@ export class DynamicTableComponent {
     this.selectedRows = [];
     this.selectAllChecked = false;
     this.totalBudget = 0;
-    this.clearAllFilters();
+    // this.clearAllFilters();
   }
 
   exitEdit() {
@@ -403,7 +403,7 @@ export class DynamicTableComponent {
     this.selectAllChecked = false;
     this.totalBudget = 0;
     this.loadAndRenderChart(this.filters);
-    this.clearAllFilters();
+    // this.clearAllFilters();
   }
 
   get displayedColumns(): string[] {
@@ -739,7 +739,7 @@ export class DynamicTableComponent {
   }
 
   applyFilters(event?: string) {
-    this.filteredRows = this.rows.filter(row => {
+    this.rows = this.originalRows.filter(row => {
       return Object.keys(this.columnFilters).every(col => {
         const selectedValues = this.columnFilters[col];
         if (!selectedValues || selectedValues.length === 0) return true;
@@ -768,6 +768,7 @@ export class DynamicTableComponent {
     });
     this.searchText = '';
     this.uniqueValuesCache = {};
+    this.rows = this.originalRows;
     this.applyFilters();
   }
 
@@ -776,6 +777,7 @@ export class DynamicTableComponent {
     this.columnFilters[columnProp] = [];
     this.searchText = '';
     this.uniqueValuesCache = {};
+    this.rows = this.originalRows;
   }
 
   onFilterChange(column: any, value: any, checked: boolean) {
@@ -859,5 +861,26 @@ export class DynamicTableComponent {
     this.activeColumn = null;
     this.searchText = '';
   }
+  onSort(event: any) {
+  const sort = event.sorts[0];
+  const prop = sort.prop;
+  const dir = sort.dir;
+
+  this.rows.sort((a, b) => {
+    let valA = a[prop];
+    let valB = b[prop];
+
+    // Convert from strings if your inputs are textboxes
+    if (!isNaN(valA)) valA = +valA;
+    if (!isNaN(valB)) valB = +valB;
+
+    if (valA < valB) return dir === 'asc' ? -1 : 1;
+    if (valA > valB) return dir === 'asc' ? 1 : -1;
+    return 0;
+  });
+
+  this.rows = [...this.rows]; // trigger change detection
+}
+
 
 }

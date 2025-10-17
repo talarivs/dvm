@@ -145,13 +145,15 @@
 <ngx-datatable
   #table
   class="material"
-  [rows]="filteredRows"
+  [rows]="rows"
   [columnMode]="columnMode"
   [headerHeight]="30"
   [footerHeight]="20"
   [rowHeight]="'auto'"
   [scrollbarH]="true"
   [rowClass]="getRowClass"
+  [externalSorting]="true"
+  (sort)="onSort($event)"
 >
   <!-- S.No Column (row numbering) -->
   <ngx-datatable-column name="S.No" [width]="100" [sortable]="false">
@@ -323,6 +325,7 @@
                     (change)="
                       onFilterChange(activeColumn?.prop, value, $event.checked)
                     "
+                    style="margin-bottom: 4px"
                   >
                     {{ value || "(Blank)" }}
                   </mat-checkbox>
