@@ -1,0 +1,8 @@
+{
+  "chartData": {
+    "Departments": {
+      "apiUrl": "assets/data/treeMap-chart-config.json",
+      "series": "data"
+    }
+  }
+}

@@ -29,5 +29,13 @@
     "strictInjectionParameters": true,
     "strictInputAccessModifiers": true,
     "strictTemplates": true
-  }
+  },
+  "references": [
+    {
+      "path": "./projects/my-dvm-app/tsconfig.app.json"
+    },
+    {
+      "path": "./projects/my-dvm-app/tsconfig.spec.json"
+    }
+  ]
 }

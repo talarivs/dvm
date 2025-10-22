@@ -1,0 +1,15 @@
+{
+  "$schema": "../node_modules/@angular-devkit/schematics/collection-schema.json",
+  "schematics": {
+     "create-new-app": {
+      "description": "Create a new  App and integrate components",
+      "factory": "./create-new-app/index#default",
+      "schema": "./create-new-app/schema.json"
+    },
+    "custom-integrator": {
+      "description": "Integrate components from my-app to my-dvm-framework-app",
+      "factory": "./custom-integrator/index#customIntegrator",
+      "schema": "./custom-integrator/schema.json"
+    }
+  }
+}

@@ -57,3 +57,49 @@ Angular CLI does not come with an end-to-end testing framework by default. You c
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+
+
+
+<!-- run schematics  -->
+npx schematics ./dist/tools/collection.json:create-new-app --name=my-dvm-app --dry-run=false
+
+## Create new application from base project named my-dvm-app
+Run this command on terminal:
+
+`npm run create-new-app {APP-NAME}`
+
+After running this command you will get new app created with from base app  name specified on the commmand. And folder structure will be like this:
+
+```text
+APP-NAME
+├───public
+│   └───assets
+│       ├───chart-listeners-configs
+│       ├───chart-mock-data
+│       ├───charts-config
+│       ├───customer-sales-dropdown-config
+│       ├───dashboard-config
+│       ├───dropdown-filtering-configs
+│       ├───pagination-config
+│       ├───quad-axis-chart-data
+│       ├───side-navbar-config
+│       ├───stats-config
+│       └───table-config
+└───src
+    ├───app
+    │   ├───dashboard
+    │   ├───interceptors
+    │   ├───number-stats
+    │   ├───shared
+    │   │   ├───auth-services
+    │   │   ├───dashboard-payload-services
+    │   │   └───guards
+    │   └───widget-renderer
+    └───environments
+
+
+
+
+    It is  configurable for the developers  to choose from which project he wants to create a new project
+    for this 
+   
