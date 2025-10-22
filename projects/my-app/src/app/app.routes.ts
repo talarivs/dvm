@@ -13,19 +13,35 @@ export const routes: Routes = [
     path: 'example-dashboard',
     component: DashboardComponent,
     canActivate: [AuthGuard],
-    data: { configFile: 'example.json' },
+    data: { dvmWorkflowAppId: 'opportunity-simulator-config' },
   },
   {
     path: 'opportunity-overview',
     component: DashboardComponent,
     canActivate: [AuthGuard],
-    data: { configFile: 'opprtunity-overview.json' },
+    data: { dvmWorkflowAppId: 'opportunity-overview-config' },
   },
-  
+  {
+    path: 'sales-overview',
+    component: BarChartComponent,
+    canActivate: [AuthGuard],
+  },
+  {
+    path: 'customer-overview',
+    component: DashboardComponent,
+    data: { dvmWorkflowAppId: 'customer-overview' },
+    canActivate: [AuthGuard],
+  },
+    {
+    path: 'cspec-bridge',
+    component: DashboardComponent,
+    data: { dvmWorkflowAppId: 'cspec-bridge' },
+    canActivate: [AuthGuard],
+    },
     {
     path: 'cspec-sales-bridge',
     component: DashboardComponent,
-    data: { configFile: 'cspec-sales-bridge.json' },
+    data: { dvmWorkflowAppId: 'cspec-sales-bridge' },
     canActivate: [AuthGuard],
     },
     {

@@ -9,6 +9,7 @@ import { ConfigService } from '../../shared-services/config.service';
 import { debounceTime, Subject, switchMap, takeUntil } from 'rxjs';
 import { GlobalFilterService } from '../../shared-services/global-filter-service';
 import { formatDecimalWithCommas } from '../../utils/format.utils';
+import { CustomPayloadService } from '../../../../../my-app/src/app/shared/dashboard-payload-services/custom-payload.service';
 
 @Component({
   selector: 'app-editable-table',
@@ -58,7 +59,7 @@ export class EditableTableComponent {
 
   constructor(
     private fb: FormBuilder,
-    private configService: ConfigService,
+    private configService: CustomPayloadService,
     private globalFilterService: GlobalFilterService
   ) {
     this.form = this.fb.group({});

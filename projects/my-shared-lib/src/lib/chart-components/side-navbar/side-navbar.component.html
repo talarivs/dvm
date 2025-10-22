@@ -4,14 +4,28 @@
     style="background-image: linear-gradient(to right, rgb(216, 45, 45), #8b0000); position: fixed; top: 0; left: 0; right: 0; z-index: 1001; color: white; padding: 0.5rem;">
     
     <div class="d-flex align-items-center">
-        <img src="/image.png" alt="Logo" style="height: 30px; margin-right: 0.5rem;">
-        <span class="fw-bold fs-5">CIPAT - Insights and Planning</span>
+       <img [src]="logo" alt="Logo" style="height: 30px; margin-right: 0.5rem;">
+        <span class="fw-bold fs-5"> {{ companyText }}</span>
     </div>
    
     <div class="d-flex align-items-center gap-3">
        <div style="font-weight: 500;">Welcome, {{ username }} </div>
-        <div class="vl hidden lg:block mt-2"></div>
-      <button mat-icon-button (click)="logout()" title="Logout" class="text-black" style="color: white;">
+
+       <button mat-icon-button style="color: white;" title="Feedback" (click)="goToFeedback()">
+        <mat-icon class="material-symbols-outlined">feedback</mat-icon>
+      </button>
+      
+      <button mat-icon-button style="color: white;" title="Notifications" (click)="showNotifications()">
+        <mat-icon class="material-symbols-outlined">notifications</mat-icon>
+      </button>
+      
+        <div class="vl hidden lg:block"></div>
+
+        <button mat-icon-button style="color: white;" title="Help" (click)="goToHelp()">
+          <mat-icon class="icon-size_home">help_outline</mat-icon>
+        </button>
+
+      <button mat-icon-button (click)="logout()" title="Logout"  style="color: white;">
         <mat-icon>logout</mat-icon>
       </button>
     </div>

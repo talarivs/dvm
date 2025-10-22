@@ -8,6 +8,7 @@ import { debounceTime, Subject, switchMap, tap } from 'rxjs';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { PaginatorComponent } from '../paginator/paginator.component';
 import { PageEvent } from '@angular/material/paginator';
+import { CustomPayloadService } from '../../../../../my-app/src/app/shared/dashboard-payload-services/custom-payload.service';
 
 @Component({
   selector: 'app-table',
@@ -46,7 +47,7 @@ export class TableComponent implements AfterViewInit {
   @ViewChild('paginatorComp') paginatorComp!: PaginatorComponent;
 
   constructor(
-    private configService: ConfigService,
+    private configService: CustomPayloadService,
     private globalFilterService: GlobalFilterService
   ) {}
 
