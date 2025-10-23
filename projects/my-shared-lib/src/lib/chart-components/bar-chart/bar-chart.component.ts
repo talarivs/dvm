@@ -13,7 +13,6 @@ export class BarChartComponent implements AfterViewInit, OnDestroy {
 
   @Input() data!: any;
   private myChart!: echarts.ECharts;
-  private currentFilters: any = {};
 
   constructor(
     private configService: ConfigService,
@@ -59,7 +58,12 @@ export class BarChartComponent implements AfterViewInit, OnDestroy {
       tooltip: { trigger: 'axis' },
       xAxis: {
         type: 'category',
-        data: chartData?.category || []
+        data: chartData?.category || [],
+        axisLabel: {
+          interval: 0,
+          hideOverlap: true,
+          formatter: (value: string) => value.split(" ").join("\n")
+        }
       },
       yAxis: {
         type: 'value'
@@ -68,7 +72,8 @@ export class BarChartComponent implements AfterViewInit, OnDestroy {
         {
           type: 'bar',
           data: chartData?.value || [],
-          itemStyle: { color: '#5470C6' }
+          itemStyle: { color: '#3F3F3F' },
+          barWidth: 20,
         }
       ]
     };

@@ -1,6 +1,16 @@
 {
   "data": {
-    "category": ["Q1", "Q2", "Q3"],
-    "value": [1100, 2100, 1300]
+    "category": [
+      "Customer Tailoring",
+      "Manufacturing",
+      "Quality",
+      "Sourcing"
+    ],
+    "value": [
+      5.2,
+      4.92,
+      12.19,
+      2.89
+    ]
   }
 }
