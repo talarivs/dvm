@@ -119,7 +119,8 @@
             "status_cleaned",
             "comment",
             "zone",
-            "final_phi_parameter"
+            "final_phi_parameter",
+            "user_revenue"
           ],
           "headers": [
             {
@@ -196,13 +197,24 @@
               "editable": false
             },
             {
+              "name": "User Revenue",
+              "prop": "user_revenue",
+              "editable": true,
+              "width": 700,
+              "type":"number"
+            },
+            {
               "name": "Remarks",
               "prop": "comment",
               "editable": false,
               "width": 700
             }
           ],
-          "editMode": false,
+          "editMode": true,
+          "editRoles": [
+            "g_CPHM_phi_product_managers",
+            "g_CPHM_phi_admin"
+          ],
           "includeMasterFilter": true,
           "downloadDataUrl": "/phe/spriced/application/export",
           "downloadFunctionName": "ExcelExportAOPService",
@@ -210,7 +222,10 @@
             "All projects with spend <$50k have been categorized as Business continuity projects",
             "Year refers to the probable implementation period"
           ],
-          "highlightKey": "total_cost"
+          "highlightKey": "total_cost",
+          "saveUrl":"/platform/api/v1/tml",
+          "saveFunction":"UserRevenueInsertUpdateService",
+          "saveKey":"user_revenue"
         }
       ]
     }
