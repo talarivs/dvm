@@ -3,7 +3,7 @@
     "name": "Spend Analysis Summary",
     "icon": "summarize",
     "path": "spend-analysis",
-    "config_path": "assets/dashboard-config/spend-analysis.json"
+    "config_path": "assets/dashboard-config/spend-analysis-summary.json"
   },
   {
     "name": "Spends Analysis by PHI Parameters",

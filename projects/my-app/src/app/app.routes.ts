@@ -86,7 +86,7 @@ export const routes: Routes = [
     path: 'spend-analysis',
     component: DashboardComponent,
     canActivate: [AuthGuard],
-    data: { configFile: 'current-projects/spend-analysis.json' },
+    data: { configFile: 'current-projects/spend-analysis-summary.json' },
   },
   {
     path: 'spend-analysis-view',
