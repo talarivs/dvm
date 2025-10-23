@@ -73,7 +73,7 @@ export class BarChartComponent implements AfterViewInit, OnDestroy {
           type: 'bar',
           data: chartData?.value || [],
           itemStyle: { color: '#3F3F3F' },
-          barWidth: 20,
+          barWidth: 50,
         }
       ]
     };

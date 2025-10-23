@@ -28,6 +28,7 @@ import { ScatterChartComponent } from '../chart-components/scatter-chart/scatter
 import { ProductScoreConfigComponent } from '../chart-components/product-score-config/product-score-config.component';
 import { TreeChartComponent } from '../chart-components/tree-chart/tree-chart.component';
 import { HorizontalGroupedBarChartComponent } from '../chart-components/horizontal-grouped-bar-chart/horizontal-grouped-bar-chart.component';
+import { StackBarChartComponent } from '../chart-components/stack-bar-chart/stack-bar-chart.component';
 
 @Injectable({
     providedIn: 'root'
@@ -132,6 +133,9 @@ export class ChartRendererService {
                 break;
             case 'horizontal-grouped-bar-chart':
                 component = HorizontalGroupedBarChartComponent;
+                break;
+            case 'stack-bar-chart':
+                component = StackBarChartComponent;
                 break;
             default:
                 console.error(`Unknown chart type: ${type}`);
