@@ -333,8 +333,8 @@ export class ConfigService {
   getSimulateConfigData() {
     return this.http.get(this.apiUrl + '/api/v1/phm/config');
   }
-  saveSimulateConfigData(data:any) {
-    return this.http.post(this.apiUrl + '/api/v1/phm/config',data);
+  saveSimulateConfigData(data: any) {
+    return this.http.post(this.apiUrl + '/api/v1/phm/config', data);
   }
 
   // Helper function
@@ -401,7 +401,7 @@ export class ConfigService {
       where,
       join: {},
       orderBy: data.orderBy || {},
-    };  
+    };
   }
 
   saveFutureExpectations(payload: any, url: string) {
@@ -433,15 +433,15 @@ export class ConfigService {
     return this.http.get(url);
   }
 
-  saveData(payload: any, source: string, url: string) {
+  saveData(payload: any, source: string, data: any) {
     const finalPayload = {
       stateVariable: {
         workflowId: 252,
         transactionStateStore: {},
       },
       requestData: {
-        source: source,
-        phe_ecosystem: payload,
+       ...(data.saveKey !== 'user_revenue' ? { source } : {}),
+        [data.saveKey]: payload,
       },
       responseData: {},
       entity: 'phe',
@@ -451,14 +451,14 @@ export class ConfigService {
         phe: [
           {
             version: '1.0',
-            functionName: 'PheInsertUpdateService',
+            functionName: data.saveFunction,
           },
         ],
       },
       communicationType: 'rest',
       version: '1.0',
     };
-    return this.http.post(this.apiUrl + url, finalPayload);
+    return this.http.post(this.apiUrl + data.saveUrl, finalPayload);
   }
 
   upload(file: File, url: string): Observable<any> {

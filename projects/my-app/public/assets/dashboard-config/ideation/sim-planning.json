@@ -65,6 +65,8 @@
           "class": " col-12 col-md-12 col-sm-12 col-lg-12",
           "apiUrl": "/phe/spriced/application/ideation",
           "saveUrl":"/platform/api/v1/tml",
+          "saveFunction":"PheInsertUpdateService",
+          "saveKey":"phe_ecosystem",
           "functionName": "simulationReadService",
           "multiHeader": true,
           "headerUrl": "assets/header-attribute/sim-planning.json",
