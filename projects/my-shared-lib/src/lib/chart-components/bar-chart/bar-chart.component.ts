@@ -40,7 +40,7 @@ export class BarChartComponent implements AfterViewInit, OnDestroy {
 
     this.myChart.showLoading();
 
-    this.configService.getConfig(this.data.apiUrl, filters).subscribe({
+    this.configService.getConfig(this.data.apiUrl, filters,'get').subscribe({
       next: (res) => {
         this.renderChart(res?.data);
         this.addResizeListener();
