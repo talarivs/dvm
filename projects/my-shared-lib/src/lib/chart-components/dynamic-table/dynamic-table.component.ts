@@ -286,18 +286,23 @@ export class DynamicTableComponent {
     this.rows.sort((a, b) => {
       const scoreA = parseFloat(a.final_score);
       const scoreB = parseFloat(b.final_score);
-      // Handle NaN gracefully
       if (isNaN(scoreA)) return 1;
       if (isNaN(scoreB)) return -1;
-      return scoreB - scoreA; // descending order
+      return scoreB - scoreA;
     });
-    // Find the last row index where value <= availableBudget
+
+    let total = 0;
     let lastIndex = -1;
+
     for (let i = 0; i < this.rows.length; i++) {
-      const value = parseFloat(this.rows[i][this.data.highlightKey]);
-      if (isNaN(value) || value > this.availableBudget!) {
-        break; // Stop when value exceeds availableBudget
+      const value = parseFloat(this.rows[i][this.data.highlightKey].toFixed(2));
+      if (isNaN(value)) continue;
+      const newTotal = total + value;
+      if (newTotal > this.availableBudget) {
+        break;
       }
+
+      total = newTotal;
       lastIndex = i;
     }
 
@@ -312,6 +317,7 @@ export class DynamicTableComponent {
     // Force table refresh if needed
     this.rows = [...this.rows];
   }
+
 
 
   // Called by ngx-datatable for each row
@@ -577,7 +583,7 @@ export class DynamicTableComponent {
 
     // Remove row_status field before sending
     changedRows = changedRows.map(({ row_status, ...rest }) => rest);
-    
+
     this.configService
       .saveData(changedRows, this.filters?.source?.[0], this.data)
       .subscribe({
@@ -862,25 +868,25 @@ export class DynamicTableComponent {
     this.searchText = '';
   }
   onSort(event: any) {
-  const sort = event.sorts[0];
-  const prop = sort.prop;
-  const dir = sort.dir;
+    const sort = event.sorts[0];
+    const prop = sort.prop;
+    const dir = sort.dir;
 
-  this.rows.sort((a, b) => {
-    let valA = a[prop];
-    let valB = b[prop];
+    this.rows.sort((a, b) => {
+      let valA = a[prop];
+      let valB = b[prop];
 
-    // Convert from strings if your inputs are textboxes
-    if (!isNaN(valA)) valA = +valA;
-    if (!isNaN(valB)) valB = +valB;
+      // Convert from strings if your inputs are textboxes
+      if (!isNaN(valA)) valA = +valA;
+      if (!isNaN(valB)) valB = +valB;
 
-    if (valA < valB) return dir === 'asc' ? -1 : 1;
-    if (valA > valB) return dir === 'asc' ? 1 : -1;
-    return 0;
-  });
+      if (valA < valB) return dir === 'asc' ? -1 : 1;
+      if (valA > valB) return dir === 'asc' ? 1 : -1;
+      return 0;
+    });
 
-  this.rows = [...this.rows]; // trigger change detection
-}
+    this.rows = [...this.rows]; // trigger change detection
+  }
 
 
 }
