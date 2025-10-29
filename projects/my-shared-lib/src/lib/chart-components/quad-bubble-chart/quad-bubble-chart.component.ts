@@ -16,6 +16,7 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 import { ConfigService } from '../../shared-services/config.service';
 import { auditTime, BehaviorSubject, debounceTime, distinctUntilChanged, filter, Subject, take, takeUntil } from 'rxjs';
 import { GlobalService } from '../../shared-services/global.service';
+import { DataErrorComponent } from "../../global-components/data-error/data-error.component";
 
 @Component({
   selector: 'app-quad-bubble-chart',
@@ -27,7 +28,8 @@ import { GlobalService } from '../../shared-services/global.service';
     CommonModule,
     MatIconModule,
     MatTooltipModule,
-  ],
+    DataErrorComponent
+],
   templateUrl: './quad-bubble-chart.component.html',
   styleUrl: './quad-bubble-chart.component.scss'
 })
@@ -55,6 +57,8 @@ export class QuadBubbleChartComponent implements OnInit {
   productId: any;
   private destroy$ = new Subject<void>();
   filters: any;
+  generating: boolean=false;
+    errorMessage="Generate Scenarios";
 
   constructor(private service: ConfigService,
     private cdr: ChangeDetectorRef,
@@ -71,28 +75,40 @@ export class QuadBubbleChartComponent implements OnInit {
   }
 
   ngAfterViewInit() {
-    this.filterState.filters$
-      .pipe(
-        // short delay to collect rapid emissions
-        auditTime(1000),
-        filter((filters) => filters !== null && filters !== undefined),
-        takeUntil(this.destroy$)
-      )
-      .subscribe((filters) => {
-        this.filters = { ...filters.filter };
-        this.getChartData(filters.filter);
-      });
-    this.service.simulatedData$
-      .pipe(
-        filter(data => data !== null),
-        debounceTime(300),
-        takeUntil(this.destroy$)
-      )
-      .subscribe((data: any) => {
-        const scoreTree = this.applySimulatedScores(data);
-        this.cdr.detectChanges();
-        this.setSimulatedData(scoreTree, data);
-      });
+    if (this.data.generatedData) {
+      this.generating=true;
+      this.filterState.scenarioGeneration$
+        .pipe(takeUntil(this.destroy$))
+        .subscribe(scenarioPayload => {
+          this.generating=true;
+          this.errorMessage="Generating...";
+          this.getGeneratedData(scenarioPayload);
+        });
+    }
+    else {
+      this.filterState.filters$
+        .pipe(
+          // short delay to collect rapid emissions
+          auditTime(1000),
+          filter((filters) => filters !== null && filters !== undefined),
+          takeUntil(this.destroy$)
+        )
+        .subscribe((filters) => {
+          this.filters = { ...filters.filter };
+          this.getChartData(filters.filter);
+        });
+      this.service.simulatedData$
+        .pipe(
+          filter(data => data !== null),
+          debounceTime(300),
+          takeUntil(this.destroy$)
+        )
+        .subscribe((data: any) => {
+          const scoreTree = this.applySimulatedScores(data);
+          this.cdr.detectChanges();
+          this.setSimulatedData(scoreTree, data);
+        });
+    }
   }
 
   applySimulatedScores(tree: any[]): any[] {
@@ -135,6 +151,15 @@ export class QuadBubbleChartComponent implements OnInit {
         this.generateChart(this.rawData);
         this.filteredData = { ...this.rawData };
       }
+    });
+  }
+
+  getGeneratedData(filters?: any) {
+    this.service.customApi(this.data.apiUrl, filters, this.data).subscribe((data: any) => {
+      this.rawData = data.responseData[0];
+      this.generateChart(this.rawData);
+      this.filteredData = { ...this.rawData };
+      this.generating=false;
     });
   }
 

@@ -105,7 +105,7 @@ export class GlobalService {
     return this.http.post(`${this.apiUrl}/api/v1/phm`, payload);
   }
   updateFilterSelection(
-    newFilters: { [key: string]: string[] } = {},
+    newFilters: { [key: string]: any[] } = {},
     widgetId?: string
   ): void {
     // Ensure base filter objects exist

@@ -17,13 +17,7 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatIconModule } from '@angular/material/icon';
 import { MatExpansionModule } from '@angular/material/expansion';
 import { FormsModule } from '@angular/forms';
-import {
-  auditTime,
-  filter,
-  Subject,
-  Subscription,
-  takeUntil,
-} from 'rxjs';
+import { auditTime, filter, Subject, Subscription, takeUntil } from 'rxjs';
 import { CommonModule } from '@angular/common';
 import { ConfigService } from '../../shared-services/config.service';
 import { MtxTooltipModule } from '@ng-matero/extensions/tooltip';
@@ -45,7 +39,7 @@ import { version } from 'echarts';
     MtxTooltipModule,
     TooltiptableComponent,
     DataErrorComponent,
-    MatProgressSpinnerModule
+    MatProgressSpinnerModule,
   ],
   templateUrl: './tree-drill-down.component.html',
   styleUrl: './tree-drill-down.component.scss',
@@ -67,7 +61,13 @@ export class TreeDrillDownComponent {
   public hasError = false;
   public errorMessage = '';
   productId: any;
-  portfolioOptions: any = ['UNKNOWN', 'GROWTH', 'CORE/NICHE', 'CAUTION ZONE', 'HARVEST'];
+  portfolioOptions: any = [
+    'UNKNOWN',
+    'GROWTH',
+    'CORE/NICHE',
+    'CAUTION ZONE',
+    'HARVEST',
+  ];
   productPortfolio: string = 'UNKNOWN';
   loading = false;
 
@@ -88,102 +88,174 @@ export class TreeDrillDownComponent {
     this.service.getScores().subscribe((scores) => {
       this.scores = scores;
     });
-    if (this.data.updateOnclick) {
-      this.service.getDef().subscribe((def) => {
-        this.def = def;
-      });
 
-      this.service.drilldownTiltle$.subscribe((data: any) => {
-        if (data) {
-          this.title = data;
-          this.cdr.detectChanges();
-        }
-      });
-
-      this.service.drilldownData$.subscribe((newData: any) => {
-        if (newData?.data) {
-          // Reapply expanded state
-          if (this.previousExpansionState.length) {
-            this.reapplyExpandedState(
-              newData.data,
-              this.previousExpansionState
-            );
-          }
-          this.scoreTree = [...newData.data];
-          this.previousExpansionState = JSON.parse(
-            JSON.stringify(newData.data)
-          ); // Save for future
-          this.cdr.detectChanges();
-        }
-      });
-    } else {
-      this.filterState.filters$
-        .pipe(
-          // short delay to collect rapid emissions
-          auditTime(1000),
-          filter((filters) => filters !== null && filters !== undefined),
-          takeUntil(this.destroy$)
-        )
-        .subscribe((filters) => {
-          this.filters = { ...filters.filter };
-          this.loadAndRenderChart(filters.filter);
+    if (this.data.generatedData) {
+      this.hasError = true;
+      this.errorMessage = "Generate Scenarios"
+      this.filterState.scenarioGeneration$
+        .pipe(takeUntil(this.destroy$))
+        .subscribe((scenarioPayload) => {
+          this.errorMessage = "Generating..."
+          this.loading = true;
+          this.generateDrillDown(scenarioPayload);
         });
-    }
-    if (this.data?.close) {
-      this.bubbleClickSub = this.service.bubbleClick$.subscribe((widgetId) => {
-        this.showCard = widgetId === this.data.showOnSelectionOf;
-        this.cdr.detectChanges();
-      });
+    } else {
+      if (this.data.updateOnclick) {
+        this.service.getDef().subscribe((def) => {
+          this.def = def;
+        });
+
+        this.service.drilldownTiltle$.subscribe((data: any) => {
+          if (data) {
+            this.title = data;
+            this.cdr.detectChanges();
+          }
+        });
+
+        this.service.drilldownData$.subscribe((newData: any) => {
+          if (newData?.data) {
+            // Reapply expanded state
+            if (this.previousExpansionState.length) {
+              this.reapplyExpandedState(
+                newData.data,
+                this.previousExpansionState
+              );
+            }
+            this.scoreTree = [...newData.data];
+            this.previousExpansionState = JSON.parse(
+              JSON.stringify(newData.data)
+            ); // Save for future
+            this.cdr.detectChanges();
+          }
+        });
+      } else {
+        this.filterState.filters$
+          .pipe(
+            // short delay to collect rapid emissions
+            auditTime(1000),
+            filter((filters) => filters !== null && filters !== undefined),
+            takeUntil(this.destroy$)
+          )
+          .subscribe((filters) => {
+            this.filters = { ...filters.filter };
+            this.loadAndRenderChart(filters.filter);
+          });
+      }
+      if (this.data?.close) {
+        this.bubbleClickSub = this.service.bubbleClick$.subscribe(
+          (widgetId) => {
+            this.showCard = widgetId === this.data.showOnSelectionOf;
+            this.cdr.detectChanges();
+          }
+        );
+      }
     }
   }
 
+  generateDrillDown(scenarioPayload: any) {
+    this.service
+      .customApi(this.data.apiUrl, scenarioPayload, this.data)
+      .subscribe({
+        next: (res) => {
+          this.scoreTree = res.responseData[0].drillDownTree;
+          this.loading = false;
+          this.hasError = false;
+        },
+        error: (err) => {
+          this.hasError = true;
+          this.loading = false;
+          this.errorMessage = 'No data found for the selected filters.';
+        },
+      });
+  }
   private loadAndRenderChart(filters?: any): void {
     this.loading = true;
-    if (this.data.setExtrakey) {
-      this.data.extraKeys = [
-        ...((this.data.extraKeys ?? []) as any[]),
-        { version: filters.version[0] },
-      ];
-    }
 
-    this.service.getApi(this.data.apiUrl, this.data.functionName, filters, this.data).subscribe({
-      next: (res) => {
-        if (!this.data.periodType) {
-          this.scoreTree = this.data?.responseKey
-            ? res[0] ? res[0][this.data.responseKey] : res[this.data.responseKey]
-            : res;
-          this.productPortfolio = res.product_portfolio || this.portfolioOptions[0];
-        } else {
-          this.hasError = false;
+    const payload: any = {};
 
-          if (this.data.periodType == 'combined') {
-            this.scoreTree = this.mergeDrillDownTrees(res.responseData);
-            this.productId = res.responseData[0]?.productId;
-          }
-          else {
-            const match = res.responseData?.find(
-              (item: any) => item?.periodType === this.data.periodType
-            );
-            this.productId = match?.productId;
-            if (match?.drillDownTree) {
-              this.scoreTree = Array.isArray(match.drillDownTree)
-                ? match.drillDownTree
-                : [match.drillDownTree];
-            } else {
-              this.scoreTree = [];
-              this.hasError = true;
-              this.errorMessage = 'No data found for the selected filters.';
-            }
-          }
+    if (this.data.customKeys && Array.isArray(this.data.customKeys)) {
+      this.data.customKeys.forEach((item: any) => {
+        const key = item.key;
+        const filterKey = item.value;
+        const filterValue = filters?.[filterKey]?.[0];
+        if (filterValue !== undefined) {
+          payload[key] = filterValue;
         }
-        this.loading = false;
-      },
-      error: (err) => {
-        this.hasError = true;
-        this.loading = false;
-        this.errorMessage = 'No data found for the selected filters.';
-      },
-    });
+      });
+      this.service.customApi(this.data.apiUrl, payload, this.data).subscribe({
+        next: (res) => {
+          this.hasError = false;
+          const match = res.responseData?.find(
+            (item: any) => item?.periodType === this.data.periodType
+          );
+          this.productId = match?.productId;
+          if (match?.drillDownTree) {
+            this.scoreTree = Array.isArray(match.drillDownTree)
+              ? match.drillDownTree
+              : [match.drillDownTree];
+          } else {
+            this.scoreTree = [];
+            this.hasError = true;
+            this.errorMessage = 'No data found for the selected filters.';
+          }
+          this.loading = false;
+        },
+        error: (err) => {
+          this.hasError = true;
+          this.loading = false;
+          this.errorMessage = 'No data found for the selected filters.';
+        },
+      });
+    } else {
+      if (this.data.setExtrakey) {
+        this.data.extraKeys = [
+          ...((this.data.extraKeys ?? []) as any[]),
+          { version: filters.version[0] },
+        ];
+      }
+      this.service
+        .getApi(this.data.apiUrl, this.data.functionName, filters, this.data)
+        .subscribe({
+          next: (res) => {
+            if (!this.data.periodType) {
+              this.scoreTree = this.data?.responseKey
+                ? res[0]
+                  ? res[0][this.data.responseKey]
+                  : res[this.data.responseKey]
+                : res;
+              this.productPortfolio =
+                res.product_portfolio || this.portfolioOptions[0];
+            } else {
+              this.hasError = false;
+
+              if (this.data.periodType == 'combined') {
+                this.scoreTree = this.mergeDrillDownTrees(res.responseData);
+                this.productId = res.responseData[0]?.productId;
+              } else {
+                const match = res.responseData?.find(
+                  (item: any) => item?.periodType === this.data.periodType
+                );
+                this.productId = match?.productId;
+                if (match?.drillDownTree) {
+                  this.scoreTree = Array.isArray(match.drillDownTree)
+                    ? match.drillDownTree
+                    : [match.drillDownTree];
+                } else {
+                  this.scoreTree = [];
+                  this.hasError = true;
+                  this.errorMessage = 'No data found for the selected filters.';
+                }
+              }
+            }
+            this.loading = false;
+          },
+          error: (err) => {
+            this.hasError = true;
+            this.loading = false;
+            this.errorMessage = 'No data found for the selected filters.';
+          },
+        });
+    }
   }
 
   mergeDrillDownTrees(data: any[]) {
@@ -192,14 +264,14 @@ export class TreeDrillDownComponent {
       const merged: any = {
         name: startNode?.name || endNode?.name,
         score: startNode?.score ?? null,
-        endScore: endNode?.score ?? null
+        endScore: endNode?.score ?? null,
       };
 
       // If node has children, merge them too
       if (startNode?.children || endNode?.children) {
         const allNames = new Set([
           ...(startNode?.children?.map((c: any) => c.name) || []),
-          ...(endNode?.children?.map((c: any) => c.name) || [])
+          ...(endNode?.children?.map((c: any) => c.name) || []),
         ]);
 
         merged.children = Array.from(allNames).map((name) =>
@@ -214,12 +286,14 @@ export class TreeDrillDownComponent {
     }
 
     // Get START and END trees
-    const startTree = data.find((d) => d.periodType === "START")?.drillDownTree || [];
-    const endTree = data.find((d) => d.periodType === "END")?.drillDownTree || [];
+    const startTree =
+      data.find((d) => d.periodType === 'START')?.drillDownTree || [];
+    const endTree =
+      data.find((d) => d.periodType === 'END')?.drillDownTree || [];
 
     const allNames = new Set([
       ...startTree.map((n: any) => n.name),
-      ...endTree.map((n: any) => n.name)
+      ...endTree.map((n: any) => n.name),
     ]);
 
     return Array.from(allNames).map((name) =>
@@ -229,7 +303,6 @@ export class TreeDrillDownComponent {
       )
     );
   }
-
 
   ngOnDestroy() {
     this.destroy$.next();
@@ -408,28 +481,26 @@ export class TreeDrillDownComponent {
       final_em: cf.final_em[0] || '',
       productPortfolio: this.productPortfolio || '',
       version: this.filters.version[0],
-      drillDownTree: this.scoreTree
+      drillDownTree: this.scoreTree,
     };
 
     const saveUrl: string = this.data?.saveUrl || '/platform/api/v1/tml';
 
-    this.service
-      .saveFutureExpectations(payload, saveUrl)
-      .subscribe({
-        next: (res) => {
-          this.snackBar.open('Saved successfully', 'Close', {
-            duration: 3000,
-            horizontalPosition: 'right',
-            verticalPosition: 'top',
-          });
-        },
-        error: (err) => {
-          this.snackBar.open('Something went wrong', 'Close', {
-            duration: 3000,
-            horizontalPosition: 'right',
-            verticalPosition: 'top',
-          });
-        },
-      });
+    this.service.saveFutureExpectations(payload, saveUrl).subscribe({
+      next: (res) => {
+        this.snackBar.open('Saved successfully', 'Close', {
+          duration: 3000,
+          horizontalPosition: 'right',
+          verticalPosition: 'top',
+        });
+      },
+      error: (err) => {
+        this.snackBar.open('Something went wrong', 'Close', {
+          duration: 3000,
+          horizontalPosition: 'right',
+          verticalPosition: 'top',
+        });
+      },
+    });
   }
 }
