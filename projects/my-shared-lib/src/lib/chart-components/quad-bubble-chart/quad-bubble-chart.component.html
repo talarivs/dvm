@@ -17,7 +17,7 @@
       <div *ngIf="!data.download"></div>
     </div>
   </div>
-  <div class="card-body">
+  <div class="card-body" *ngIf="!generating">
     <div *ngIf="editable" class="year"><strong>Q2 2025</strong></div>
     <div
       echarts
@@ -52,4 +52,5 @@
       </ul>
     </div>
   </div>
+<app-data-error *ngIf="generating" [message]="errorMessage"></app-data-error>
 </div>

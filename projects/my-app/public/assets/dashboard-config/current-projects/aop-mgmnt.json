@@ -119,8 +119,7 @@
             "status_cleaned",
             "comment",
             "zone",
-            "final_phi_parameter",
-            "user_revenue"
+            "final_phi_parameter"
           ],
           "headers": [
             {
@@ -197,10 +196,9 @@
               "editable": false
             },
             {
-              "name": "User Revenue",
-              "prop": "user_revenue",
+              "name": "User Sales",
+              "prop": "user_sales",
               "editable": true,
-              "width": 700,
               "type":"number"
             },
             {

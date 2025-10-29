@@ -329,7 +329,16 @@ export class ConfigService {
       ? this.http.post(this.apiUrl + url, payload, httpOptions)
       : this.http.get(this.apiUrl + url, httpOptions);
   }
-
+  customApi(
+    url: string,
+    payload: any,
+    data: any,
+    method: 'post' | 'get' = 'post',
+  ): Observable<any> {
+    return method === 'post'
+      ? this.http.post(this.apiUrl + url, payload)
+      : this.http.get(this.apiUrl + url);
+  }
   getSimulateConfigData() {
     return this.http.get(this.apiUrl + '/api/v1/phm/config');
   }
@@ -440,7 +449,7 @@ export class ConfigService {
         transactionStateStore: {},
       },
       requestData: {
-       ...(data.saveKey !== 'user_revenue' ? { source } : {}),
+        ...(data.saveKey !== 'user_revenue' ? { source } : {}),
         [data.saveKey]: payload,
       },
       responseData: {},

@@ -3,7 +3,6 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
 import { ConfigService } from '../../shared-services/config.service';
-import { GlobalFilterService } from '../../shared-services/global-filter-service';
 import { GlobalService } from '../../shared-services/global.service';
 import { Subject, takeUntil, auditTime, filter } from 'rxjs';
 
@@ -42,19 +41,29 @@ export class ProductScoreConfigComponent implements OnInit, OnDestroy {
 
   constructor(
     private configService: ConfigService,
-    private globalFilterService: GlobalFilterService,
     private globalService: GlobalService
-  ) {}
+  ) { }
 
-  // Helper: find a metric row by label and return its numeric value
   private readMetricNum(options: any[], label: string): number | undefined {
-    const row = options?.find(
-      (x: any) => String(x?.Metric).trim().toLowerCase() === label.trim().toLowerCase()
-    );
-    if (!row) return undefined;
-    const n = Number(row['Current Product Price']);
-    return Number.isFinite(n) ? n : undefined;
+    if (!Array.isArray(options)) return undefined;
+
+    for (const item of options) {
+      // Match the label (case-insensitive, trimmed)
+      if (String(item?.name).trim().toLowerCase() === label.trim().toLowerCase()) {
+        const n = Number(item?.score);
+        return Number.isFinite(n) ? n : undefined;
+      }
+
+      // Recurse into children
+      if (item?.children?.length) {
+        const childResult = this.readMetricNum(item.children, label);
+        if (childResult !== undefined) return childResult;
+      }
+    }
+
+    return undefined;
   }
+
 
   ngOnInit(): void {
     if (this.data) {
@@ -76,55 +85,39 @@ export class ProductScoreConfigComponent implements OnInit, OnDestroy {
       this.sliderStep = this.data.sliderConfig?.step ?? 0.1;
       this.toleranceMax = this.data.sliderConfig?.toleranceMax ?? 2;
 
-      // INITIAL LOAD (push params to URL like TableComponent)
-      const method = (this.data?.method || 'get').toLowerCase();
-      const initialParams = {
-        ...this.data?.initialQueryParams,
-        target_x: this.marketScore,
-        target_y: this.financialScore,
-        num_scenarios: this.scenarios,
-        tolerance: this.tolerance
-      };
-
-      this.configService
-        .getConfig(this.data.apiUrl, initialParams, method, true)
-        .pipe(takeUntil(this.destroy$))
-        .subscribe({
-          next: (res: any) => this.applyDynamicResponse(res),
-          error: (err) => console.error('Error loading initial ProductScoreConfig data', err),
+      // Subscribe to global filters, sync URL, and apply dynamic values
+      this.globalService.filters$
+        .pipe(
+          // short delay to collect rapid emissions
+          auditTime(1000),
+          filter((filters) => filters !== null && filters !== undefined),
+          takeUntil(this.destroy$)
+        )
+        .subscribe((filters) => {
+          this.filters = { ...filters.filter };
+          const params = {
+            segment: this.filters.cleaned_vertical[0],
+            platform: this.filters.final_em[0],
+            target_x: this.marketScore,
+            target_y: this.financialScore,
+            num_scenarios: this.scenarios,
+            tolerance: this.tolerance
+          };
+          this.configService
+            .customApi(this.data.apiUrl, params, this.data)
+            .pipe(takeUntil(this.destroy$))
+            .subscribe({
+              next: (res: any) => this.applyDynamicResponse(res),
+              error: (err) => console.error('Error syncing filters to URL', err),
+            });
         });
     }
-
-    // Subscribe to global filters, sync URL, and apply dynamic values
-    this.globalService.filters$
-      .pipe(
-        auditTime(50),
-        filter((filters) => !!filters),
-        takeUntil(this.destroy$)
-      )
-      .subscribe((filters) => {
-        this.filters = { ...filters.filter };
-        const method = (this.data?.method || 'get').toLowerCase();
-        const params = {
-          ...this.filters,
-          target_x: this.marketScore,
-          target_y: this.financialScore,
-          num_scenarios: this.scenarios,
-          tolerance: this.tolerance
-        };
-        this.configService
-          .getConfig(this.data.apiUrl, params, method, true)
-          .pipe(takeUntil(this.destroy$))
-          .subscribe({
-            next: (res: any) => this.applyDynamicResponse(res),
-            error: (err) => console.error('Error syncing filters to URL', err),
-          });
-      });
   }
 
   generateScenarios() {
     const payload = {
-      ...this.filters, // include global filters
+      segment: this.filters.cleaned_vertical[0],
+      platform: this.filters.final_em[0],
       target_x: this.marketScore,
       target_y: this.financialScore,
       num_scenarios: this.scenarios,
@@ -133,7 +126,7 @@ export class ProductScoreConfigComponent implements OnInit, OnDestroy {
 
     const method = (this.data?.method || 'get').toLowerCase();
     this.configService
-      .getConfig(this.data.apiUrl, payload, method, true)
+      .customApi(this.data.apiUrl, payload, this.data)
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (res: any) => {
@@ -145,8 +138,8 @@ export class ProductScoreConfigComponent implements OnInit, OnDestroy {
   }
 
   private applyDynamicResponse(res: any): void {
-    const options: any[] = res?.options ?? [];
-
+    const options: any[] = res.responseData[0]?.drillDownTree ?? [];
+    console.log(options)
     // Scores → also define per-slider mins
     const productFit = this.readMetricNum(options, 'Product Fit for Market Score');
     const finStrategic = this.readMetricNum(options, 'Financial & Strategic Significance Score');
