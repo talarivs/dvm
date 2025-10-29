@@ -45,6 +45,7 @@
         </tr>
   </table>
 </div>
+<div class="table-container">
 <table mat-table [dataSource]="dataSource" class="mat-elevation-z8" style="width: 100%">
   <!-- Product Column -->
   <ng-container matColumnDef="product">
@@ -190,8 +191,9 @@
   <!-- Table Rows -->
   <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
   <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
-  <tr mat-footer-row *matFooterRowDef="displayedColumns"></tr>
+  <tr mat-footer-row *matFooterRowDef="displayedColumns;sticky: true"></tr>
 </table>
+</div>
 <div class="lower-container">
   <button class="reset" (click)="resetSelection()" mat-flat-button color="warn">
     Reset
