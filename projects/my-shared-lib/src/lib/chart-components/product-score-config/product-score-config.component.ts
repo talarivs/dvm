@@ -139,7 +139,6 @@ export class ProductScoreConfigComponent implements OnInit, OnDestroy {
 
   private applyDynamicResponse(res: any): void {
     const options: any[] = res.responseData[0]?.drillDownTree ?? [];
-    console.log(options)
     // Scores → also define per-slider mins
     const productFit = this.readMetricNum(options, 'Product Fit for Market Score');
     const finStrategic = this.readMetricNum(options, 'Financial & Strategic Significance Score');

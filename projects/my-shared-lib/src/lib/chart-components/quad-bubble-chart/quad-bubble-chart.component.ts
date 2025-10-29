@@ -58,7 +58,7 @@ export class QuadBubbleChartComponent implements OnInit {
   private destroy$ = new Subject<void>();
   filters: any;
   generating: boolean=false;
-    errorMessage="Generate Scenarios";
+  errorMessage="Generate Scenarios";
 
   constructor(private service: ConfigService,
     private cdr: ChangeDetectorRef,
@@ -211,6 +211,10 @@ export class QuadBubbleChartComponent implements OnInit {
             params.data.marketShare !== null && params.data.marketShare !== undefined
               ? `<div><strong>Market Share:</strong> ${params.data.marketShare}%</div>`
               : '';
+               const revenue =
+            params.value[2] !== null && params.value[2] !== undefined
+              ? `<div><strong>Revenue($M):</strong> ${params.value[2]}</div>`
+              : '';
           return `
     <div style="padding: 8px 12px; border-radius: 8px; background: rgba(50, 50, 50); color: #fff; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);">
       <div style="font-size: 14px; font-weight: 600; margin-bottom: 6px; color: #FFD700;">
@@ -218,7 +222,7 @@ export class QuadBubbleChartComponent implements OnInit {
       </div>
       <div><strong>Product Fit:</strong> ${params.value[0]}</div>
       <div><strong>Financial Significance:</strong> ${params.value[1]}</div>
-      <div><strong>Revenue ($M):</strong> <span style="color: #4CAF50;">${params.value[2]}</span></div>
+      ${revenue}
       ${competitor}
       ${marketShare}
     </div>
@@ -229,7 +233,7 @@ export class QuadBubbleChartComponent implements OnInit {
       grid: {
         left: '3%',
         right: '1%',
-        top: '2%',
+        top: '3%',
         bottom: '5%',
         containLabel: true,
       },
