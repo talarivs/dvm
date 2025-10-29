@@ -1,21 +1,29 @@
+.table-container {
+  max-height: 70vh;
+  overflow-y: auto;
+  overflow-x: auto;
+  display: block;
+}
 
-.scoreInput{
-border: 1px solid lightgrey;
-text-align: center;
+table {
+  width: 100%;
+  border-collapse: collapse;
 }
-::ng-deep  .ngx-datatable.material .datatable-body {
-  height:50vh !important;
-  overflow-y: scroll;
+
+.scoreInput {
+  border: 1px solid lightgrey;
+  text-align: center;
 }
+
 .info-icon {
   font-size: 14px;
   margin-top: 6px;
 }
-.lower-container
-{
+
+.lower-container {
   margin-top: 1rem;
   margin-bottom: 1rem;
   display: flex;
   justify-content: flex-end;
-  gap:1rem;
+  gap: 1rem;
 }
