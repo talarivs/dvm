@@ -1,7 +1,7 @@
 {
   "dashboard-name": "Customer Overview",
   "filters": {
-    "apiUrl": "http://localhost:8085/off_highway/dashboard/drop-down/overview",
+    "apiUrl": "/off_highway/dashboard/drop-down/overview",
     "content": [
       {
         "name": "Region",
@@ -89,7 +89,7 @@
         "key": "download",
         "label": "downlaod",
         "type": "icon",
-        "apiUrl":"http://localhost:8085/off_highway/dashboard/downloadOption?key=excel"
+        "apiUrl":"/off_highway/dashboard/downloadOption?key=excel"
       }
     ]
   },
@@ -103,7 +103,7 @@
           "type": "combined-chart",
           "title": "Opprtunity by Segment and Customer",
           "class": "col-12 col-md-10 col-sm-12 col-lg-6",
-          "apiUrl": "http://localhost:8085/api/v1/price-performance/data",
+          "apiUrl": "/api/v1/price-performance/data",
           "xAxisLabel": "HP",
           "yAxisLabel": "ESP(in Ks)",
           "chartConfig": [
@@ -160,21 +160,21 @@
           "type": "drill-down",
           "title": "Opprtunity by Segment and Customer",
           "class": "col-12 col-md-10 col-sm-12 col-lg-6",
-          "apiUrl": "http://localhost:8085/off_highway/dashboard/impactCustomer",
+          "apiUrl": "/off_highway/dashboard/impactCustomer",
           "headers": [
             {
               "name": "Customer Name",
               "expandabile": true,
               "showTotal": false,
               "prop": "name",
-              "width": 220
+              "width": 320
             },
             {
               "name": "Engine Model",
               "expandabile": true,
               "showTotal": true,
               "prop": "name",
-              "width": 85
+              "width": 120
             },
             {
               "name": "Customer Spec",
@@ -187,18 +187,38 @@
               "name": "Total Impact",
               "expandabile": false,
               "prop": "totalImpact",
-              "width": 85,
+              "width": 200,
               "type": "number"
             },
             {
               "name": "Price Change",
               "expandabile": false,
               "prop": "priceChange",
-              "width": 85,
+              "width": 200 ,
               "type": "percentage"
             }
           ],
           "useQueryParams": true,
+          "navigation": [
+            {
+              "level": 0,
+              "name": "Opportunity Simulator",
+              "path": "opportunity-simulator",
+              "param": "customer_name"
+            },
+            {
+              "level": 0,
+              "name": "CSpec Sales Bridge",
+              "path": "cspec-sales-bridge",
+              "param": "customer_name"
+            },
+            {
+              "level": 2,
+              "name": "CSpec Bridge",
+              "path": "cspec-bridge",
+              "param": "customer_spec"
+            }
+          ],
           "filterKey": [
             "customer_spec",
             "id"

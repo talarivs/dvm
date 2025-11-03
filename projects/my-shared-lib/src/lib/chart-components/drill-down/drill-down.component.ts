@@ -2,6 +2,7 @@ import { CommonModule } from '@angular/common';
 import {
   AfterViewInit,
   Component,
+  ElementRef,
   Input,
   OnDestroy,
   TemplateRef,
@@ -14,7 +15,8 @@ import { MatMenuModule } from '@angular/material/menu';
 import { debounceTime, EMPTY, Subject, Subscription, switchMap, takeUntil } from 'rxjs';
 import { GlobalFilterService } from '../../shared-services/global-filter-service';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-import { CustomPayloadService } from '../../../../../my-app/src/app/shared/dashboard-payload-services/custom-payload.service';
+import { MatTooltipModule } from '@angular/material/tooltip';
+
 @Component({
   selector: 'lib-drill-down',
   imports: [
@@ -23,6 +25,7 @@ import { CustomPayloadService } from '../../../../../my-app/src/app/shared/dashb
     MatIconModule,
     MatMenuModule,
     MatProgressSpinnerModule,
+    MatTooltipModule
   ],
   templateUrl: './drill-down.component.html',
   styleUrl: './drill-down.component.scss',
@@ -42,6 +45,7 @@ export class DrillDownComponent implements AfterViewInit, OnDestroy {
 
   flattenedRows: any[] = [];
   visibleColumns: any[] = [];
+  totalColumnWidth = 0;
   rawData: any;
   showTotalLevels: number[] = [];
   private filterSub!: Subscription;
@@ -50,7 +54,7 @@ export class DrillDownComponent implements AfterViewInit, OnDestroy {
   @ViewChild('percentageCell', { static: true })
   percentageCell!: TemplateRef<any>;
   @ViewChild('numberCell', { static: true }) numberCell!: TemplateRef<any>;
-  @ViewChild('table') table: any;
+  @ViewChild('infoIconHeader', { static: true }) infoIconHeader!: TemplateRef<any>;
 
   selectedCell: any;
   isLoading = true;
@@ -61,14 +65,24 @@ export class DrillDownComponent implements AfterViewInit, OnDestroy {
   customerSpecKeys: Set<string> = new Set();
   private unSubscribe$: Subject<void> = new Subject();
   constructor(
-    private configService: CustomPayloadService,
+    private configService: ConfigService,
     private globalFilterService: GlobalFilterService
   ) {
 
   }
 
+@ViewChild('table', { static: true }) table: any;
+@ViewChild('totalRow', { static: true }) totalRow!: ElementRef<HTMLDivElement>;
   ngAfterViewInit(): void {
     this.table.recalculate();
+     setTimeout(() => {
+    const body = this.table.element.querySelector('.datatable-body');
+    if (body && this.totalRow) {
+      body.addEventListener('scroll', () => {
+        this.totalRow.nativeElement.scrollLeft = body.scrollLeft;
+      });
+    }
+  }, 500);
     this.globalFilterService.filter$
       .pipe(takeUntil(this.unSubscribe$),
         switchMap((filters) => {
@@ -76,6 +90,10 @@ export class DrillDownComponent implements AfterViewInit, OnDestroy {
 
           // reset the drilldown on reset button click
           if (!filters || Object.keys(filters).length === 0) {
+            if (!this.data.filterListner || this.data.filterListner.length === 0) {
+              this.isLoading = true;
+              return this.loadAndRenderChart(filters);
+            }
             //  Reset handling
             this.customerNameKeys.clear();
             this.engineModelKeys.clear();
@@ -105,7 +123,7 @@ export class DrillDownComponent implements AfterViewInit, OnDestroy {
         next: (res: any) => {
           this.rawData = res?.Data;
           this.showTotalLevels = this.getShowTotalLevels();
-          this.grandTotalRow = this.setTotal(res?.Total, 1);
+          this.grandTotalRow = res?.Total ? this.setTotal(res.Total, 0) : undefined;
           this.flattenTree(this.rawData);
           this.updateVisibleColumns();
           this.isLoading = false;
@@ -203,7 +221,19 @@ export class DrillDownComponent implements AfterViewInit, OnDestroy {
           prop: header.prop,
           width: header.width || undefined,
           type: header.type || undefined,
+          infoIcon: header.infoIcon || false,
+          infoText: header.infoText || '',
+          alignment: header.alignment || 'start',
+          frozenLeft:header.frozenLeft || false
         };
+
+        if (header.alignment) {
+          const alignmentClass = `text-${header.alignment}`;
+          column.headerClass = alignmentClass;
+          column.cellClass = alignmentClass;
+        }
+
+        column.headerTemplate = this.infoIconHeader;
 
         if (header.expandabile) {
           column.cellTemplate = this.treeCell;
@@ -219,9 +249,11 @@ export class DrillDownComponent implements AfterViewInit, OnDestroy {
         return column;
       })
       .filter(Boolean);
+
+    this.totalColumnWidth = this.visibleColumns.reduce((sum, col) => sum + (col.width || 0), 0);
   }
 
-  setTotal(total: any[], level: number): any {
+  setTotal(total: any, level: number): any {
     const totalRow: any = {
       name: 'Total',
       level,
@@ -234,7 +266,7 @@ export class DrillDownComponent implements AfterViewInit, OnDestroy {
 
     numericHeaders.forEach((h: any) => {
       const prop = h.prop;
-      const value = total[prop];
+      const value = total?.[prop];
 
       if (value != null && !isNaN(value)) {
         if (h.type === 'number') {
@@ -245,7 +277,7 @@ export class DrillDownComponent implements AfterViewInit, OnDestroy {
           totalRow[prop] = value;
         }
       } else {
-        totalRow[prop] = '-';
+        totalRow[prop] = null;
       }
     });
     return totalRow;
@@ -407,26 +439,19 @@ export class DrillDownComponent implements AfterViewInit, OnDestroy {
 
 
 
-  navigateToCspecbridge(path: string, row: any): void {
-    const queryParams: any = {};
-    if (row?.name) queryParams.customer_spec = row.name;
-    const queryString = new URLSearchParams(queryParams).toString();
-    const fullUrl = `${location.origin}/${path}?${queryString}`;
-    window.open(fullUrl, '_blank');
+  hasNavigation(levelIndex: number): boolean {
+    return this.data.navigation?.some((nav: any) => nav.level === levelIndex);
   }
 
-  navigateToOpportunitySimulator(path: string, row: any): void {
+  onNavigate(navItem: any, row: any): void {
     const queryParams: any = {};
-    if (row?.name) queryParams.customer_name = row.name;
+    if (row?.name && navItem.param) {
+      queryParams[navItem.param] = row.name;
+    }
     const queryString = new URLSearchParams(queryParams).toString();
-    const fullUrl = `${location.origin}/${path}?${queryString}`;
-    window.open(fullUrl, '_blank');
-  }
-
-  navigateToCspecSalesBridge(path: string, row: any): void {
-    const queryParams: any = {};
-    if (row?.name) queryParams.customer_name = row.name;
-    const queryString = new URLSearchParams(queryParams).toString();
+    const path = navItem.path.startsWith('/')
+      ? navItem.path.substring(1)
+      : navItem.path;
     const fullUrl = `${location.origin}/${path}?${queryString}`;
     window.open(fullUrl, '_blank');
   }
@@ -436,5 +461,3 @@ export class DrillDownComponent implements AfterViewInit, OnDestroy {
     this.unSubscribe$.complete();
   }
 }
-
-

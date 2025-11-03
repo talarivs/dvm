@@ -314,6 +314,13 @@ export class GlobalFilterComponent {
       ? currentPath.substring(1)
       : currentPath;
 
+    const isInitialLoad = Object.values(this.filterForm.value).every(
+      (v) => v === null
+    );
+
+    if (dashboardName === 'europe-impact-report' && isInitialLoad) {
+      return [];
+    }
     let staticFilters: any[] = [];
     const customerNameValue = this.filterForm.value['customer_name'];
     // Apply filters based on dashboard
@@ -342,7 +349,7 @@ export class GlobalFilterComponent {
           },
         ];
       }}
-       else if (dashboardName !== 'opportunity-overview' && dashboardName !== 'cspec-sales-bridge') {
+       else if (dashboardName !== 'opportunity-overview' && dashboardName !== 'cspec-sales-bridge' &&  dashboardName !== 'europe-impact-report') {
       if (!customerNameValue || (Array.isArray(customerNameValue) && customerNameValue?.length === 0)) {
         staticFilters = [
           {
@@ -460,7 +467,17 @@ export class GlobalFilterComponent {
     };
     this.globalFilterService.downloadExcel(url, payload).subscribe({
       next: (blob: Blob) => {
-        saveAs(blob, 'customerOverview.xlsx');
+        const currentPath = this.router.url.split('?')[0];
+        const dashboardName = currentPath.startsWith('/')
+          ? currentPath.substring(1)
+          : currentPath;
+        let fileName = 'download.xlsx';
+        if (dashboardName === 'europe-impact-report') {
+          fileName = 'Europe Impact Report.xlsx';
+        } else if (dashboardName === 'customer-overview') {
+          fileName = 'customerOverview.xlsx';
+        }
+        saveAs(blob, fileName);
       },
       error: (err) => {
         console.error('Download failed', err);

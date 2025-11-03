@@ -1,7 +1,7 @@
 {
   "dashboard-name": "CSpec Sales Bridge",
   "filters": {
-    "apiUrl": "http://localhost:8085/off_highway/dashboard/drop-down/overview",
+    "apiUrl": "/off_highway/dashboard/drop-down/overview",
     "content": [
       {
         "name": "Region",
@@ -86,7 +86,7 @@
           "type": "waterfall-stack",
           "title": "Proposed Sales",
           "class": "col-12 col-md-7 col-sm-12 col-lg-6",
-          "apiUrl": "http://localhost:8085/off_highway/dashboard/totalBreakdown/Sales",
+          "apiUrl": "/off_highway/dashboard/totalBreakdown/Sales",
 
           "categories": [
             "PID",
@@ -108,7 +108,7 @@
           "type": "table",
           "class": "col-12 col-md-5 col-sm-12 col-lg-6",
           "title": "cspec-table",
-          "apiUrl": "http://localhost:8085/off_highway/dashboard/customerSpec/Sales",
+          "apiUrl": "/off_highway/dashboard/customerSpec/Sales",
           "headerColumns": [
             { "key": "customer_spec", "label": "Customer\nSpec" },
             { "key": "option_name", "label": "Option\nName" },

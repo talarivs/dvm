@@ -24,7 +24,6 @@ import { SideNavbarComponent } from '../../../my-shared-lib/src/lib/chart-compon
 import { NgxEchartsModule } from 'ngx-echarts';
 import { KeycloakService } from 'keycloak-angular';
 import { Router } from '@angular/router';
-import { PlatformService } from '../../../my-shared-lib/src/lib/shared-services/platform.service';
 
 @Component({
   selector: 'app-root',
@@ -45,17 +44,13 @@ import { PlatformService } from '../../../my-shared-lib/src/lib/shared-services/
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
 })
-export class AppComponent implements OnInit {
-  data: any;
-
+export class AppComponent {
   constructor(
     private keycloakService: KeycloakService,
-    private router: Router,
+    private router: Router
   ) {
     this.init();
   }
-   ngOnInit(): void {
-   }
 
   async init() {
     const loggedIn = await this.keycloakService.isLoggedIn();

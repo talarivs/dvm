@@ -2,7 +2,7 @@
   "dashboard-name": "Opportunity Simulator",
   "filters": {
 
-    "apiUrl": "http://localhost:8085/off_highway/dashboard/drop-down/overview",
+    "apiUrl": "/off_highway/dashboard/drop-down/overview",
 
     "content": [
       {
@@ -121,7 +121,7 @@
               "title": "Engine System Sales (2024)",
               "class": "col-12",
               "bgColor": "rgb(240, 240, 240)",
-                  "apiUrl": "http://localhost:8085/off_highway/dashboard/salesOpportunity",
+                  "apiUrl": "/off_highway/dashboard/salesOpportunity",
               "prefix": "$",
               "useFormatStat": true,
               "titleClass": "text-center"
@@ -141,7 +141,7 @@
               "class": "col-12",
               "bgColor": "rgb(240, 240, 240)",
                   "description": "Current Sale ",
-                  "apiUrl": "http://localhost:8085/off_highway/dashboard/salesOpportunity",
+                  "apiUrl": "/off_highway/dashboard/salesOpportunity",
               "prefix": "$",
                   "useFormatStat": true
             }
@@ -159,7 +159,7 @@
               "title": "Opportunity \n ($)",
               "class": "col-12",
               "bgColor": "rgb(240, 240, 240)",
-                  "apiUrl": "http://localhost:8085/off_highway/dashboard/salesOpportunity",
+                  "apiUrl": "/off_highway/dashboard/salesOpportunity",
               "prefix": "$",
               "useFormatStat": true,
               "titleClass": "text-center"
@@ -178,7 +178,7 @@
               "title": "Opportunity \n(%)",
               "class": "col-12",
               "bgColor": "rgb(240, 240, 240)",
-              "apiUrl": "http://localhost:8085/off_highway/dashboard/salesOpportunity",
+              "apiUrl": "/off_highway/dashboard/salesOpportunity",
               "useFormatStat": true,
               "titleClass": "text-center"
             }
@@ -198,7 +198,7 @@
               "type": "line-column-chart",
               "title": "Total opportunity: Yearly Sales and Opportunity %",
               "class": "col-12",
-              "apiUrl": "http://localhost:8085/off_highway/dashboard/totalOpportunity/cagr",
+              "apiUrl": "/off_highway/dashboard/totalOpportunity/cagr",
               "dataKey": "totalOpportunity",
               "xAxis": "years",
               "barSeries": "priceList",
@@ -226,8 +226,8 @@
               "type": "editable-table",
               "title": "Opportunity Simulator Table",
               "class": "col-12",
-              "apiUrl": "http://localhost:8085/off_highway/dashboard/totalOpportunity/validate",
-              "submitApiUrl": "http://localhost:8085/off_highway/dashboard/totalOpportunity/cagr",
+              "apiUrl": "/off_highway/dashboard/totalOpportunity/validate",
+              "submitApiUrl": "/off_highway/dashboard/totalOpportunity/cagr",
               "useQueryParams": true,
               "filterListner": ["widget5"],
               "fields": [

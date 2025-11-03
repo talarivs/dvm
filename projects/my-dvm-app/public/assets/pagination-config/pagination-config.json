@@ -1,9 +1,0 @@
-{
-  "paginationData": {
-    "length": 0,
-    "pageSize": 8,
-    "pageIndex": 0,
-    "pageSizeOptions": [5, 8, 10, 20],
-    "showFirstLastButtons": true
-  }
-}
