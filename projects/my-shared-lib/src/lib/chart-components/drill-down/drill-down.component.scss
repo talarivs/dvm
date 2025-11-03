@@ -67,6 +67,10 @@
   padding-top: 2.5px;
 }
 
+::ng-deep .ngx-datatable .datatable-footer-inner {
+  overflow-y: hidden;
+}
+
 ::ng-deep .ngx-datatable .datatable-header .datatable-header-cell .datatable-header-cell-template-wrap {
   display: flex;
   justify-content: space-between;
@@ -99,6 +103,7 @@
 
 ::ng-deep .ngx-datatable.material .datatable-body {
   height: 61vh !important;
+  overflow-y: scroll;
 }
 
 .table-wrapper {
@@ -127,8 +132,14 @@
 }
 
 .footer-cell {
-  text-align: center;
+  text-align: right;
   padding: 8px 10px;
+}
+
+::ng-deep .datatable-footer-inner {
+  display: block !important;
+  align-items: center;
+  width: 100%;
   box-sizing: border-box;
   flex-shrink: 0;
 }

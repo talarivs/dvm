@@ -6,9 +6,7 @@ import {
   input,
   OnInit,
 } from '@angular/core';
-import { bootstrapApplication, BrowserModule } from '@angular/platform-browser';
 import { MatCardModule } from '@angular/material/card';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
@@ -44,14 +42,15 @@ import { Router } from '@angular/router';
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
 })
-export class AppComponent {
+export class AppComponent implements OnInit {
+  data: any;
   constructor(
     private keycloakService: KeycloakService,
     private router: Router
   ) {
     this.init();
   }
-
+  ngOnInit(): void {}
   async init() {
     const loggedIn = await this.keycloakService.isLoggedIn();
     if (!loggedIn) {

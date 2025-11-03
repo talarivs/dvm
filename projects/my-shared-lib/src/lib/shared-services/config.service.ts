@@ -181,7 +181,127 @@ export class ConfigService {
       : this.http.get(url, { params: queryParams });
   }
 
+createPayload(filters: { [key: string]: any } = {}, entity: string = '', filterName: string = ''): any {
+  const keys = Object.keys(filters);
 
+  const where = keys.flatMap(key => {
+    const value = filters[key];
+
+    // Check if the key is 'filter' and its value is an array of rule objects
+    const isFilterRuleArray = key === 'filter' && 
+                              Array.isArray(value) && 
+                              value.length > 0 && 
+                              typeof value[0] === 'object' && 
+                              value[0] !== null && 
+                              'attributeName' in value[0];
+
+    if (isFilterRuleArray) {
+      return value; // It's from the dialog, return the rules directly
+    }
+
+    // Process other simple filters (or a 'filter' that is not a rule array)
+    const values = (Array.isArray(value) ? value : [value])
+      .filter(v => v !== null && v !== undefined && v !== '' && v !== 'All');
+
+    if (values.length === 0) {
+      return [];
+    }
+
+    return [{
+      attributeName: key,
+      operator: values.length > 1 ? 'IN' : '=',
+      attributeValues: values,
+      logicalOperator: 'AND' // Placeholder
+    }];
+  });
+
+  // Now, fix the logical operators for the entire 'where' clause
+  if (where.length > 0) {
+    for (let i = 0; i < where.length - 1; i++) {
+      // If a rule from the dialog already has an operator (like OR), respect it.
+      // Otherwise, set it to AND.
+      if (!where[i].logicalOperator) {
+        where[i].logicalOperator = 'AND';
+      }
+    }
+    // The very last item in the whole clause has no logical operator.
+    where[where.length - 1].logicalOperator = '';
+  }
+
+  return {
+ 
+    filterName,
+    entity
+  };
+}
+
+
+getApi(url: string, filters?: any, data?: any, method = 'post'): Observable<any> {
+    const queryParamsForHttp = { ...(filters?.queryParams || {}) };
+
+    if (data?.embedQueryParams && Array.isArray(data.embeddedParams)) {
+      const embeddedParts = [];
+      for (const paramName of data.embeddedParams) {
+        if (queryParamsForHttp[paramName]) {
+          embeddedParts.push(queryParamsForHttp[paramName]);
+          delete queryParamsForHttp[paramName]; // Remove from query params copy
+        }
+      }
+      if (embeddedParts.length > 0) {
+        // Ensure there are no trailing slashes on the base url
+        const baseUrl = url.endsWith('/') ? url.slice(0, -1) : url;
+        url = [baseUrl, ...embeddedParts].join('/');
+      }
+    }
+    let payload;
+    if (data?.skipDefaultPayload) {
+      if (data.customPayload) {
+    const requestParams = { ...(filters?.requestParams || {}) };
+    // Wrap workflow_id in extra array before merging
+    for (const key in requestParams) {
+        if (key === 'workflow_id' && Array.isArray(requestParams[key])) {
+            requestParams[key] = [ [...requestParams[key]] ];
+        }
+    }
+    payload = { ...data.customPayload, ...requestParams };
+}
+ else {
+        const requestParams = { ...(filters?.requestParams || {}) };
+        if (requestParams.filter) {
+          const { filter, ...otherParams } = requestParams;
+          const filterPayload = Array.isArray(filter) ? (filter[0] || {}) : filter;
+          payload = { ...otherParams, ...filterPayload };
+        } else {
+          payload = requestParams;
+        }
+        if (Object.keys(payload).length === 0) {
+          payload = null;
+        }
+      }
+    } else {
+      payload = {
+        functionName: data?.functionName || '',
+        version: data?.version || '1.0',
+        requestData: {
+          filter: this.createPayload(
+            filters?.requestParams || {},
+            data?.entity || '',
+            "filterA"
+            // data?.orderBy || {}
+          )
+        }
+      };
+    }
+  
+    const useQueryParams = data?.useQueryParam !== false; // Default to true if not specified
+    const queryParams = useQueryParams
+      ? this.buildQueryParams(queryParamsForHttp)
+      : new HttpParams();
+  
+    return method === 'post'
+      ? this.http.post<any>(url, payload, { params: queryParams })
+      : this.http.get<any>(url, { params: queryParams });
+  }
 
   getDropdownOptions(url: string, payload: any): Observable<any> {
     return this.http.post(url, payload);

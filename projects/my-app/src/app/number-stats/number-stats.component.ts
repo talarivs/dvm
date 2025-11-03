@@ -4,6 +4,7 @@ import { ConfigService } from '../../../../my-shared-lib/src/lib/shared-services
 import { GlobalFilterService } from '../../../../my-shared-lib/src/lib/shared-services/global-filter-service';
 import { debounceTime, Subject, Subscription, switchMap, takeUntil } from 'rxjs';
 import { formatStat } from '../../../../my-shared-lib/src/lib/utils/format.utils';
+import { CustomPayloadService } from '../shared/dashboard-payload-services/custom-payload.service';
 
 @Component({
   selector: 'app-number-stats',
@@ -19,7 +20,7 @@ export class NumberStatsComponent implements AfterViewInit, OnDestroy {
   private unSubscribe$: Subject<void> = new Subject();
 
   constructor(
-    private configService: ConfigService,
+    private configService: CustomPayloadService,
     private globalFilterService: GlobalFilterService
   ) { }
 
