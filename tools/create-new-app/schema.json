@@ -1,0 +1,13 @@
+{
+  "$schema": "http://json-schema.org/schema",
+  "$id": "create-new-app",
+  "title": "Create New App",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Name of the new application"
+    }
+  },
+  "required": ["name"]
+}

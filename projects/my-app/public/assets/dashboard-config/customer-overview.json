@@ -167,14 +167,14 @@
               "expandabile": true,
               "showTotal": false,
               "prop": "name",
-              "width": 320
+              "width": 220
             },
             {
               "name": "Engine Model",
               "expandabile": true,
               "showTotal": true,
               "prop": "name",
-              "width": 120
+              "width": 85
             },
             {
               "name": "Customer Spec",
@@ -187,14 +187,14 @@
               "name": "Total Impact",
               "expandabile": false,
               "prop": "totalImpact",
-              "width": 200,
+              "width": 85,
               "type": "number"
             },
             {
               "name": "Price Change",
               "expandabile": false,
               "prop": "priceChange",
-              "width": 200 ,
+              "width": 85 ,
               "type": "percentage"
             }
           ],
