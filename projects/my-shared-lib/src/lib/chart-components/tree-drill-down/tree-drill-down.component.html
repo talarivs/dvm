@@ -78,26 +78,26 @@
           <span>Values can be edited to see the position of the bubble</span>
         </div>
       </div>
-    <div
-          *ngIf="data?.SetFutureExpectations"
-          class="d-flex align-items-center gap-2 mt-2"
+      <div
+        *ngIf="data?.SetFutureExpectations"
+        class="d-flex align-items-center gap-2 mt-2"
+      >
+        <label style="margin: 0; font-weight: 500; font-size: 14px"
+          >Product Portfolio:</label
         >
-          <label style="margin: 0; font-weight: 500; font-size: 14px"
-            >Product Portfolio:</label
+        <select
+          class="form-select"
+          style="width: 180px; height: 28px; padding: 2px 6px"
+          [(ngModel)]="productPortfolio"
+        >
+          <option
+            *ngFor="let opt of data?.portfolioOptions || portfolioOptions"
+            [value]="opt"
           >
-          <select
-            class="form-select"
-            style="width: 180px; height: 28px; padding: 2px 6px"
-            [(ngModel)]="productPortfolio"
-          >
-            <option
-              *ngFor="let opt of data?.portfolioOptions || portfolioOptions"
-              [value]="opt"
-            >
-              {{ opt }}
-            </option>
-          </select>
-        </div>
+            {{ opt }}
+          </option>
+        </select>
+      </div>
       <div
         style="overflow-y: auto; margin: 4px"
         [style.height]="data.height || '70vh'"
@@ -116,7 +116,7 @@
           <mat-expansion-panel
             class="custom-panel level-{{ level }}"
             hideToggle
-            [expanded]="node.expanded"
+            [expanded]="node.children?.length > 0"
             (opened)="node.expanded = true"
             (closed)="node.expanded = false"
           >
