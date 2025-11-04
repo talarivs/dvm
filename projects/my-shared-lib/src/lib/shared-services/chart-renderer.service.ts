@@ -29,6 +29,7 @@ import { ProductScoreConfigComponent } from '../chart-components/product-score-c
 import { TreeChartComponent } from '../chart-components/tree-chart/tree-chart.component';
 import { HorizontalGroupedBarChartComponent } from '../chart-components/horizontal-grouped-bar-chart/horizontal-grouped-bar-chart.component';
 import { StackBarChartComponent } from '../chart-components/stack-bar-chart/stack-bar-chart.component';
+import { SpacerComponent } from '../global-components/spacer/spacer.component';
 
 @Injectable({
     providedIn: 'root'
@@ -136,6 +137,9 @@ export class ChartRendererService {
                 break;
             case 'stack-bar-chart':
                 component = StackBarChartComponent;
+                break;
+            case 'spacer':
+                component = SpacerComponent;
                 break;
             default:
                 console.error(`Unknown chart type: ${type}`);
