@@ -276,7 +276,6 @@
 
             <mat-menu
               #filterMenu="matMenu"
-              [hasBackdrop]="false"
               style="background-color: #fff"
             >
               <div (click)="$event.stopPropagation()">
@@ -307,6 +306,16 @@
                   [(ngModel)]="searchText"
                   (input)="filterSearch(activeColumn?.prop, $event)"
                 />
+
+                <mat-checkbox
+                  (click)="$event.stopPropagation()"
+                  [checked]="areAllSelected(activeColumn?.prop)"
+                  [indeterminate]="selectPerOne(activeColumn?.prop)"
+                  (change)="toggleAll(activeColumn?.prop, $event.checked)"
+                  style="margin-bottom: 8px; font-weight: 600"
+                >
+                  Select All
+                </mat-checkbox>
 
                 <!-- Checkbox list -->
                 <div

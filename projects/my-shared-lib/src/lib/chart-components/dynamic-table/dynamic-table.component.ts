@@ -867,6 +867,7 @@ export class DynamicTableComponent {
     this.activeColumn = null;
     this.searchText = '';
   }
+  
   onSort(event: any) {
     const sort = event.sorts[0];
     const prop = sort.prop;
@@ -886,6 +887,35 @@ export class DynamicTableComponent {
     });
 
     this.rows = [...this.rows]; // trigger change detection
+  }
+  /** Check if all values are selected */
+  areAllSelected(columnProp: string | undefined): boolean {
+    if (!columnProp) return false;
+    const allValues = this.getUniqueValues(columnProp);
+    const selectedValues = this.columnFilters[columnProp] || [];
+    return allValues.length > 0 && allValues.every(v => selectedValues.includes(v));
+  }
+
+  /** Check if partially selected */
+  selectPerOne(columnProp: string | undefined): boolean {
+    if (!columnProp) return false;
+    const allValues = this.getUniqueValues(columnProp);
+    const selectedValues = this.columnFilters[columnProp] || [];
+    return selectedValues.length > 0 && selectedValues.length < allValues.length;
+  }
+
+  /** Toggle all selections */
+  toggleAll(columnProp: string | undefined, checked: boolean): void {
+    if (!columnProp) return;
+    const allValues = this.getUniqueValues(columnProp);
+
+    if (checked) {
+      // Select all visible (filtered) values
+      this.columnFilters[columnProp] = [...allValues];
+    } else {
+      // Deselect all
+      this.columnFilters[columnProp] = [];
+    }
   }
 
 

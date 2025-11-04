@@ -1,6 +1,6 @@
 {
     "dashboard-name": "Spends Summary - Where is the budget being used",
-    "clearGlobalFilters":true,
+    "clearGlobalFilters": true,
     "customFilters": {
         "content": [
             {
@@ -11,7 +11,7 @@
                 "apiUrl": "/api/v1/phm",
                 "functionName": "SegmentDropdownRead",
                 "respKey": "segments",
-                "includeMasterFilter":true
+                "includeMasterFilter": true
             },
             {
                 "name": "Platform",
@@ -22,7 +22,7 @@
                 "functionName": "PlatformDropdownRead",
                 "respKey": "platforms",
                 "dependsOn": "cleaned_vertical",
-                "includeMasterFilter":true
+                "includeMasterFilter": true
             },
             {
                 "name": "Year",
@@ -33,7 +33,7 @@
                 "functionName": "YearDropDownReadService",
                 "respKey": "years",
                 "defaultValue": "2025",
-                "includeMasterFilter":true
+                "includeMasterFilter": true
             },
             {
                 "name": "Project Type",
@@ -46,7 +46,7 @@
                 "defaultValue": [
                     "VPCR"
                 ],
-                "includeMasterFilter":true
+                "includeMasterFilter": true
             },
             {
                 "name": "Project Status",
@@ -56,7 +56,7 @@
                 "apiUrl": "/api/v1/phm",
                 "functionName": "VpcrStatusDropdownReadService",
                 "respKey": "vpcrStatus",
-                "includeMasterFilter":true
+                "includeMasterFilter": true
             }
         ]
     },
@@ -64,26 +64,93 @@
         {
             "id": "row1",
             "columns": [
-                  {
+                {
                     "widgetId": "stackedbarchart",
                     "type": "stack-bar-chart",
                     "title": "Spend by PPN in $M",
-                    "class": " col-12 col-md-6 col-sm-12 col-lg-6",
+                    "class": " col-12 col-md-6 col-sm-12 col-lg-8",
                     "apiUrl": "assets/charts-config/stack-bar-config.json",
                     "xAxis": "data.category",
                     "yAxis": "value",
                     "series": "data.value"
                 },
-                 {
-                    "widgetId": "barchart",
-                    "type": "bar-chart",
-                    "title": "Spend by PPN in $M - Total",
-                    "class": " col-12 col-md-6 col-sm-12 col-lg-6",
-                    "apiUrl": "assets/charts-config/bar-chart-config.json",
-                    "xAxis": "data.category",
-                    "yAxis": "value",
-                    "series": "data.value"
-                },
+                {
+                    "class": " col-12 col-md-6 col-sm-12 col-lg-4",
+                    "widgetId": "cardRow",
+                    "rows": [
+                        {
+                            "widgetId": "spacer1",
+                            "type": "spacer",
+                            "height": "60px"
+                        },
+                        {
+                            "columns": [
+                                {
+                                    "widgetId": "cardCT",
+                                    "type": "number-stats",
+                                    "key": "Customer Tailoring",
+                                    "title": "Customer Tailoring",
+                                    "class": "col-12 col-md-12 col-sm-12 col-lg-6",
+                                    "bgColor": "rgb(240, 240, 240)",
+                                    "apiUrl": "assets/charts-config/numberstat.json",
+                                    "prefix": "$",
+                                    "suffix": "M",
+                                    "useFormatStat": true
+                                },
+                                {
+                                    "widgetId": "cardManufacturing",
+                                    "type": "number-stats",
+                                    "key": "Manufacturing",
+                                    "title": "Manufacturing",
+                                    "class": "col-12 col-md-12 col-sm-12 col-lg-6",
+                                    "bgColor": "rgb(240, 240, 240)",
+                                    "apiUrl": "assets/charts-config/numberstat.json",
+                                    "prefix": "$",
+                                    "suffix": "M",
+                                    "useFormatStat": true
+                                }
+                            ]
+                        },
+                        {
+                            "widgetId": "spacer2",
+                            "type": "spacer",
+                            "height": "40px"
+                        },
+                        {
+                            "columns": [
+                                {
+                                    "widgetId": "cardQuality",
+                                    "type": "number-stats",
+                                    "key": "Quality",
+                                    "title": "Quality",
+                                    "class": "col-12 col-md-12 col-sm-12 col-lg-6",
+                                    "bgColor": "rgb(240, 240, 240)",
+                                    "apiUrl": "assets/charts-config/numberstat.json",
+                                    "prefix": "$",
+                                    "suffix": "M",
+                                    "useFormatStat": true
+                                },
+                                {
+                                    "widgetId": "cardSourcing",
+                                    "type": "number-stats",
+                                    "key": "Sourcing",
+                                    "title": "Sourcing",
+                                    "class": "col-12 col-md-12 col-sm-12 col-lg-6",
+                                    "bgColor": "rgb(240, 240, 240)",
+                                    "apiUrl": "assets/charts-config/numberstat.json",
+                                    "prefix": "$",
+                                    "suffix": "M",
+                                    "useFormatStat": true
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "row2",
+            "columns": [
                 {
                     "widgetId": "widget1",
                     "type": "line-column-chart",
@@ -109,7 +176,7 @@
                             "color": "#d9291e"
                         }
                     ],
-                     "includeMasterFilter": true
+                    "includeMasterFilter": true
                 },
                 {
                     "widgetId": "widget2",
@@ -141,7 +208,7 @@
             ]
         },
         {
-            "id": "row2",
+            "id": "row3",
             "columns": [
                 {
                     "widgetId": "widget4",
@@ -200,7 +267,7 @@
             ]
         },
         {
-            "id": "row3",
+            "id": "row4",
             "columns": [
                 {
                     "widgetId": "widget6",

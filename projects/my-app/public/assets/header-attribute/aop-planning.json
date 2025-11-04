@@ -43,6 +43,7 @@
           "K19 GAS",
           "K38",
           "K50",
+          "N14",
           "QSK19",
           "QSK23",
           "QSK38",
@@ -109,8 +110,7 @@
         "name": "Project Number",
         "prop": "vpcr_number",
         "editable": true,
-        "type": "text",
-        "isNull": false
+        "type": "text"
       },
       {
         "name": "New/Carry Over",
@@ -345,6 +345,7 @@
           "K19 GAS",
           "K38",
           "K50",
+          "N14",
           "QSK19",
           "QSK23",
           "QSK38",
@@ -561,6 +562,7 @@
           "K19 GAS",
           "K38",
           "K50",
+          "N14",
           "QSK19",
           "QSK23",
           "QSK38",
@@ -709,6 +711,7 @@
           "K19 GAS",
           "K38",
           "K50",
+          "N14",
           "QSK19",
           "QSK23",
           "QSK38",
