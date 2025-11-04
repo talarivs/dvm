@@ -110,8 +110,7 @@
         "name": "Project Number",
         "prop": "vpcr_number",
         "editable": true,
-        "type": "text",
-        "isNull": false
+        "type": "text"
       },
       {
         "name": "New/Carry Over",
