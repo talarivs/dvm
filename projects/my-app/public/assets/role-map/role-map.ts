@@ -32,6 +32,11 @@ export const users: User[] = [
   },
   {
     "Role": "g_CPHM_phi_admin",
+    "Email": "praveen.kumar@cummins.com",
+    "WWID": ""
+  },
+  {
+    "Role": "g_CPHM_phi_admin",
     "Email": "anil.kataria@cummins.com",
     "WWID": ""
   },
