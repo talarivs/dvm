@@ -5,10 +5,11 @@ import { MatIconModule } from '@angular/material/icon';
 import { ConfigService } from '../../shared-services/config.service';
 import { GlobalService } from '../../shared-services/global.service';
 import { Subject, takeUntil, auditTime, filter } from 'rxjs';
+import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 
 @Component({
   selector: 'app-product-score-config',
-  imports: [CommonModule, FormsModule, MatIconModule],
+  imports: [CommonModule, FormsModule, MatIconModule, MatSlideToggleModule],
   standalone: true,
   templateUrl: './product-score-config.component.html',
   styleUrl: './product-score-config.component.scss'

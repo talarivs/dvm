@@ -177,25 +177,25 @@
                   />
                   <input
                     *ngIf="
-                      data.periodType === 'combined' &&
+                      data.periodType === 'combined' || data.box2 &&
                       node.name !== 'Largest OEM' &&
                       node.name !== 'Certification Config'
                     "
                     class="score-box"
                     type="text"
-                    [value]="node.endScore"
+                    [value]="node.simulatedScore"
                     disabled="true"
                     [ngStyle]="
                       !data.editable && scores?.includes(node.name)
                         ? {
                             'background-color':
-                              node.endScore != null &&
-                              node.endScore >= 0 &&
-                              node.endScore < 4
+                              node.simulatedScore != null &&
+                              node.simulatedScore >= 0 &&
+                              node.simulatedScore < 4
                                 ? '#c4312b'
-                                : node.endScore >= 4 && node.endScore < 8
+                                : node.simulatedScore >= 4 && node.simulatedScore < 8
                                 ? '#FFFF66'
-                                : node.endScore >= 8 && node.endScore <= 10
+                                : node.simulatedScore >= 8 && node.simulatedScore <= 10
                                 ? '#4CAF50'
                                 : '#adacac90'
                           }

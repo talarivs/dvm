@@ -1,9 +1,9 @@
 {
   "dashboard-name": "Advanced Simulation",
   "buttons": {
-    "label": "Configurations",
-    "type": "navigate",
-    "url": "/config"
+    "label": "Config Settings",
+    "type": "popup",
+    "componentName": "ConfigComponent"
   },
   "customFilters": {
     "content": [
@@ -39,35 +39,9 @@
       "id": "row1",
       "columns": [
         {
-          "widgetId": "widgetRightColumn",
-          "class": "col-3 col-md-7 col-sm-12 col-lg-4",
+          "widgetId": "widgetleftColumn",
+          "class": "col-3 col-md-7 col-sm-12 col-lg-3",
           "rows": [
-            {
-              "id": "rowTableBelowChart",
-              "columns": [
-                {
-                  "widgetId": "widgetTableabove",
-                  "type": "tree-drill-down",
-                  "title": "Additional Data",
-                  "apiUrl": "/api/v1/simulation",
-                  "method": "get",
-                  "customKeys": [
-                    {
-                      "key": "segment",
-                      "value": "cleaned_vertical"
-                    },
-                    {
-                      "key": "platform",
-                      "value": "final_em"
-                    }
-                  ],
-                  "editable": false,
-                  "updateOnclick": false,
-                  "height": "50vh",
-                  "class": "col-12"
-                }
-              ]
-            },
             {
               "id": "rowTableBelowChart",
               "columns": [
@@ -106,7 +80,7 @@
         },
         {
           "widgetId": "widgetRightColumn",
-          "class": "col-12 col-md-7 col-sm-12 col-lg-8",
+          "class": "col-12 col-md-7 col-sm-12 col-lg-9",
           "rows": [
             {
               "id": "rowScatter",
@@ -115,8 +89,8 @@
                   "widgetId": "bubblechart",
                   "type": "quad-bubble-chart",
                   "title": "Product Scores Simulation",
-                  "class": "col-12 col-md-6 col-sm-12 col-lg-12",
-                  "onClick": "col-12 col-md-6 col-sm-12 col-lg-12",
+                  "class": "col-12 col-md-6 col-sm-12 col-lg-6",
+                  "onClick": "col-12 col-md-6 col-sm-12 col-lg-6",
                   "apiUrl": "/api/v1/simulation/bubbles",
                   "configUrl": "assets/charts-config/quad-bubble-chart.json",
                   "updateOnclick": true,
@@ -127,12 +101,16 @@
                   "type": "tree-drill-down",
                   "title": "Additional Data Simulation",
                   "value": "responseData",
-                  "class": "col-12 col-md-6 col-sm-12 col-lg-12",
+                  "class": "col-12 col-md-6 col-sm-12 col-lg-6",
                   "apiUrl": "/api/v1/simulation/generate-scenarios",
                   "definitionUrl": "assets/definitions.json",
                   "editable": false,
+                  "showOnSelectionOf": "bubblechart",
+                  "close": "true",
+                  "updateOnclick": true,
                   "height": "50vh",
-                  "generatedData":true
+                  "generatedData": true,
+                  "box2": true
                 }
               ]
             }

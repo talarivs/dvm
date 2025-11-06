@@ -264,7 +264,7 @@ export class TreeDrillDownComponent {
       const merged: any = {
         name: startNode?.name || endNode?.name,
         score: startNode?.score ?? null,
-        endScore: endNode?.score ?? null,
+        simulatedScore: endNode?.score ?? null,
       };
 
       // If node has children, merge them too

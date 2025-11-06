@@ -195,7 +195,7 @@ export class QuadBubbleChartComponent implements OnInit {
     this.generateChart(this.filteredData);
   }
 
-  generateChart(data: any) {
+  generateChart(data: any) {   
     this.chartOption = {
       tooltip: {
         trigger: 'item',
@@ -443,7 +443,7 @@ export class QuadBubbleChartComponent implements OnInit {
           },
         };
       }),
-      symbolSize: (d: any) => this.normalizeSize(d[2]),
+      symbolSize: (d: any) => this.normalizeSize(d[2]) || 40,
     }));
   }
 

@@ -20,8 +20,8 @@
 
 .filters-container {
   display: flex;
-  align-items:start;
-  justify-content:space-between ;
+  align-items: start;
+  justify-content: space-between;
 }
 
 /* Optional: make each filter shrink to fit content */
@@ -29,3 +29,8 @@
 .filters-container app-custom-filter {
   flex: 0 0 auto;
 }
+
+// .col {
+//   padding-left: 4px;
+//   padding-right: 4px;
+// }
