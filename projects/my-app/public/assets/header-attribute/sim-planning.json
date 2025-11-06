@@ -243,6 +243,7 @@
                     "AOP",
                     "Ideation"
                 ],
+                "selected": "Simulation",
                 "width": "100px",
                 "showOnEdit": true
             }
@@ -481,6 +482,7 @@
                     "AOP",
                     "Ideation"
                 ],
+                "selected": "Simulation",
                 "width": "100px",
                 "showOnEdit": true
             }
@@ -719,6 +721,7 @@
                     "AOP",
                     "Ideation"
                 ],
+                "selected": "Simulation",
                 "width": "100px",
                 "showOnEdit": true
             }
@@ -956,6 +959,7 @@
                     "AOP",
                     "Ideation"
                 ],
+                "selected": "Simulation",
                 "width": "100px",
                 "showOnEdit": true
             }
