@@ -241,6 +241,16 @@ export const users: User[] = [
     "WWID": ""
   },
   {
+    "Role": "g_CPHM_phi_general_user",
+    "Email": "maleah.hamilton@cummins.com",
+    "WWID": ""
+  },
+  {
+    "Role": "g_CPHM_phi_general_user",
+    "Email": "serlinna.kuet@cummins.com",
+    "WWID": ""
+  },
+  {
     "Role": "g_CPHM_phi_surveyonly_user",
     "Email": "alexander.a.marino@cummins.com",
     "WWID": ""
