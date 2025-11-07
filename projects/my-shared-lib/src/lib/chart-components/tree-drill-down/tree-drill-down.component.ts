@@ -88,7 +88,23 @@ export class TreeDrillDownComponent {
     this.service.getScores().subscribe((scores) => {
       this.scores = scores;
     });
-
+    this.service.drilldownTiltle$.subscribe((data: any) => {
+      if (data) {
+        this.title = data;
+        this.cdr.detectChanges();
+      }
+    });
+    this.service.getDef().subscribe((def) => {
+      this.def = def;
+    });
+    if (this.data?.close) {
+        this.bubbleClickSub = this.service.bubbleClick$.subscribe(
+          (widgetId) => {
+            this.showCard = widgetId === this.data.showOnSelectionOf;
+            this.cdr.detectChanges();
+          }
+        );
+      }
     if (this.data.generatedData) {
       this.hasError = true;
       this.errorMessage = "Generate Scenarios"
@@ -101,17 +117,6 @@ export class TreeDrillDownComponent {
         });
     } else {
       if (this.data.updateOnclick) {
-        this.service.getDef().subscribe((def) => {
-          this.def = def;
-        });
-
-        this.service.drilldownTiltle$.subscribe((data: any) => {
-          if (data) {
-            this.title = data;
-            this.cdr.detectChanges();
-          }
-        });
-
         this.service.drilldownData$.subscribe((newData: any) => {
           if (newData?.data) {
             // Reapply expanded state
@@ -141,14 +146,6 @@ export class TreeDrillDownComponent {
             this.loadAndRenderChart(filters.filter);
           });
       }
-      if (this.data?.close) {
-        this.bubbleClickSub = this.service.bubbleClick$.subscribe(
-          (widgetId) => {
-            this.showCard = widgetId === this.data.showOnSelectionOf;
-            this.cdr.detectChanges();
-          }
-        );
-      }
     }
   }
 
@@ -158,6 +155,7 @@ export class TreeDrillDownComponent {
       .subscribe({
         next: (res) => {
           this.scoreTree = res.responseData[0].drillDownTree;
+          this.productId = res.responseData[0]?.productId;
           this.loading = false;
           this.hasError = false;
         },
@@ -264,7 +262,7 @@ export class TreeDrillDownComponent {
       const merged: any = {
         name: startNode?.name || endNode?.name,
         score: startNode?.score ?? null,
-        endScore: endNode?.score ?? null,
+        simulatedScore: endNode?.score ?? null,
       };
 
       // If node has children, merge them too

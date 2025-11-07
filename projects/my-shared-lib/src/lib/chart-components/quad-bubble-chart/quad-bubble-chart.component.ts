@@ -29,7 +29,7 @@ import { DataErrorComponent } from "../../global-components/data-error/data-erro
     MatIconModule,
     MatTooltipModule,
     DataErrorComponent
-],
+  ],
   templateUrl: './quad-bubble-chart.component.html',
   styleUrl: './quad-bubble-chart.component.scss'
 })
@@ -57,8 +57,9 @@ export class QuadBubbleChartComponent implements OnInit {
   productId: any;
   private destroy$ = new Subject<void>();
   filters: any;
-  generating: boolean=false;
-  errorMessage="Generate Scenarios";
+  generating: boolean = false;
+  errorMessage = "Generate Scenarios";
+  scenarioPayload: any;
 
   constructor(private service: ConfigService,
     private cdr: ChangeDetectorRef,
@@ -76,12 +77,13 @@ export class QuadBubbleChartComponent implements OnInit {
 
   ngAfterViewInit() {
     if (this.data.generatedData) {
-      this.generating=true;
+      this.generating = true;
       this.filterState.scenarioGeneration$
         .pipe(takeUntil(this.destroy$))
         .subscribe(scenarioPayload => {
-          this.generating=true;
-          this.errorMessage="Generating...";
+          this.scenarioPayload = scenarioPayload;
+          this.generating = true;
+          this.errorMessage = "Generating...";
           this.getGeneratedData(scenarioPayload);
         });
     }
@@ -159,7 +161,7 @@ export class QuadBubbleChartComponent implements OnInit {
       this.rawData = data.responseData[0];
       this.generateChart(this.rawData);
       this.filteredData = { ...this.rawData };
-      this.generating=false;
+      this.generating = false;
     });
   }
 
@@ -432,26 +434,34 @@ export class QuadBubbleChartComponent implements OnInit {
         const actualQuadrant = this.getQuadrant(x, y);
         const expectedQuadrant = key;
 
-        // Add prefix only if periodType exists
+        // Build base display name
         let displayName = point.name;
+
+        // Add date prefix if START/END periodType exists
         if (point.periodType === 'START' && this.filters.start_date?.[0]) {
           displayName = `${this.filters.start_date[0]} - ${point.name}`;
         } else if (point.periodType === 'END' && this.filters.end_date?.[0]) {
           displayName = `${this.filters.end_date[0]} - ${point.name}`;
         }
 
+        // Append scenarioKey if present
+        if (point.scenarioKey) {
+          displayName = `${displayName} (${point.scenarioKey})`;
+        }
+
         return {
           ...point,
-          name: displayName, // use prefixed or original name
+          name: displayName, // final display name with scenarioKey appended
           itemStyle: this.getItemStyle(colors[index], point.name),
           label: {
             color: this.getBorderColor(actualQuadrant, expectedQuadrant),
           },
         };
       }),
-      symbolSize: (d: any) => this.normalizeSize(d[2]),
+      symbolSize: (d: any) => this.normalizeSize(d[2], 10, 60, data) || 40,
     }));
   }
+
 
 
   private getQuadrant(x: number, y: number): string {
@@ -773,12 +783,14 @@ export class QuadBubbleChartComponent implements OnInit {
       },
     };
   }
-  normalizeSize(value: number, minSize = 10, maxSize = 60) {
+
+
+  normalizeSize(value: number, minSize = 10, maxSize = 60, data: any) {
     const allData = [
-      ...this.rawData.q1,
-      ...this.rawData.q2,
-      ...this.rawData.q3,
-      ...this.rawData.q4,
+      ...data.q1,
+      ...data.q2,
+      ...data.q3,
+      ...data.q4,
     ];
     const allRevenue = allData.map((item) => item.value[2]);
     const minValue = Math.min(...allRevenue);
@@ -801,11 +813,8 @@ export class QuadBubbleChartComponent implements OnInit {
       const diff = (maxSize - minSize) * diffFactor;
       return minValue === value ? midSize - diff : midSize + diff;
     }
-
     return rawSize;
   }
-
-
 
   onChartInit(chart: any) {
     if (this.data.updateOnclick) {
@@ -824,23 +833,39 @@ export class QuadBubbleChartComponent implements OnInit {
           chart.dispatchAction({ type: 'select', seriesIndex, dataIndex });
           this.selectedBubbleIndex = seriesIndex;
           this.selectedDataIndex = dataIndex;
-          this.setDrilldown(params.data.name);
+          this.setDrilldown(params.data.name, params.data);
           this.service.setBubbleClicked(this.data.widgetId);
         }
       });
     }
   }
-  setDrilldown(event: string) {
+  setDrilldown(event: string, data?: any) {
     this.productId = event;
     this.service.setDrilldownTitle(event);
-    this.service.getDrilldown(event).subscribe((resp: any) => {
-      const data = resp.responseData[0].drillDownTree;
-      this.service.setDrilldownData({ data: data, widgetId: this.data.widgetId });
-      this.cdr.detectChanges();
-      this.bubbleClicked.emit();
-    });
-  }
 
+    if (this.data.generatedData) {
+      this.scenarioPayload = {
+        ...this.scenarioPayload,
+        scenarioKey: data.scenarioKey
+      };
+      this.service.customApi(this.data.drilldownUrl, this.scenarioPayload, this.data).subscribe((resp: any) => {
+        const data = resp.responseData[0].drillDownTree;
+        this.service.setDrilldownData({ data: data, widgetId: this.data.widgetId });
+        this.cdr.detectChanges();
+        this.bubbleClicked.emit();
+      });
+    }
+
+    else {
+      this.service.getDrilldown(event).subscribe((resp: any) => {
+        const data = resp.responseData[0].drillDownTree;
+        this.service.setDrilldownData({ data: data, widgetId: this.data.widgetId });
+        this.cdr.detectChanges();
+        this.bubbleClicked.emit();
+      });
+    }
+
+  }
   download() {
     this.service.downloadScores().subscribe((blob) => {
       const file = new Blob([blob], {

@@ -5,17 +5,18 @@ import { MatIconModule } from '@angular/material/icon';
 import { ConfigService } from '../../shared-services/config.service';
 import { GlobalService } from '../../shared-services/global.service';
 import { Subject, takeUntil, auditTime, filter } from 'rxjs';
+import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 
 @Component({
   selector: 'app-product-score-config',
-  imports: [CommonModule, FormsModule, MatIconModule],
+  imports: [CommonModule, FormsModule, MatIconModule, MatSlideToggleModule],
   standalone: true,
   templateUrl: './product-score-config.component.html',
   styleUrl: './product-score-config.component.scss'
 })
 export class ProductScoreConfigComponent implements OnInit, OnDestroy {
   @Input() data!: any; // Config passed from parent
-
+  applyConfig = true;
   // Read-only from config
   currentMarketScore = 0;
   currentFinancialScore = 0;
@@ -121,8 +122,20 @@ export class ProductScoreConfigComponent implements OnInit, OnDestroy {
       target_x: this.marketScore,
       target_y: this.financialScore,
       num_scenarios: this.scenarios,
-      tolerance: this.tolerance
+      tolerance: this.tolerance,
+      applyConfig: this.applyConfig
     };
+    if (this.applyConfig) {
+      const savedConfig = localStorage.getItem('appConfig');
+      if (savedConfig) {
+        try {
+          const parsedConfig = JSON.parse(savedConfig);
+          Object.assign(payload, parsedConfig);
+        } catch (e) {
+          console.error('Invalid JSON in appConfig:', e);
+        }
+      }
+    }
 
     const method = (this.data?.method || 'get').toLowerCase();
     this.configService
