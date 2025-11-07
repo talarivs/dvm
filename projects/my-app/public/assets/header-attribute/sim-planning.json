@@ -54,6 +54,7 @@
                     "V903"
                 ],
                 "isMultiSelect": true,
+                "highlightInvalid": true,
                 "width": 200
             },
             {
@@ -332,6 +333,7 @@
                     "V903"
                 ],
                 "isMultiSelect": true,
+                "highlightInvalid": true,
                 "width": 200
             },
             {
@@ -571,6 +573,7 @@
                     "V903"
                 ],
                 "isMultiSelect": true,
+                "highlightInvalid": true,
                 "width": 200
             },
             {
@@ -810,6 +813,7 @@
                     "V903"
                 ],
                 "isMultiSelect": true,
+                "highlightInvalid": true,
                 "width": 200
             },
             {
