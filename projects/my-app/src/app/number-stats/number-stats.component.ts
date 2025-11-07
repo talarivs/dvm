@@ -40,7 +40,7 @@ export class NumberStatsComponent implements AfterViewInit, OnDestroy {
     this.configService.getConfig(this.data?.apiUrl, {
       ...filters,
       useQueryParams: this.data?.useQueryParams || false
-    }).subscribe({
+    },'get').subscribe({
       next: (res: any) => {
         const parent = this.data?.parentKey ? res[this.data?.parentKey] : res;
         const rawValue = parent?.[this.data.key];

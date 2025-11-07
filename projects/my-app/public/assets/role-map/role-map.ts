@@ -32,6 +32,11 @@ export const users: User[] = [
   },
   {
     "Role": "g_CPHM_phi_admin",
+    "Email": "praveen.kumar@cummins.com",
+    "WWID": ""
+  },
+  {
+    "Role": "g_CPHM_phi_admin",
     "Email": "anil.kataria@cummins.com",
     "WWID": ""
   },
@@ -233,6 +238,16 @@ export const users: User[] = [
   {
     "Role": "g_CPHM_phi_general_user",
     "Email": "shannon.kiely-heider@cummins.com",
+    "WWID": ""
+  },
+  {
+    "Role": "g_CPHM_phi_general_user",
+    "Email": "maleah.hamilton@cummins.com",
+    "WWID": ""
+  },
+  {
+    "Role": "g_CPHM_phi_general_user",
+    "Email": "serlinna.kuet@cummins.com",
     "WWID": ""
   },
   {
