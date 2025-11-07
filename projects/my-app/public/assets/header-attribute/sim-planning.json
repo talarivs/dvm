@@ -28,6 +28,7 @@
                     "MARINE"
                 ],
                 "isMultiSelect": true,
+                "highlightInvalid": true,
                 "width": 200
             },
             {
@@ -41,6 +42,7 @@
                     "K19",
                     "K19 GAS",
                     "K38",
+                    "K38 GAS",
                     "K50",
                     "N14",
                     "QSK19",
@@ -70,6 +72,7 @@
                 ],
                 "info": true,
                 "tooltip": "imageTooltip",
+                "highlightInvalid": true,
                 "tooltipUrl": "assets/images/zone-definition.png",
                 "width": 150
             },
@@ -78,6 +81,7 @@
                 "prop": "vpcr_type",
                 "editable": true,
                 "type": "dropdown",
+                "highlightInvalid": true,
                 "list": [
                     {
                         "value": "Customer Tailoring",
@@ -307,6 +311,7 @@
                     "MARINE"
                 ],
                 "isMultiSelect": true,
+                "highlightInvalid": true,
                 "width": 200
             },
             {
@@ -320,6 +325,7 @@
                     "K19",
                     "K19 GAS",
                     "K38",
+                    "K38 GAS",
                     "K50",
                     "N14",
                     "QSK19",
@@ -350,6 +356,7 @@
                 ],
                 "info": true,
                 "tooltip": "imageTooltip",
+                "highlightInvalid": true,
                 "tooltipUrl": "assets/images/zone-definition.png"
             },
             {
@@ -539,6 +546,7 @@
                 "prop": "cleaned_vertical",
                 "editable": true,
                 "type": "dropdown",
+                "highlightInvalid": true,
                 "list": [
                     "MINING",
                     "OIL & GAS",
@@ -560,6 +568,7 @@
                     "K19",
                     "K19 GAS",
                     "K38",
+                    "K38 GAS",
                     "K50",
                     "N14",
                     "QSK19",
@@ -589,6 +598,7 @@
                 ],
                 "info": true,
                 "tooltip": "imageTooltip",
+                "highlightInvalid": true,
                 "tooltipUrl": "assets/images/zone-definition.png",
                 "width": 150
             },
@@ -625,6 +635,7 @@
                 "prop": "payback_period",
                 "editable": true,
                 "type": "dropdown",
+                "highlightInvalid": true,
                 "width": 230,
                 "list": [
                     "Payback =< 1 year",
@@ -778,6 +789,7 @@
                 "name": "Segment",
                 "prop": "cleaned_vertical",
                 "editable": true,
+                "highlightInvalid": true,
                 "type": "dropdown",
                 "list": [
                     "MINING",
@@ -800,6 +812,7 @@
                     "K19",
                     "K19 GAS",
                     "K38",
+                    "K38 GAS",
                     "K50",
                     "N14",
                     "QSK19",
@@ -830,6 +843,7 @@
                 ],
                 "info": true,
                 "tooltip": "imageTooltip",
+                "highlightInvalid": true,
                 "tooltipUrl": "assets/images/zone-definition.png"
             },
             {
@@ -865,6 +879,7 @@
                 "prop": "payback_period",
                 "editable": true,
                 "type": "dropdown",
+                "highlightInvalid": true,
                 "list": [
                     "Payback =< 1 year",
                     "1 year < Payback =< 2 years",

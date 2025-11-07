@@ -21,6 +21,7 @@
         "prop": "cleaned_vertical",
         "editable": true,
         "type": "dropdown",
+        "highlightInvalid": true,
         "width": 200,
         "list": [
           "MINING",
@@ -36,11 +37,13 @@
         "prop": "final_em",
         "editable": true,
         "type": "dropdown",
+        "highlightInvalid": true,
         "list": [
           "855 GAS",
           "HSK 78",
           "K19",
           "K19 GAS",
+          "K38 GAS",
           "K38",
           "K50",
           "N14",
@@ -70,6 +73,7 @@
           "Zone 4"
         ],
         "info": true,
+        "highlightInvalid": true,
         "tooltip": "imageTooltip",
         "tooltipUrl": "assets/images/zone-definition.png"
       },
@@ -104,6 +108,7 @@
             "viewValue": "VPI"
           }
         ],
+        "highlightInvalid": true,
         "isNull": false
       },
       {
@@ -117,6 +122,7 @@
         "prop": "new_carryover",
         "editable": true,
         "type": "dropdown",
+        "highlightInvalid": true,
         "list": [
           "New",
           "Carryover"
@@ -160,6 +166,7 @@
         "prop": "final_phi_parameter",
         "width": 250,
         "editable": true,
+        "highlightInvalid": true,
         "type": "dropdown",
         "list": [
           {
@@ -213,6 +220,7 @@
         "editable": true,
         "width": 220,
         "type": "dropdown",
+        "highlightInvalid": true,
         "list": [
           "Payback =< 1 year",
           "1 year < Payback =< 2 years",
@@ -226,6 +234,7 @@
         "prop": "no_of_hurdle_rates_passed",
         "editable": true,
         "width": 250,
+        "highlightInvalid": true,
         "type": "dropdown",
         "list": [
           0,
@@ -322,6 +331,7 @@
         "name": "Segment",
         "prop": "cleaned_vertical",
         "editable": true,
+        "highlightInvalid": true,
         "type": "dropdown",
         "list": [
           "MINING",
@@ -337,6 +347,7 @@
         "name": "Platform",
         "prop": "final_em",
         "editable": true,
+        "highlightInvalid": true,
         "type": "dropdown",
         "list": [
           "855 GAS",
@@ -344,6 +355,7 @@
           "K19",
           "K19 GAS",
           "K38",
+          "K38 GAS",
           "K50",
           "N14",
           "QSK19",
@@ -365,6 +377,7 @@
         "editable": true,
         "width": 150,
         "type": "dropdown",
+        "highlightInvalid": true,
         "list": [
           "Zone 1",
           "Zone 2",
@@ -378,6 +391,7 @@
       {
         "name": "New/Carry Over",
         "prop": "new_carryover",
+        "highlightInvalid": true,
         "editable": true,
         "type": "dropdown",
         "list": [
@@ -425,6 +439,7 @@
         "prop": "final_phi_parameter",
         "width": 250,
         "editable": true,
+        "highlightInvalid": true,
         "type": "dropdown",
         "list": [
           {
@@ -471,6 +486,7 @@
         "prop": "payback_period",
         "width": 230,
         "editable": true,
+        "highlightInvalid": true,
         "type": "dropdown",
         "list": [
           "Payback =< 1 year",
@@ -540,6 +556,7 @@
         "prop": "cleaned_vertical",
         "editable": true,
         "type": "dropdown",
+        "highlightInvalid": true,
         "list": [
           "MINING",
           "OIL & GAS",
@@ -554,6 +571,7 @@
         "name": "Platform",
         "prop": "final_em",
         "editable": true,
+        "highlightInvalid": true,
         "type": "dropdown",
         "list": [
           "855 GAS",
@@ -561,6 +579,7 @@
           "K19",
           "K19 GAS",
           "K38",
+          "K38 GAS",
           "K50",
           "N14",
           "QSK19",
@@ -581,6 +600,7 @@
         "prop": "new_carryover",
         "editable": true,
         "type": "dropdown",
+        "highlightInvalid": true,
         "list": [
           "New",
           "Carryover"
@@ -688,6 +708,7 @@
         "name": "Segment",
         "prop": "cleaned_vertical",
         "editable": true,
+        "highlightInvalid": true,
         "type": "dropdown",
         "list": [
           "MINING",
@@ -703,6 +724,7 @@
         "name": "Platform",
         "prop": "final_em",
         "editable": true,
+        "highlightInvalid": true,
         "type": "dropdown",
         "list": [
           "855 GAS",
@@ -710,6 +732,7 @@
           "K19",
           "K19 GAS",
           "K38",
+          "K38 GAS",
           "K50",
           "N14",
           "QSK19",
@@ -729,6 +752,7 @@
         "name": "New/Carry Over",
         "prop": "new_carryover",
         "editable": true,
+        "highlightInvalid": true,
         "type": "dropdown",
         "list": [
           "New",
