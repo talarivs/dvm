@@ -209,11 +209,17 @@ export class QuadBubbleChartComponent implements OnInit {
           const competitor = params.data.keyCompetitor
             ? `<div><strong>Key Competitor:</strong> ${params.data.keyCompetitor}</div>`
             : '';
+          const value = params.data.marketShare;
+
           const marketShare =
-            params.data.marketShare !== null && params.data.marketShare !== undefined
-              ? `<div><strong>Market Share:</strong> ${params.data.marketShare}%</div>`
-              : '';
-          const revenue =
+  value !== null && value !== undefined && value !== ''
+    ? (() => {
+        const num = Number(value);
+        const suffix = !Number.isNaN(num) ? '%' : ''; // add % only if numeric
+        return `<div><strong>Market Share:</strong> ${value}${suffix}</div>`;
+          })()
+          : '';
+               const revenue =
             params.value[2] !== null && params.value[2] !== undefined
               ? `<div><strong>Revenue($M):</strong> ${params.value[2]}</div>`
               : '';
