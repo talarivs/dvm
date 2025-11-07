@@ -48,7 +48,6 @@
   text-align: center;
 }
 
-
 ::ng-deep .ngx-datatable.material .datatable-header .datatable-header-cell {
   padding: 0.1rem 1.2rem !important;
 }
@@ -275,16 +274,15 @@
   transform: scale(1.1);
   transition: all 0.2s ease;
 }
+
 ::ng-deep .budget-item .mdc-label {
   color: white !important;
 }
 
 ::ng-deep .highlight-row {
-  background-color: #5a87be  !important;
+  background-color: #5a87be !important;
   transition: background-color 0.3s ease;
 }
-
-
 
 /* Compact Material form field for table cells */
 ::ng-deep .multi-select-cell .cell-input.mat-mdc-form-field {
@@ -314,10 +312,28 @@
   display: none !important;
 }
 
-::ng-deep .multi-select-cell .mat-mdc-option {
-  font-size: 13px !important;
-  line-height: 22px !important;
-  min-height: 28px !important;
-  padding: 0 10px !important;
+/* Highlight unmatched dropdown options */
+
+::ng-deep .mat-mdc-option.unmatched-option.mdc-list-item--selected .mdc-list-item__primary-text {
+  color: #e53935 !important;
+  font-style: italic;
+  font-weight: 600;
 }
 
+
+::ng-deep .unmatched-option {
+  color: #e53935 !important;
+  font-weight: 600;
+  font-style: italic;
+}
+
+/* Highlight entire cell when invalid (non-blank unmatched values) */
+.invalid-cell mat-form-field {
+  border: 2px solid #e53935 !important;
+  border-radius: 6px;
+  background-color: #ffebee;
+}
+
+.invalid-cell mat-form-field:hover {
+  box-shadow: 0 0 6px rgba(229, 57, 53, 0.6);
+}

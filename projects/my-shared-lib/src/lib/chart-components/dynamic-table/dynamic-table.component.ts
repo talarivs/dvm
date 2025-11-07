@@ -867,7 +867,7 @@ export class DynamicTableComponent {
     this.activeColumn = null;
     this.searchText = '';
   }
-  
+
   onSort(event: any) {
     const sort = event.sorts[0];
     const prop = sort.prop;
@@ -918,5 +918,30 @@ export class DynamicTableComponent {
     }
   }
 
+//Highlighting unmatched values in dropdown columns
+
+isBlank(value: any): boolean {
+  return value === null || value === undefined || value === '';
+}
+
+isValueInList(value: any, list: any[]): boolean {
+  if (this.isBlank(value)) return true; // ignore blanks
+  return list.some(opt => (opt.value ?? opt) === value);
+}
+
+getUnmatchedValues(values: any[], list: any[]): any[] {
+  if (!Array.isArray(values)) return [];
+  const validValues = list.map(opt => opt.value ?? opt);
+  return values.filter(v => !this.isBlank(v) && !validValues.includes(v));
+}
+
+hasUnmatchedValues(values: any, list: any[]): boolean {
+  if (Array.isArray(values)) {
+    return this.getUnmatchedValues(values, list).length > 0;
+  } else {
+    return !this.isBlank(values) && !this.isValueInList(values, list);
+  }
+}
+//-----------------------------------------------------
 
 }
