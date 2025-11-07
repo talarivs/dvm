@@ -17,13 +17,17 @@
       <div *ngIf="!data.download"></div>
     </div>
   </div>
-  <div class="card-body" *ngIf="!generating">
+  <div
+    class="card-body"
+    *ngIf="!generating"
+  >
     <div *ngIf="editable" class="year"><strong>Q2 2025</strong></div>
     <div
       echarts
       [options]="chartOption"
       (chartInit)="onChartInit($event)"
       class="echart"
+      [style.height]="data.chartHeight ? data.chartHeight : '65vh'"
     ></div>
     <div class="custom-legend">
       <div
@@ -52,5 +56,9 @@
       </ul>
     </div>
   </div>
-<app-data-error *ngIf="generating" [message]="errorMessage"></app-data-error>
+  <app-data-error
+    *ngIf="generating"
+    [message]="errorMessage"
+    [height]="'70vh'"
+  ></app-data-error>
 </div>

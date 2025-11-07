@@ -16,7 +16,7 @@ import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 })
 export class ProductScoreConfigComponent implements OnInit, OnDestroy {
   @Input() data!: any; // Config passed from parent
-
+  applyConfig = true;
   // Read-only from config
   currentMarketScore = 0;
   currentFinancialScore = 0;
@@ -122,8 +122,20 @@ export class ProductScoreConfigComponent implements OnInit, OnDestroy {
       target_x: this.marketScore,
       target_y: this.financialScore,
       num_scenarios: this.scenarios,
-      tolerance: this.tolerance
+      tolerance: this.tolerance,
+      applyConfig: this.applyConfig
     };
+    if (this.applyConfig) {
+      const savedConfig = localStorage.getItem('appConfig');
+      if (savedConfig) {
+        try {
+          const parsedConfig = JSON.parse(savedConfig);
+          Object.assign(payload, parsedConfig);
+        } catch (e) {
+          console.error('Invalid JSON in appConfig:', e);
+        }
+      }
+    }
 
     const method = (this.data?.method || 'get').toLowerCase();
     this.configService

@@ -36,7 +36,7 @@ export class ConfigComponent implements OnInit {
   constructor(
     public dialogRef: MatDialogRef<ConfigComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any
-  ) {}
+  ) { }
 
   ngOnInit() {
     const saved = localStorage.getItem('appConfig');
@@ -64,12 +64,30 @@ export class ConfigComponent implements OnInit {
     this.dialogRef.close(true); // return true to indicate save
   }
 
-  cancel() {
-    this.dialogRef.close(false);
+  reset() {
+    this.factors = [
+      { name: 'TCO', enabled: true },
+      { name: 'Affordability', enabled: true },
+      { name: 'Availability', enabled: true },
+      { name: 'Sustainability', enabled: true },
+      { name: 'Reactive Cost', enabled: true },
+      { name: 'Warranty Cost', enabled: true },
+      { name: 'Proactive Cost', enabled: true },
+      { name: 'Actual Revenue', enabled: true },
+      { name: 'Actual Aftermarket Revenue', enabled: true },
+      { name: 'Quarter Cost HP', enabled: true }
+    ];
+    const config: Record<string, boolean> = {};
+    this.factors.forEach(factor => {
+      const key = this.toKey(factor.name);
+      config[key] = factor.enabled;
+    });
+
+    localStorage.setItem('appConfig', JSON.stringify(config));
   }
 
   closeIconClick() {
-    this.cancel();
+    this.dialogRef.close(false);
   }
 
   private toKey(name: string): string {

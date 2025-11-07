@@ -177,9 +177,10 @@
                   />
                   <input
                     *ngIf="
-                      data.periodType === 'combined' || data.box2 &&
-                      node.name !== 'Largest OEM' &&
-                      node.name !== 'Certification Config'
+                      data.periodType === 'combined' ||
+                      (data.box2 &&
+                        node.name !== 'Largest OEM' &&
+                        node.name !== 'Certification Config')
                     "
                     class="score-box"
                     type="text"
@@ -193,9 +194,11 @@
                               node.simulatedScore >= 0 &&
                               node.simulatedScore < 4
                                 ? '#c4312b'
-                                : node.simulatedScore >= 4 && node.simulatedScore < 8
+                                : node.simulatedScore >= 4 &&
+                                  node.simulatedScore < 8
                                 ? '#FFFF66'
-                                : node.simulatedScore >= 8 && node.simulatedScore <= 10
+                                : node.simulatedScore >= 8 &&
+                                  node.simulatedScore <= 10
                                 ? '#4CAF50'
                                 : '#adacac90'
                           }
@@ -291,6 +294,10 @@
         </ng-template>
       </div>
     </div>
-    <app-data-error *ngIf="hasError" [message]="errorMessage"></app-data-error>
+    <app-data-error
+      *ngIf="hasError"
+      [message]="errorMessage"
+      [height]="'66vh'"
+    ></app-data-error>
   </div>
 </div>

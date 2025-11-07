@@ -69,7 +69,7 @@
         @for (nestedCol of nestedItem.columns; track $index) {
         <div
           class="col {{
-            clickedWidgetId === nestedCol?.widgetId && column.resize
+            clickedWidgetId === nestedCol?.widgetId && nestedCol.resize
               ? nestedCol?.onClick
               : nestedCol?.class
           }}"
