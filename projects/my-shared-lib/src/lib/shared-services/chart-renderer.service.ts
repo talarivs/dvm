@@ -25,7 +25,7 @@ import { SideNavbarComponent } from '../chart-components/side-navbar/side-navbar
 import { TreeDrillDownComponent } from '../chart-components/tree-drill-down/tree-drill-down.component';
 import { LegendTableComponent } from '../global-components/legend-table/legend-table.component';
 import { ScatterChartComponent } from '../chart-components/scatter-chart/scatter-chart.component';
-import { ProductScoreConfigComponent } from '../chart-components/product-score-config/product-score-config.component';
+import { ProductScoreConfigComponent } from '../custom-components/product-score-config/product-score-config.component';
 import { TreeChartComponent } from '../chart-components/tree-chart/tree-chart.component';
 import { HorizontalGroupedBarChartComponent } from '../chart-components/horizontal-grouped-bar-chart/horizontal-grouped-bar-chart.component';
 import { StackBarChartComponent } from '../chart-components/stack-bar-chart/stack-bar-chart.component';

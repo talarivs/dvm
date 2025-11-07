@@ -31,10 +31,12 @@ export class ConfigFormComponent implements OnInit {
   configForm!: FormGroup;
   configData: any;
 
+
   ngOnInit() {
     this.configForm = this.fb.group({});
     this.service.getSimulateConfigData().subscribe(data => {
     this.configData = data;
+    console.log('Fetched Config Data:', this.configData);
     this.buildForm();
     })
   }

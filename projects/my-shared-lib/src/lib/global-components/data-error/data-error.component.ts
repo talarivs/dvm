@@ -9,6 +9,7 @@ import { MatIconModule } from '@angular/material/icon';
 })
 export class DataErrorComponent {
 
-   @Input() message: string = 'No data found';
+  @Input() message: string = 'No data found';
   @Input() icon: string = 'bar_chart';
+  @Input() height: string = '300px';
 }
