@@ -384,18 +384,15 @@
             else readOnly
           "
         >
-
           <!-- Dropdown -->
           <ng-container *ngIf="column.type === 'dropdown'; else textInput">
-           
-            <!--Use mat-select for MULTISELECT -->
+            <!-- MULTISELECT -->
             <div
               class="multi-select-cell"
               [ngClass]="{
-                'invalid-cell': hasUnmatchedValues(
-                  rows[rowIndex][column.prop],
-                  column.list
-                )
+                'invalid-cell':
+                  column.highlightInvalid &&
+                  hasUnmatchedValues(rows[rowIndex][column.prop], column.list)
               }"
             >
               <mat-form-field
@@ -419,18 +416,20 @@
                   </mat-option>
 
                   <!-- Unmatched (non-blank) options -->
-                  <mat-option
-                    *ngFor="
-                      let unmatched of getUnmatchedValues(
-                        rows[rowIndex][column.prop],
-                        column.list
-                      )
-                    "
-                    [value]="unmatched"
-                    class="unmatched-option"
-                  >
-                    {{ unmatched }} 
-                  </mat-option>
+                  <ng-container *ngIf="column.highlightInvalid">
+                    <mat-option
+                      *ngFor="
+                        let unmatched of getUnmatchedValues(
+                          rows[rowIndex][column.prop],
+                          column.list
+                        )
+                      "
+                      [value]="unmatched"
+                      class="unmatched-option"
+                    >
+                      {{ unmatched }} 
+                    </mat-option>
+                  </ng-container>
                 </mat-select>
               </mat-form-field>
             </div>
@@ -440,10 +439,9 @@
               <div
                 class="single-select-cell"
                 [ngClass]="{
-                  'invalid-cell': hasUnmatchedValues(
-                    rows[rowIndex][column.prop],
-                    column.list
-                  )
+                  'invalid-cell':
+                    column.highlightInvalid &&
+                    hasUnmatchedValues(rows[rowIndex][column.prop], column.list)
                 }"
               >
                 <mat-form-field appearance="outline" class="cell-input">
@@ -461,9 +459,10 @@
                       {{ option.viewValue ? option.viewValue : option }}
                     </mat-option>
 
-                    <!-- Invalid selected value (non-blank only) -->
+                    <!-- Invalid value (only if highlightInvalid is true) -->
                     <mat-option
                       *ngIf="
+                        column.highlightInvalid &&
                         !isBlank(rows[rowIndex][column.prop]) &&
                         !isValueInList(rows[rowIndex][column.prop], column.list)
                       "
@@ -475,78 +474,6 @@
                   </mat-select>
                 </mat-form-field>
               </div>
-            </ng-template>
-
-            <!-- SINGLE SELECT -->
-            <ng-template #normalSelect>
-              <div
-                class="single-select-cell"
-                [ngClass]="{
-                  'invalid-cell': !isValueInList(
-                    rows[rowIndex][column.prop],
-                    column.list
-                  )
-                }"
-              >
-                <mat-form-field appearance="outline" class="cell-input">
-                  <mat-select
-                    [(ngModel)]="rows[rowIndex][column.prop]"
-                    (selectionChange)="
-                      updateCell(rowIndex, column.prop, $event.value)
-                    "
-                  >
-                    <!-- Valid options -->
-                    <mat-option
-                      *ngFor="let option of column.list"
-                      [value]="option.value ? option.value : option"
-                    >
-                      {{ option.viewValue ? option.viewValue : option }}
-                    </mat-option>
-
-                    <!-- Highlight invalid selected value -->
-                    <mat-option
-                      *ngIf="
-                        !isValueInList(rows[rowIndex][column.prop], column.list)
-                      "
-                      [value]="rows[rowIndex][column.prop]"
-                      class="unmatched-option"
-                    >
-                      {{ rows[rowIndex][column.prop] }}
-                    </mat-option>
-                  </mat-select>
-                </mat-form-field>
-              </div>
-            </ng-template>
-
-            <!-- SINGLE SELECT -->
-            <ng-template #normalSelect>
-              <mat-form-field appearance="outline" class="cell-input">
-                <mat-select
-                  [(ngModel)]="rows[rowIndex][column.prop]"
-                  (selectionChange)="
-                    updateCell(rowIndex, column.prop, $event.value)
-                  "
-                >
-                  <!-- Valid options -->
-                  <mat-option
-                    *ngFor="let option of column.list"
-                    [value]="option.value ? option.value : option"
-                  >
-                    {{ option.viewValue ? option.viewValue : option }}
-                  </mat-option>
-
-                  <!-- Highlight invalid selected value -->
-                  <mat-option
-                    *ngIf="
-                      !isValueInList(rows[rowIndex][column.prop], column.list)
-                    "
-                    [value]="rows[rowIndex][column.prop]"
-                    class="unmatched-option"
-                  >
-                    {{ rows[rowIndex][column.prop] }}
-                  </mat-option>
-                </mat-select>
-              </mat-form-field>
             </ng-template>
           </ng-container>
 
