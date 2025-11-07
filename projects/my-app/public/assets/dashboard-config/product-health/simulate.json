@@ -2,8 +2,8 @@
   "dashboard-name": "Basic Simulation",
   "clearGlobalFilters": true,
   "notes": [
-    "S_Xx labelled one is the simulated bubble.",
-    "Please drill down to the lowest level to edit the values"
+    "S_QSKXX_SEG labelled one is the simulated bubble.",
+    "To view simulation changes, please change values for factors lowest in the hierarchy"
   ],
   "customFilters": {
     "content": [
