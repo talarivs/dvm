@@ -35,30 +35,30 @@ export class TopBarComponent {
   private isMenuAreaActive: boolean = false; // New flag to track if mouse is within the menu area
   isLandingPage: boolean = false;
   currentRoute: string = ''; // Variable to track the current route
+  hoveredChildMenu: string | null = null;
 
-  menu:any;
+  menu: any;
 
   // Create a routeMap that maps each route (including submenus) to its main menu key
   routeMap: { [key: string]: string } = {};
-
+  private mapRoutesRecursive(menuItems: MenuItem[], mainMenu: string) {
+    menuItems.forEach(item => {
+      this.routeMap[item.path] = mainMenu;
+      if (item.children) {
+        this.mapRoutesRecursive(item.children, mainMenu);
+      }
+    });
+  }
   constructor(
     private router: Router,
     private keycloakService: KeycloakService,
     private cdr: ChangeDetectorRef,
-    private service:ConfigService
+    private service: ConfigService
   ) {
-    this.menu=this.service.getMenuItems();
-    // Generate the routeMap dynamically by iterating over the menu
+    this.menu = this.service.getMenuItems();
+
     Object.keys(this.menu).forEach(mainMenu => {
-      this.menu[mainMenu].forEach((item: { path: string | number; children: any[]; }) => {
-        this.routeMap[item.path] = mainMenu; // Map each path to its main menu
-        if (item.children) {
-          // If the item has children, map each child path as well
-          item.children.forEach((child: { path: string | number; }) => {
-            this.routeMap[child.path] = mainMenu;
-          });
-        }
-      });
+      this.mapRoutesRecursive(this.menu[mainMenu], mainMenu);
     });
 
     this.router.events
@@ -67,7 +67,7 @@ export class TopBarComponent {
         this.isLandingPage =
           event.urlAfterRedirects === '/' ||
           event.urlAfterRedirects === '/landing-page';
-        this.currentRoute = event.urlAfterRedirects || ''; 
+        this.currentRoute = event.urlAfterRedirects || '';
       });
   }
 
@@ -123,6 +123,7 @@ export class TopBarComponent {
       if (!this.isMenuAreaActive) {
         this.hoveredMenu = null;
         this.hoveredSubMenu = null;
+        this.hoveredChildMenu = null;
         this.cdr.detectChanges();
       }
     }, 200);
@@ -141,6 +142,7 @@ export class TopBarComponent {
       if (!this.isMenuAreaActive) { // Only close if mouse is not in any part of the menu area
         this.hoveredMenu = null;
         this.hoveredSubMenu = null;
+        this.hoveredChildMenu = null;
         this.cdr.detectChanges();
       }
     }, 200);
