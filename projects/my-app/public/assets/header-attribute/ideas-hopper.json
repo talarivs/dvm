@@ -223,10 +223,10 @@
         "highlightInvalid": true,
         "type": "dropdown",
         "list": [
-          0,
-          1,
-          2,
-          3,
+          "0",
+          "1",
+          "2",
+          "3",
           "NA"
         ],
         "tooltip": "imageTooltip",
