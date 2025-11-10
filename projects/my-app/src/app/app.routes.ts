@@ -83,10 +83,16 @@ export const routes: Routes = [
     data: { configFile: 'product-imprvmnt/impr-tracking/set-future-expectations.json' },
   },
   {
-    path: 'spend-analysis',
+    path: 'spend-analysis-overall',
     component: DashboardComponent,
     canActivate: [AuthGuard],
-    data: { configFile: 'current-projects/spend-analysis-summary.json' },
+    data: { configFile: 'current-projects/spend-analysis-summary-overall.json' },
+  },
+   {
+    path: 'spend-analysis-detailed',
+    component: DashboardComponent,
+    canActivate: [AuthGuard],
+    data: { configFile: 'current-projects/spend-analysis-summary-detailed.json' },
   },
   {
     path: 'spend-analysis-view',

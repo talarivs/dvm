@@ -29,12 +29,24 @@ export const Menu: any = {
     {
       name: 'Spend Analysis',
       icon: 'request_quote',
-      path: '/spend-analysis',
+      path: 'spend-analysis-overall',
       children: [
         {
           name: 'Spend Analysis Summary',
           icon: 'dashboard',
-          path: '/spend-analysis',
+          path: 'spend-analysis-overall',
+           children: [
+        {
+          name: 'Spend Analysis Summary-Overall',
+          icon: 'dashboard',
+          path: '/spend-analysis-overall',
+        },
+        {
+          name: 'Spend Analysis Summary-Detailed',
+          icon: 'dashboard',
+          path: '/spend-analysis-detailed',
+        }
+      ]
         },
         {
           name: 'Spends analysis by PHI Parameters',
