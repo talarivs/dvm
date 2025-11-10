@@ -6,9 +6,20 @@
 </h2>
 
 <mat-dialog-content class="dialog-content">
-  <div class="factor-item" *ngFor="let factor of factors">
-    <span>{{ factor.name }}</span>
-    <mat-slide-toggle [(ngModel)]="factor.enabled"></mat-slide-toggle>
+  <div *ngFor="let group of groups" class="factor-group">
+    <div class="group-header">
+      <h5>{{ group.name }}</h5>
+      <mat-slide-toggle [(ngModel)]="group.enabled" (change)="toggleGroup(group)">
+      </mat-slide-toggle>
+    </div>
+
+    <div class="factor-item" *ngFor="let factor of group.factors">
+      <span>{{ factor.name }}</span>
+      <mat-slide-toggle
+        [(ngModel)]="factor.enabled"
+        (change)="updateGroupState(group)">
+      </mat-slide-toggle>
+    </div>
   </div>
 </mat-dialog-content>
 
