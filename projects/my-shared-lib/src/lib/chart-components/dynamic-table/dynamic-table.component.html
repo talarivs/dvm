@@ -392,7 +392,11 @@
               [ngClass]="{
                 'invalid-cell':
                   column.highlightInvalid &&
-                  hasUnmatchedValues(rows[rowIndex][column.prop], column.list)
+                  ((column.mandatory && isBlank(rows[rowIndex][column.prop])) ||
+                    hasUnmatchedValues(
+                      rows[rowIndex][column.prop],
+                      column.list
+                    ))
               }"
             >
               <mat-form-field
@@ -427,7 +431,7 @@
                       [value]="unmatched"
                       class="unmatched-option"
                     >
-                      {{ unmatched }} 
+                      {{ unmatched }}
                     </mat-option>
                   </ng-container>
                 </mat-select>
@@ -441,7 +445,12 @@
                 [ngClass]="{
                   'invalid-cell':
                     column.highlightInvalid &&
-                    hasUnmatchedValues(rows[rowIndex][column.prop], column.list)
+                    ((column.mandatory &&
+                      isBlank(rows[rowIndex][column.prop])) ||
+                      hasUnmatchedValues(
+                        rows[rowIndex][column.prop],
+                        column.list
+                      ))
                 }"
               >
                 <mat-form-field appearance="outline" class="cell-input">
@@ -469,7 +478,7 @@
                       [value]="rows[rowIndex][column.prop]"
                       class="unmatched-option"
                     >
-                      {{ rows[rowIndex][column.prop] }} 
+                      {{ rows[rowIndex][column.prop] }}
                     </mat-option>
                   </mat-select>
                 </mat-form-field>
@@ -480,6 +489,12 @@
           <ng-template #textInput>
             <input
               class="cell-input"
+              [ngClass]="{
+                'invalid-cell-input':
+                  column.highlightInvalid &&
+                  column.mandatory &&
+                  isBlank(rows[rowIndex][column.prop])
+              }"
               [type]="column.type || 'text'"
               [(ngModel)]="rows[rowIndex][column.prop]"
               (ngModelChange)="

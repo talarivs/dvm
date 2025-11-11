@@ -337,3 +337,10 @@
 .invalid-cell mat-form-field:hover {
   box-shadow: 0 0 6px rgba(229, 57, 53, 0.6);
 }
+
+.invalid-cell-input
+{
+  border: 2px solid #e53935 !important;
+  border-radius: 6px;
+  background-color: #ffebee;
+}

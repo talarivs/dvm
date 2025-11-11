@@ -14,7 +14,8 @@
         "width": 600,
         "info": false,
         "editable": true,
-        "mandatory": true
+        "mandatory": true,
+        "highlightInvalid": true
       },
       {
         "name": "Segment",
@@ -549,7 +550,8 @@
         "tooltip": "imageTooltip",
         "editable": true,
         "tooltipUrl": "assets/images/projectscore.png",
-        "mandatory": true
+        "mandatory": true,
+        "highlightInvalid": true
       },
       {
         "name": "Segment",
