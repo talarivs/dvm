@@ -84,10 +84,10 @@ export class HorizontalGroupedBarChartComponent {
   private renderChart(filters?: any): void {
     this.myChart.hideLoading();
 
-    const rawdata:any = this.data.rawData;
+    const rawdata: any = this.data.rawData;
     const selectedModels = filters.final_em;
     const selectedTypes = filters.product_portfolio;
-    const data = rawdata.filter((item:any) => {
+    const data = rawdata.filter((item: any) => {
       const modelMatches =
         selectedModels.includes('All') || selectedModels.length === 0
           ? true
@@ -100,15 +100,15 @@ export class HorizontalGroupedBarChartComponent {
 
       return modelMatches && typeMatches;
     });
-    if(data.length==0)
-    {
-      this.hasError=true
-       this.errorMessage = 'No Data available for the chart.';
+    if (data.length == 0) {
+      this.hasError = true
+      this.errorMessage = 'No Data available for the chart.';
     }
-    else{
-      this.hasError=false
+    else {
+      this.hasError = false
     }
 
+    //single graph
     // const createPlannedSeries = (metric: string, xAxisIndex: number, yAxisIndex: number, gridIndex: number) => ({
     //   name: `Planned`, // Same name for legend grouping
     //   type: "custom",
@@ -229,13 +229,22 @@ export class HorizontalGroupedBarChartComponent {
       data: data.map((d: any, i: any) => [i, d.planned[metric], d.actual[metric]]),
       silent: true,
     });
+    // Compute dynamic grid height based on number of Y-axis items
+    const rowHeight = 40; // pixels per Y-axis interval (adjust as desired)
+    const numRows = data.length;
+    const gridHeight = numRows * rowHeight;
 
+    // Also resize the chart container to fit (optional but recommended)
+    const chartContainer = document.getElementById('chart');
+    if (chartContainer) {
+      chartContainer.style.height = `${gridHeight + 150}px`; // +150 for padding/titles
+    }
     const option = {
       grid: [
-        { left: '5%', top: '6%', width: '22%', height: '85%' }, // CT
-        { left: '28%', top: '6%', width: '22%', height: '85%' }, // Sourcing
-        { left: '51%', top: '6%', width: '22%', height: '85%' }, // Quality
-        { left: '74%', top: '6%', width: '22%', height: '85%' }, // Mfg
+        { left: '5%', top: 50, width: '22%', height: gridHeight }, // CT
+        { left: '28%', top: 50, width: '22%', height: gridHeight }, // Sourcing
+        { left: '51%', top: 50, width: '22%', height: gridHeight }, // Quality
+        { left: '74%', top: 50, width: '22%', height: gridHeight }, // Mfg
       ],
       title: [
         {
@@ -368,6 +377,7 @@ export class HorizontalGroupedBarChartComponent {
               this.typeColors[data[params.dataIndex].type] || '#3BA272',
           },
           barWidth: 20,
+          barCategoryGap: 20,
           label: {
             show: true,
             position: 'inside',

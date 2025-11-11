@@ -13,7 +13,7 @@
                 "prop": "title",
                 "width": 600,
                 "editable": true,
-                "isNull": false
+                "mandatory": true
             },
             {
                 "name": "Segment",
@@ -296,7 +296,7 @@
                 "prop": "title",
                 "width": 600,
                 "editable": true,
-                "isNull": false
+                "mandatory": true
             },
             {
                 "name": "Segment",
@@ -539,7 +539,7 @@
                 "prop": "title",
                 "width": 600,
                 "editable": true,
-                "isNull": false
+                "mandatory": true
             },
             {
                 "name": "Segment",
@@ -783,7 +783,7 @@
                 "prop": "title",
                 "width": 600,
                 "editable": true,
-                "isNull": false
+                "mandatory": true
             },
             {
                 "name": "Segment",

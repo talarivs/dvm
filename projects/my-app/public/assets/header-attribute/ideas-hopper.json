@@ -13,7 +13,7 @@
         "prop": "title",
         "width": 500,
         "editable": true,
-        "isNull": false
+        "mandatory": true
       },
       {
         "name": "Segment",
@@ -108,7 +108,7 @@
             "viewValue": "VPI"
           }
         ],
-        "isNull": false
+        "mandatory": true
       },
       {
         "name": "VPCR Number",
@@ -163,7 +163,7 @@
         "name": "PHI parameter impacted",
         "prop": "final_phi_parameter",
         "editable": true,
-        "isNull": false,
+        "mandatory": true,
         "highlightInvalid": true,
         "type": "dropdown",
         "list": [
@@ -301,7 +301,7 @@
         "prop": "title",
         "width": 500,
         "editable": true,
-        "isNull": false
+        "mandatory": true
       },
       {
         "name": "Segment",
@@ -434,7 +434,7 @@
           "Business Continuity"
         ],
         "info": true,
-        "isNull": false,
+        "mandatory": true,
         "width": 270,
         "tooltipText": "Please select major PHI parameter and NOT multiple"
       },
@@ -509,7 +509,7 @@
         "prop": "title",
         "width": 600,
         "editable": true,
-        "isNull": false
+        "mandatory": true
       },
       {
         "name": "Segment",
