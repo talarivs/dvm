@@ -217,7 +217,7 @@
         >
           <div>
             {{ column.name }}
-            <span *ngIf="column.isNull === false"> **</span>
+            <span *ngIf="column.mandatory === true"> **</span>
           </div>
           <!-- Show total if enabled -->
           <div
