@@ -22,6 +22,7 @@
         "prop": "cleaned_vertical",
         "editable": true,
         "type": "dropdown",
+        "mandatory": true,
         "highlightInvalid": true,
         "width": 200,
         "list": [
@@ -59,6 +60,7 @@
           "V903"
         ],
         "isMultiSelect": true,
+        "mandatory": true,
         "width": 200
       },
       {
@@ -291,25 +293,25 @@
     "attributes": [
       "source",
       "uuid",
-      "vpcr_number",
       "title",
       "cleaned_vertical",
       "final_em",
       "zone",
       "vpcr_type",
+      "vpcr_number",
       "new_carryover",
+      "investment_parts",
+      "investment_people",
+      "investment_testing",
       "investment_estimate",
       "final_phi_parameter",
       "project_need",
-      "final_score",
-      "project_category",
-      "pm_approval",
-      "comment",
       "payback_period",
       "no_of_hurdle_rates_passed",
-      "investment_parts",
-      "investment_testing",
-      "investment_people",
+      "final_score",
+      "pm_approval",
+      "comment",
+      "project_category",
       "is_deleted",
       "revised_implementation_date"
     ]
@@ -326,6 +328,8 @@
         "name": "Program Name",
         "prop": "title",
         "width": 350,
+        "mandatory": true,
+        "highlightInvalid": true,
         "editable": true
       },
       {
@@ -342,6 +346,7 @@
           "MARINE"
         ],
         "isMultiSelect": true,
+        "mandatory": true,
         "width": 200
       },
       {
@@ -370,6 +375,7 @@
           "V903"
         ],
         "isMultiSelect": true,
+        "mandatory": true,
         "width": 200
       },
       {
@@ -441,6 +447,7 @@
         "width": 250,
         "editable": true,
         "highlightInvalid": true,
+        "mandatory": true,
         "type": "dropdown",
         "list": [
           {
@@ -473,8 +480,7 @@
           "Business Continuity"
         ],
         "info": true,
-        "tooltipText": "Please select major PHI parameter and NOT multiple",
-        "mandatory": true
+        "tooltipText": "Please select major PHI parameter and NOT multiple"
       },
       {
         "name": "NPV",
@@ -520,23 +526,24 @@
     "attributes": [
       "source",
       "uuid",
-      "vpcr_number",
       "title",
+      "vpcr_number",
       "cleaned_vertical",
       "final_em",
       "zone",
+      "new_carryover",
       "type_vpc_lpr_vpi_myc",
       "next_m_gate_v_gate",
       "investment_estimate",
       "final_phi_parameter",
-      "project_need",
       "calculated_npv_for_vpcr",
       "payback_period",
       "comment",
       "project_category",
       "is_deleted",
-      "new_carryover",
-      "revised_implementation_date"
+      "revised_implementation_date",
+      "project_need"
+
     ]
   },
   "pps/implementation": {
@@ -704,6 +711,7 @@
         "name": "Issue Name",
         "prop": "title",
         "width": 350,
+        "mandatory": true,
         "editable": true
       },
       {
@@ -711,6 +719,7 @@
         "prop": "cleaned_vertical",
         "editable": true,
         "highlightInvalid": true,
+        "mandatory": true,
         "type": "dropdown",
         "list": [
           "MINING",
@@ -726,6 +735,7 @@
         "name": "Platform",
         "prop": "final_em",
         "editable": true,
+        "mandatory": true,
         "highlightInvalid": true,
         "type": "dropdown",
         "list": [
@@ -842,23 +852,23 @@
     ],
     "attributes": [
       "source",
-      "revised_implementation_date",
       "uuid",
-      "vpcr_number",
       "title",
       "cleaned_vertical",
       "final_em",
+      "new_carryover",
       "region",
       "number_of_failures",
       "status_cleaned",
       "investment_estimate",
+      "revised_implementation_date",
       "criticality",
       "pm_approval",
       "comment",
       "project_category",
       "is_deleted",
-      "new_carryover",
-      "next_m_gate_v_gate"
+      "next_m_gate_v_gate",
+      "vpcr_number"
     ]
   }
 }

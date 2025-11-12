@@ -29,6 +29,7 @@
           "MARINE"
         ],
         "isMultiSelect": true,
+        "mandatory": true,
         "width": 200
       },
       {
@@ -57,6 +58,7 @@
           "V903"
         ],
         "isMultiSelect": true,
+        "mandatory": true,
         "width": 200
       },
       {
@@ -308,6 +310,7 @@
         "prop": "cleaned_vertical",
         "editable": true,
         "highlightInvalid": true,
+        "mandatory": true,
         "type": "dropdown",
         "list": [
           "MINING",
@@ -344,6 +347,7 @@
           "V903"
         ],
         "isMultiSelect": true,
+        "mandatory": true,
         "highlightInvalid": true,
         "width": 200
       },
@@ -435,6 +439,7 @@
         ],
         "info": true,
         "mandatory": true,
+        "highlightInvalid": true,
         "width": 270,
         "tooltipText": "Please select major PHI parameter and NOT multiple"
       },
@@ -515,6 +520,7 @@
         "name": "Segment",
         "prop": "cleaned_vertical",
         "editable": true,
+        "mandatory": true,
         "type": "dropdown",
         "list": [
           "MINING",
@@ -531,6 +537,7 @@
         "name": "Platform",
         "prop": "final_em",
         "editable": true,
+        "mandatory": true,
         "type": "dropdown",
         "list": [
           "855 GAS",
@@ -654,6 +661,7 @@
       {
         "name": "Project/Issue Name",
         "prop": "title",
+        "mandatory": true,
         "width": 380,
         "editable": true
       },
@@ -661,6 +669,7 @@
         "name": "Segment",
         "prop": "cleaned_vertical",
         "editable": true,
+        "mandatory": true,
         "type": "dropdown",
         "highlightInvalid": true,
         "list": [
@@ -699,6 +708,7 @@
           "V903"
         ],
         "isMultiSelect": true,
+        "mandatory": true,
         "width": 200
       },
       {

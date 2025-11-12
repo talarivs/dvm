@@ -503,7 +503,6 @@
             "cleaned_vertical",
             "final_em",
             "zone",
-            "vpcr_type",
             "emissions",
             "status_cleaned",
             "payback_period",
@@ -522,7 +521,9 @@
             "project_category",
             "is_deleted", 
             "pm_approval",
-            "vpcr_number"
+            "vpcr_number",
+            "vpcr_type"
+
         ]
     },
     "pps/implementation": {
@@ -990,7 +991,6 @@
             "cleaned_vertical",
             "final_em",
             "zone",
-            "vpcr_type",
             "emissions",
             "status_cleaned",
             "payback_period",
@@ -1009,7 +1009,9 @@
             "project_category",
             "is_deleted", 
             "pm_approval",
-            "vpcr_number"
+            "vpcr_number",
+            "vpcr_type"
+
         ]
     }
 }
