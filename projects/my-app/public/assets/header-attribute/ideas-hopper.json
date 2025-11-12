@@ -266,28 +266,29 @@
     ],
     "attributes": [
       "source",
-      "revised_implementation_date",
       "uuid",
-      "vpcr_number",
       "title",
       "cleaned_vertical",
       "final_em",
       "zone",
       "vpcr_type",
-      "new_carryover",
+      "vpcr_number",
+      "project_need",
+      "investment_parts",
+      "investment_people",
+      "investment_testing",
       "investment_estimate",
       "final_phi_parameter",
-      "project_need",
-      "final_score",
-      "project_category",
-      "comment",
-      "pm_approval",
-      "investment_parts",
-      "investment_testing",
-      "investment_people",
+      "payback_period",
       "no_of_hurdle_rates_passed",
+      "final_score",
+      "comment",
+      "project_category",
+      "pm_approval",
       "is_deleted",
-      "payback_period"
+      "revised_implementation_date",
+      "new_carryover"
+      
     ]
   },
   "vpi": {
@@ -486,9 +487,7 @@
     ],
     "attributes": [
       "source",
-      "revised_implementation_date",
       "uuid",
-      "vpcr_number",
       "title",
       "cleaned_vertical",
       "final_em",
@@ -497,13 +496,16 @@
       "next_m_gate_v_gate",
       "investment_estimate",
       "final_phi_parameter",
-      "project_need",
       "calculated_npv_for_vpcr",
       "payback_period",
-      "project_category",
-      "pm_approval",
       "comment",
-      "is_deleted"
+      "project_category",
+      "is_deleted",
+      "pm_approval",
+      "project_need",
+      "vpcr_number",
+      "revised_implementation_date"
+
     ]
   },
   "pps/implementation": {
@@ -795,20 +797,20 @@
     "attributes": [
       "source",
       "uuid",
-      "vpcr_number",
       "title",
       "cleaned_vertical",
       "final_em",
       "region",
+      "number_of_failures",
       "status_cleaned",
       "investment_estimate",
       "revised_implementation_date",
       "criticality",
-      "project_category",
-      "comment",
       "pm_approval",
-      "number_of_failures",
-      "is_deleted"
+      "comment",
+      "project_category",
+      "is_deleted",
+      "vpcr_number"
     ]
   }
 }
