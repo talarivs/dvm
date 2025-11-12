@@ -74,12 +74,12 @@
                     "widgetId": "growth",
                     "type": "horizontal-grouped-bar-chart",
                     "title": "Spend Allocation Realization-Growth",
-                    "class": " col-12 col-md-6 col-sm-12 col-lg-12",
+                    "class": " col-12 col-md-6 col-sm-12 col-lg-12 mb-2",
                     "apiUrl": "/api/v1/phm",
                     "functionName": "SpendEffectivenessRead",
                     "xAxis": "Spend ($M)",
                     "yAxis": "Spend Effectiveness",
-                    "height": "60vh",
+                    "height": "20vh",
                     "responseKey": "responseData",
                     "rawData": [
                         {
@@ -120,7 +120,7 @@
                     "widgetId": "core/niche",
                     "type": "horizontal-grouped-bar-chart",
                     "title": "Spend Allocation Realization -Core/Niche",
-                    "class": " col-12 col-md-6 col-sm-12 col-lg-12",
+                    "class": " col-12 col-md-6 col-sm-12 col-lg-12 mb-2",
                     "apiUrl": "/api/v1/phm",
                     "functionName": "SpendEffectivenessRead",
                     "xAxis": "Spend ($M)",
@@ -278,12 +278,12 @@
                     "widgetId": "harvest/transition",
                     "type": "horizontal-grouped-bar-chart",
                     "title": "Spend Allocation Realization-Harvest/Transition",
-                    "class": " col-12 col-md-6 col-sm-12 col-lg-12",
+                    "class": "col-12 col-md-6 col-sm-12 col-lg-12 mb-2",
                     "apiUrl": "/api/v1/phm",
                     "functionName": "SpendEffectivenessRead",
                     "xAxis": "Spend ($M)",
                     "yAxis": "Spend Effectiveness",
-                    "height": "60vh",
+                    "height": "30vh",
                     "responseKey": "responseData",
                     "rawData": [
                         {

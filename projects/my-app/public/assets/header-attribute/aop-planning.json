@@ -14,7 +14,8 @@
         "width": 600,
         "info": false,
         "editable": true,
-        "isNull": false
+        "mandatory": true,
+        "highlightInvalid": true
       },
       {
         "name": "Segment",
@@ -109,7 +110,7 @@
           }
         ],
         "highlightInvalid": true,
-        "isNull": false
+        "mandatory": true
       },
       {
         "name": "Project Number",
@@ -200,7 +201,7 @@
         ],
         "info": true,
         "tooltipText": "Please select major PHI parameter and NOT multiple",
-        "isNull": false
+        "mandatory": true
       },
       {
         "name": "Project Need",
@@ -473,7 +474,7 @@
         ],
         "info": true,
         "tooltipText": "Please select major PHI parameter and NOT multiple",
-        "isNull": false
+        "mandatory": true
       },
       {
         "name": "NPV",
@@ -549,7 +550,8 @@
         "tooltip": "imageTooltip",
         "editable": true,
         "tooltipUrl": "assets/images/projectscore.png",
-        "isNull": false
+        "mandatory": true,
+        "highlightInvalid": true
       },
       {
         "name": "Segment",
