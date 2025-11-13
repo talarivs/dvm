@@ -1,7 +1,7 @@
 {
   "dashboard-name": "Advanced Simulation",
   "buttons": {
-    "label": "Config Settings",
+    "label": "Change Parameters",
     "type": "popup",
     "componentName": "ConfigComponent"
   },
