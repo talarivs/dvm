@@ -458,7 +458,7 @@ export class QuadBubbleChartComponent implements OnInit {
           },
         };
       }),
-      symbolSize: (d: any) => this.normalizeSize(d[2], 10, 60, data) || 40,
+      symbolSize: (d: any) => this.normalizeSize(d[2], 10, 60, data) || 10,
     }));
   }
 
