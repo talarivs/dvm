@@ -84,70 +84,104 @@ export class TreeDrillDownComponent {
   private bubbleClickSub?: Subscription;
   showCard = true;
 
-  ngAfterViewInit() {
-    this.service.getScores().subscribe((scores) => {
-      this.scores = scores;
-    });
-    this.service.drilldownTiltle$.subscribe((data: any) => {
+ngAfterViewInit() {
+  // Basic data subscriptions
+  this.initScores();
+  this.initTitle();
+  this.initDefinitions();
+
+  if (this.data?.close) {
+    this.initBubbleClick();
+  }
+
+  if (this.data?.generatedData) {
+    this.initGeneratedDataFlow();
+  } else if (this.data?.updateOnclick) {
+    this.initDrilldownDataSubscription();
+  } else {
+    this.initFilterSubscription();
+  }
+}
+
+
+private initScores() {
+  this.service.getScores()
+    .pipe(takeUntil(this.destroy$))
+    .subscribe(scores => this.scores = scores);
+}
+
+private initTitle() {
+  this.service.drilldownTiltle$
+    .pipe(takeUntil(this.destroy$))
+    .subscribe(data => {
       if (data) {
+        this.loading=true;
         this.title = data;
         this.cdr.detectChanges();
       }
     });
-    this.service.getDef().subscribe((def) => {
-      this.def = def;
+}
+
+private initDefinitions() {
+  this.service.getDef()
+    .pipe(takeUntil(this.destroy$))
+    .subscribe(def => this.def = def);
+}
+
+private initBubbleClick() {
+  this.bubbleClickSub = this.service.bubbleClick$
+    .pipe(takeUntil(this.destroy$))
+    .subscribe(widgetId => {
+      this.showCard = widgetId === this.data.showOnSelectionOf;
+      this.cdr.detectChanges();
     });
-    if (this.data?.close) {
-        this.bubbleClickSub = this.service.bubbleClick$.subscribe(
-          (widgetId) => {
-            this.showCard = widgetId === this.data.showOnSelectionOf;
-            this.cdr.detectChanges();
-          }
-        );
+}
+
+private initGeneratedDataFlow() {
+  this.hasError = true;
+  this.errorMessage = "Generate Scenarios";
+
+  this.filterState.scenarioGeneration$
+    .pipe(takeUntil(this.destroy$))
+    .subscribe(scenarioPayload => {
+      console.log(scenarioPayload)
+      this.errorMessage = "Generating...";
+      this.loading = true;
+      this.generateDrillDown(scenarioPayload);
+    });
+
+  this.initDrilldownDataSubscription();
+}
+
+private initDrilldownDataSubscription() {
+  this.service.drilldownData$
+    .pipe(takeUntil(this.destroy$))
+    .subscribe((newData: any) => {
+      if (newData?.data) {
+        if (this.previousExpansionState.length) {
+          this.reapplyExpandedState(newData.data, this.previousExpansionState);
+        }
+        this.scoreTree = [...newData.data];
+        this.previousExpansionState = JSON.parse(JSON.stringify(newData.data));
+        this.loading=false;
+        this.cdr.detectChanges();
       }
-    if (this.data.generatedData) {
-      this.hasError = true;
-      this.errorMessage = "Generate Scenarios"
-      this.filterState.scenarioGeneration$
-        .pipe(takeUntil(this.destroy$))
-        .subscribe((scenarioPayload) => {
-          this.errorMessage = "Generating..."
-          this.loading = true;
-          this.generateDrillDown(scenarioPayload);
-        });
-    } else {
-      if (this.data.updateOnclick) {
-        this.service.drilldownData$.subscribe((newData: any) => {
-          if (newData?.data) {
-            // Reapply expanded state
-            if (this.previousExpansionState.length) {
-              this.reapplyExpandedState(
-                newData.data,
-                this.previousExpansionState
-              );
-            }
-            this.scoreTree = [...newData.data];
-            this.previousExpansionState = JSON.parse(
-              JSON.stringify(newData.data)
-            ); // Save for future
-            this.cdr.detectChanges();
-          }
-        });
-      } else {
-        this.filterState.filters$
-          .pipe(
-            // short delay to collect rapid emissions
-            auditTime(1000),
-            filter((filters) => filters !== null && filters !== undefined),
-            takeUntil(this.destroy$)
-          )
-          .subscribe((filters) => {
-            this.filters = { ...filters.filter };
-            this.loadAndRenderChart(filters.filter);
-          });
-      }
-    }
-  }
+    });
+}
+
+private initFilterSubscription() {
+  this.filterState.filters$
+    .pipe(
+      auditTime(1000),
+      filter(filters => !!filters),
+      takeUntil(this.destroy$)
+    )
+    .subscribe(filters => {
+      this.filters = { ...filters.filter };
+      this.loadAndRenderChart(filters.filter);
+    });
+}
+
 
   generateDrillDown(scenarioPayload: any) {
     this.service
