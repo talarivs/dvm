@@ -1,5 +1,12 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectorRef, Component, EventEmitter, Input, Output, ViewChild } from '@angular/core';
+import {
+  ChangeDetectorRef,
+  Component,
+  EventEmitter,
+  Input,
+  Output,
+  ViewChild,
+} from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -40,7 +47,7 @@ import { MatMenuModule, MatMenuTrigger } from '@angular/material/menu';
     MatTooltipModule,
     MatRadioModule,
     MtxTooltipModule,
-    MatMenuModule
+    MatMenuModule,
   ],
   templateUrl: './dynamic-table.component.html',
   styleUrl: './dynamic-table.component.scss',
@@ -72,6 +79,7 @@ export class DynamicTableComponent {
   note: string = '';
   changed = false;
   originalRows: any[] = [];
+  showInvalidOnly = false;
   columnFilters: any = {};
 
   constructor(
@@ -178,7 +186,6 @@ export class DynamicTableComponent {
     return this.selectedRows.length > 0 && !this.isAllSelected();
   }
 
-
   NotInM: boolean = false;
 
   private loadAndRenderChart(filters?: any): void {
@@ -209,7 +216,6 @@ export class DynamicTableComponent {
             };
             this.getRows();
           } else {
-            console.log(`No data found for filter key: ${filterKey}`);
             this.data.attributeNames = [];
             this.data.headers = [];
             this.NotInM = false;
@@ -271,18 +277,21 @@ export class DynamicTableComponent {
     this.cdr.detectChanges();
   }
 
-
   highlightIndex = -1;
   indexMap = new Map<string, number>();
 
   computeHighlightIndex() {
-    if (this.availableBudget == null || !this.data.highlightKey || !this.rows?.length) {
+    if (
+      this.availableBudget == null ||
+      !this.data.highlightKey ||
+      !this.rows?.length
+    ) {
       this.highlightIndex = -1;
       this.indexMap.clear();
       return;
     }
 
-    // Sort rows by final_score descending 
+    // Sort rows by final_score descending
     this.rows.sort((a, b) => {
       const scoreA = parseFloat(a.final_score);
       const scoreB = parseFloat(b.final_score);
@@ -318,8 +327,6 @@ export class DynamicTableComponent {
     this.rows = [...this.rows];
   }
 
-
-
   // Called by ngx-datatable for each row
   getRowClass = (row: any) => {
     if (this.highlightIndex === -1 || !row?.uuid) return '';
@@ -329,7 +336,6 @@ export class DynamicTableComponent {
 
     return index <= this.highlightIndex ? 'highlight-row' : '';
   };
-
 
   getRows() {
     this.data.costFilter = this.data.costFilter ? this.selectedFilters : null;
@@ -434,7 +440,12 @@ export class DynamicTableComponent {
     this.updateCell(rowIndex, prop, parsedValue);
   }
 
-  onSelectChange(event: any, rowIndex: number, prop: string, column: any): void {
+  onSelectChange(
+    event: any,
+    rowIndex: number,
+    prop: string,
+    column: any
+  ): void {
     if (column.isMultiSelect) {
       this.rows[rowIndex][prop] = Array.isArray(event) ? event : [event];
     } else {
@@ -443,7 +454,6 @@ export class DynamicTableComponent {
 
     this.updateCell(rowIndex, prop, this.rows[rowIndex][prop]);
   }
-
 
   updateCell(rowIndex: number, prop: string, value: any) {
     this.rows[rowIndex][prop] = value;
@@ -525,7 +535,9 @@ export class DynamicTableComponent {
       }
     } else {
       // Remove unchecked filter
-      this.selectedFilters = this.selectedFilters.filter((f: any) => f !== filter);
+      this.selectedFilters = this.selectedFilters.filter(
+        (f: any) => f !== filter
+      );
     }
 
     // Reload your chart with the updated active filters
@@ -563,7 +575,10 @@ export class DynamicTableComponent {
     ) {
       const invalidRows = changedRows.filter(
         (row: any) =>
-          !row.is_deleted && (!row['vpcr_type'] && (!row['title'] || row['title'].trim() === '') && !row['phi_parameter_impacted'])
+          !row.is_deleted &&
+          !row['vpcr_type'] &&
+          (!row['title'] || row['title'].trim() === '') &&
+          !row['phi_parameter_impacted']
       );
       if (invalidRows.length > 0) {
         this.isLoading = false;
@@ -735,7 +750,10 @@ export class DynamicTableComponent {
     return `align-${align}`;
   }
   getColumnTotal(columnKey: string): number {
-    const data = this.selectedRows && this.selectedRows.length > 0 ? this.selectedRows : this.rows;
+    const data =
+      this.selectedRows && this.selectedRows.length > 0
+        ? this.selectedRows
+        : this.rows;
     if (data.length === 0) return 0;
 
     return data.reduce((sum: number, row: any) => {
@@ -745,8 +763,8 @@ export class DynamicTableComponent {
   }
 
   applyFilters(event?: string) {
-    this.rows = this.originalRows.filter(row => {
-      return Object.keys(this.columnFilters).every(col => {
+    this.rows = this.originalRows.filter((row) => {
+      return Object.keys(this.columnFilters).every((col) => {
         const selectedValues = this.columnFilters[col];
         if (!selectedValues || selectedValues.length === 0) return true;
 
@@ -755,7 +773,7 @@ export class DynamicTableComponent {
         // If the cell has multiple values (multi-select)
         if (Array.isArray(cellValue)) {
           // Check if any selected value matches any in cellValue
-          return cellValue.some(v => selectedValues.includes(v));
+          return cellValue.some((v) => selectedValues.includes(v));
         }
 
         // For single values, simple includes check
@@ -769,7 +787,7 @@ export class DynamicTableComponent {
   }
 
   clearAllFilters() {
-    Object.keys(this.columnFilters).forEach(key => {
+    Object.keys(this.columnFilters).forEach((key) => {
       this.columnFilters[key] = [];
     });
     this.searchText = '';
@@ -791,7 +809,9 @@ export class DynamicTableComponent {
     if (checked) {
       this.columnFilters[column].push(value);
     } else {
-      this.columnFilters[column] = this.columnFilters[column].filter((v: any) => v !== value);
+      this.columnFilters[column] = this.columnFilters[column].filter(
+        (v: any) => v !== value
+      );
     }
   }
 
@@ -834,7 +854,6 @@ export class DynamicTableComponent {
     );
   }
 
-
   isValueChecked(columnProp: string | undefined, value: any): boolean {
     if (!columnProp) return false;
     return this.columnFilters[columnProp]?.includes(value) ?? false;
@@ -856,7 +875,6 @@ export class DynamicTableComponent {
     // Open the new menu
     trigger.openMenu();
   }
-
 
   closeMenu(event?: Event) {
     event?.stopPropagation();
@@ -893,7 +911,9 @@ export class DynamicTableComponent {
     if (!columnProp) return false;
     const allValues = this.getUniqueValues(columnProp);
     const selectedValues = this.columnFilters[columnProp] || [];
-    return allValues.length > 0 && allValues.every(v => selectedValues.includes(v));
+    return (
+      allValues.length > 0 && allValues.every((v) => selectedValues.includes(v))
+    );
   }
 
   /** Check if partially selected */
@@ -901,7 +921,9 @@ export class DynamicTableComponent {
     if (!columnProp) return false;
     const allValues = this.getUniqueValues(columnProp);
     const selectedValues = this.columnFilters[columnProp] || [];
-    return selectedValues.length > 0 && selectedValues.length < allValues.length;
+    return (
+      selectedValues.length > 0 && selectedValues.length < allValues.length
+    );
   }
 
   /** Toggle all selections */
@@ -918,30 +940,70 @@ export class DynamicTableComponent {
     }
   }
 
-//Highlighting unmatched values in dropdown columns
+  //Highlighting unmatched values in dropdown columns
 
-isBlank(value: any): boolean {
-  return value === null || value === undefined || value === '';
-}
-
-isValueInList(value: any, list: any[]): boolean {
-  if (this.isBlank(value)) return true; // ignore blanks
-  return list.some(opt => (opt.value ?? opt) === value);
-}
-
-getUnmatchedValues(values: any[], list: any[]): any[] {
-  if (!Array.isArray(values)) return [];
-  const validValues = list.map(opt => opt.value ?? opt);
-  return values.filter(v => !this.isBlank(v) && !validValues.includes(v));
-}
-
-hasUnmatchedValues(values: any, list: any[]): boolean {
-  if (Array.isArray(values)) {
-    return this.getUnmatchedValues(values, list).length > 0;
-  } else {
-    return !this.isBlank(values) && !this.isValueInList(values, list);
+  isBlank(value: any): boolean {
+    return value === null || value === undefined || value === '';
   }
-}
-//-----------------------------------------------------
 
+  isValueInList(value: any, list: any[]): boolean {
+    if (this.isBlank(value)) return true; // ignore blanks
+    return list.some((opt) => (opt.value ?? opt) === value);
+  }
+
+  getUnmatchedValues(values: any[], list: any[]): any[] {
+    if (!Array.isArray(values)) return [];
+    const validValues = list.map((opt) => opt.value ?? opt);
+    return values.filter((v) => !this.isBlank(v) && !validValues.includes(v));
+  }
+
+  hasUnmatchedValues(values: any, list: any[]): boolean {
+    if (Array.isArray(values)) {
+      return this.getUnmatchedValues(values, list).length > 0;
+    } else {
+      return !this.isBlank(values) && !this.isValueInList(values, list);
+    }
+  }
+  //-----------------------------------------------------
+
+  isCellInvalid(row: any, column: any) {
+    // If neither highlightInvalid nor mandatory+highlightInvalid applies → valid
+    if (!column.highlightInvalid) return false;
+
+    const value = row[column.prop];
+
+    // Mandatory blank (only if highlightInvalid=true)
+    if (column.mandatory && this.isBlank(value)) {
+      return true;
+    }
+
+    // Dropdown logic
+    if (column.type === 'dropdown') {
+      if (column.isMultiSelect) {
+        return this.hasUnmatchedValues(value, column.list);
+      } else {
+        return !this.isValueInList(value, column.list);
+      }
+    }
+    return false;
+  }
+
+  isRowInvalid(row: any) {
+    return this.data.headers.some((col: any) => {
+      if (!col.highlightInvalid) return false;
+      return this.isCellInvalid(row, col);
+    });
+  }
+
+  toggleInvalidFilter() {
+    this.showInvalidOnly = !this.showInvalidOnly;
+    this.applyInvalidFilter();
+  }
+  applyInvalidFilter() {
+    if (this.showInvalidOnly) {
+      this.rows = this.originalRows.filter((row) => this.isRowInvalid(row));
+    } else {
+      this.rows = [...this.originalRows]; // reset
+    }
+  }
 }
