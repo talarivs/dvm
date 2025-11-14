@@ -144,7 +144,8 @@
                                     "setExtrakey": true,
                                     "deleteKeys": [
                                         "version"
-                                    ]
+                                    ],
+                                    "skipColorLevels":[3]
                                 }
                             ]
                         }
