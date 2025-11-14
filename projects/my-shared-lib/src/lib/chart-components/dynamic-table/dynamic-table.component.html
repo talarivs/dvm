@@ -88,6 +88,16 @@
 
   <div class="tool-box">
     <mat-icon
+      *ngIf="isEditMode"
+      class="toolbar-item"
+      matTooltip="Show Only Invalid Rows"
+      (click)="toggleInvalidFilter()"
+      [ngClass]="{ 'active-filter': showInvalidOnly }"
+      style="cursor: pointer"
+    >
+      error_outline
+    </mat-icon>
+    <mat-icon
       *ngIf="data.downloadDataUrl"
       class="toolbar-item"
       matTooltip="Download Data"

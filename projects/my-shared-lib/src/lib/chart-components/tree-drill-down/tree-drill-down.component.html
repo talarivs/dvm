@@ -161,20 +161,13 @@
                     disabled="true"
                     [value]="node.score"
                     [ngStyle]="
-                      !data.editable && scores?.includes(node.name)
-                        ? {
-                            'background-color':
-                              node.score >= 0 && node.score < 4
-                                ? '#c4312b'
-                                : node.score >= 4 && node.score < 8
-                                ? '#FFFF66'
-                                : node.score >= 8 && node.score <= 10
-                                ? '#4CAF50'
-                                : '#adacac90'
-                          }
+                      !data.editable &&
+                      scores?.includes(node.name)
+                        ? getScoreColor(node.score)
                         : { 'background-color': '#adacac90' }
                     "
                   />
+
                   <input
                     *ngIf="
                       data.periodType === 'combined' ||
@@ -187,21 +180,10 @@
                     [value]="node.simulatedScore"
                     disabled="true"
                     [ngStyle]="
-                      !data.editable && scores?.includes(node.name)
-                        ? {
-                            'background-color':
-                              node.simulatedScore != null &&
-                              node.simulatedScore >= 0 &&
-                              node.simulatedScore < 4
-                                ? '#c4312b'
-                                : node.simulatedScore >= 4 &&
-                                  node.simulatedScore < 8
-                                ? '#FFFF66'
-                                : node.simulatedScore >= 8 &&
-                                  node.simulatedScore <= 10
-                                ? '#4CAF50'
-                                : '#adacac90'
-                          }
+                      !data.editable &&
+                      scores?.includes(node.name) &&
+                      !data.skipColorLevels?.includes(level)
+                        ? getScoreColor(node.simulatedScore)
                         : { 'background-color': '#adacac90' }
                     "
                   />

@@ -81,6 +81,7 @@ export class BubbleChartComponent implements AfterViewInit, OnDestroy {
     // window.addEventListener('resize', this.resizeChart);
     //     },
     //   });
+
     this.renderChart()
   }
 
@@ -269,8 +270,6 @@ export class BubbleChartComponent implements AfterViewInit, OnDestroy {
 
   }
 
-
-
   private renderChart(chartData?: any): void {
     this.chartData = this.filterData()
     const option = {
@@ -282,19 +281,40 @@ export class BubbleChartComponent implements AfterViewInit, OnDestroy {
       tooltip: {
         show: true,
         trigger: 'item',
+        confine: true,
+        enterable: true,
         formatter: (params: any) => {
-          const x = params.value[0];
-          const y = params.value[1];
-          const label = params.value[2];
+          const id = "mini-" + Math.random().toString(36).substring(2);
+          const tooltipWidth = 60;
+          const tooltipHeight = 30;
+          setTimeout(() => {
+            this.renderMiniChart(id, params);
+          }, 0);
+
           return `
-          <div>
-            <strong>${label || ''}</strong><br/>
-            ${this.data.xAxis}: ${x}<br/>
-            ${this.data.yAxis}: ${y}
-          </div>
-        `;
+      <div style="
+        width:${tooltipWidth}vw;
+        height:${tooltipHeight}vh;
+      ">
+
+        <div style="font-weight:600; margin-bottom:8px;">
+          ${params.data[2]}
+        </div>
+
+        <div style="margin-bottom:10px;">
+          ${this.data.xAxis}: ${params.data[0]} <br>
+          ${this.data.yAxis}: ${params.data[1]}
+        </div>
+
+        <div id="${id}"
+             style="width:100%; height:40%; border:1px solid #ccc; border-radius:4px;padding-top:8px">
+        </div>
+      </div>
+    `;
         }
       },
+
+
       xAxis: {
         name: this.data.xAxis,
         type: 'value',
@@ -347,6 +367,333 @@ export class BubbleChartComponent implements AfterViewInit, OnDestroy {
     setTimeout(() => this.myChart.hideLoading(), 500);
   }
 
+  private renderMiniChart(id: any, params: any): void {
+    const el = document.getElementById(id);
+    if (!el) return;
+
+    const miniChart = echarts.init(el);
+
+    const rawdata: any = this.data.rawData;
+    const label = params.data[2];
+    const model = label.split(" ").pop();
+    const data = rawdata.filter((item: any) => {
+      const modelMatches = item.model == model;
+      return modelMatches;
+    });
+
+    const createPlannedSeries = (
+      metric: string,
+      xAxisIndex: number,
+      yAxisIndex: number,
+      gridIndex: number
+    ) => ({
+      name: `Planned`,
+      type: 'custom',
+      xAxisIndex,
+      yAxisIndex,
+      gridIndex,
+      z: 1000,
+      renderItem: (params: any, api: any) => {
+        const yIndex = api.value(0);
+        const plannedValue = api.value(1);
+        const actualValue = api.value(2);
+
+        const coordPlanned = api.coord([plannedValue, yIndex]);
+
+        const barWidth = 20; // Must match barWidth in actual series
+        const barCenterOffset = barWidth / 2;
+
+        const plannedLineColor = '#444343cc';
+
+        const labelOffsetX = plannedValue > actualValue ? 5 : -25;
+
+        return {
+          type: 'group',
+          children: [
+            // Vertical dotted line
+            {
+              type: 'line',
+              shape: {
+                x1: coordPlanned[0],
+                y1: coordPlanned[1] - barCenterOffset,
+                x2: coordPlanned[0],
+                y2: coordPlanned[1] + barCenterOffset,
+              },
+              style: {
+                stroke: plannedLineColor,
+                lineWidth: 2,
+                lineDash: [4, 4],
+              },
+              z: 1000,
+            },
+            // Label
+            {
+              type: 'text',
+              style: {
+                text: `${plannedValue}%`,
+                x: coordPlanned[0] + 5, // offset slightly to avoid overlap
+                y: coordPlanned[1], // center vertically
+                fill: plannedLineColor,
+                font: '12px sans-serif',
+                align: 'left', // ensures horizontal alignment
+                verticalAlign: 'middle', // ensures vertical centering
+              },
+              z: 1000,
+            },
+          ],
+        };
+      },
+      data: data.map((d: any, i: any) => [i, d.planned[metric], d.actual[metric]]),
+      silent: true,
+    });
+    // Compute dynamic grid height based on number of Y-axis items
+    const rowHeight = 40; // pixels per Y-axis interval (adjust as desired)
+    const numRows = data.length;
+    const gridHeight = numRows * rowHeight;
+
+    // Also resize the chart container to fit (optional but recommended)
+    const chartContainer = document.getElementById('chart');
+    if (chartContainer) {
+      chartContainer.style.height = `${gridHeight + 150}px`; // +150 for padding/titles
+    }
+    const option = {
+      grid: [
+        { left: '8%', top: 30, width: '22%', height: gridHeight }, // CT
+        { left: '31%', top: 30, width: '22%', height: gridHeight }, // Sourcing
+        { left: '54%', top: 30, width: '22%', height: gridHeight }, // Quality
+        { left: '77%', top: 30, width: '22%', height: gridHeight }, // Mfg
+      ],
+      title: [
+        {
+          text: 'Customer Tailoring',
+          left: '16%',
+          top: -5,
+          textAlign: 'center',
+          textStyle: { fontSize: 14, fontWeight: 'bold' },
+        },
+        {
+          text: 'Sourcing',
+          left: '39%',
+          top: -5,
+          textAlign: 'center',
+          textStyle: { fontSize: 14, fontWeight: 'bold' },
+        },
+        {
+          text: 'Quality',
+          left: '62%',
+          top: -5,
+          textAlign: 'center',
+          textStyle: { fontSize: 14, fontWeight: 'bold' },
+        },
+        {
+          text: 'Manufacturing',
+          left: '85%',
+          top: -5,
+          textAlign: 'center',
+          textStyle: { fontSize: 14, fontWeight: 'bold' },
+        },
+      ],
+      xAxis: [
+        {
+          type: 'value',
+          name: 'CT',
+          gridIndex: 0,
+          max: 100,
+          show: false,
+        },
+        {
+          type: 'value',
+          name: 'Sourcing',
+          gridIndex: 1,
+          max: 100,
+          show: false,
+        },
+        { type: 'value', name: 'Quality', gridIndex: 2, max: 100, show: false },
+        { type: 'value', name: 'Mfg', gridIndex: 3, max: 100, show: false },
+      ],
+      yAxis: [
+        {
+          type: 'category',
+          data: data.map((d: { model: any; }) => d.model),
+          gridIndex: 0,
+          show: true, // must be true for split lines
+          axisTick: { show: false }, // hide ticks
+          axisLabel: {
+            show: true,
+            fontWeight: 'bold',
+            fontSize: 12,
+            color: '#000',
+          },
+          splitLine: {
+            show: true,
+            lineStyle: {
+              color: '#ccc',
+              width: 1,
+              type: 'solid',
+            },
+          },
+        },
+        {
+          type: 'category',
+          data: data.map((d: { model: any; }) => d.model),
+          gridIndex: 1,
+          show: true,
+          axisLabel: { show: false },
+          axisTick: { show: false },
+          splitLine: {
+            show: true,
+            lineStyle: {
+              color: '#ccc',
+              width: 1,
+              type: 'solid',
+            },
+          },
+        },
+        {
+          type: 'category',
+          data: data.map((d: { model: any; }) => d.model),
+          gridIndex: 2,
+          show: true,
+          axisLabel: { show: false },
+          axisTick: { show: false },
+          splitLine: {
+            show: true,
+            lineStyle: {
+              color: '#ccc',
+              width: 1,
+              type: 'solid',
+            },
+          },
+        },
+        {
+          type: 'category',
+          data: data.map((d: { model: any; }) => d.model),
+          gridIndex: 3,
+          show: true,
+          axisLabel: { show: false },
+          axisTick: { show: false },
+          splitLine: {
+            show: true,
+            lineStyle: {
+              color: '#ccc',
+              width: 1,
+              type: 'solid',
+            },
+          },
+        },
+      ],
+      series: [
+        {
+          name: 'CT Actual',
+          type: 'bar',
+          data: data.map((d: { actual: { ct: any; }; }) => d.actual.ct),
+          xAxisIndex: 0,
+          yAxisIndex: 0,
+          itemStyle: {
+            color: (params: any) =>
+              this.typeColors[data[params.dataIndex].type] || '#3BA272',
+          },
+          barWidth: 20,
+          barCategoryGap: 20,
+          label: {
+            show: true,
+            position: 'inside',
+            formatter: (params: any) => `${params.value}%`,
+            color: '#fff',
+          },
+        },
+        {
+          name: 'Sourcing Actual',
+          type: 'bar',
+          data: data.map((d: { actual: { sourcing: any; }; }) => d.actual.sourcing),
+          xAxisIndex: 1,
+          yAxisIndex: 1,
+          itemStyle: {
+            color: (params: any) =>
+              this.typeColors[data[params.dataIndex].type] || '#3BA272',
+          },
+          barWidth: 20,
+          label: {
+            show: true,
+            position: 'inside',
+            formatter: (params: any) => `${params.value}%`,
+            color: '#fff',
+          },
+        },
+        {
+          name: 'Quality Actual',
+          type: 'bar',
+          data: data.map((d: { actual: { quality: any; }; }) => d.actual.quality),
+          xAxisIndex: 2,
+          yAxisIndex: 2,
+          itemStyle: {
+            color: (params: any) =>
+              this.typeColors[data[params.dataIndex].type] || '#3BA272',
+          },
+          barWidth: 20,
+          label: {
+            show: true,
+            position: 'inside',
+            formatter: (params: any) => `${params.value}%`,
+            color: '#fff',
+          },
+        },
+        {
+          name: 'Mfg Actual',
+          type: 'bar',
+          data: data.map((d: { actual: { mfg: any; }; }) => d.actual.mfg),
+          xAxisIndex: 3,
+          yAxisIndex: 3,
+          itemStyle: {
+            color: (params: any) =>
+              this.typeColors[data[params.dataIndex].type] || '#3BA272',
+          },
+          barWidth: 20,
+          label: {
+            show: true,
+            position: 'inside',
+            formatter: (params: any) => `${params.value}%`,
+            color: '#fff',
+          },
+        },
+
+        { ...createPlannedSeries('ct', 0, 0, 0) },
+        { ...createPlannedSeries('sourcing', 1, 1, 1) },
+        { ...createPlannedSeries('quality', 2, 2, 2) },
+        { ...createPlannedSeries('mfg', 3, 3, 3) },
+      ],
+      tooltip: {
+        trigger: 'axis',
+        axisPointer: { type: 'shadow' },
+        formatter: (params: any) => {
+          const dataIndex = params[0].dataIndex;
+          const gridIndex = params[0].axisIndex;
+          const d: any = data[dataIndex];
+
+          const metricMap = ['ct', 'sourcing', 'quality', 'mfg'];
+          const metric = metricMap[gridIndex] || 'ct';
+
+          return `
+      <b>${d.model}</b><br/>
+      Actual: ${d.actual[metric]}%<br/>
+      Planned: ${d.planned[metric]}%
+    `;
+        },
+      },
+    };
+
+    miniChart.setOption(option);
+  }
+
+  typeColors: Record<string, string> = {
+    'Growth': '#98d34f', // Green
+    'Core/Niche': '#7eccfaff', // Blue
+    'Harvest/Transition': '#d6d6d6', // Orange
+  };
+
+  typeKeys(): string[] {
+    return Object.keys(this.typeColors);
+  }
   private addResizeListener(): void {
     window.addEventListener('resize', this.resizeChart);
   }

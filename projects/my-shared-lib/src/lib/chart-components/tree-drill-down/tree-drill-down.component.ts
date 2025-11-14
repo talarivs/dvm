@@ -535,4 +535,18 @@ private initFilterSubscription() {
       },
     });
   }
+  getScoreColor(score: number) {
+  if (score == null) return { 'background-color': '#adacac90' };
+
+  if (score >= 0 && score < 4)
+    return { 'background-color': '#c4312b' };
+
+  if (score >= 4 && score < 8)
+    return { 'background-color': '#FFFF66' };
+
+  if (score >= 8 && score <= 10)
+    return { 'background-color': '#4CAF50' };
+
+  return { 'background-color': '#adacac90' };
+  }
 }
