@@ -5,9 +5,10 @@ import { auditTime, filter, Subject, takeUntil } from 'rxjs';
 import { GlobalService } from '../../shared-services/global.service';
 import { DataErrorComponent } from '../../global-components/data-error/data-error.component';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 @Component({
   selector: 'app-bubble-chart',
-  imports: [DataErrorComponent, CommonModule],
+  imports: [DataErrorComponent, CommonModule, FormsModule],
   standalone: true,
   templateUrl: './bubble-chart.component.html',
   styleUrl: './bubble-chart.component.scss',
@@ -20,6 +21,7 @@ export class BubbleChartComponent implements AfterViewInit, OnDestroy {
   private unSubscribe$: Subject<void> = new Subject();
   private chartData: any = null;
   filters: any;
+  selectedFilter = 'all';
   constructor(
     private configService: ConfigService,
     private filterState: GlobalService
@@ -81,8 +83,9 @@ export class BubbleChartComponent implements AfterViewInit, OnDestroy {
     // window.addEventListener('resize', this.resizeChart);
     //     },
     //   });
-
-    this.renderChart()
+    this.selectedFilter = 'all';
+    this.chartData = this.filterData();
+    this.renderChart();
   }
 
   filterData() {
@@ -243,7 +246,6 @@ export class BubbleChartComponent implements AfterViewInit, OnDestroy {
         "label": "RAIL QST30"
       }
     ]
-
     return data.filter(item => {
       const emAll = this.filters.final_em.includes("All");
       const verticalAll = this.filters.cleaned_vertical.includes("All");
@@ -267,15 +269,32 @@ export class BubbleChartComponent implements AfterViewInit, OnDestroy {
         return this.filters.final_em.includes(em) && this.filters.cleaned_vertical.includes(vertical);
       }
     });
-
   }
 
+
+
+  applyFilter(type: string) {
+    let filteredData;
+    if (type === 'lt50') {
+      filteredData = this.filterData().filter(d => d.y < 0.05);
+    }
+    else if (type === 'gt50') {
+      filteredData = this.filterData().filter(d => d.y > 0.05);
+    }
+    else {
+      filteredData = this.filterData()
+    }
+    this.chartData = filteredData;
+    this.renderChart();
+  }
+
+
   private renderChart(chartData?: any): void {
-    this.chartData = this.filterData()
     const option = {
+      backgroundColor: '#F3F4F6',
       grid: {
         left: '6%',
-        bottom: '10%',
+        bottom: '20%',
         top: '5%'
       },
       tooltip: {
@@ -313,8 +332,6 @@ export class BubbleChartComponent implements AfterViewInit, OnDestroy {
     `;
         }
       },
-
-
       xAxis: {
         name: this.data.xAxis,
         type: 'value',
@@ -351,12 +368,13 @@ export class BubbleChartComponent implements AfterViewInit, OnDestroy {
             formatter: (params: any) => params.data[2],
           },
           itemStyle: {
-            color: new echarts.graphic.RadialGradient(0.4, 0.3, 1, [
-              { offset: 0, color: '#E6F0FF' },
-              { offset: 0.5, color: '#0066CC' },
-              { offset: 1, color: '#00264D' },
+            color: new echarts.graphic.RadialGradient(0.35, 0.35, 1, [
+              { offset: 0, color: '#ffe5e3' },     // light red highlight (inner glow)
+              { offset: 0.45, color: this.data.bubbleColor },  // core red (#d9291e)
+              { offset: 1, color: '#690c07' }      // deep dark red (3D shadow)
             ]),
           },
+
           labelLayout: { hideOverlap: true, dy: 5 },
 
         },
