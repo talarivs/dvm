@@ -1,65 +1,5 @@
 {
     "dashboard-name": "Spends Summary - Where is the budget being used (2025 Q2)",
-    "clearGlobalFilters": true,
-    "customFilters": {
-        "content": [
-            {
-                "name": "Segment",
-                "key": "cleaned_vertical",
-                "type": "dropdown",
-                "isMultiSelect": true,
-                "apiUrl": "/api/v1/phm",
-                "functionName": "SegmentDropdownRead",
-                "respKey": "segments",
-                "includeMasterFilter": true
-            },
-            {
-                "name": "Platform",
-                "key": "final_em",
-                "type": "dropdown",
-                "isMultiSelect": true,
-                "apiUrl": "/api/v1/phm",
-                "functionName": "PlatformDropdownRead",
-                "respKey": "platforms",
-                "dependsOn": "cleaned_vertical",
-                "includeMasterFilter": true
-            },
-            {
-                "name": "Year",
-                "key": "new_year",
-                "type": "dropdown",
-                "isMultiSelect": true,
-                "apiUrl": "/api/v1/phm",
-                "functionName": "YearDropDownReadService",
-                "respKey": "years",
-                "defaultValue": "2025",
-                "includeMasterFilter": true
-            },
-            {
-                "name": "Project Type",
-                "key": "source",
-                "type": "dropdown",
-                "isMultiSelect": true,
-                "apiUrl": "/api/v1/phm",
-                "functionName": "SourceDropdownReadService",
-                "respKey": "sources",
-                "defaultValue": [
-                    "VPCR"
-                ],
-                "includeMasterFilter": true
-            },
-            {
-                "name": "Project Status",
-                "key": "vpcr_status_open_closed_hold",
-                "type": "dropdown",
-                "isMultiSelect": true,
-                "apiUrl": "/api/v1/phm",
-                "functionName": "VpcrStatusDropdownReadService",
-                "respKey": "vpcrStatus",
-                "includeMasterFilter": true
-            }
-        ]
-    },
     "pageContent": [
         {
             "id": "row1",
@@ -68,7 +8,7 @@
                     "widgetId": "stackedbarchart",
                     "type": "stack-bar-chart",
                     "title": "Spend by PPN in $M",
-                    "class": " col-12 col-md-6 col-sm-12 col-lg-8",
+                    "class": "col-12 col-md-6 col-sm-12 col-lg-8",
                     "apiUrl": "assets/charts-config/stack-bar-config.json",
                     "xAxis": "data.category",
                     "yAxis": "value",
@@ -135,6 +75,27 @@
                                     "type": "number-stats",
                                     "key": "Sourcing",
                                     "title": "Sourcing",
+                                    "class": "col-12 col-md-12 col-sm-12 col-lg-6",
+                                    "bgColor": "rgb(240, 240, 240)",
+                                    "apiUrl": "assets/charts-config/numberstat.json",
+                                    "prefix": "$",
+                                    "suffix": "M",
+                                    "useFormatStat": true
+                                }
+                            ]
+                        },
+                         {
+                            "widgetId": "spacer1",
+                            "type": "spacer",
+                            "height": "40px"
+                        },
+                          {
+                            "columns": [
+                                {
+                                    "widgetId": "total",
+                                    "type": "number-stats",
+                                    "key": "total",
+                                    "title": "Total",
                                     "class": "col-12 col-md-12 col-sm-12 col-lg-6",
                                     "bgColor": "rgb(240, 240, 240)",
                                     "apiUrl": "assets/charts-config/numberstat.json",

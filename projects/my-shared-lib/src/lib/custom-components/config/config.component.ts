@@ -58,6 +58,18 @@ export class ConfigComponent implements OnInit {
       factors: [
         { name: 'Quarter Cost HP', enabled: true }
       ]
+    },
+    {
+      name: 'Lead Time',
+      enabled: true,
+      toggle: false,
+      factors: []
+    },
+    {
+      name: 'Stratergic Significance',
+      enabled: true,
+      toggle: false,
+      factors: []
     }
   ];
 
@@ -66,38 +78,68 @@ export class ConfigComponent implements OnInit {
     @Inject(MAT_DIALOG_DATA) public data: any
   ) { }
 
- ngOnInit() {
+  ngOnInit() {
     const saved = localStorage.getItem('appConfig');
+
     if (saved) {
       const savedConfig = JSON.parse(saved);
+
       this.groups.forEach(group => {
-        group.factors = group.factors.map(factor => {
+
+        // If toggle is false, group MUST always be true
+        if (group.toggle === false) {
+          group.enabled = true;
+          savedConfig[this.toKey(group.name)] = true;
+        } else {
+          // Normal case: load saved value
+          const key = this.toKey(group.name);
+          if (savedConfig[key] !== undefined) {
+            group.enabled = savedConfig[key];
+          }
+        }
+
+        // Load factor states
+        group.factors = group.factors?.map(factor => {
           const key = this.toKey(factor.name);
           return {
             ...factor,
             enabled: savedConfig[key] !== undefined ? savedConfig[key] : factor.enabled
           };
         });
-        this.updateGroupState(group); // Sync group state on load
+
+        this.updateGroupState(group);
       });
     }
   }
 
+
+
   /** Called when a group header toggle is changed */
   toggleGroup(group: any): void {
+    if (group.toggle === false) {
+      group.enabled = true;  // Always true
+      return;
+    }
     group.factors.forEach((factor: any) => (factor.enabled = group.enabled));
   }
 
   /** Called when any individual factor changes */
-  updateGroupState(group: any): void {
-    const allDisabled = group.factors.every((f: any) => !f.enabled);
-    group.enabled = !allDisabled;
+updateGroupState(group: any): void {
+  // If toggle is false or no factors exist, keep enabled TRUE
+  if (group.toggle === false || group.factors.length === 0) {
+    group.enabled = true;
+    return;
   }
+
+  const allDisabled = group.factors.every((f: any) => !f.enabled);
+  group.enabled = !allDisabled;
+}
+
 
   save() {
     const config: Record<string, boolean> = {};
     this.groups.forEach(group => {
-      group.factors.forEach(factor => {
+      group.factors?.forEach(factor => {
         const key = this.toKey(factor.name);
         config[key] = factor.enabled;
       });
@@ -109,7 +151,7 @@ export class ConfigComponent implements OnInit {
   reset() {
     this.groups.forEach(group => {
       group.enabled = true;
-      group.factors.forEach(f => (f.enabled = true));
+      group.factors?.forEach(f => (f.enabled = true));
     });
     this.save();
   }

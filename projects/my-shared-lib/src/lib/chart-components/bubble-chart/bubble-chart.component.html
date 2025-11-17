@@ -1,9 +1,50 @@
 <div class="card">
   <div class="card-header" style="border-bottom: none">
-    <div class="card-title d-flex flex-column align-items-center">
+    <div
+      class="card-title d-flex justify-content-between align-items-center w-100"
+    >
       <h4 style="margin: 0">{{ data.title }}</h4>
+
+      <!-- Filter group -->
+      <div class="filter-group d-flex align-items-center" style="gap: 16px">
+        <label><strong>Spend Filter:</strong></label>
+
+        <label>
+          <input
+            type="radio"
+            name="spendFilter"
+            value="all"
+            [(ngModel)]="selectedFilter"
+            (change)="applyFilter('all')"
+          />
+          All
+        </label>
+
+        <label>
+          <input
+            type="radio"
+            name="spendFilter"
+            value="lt50"
+            [(ngModel)]="selectedFilter"
+            (change)="applyFilter('lt50')"
+          />
+          &lt; 50k
+        </label>
+
+        <label>
+          <input
+            type="radio"
+            name="spendFilter"
+            value="gt50"
+            [(ngModel)]="selectedFilter"
+            (change)="applyFilter('gt50')"
+          />
+          &gt; 50k
+        </label>
+      </div>
     </div>
   </div>
+
   <div class="card-body">
     <div class="note">
       <strong>Definition:</strong>
@@ -13,6 +54,10 @@
           of PHI bubble for same amount of spend done for a specific
           segment-platform for eg. If the SE of Q60 is higher than Q19, it means
           Q60 bubble moved more than the Q19 bubble per $ million spent.
+        </li>
+        <li>
+          Spend Effectiveness ∝ [movement of PHI bubble across x- or y-axis] /
+          [spend done on that product]
         </li>
       </ul>
     </div>

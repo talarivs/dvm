@@ -308,7 +308,8 @@
                                 "quality": 35
                             }
                         }
-                    ]
+                    ],
+                    "bubbleColor":"#d9291e"
                 }
             ]
         }
