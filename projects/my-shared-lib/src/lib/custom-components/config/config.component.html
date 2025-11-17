@@ -8,8 +8,8 @@
 <mat-dialog-content class="dialog-content">
   <div *ngFor="let group of groups" class="factor-group">
     <div class="group-header">
-      <h5>{{ group.name }}</h5>
-      <mat-slide-toggle [(ngModel)]="group.enabled" (change)="toggleGroup(group)">
+      <span>{{ group.name }}</span>
+      <mat-slide-toggle [(ngModel)]="group.enabled" (change)="toggleGroup(group)" [disabled]="group.toggle === false">
       </mat-slide-toggle>
     </div>
 
