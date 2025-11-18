@@ -276,10 +276,10 @@ export class BubbleChartComponent implements AfterViewInit, OnDestroy {
   applyFilter(type: string) {
     let filteredData;
     if (type === 'lt50') {
-      filteredData = this.filterData().filter(d => d.y < 0.05);
+      filteredData = this.filterData().filter(d => d.x <= 0.05);
     }
     else if (type === 'gt50') {
-      filteredData = this.filterData().filter(d => d.y > 0.05);
+      filteredData = this.filterData().filter(d => d.x > 0.05);
     }
     else {
       filteredData = this.filterData()
@@ -358,21 +358,37 @@ export class BubbleChartComponent implements AfterViewInit, OnDestroy {
       ],
       series: [
         {
-          symbolSize: 15,
+          symbolSize: 10,
           data: this.chartData.map((p: any) => [p.x, p.y, p.label]), //map x, y, label
           type: 'scatter',
           label: {
             show: true,
             position: 'top',
-            fontSize: 10,
-            formatter: (params: any) => params.data[2],
+            fontSize: 8,
+            fontWeight:'bold',
+            formatter: (params: any) => {
+              let name = params.data[2];
+              const replacements: [RegExp, string][] = [
+                [/Mining/gi, 'MIN'],
+                [/Marine/gi, 'MX'],
+                [/QSK/gi, 'Q'],
+                [/OIL & GAS/gi, 'OG'],
+                [/ GAS/gi, 'G'],
+                [/O&G/gi, 'OG'],
+                [/Defense/gi, ''],
+                [/QST/gi, 'Q'],
+                [/Rail/gi, 'Rail']
+              ];
+              for (const [pattern, replacement] of replacements) {
+                name = name.replace(pattern, replacement);
+              }
+              return name;
+            },
           },
           itemStyle: {
-            color: new echarts.graphic.RadialGradient(0.35, 0.35, 1, [
-              { offset: 0, color: '#ffe5e3' },     // light red highlight (inner glow)
-              { offset: 0.45, color: this.data.bubbleColor },  // core red (#d9291e)
-              { offset: 1, color: '#690c07' }      // deep dark red (3D shadow)
-            ]),
+            color: 'transparent',
+            borderColor: '#d9291e',
+            borderWidth: 2,
           },
 
           labelLayout: { hideOverlap: true, dy: 5 },

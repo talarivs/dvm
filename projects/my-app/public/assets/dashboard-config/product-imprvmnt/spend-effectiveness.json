@@ -1,6 +1,17 @@
 {
     "dashboard-name": "Spend Effectiveness",
     "clearGlobalFilters": true,
+    "legendTable": {
+        "title": "My Legend",
+        "columns": 2,
+        "rows": 2,
+        "options": [
+            "MIN - Mining",
+            "OG - Oil & Gas",
+            "MX- Marine",
+            "G - Gas"
+        ]
+    },
     "customFilters": {
         "content": [
             {
@@ -309,7 +320,7 @@
                             }
                         }
                     ],
-                    "bubbleColor":"#d9291e"
+                    "bubbleColor": "#d9291e"
                 }
             ]
         }
