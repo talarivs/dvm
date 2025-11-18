@@ -26,19 +26,22 @@
         ]
       },
       {
-        "name": "Version",
+        "name": "PHI bubble movement due to",
         "key": "version",
         "type": "dropdown",
         "isMultiSelect": false,
         "data": [
           {
-            "viewValue": "Project+Forecast"
+            "viewValue": "Both (internal & external)",
+            "version": "Project+Forecast"
           },
           {
-            "viewValue": "Project"
+            "viewValue": "Internal (executed projects)",
+            "version": "Project"
           },
           {
-            "viewValue": "Forecast"
+            "viewValue": "External (market forecast)",
+            "version": "Forecast"
           }
         ]
       },
@@ -93,7 +96,7 @@
             "time"
           ],
           "SetFutureExpectations": true,
-          "setExtrakey":true,
+          "setExtrakey": true,
           "deleteKeys": [
             "version"
           ]
