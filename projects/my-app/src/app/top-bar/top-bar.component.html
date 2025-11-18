@@ -61,7 +61,7 @@
           (mouseleave)="onSubmenuContainerMouseLeave()"
         >
           <!-- Inside your submenu-container ng-template -->
-          <ng-container *ngFor="let item of menu[key]">
+          <ng-container *ngFor="let item of filteredMenu[key]">
             <div
               class="submenu-item-wrapper"
               (mouseenter)="hoveredSubMenu = item.name"
