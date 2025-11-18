@@ -87,22 +87,21 @@ export class TopBarComponent {
 
     const token: any = this.keycloakService.getKeycloakInstance().tokenParsed;
 
-    // Realm roles
-    const realmRoles = token.realm_access?.roles || [];
+    // // Realm roles
+    // const realmRoles = token.realm_access?.roles || [];
 
-    // Client roles
-    const clientId = 'your-angular-client-id';   // change to your client name in Keycloak
-    const clientRoles = token.resource_access?.[clientId]?.roles || [];
+    // // Client roles
+    // const clientId = 'your-angular-client-id';   // change to your client name in Keycloak
+    // const clientRoles = token.resource_access?.[clientId]?.roles || [];
 
-    console.log('Realm roles:', realmRoles);
-    console.log('Client roles:', clientRoles);
+    // console.log('Realm roles:', realmRoles);
+    // console.log('Client roles:', clientRoles);
     const email =
       this.keycloakService.getKeycloakInstance().idTokenParsed?.['email'];
     this.service.getRole(email).subscribe((role: any) => {
       this.service.getMenu(role).subscribe((menu: any) => {
         this.allowedPaths = menu;
         this.filteredMenu = this.filterMenu(this.menu);
-        console.log(this.allowedPaths)
       })
     });
   }

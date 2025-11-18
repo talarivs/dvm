@@ -516,7 +516,15 @@
 
         <!-- Read-only -->
         <ng-template #readOnly>
-          <span [ngClass]="{ 'deleted-cell': row.is_deleted }">
+          <span
+            [ngClass]="{
+              'deleted-cell': row.is_deleted,
+              'highlight-green':
+                column.highlightNull && Number.isFinite(row[column.prop]),
+              'highlight-red':
+                column.highlightNull && !Number.isFinite(row[column.prop])
+            }"
+          >
             <!-- Date formatting -->
             <ng-container *ngIf="column.type === 'date'; else checkNumber">
               {{

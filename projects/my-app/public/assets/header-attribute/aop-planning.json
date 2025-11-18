@@ -258,7 +258,15 @@
         "auto": true,
         "info": true,
         "tooltip": "imageTooltip",
-        "tooltipUrl": "assets/images/projectscore.png"
+        "tooltipUrl": "assets/images/projectscore.png",
+        "highlightNull":true
+      },
+      {
+        "name": "Score Error Message",
+        "prop": "score_error_message",
+        "editable": false,
+        "auto": true,
+        "width": 230
       },
       {
         "name": "PM Approval",
@@ -543,7 +551,6 @@
       "is_deleted",
       "revised_implementation_date",
       "project_need"
-
     ]
   },
   "pps/implementation": {
@@ -647,7 +654,15 @@
         "editable": false,
         "type": "number",
         "auto": true,
-        "tooltipUrl": "assets/images/projectscore.png"
+        "tooltipUrl": "assets/images/projectscore.png",
+        "highlightNull": true
+      },
+      {
+        "name": "Score Error Message",
+        "prop": "score_error_message",
+        "editable": false,
+        "auto": true,
+        "width": 230
       },
       {
         "name": "PM Approval",

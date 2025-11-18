@@ -231,7 +231,15 @@
                 "auto": true,
                 "info": true,
                 "tooltip": "imageTooltip",
-                "tooltipUrl": "assets/images/projectscore.png"
+                "tooltipUrl": "assets/images/projectscore.png",
+                "highlightNull": true
+            },
+            {
+                "name": "Score Error Message",
+                "prop": "score_error_message",
+                "editable": false,
+                "auto": true,
+                "width": 230
             },
             {
                 "name": "Remarks",
@@ -277,7 +285,7 @@
             "comment",
             "new_carryover",
             "project_category",
-            "is_deleted", 
+            "is_deleted",
             "pm_approval",
             "vpcr_number"
         ]
@@ -475,7 +483,15 @@
                 "auto": true,
                 "info": true,
                 "tooltip": "imageTooltip",
-                "tooltipUrl": "assets/images/projectscore.png"
+                "tooltipUrl": "assets/images/projectscore.png",
+                "highlightNull": true
+            },
+            {
+                "name": "Score Error Message",
+                "prop": "score_error_message",
+                "editable": false,
+                "auto": true,
+                "width": 230
             },
             {
                 "name": "Remarks",
@@ -519,11 +535,10 @@
             "comment",
             "new_carryover",
             "project_category",
-            "is_deleted", 
+            "is_deleted",
             "pm_approval",
             "vpcr_number",
             "vpcr_type"
-
         ]
     },
     "pps/implementation": {
@@ -720,7 +735,15 @@
                 "auto": true,
                 "info": true,
                 "tooltip": "imageTooltip",
-                "tooltipUrl": "assets/images/projectscore.png"
+                "tooltipUrl": "assets/images/projectscore.png",
+                "highlightNull": true
+            },
+            {
+                "name": "Score Error Message",
+                "prop": "score_error_message",
+                "editable": false,
+                "auto": true,
+                "width": 230
             },
             {
                 "name": "Remarks",
@@ -963,7 +986,15 @@
                 "auto": true,
                 "info": true,
                 "tooltip": "imageTooltip",
-                "tooltipUrl": "assets/images/projectscore.png"
+                "tooltipUrl": "assets/images/projectscore.png",
+                "highlightNull": true
+            },
+            {
+                "name": "Score Error Message",
+                "prop": "score_error_message",
+                "editable": false,
+                "auto": true,
+                "width": 230
             },
             {
                 "name": "Remarks",
@@ -985,7 +1016,7 @@
             }
         ],
         "attributes": [
-                  "source",
+            "source",
             "uuid",
             "title",
             "cleaned_vertical",
@@ -1007,11 +1038,10 @@
             "comment",
             "new_carryover",
             "project_category",
-            "is_deleted", 
+            "is_deleted",
             "pm_approval",
             "vpcr_number",
             "vpcr_type"
-
         ]
     }
 }
