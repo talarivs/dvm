@@ -183,12 +183,20 @@
               "name": "Project Score",
               "prop": "final_score",
               "editable": false,
-              "type": "number",
               "auto": true,
               "info": true,
               "width": 230,
               "tooltip": "imageTooltip",
-              "tooltipUrl": "assets/images/projectscore.png"
+              "tooltipUrl": "assets/images/projectscore.png",
+               "highlightNull":true
+            },
+            {
+              "name": "Score Error Message",
+              "prop": "score_error_message",
+              "editable": false,
+              "type": "number",
+              "auto": true,
+              "width": 230
             },
             {
               "name": "Project Source",
@@ -199,7 +207,7 @@
               "name": "User Sales",
               "prop": "user_sales",
               "editable": true,
-              "type":"number"
+              "type": "number"
             },
             {
               "name": "Remarks",
@@ -221,9 +229,9 @@
             "Year refers to the probable implementation period"
           ],
           "highlightKey": "total_cost",
-          "saveUrl":"/platform/api/v1/tml",
-          "saveFunction":"UserRevenueInsertUpdateService",
-          "saveKey":"user_revenue"
+          "saveUrl": "/platform/api/v1/tml",
+          "saveFunction": "UserRevenueInsertUpdateService",
+          "saveKey": "user_revenue"
         }
       ]
     }

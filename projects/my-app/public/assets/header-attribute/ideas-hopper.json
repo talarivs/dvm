@@ -242,7 +242,15 @@
         "auto": true,
         "info": true,
         "tooltip": "imageTooltip",
-        "tooltipUrl": "assets/images/projectscore.png"
+        "tooltipUrl": "assets/images/projectscore.png",
+        "highlightNull": true
+      },
+      {
+        "name": "Score Error Message",
+        "prop": "score_error_message",
+        "editable": false,
+        "auto": true,
+        "width": 230
       },
       {
         "name": "Remarks",
@@ -288,7 +296,6 @@
       "is_deleted",
       "revised_implementation_date",
       "new_carryover"
-      
     ]
   },
   "vpi": {
@@ -505,7 +512,6 @@
       "project_need",
       "vpcr_number",
       "revised_implementation_date"
-
     ]
   },
   "pps/implementation": {
@@ -600,7 +606,15 @@
         "auto": true,
         "info": true,
         "tooltip": "imageTooltip",
-        "tooltipUrl": "assets/images/projectscore.png"
+        "tooltipUrl": "assets/images/projectscore.png",
+        "highlightNull": true
+      },
+      {
+        "name": "Score Error Message",
+        "prop": "score_error_message",
+        "editable": false,
+        "auto": true,
+        "width": 230
       },
       {
         "name": "PM Approval",

@@ -27,6 +27,7 @@ interface Menu {
   templateUrl: './top-bar.component.html',
   styleUrls: ['./top-bar.component.scss']
 })
+
 export class TopBarComponent {
   hoveredMenu: string | null = null;
   hoveredSubMenu: string | null = null; // For nested hover
@@ -38,9 +39,10 @@ export class TopBarComponent {
   hoveredChildMenu: string | null = null;
 
   menu: any;
-
+  filteredMenu: any = {};
   // Create a routeMap that maps each route (including submenus) to its main menu key
   routeMap: { [key: string]: string } = {};
+  allowedPaths: any;
   private mapRoutesRecursive(menuItems: MenuItem[], mainMenu: string) {
     menuItems.forEach(item => {
       this.routeMap[item.path] = mainMenu;
@@ -82,7 +84,51 @@ export class TopBarComponent {
       const userDetails = await this.keycloakService.loadUserProfile();
       this.username = `${userDetails?.firstName} ${userDetails?.lastName}`.trim() || 'User';
     }
+
+    const token: any = this.keycloakService.getKeycloakInstance().tokenParsed;
+
+    // // Realm roles
+    // const realmRoles = token.realm_access?.roles || [];
+
+    // // Client roles
+    // const clientId = 'your-angular-client-id';   // change to your client name in Keycloak
+    // const clientRoles = token.resource_access?.[clientId]?.roles || [];
+
+    // console.log('Realm roles:', realmRoles);
+    // console.log('Client roles:', clientRoles);
+    const email =
+      this.keycloakService.getKeycloakInstance().idTokenParsed?.['email'];
+    this.service.getRole(email).subscribe((role: any) => {
+      this.service.getMenu(role).subscribe((menu: any) => {
+        this.allowedPaths = menu;
+        this.filteredMenu = this.filterMenu(this.menu);
+      })
+    });
   }
+
+  filterMenu(menu: any): any {
+    const allowed = this.allowedPaths;
+
+    const normalize = (path: string) =>
+      path?.startsWith("/") ? path : "/" + path;
+
+    const filterRecursive = (items: any[]): any[] => {
+      return items
+        .filter(item => !item.path || allowed.includes(normalize(item.path)))
+        .map(item => ({
+          ...item,
+          children: item.children ? filterRecursive(item.children) : null
+        }))
+        .filter(item => !Array.isArray(item.children) || item.children.length > 0);
+    };
+
+    const result: any = {};
+    for (const key of Object.keys(menu)) {
+      result[key] = filterRecursive(menu[key]);
+    }
+    return result;
+  }
+
 
   get menuKeys() {
     return Object.keys(this.menu);
