@@ -37,12 +37,12 @@ export const Menu: any = {
           path: 'spend-analysis-overall',
            children: [
         {
-          name: 'Spend Analysis Summary-Overall',
+          name: 'YTD spends from AOP dashboard',
           icon: 'dashboard',
           path: '/spend-analysis-overall',
         },
         {
-          name: 'Spend Analysis Summary-Detailed',
+          name: 'YTD spends from Clarity',
           icon: 'dashboard',
           path: '/spend-analysis-detailed',
         }
