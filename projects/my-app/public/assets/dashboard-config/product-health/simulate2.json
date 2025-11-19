@@ -111,7 +111,8 @@
                   "close": "true",
                   "height": "65vh",
                   "generatedData": true,
-                  "box2": true
+                  "box2": true,
+                  "markUnchangedScores":true
                 }
               ]
             }
