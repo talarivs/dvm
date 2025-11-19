@@ -1,5 +1,5 @@
 {
-    "clearGlobalFilters":true,
+    "keepFilters": true,
     "pageContent": [
         {
             "id": "row1",
