@@ -24,7 +24,7 @@ export const RoleMenu: any = {
     '/spend-allocation',
     '/config'
   ],
-  g_CPHM_phi_surveyonly_user: ['/survey','/','/landing-page'],
+  g_CPHM_phi_surveyonly_user: ['/survey','/','/landing-page','/product-metrics','/impr-tracking-a-a','/impact-on-phi-a-a'],
   g_CPHM_phi_phionly_user: [
     '/product-metrics',
     '/simulate',

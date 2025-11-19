@@ -31,11 +31,11 @@ export const Menu: any = {
       icon: 'request_quote',
       path: 'spend-analysis-overall',
       children: [
-        {
-          name: 'Spend Analysis Summary',
-          icon: 'dashboard',
-          path: 'spend-analysis-overall',
-           children: [
+        // {
+        //   name: 'Spend Analysis Summary',
+        //   icon: 'dashboard',
+        //   path: 'spend-analysis-overall',
+        //    children: [
         {
           name: 'YTD spends from AOP dashboard',
           icon: 'dashboard',
@@ -45,14 +45,14 @@ export const Menu: any = {
           name: 'YTD spends from Clarity',
           icon: 'dashboard',
           path: '/spend-analysis-detailed',
-        }
-      ]
         },
+   //   ]
+    //    },
         {
           name: 'Spends analysis by PHI Parameters',
           icon: 'dashboard',
           path: '/spend-analysis-view',
-        },
+        }
       ],
     },
   ],
