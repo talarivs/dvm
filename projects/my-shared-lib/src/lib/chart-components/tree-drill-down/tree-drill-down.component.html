@@ -120,7 +120,9 @@
             (opened)="node.expanded = true"
             (closed)="node.expanded = false"
           >
-            <mat-expansion-panel-header>
+            <mat-expansion-panel-header   [ngClass]="{
+              'grey-out': data?.markUnchangedScores && node.score === node.simulatedScore
+            }">
               <div class="panel-header">
                 <mat-icon class="info-icon" *ngIf="level < 3">
                   subdirectory_arrow_right
@@ -161,8 +163,7 @@
                     disabled="true"
                     [value]="node.score"
                     [ngStyle]="
-                      !data.editable &&
-                      scores?.includes(node.name)
+                      !data.editable && scores?.includes(node.name)
                         ? getScoreColor(node.score)
                         : { 'background-color': '#adacac90' }
                     "
