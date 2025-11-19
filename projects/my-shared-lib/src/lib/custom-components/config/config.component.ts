@@ -42,6 +42,12 @@ export class ConfigComponent implements OnInit {
         { name: 'Reactive Cost', enabled: true },
         { name: 'Warranty Cost', enabled: true },
         { name: 'Proactive Cost', enabled: true },
+      ]
+    },
+    {
+      name: 'Actual Revenue',
+      enabled: true,
+      factors: [
         { name: 'Actual Revenue', enabled: true },
       ]
     },
@@ -124,16 +130,16 @@ export class ConfigComponent implements OnInit {
   }
 
   /** Called when any individual factor changes */
-updateGroupState(group: any): void {
-  // If toggle is false or no factors exist, keep enabled TRUE
-  if (group.toggle === false || group.factors.length === 0) {
-    group.enabled = true;
-    return;
-  }
+  updateGroupState(group: any): void {
+    // If toggle is false or no factors exist, keep enabled TRUE
+    if (group.toggle === false || group.factors.length === 0) {
+      group.enabled = true;
+      return;
+    }
 
-  const allDisabled = group.factors.every((f: any) => !f.enabled);
-  group.enabled = !allDisabled;
-}
+    const allDisabled = group.factors.every((f: any) => !f.enabled);
+    group.enabled = !allDisabled;
+  }
 
 
   save() {
@@ -153,7 +159,6 @@ updateGroupState(group: any): void {
       group.enabled = true;
       group.factors?.forEach(f => (f.enabled = true));
     });
-    this.save();
   }
 
   closeIconClick() {
