@@ -33,31 +33,31 @@ export const Menu: any = {
       path: 'spend-analysis-overall',
       "pdfkey": "current-projects",
       children: [
+        // {
+        //   name: 'Spend Analysis Summary',
+        //   icon: 'dashboard',
+        //   path: 'spend-analysis-overall',
+        //    children: [
         {
-          name: 'Spend Analysis Summary',
+          name: 'YTD spends from AOP dashboard',
           icon: 'dashboard',
-          path: 'spend-analysis-overall',
+          path: '/spend-analysis-overall',
           "pdfkey": "current-projects",
-          children: [
-            {
-              name: 'YTD spends from AOP dashboard',
-              icon: 'dashboard',
-              path: '/spend-analysis-overall',
-              "pdfkey": "current-projects"
-            },
-            {
-              name: 'YTD spends from Clarity',
-              icon: 'dashboard',
-              path: '/spend-analysis-detailed',
-              "pdfkey": "current-projects"
-            }
-          ]
         },
+        {
+          name: 'YTD spends from Clarity',
+          icon: 'dashboard',
+          path: '/spend-analysis-detailed',
+          "pdfkey": "current-projects",
+        },
+        //   ]
+        //    },
         {
           name: 'Spends analysis by PHI Parameters',
           icon: 'dashboard',
           path: '/spend-analysis-view',
-        },
+          "pdfkey": "current-projects",
+        }
       ],
     },
   ],

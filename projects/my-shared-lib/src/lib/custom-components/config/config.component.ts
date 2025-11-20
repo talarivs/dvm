@@ -62,7 +62,7 @@ export class ConfigComponent implements OnInit {
       name: 'Product Cost',
       enabled: true,
       factors: [
-        { name: 'Quarter Cost HP', enabled: true }
+        { name: 'Cost $/HP', enabled: true }
       ]
     },
     {

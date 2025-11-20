@@ -239,7 +239,7 @@
                 "prop": "score_error_message",
                 "editable": false,
                 "auto": true,
-                "width": 230
+                "width": 500
             },
             {
                 "name": "Remarks",
@@ -281,6 +281,7 @@
             "project_need",
             "initiated_date",
             "revised_implementation_date",
+            "score_error_message",
             "final_score",
             "comment",
             "new_carryover",
@@ -491,7 +492,7 @@
                 "prop": "score_error_message",
                 "editable": false,
                 "auto": true,
-                "width": 230
+                "width": 500
             },
             {
                 "name": "Remarks",
@@ -532,6 +533,7 @@
             "initiated_date",
             "revised_implementation_date",
             "final_score",
+            "score_error_message",      
             "comment",
             "new_carryover",
             "project_category",
@@ -743,7 +745,7 @@
                 "prop": "score_error_message",
                 "editable": false,
                 "auto": true,
-                "width": 230
+                "width": 500
             },
             {
                 "name": "Remarks",
@@ -783,6 +785,7 @@
             "new_carryover",
             "initiated_date",
             "revised_implementation_date",
+            "score_error_message",
             "is_deleted",
             "project_category",
             "vpcr_type",
@@ -994,7 +997,7 @@
                 "prop": "score_error_message",
                 "editable": false,
                 "auto": true,
-                "width": 230
+                "width": 500
             },
             {
                 "name": "Remarks",
@@ -1034,6 +1037,7 @@
             "project_need",
             "initiated_date",
             "revised_implementation_date",
+            "score_error_message",
             "final_score",
             "comment",
             "new_carryover",
