@@ -101,6 +101,21 @@ export class ConfigService {
     return this.http.post(`${this.apiUrl}/api/v1/phm`, payload);
   }
 
+  getPdf(key: string) {
+    const payload = {
+      functionName: 'UserManualService',
+      version: '1.0',
+      requestData: { key }
+    };
+
+    return this.http.post(
+      `${this.apiUrl}/phe/spriced/application/user-manual`,
+      payload,
+      { responseType: 'blob' }
+    );
+  }
+
+
   getSimulatedDrilldown(productId: string, data: any) {
     const payload = {
       functionName: 'SimulationDrillDownService',
@@ -333,7 +348,7 @@ export class ConfigService {
     url: string,
     payload: any,
     data: any,
-    method: 'post' | 'get' = 'post',
+    method: 'post' | 'get' = 'post'
   ): Observable<any> {
     return method === 'post'
       ? this.http.post(this.apiUrl + url, payload)
