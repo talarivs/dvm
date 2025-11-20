@@ -19,7 +19,7 @@ import { Router } from '@angular/router';
   styleUrl: './dynamic-edit-table.component.scss'
 })
 export class DynamicEditTableComponent implements OnInit, OnDestroy {
-
+  @Input() isChat: boolean = false;
   @Input() data: any;
   multipleTables: { tableData: any[]; columns: string[]; fileName?: string | null; isError?: boolean }[] = [];
   loading = true;
@@ -134,6 +134,14 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
     const lastDotIndex = name.lastIndexOf('.');
     const baseName = lastDotIndex > 0 ? name.substring(0, lastDotIndex) : name;
     return baseName.replace(/_([a-z])/g, (g) => g[1].toUpperCase());
+  }
+
+  public isTableEditable(): boolean {
+    return this.isEditable;
+  }
+
+  public getTableData(): any[] {
+    return this.multipleTables.map(table => table.tableData);
   }
 
   private loadAndRenderTable(filters?: any): void {

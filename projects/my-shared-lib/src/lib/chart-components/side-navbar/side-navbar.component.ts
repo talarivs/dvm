@@ -6,9 +6,10 @@ import { MatListModule } from '@angular/material/list';
 import { MatSidenav, MatSidenavModule } from '@angular/material/sidenav';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatTooltipModule } from '@angular/material/tooltip';
-import { Router, RouterModule } from '@angular/router';
+import { NavigationEnd, Router, RouterModule } from '@angular/router';
 import { KeycloakService } from 'keycloak-angular';
 import { environment } from '../../../../../my-app/src/environments/environment';
+import { filter } from 'rxjs';
 
 @Component({
   selector: 'app-side-navbar',
@@ -36,11 +37,20 @@ export class SideNavbarComponent {
   companyText = environment.COMPANY_LOGO_TEXT;
 
   menuItems: any[] = [];
+   isChatRoute: boolean = false;
 
   constructor(
     private http: HttpClient,
-    private keycloakService: KeycloakService
-  ) {}
+    private keycloakService: KeycloakService,
+     private router: Router
+  ) {
+    this.router.events
+      .pipe(filter((event) => event instanceof NavigationEnd))
+      .subscribe((event: any) => {
+        this.isChatRoute = event.urlAfterRedirects.includes('/chat');
+      });
+  }
+
 
   async ngOnInit(): Promise<void> {
     const isLoggedIn = await this.keycloakService.isLoggedIn();

@@ -2,12 +2,19 @@ import { Routes } from '@angular/router';
 import { DashboardComponent } from './dashboard/dashboard.component';
 import { BarChartComponent } from '../../../my-shared-lib/src/lib/chart-components/bar-chart/bar-chart.component';
 import { AuthGuard } from './shared/guards/auth.guard';
+import { ChatComponent } from '../../../my-shared-lib/src/lib/global-components/chat/chat.component';
 
 export const routes: Routes = [
   {
     path: '',
     redirectTo: 'opportunity-overview',
     pathMatch: 'full',
+  },
+  {
+    path: 'dashboard',
+    component: DashboardComponent,
+    canActivate: [AuthGuard],
+    data: { configFile: 'dashboard-config.json' },
   },
   {
     path: 'opportunity-simulator',
@@ -50,6 +57,11 @@ export const routes: Routes = [
     data: { dvmWorkflowAppId: 'cspec-sales-bridge.json' },
     canActivate: [AuthGuard],
     },
+    {
+    path: 'chat',
+    component: ChatComponent,
+    canActivate: [AuthGuard]
+  },
     {
     path: '**',
     redirectTo: 'opportunity-overview',

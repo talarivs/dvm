@@ -231,6 +231,26 @@
           "apiUrl": "assets/charts-config/waterfall-chart-config.json",
           "xAxis": "data.category",
           "series": "data.series"
+        },
+        {
+          "widgetId": "widget12",
+          "type": "stack-bar-chart",
+          "title": "Product Sales by Category",
+          "class": "col-12 col-md-6 col-sm-12 col-lg-4",
+          "apiUrl": "assets/charts-config/stack-bar-config.json",
+          "xAxis": "data.category",
+          "yAxis": "value",
+          "series": "data.series"
+        },
+        {
+          "widgetId": "widget13",
+          "type": "step-line-chart",
+          "title": "Monthly User Engagement",
+          "class": "col-12 col-md-6 col-sm-12 col-lg-4",
+          "apiUrl": "assets/charts-config/step-line-chart-config.json",
+          "xAxis": "data.category",
+          "yAxis": "value",
+          "series": "data.value"
         }
       ]
     },
