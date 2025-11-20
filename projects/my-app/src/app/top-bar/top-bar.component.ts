@@ -37,7 +37,6 @@ export class TopBarComponent {
   isLandingPage: boolean = false;
   currentRoute: string = ''; // Variable to track the current route
   hoveredChildMenu: string | null = null;
-
   menu: any;
   filteredMenu: any = {};
   // Create a routeMap that maps each route (including submenus) to its main menu key
@@ -69,8 +68,36 @@ export class TopBarComponent {
         this.isLandingPage =
           event.urlAfterRedirects === '/' ||
           event.urlAfterRedirects === '/landing-page';
+
         this.currentRoute = event.urlAfterRedirects || '';
+
+        // AUTO-SET PDF KEY BASED ON ROUTE
+        const pdfKey = this.findPdfKeyForRoute(this.currentRoute);
+        if (pdfKey) {
+          localStorage.setItem("key", pdfKey);
+        }
       });
+  }
+  findPdfKeyForRoute(route: string): string | null {
+    const checkRecursive = (items: any[]): string | null => {
+      for (const item of items) {
+        if (item.path === route && item.pdfkey) {
+          return item.pdfkey;
+        }
+        if (item.children) {
+          const childResult = checkRecursive(item.children);
+          if (childResult) return childResult;
+        }
+      }
+      return null;
+    };
+
+    for (const key of Object.keys(this.menu)) {
+      const result = checkRecursive(this.menu[key]);
+      if (result) return result;
+    }
+
+    return null;
   }
 
   // Function to check if the current route matches the routeMap entry for this menu
@@ -95,7 +122,7 @@ export class TopBarComponent {
     // const clientRoles = token.resource_access?.[clientId]?.roles || [];
 
     // console.log('Realm roles:', realmRoles);
-    // console.log('Client roles:', clientRoles);
+    // console.log('Client roles:', clientRoles); 
     const email =
       this.keycloakService.getKeycloakInstance().idTokenParsed?.['email'];
     this.service.getRole(email).subscribe((role: any) => {
@@ -134,7 +161,7 @@ export class TopBarComponent {
     return Object.keys(this.menu);
   }
 
-  navigate(path: string) {
+  navigate(path: string, key: string) {
     if (this.menuTimeout) {
       clearTimeout(this.menuTimeout);
     }
@@ -142,6 +169,7 @@ export class TopBarComponent {
     this.hoveredSubMenu = null;
     this.router.navigate([path]);
     this.cdr.detectChanges();
+    localStorage.setItem("key", key)
   }
 
   navigateSection(key: string) {
@@ -198,4 +226,26 @@ export class TopBarComponent {
     await this.keycloakService.logout(window.location.origin);
     localStorage.clear();
   }
+  openHelpPdf() {
+    let key: any = localStorage.getItem("key") || 'home'
+
+    if (this.currentRoute == '/landing-page') {
+      key = 'home';
+    }
+
+    this.service.getPdf(key).subscribe((blob: Blob) => {
+      const url = window.URL.createObjectURL(blob);
+
+      // Open in new tab
+      window.open(url, '_blank');
+
+      // Download as well
+      // const a = document.createElement('a');
+      // a.href = url;
+      // a.download = `${this.key}.pdf`;
+      // a.click();
+      // window.URL.revokeObjectURL(url);
+    });
+  }
+
 }
