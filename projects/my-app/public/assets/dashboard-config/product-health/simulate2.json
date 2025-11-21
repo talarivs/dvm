@@ -48,6 +48,7 @@
                 {
                   "widgetId": "widgetProductScore",
                   "apiUrl": "/api/v1/simulation",
+                  "drilldownUrl": "/api/v1/simulation/generate-scenarios",
                   "type": "product-score-config",
                   "currentScores": {
                     "market": 0,
@@ -110,9 +111,9 @@
                   "showOnSelectionOf": "bubblechart",
                   "close": "true",
                   "height": "65vh",
-                  "generatedData": true,
                   "box2": true,
-                  "markUnchangedScores":true
+                  "markUnchangedScores":true,
+                  "updateOnclick": true
                 }
               ]
             }

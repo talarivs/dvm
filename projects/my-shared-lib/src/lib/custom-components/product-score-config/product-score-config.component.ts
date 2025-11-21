@@ -136,14 +136,11 @@ export class ProductScoreConfigComponent implements OnInit, OnDestroy {
         }
       }
     }
-
-    const method = (this.data?.method || 'get').toLowerCase();
     this.configService
-      .customApi(this.data.apiUrl, payload, this.data)
+      .customApi(this.data.drilldownUrl, payload, this.data)
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (res: any) => {
-          this.applyDynamicResponse(res);        // update mins & current scores from response
           this.globalService.generateScenarios(payload); // notify listeners
         },
         error: (err) => console.error('Error generating scenarios', err),
