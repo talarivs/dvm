@@ -26,7 +26,6 @@ import { GlobalService } from '../../shared-services/global.service';
 import { DataErrorComponent } from '../../global-components/data-error/data-error.component';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-import { version } from 'echarts';
 
 @Component({
   selector: 'app-tree-drill-down',
@@ -94,9 +93,7 @@ ngAfterViewInit() {
     this.initBubbleClick();
   }
 
-  if (this.data?.generatedData) {
-    this.initGeneratedDataFlow();
-  } else if (this.data?.updateOnclick) {
+ if (this.data?.updateOnclick) {
     this.initDrilldownDataSubscription();
   } else {
     this.initFilterSubscription();
@@ -137,21 +134,6 @@ private initBubbleClick() {
     });
 }
 
-private initGeneratedDataFlow() {
-  this.hasError = true;
-  this.errorMessage = "Generate Scenarios";
-
-  this.filterState.scenarioGeneration$
-    .pipe(takeUntil(this.destroy$))
-    .subscribe(scenarioPayload => {
-      console.log(scenarioPayload)
-      this.errorMessage = "Generating...";
-      this.loading = true;
-      this.generateDrillDown(scenarioPayload);
-    });
-
-  this.initDrilldownDataSubscription();
-}
 
 private initDrilldownDataSubscription() {
   this.service.drilldownData$
