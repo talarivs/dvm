@@ -25,6 +25,28 @@
                         },
                         {
                             "columns": [
+                                
+                                {
+                                    "widgetId": "total",
+                                    "type": "number-stats",
+                                    "key": "total",
+                                    "title": "Total",
+                                    "class": "col-12 col-md-12 col-sm-12 col-lg-6",
+                                    "bgColor": "rgb(240, 240, 240)",
+                                    "apiUrl": "assets/charts-config/numberstat.json",
+                                    "prefix": "$",
+                                    "suffix": "M",
+                                    "useFormatStat": true
+                                }
+                            ]
+                        },
+                        {
+                            "widgetId": "spacer1",
+                            "type": "spacer",
+                            "height": "40px"
+                        },
+                        {
+                            "columns": [
                                 {
                                     "widgetId": "cardCT",
                                     "type": "number-stats",
@@ -75,27 +97,6 @@
                                     "type": "number-stats",
                                     "key": "Sourcing",
                                     "title": "Sourcing",
-                                    "class": "col-12 col-md-12 col-sm-12 col-lg-6",
-                                    "bgColor": "rgb(240, 240, 240)",
-                                    "apiUrl": "assets/charts-config/numberstat.json",
-                                    "prefix": "$",
-                                    "suffix": "M",
-                                    "useFormatStat": true
-                                }
-                            ]
-                        },
-                         {
-                            "widgetId": "spacer1",
-                            "type": "spacer",
-                            "height": "40px"
-                        },
-                          {
-                            "columns": [
-                                {
-                                    "widgetId": "total",
-                                    "type": "number-stats",
-                                    "key": "total",
-                                    "title": "Total",
                                     "class": "col-12 col-md-12 col-sm-12 col-lg-6",
                                     "bgColor": "rgb(240, 240, 240)",
                                     "apiUrl": "assets/charts-config/numberstat.json",
