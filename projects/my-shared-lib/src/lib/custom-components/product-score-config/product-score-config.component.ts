@@ -40,6 +40,7 @@ export class ProductScoreConfigComponent implements OnInit, OnDestroy {
 
   filters: any = {};
   private destroy$ = new Subject<void>();
+  email: string='';
 
   constructor(
     private configService: ConfigService,
@@ -69,6 +70,8 @@ export class ProductScoreConfigComponent implements OnInit, OnDestroy {
 
 
   ngOnInit(): void {
+    this.email =
+      this.keycloakService.getKeycloakInstance().idTokenParsed?.['email'];
     if (this.data) {
       // Fallbacks (until first API response)
       this.currentMarketScore = this.data.currentScores?.market ?? 0;
@@ -104,7 +107,8 @@ export class ProductScoreConfigComponent implements OnInit, OnDestroy {
             target_x: this.marketScore,
             target_y: this.financialScore,
             num_scenarios: this.scenarios,
-            tolerance: this.tolerance
+            tolerance: this.tolerance,
+            userName: this.email
           };
           this.configService
             .customApi(this.data.apiUrl, params, this.data)
@@ -118,8 +122,6 @@ export class ProductScoreConfigComponent implements OnInit, OnDestroy {
   }
 
   generateScenarios() {
-    const email =
-      this.keycloakService.getKeycloakInstance().idTokenParsed?.['email'];
     const payload = {
       segment: this.filters.cleaned_vertical[0],
       platform: this.filters.final_em[0],
@@ -128,7 +130,7 @@ export class ProductScoreConfigComponent implements OnInit, OnDestroy {
       num_scenarios: this.scenarios,
       tolerance: this.tolerance,
       applyConfig: this.applyConfig,
-      userName: email
+      userName: this.email
     };
     if (this.applyConfig) {
       const savedConfig = localStorage.getItem('appConfig');
