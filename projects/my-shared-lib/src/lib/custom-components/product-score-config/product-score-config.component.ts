@@ -6,6 +6,7 @@ import { ConfigService } from '../../shared-services/config.service';
 import { GlobalService } from '../../shared-services/global.service';
 import { Subject, takeUntil, auditTime, filter } from 'rxjs';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
+import { KeycloakService } from 'keycloak-angular';
 
 @Component({
   selector: 'app-product-score-config',
@@ -42,7 +43,8 @@ export class ProductScoreConfigComponent implements OnInit, OnDestroy {
 
   constructor(
     private configService: ConfigService,
-    private globalService: GlobalService
+    private globalService: GlobalService,
+    private keycloakService: KeycloakService,
   ) { }
 
   private readMetricNum(options: any[], label: string): number | undefined {
@@ -116,6 +118,8 @@ export class ProductScoreConfigComponent implements OnInit, OnDestroy {
   }
 
   generateScenarios() {
+    const email =
+      this.keycloakService.getKeycloakInstance().idTokenParsed?.['email'];
     const payload = {
       segment: this.filters.cleaned_vertical[0],
       platform: this.filters.final_em[0],
@@ -123,7 +127,8 @@ export class ProductScoreConfigComponent implements OnInit, OnDestroy {
       target_y: this.financialScore,
       num_scenarios: this.scenarios,
       tolerance: this.tolerance,
-      applyConfig: this.applyConfig
+      applyConfig: this.applyConfig,
+      userName: email
     };
     if (this.applyConfig) {
       const savedConfig = localStorage.getItem('appConfig');
