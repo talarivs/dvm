@@ -45,7 +45,7 @@ export const Menu: any = {
           "pdfkey": "current-projects",
         },
         {
-          name: 'YTD spends from Clarity',
+          name: 'Consolidated Project Spends from Clarity',
           icon: 'dashboard',
           path: '/spend-analysis-detailed',
           "pdfkey": "current-projects",

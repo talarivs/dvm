@@ -64,7 +64,7 @@
         <app-widget-renderer [charts]="nestedItem"></app-widget-renderer>
       </div>
       } @if(nestedItem?.columns?.length > 0) {
-      <div class="row" style="margin-bottom: 4px;">
+      <div class="row" style="margin-bottom: 4px;display: flex;justify-content: center;">
         <h4 class="title" *ngIf="nestedItem?.title">{{ nestedItem?.title }}</h4>
         @for (nestedCol of nestedItem.columns; track $index) {
         <div
