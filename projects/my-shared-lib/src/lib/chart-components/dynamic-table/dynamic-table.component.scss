@@ -220,11 +220,17 @@
   overflow: visible !important;
 }
 
-.note {
+.rednote {
   font-size: 14px;
   margin-right: 1rem;
   margin-left: 0.5rem;
   color: #d50f0f;
+  font-style: italic;
+}
+.note {
+  font-size: 14px;
+  margin-top: 4px;
+  color: #020202;
   font-style: italic;
 }
 
