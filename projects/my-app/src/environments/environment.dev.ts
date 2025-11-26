@@ -6,10 +6,12 @@ export const environment = {
   PROJECT_ID: 'oh',
   HELP_URL: "https://google.com",
   COMPANY_LOGO_SRC: "assets/image.png",
-  COMPANY_LOGO_TEXT: "UI",
-  HELP_ENABLED: "false",
+
+  COMPANY_LOGO_TEXT: "CIPAT - Insights and Planning",
+  HELP_ENABLED: "true",
+
   FEEDBACK_URL: "https://docs.google.com/forms/u/0/",
-  FEEDBACK_ENABLED: "false",
+  FEEDBACK_ENABLED: "true",
   NOTIFICATION_ENABLED: "true",
   USER_ENABLED: "true",
   LOGOUT_ENABLED: "true",

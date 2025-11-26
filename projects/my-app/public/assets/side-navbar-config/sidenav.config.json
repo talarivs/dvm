@@ -1,9 +1,47 @@
 [
   
   {
-    "name": "Data Records",
+
+    "name": "Opportunity Overview",
+    "icon": "insights",
+    "path": "/opportunity-overview",
+    "config_path": "assets/dashboard-config/opportunity-overview-config.json"
+  },
+  {
+    "name": "Customer Overview",
+    "icon": "person",
+    "path": "/customer-overview",
+    "config_path": "assets/dashboard-config/customer-overview.json"
+  },
+   {
+    "name": "Europe Impact Report",
+    "icon": "report",
+    "path": "/europe-impact-report",
+    "config_path": "assets/dashboard-config/europe-Impact-report.json"
+  },
+  {
+    "name": "Opportunity Simulator",
+    "icon": "analytics",
+    "path": "/opportunity-simulator",
+    "config_path": "assets/dashboard-config/opportunity-simulator-config.json"
+  },
+  {
+    "name": "CSpec Bridge",
     "icon": "dashboard",
-    "path": "/data-records",
-    "config_path": "assets/dashboard-config/data-records.json"
+    "path": "/cspec-bridge",
+    "config_path": "assets/dashboard-config/cspec-bridge.json"
+  },
+  {
+    "name": "CSpec Sales Bridge",
+    "icon": "dashboard",
+    "path": "/cspec-sales-bridge",
+    "config_path": "assets/dashboard-config/cspec-sales-bridge.json"
+
+  },
+  {
+    "name":"Chat",
+    "icon":"chat",
+    "path":"chat"
   }
+
 ]

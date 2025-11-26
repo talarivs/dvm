@@ -7,15 +7,10 @@ import { ChatComponent } from '../../../my-shared-lib/src/lib/global-components/
 export const routes: Routes = [
   {
     path: '',
-    redirectTo: 'data-records',
+    redirectTo: 'opportunity-overview',
     pathMatch: 'full',
   },
-  {
-    path: 'data-records',
-    component: DashboardComponent,
-    canActivate: [AuthGuard],
-    data: { configFile: 'data-records.json' },
-  },
+
   {
     path: 'dashboard',
     component: DashboardComponent,
@@ -23,6 +18,7 @@ export const routes: Routes = [
     data: { configFile: 'dashboard-config.json' },
   },
   {
+
     path: 'opportunity-simulator',
     component: DashboardComponent,
     canActivate: [AuthGuard],
