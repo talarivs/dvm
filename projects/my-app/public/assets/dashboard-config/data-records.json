@@ -22,7 +22,7 @@
                           "class": "col-12 col-md-5 col-sm-12 col-lg-12",
                           "title": "cspec-table",
                           "apiUrl": "/assets/charts-config/table-data.json",
-                          "searchable": false,
+                          "searchable": true,
                           "skipDefaultPayload":true
                           
                       }
