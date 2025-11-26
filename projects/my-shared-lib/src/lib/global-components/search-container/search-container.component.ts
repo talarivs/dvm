@@ -25,13 +25,37 @@ export class SearchContainerComponent {
   @Output() search = new EventEmitter<string>();
 
   searchTerm = '';
+  private debounceTimer: any;
+  private lastEmittedValue = '';
 
-  onSearch(): void {
-    this.search.emit(this.searchTerm);
+  onTyping() {
+    clearTimeout(this.debounceTimer);
+
+    // Emit if user stops typing after 500ms
+    this.debounceTimer = setTimeout(() => {
+      this.emitSearch();
+    }, 500);
   }
 
-  clearSearch(): void {
-    this.searchTerm = '';
+  emitSearch(event?: any) {
+  if (event?.preventDefault) {
+    event.preventDefault();
+    event.stopPropagation();
+  }
+
+  if (this.searchTerm !== this.lastEmittedValue) {
+    this.lastEmittedValue = this.searchTerm;
     this.search.emit(this.searchTerm);
   }
 }
+
+
+
+  clearSearch(): void {
+    this.searchTerm = '';
+    this.lastEmittedValue = '';
+    this.search.emit('');
+  }
+}
+
+

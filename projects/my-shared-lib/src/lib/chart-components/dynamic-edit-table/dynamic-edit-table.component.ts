@@ -153,19 +153,20 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
     return this.multipleTables.map(table => table.tableData);
   }
 
-  private loadAndRenderTable(filters?: any): void {
+   private loadAndRenderTable(filters?: any): void {
     if (!this.data?.apiUrl) return;
     this.loading = true;
 
-    const modifiedFilters = {
+    const modifiedFilters: any = {
       ...filters,
       queryParams: { ...(filters?.queryParams || {}) },
       requestParams: { ...(filters?.requestParams || {}) },
     };
   
     if (this.data.searchable && modifiedFilters.requestParams?.search) {
-        modifiedFilters.queryParams.search = modifiedFilters.requestParams.search;
+        modifiedFilters.rawQueryString = modifiedFilters.requestParams.search[0];
         delete modifiedFilters.requestParams.search;
+        modifiedFilters.queryParams = {}; 
     }
 
     this.configService.getApi(this.data.apiUrl, modifiedFilters, this.data, this.data?.method || 'post').subscribe({

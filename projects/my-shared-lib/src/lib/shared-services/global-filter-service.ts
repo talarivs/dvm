@@ -31,7 +31,7 @@ export class GlobalFilterService {
     widgetId?: string,
     emit: boolean = true
     ): void {
-    console.log('[GlobalFilterService] updateFilterSelection called with:', { key, values, isQueryParam });
+    // console.log('[GlobalFilterService] updateFilterSelection called with:', { key, values, isQueryParam });
     this.selectedFilters[key] = values?.[0] || null;
 
     if (isQueryParam) {
@@ -46,7 +46,7 @@ export class GlobalFilterService {
         widgetId: this.widgetId,
         changedFilterKey: key
       };
-      console.log('[GlobalFilterService] Emitting filter data:', filterData);
+      // console.log('[GlobalFilterService] Emitting filter data:', filterData);
       this.filterSubject.next(filterData);
       this.currentSelectedFilter.next({ key });
   }

@@ -51,6 +51,7 @@ export class GlobalFilterComponent {
   options: any = {};
   filterForm: FormGroup = new FormGroup({});
   selectedKey: string = '';
+  showResetButton = false;
   private defaultAppliedKeys = new Set<string>();
   private manualSelection: Set<string> = new Set();
   private autoPatchedKeys = new Set<string>();
@@ -66,6 +67,7 @@ export class GlobalFilterComponent {
   ngOnInit(): void {
     const { apiUrl } = this.config;
     this.filters = this.config?.content || [];
+    this.showResetButton = this.filters.some(f => f.type !== 'search');
     const queryParams = this.route?.snapshot?.queryParams;
 
     this.filters.forEach((item: any) => {

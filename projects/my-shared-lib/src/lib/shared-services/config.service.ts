@@ -238,6 +238,7 @@ createPayload(filters: { [key: string]: any } = {}, entity: string = '', filterN
 
 getApi(url: string, filters?: any, data?: any, method = 'post'): Observable<any> {
     const queryParamsForHttp = { ...(filters?.queryParams || {}) };
+    const rawQueryString = filters?.rawQueryString;
 
     if (data?.embedQueryParams && Array.isArray(data.embeddedParams)) {
       const embeddedParts = [];
@@ -293,10 +294,16 @@ getApi(url: string, filters?: any, data?: any, method = 'post'): Observable<any>
       };
     }
   
-    const useQueryParams = data?.useQueryParam !== false; // Default to true if not specified
-    const queryParams = useQueryParams
-      ? this.buildQueryParams(queryParamsForHttp)
-      : new HttpParams();
+    const useQueryParams = data?.useQueryParam !== false;
+    let queryParams = new HttpParams();
+
+    if (useQueryParams) {
+      if (rawQueryString) {
+        url = `${url}?${rawQueryString}`;
+      } else {
+        queryParams = this.buildQueryParams(queryParamsForHttp);
+      }
+    }
   
     return method === 'post'
       ? this.http.post<any>(url, payload, { params: queryParams })
