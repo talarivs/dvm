@@ -78,7 +78,6 @@
           "multiHeader": true,
           "headerUrl": "assets/header-attribute/aop-planning.json",
           "uploadUrl": "/phe/spriced/application/upload",
-          "upload": true,
           "editMode": true,
           "editRoles": [
             "g_CPHM_phi_product_managers",
@@ -104,7 +103,10 @@
           ],
           "viewNote": "View and compare projects",
           "editNote": "Add/delete/modify projects",
-          "highlightKey": "investment_estimate"
+          "highlightKey": "investment_estimate",
+          "buttons":["validation","download","upload","add","refresh","delete"],
+          "totalBudget":true,
+          "availableBudget":true
         }
       ]
     }

@@ -230,7 +230,10 @@
           "highlightKey": "total_cost",
           "saveUrl": "/platform/api/v1/tml",
           "saveFunction": "UserRevenueInsertUpdateService",
-          "saveKey": "user_revenue"
+          "saveKey": "user_revenue",
+          "buttons":["download","refresh"],
+          "totalBudget":true,
+          "availableBudget":true
         }
       ]
     }
