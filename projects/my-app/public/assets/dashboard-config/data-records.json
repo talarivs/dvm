@@ -1,0 +1,32 @@
+{
+        "filters": {
+   
+          "content": [
+            
+            {
+              "title": "Business ID",
+              "placeholder": "Search by Business Id",
+              "key": "search",
+              "type": "search"
+            }
+          ]
+        },
+        "pageContent": [
+          
+          {
+            "id": "row1",
+            "columns": [
+              {
+                          "widgetId": "widgetTable",
+                          "type": "dynamic-edit-table",
+                          "class": "col-12 col-md-5 col-sm-12 col-lg-12",
+                          "title": "cspec-table",
+                          "apiUrl": "/assets/charts-config/table-data.json",
+                          "searchable": false,
+                          "skipDefaultPayload":true
+                          
+                      }
+            ]
+          }
+        ]
+      }

@@ -25,6 +25,7 @@ import { GlobalFilterService } from '../../shared-services/global-filter-service
 import { ActivatedRoute, Router } from '@angular/router';
 import { ButtonComponent } from '../button/button.component';
 import saveAs from 'file-saver';
+import { SearchContainerComponent } from '../search-container/search-container.component';
 
 @Component({
   selector: 'app-global-filter',
@@ -39,6 +40,7 @@ import saveAs from 'file-saver';
     MatSliderComponent,
     MatIcon,
     ButtonComponent,
+    SearchContainerComponent
   ],
   templateUrl: './global-filter.component.html',
   styleUrl: './global-filter.component.scss',
@@ -141,11 +143,14 @@ export class GlobalFilterComponent {
             orderBy: {},
           },
         };
-
+        if (apiUrl) {
         this.configService
           .getDropdownOptions(apiUrl, payload)
           .subscribe((res) => {
             this.filters = this.filters.map((filter: any) => {
+              if (!filter || !filter.key) {
+                return filter;
+              }
               if (res.hasOwnProperty(filter.key)) {
                 const options = res[filter.key];
 
@@ -254,6 +259,7 @@ export class GlobalFilterComponent {
 
             // }
           });
+        }
       });
 
     //  Handle query param
@@ -452,7 +458,11 @@ export class GlobalFilterComponent {
       });
   }
 
-
+  onSearch(searchTerm: string, key: string): void {
+    const valueToSet = searchTerm || '';
+    this.filterForm.get(key)?.setValue(valueToSet, { emitEvent: false });
+    this.globalFilterService.updateFilterSelection(key, [valueToSet], false);
+  }
 
   onButtonSelectionChange(key: string) {
     this.selectedKey = key;

@@ -27,6 +27,12 @@
               @case ('icon') {
         <mat-icon (click)="download(item.apiUrl)" style="cursor:pointer;margin-top: 2.2rem;">download</mat-icon>
         }
+            @case ('search') {
+                <app-search-container
+                    [data]="item"
+                    (search)="onSearch($event, item.key)">
+                </app-search-container>
+            }
 
             @default {} 
           }

@@ -42,19 +42,15 @@ export class DashboardComponent implements OnInit {
   ) {}
 
   ngOnInit() {
-
-    //  const data = this.route.snapshot.data;
-    // if (data['configFile']) {
-    //   this.configFileName = data['configFile'];
-    // }
-  const projectId = environment.PROJECT_ID;
-  const appId = this.route.snapshot.data['dvmWorkflowAppId'] || 'customer-overview';
-  
-   
-  // const data = this.route.snapshot.data;
-  //   if (data['configFile']) {
-  //     this.configFileName = data['configFile'];
-  //   }
+    const data = this.route.snapshot.data;
+    if (data['configFile']) {
+      this.configFileName = data['configFile'];
+      this.loadCharts();
+    } else {
+      const projectId = environment.PROJECT_ID;
+      const appId = this.route.snapshot.data['dvmWorkflowAppId'];
+      this.loadDashboardFromApi(projectId, appId);
+    }
     this.globalFilterService.updateAllFilters({
       queryParams: {},
       requestParams: {},
@@ -63,9 +59,6 @@ export class DashboardComponent implements OnInit {
     this.globalFilterService.activeFilter = null;
 
     this.globalFilterService.resetFilterSelection('customer_spec');
-    //  Load dashboard config from API
-  this.loadDashboardFromApi(projectId, appId);
-    // this.loadCharts();
   }
 
    loadDashboardFromApi(projectId: string, appId: string) {

@@ -31,6 +31,7 @@ export class GlobalFilterService {
     widgetId?: string,
     emit: boolean = true
     ): void {
+    console.log('[GlobalFilterService] updateFilterSelection called with:', { key, values, isQueryParam });
     this.selectedFilters[key] = values?.[0] || null;
 
     if (isQueryParam) {
@@ -40,11 +41,14 @@ export class GlobalFilterService {
     }
     this.widgetId = widgetId || null;
     if (emit) {
-    this.filterSubject.next({
-      ...this.filters,
-      widgetId: this.widgetId,
-    });
-    this.currentSelectedFilter.next({ key });
+      const filterData = {
+        ...this.filters,
+        widgetId: this.widgetId,
+        changedFilterKey: key
+      };
+      console.log('[GlobalFilterService] Emitting filter data:', filterData);
+      this.filterSubject.next(filterData);
+      this.currentSelectedFilter.next({ key });
   }
   }
 
@@ -81,7 +85,7 @@ export class GlobalFilterService {
   }
 
   clearAllFilters() {
-    this.filterSubject.next({ queryParams: {}, requestParams: {}, widgetId: null });
+    this.filterSubject.next({ queryParams: {}, requestParams: {}, widgetId: null, changedFilterKey: null });
     this.selectedFilters = {};
     this.currentSelectedFilter.next('');
   }
@@ -89,9 +93,11 @@ export class GlobalFilterService {
   initialTrigger() {
     this.filterSubject.next({ queryParams: {}, requestParams: {}, widgetId: null });
   }
-  downloadExcel(apiUrl: string, filterPayload: any): Observable<Blob> {
-    return this.http.post(apiUrl,filterPayload, {
-      responseType: 'blob'
-    });
-  }
+ downloadExcel(apiUrl: string, filterPayload: any): Observable<Blob> {
+  return this.http.post(apiUrl, filterPayload, {
+    responseType: 'blob',
+    withCredentials: false   // 👈 STOPS interceptor from reading undefined cookie
+  });
+}
+
 }

@@ -10,11 +10,12 @@ import { Subscription } from 'rxjs';
 import { ConfirmationDialogService } from '../../shared-services/confirmation-dialog.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { Router } from '@angular/router';
+import { SearchContainerComponent } from '../../global-components/search-container/search-container.component';
 
 @Component({
   selector: 'app-dynamic-edit-table',
   standalone: true,
-  imports: [CommonModule, MatButtonModule, MatIconModule, MatTooltipModule],
+  imports: [CommonModule, MatButtonModule, MatIconModule, MatTooltipModule, SearchContainerComponent],
   templateUrl: './dynamic-edit-table.component.html',
   styleUrl: './dynamic-edit-table.component.scss'
 })
@@ -53,12 +54,20 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
                       Object.keys(filters.requestParams).length === 0;
 
       if (isReset) {
-        this.multipleTables = [];
+        if ((this.data.dependsOnFilters && this.data.dependsOnFilters.length > 0) || this.data.searchable) {
+            this.multipleTables = [];
+        }
         return;
       }
 
-      const relevantFilterChanged = this.data.dependsOnFilters?.includes(filters.changedFilterKey);
-      if (!relevantFilterChanged) return;
+      let shouldReload = false;
+      if (this.data.searchable && filters.changedFilterKey === 'search') {
+          shouldReload = true;
+      } else if (this.data.dependsOnFilters?.includes(filters.changedFilterKey)) {
+          shouldReload = true;
+      }
+  
+      if (!shouldReload) return;
 
       this.currentFilters = filters;
       const params = { ...filters?.requestParams, ...filters?.queryParams };
@@ -148,7 +157,18 @@ export class DynamicEditTableComponent implements OnInit, OnDestroy {
     if (!this.data?.apiUrl) return;
     this.loading = true;
 
-    this.configService.getApi(this.data.apiUrl, filters, this.data, this.data?.method || 'post').subscribe({
+    const modifiedFilters = {
+      ...filters,
+      queryParams: { ...(filters?.queryParams || {}) },
+      requestParams: { ...(filters?.requestParams || {}) },
+    };
+  
+    if (this.data.searchable && modifiedFilters.requestParams?.search) {
+        modifiedFilters.queryParams.search = modifiedFilters.requestParams.search;
+        delete modifiedFilters.requestParams.search;
+    }
+
+    this.configService.getApi(this.data.apiUrl, modifiedFilters, this.data, this.data?.method || 'post').subscribe({
       next: (res: any) => {
         const key = this.data?.key || 'data';
         const responseData = res?.[key] || res;
