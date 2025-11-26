@@ -191,6 +191,7 @@ export class DynamicTableComponent {
   private loadAndRenderChart(filters?: any): void {
     this.isLoading = true;
     this.columnFilters = {};
+    this.uniqueValuesCache = {};
     if (this.data.multiHeader) {
       this.configService.getConfigData(this.data.headerUrl).subscribe({
         next: (res: any) => {
@@ -730,6 +731,7 @@ export class DynamicTableComponent {
             horizontalPosition: 'right',
             verticalPosition: 'top',
           });
+          this.refresh();
         },
         error: () => {
           this.snackBar.open('Upload error', 'Close', {
@@ -802,6 +804,7 @@ export class DynamicTableComponent {
     this.searchText = '';
     this.uniqueValuesCache = {};
     this.rows = this.originalRows;
+    this.closeMenu();
   }
 
   onFilterChange(column: any, value: any, checked: boolean) {
