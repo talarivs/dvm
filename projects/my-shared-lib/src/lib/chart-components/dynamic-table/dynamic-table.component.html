@@ -52,21 +52,21 @@
       [checked]="selectedFilters.includes('=0')"
       (change)="selectFilter('=0', $event.checked)"
     >
-      Project cost = 0 or NULL ({{ fullData?.projectsWithZeroCost || 0 }})
+     <label> Project cost = 0 or NULL ({{ fullData?.projectsWithZeroCost || 0 }})</label>
     </mat-checkbox>
 
     <mat-checkbox
       [checked]="selectedFilters.includes('<50k')"
       (change)="selectFilter('<50k', $event.checked)"
     >
-      Project cost < $50k ({{ fullData?.projectsLessThan50k || 0 }})
+     <label> Project cost < $50k ({{ fullData?.projectsLessThan50k || 0 }})</label>
     </mat-checkbox>
 
     <mat-checkbox
       [checked]="selectedFilters.includes('>50k')"
       (change)="selectFilter('>50k', $event.checked)"
     >
-      Project cost > $50k ({{ fullData?.projectsGreaterThan50k || 0 }})
+      <label>Project cost > $50k ({{ fullData?.projectsGreaterThan50k || 0 }})</label>
     </mat-checkbox>
   </div>
 
