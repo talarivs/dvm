@@ -49,7 +49,9 @@ export class DashboardComponent implements OnInit {
     } else {
       const projectId = environment.PROJECT_ID;
       const appId = this.route.snapshot.data['dvmWorkflowAppId'];
-      this.loadDashboardFromApi(projectId, appId);
+      if (appId) {
+        this.loadDashboardFromApi(projectId, appId);
+      }
     }
     this.globalFilterService.updateAllFilters({
       queryParams: {},

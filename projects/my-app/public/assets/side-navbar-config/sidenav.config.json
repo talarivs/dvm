@@ -1,5 +1,11 @@
 [
-  
+  {
+
+    "name": "dashboard",
+    "icon": "insights",
+    "path": "/dashboard",
+    "config_path": "assets/dashboard-config/dashboard-config.json"
+  },
   {
 
     "name": "Opportunity Overview",
