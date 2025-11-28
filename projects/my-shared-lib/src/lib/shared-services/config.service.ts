@@ -42,6 +42,9 @@ export class ConfigService {
   getMenuItems(): Observable<string[]> {
     return Menu;
   }
+  getQuadrant(){
+  return this.http.get(`${this.apiUrl}/api/v1/phm/current-year`);
+  }
 
   private drilldownDataSource = new BehaviorSubject<any>(null);
   drilldownData$ = this.drilldownDataSource.asObservable();
