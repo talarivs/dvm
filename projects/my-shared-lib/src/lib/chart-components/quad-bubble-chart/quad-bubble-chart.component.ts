@@ -41,6 +41,7 @@ export class QuadBubbleChartComponent implements OnInit {
   rawData: any;
   filteredData: any;
   config: any;
+  quarterYear: any = "";
   tableData: any = {
     exceeds: [],
     meets: [],
@@ -67,6 +68,7 @@ export class QuadBubbleChartComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
+    if (this.data.showYear) { this.getQuarter(); }
     this.service.getConfigData(this.data.configUrl).subscribe((resp: any) => {
       this.min = resp.xAxis.min;
       this.max = resp.xAxis.max;
@@ -74,7 +76,11 @@ export class QuadBubbleChartComponent implements OnInit {
       this.config = resp;
     });
   }
-
+  getQuarter() {
+    this.service.getQuadrant().subscribe((data: any) => {
+      this.quarterYear = data.quarterYear;
+    })
+  }
   ngAfterViewInit() {
     if (this.data.generatedData) {
       this.generating = true;
@@ -212,14 +218,14 @@ export class QuadBubbleChartComponent implements OnInit {
           const value = params.data.marketShare;
 
           const marketShare =
-  value !== null && value !== undefined && value !== ''
-    ? (() => {
-        const num = Number(value);
-        const suffix = !Number.isNaN(num) ? '%' : ''; // add % only if numeric
-        return `<div><strong>Market Share:</strong> ${value}${suffix}</div>`;
-          })()
-          : '';
-               const revenue =
+            value !== null && value !== undefined && value !== ''
+              ? (() => {
+                const num = Number(value);
+                const suffix = !Number.isNaN(num) ? '%' : ''; // add % only if numeric
+                return `<div><strong>Market Share:</strong> ${value}${suffix}</div>`;
+              })()
+              : '';
+          const revenue =
             params.value[2] !== null && params.value[2] !== undefined
               ? `<div><strong>Revenue($M):</strong> ${params.value[2]}</div>`
               : '';

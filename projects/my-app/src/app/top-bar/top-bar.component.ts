@@ -42,6 +42,7 @@ export class TopBarComponent {
   // Create a routeMap that maps each route (including submenus) to its main menu key
   routeMap: { [key: string]: string } = {};
   allowedPaths: any;
+  quarterYear='';
   private mapRoutesRecursive(menuItems: MenuItem[], mainMenu: string) {
     menuItems.forEach(item => {
       this.routeMap[item.path] = mainMenu;
@@ -57,7 +58,7 @@ export class TopBarComponent {
     private service: ConfigService
   ) {
     this.menu = this.service.getMenuItems();
-
+    this.getQuarter();
     Object.keys(this.menu).forEach(mainMenu => {
       this.mapRoutesRecursive(this.menu[mainMenu], mainMenu);
     });
@@ -77,6 +78,11 @@ export class TopBarComponent {
           localStorage.setItem("key", pdfKey);
         }
       });
+  }
+  getQuarter() {
+    this.service.getQuadrant().subscribe((data: any) => {
+    this.quarterYear = data.quarterYear;
+    })
   }
   findPdfKeyForRoute(route: string): string | null {
     const checkRecursive = (items: any[]): string | null => {

@@ -21,7 +21,6 @@ export class AppComponent {
   ) {
     this.init();
   }
-
   async init() {
     const loggedIn = await this.keycloakService.isLoggedIn();
     if (!loggedIn) {
