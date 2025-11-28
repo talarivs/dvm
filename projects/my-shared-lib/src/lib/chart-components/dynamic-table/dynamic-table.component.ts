@@ -55,7 +55,6 @@ import { MatMenuModule, MatMenuTrigger } from '@angular/material/menu';
 export class DynamicTableComponent {
   @Input() rows: any[] = [];
   @Input() isEditMode = false;
-  @Input() loading: boolean = false;
   @Input() data!: any;
   selectedFilters: any = []; // default
   @Output() rowsSelected = new EventEmitter<any[]>();
@@ -224,6 +223,7 @@ export class DynamicTableComponent {
         },
         error: () => {
           this.NotInM = false;
+          this.isLoading=false;
         },
       });
     } else {
@@ -566,7 +566,7 @@ export class DynamicTableComponent {
         horizontalPosition: 'right',
         verticalPosition: 'top',
       });
-      this.isLoading = false; // Also stop loading here
+      this.isLoading = false; // Also stop isLoading here
       return;
     }
 
@@ -660,6 +660,7 @@ export class DynamicTableComponent {
   }
 
   downloadData() {
+    this.isLoading=true;
     this.configService
       .getApi(
         this.data.downloadDataUrl,
@@ -695,8 +696,12 @@ export class DynamicTableComponent {
           a.click();
           document.body.removeChild(a);
           window.URL.revokeObjectURL(url);
+          this.isLoading=false
         },
-        error: (err) => console.error('Download error:', err),
+        error: ((err) => {
+          this.isLoading=false;
+          console.error('Download error:', err);
+        })
       });
   }
 
@@ -713,7 +718,7 @@ export class DynamicTableComponent {
 
     dialogRef.afterClosed().subscribe((file: File | null) => {
       if (!file) return;
-
+       this.isLoading=true;
       const renamedFile = new File(
         [file],
         'ecosystem' + this._getFileExtension(file.name),
@@ -734,6 +739,7 @@ export class DynamicTableComponent {
           this.refresh();
         },
         error: () => {
+          this.isLoading=false;
           this.snackBar.open('Upload error', 'Close', {
             duration: 5000,
             horizontalPosition: 'right',
