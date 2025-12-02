@@ -28,10 +28,10 @@
 </div>
 
 <div
-  style="display: flex; justify-content: flex-end; gap: 4px; margin-bottom: 4px"
+  style="display: flex; justify-content: flex-end; gap: 4px; margin-bottom: 4px;align-items: center;"
 >
   <div *ngIf="note">
-    Note:<strong class="note">{{ note }}</strong>
+    Note:<strong class="rednote">{{ note }}</strong>
   </div>
   <button
     *ngIf="isEditMode"
@@ -52,30 +52,30 @@
       [checked]="selectedFilters.includes('=0')"
       (change)="selectFilter('=0', $event.checked)"
     >
-      Project cost = 0 or NULL ({{ fullData?.projectsWithZeroCost || 0 }})
+     <label> Project cost = 0 or NULL ({{ fullData?.projectsWithZeroCost || 0 }})</label>
     </mat-checkbox>
 
     <mat-checkbox
       [checked]="selectedFilters.includes('<50k')"
       (change)="selectFilter('<50k', $event.checked)"
     >
-      Project cost < $50k ({{ fullData?.projectsLessThan50k || 0 }})
+     <label> Project cost < $50k ({{ fullData?.projectsLessThan50k || 0 }})</label>
     </mat-checkbox>
 
     <mat-checkbox
       [checked]="selectedFilters.includes('>50k')"
       (change)="selectFilter('>50k', $event.checked)"
     >
-      Project cost > $50k ({{ fullData?.projectsGreaterThan50k || 0 }})
+      <label>Project cost > $50k ({{ fullData?.projectsGreaterThan50k || 0 }})</label>
     </mat-checkbox>
   </div>
 
   <span class="spacer"></span>
-  <div class="budget-item">
+  <div class="budget-item" *ngIf="data.totalBudget">
     <label>Total Budget for Selected Projects ($M)</label>
     <div class="budget-box">{{ totalBudget || 0 }}</div>
   </div>
-  <div class="budget-item">
+  <div class="budget-item" *ngIf="data.availableBudget">
     <label>Available Budget ($M)</label>
     <input
       class="budget-box"
@@ -84,11 +84,10 @@
       (input)="onBudgetInput($event)"
       [value]="availableBudget"
     />
-  </div>
-
+</div>
   <div class="tool-box">
     <mat-icon
-      *ngIf="isEditMode"
+      *ngIf="isEditMode && data.buttons?.includes('validation')"
       class="toolbar-item"
       matTooltip="Show Only Invalid Rows"
       (click)="toggleInvalidFilter()"
@@ -98,7 +97,7 @@
       error_outline
     </mat-icon>
     <mat-icon
-      *ngIf="data.downloadDataUrl"
+      *ngIf="data.downloadDataUrl && data.buttons?.includes('download')"
       class="toolbar-item"
       matTooltip="Download Data"
       (click)="downloadData()"
@@ -114,7 +113,7 @@
         >download</mat-icon
       > -->
     <mat-icon
-      *ngIf="data.upload && isEditMode"
+      *ngIf="isEditMode && data.buttons?.includes('upload')"
       class="toolbar-item"
       matTooltip="Upload File in CSV Format"
       (click)="upload()"
@@ -123,7 +122,7 @@
     >
 
     <mat-icon
-      *ngIf="isEditMode"
+      *ngIf="isEditMode && data.buttons?.includes('add')"
       class="toolbar-item"
       matTooltip="Add Row"
       (click)="addRow()"
@@ -141,7 +140,7 @@
       > -->
 
     <mat-icon
-      *ngIf="isEditMode"
+      *ngIf="isEditMode && data.buttons?.includes('refresh')"
       class="toolbar-item"
       matTooltip="Refresh"
       (click)="refresh()"
@@ -554,7 +553,7 @@
   </ng-container>
 
   <!-- Delete row -->
-  <ngx-datatable-column name="Delete" [width]="80" *ngIf="isEditMode">
+  <ngx-datatable-column name="Delete" [width]="80" *ngIf="isEditMode && data.buttons?.includes('delete')">
     <ng-template ngx-datatable-cell-template let-rowIndex="rowIndex">
       <button mat-icon-button color="warn" (click)="deleteRow(rowIndex)">
         <mat-icon>delete</mat-icon>

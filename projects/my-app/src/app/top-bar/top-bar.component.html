@@ -68,7 +68,10 @@
               (mouseleave)="hoveredSubMenu = null"
             >
               <!-- Parent Submenu Item -->
-              <div class="submenu-item" (click)="navigate(item.path,item.pdfkey)">
+              <div
+                class="submenu-item"
+                (click)="navigate(item.path, item.pdfkey)"
+              >
                 <mat-icon class="me-2">{{ item.icon }}</mat-icon>
                 {{ item.name }}
                 <mat-icon *ngIf="item.children" style="margin-left: auto"
@@ -88,7 +91,10 @@
                   (mouseleave)="hoveredChildMenu = null"
                 >
                   <!-- Second-level item -->
-                  <div class="submenu-item" (click)="navigate(child.path,child.pdfkey)">
+                  <div
+                    class="submenu-item"
+                    (click)="navigate(child.path, child.pdfkey)"
+                  >
                     <mat-icon class="me-2">{{ child.icon }}</mat-icon>
                     {{ child.name }}
                     <mat-icon *ngIf="child.children" style="margin-left: auto"
@@ -104,7 +110,7 @@
                     <div
                       *ngFor="let grandchild of child.children"
                       class="submenu-item"
-                      (click)="navigate(grandchild.path,grandchild.pdfkey)"
+                      (click)="navigate(grandchild.path, grandchild.pdfkey)"
                     >
                       <mat-icon class="me-2">{{ grandchild.icon }}</mat-icon>
                       {{ grandchild.name }}
@@ -121,6 +127,12 @@
 
   <!-- Right Actions -->
   <div class="d-flex align-items-center gap-3">
+    <div *ngIf="isActive('Product Health') && currentRoute !== '/landing-page'">
+      Last Updated On: {{ quarterYear }}
+    </div>
+    <div *ngIf="!isActive('Product Health') && currentRoute !== '/landing-page'">
+      Frequency for updation: Monthly
+    </div>
     <button
       mat-icon-button
       class="transparent-icon-button"

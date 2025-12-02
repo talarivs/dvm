@@ -187,8 +187,7 @@
               "info": true,
               "width": 230,
               "tooltip": "imageTooltip",
-              "tooltipUrl": "assets/images/projectscore.png",
-               "highlightNull":true
+              "tooltipUrl": "assets/images/projectscore.png"
             },
             {
               "name": "Score Error Message",
@@ -231,7 +230,10 @@
           "highlightKey": "total_cost",
           "saveUrl": "/platform/api/v1/tml",
           "saveFunction": "UserRevenueInsertUpdateService",
-          "saveKey": "user_revenue"
+          "saveKey": "user_revenue",
+          "buttons":["download","refresh"],
+          "totalBudget":true,
+          "availableBudget":true
         }
       ]
     }

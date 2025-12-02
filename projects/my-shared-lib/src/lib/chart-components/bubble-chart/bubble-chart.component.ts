@@ -364,7 +364,7 @@ export class BubbleChartComponent implements AfterViewInit, OnDestroy {
           label: {
             show: true,
             position: 'top',
-            fontSize: 8,
+            fontSize: 10,
             fontWeight:'bold',
             formatter: (params: any) => {
               let name = params.data[2];
