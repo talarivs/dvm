@@ -221,7 +221,7 @@ export class QuadBubbleChartComponent implements OnInit {
           : '';
                const revenue =
             params.value[2] !== null && params.value[2] !== undefined
-              ? `<div><strong>Revenue($M):</strong> ${params.value[2]}</div>`
+              ? `<div><strong>Q3 Revenue($M):</strong> ${params.value[2]}</div>`
               : '';
           return `
     <div style="padding: 8px 12px; border-radius: 8px; background: rgba(50, 50, 50); color: #fff; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);">
