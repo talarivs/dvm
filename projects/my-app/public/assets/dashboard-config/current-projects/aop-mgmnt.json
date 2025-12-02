@@ -203,7 +203,7 @@
               "editable": false
             },
             {
-              "name": "User Sales",
+              "name": "Actual Sales (User Input)",
               "prop": "user_sales",
               "editable": true,
               "type": "number"
