@@ -729,7 +729,7 @@ export class DynamicTableComponent {
 
       const formData = new FormData();
       formData.append('fileBytes', renamedFile);
-      this.configService.upload(renamedFile, this.data.uploadUrl).subscribe({
+      this.configService.upload(renamedFile, this.data.uploadUrl, this.filters.project_category[0]).subscribe({
         next: (res: any) => {
           this.snackBar.open(res.message, 'Close', {
             duration: 5000,

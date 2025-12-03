@@ -488,9 +488,9 @@ export class ConfigService {
     return this.http.post(this.apiUrl + data.saveUrl, finalPayload);
   }
 
-  upload(file: File, url: string): Observable<any> {
+  upload(file: File, url: string,projectCategory:string): Observable<any> {
     return this.http.post(
-      this.apiUrl + url,
+      this.apiUrl + url+ '/'+ projectCategory,
       file, // send the File (Blob) directly as the body
       {
         headers: new HttpHeaders({
