@@ -602,12 +602,11 @@ export class DynamicTableComponent {
 
     // Remove row_status field before sending
     changedRows = changedRows.map(({ row_status, ...rest }) => ({
-      ...rest,
-      created_by: this.email
+      ...rest
     }));
 
     this.configService
-      .saveData(changedRows, this.filters?.source?.[0], this.data)
+      .saveData(changedRows, this.filters?.source?.[0], this.data,this.email)
       .subscribe({
         next: () => {
           this.snackBar.open('Records updated successfully!', 'Close', {
