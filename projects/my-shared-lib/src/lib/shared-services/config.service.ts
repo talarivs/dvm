@@ -460,7 +460,7 @@ export class ConfigService {
     return this.http.get(url);
   }
 
-  saveData(payload: any, source: string, data: any) {
+  saveData(payload: any, source: string, data: any,email:string) {
     const finalPayload = {
       stateVariable: {
         workflowId: 252,
@@ -468,6 +468,7 @@ export class ConfigService {
       },
       requestData: {
         ...(data.saveKey !== 'user_revenue' ? { source } : {}),
+        created_by:email,
         [data.saveKey]: payload,
       },
       responseData: {},
