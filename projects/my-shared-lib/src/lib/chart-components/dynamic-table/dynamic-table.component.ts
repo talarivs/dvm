@@ -223,7 +223,7 @@ export class DynamicTableComponent {
         },
         error: () => {
           this.NotInM = false;
-          this.isLoading=false;
+          this.isLoading = false;
         },
       });
     } else {
@@ -305,7 +305,10 @@ export class DynamicTableComponent {
     let lastIndex = -1;
 
     for (let i = 0; i < this.rows.length; i++) {
-      const value = parseFloat(this.rows[i][this.data.highlightKey].toFixed(2));
+      const rawValue = this.rows[i][this.data.highlightKey];
+      if (rawValue == null || isNaN(rawValue)) continue;
+
+      const value = parseFloat(Number(rawValue).toFixed(2));
       if (isNaN(value)) continue;
       const newTotal = total + value;
       if (newTotal > this.availableBudget) {
@@ -660,7 +663,7 @@ export class DynamicTableComponent {
   }
 
   downloadData() {
-    this.isLoading=true;
+    this.isLoading = true;
     this.configService
       .getApi(
         this.data.downloadDataUrl,
@@ -696,10 +699,10 @@ export class DynamicTableComponent {
           a.click();
           document.body.removeChild(a);
           window.URL.revokeObjectURL(url);
-          this.isLoading=false
+          this.isLoading = false
         },
         error: ((err) => {
-          this.isLoading=false;
+          this.isLoading = false;
           console.error('Download error:', err);
         })
       });
@@ -718,7 +721,7 @@ export class DynamicTableComponent {
 
     dialogRef.afterClosed().subscribe((file: File | null) => {
       if (!file) return;
-       this.isLoading=true;
+      this.isLoading = true;
       const renamedFile = new File(
         [file],
         'ecosystem' + this._getFileExtension(file.name),
@@ -739,7 +742,7 @@ export class DynamicTableComponent {
           this.refresh();
         },
         error: () => {
-          this.isLoading=false;
+          this.isLoading = false;
           this.snackBar.open('Upload error', 'Close', {
             duration: 5000,
             horizontalPosition: 'right',
