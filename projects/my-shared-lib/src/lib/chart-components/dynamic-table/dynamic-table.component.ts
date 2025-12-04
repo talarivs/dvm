@@ -80,7 +80,7 @@ export class DynamicTableComponent {
   originalRows: any[] = [];
   showInvalidOnly = false;
   columnFilters: any = {};
-
+  email: string = '';
   constructor(
     private configService: ConfigService,
     private filterState: GlobalService,
@@ -109,9 +109,9 @@ export class DynamicTableComponent {
   }
 
   checkEditRoleAccess() {
-    const email =
+    this.email =
       this.keycloakService.getKeycloakInstance().idTokenParsed?.['email'];
-    this.configService.getRole(email).subscribe((role: any) => {
+    this.configService.getRole(this.email).subscribe((role: any) => {
       if (this.data.editRoles?.includes(role) && this.data.editMode) {
         this.data.editMode = true;
       } else {
@@ -732,7 +732,7 @@ export class DynamicTableComponent {
 
       const formData = new FormData();
       formData.append('fileBytes', renamedFile);
-      this.configService.upload(renamedFile, this.data.uploadUrl, this.filters.project_category[0]).subscribe({
+      this.configService.upload(renamedFile, this.data.uploadUrl, this.filters.project_category[0],this.email).subscribe({
         next: (res: any) => {
           this.snackBar.open(res.message, 'Close', {
             duration: 5000,
