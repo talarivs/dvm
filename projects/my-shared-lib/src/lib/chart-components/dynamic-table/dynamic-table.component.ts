@@ -601,7 +601,10 @@ export class DynamicTableComponent {
     }
 
     // Remove row_status field before sending
-    changedRows = changedRows.map(({ row_status, ...rest }) => rest);
+    changedRows = changedRows.map(({ row_status, ...rest }) => ({
+      ...rest,
+      created_by: this.email
+    }));
 
     this.configService
       .saveData(changedRows, this.filters?.source?.[0], this.data)
@@ -732,7 +735,7 @@ export class DynamicTableComponent {
 
       const formData = new FormData();
       formData.append('fileBytes', renamedFile);
-      this.configService.upload(renamedFile, this.data.uploadUrl, this.filters.project_category[0],this.email).subscribe({
+      this.configService.upload(renamedFile, this.data.uploadUrl, this.filters.project_category[0], this.email).subscribe({
         next: (res: any) => {
           this.snackBar.open(res.message, 'Close', {
             duration: 5000,
