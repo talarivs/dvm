@@ -5,9 +5,18 @@
       type="file" 
       (change)="onFileSelected($event)" 
       class="file-input"
+      accept=".csv,text/csv"
     />
+
+    <!-- Validation message -->
+    <p *ngIf="validationMessage" class="error-message">
+      {{ validationMessage }}
+    </p>
+
     <p *ngIf="selectedFile">{{ selectedFile.name }}</p>
-    <p *ngIf="!selectedFile" class="placeholder">No file chosen</p>
+    <p *ngIf="!selectedFile && !validationMessage" class="placeholder">
+      No file chosen
+    </p>
   </div>
 </mat-dialog-content>
 
