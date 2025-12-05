@@ -30,7 +30,7 @@ export class FileUploadDialogComponent {
       file.type === 'application/vnd.ms-excel';
 
     if (!isCsv) {
-      this.validationMessage = 'Invalid file type.Allowed file type - CSV (UTF-8)';
+      this.validationMessage = 'Invalid file type. Allowed file types - .csv - (UTF-8,MS-DOS,Macintosh)';
       return;
     }
 
