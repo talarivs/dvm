@@ -26,7 +26,7 @@ export const users: User[] = [
     "WWID": ""
   },
   {
-    "Role": "g_CPHM_phi_admin",
+    "Role": "g_CPHM_phi_general_user",
     "Email": "eugenia.stutz@cummins.com",
     "WWID": ""
   },
@@ -96,7 +96,7 @@ export const users: User[] = [
     "WWID": ""
   },
   {
-    "Role": "g_CPHM_phi_surveyonly_user",
+    "Role": "g_CPHM_phi_product_managers",
     "Email": "m.srinivas@cummins.com",
     "WWID": ""
   },
@@ -176,6 +176,16 @@ export const users: User[] = [
     "WWID": ""
   },
   {
+    "Role": "g_CPHM_phi_product_managers",
+    "Email": "brian.m.smith@cummins.com",
+    "WWID": ""
+  },
+  {
+    "Role": "g_CPHM_phi_product_managers",
+    "Email": "chirag.puri@cummins.com",
+    "WWID": ""
+  },
+  {
     "Role": "g_CPHM_phi_admin",
     "Email": "okechi.igwebuike@cummins.com",
     "WWID": ""
@@ -183,6 +193,16 @@ export const users: User[] = [
   {
     "Role": "g_CPHM_phi_general_user",
     "Email": "regina.barringer@cummins.com",
+    "WWID": ""
+  },
+  {
+    "Role": "g_CPHM_phi_general_user",
+    "Email": "robert.schaefer@cummins.com",
+    "WWID": ""
+  },
+  {
+    "Role": "g_CPHM_phi_general_user",
+    "Email": "vani.narayanan@cummins.com",
     "WWID": ""
   },
   {
@@ -247,6 +267,66 @@ export const users: User[] = [
   },
   {
     "Role": "g_CPHM_phi_general_user",
+    "Email": "rich.s.wagner@cummins.com",
+    "WWID": ""
+  },
+  {
+    "Role": "g_CPHM_phi_general_user",
+    "Email": "aaron.n.schilling@cummins.com",
+    "WWID": ""
+  },
+  {
+    "Role": "g_CPHM_phi_general_user",
+    "Email": "gang.huang@cummins.com",
+    "WWID": ""
+  },
+  {
+    "Role": "g_CPHM_phi_general_user",
+    "Email": "damian.mcgowan@cummins.com",
+    "WWID": ""
+  },
+  {
+    "Role": "g_CPHM_phi_general_user",
+    "Email": "yanming.ma@cummins.com",
+    "WWID": ""
+  },
+  {
+    "Role": "g_CPHM_phi_general_user",
+    "Email": "katie.suhre@cummins.com",
+    "WWID": ""
+  },
+  {
+    "Role": "g_CPHM_phi_general_user",
+    "Email": "elizabeth.creaney@cummins.com",
+    "WWID": ""
+  },
+  {
+    "Role": "g_CPHM_phi_general_user",
+    "Email": "brenda.hardesty@cummins.com",
+    "WWID": ""
+  },
+    {
+    "Role": "g_CPHM_phi_general_user",
+    "Email": "andrea.grossman@cummins.com",
+    "WWID": ""
+  },
+    {
+    "Role": "g_CPHM_phi_general_user",
+    "Email": "carson.littrell@cummins.com",
+    "WWID": ""
+  },
+    {
+    "Role": "g_CPHM_phi_general_user",
+    "Email": "jorge.arguelles@cummins.com",
+    "WWID": ""
+  },
+  {
+    "Role": "g_CPHM_phi_general_user",
+    "Email": "abiola.abioye.yusuff@cummins.com",
+    "WWID": ""
+  },
+  {
+    "Role": "g_CPHM_phi_product_managers",
     "Email": "serlinna.kuet@cummins.com",
     "WWID": ""
   },
@@ -571,27 +651,27 @@ export const users: User[] = [
     "WWID": ""
   },
   {
-    "Role": "g_CPHM_phi_surveyonly_user",
+    "Role": "g_CPHM_phi_general_user",
     "Email": "abhishek.mehrotra@cummins.com",
     "WWID": ""
   },
   {
-    "Role": "g_CPHM_phi_surveyonly_user",
+    "Role": "g_CPHM_phi_general_user",
     "Email": "tushar.takawale@cummins.com",
     "WWID": ""
   },
   {
-    "Role": "g_CPHM_phi_surveyonly_user",
+    "Role": "g_CPHM_phi_general_user",
     "Email": "madhav.bhosale@cummins.com",
     "WWID": ""
   },
   {
-    "Role": "g_CPHM_phi_surveyonly_user",
+    "Role": "g_CPHM_phi_general_user",
     "Email": "gaurav.chavan@cummins.com",
     "WWID": ""
   },
   {
-    "Role": "g_CPHM_phi_surveyonly_user",
+    "Role": "g_CPHM_phi_general_user",
     "Email": "li.jiang@cummins.com",
     "WWID": ""
   },
@@ -621,32 +701,32 @@ export const users: User[] = [
     "WWID": ""
   },
   {
-    "Role": "g_CPHM_phi_surveyonly_user",
+    "Role": "g_CPHM_phi_general_user",
     "Email": "laura.k.chrisman@cummins.com",
     "WWID": ""
   },
   {
-    "Role": "g_CPHM_phi_surveyonly_user",
+    "Role": "g_CPHM_phi_general_user",
     "Email": "timothy.mantsch@cummins.com",
     "WWID": ""
   },
   {
-    "Role": "g_CPHM_phi_surveyonly_user",
+    "Role": "g_CPHM_phi_general_user",
     "Email": "jacob.saewert@cummins.com",
     "WWID": ""
   },
   {
-    "Role": "g_CPHM_phi_surveyonly_user",
+    "Role": "g_CPHM_phi_general_user",
     "Email": "tom.s.mcgibbon@cummins.com",
     "WWID": ""
   },
   {
-    "Role": "g_CPHM_phi_surveyonly_user",
+    "Role": "g_CPHM_phi_general_user",
     "Email": "brian.neumann@cummins.com",
     "WWID": ""
   },
   {
-    "Role": "g_CPHM_phi_surveyonly_user",
+    "Role": "g_CPHM_phi_general_user",
     "Email": "michael.coxen@cummins.com",
     "WWID": ""
   },
