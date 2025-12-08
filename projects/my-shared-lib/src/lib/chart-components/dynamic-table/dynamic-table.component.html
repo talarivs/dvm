@@ -163,6 +163,7 @@
   [rowClass]="getRowClass"
   [externalSorting]="true"
   (sort)="onSort($event)"
+  [count]="rows.length"
 >
   <!-- S.No Column (row numbering) -->
   <ngx-datatable-column name="S.No" [width]="100" [sortable]="false">
