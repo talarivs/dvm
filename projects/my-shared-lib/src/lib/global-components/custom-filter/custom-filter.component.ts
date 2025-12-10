@@ -191,12 +191,29 @@ export class CustomFilterComponent {
           this.selectedValues[filter.key]?.includes('All') ||
           this.selectedValues[filter.key]?.length === 0
         ) {
+          if (filter.extraKeys?.length) {
+            // New logic for multiple keys
+            filter.extraKeys.forEach((key: string | number) => {
+              this.selectedValues[key] = ['All'];
+            });
+          }
           this.selectedValues[filter.key] = ['All'];
         } else {
           this.selectedValues[filter.key] = [];
         }
       } else {
         // Handle clicking an individual option
+
+        if (filter.extraKeys?.length) {
+          // Multi-key filter
+          filter.extraKeys.forEach((key: string) => {
+            if (this.selectedValues[key]?.includes('All')) {
+              // Remove 'All' completely
+              delete this.selectedValues[key];
+            }
+          });
+        }
+
         if (this.selectedValues[filter.key]?.includes('All')) {
           this.selectedValues[filter.key] = this.selectedValues[
             filter.key
@@ -207,6 +224,12 @@ export class CustomFilterComponent {
           filter.optionsList.length ||
           this.selectedValues[filter.key]?.length === 0
         ) {
+          if (filter.extraKeys?.length) {
+            // New logic for multiple keys
+            filter.extraKeys.forEach((key: string | number) => {
+              this.selectedValues[key] = ['All'];
+            });
+          }
           this.selectedValues[filter.key] = ['All'];
         }
       }
