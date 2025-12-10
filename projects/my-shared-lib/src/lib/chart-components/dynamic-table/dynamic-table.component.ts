@@ -666,11 +666,12 @@ export class DynamicTableComponent {
 
   downloadData() {
     this.isLoading = true;
+    const filters= {...this.filters,...this.columnFilters};
     this.configService
       .getApi(
         this.data.downloadDataUrl,
         this.data.downloadFunctionName,
-        this.filters,
+        filters,
         this.data,
         'post',
         { responseType: 'blob' as 'json', observe: 'response' as 'body' }
@@ -814,7 +815,7 @@ export class DynamicTableComponent {
     this.columnFilters[columnProp] = [];
     this.searchText = '';
     this.uniqueValuesCache = {};
-    this.rows = this.originalRows;
+     this.applyFilters();
     this.closeMenu();
   }
 
