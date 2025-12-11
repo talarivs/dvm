@@ -100,6 +100,8 @@ export class DynamicTableComponent {
       )
       .subscribe((filters) => {
         this.filters = { ...filters.filter };
+        this.columnFilters = {};
+        this.uniqueValuesCache = {};
         this.loadAndRenderChart(filters.filter);
       });
   }
@@ -189,8 +191,6 @@ export class DynamicTableComponent {
 
   private loadAndRenderChart(filters?: any): void {
     this.isLoading = true;
-    this.columnFilters = {};
-    this.uniqueValuesCache = {};
     if (this.data.multiHeader) {
       this.configService.getConfigData(this.data.headerUrl).subscribe({
         next: (res: any) => {
@@ -394,6 +394,7 @@ export class DynamicTableComponent {
             this.hasError = false;
           }
           this.computeHighlightIndex();
+          this.applyFilters();
         },
         error: () => {
           this.hasError = true;
@@ -632,6 +633,8 @@ export class DynamicTableComponent {
   }
 
   refresh() {
+    this.columnFilters = {};
+    this.uniqueValuesCache = {};
     this.loadAndRenderChart(this.filters);
   }
   ngOnDestroy(): void {
