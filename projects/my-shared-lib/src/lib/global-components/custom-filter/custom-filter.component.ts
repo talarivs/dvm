@@ -182,56 +182,84 @@ export class CustomFilterComponent {
 
     this.emitSelections(); // emit all selections once
   }
-
+  private multiSelectDebounceTimer: any = null;
   handleSelectionChange(filter: any, clickedValue?: any) {
     if (filter.isMultiSelect) {
       // Handle clicking "All"
       if (clickedValue === 'All') {
+
         if (
           this.selectedValues[filter.key]?.includes('All') ||
           this.selectedValues[filter.key]?.length === 0
         ) {
+          if (filter.extraKeys?.length) {
+            // logic for multiple keys
+            filter.extraKeys.forEach((key: string | number) => {
+              this.selectedValues[key] = ['All'];
+            });
+          }
           this.selectedValues[filter.key] = ['All'];
         } else {
           this.selectedValues[filter.key] = [];
         }
+
       } else {
         // Handle clicking an individual option
-        if (this.selectedValues[filter.key]?.includes('All')) {
-          this.selectedValues[filter.key] = this.selectedValues[
-            filter.key
-          ].filter((val: string) => val !== 'All');
+
+        if (filter.extraKeys?.length) {
+          filter.extraKeys.forEach((key: string) => {
+            if (this.selectedValues[key]?.includes('All')) {
+              // Remove 'All' completely
+              delete this.selectedValues[key];
+            }
+          });
         }
+
+        if (this.selectedValues[filter.key]?.includes('All')) {
+          this.selectedValues[filter.key] = this.selectedValues[filter.key].filter(
+            (val: string) => val !== 'All'
+          );
+        }
+
         if (
-          this.selectedValues[filter.key]?.length ===
-          filter.optionsList.length ||
+          this.selectedValues[filter.key]?.length === filter.optionsList.length ||
           this.selectedValues[filter.key]?.length === 0
         ) {
+          if (filter.extraKeys?.length) {
+            filter.extraKeys.forEach((key: string | number) => {
+              this.selectedValues[key] = ['All'];
+            });
+          }
           this.selectedValues[filter.key] = ['All'];
         }
       }
     }
 
-    //  Dependent filters reload
-    const parentValueObj = {
-      [filter.key]: this.normalizeSelectedValues(
-        this.selectedValues[filter.key]
-      ),
-    };
+      //  Dependent filters reload with debounce
+    clearTimeout(this.multiSelectDebounceTimer);
+    this.multiSelectDebounceTimer = setTimeout(() => {
 
-    this.filters.content.forEach((f: any) => {
-      if (f.dependsOn === filter.key) {
-        this.loadDependentFilter(f, parentValueObj);
+      const parentValueObj = {
+        [filter.key]: this.normalizeSelectedValues(
+          this.selectedValues[filter.key]
+        ),
+      };
+
+      this.filters.content.forEach((f: any) => {
+        if (f.dependsOn === filter.key) {
+          this.loadDependentFilter(f, parentValueObj);
+        }
+      });
+
+      if (filter.key === 'start_date' || filter.key === 'end_date') {
+        this.validateDateRange();
       }
-    });
 
-    // **Validate Start/End date whenever selection changes**
-    if (filter.key === 'start_date' || filter.key === 'end_date') {
-      this.validateDateRange();
-    }
+      this.emitSelections();
 
-    this.emitSelections();
+    }, 200);
   }
+
 
   private validateDateRange() {
     const startKey = 'start_date';
