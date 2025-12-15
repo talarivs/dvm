@@ -71,7 +71,7 @@
           "type": "dynamic-table",
           "class": " col-12 col-md-12 col-sm-12 col-lg-12",
           "apiUrl": "/phe/spriced/application/ideation",
-          "saveUrl": "/platform/api/v1/tml",
+          "saveUrl": "/spriced/platform",
           "saveFunction":"PheInsertUpdateService",
           "functionName": "AopReadService",
           "saveKey":"phe_ecosystem",
@@ -95,7 +95,7 @@
               ]
             }
           ],
-          "downloadDataUrl": "/phe/spriced/application/ideation-export",
+          "downloadDataUrl": "/spriced/platform",
           "downloadFunctionName": "IdeationExportService",
           "note": [
             "** - Mandatory fields",

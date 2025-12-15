@@ -83,8 +83,8 @@
           "value": "responseData",
           "class": "col-4 col-md-6 col-sm-6 col-lg-8",
           "responseKey": "drillDownTree",
-          "apiUrl": "/api/v1/phm/metrics-drilldown-read",
-          "saveUrl": "/platform/api/v1/tml",
+          "apiUrl": "/spriced/platform",
+          "saveUrl": "/spriced/platform",
           "functionName": "productmetrics-drilldown-read",
           "attributeNames": [
             "uuid",
