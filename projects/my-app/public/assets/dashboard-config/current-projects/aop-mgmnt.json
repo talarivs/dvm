@@ -8,7 +8,7 @@
         "key": "cleaned_vertical",
         "type": "dropdown",
         "isMultiSelect": true,
-        "apiUrl": "/api/v1/phm",
+        "apiUrl": "/spriced/platform",
         "functionName": "SegmentDropdownRead",
         "respKey": "segments",
         "includeMasterFilter": true
@@ -18,7 +18,7 @@
         "key": "final_em",
         "type": "dropdown",
         "isMultiSelect": true,
-        "apiUrl": "/api/v1/phm",
+        "apiUrl": "/spriced/platform",
         "functionName": "PlatformDropdownRead",
         "respKey": "platforms",
         "dependsOn": "cleaned_vertical",
@@ -29,7 +29,7 @@
         "key": "new_year",
         "type": "dropdown",
         "isMultiSelect": true,
-        "apiUrl": "/api/v1/phm",
+        "apiUrl": "/spriced/platform",
         "functionName": "YearDropDownReadService",
         "respKey": "years",
         "defaultValue": "2025",
@@ -103,7 +103,7 @@
           "widgetId": "widget1",
           "type": "dynamic-table",
           "class": " col-12 col-md-12 col-sm-12 col-lg-12",
-          "apiUrl": "/api/v1/phm",
+          "apiUrl": "/spriced/platform",
           "respKey": "projectList",
           "functionName": "AopListReadService",
           "attributeNames": [
@@ -222,14 +222,14 @@
             "g_CPHM_phi_admin"
           ],
           "includeMasterFilter": true,
-          "downloadDataUrl": "/phe/spriced/application/export",
+          "downloadDataUrl": "/spriced/platform",
           "downloadFunctionName": "ExcelExportAOPService",
           "note": [
             "All projects with spend <$50k have been categorized as Business continuity projects",
             "Year refers to the probable implementation period"
           ],
           "highlightKey": "total_cost",
-          "saveUrl": "/platform/api/v1/tml",
+          "saveUrl": "/spriced/platform",
           "saveFunction": "UserRevenueInsertUpdateService",
           "saveKey": "user_revenue",
           "buttons":["download","refresh"],

@@ -42,8 +42,8 @@ export class ConfigService {
   getMenuItems(): Observable<string[]> {
     return Menu;
   }
-  getQuadrant(){
-  return this.http.get(`${this.apiUrl}/api/v1/phm/current-year`);
+  getQuadrant() {
+    return this.http.get(`${this.apiUrl}/api/v1/phm/current-year`);
   }
 
   private drilldownDataSource = new BehaviorSubject<any>(null);
@@ -73,35 +73,28 @@ export class ConfigService {
   }
 
   getDrilldown(productId: string) {
-    const payload = {
-      functionName: 'DrillDownService',
-      version: '1.0',
-      requestData: {
-        filter: {
-          attributeNames: [
-            'product_id',
-            'segment_code',
-            'market_segment',
-            'product_details',
-            'base_cost_components',
-            'key_buying_factors',
-          ],
-          filterName: '',
-          orderBy: {},
-          where: [
-            {
-              attributeValue: [productId],
-              scope: '',
-              attributeName: 'product_id',
-              operator: 'IN',
-            },
-          ],
-          join: {},
-          entity: 'product_header',
-        },
+    const payload =
+    {
+      "requestData": {
+        "filter": {
+          "product_id": [[productId]],
+          "entity": "product_header"
+        }
       },
+      "responseList": {},
+      "entity": "phi",
+      "workflowId": "ABC-123",
+      "endpoints": {
+        "phi": [{
+          "functionName": "DrillDownService",
+          "version": "1.0"
+        }]
+      },
+      "communicationType": "rest",
+      "version": "1.0"
+
     };
-    return this.http.post(`${this.apiUrl}/api/v1/phm`, payload);
+    return this.http.post(`${this.apiUrl}/spriced/platform`, payload);
   }
 
   getPdf(key: string) {
@@ -294,6 +287,126 @@ export class ConfigService {
     return params;
   }
 
+  fetchData(
+    url: string,
+    functionName: string,
+    filters: any,
+    data: any,
+    method: 'post' | 'get' = 'post',
+    options?: { responseType?: 'blob' | 'json'; observe?: 'body' | 'response' }
+  ): Observable<any> {
+    const useQueryParams = filters?.useQueryParams === true;
+
+    // clone filters to avoid modifying the original
+    const filterCopy = { ...filters };
+
+    // Remove keys listed in deleteKeys
+    if (data?.deleteKeys && Array.isArray(data.deleteKeys)) {
+      data.deleteKeys.forEach((key: string) => {
+        if (key in filterCopy) {
+          delete filterCopy[key];
+        }
+      });
+    }
+
+    // Use the cloned version from here onward
+    const requestData: any = {
+      ...this.mergeExtraKeys(data.extraKeys),
+      ...this.buildFilterPayload(filterCopy, data?.includeMasterFilter || false, data)
+    };
+    if (data?.costFilter?.length > 0) {
+      requestData.costFilter = data.costFilter;
+    }
+    const payload = {
+      requestData,
+      "responseList": {},
+      "entity": "phi",
+      "batchId": "test",
+      "workflowId": "ABC-123",
+      "endpoints": {
+        "phi": [{
+          "functionName": functionName || '',
+          "version": "1.0"
+        }]
+      },
+      "communicationType": "rest",
+      "version": "1.0"
+
+    };
+
+
+    const queryParams = useQueryParams
+      ? this.buildQueryParams(filterCopy?.queryParams || {})
+      : new HttpParams();
+
+    const httpOptions: any = { params: queryParams, ...options };
+
+    return method === 'post'
+      ? this.http.post(this.apiUrl + url, payload, httpOptions)
+      : this.http.get(this.apiUrl + url, httpOptions);
+  }
+
+  buildFilterPayload(
+    filters: { [key: string]: string[] | string },
+    includeMasterFilter = false,
+    data: any
+  ) {
+    const output: any = {};
+
+    // handle master filter
+    if (includeMasterFilter) {
+      filters['masterfilter'] = ['Include'];
+    } else {
+      delete filters['masterfilter'];
+    }
+
+    // convert normal filters
+    Object.entries(filters).forEach(([key, values]) => {
+
+      if (values == null) return;
+
+      // handle string filters (do NOT wrap in [])
+      if (typeof values === 'string') {
+        if (values === 'All') return;
+        output[key] = values;   // <-- no array
+        return;
+      }
+
+      // handle array filters
+      if (!Array.isArray(values) || values.length === 0 || values.includes('All')) {
+        return;
+      }
+
+      // special cleaned_vertical handling
+      if (key === 'cleaned_vertical') {
+        values = values.map((v) =>
+          v.toLowerCase() === 'o&g' ? 'OIL & GAS' : v.toUpperCase()
+        );
+      }
+
+      output[key] = [values];  // normal behavior for arrays
+    });
+
+    // custom filters (keep existing behavior)
+    if (data?.customFilters?.length) {
+      data.customFilters.forEach((cf: any) => {
+        if (cf.attributeName && cf.attributeValue) {
+          output[cf.attributeName] = [cf.attributeValue];
+        }
+      });
+    }
+
+    // default filter
+    if (Object.keys(output).length === 0) {
+      output["is_active"] = [["true"]];
+    }
+
+    return {
+      filter: output,
+    };
+  }
+
+
   getApi(
     url: string,
     functionName: string,
@@ -369,6 +482,9 @@ export class ConfigService {
     if (!Array.isArray(extraKeys)) return {};
     return extraKeys.reduce((acc, obj) => ({ ...acc, ...obj }), {});
   }
+
+
+
 
   createPayload(
     filters: { [key: string]: string[] },
@@ -460,38 +576,33 @@ export class ConfigService {
     return this.http.get(url);
   }
 
-  saveData(payload: any, source: string, data: any,email:string) {
+  saveData(payload: any, source: string, data: any, email: string) {
     const finalPayload = {
-      stateVariable: {
-        workflowId: 252,
-        transactionStateStore: {},
-      },
       requestData: {
         ...(data.saveKey !== 'user_revenue' ? { source } : {}),
-        created_by:email,
+        created_by: email,
         [data.saveKey]: payload,
       },
-      responseData: {},
-      entity: 'phe',
-      batchId: '3e2b4f5d-8a1b-49e5-935a-76d9f9cfa2d4',
-      workflowId: 'a6721d71-18fb-4b88-b97b-2337c5438799',
-      endpoints: {
-        phe: [
+      "responseList": {},
+      "entity": "phi",
+      "workflowId": "ABC-123",
+      "endpoints": {
+        "phi": [
           {
-            version: '1.0',
-            functionName: data.saveFunction,
-          },
-        ],
+            "functionName": data.saveFunction,
+            "version": "1.0"
+          }
+        ]
       },
-      communicationType: 'rest',
-      version: '1.0',
-    };
+      "communicationType": "rest",
+      "version": "1.0"
+    }
     return this.http.post(this.apiUrl + data.saveUrl, finalPayload);
   }
 
-  upload(file: File, url: string,projectCategory:string,email:string): Observable<any> {
+  upload(file: File, url: string, projectCategory: string, email: string): Observable<any> {
     return this.http.post(
-      this.apiUrl + url+ '/'+ projectCategory +'/'+ email,
+      this.apiUrl + url + '/' + projectCategory + '/' + email,
       file, // send the File (Blob) directly as the body
       {
         headers: new HttpHeaders({

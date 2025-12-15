@@ -1,6 +1,6 @@
 {
   "dashboard-name": "Product Metrics",
-  "clearGlobalFilters":true,
+  "clearGlobalFilters": true,
   "legendTable": {
     "title": "My Legend",
     "columns": 2,
@@ -19,22 +19,25 @@
         "key": "cleaned_vertical",
         "type": "dropdown",
         "isMultiSelect": true,
-        "apiUrl": "/api/v1/phm",
+        "apiUrl": "/spriced/platform",
         "functionName": "DropdownMarketSegmentRead",
         "respKey": "segments",
-        "attributeNames": ["cleaned_vertical"]
+        "attributeNames": [
+          "cleaned_vertical"
+        ]
       },
       {
         "name": "Platform",
         "key": "final_em",
         "type": "dropdown",
         "isMultiSelect": true,
-        "apiUrl": "/api/v1/phm",
+        "apiUrl": "/spriced/platform",
         "functionName": "DropdownEngineModelRead",
         "respKey": "engineModels",
         "dependsOn": "cleaned_vertical",
-        "attributeNames": ["final_em"]
-
+        "attributeNames": [
+          "final_em"
+        ]
       },
       {
         "name": "Status",
@@ -72,8 +75,10 @@
           "title": "Product Fit Vs Financial Significance",
           "class": "col-12 col-md-6 col-sm-12 col-lg-12",
           "onClick": "col-12 col-md-6 col-sm-12 col-lg-8",
-          "apiUrl": "/api/v1/phm",
-          "functionName": "ProductMetrics",
+          "apiUrl": "/spriced/platform",
+          "functionName": "ProductMetricsBubble",
+          "drilldownUrl": "/spriced/platform",
+          "drillDownFunctionName": "DrillDownService",
           "configUrl": "assets/charts-config/quad-bubble-chart.json",
           "attributeNames": [
             "product_id",
@@ -84,9 +89,12 @@
           "status": true,
           "download": true,
           "resize": true,
-          "updateOnclick":true,
-          "showYear":true,
-          "note1":true
+          "updateOnclick": true,
+          "showYear": true,
+          "note1": true,
+          "deleteKeys": [
+            "status"
+          ]
         },
         {
           "widgetId": "widget12",
@@ -98,7 +106,7 @@
           "editable": false,
           "showOnSelectionOf": "widget11",
           "close": "true",
-          "updateOnclick":true
+          "updateOnclick": true
         }
       ]
     }

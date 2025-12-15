@@ -51,10 +51,10 @@ export class BarBubbleComponent {
 
     this.myChart.showLoading();
 
-    this.configService.getApi(this.data.apiUrl,this.data.functionName, filters, this.data)
+    this.configService.fetchData(this.data.apiUrl,this.data.functionName, filters, this.data)
       .subscribe({
         next: (res) => {
-          this.chartData = res;
+          this.chartData = this.data?.responseKey ? res?.responseList?.[1]?.responseData?.[this.data?.responseKey] : res;         
           const isEmpty =
             !this.chartData ||
             !this.chartData?.length;
@@ -65,9 +65,8 @@ export class BarBubbleComponent {
             this.myChart.clear();
           } else {
             this.hasError = false;
-            this.renderChart(res, filters);
+            this.renderChart(this.chartData, filters);
           }
-
           this.myChart.hideLoading();
           this.addResizeListener();
         },

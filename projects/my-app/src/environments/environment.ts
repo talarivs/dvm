@@ -3,5 +3,5 @@ export const environment = {
   KEYCLOAK_URL: 'https://auth.dev.simadvisory.com/auth',
   KEYCLOAK_REALM: 'D_CPHI',
   KEYCLOAK_CLIENT_ID: 'D_CPHI_Client',
-  apiUrl:"https://cphm.dev.simadvisory.com"
+  apiUrl:"https://cphm.uat.alpha.simadvisory.com"
 };

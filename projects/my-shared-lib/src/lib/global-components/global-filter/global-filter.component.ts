@@ -55,9 +55,9 @@ export class GlobalFilterComponent {
     });
 
     // Load available years once
-    this.service.getYear().subscribe((data: any) => {
-      this.year = (data.responseData?.[0]?.years || []).map((y: any) => String(y));
-    });
+    // this.service.getYear().subscribe((data: any) => {
+    //   this.year = (data.responseData?.[0]?.years || []).map((y: any) => String(y));
+    // });
 
     const savedFilters = this.service.getCurrentFilters();
      this.year_filter = this.config?.year_filter ?? true;
@@ -93,8 +93,6 @@ export class GlobalFilterComponent {
       this.market = data.responseData[0].segments;
       this.getEngine();
     });
-
-    // (Removed duplicate getYear() call)
   }
 
   /** Decide default year from config.filters.year_2026 flag. */

@@ -13,6 +13,7 @@ import { MtxTooltipModule } from '@ng-matero/extensions/tooltip';
 import { ConfirmDialogueComponent } from '../components/confirm-dialogue/confirm-dialogue.component';
 import { SortUtilService } from '../components/sort-util.service';
 import { ConfigService } from '../services/config.service';
+import { GlobalService } from '../../../../../my-shared-lib/src/lib/shared-services/global.service';
 
 
 type ScoreField =
@@ -45,7 +46,8 @@ export class AuditComponent {
     private service: ConfigService,
     private sortUtil: SortUtilService,
     private dialog: MatDialog,
-    private snackBar: MatSnackBar
+    private snackBar: MatSnackBar,
+    private globalService: GlobalService
   ) { }
   market = [];
   engine: any = [];
@@ -73,8 +75,8 @@ export class AuditComponent {
   };
   def: any;
   ngOnInit() {
-    this.service.getMarketSeg().subscribe((data: any) => {
-      this.market = data.responseData[0].segments;
+    this.globalService.getMarketSeg().subscribe((res: any) => {
+      this.market = res?.responseList?.[1]?.responseData?.responseData?.[0].segments;
       this.selectedMarket = this.market[0];
       this.getEngine();
     });
@@ -83,10 +85,10 @@ export class AuditComponent {
     });
   }
   getEngine() {
-    this.service
+    this.globalService
       .getEngineModel([this.selectedMarket])
       .subscribe((engineModel: any) => {
-        engineModel = engineModel.responseData[0].engineModels;
+        engineModel = engineModel.responseList?.[1]?.responseData?.responseData?.[0].engineModels;
         this.engine = this.sortUtil.sortByFirstNumber(engineModel);
         this.filteredEngines = this.engine;
         if (
@@ -102,13 +104,13 @@ export class AuditComponent {
   getData() {
     this.service
       .readApi(this.selectedMarket, this.selectedEngine)
-      .subscribe((data: any) => {
+      .subscribe((res: any) => {
         this.dataSource =
-          data.responseList[0].responseData.test[0].responseData.survey_history[0].userResponses;
+          res?.responseList?.[1]?.responseData?.survey_history[0].userResponses;
         this.service
-          .getChartRowData([this.selectedMarket])
+          .getChartRowData([this.selectedMarket], [this.selectedEngine])
           .subscribe((productIds: any) => {
-            productIds = productIds.responseData[0];
+            productIds = productIds?.responseList?.[1]?.responseData?.responseData?.[0];
             const allProducts: any[] = [];
 
             ['q1', 'q2', 'q3', 'q4'].forEach((quarter) => {
@@ -155,8 +157,6 @@ export class AuditComponent {
   }
 
   resetSelection() {
-    this.selectedEngine = this.engine[0];
-    this.selectedMarket = this.market[0];
     this.getEngine();
   }
 

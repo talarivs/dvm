@@ -12,10 +12,12 @@
         "key": "cleaned_vertical",
         "type": "dropdown",
         "isMultiSelect": false,
-        "apiUrl": "/api/v1/phm",
+        "apiUrl": "/spriced/platform",
         "functionName": "DropdownMarketSegmentRead",
         "respKey": "segments",
-        "attributeNames": ["cleaned_vertical"],
+        "attributeNames": [
+          "cleaned_vertical"
+        ],
         "defaultValue": "Mining"
       },
       {
@@ -23,11 +25,13 @@
         "key": "final_em",
         "type": "dropdown",
         "isMultiSelect": false,
-        "apiUrl": "/api/v1/phm",
+        "apiUrl": "/spriced/platform",
         "functionName": "DropdownEngineModelRead",
         "respKey": "engineModels",
         "dependsOn": "cleaned_vertical",
-        "attributeNames": ["final_em"],
+        "attributeNames": [
+          "final_em"
+        ],
         "defaultValue": "QSK60"
       }
     ]
@@ -41,8 +45,10 @@
           "type": "quad-bubble-chart",
           "title": "Product Fit Vs Financial Significance",
           "class": "col-12 col-md-6 col-sm-12 col-lg-8",
-          "apiUrl": "/api/v1/phm",
-          "functionName": "ProductMetrics",
+          "apiUrl": "/spriced/platform",
+          "functionName": "ProductMetricsBubble",
+          "drilldownUrl": "/spriced/platform",
+          "drillDownFunctionName": "DrillDownService",
           "configUrl": "assets/charts-config/quad-bubble-chart.json",
           "attributeNames": [
             "product_id",

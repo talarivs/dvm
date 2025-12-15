@@ -8,7 +8,7 @@
         "key": "cleaned_vertical",
         "type": "dropdown",
         "isMultiSelect": true,
-        "apiUrl": "/api/v1/phm",
+        "apiUrl": "/spriced/platform",
         "functionName": "SegmentDropdownRead",
         "respKey": "segments",
         "includeMasterFilter": true
@@ -18,7 +18,7 @@
         "key": "final_em",
         "type": "dropdown",
         "isMultiSelect": true,
-        "apiUrl": "/api/v1/phm",
+        "apiUrl": "/spriced/platform",
         "functionName": "PlatformDropdownRead",
         "respKey": "platforms",
         "dependsOn": "cleaned_vertical",

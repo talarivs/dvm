@@ -72,11 +72,11 @@ export class LineColumnChartComponent implements OnDestroy {
       this.myChart = echarts.init(chartDom);
     }
     this.myChart.showLoading();
-    this.configService.getApi(this.data.apiUrl, this.data.functionName, filters, this.data)
+    this.configService.fetchData(this.data.apiUrl, this.data.functionName, filters, this.data)
       .pipe(takeUntil(this.unSubscribe$))
       .subscribe({
         next: (res) => {
-          this.chartData = this.data?.responseKey ? res[0][this.data.responseKey] : res;
+          this.chartData = this.data?.responseKey ? res?.responseList?.[1]?.responseData?.responseData?.[0][this.data.responseKey] : res;
           // Handle empty or invalid data
           const isEmpty =
             !this.chartData ||

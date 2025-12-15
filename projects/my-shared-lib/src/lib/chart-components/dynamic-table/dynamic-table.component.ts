@@ -344,11 +344,11 @@ export class DynamicTableComponent {
   getRows() {
     this.data.costFilter = this.data.costFilter ? this.selectedFilters : null;
     this.configService
-      .getApi(this.data.apiUrl, this.data.functionName, this.filters, this.data)
+      .fetchData(this.data.apiUrl, this.data.functionName, this.filters, this.data)
       .subscribe({
         next: (res) => {
           this.rows = this.data.respKey
-            ? res?.responseData?.[0]?.[this.data.respKey] ??
+            ? res?.responseList?.[1]?.responseData?.responseData?.[0][this.data.respKey] ??
             res?.[this.data.respKey] ??
             []
             : res ?? [];
@@ -384,7 +384,7 @@ export class DynamicTableComponent {
           this.totalBudget = 0;
 
           this.fullData =
-            res?.responseData?.[0] ?? res?.[this.data.respKey] ?? [];
+            res?.responseList?.[1]?.responseData?.responseData?.[0]?? [];
           const isEmpty = !this.rows || !this.rows?.length;
           this.isLoading = false;
           if (isEmpty) {
@@ -671,7 +671,7 @@ export class DynamicTableComponent {
     this.isLoading = true;
     const filters= {...this.filters,...this.columnFilters};
     this.configService
-      .getApi(
+      .fetchData(
         this.data.downloadDataUrl,
         this.data.downloadFunctionName,
         filters,

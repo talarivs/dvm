@@ -146,8 +146,8 @@ export class QuadBubbleChartComponent implements OnInit {
       ];
     }
 
-    this.service.getApi(this.data.apiUrl, this.data.functionName, filters, this.data).subscribe((data: any) => {
-      this.rawData = data.responseData[0];
+    this.service.fetchData(this.data.apiUrl, this.data.functionName, filters, this.data).subscribe((data: any) => {
+      this.rawData = data?.responseList?.[1]?.responseData?.responseData?.[0];
       if (this.data.setDrillDown) {
         this.productId = this.extractNames(this.rawData);
         this.setDrilldown(this.productId);
@@ -863,8 +863,12 @@ export class QuadBubbleChartComponent implements OnInit {
     }
 
     else {
-      this.service.getDrilldown(event).subscribe((resp: any) => {
-        const data = resp.responseData[0].drillDownTree;
+      const filter={
+        "product_id": [event],
+        "entity": "product_header"
+    }
+      this.service.fetchData(this.data.drilldownUrl, this.data.drillDownFunctionName, filter,{}).subscribe((res: any) => {
+        const data = res?.responseList?.[1]?.responseData?.responseData?.[0].drillDownTree;
         this.service.setDrilldownData({ data: data, widgetId: this.data.widgetId });
         this.cdr.detectChanges();
         this.bubbleClicked.emit();

@@ -50,7 +50,7 @@
         "key": "cleaned_vertical",
         "type": "dropdown",
         "isMultiSelect": false,
-        "apiUrl": "/api/v1/phm",
+        "apiUrl": "/spriced/platform",
         "functionName": "DropdownMarketSegmentRead",
         "respKey": "segments",
         "attributeNames": [
@@ -62,7 +62,7 @@
         "key": "final_em",
         "type": "dropdown",
         "isMultiSelect": false,
-        "apiUrl": "/api/v1/phm",
+        "apiUrl": "/spriced/platform",
         "functionName": "DropdownEngineModelRead",
         "respKey": "engineModels",
         "dependsOn": "cleaned_vertical",

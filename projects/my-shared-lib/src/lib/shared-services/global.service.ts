@@ -44,51 +44,62 @@ export class GlobalService {
 
   getMarketSeg() {
     const payload = {
-      functionName: 'DropdownMarketSegmentRead',
-      version: '1.0',
-      requestData: {
-        filter: {
-          attributeNames: ['market_segment'],
-          filterName: '',
-          orderBy: {},
-          where: [
-            {
-              attributeValue: [],
-              scope: '',
-              attributeName: 'product_category',
-              operator: 'IN',
-            },
-          ],
-          join: {},
-          entity: 'product_header',
-        },
+      "requestData": {
+        "filter": {
+          "is_active": [
+            [
+              "true"
+            ]
+          ]
+        }
       },
-    };
-    return this.http.post(`${this.apiUrl}/api/v1/phm`, payload);
+      "responseList": {},
+      "entity": "phi",
+      "batchId": "test",
+      "workflowId": "ABC-123",
+      "endpoints": {
+        "phi": [
+          {
+            "functionName": "DropdownMarketSegmentRead",
+            "version": "1.0"
+          }
+        ]
+      },
+      "communicationType": "rest",
+      "version": "1.0"
+    }
+    return this.http.post(`${this.apiUrl}/spriced/platform`, payload);
   }
   getEngineModel(marketSeg: string[]) {
     const payload = {
-      functionName: 'DropdownEngineModelRead',
-      version: '1.0',
-      requestData: {
-        filter: {
-          attributeNames: ['product_category'],
-          filterName: '',
-          orderBy: {},
-          where: [
-            {
-              attributeValue: marketSeg,
-              scope: '',
-              attributeName: 'market_segment',
-              operator: 'IN',
-            },
+      "requestData": {
+        "filter": {
+          "is_active": [
+            [
+              "true"
+            ]
           ],
-          join: {},
-          entity: 'product_header',
-        },
+          "cleaned_vertical": [
+            marketSeg
+          ]
+        }
       },
-    };
-    return this.http.post(`${this.apiUrl}/api/v1/phm`, payload);
+      "responseList": {},
+      "entity": "phi",
+      "batchId": "test",
+      "workflowId": "ABC-123",
+      "endpoints": {
+        "phi": [
+          {
+            "functionName": "DropdownEngineModelRead",
+            "version": "1.0"
+          }
+        ]
+      },
+      "communicationType": "rest",
+      "version": "1.0"
+    }
+    return this.http.post(`${this.apiUrl}/spriced/platform`, payload);
   }
   getYear() {
     const payload = {

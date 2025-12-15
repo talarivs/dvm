@@ -45,12 +45,12 @@ export class CustomFilterComponent {
       if (filter.apiUrl && !filter.dependsOn) {
         const obs = this.configService
 
-          .getApi(filter.apiUrl, filter.functionName, {}, filter, filter.method || 'post')
+          .fetchData(filter.apiUrl, filter.functionName, {}, filter, filter.method || 'post')
 
           .pipe(
             map((res: any) => {
               filter.optionsList = filter.respKey
-                ? res.responseData[0][filter.respKey]
+                ? res?.responseList?.[1]?.responseData?.responseData?.[0][filter.respKey]
                 : res;
               return filter;
             }),
@@ -235,7 +235,7 @@ export class CustomFilterComponent {
       }
     }
 
-      //  Dependent filters reload with debounce
+    //  Dependent filters reload with debounce
     clearTimeout(this.multiSelectDebounceTimer);
     this.multiSelectDebounceTimer = setTimeout(() => {
 
@@ -332,11 +332,11 @@ export class CustomFilterComponent {
 
   loadDependentFilter(filter: any, parentValue: any) {
     this.configService
-      .getApi(filter.apiUrl, filter.functionName, parentValue, filter, filter.method || 'post')
+      .fetchData(filter.apiUrl, filter.functionName, parentValue, filter, filter.method || 'post')
       .pipe(
         map((res: any) => {
           filter.optionsList = filter.respKey
-            ? res.responseData[0][filter.respKey]
+            ? res?.responseList?.[1]?.responseData?.responseData?.[0][filter.respKey]
             : res;
           return filter;
         }),
@@ -405,66 +405,108 @@ export class CustomFilterComponent {
       });
   }
 
-  emitSelections(emit: boolean = true) {
+  emitSelections() {
     const formattedSelections: any = {};
 
     Object.keys(this.selectedValues).forEach((key) => {
       const value = this.selectedValues[key];
 
-      // If it's ["All"], pass it as-is
+      // -------------------------------
+      // CASE 1: ["All"] → emit ALL values
+      // -------------------------------
       if (Array.isArray(value) && value.length === 1 && value[0] === 'All') {
-        formattedSelections[key] = value;
+        const filter = this.filters.content.find((f: any) => f.key === key);
+        if (!filter) return;
+
+        const merged: any = {};
+
+        filter.optionsList?.forEach((opt: any) => {
+          if (opt && typeof opt === 'object') {
+            const { viewValue, ...rest } = opt;
+
+            if (Object.keys(rest).length > 0) {
+              Object.keys(rest).forEach((innerKey) => {
+                if (!merged[innerKey]) merged[innerKey] = [];
+                merged[innerKey].push(...(Array.isArray(rest[innerKey]) ? rest[innerKey] : [rest[innerKey]]));
+              });
+            } else if (viewValue != null) {
+              if (!merged[key]) merged[key] = [];
+              merged[key].push(viewValue);
+            }
+          } else {
+            if (!merged[key]) merged[key] = [];
+            merged[key].push(opt);
+          }
+        });
+
+        Object.keys(merged).forEach((k) => {
+          formattedSelections[k] = Array.from(new Set(merged[k]));
+        });
+
         return;
       }
 
+      // -------------------------------
+      // CASE 2: MULTI-SELECT
+      // -------------------------------
       if (Array.isArray(value)) {
-        // MULTI-SELECT: merge all keys
         const merged: any = {};
 
         value.forEach((item) => {
           if (item && typeof item === 'object') {
-            Object.keys(item).forEach((innerKey) => {
-              if (innerKey === 'viewValue') return; // skip viewValue
-              if (!merged[innerKey]) merged[innerKey] = [];
-              merged[innerKey] = merged[innerKey].concat(item[innerKey]);
-            });
-          } else if (typeof item === 'string') {
+            const { viewValue, ...rest } = item;
+
+            if (Object.keys(rest).length > 0) {
+              Object.keys(rest).forEach((innerKey) => {
+                if (!merged[innerKey]) merged[innerKey] = [];
+                merged[innerKey].push(...(Array.isArray(rest[innerKey]) ? rest[innerKey] : [rest[innerKey]]));
+              });
+            } else if (viewValue != null) {
+              if (!merged[key]) merged[key] = [];
+              merged[key].push(viewValue);
+            }
+          } else {
             if (!merged[key]) merged[key] = [];
             merged[key].push(item);
           }
         });
 
-        // Remove duplicates
-        Object.keys(merged).forEach((innerKey) => {
-          merged[innerKey] = Array.from(new Set(merged[innerKey]));
+        Object.keys(merged).forEach((k) => {
+          formattedSelections[k] = Array.from(new Set(merged[k]));
         });
 
-        // Assign merged values to formattedSelections
-        Object.keys(merged).forEach((innerKey) => {
-          formattedSelections[innerKey] = merged[innerKey];
-        });
+        return;
+      }
 
-      } else if (value && typeof value === 'object') {
-        // SINGLE-SELECT: object
+      // -------------------------------
+      // CASE 3: SINGLE-SELECT OBJECT
+      // -------------------------------
+      if (value && typeof value === 'object') {
         const { viewValue, ...rest } = value;
 
         if (Object.keys(rest).length > 0) {
           Object.keys(rest).forEach((innerKey) => {
-            const innerVal = rest[innerKey];
-            formattedSelections[innerKey] = Array.isArray(innerVal)
-              ? innerVal
-              : [innerVal];
+            formattedSelections[innerKey] = Array.isArray(rest[innerKey])
+              ? rest[innerKey]
+              : [rest[innerKey]];
           });
         } else if (viewValue != null) {
           formattedSelections[key] = [viewValue];
-        } else {
-          formattedSelections[key] = ['All'];
         }
-      } else {
-        // SINGLE-SELECT: primitive value
-        formattedSelections[key] = value != null ? [value] : ['All'];
+
+        return;
+      }
+
+      // -------------------------------
+      // CASE 4: SINGLE-SELECT PRIMITIVE
+      // -------------------------------
+      if (value != null) {
+        formattedSelections[key] = [value];
       }
     });
+
     this.filterState.updateFilterSelection(formattedSelections, '');
   }
+
+
 }

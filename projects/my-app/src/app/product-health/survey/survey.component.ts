@@ -1,4 +1,3 @@
-
 import { Component, inject, OnInit, ViewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
@@ -20,6 +19,7 @@ import { DropdownPopupComponent } from '../components/dropdown-popup/dropdown-po
 import { WarningDialogueComponent } from '../components/warning-dialogue/warning-dialogue.component';
 import { ConfigService } from '../services/config.service';
 import { KeycloakService } from 'keycloak-angular';
+import { GlobalService } from '../../../../../my-shared-lib/src/lib/shared-services/global.service';
 
 @Component({
   selector: 'app-survey',
@@ -39,12 +39,10 @@ import { KeycloakService } from 'keycloak-angular';
     ScrollingModule,
     MatTooltipModule,
     MatTabsModule,
-    MatStepperModule
+    MatStepperModule,
   ],
 })
 export class SurveyComponent implements OnInit {
-
-
   // --- Survey close logic ---
   surveyClosed = false;
   //  const closeDate = new Date('2025-08-07T23:59:59Z');
@@ -87,16 +85,14 @@ export class SurveyComponent implements OnInit {
   commonNotes: string = '';
   @ViewChild('stepper')
   stepper!: MatStepper;
+  engine: any;
   constructor(
     private service: ConfigService,
     private dialog: MatDialog,
     private snackBar: MatSnackBar,
     private keycloakService: KeycloakService,
-  ) {
-
-  }
-
-
+    private globalService: GlobalService
+  ) {}
 
   async ngOnInit(): Promise<void> {
     const isLoggedIn = await this.keycloakService.isLoggedIn();
@@ -108,25 +104,26 @@ export class SurveyComponent implements OnInit {
     // Survey closes after August 7, 2025, 11:59:59 PM US Eastern Time (EDT/EST)
     const now = new Date();
     // Convert now to US Eastern Time
-    const nowUtc = now.getTime() + (now.getTimezoneOffset() * 60000);
+    const nowUtc = now.getTime() + now.getTimezoneOffset() * 60000;
     // EDT is UTC-4, EST is UTC-5. August is daylight time, so UTC-4.
-    const nowEastern = new Date(nowUtc - (4 * 60 * 60 * 1000));
+    const nowEastern = new Date(nowUtc - 4 * 60 * 60 * 1000);
     // Closing date: 2025-08-07T23:59:59 in US Eastern Time
     const closeEastern = new Date('2025-08-15T23:59:59');
-    if (nowEastern > closeEastern) {
-      this.surveyClosed = true;
-      return;
-    }
-    this.service.getMarketSeg().subscribe((data: any) => {
-      this.market = data.responseData[0].segments;;
+    // if (nowEastern > closeEastern) {
+    //   this.surveyClosed = true;
+    //   return;
+    // }
+    this.globalService.getMarketSeg().subscribe((res: any) => {
+      this.market =
+        res?.responseList?.[1]?.responseData?.responseData?.[0].segments;
     });
     this.service.getDef().subscribe((def) => {
       this.def = def;
     });
   }
+
   async start() {
-
-
+    this.getEngine();
     const dialogRef = this.dialog.open(DropdownPopupComponent, {
       width: '400px',
       data: { market: this.market },
@@ -143,50 +140,59 @@ export class SurveyComponent implements OnInit {
       market = this.selectedMarket;
       this.marketSegment = this.selectedMarket;
     }
-    this.service.getChartRowData(market).subscribe((productIds: any) => {
-      productIds = productIds.responseData[0];
-      const allProducts: any[] = [];
+    this.service
+      .getChartRowData(this.marketSegment, this.engine)
+      .subscribe((productIds: any) => {
+        productIds = productIds?.responseList?.[1]?.responseData?.responseData?.[0];
+        const allProducts: any[] = [];
 
-      ['q1', 'q2', 'q3', 'q4'].forEach((quarter) => {
-        if (productIds[quarter]) {
-          allProducts.push(...productIds[quarter]);
-        }
-      });
-      this.data = allProducts.map((product: any) => {
-        const row: any = {
-          product: product.name,
-          keycompetitor: product.keyCompetitor || '',
-          TCO: 0,
-          affordability: 0,
-          availability: 0,
-          productivity: 0,
-          sustainability: 0,
-          notes: '',
-          isNA: {},
-          edited: false,
-        };
-        this.scoreFields.forEach((field) => {
-          row.isNA[field] = false;
+        ['q1', 'q2', 'q3', 'q4'].forEach((quarter) => {
+          if (productIds[quarter]) {
+            allProducts.push(...productIds[quarter]);
+          }
         });
-
-        return row;
-      });
-      this.marketSegment.forEach(segment => {
-        this.marketData[segment] = this.data
-          .filter((row: any) => {
-            const words = row.product?.trim().split(/\s+/); // handles multiple spaces
-            const lastWord = words?.[words.length - 1];
-            return lastWord.toLowerCase() === segment.toLowerCase();
-          })
-          .sort((a: any, b: any) => {
-            const numA = parseFloat(a.product?.match(/\d+/)?.[0] || '0');
-            const numB = parseFloat(b.product?.match(/\d+/)?.[0] || '0');
-            return numA - numB;
+        this.data = allProducts.map((product: any) => {
+          const row: any = {
+            product: product.name,
+            keycompetitor: product.keyCompetitor || '',
+            TCO: 0,
+            affordability: 0,
+            availability: 0,
+            productivity: 0,
+            sustainability: 0,
+            notes: '',
+            isNA: {},
+            edited: false,
+          };
+          this.scoreFields.forEach((field) => {
+            row.isNA[field] = false;
           });
-      });
-    })
-  }
 
+          return row;
+        });
+        this.marketSegment.forEach((segment) => {
+          this.marketData[segment] = this.data
+            .filter((row: any) => {
+              const words = row.product?.trim().split(/\s+/); // handles multiple spaces
+              const lastWord = words?.[words.length - 1];
+              return lastWord.toLowerCase() === segment.toLowerCase();
+            })
+            .sort((a: any, b: any) => {
+              const numA = parseFloat(a.product?.match(/\d+/)?.[0] || '0');
+              const numB = parseFloat(b.product?.match(/\d+/)?.[0] || '0');
+              return numA - numB;
+            });
+        });
+      });
+  }
+  getEngine() {
+    this.globalService
+      .getEngineModel(this.marketSegment)
+      .subscribe((engineModel: any) => {
+        this.engine =
+          engineModel.responseList?.[1]?.responseData?.responseData?.[0].engineModels;
+      });
+  }
   getSliderAllClasses(row: any, field: string): string {
     const dynamicClass = this.getSliderClass(row[field]); // low/med/high
     const enabledClass = row.isNA[field] ? 'slider-disabled' : 'slider-enabled';
@@ -224,7 +230,8 @@ export class SurveyComponent implements OnInit {
   }
 
   async save(type: string) {
-    const username = `${this.userInfo?.firstName} ${this.userInfo?.lastName}`.trim() || 'User';;
+    const username =
+      `${this.userInfo?.firstName} ${this.userInfo?.lastName}`.trim() || 'User';
     const email = this.userInfo?.email;
 
     const incompleteIds: string[] = [];
@@ -267,7 +274,7 @@ export class SurveyComponent implements OnInit {
           created_date: new Date().toISOString(),
           updated_date: new Date().toISOString(),
           notes: row.notes,
-          common_notes: this.commonNotes
+          common_notes: this.commonNotes,
         };
 
         this.scoreFields.forEach((field) => {
@@ -309,9 +316,8 @@ export class SurveyComponent implements OnInit {
         });
         this.stepper.next();
         if (type == 'submit') {
-          this.step = 3
+          this.step = 3;
         }
-
       },
       error: () => {
         this.snackBar.open('Failed to save survey.', 'Close', {

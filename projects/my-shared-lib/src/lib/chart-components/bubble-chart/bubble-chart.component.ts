@@ -89,164 +89,8 @@ export class BubbleChartComponent implements AfterViewInit, OnDestroy {
   }
 
   filterData() {
-    const data = [
-      {
-        "x": 2.21,
-        "y": 0.03,
-        "label": "DEFENSE V903"
-      },
-      {
-        "x": 0.05,
-        "y": 0.55,
-        "label": "MARINE K19"
-      },
-      {
-        "x": 0.11,
-        "y": 16.97,
-        "label": "MARINE K38"
-      },
-      {
-        "x": 0.14,
-        "y": 18.62,
-        "label": "MARINE K50"
-      },
-      {
-        "x": 0.04,
-        "y": 29.93,
-        "label": "MARINE QSK19"
-      },
-      {
-        "x": 0.05,
-        "y": 3.69,
-        "label": "MARINE QSK38"
-      },
-      {
-        "x": 0.06,
-        "y": 7.92,
-        "label": "MARINE QSK50"
-      },
-      {
-        "x": 0.10,
-        "y": -4.67,
-        "label": "MARINE QSK60"
-      },
-      {
-        "x": 0.02,
-        "y": -2.67,
-        "label": "MINING K19"
-      },
-      {
-        "x": 0.65,
-        "y": 5.75,
-        "label": "MINING K38"
-      },
-      {
-        "x": 0.07,
-        "y": 50.26,
-        "label": "MINING K50"
-      },
-      {
-        "x": 0.15,
-        "y": 10.18,
-        "label": "MINING QSK19"
-      },
-      {
-        "x": 0.55,
-        "y": 0.99,
-        "label": "MINING QSK23"
-      },
-      {
-        "x": 0.30,
-        "y": -0.61,
-        "label": "MINING QSK38"
-      },
-      {
-        "x": 0.70,
-        "y": 3.81,
-        "label": "MINING QSK50"
-      },
-      {
-        "x": 3.01,
-        "y": 1.51,
-        "label": "MINING QSK60"
-      },
-      {
-        "x": 0.95,
-        "y": 15.78,
-        "label": "MINING QSK78"
-      },
-      {
-        "x": 0.81,
-        "y": 46.96,
-        "label": "MINING QSK95"
-      },
-      {
-        "x": 0.28,
-        "y": 17.39,
-        "label": "MINING QST30"
-      },
-      {
-        "x": 0.10,
-        "y": 2.96,
-        "label": "OIL & GAS 855 GAS"
-      },
-      {
-        "x": 0.01,
-        "y": 0.00,
-        "label": "OIL & GAS K19"
-      },
-      {
-        "x": 0.23,
-        "y": 1.81,
-        "label": "OIL & GAS K19 GAS"
-      },
-      {
-        "x": 0.10,
-        "y": 10.07,
-        "label": "OIL & GAS QSK50"
-      },
-      {
-        "x": 0.20,
-        "y": 2.49,
-        "label": "OIL & GAS QSK60"
-      },
-      {
-        "x": 0.02,
-        "y": -13.66,
-        "label": "RAIL K19"
-      },
-      {
-        "x": 0.05,
-        "y": -28.32,
-        "label": "RAIL QSK19"
-      },
-      {
-        "x": 0.03,
-        "y": -37.06,
-        "label": "RAIL QSK23"
-      },
-      {
-        "x": 0.04,
-        "y": -17.08,
-        "label": "RAIL QSK50"
-      },
-      {
-        "x": 0.03,
-        "y": 5.36,
-        "label": "RAIL QSK60"
-      },
-      {
-        "x": 0.69,
-        "y": 89.50,
-        "label": "RAIL QSK95"
-      },
-      {
-        "x": 0.27,
-        "y": 4.09,
-        "label": "RAIL QST30"
-      }
-    ]
-    return data.filter(item => {
+    const data =this.data.data;
+    return data.filter((item:any) => {
       const emAll = this.filters.final_em.includes("All");
       const verticalAll = this.filters.cleaned_vertical.includes("All");
 
@@ -276,10 +120,10 @@ export class BubbleChartComponent implements AfterViewInit, OnDestroy {
   applyFilter(type: string) {
     let filteredData;
     if (type === 'lt50') {
-      filteredData = this.filterData().filter(d => d.x <= 0.05);
+      filteredData = this.filterData().filter((d: { x: number; }) => d.x <= 0.05);
     }
     else if (type === 'gt50') {
-      filteredData = this.filterData().filter(d => d.x > 0.05);
+      filteredData = this.filterData().filter((d: { x: number; }) => d.x > 0.05);
     }
     else {
       filteredData = this.filterData()

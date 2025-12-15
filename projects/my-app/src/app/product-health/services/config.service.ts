@@ -12,166 +12,109 @@ export class ConfigService {
     return this.http.get('assets/charts-config/definitions.json');
   }
 
-  getMarketSeg() {
-    const payload = {
-      functionName: 'DropdownMarketSegmentRead',
-      version: '1.0',
-      requestData: {
-        filter: {
-          attributeNames: ['market_segment'],
-          filterName: '',
-          orderBy: {},
-          where: [
-            {
-              attributeValue: [],
-              scope: '',
-              attributeName: 'product_category',
-              operator: 'IN',
-            },
-          ],
-          join: {},
-          entity: 'product_header',
-        },
-      },
-    };
-    return this.http.post(`${this.apiUrl}/api/v1/phm`, payload);
-  }
-  getEngineModel(marketSeg: string[]) {
-    const payload = {
-      functionName: 'DropdownEngineModelRead',
-      version: '1.0',
-      requestData: {
-        filter: {
-          attributeNames: ['product_category'],
-          filterName: '',
-          orderBy: {},
-          where: [
-            {
-              attributeValue: marketSeg,
-              scope: '',
-              attributeName: 'market_segment',
-              operator: 'IN',
-            },
-          ],
-          join: {},
-          entity: 'product_header',
-        },
-      },
-    };
-    return this.http.post(`${this.apiUrl}/api/v1/phm`, payload);
-  }
 
-  getChartRowData(segment: string[]) {
+
+  getChartRowData(segment: string[], platform: string[]) {
     const payload = {
-      functionName: 'ProductMetrics',
-      version: '1.0',
-      requestData: {
-        filter: {
-          entity: 'product_header',
-          attributeNames: [
-            'product_id',
-            'segment_code',
-            'market_segment',
-            'product_details',
+      "requestData": {
+        "filter": {
+          "final_em": [
+            platform
           ],
-          filterName: '',
-          orderBy: {},
-          where: [
-            {
-              attributeName: 'market_segment',
-              operator: '=',
-              attributeValue: segment,
-              scope: '',
-            },
-          ],
-          join: {},
-        },
+          "cleaned_vertical": [
+            segment
+          ]
+        }
       },
-    };
-    return this.http.post(`${this.apiUrl}/api/v1/phm`, payload);
+      "responseList": {},
+      "entity": "phi",
+      "batchId": "test",
+      "workflowId": "ABC-123",
+      "endpoints": {
+        "phi": [
+          {
+            "functionName": "ProductMetricsBubble",
+            "version": "1.0"
+          }
+        ]
+      },
+      "communicationType": "rest",
+      "version": "1.0"
+    }
+    return this.http.post(`${this.apiUrl}/spriced/platform`, payload);
   }
 
   deleteRow(row: any) {
-    const deleteData = {
-      stateVariable: {
-        workflowId: 252,
-        transactionStateStore: {},
-      },
-      requestData: {
-        Survey: [
+    const deleteData =
+    {
+      "requestData": {
+        "Survey": [
           {
-            product_id: row.product,
-            email: row.email,
-          },
-        ],
+            "product_id": row.product,
+            "email": row.email
+          }
+        ]
       },
-      responseData: {},
-      entity: 'phi',
-      batchId: '3e2b4f5d-8a1b-49e5-935a-76d9f9cfa2d4',
-      workflowId: 'a6721d71-18fb-4b88-b97b-2337c5438799',
-      endpoints: {
-        phi: [
+      "responseList": {},
+      "entity": "phi",
+      "workflowId": "ABC-123",
+      "endpoints": {
+        "phi": [
           {
-            version: '1.0',
-            functionName: 'SurveyDeleteRequest',
-          },
-        ],
+            "functionName": "SurveyDeleteRequest",
+            "version": "1.0"
+          }
+        ]
       },
-      communicationType: 'rest',
-      version: '1.0',
-    };
-    return this.http.post(`${this.apiUrl}/platform/api/v1/tml`, deleteData);
+      "communicationType": "rest",
+      "version": "1.0"
+    }
+
+    return this.http.post(`${this.apiUrl}/spriced/platform`, deleteData);
   }
   readApi(marketSeg: any, engine: any) {
     const readData = {
-      stateVariable: {
-        workflowId: 252,
-        transactionStateStore: {},
+      "requestData": {
+        "filter": {
+          "product_id": engine + ' ' + marketSeg,
+        }
       },
-      requestData: {
-        product_id: engine + ' ' + marketSeg,
-      },
-      responseData: {},
-      entity: 'phi',
-      batchId: '3e2b4f5d-8a1b-49e5-935a-76d9f9cfa2d4',
-      workflowId: 'a6721d71-18fb-4b88-b97b-2337c5438799',
-      endpoints: {
-        phi: [
+      "responseList": {},
+      "entity": "phi",
+      "workflowId": "ABC-123",
+      "endpoints": {
+        "phi": [
           {
-            version: '1.0',
-            functionName: 'SurveyReadResponse',
-          },
-        ],
+            "functionName": "SurveyReadResponse",
+            "version": "1.0"
+          }
+        ]
       },
-      communicationType: 'rest',
-      version: '1.0',
-    };
-    return this.http.post(`${this.apiUrl}/platform/api/v1/tml`, readData);
+      "communicationType": "rest",
+      "version": "1.0"
+    }
+
+    return this.http.post(`${this.apiUrl}/spriced/platform`, readData);
   }
   saveApi(payload: any) {
     const finalPayload = {
-      stateVariable: {
-        workflowId: 252,
-        transactionStateStore: {},
+      "requestData": {
+        "Survey": payload
       },
-      requestData: {
-        Survey: payload,
-      },
-      responseData: {},
-      entity: 'phi',
-      batchId: crypto.randomUUID(),
-      workflowId: crypto.randomUUID(),
-      endpoints: {
-        phi: [
+      "responseList": {},
+      "entity": "phi",
+      "workflowId": "ABC-123",
+      "endpoints": {
+        "phi": [
           {
-            version: '1.0',
-            functionName: 'SurveyInsertUpdateRequest',
-          },
-        ],
+            "functionName": "SurveyInsertUpdateRequest",
+            "version": "1.0"
+          }
+        ]
       },
-      communicationType: 'rest',
-      version: '1.0',
-    };
-    return this.http.post(`${this.apiUrl}/platform/api/v1/tml`, finalPayload);
+      "communicationType": "rest",
+      "version": "1.0"
+    }
+    return this.http.post(`${this.apiUrl}/spriced/platform`, finalPayload);
   }
 }
