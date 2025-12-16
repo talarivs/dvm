@@ -1,29 +1,28 @@
 {
   "dashboard-name": "SIM Planning (2026-2030)",
-  "clearGlobalFilters":true,
+  "clearGlobalFilters": true,
   "customFilters": {
     "content": [
-        {
+      {
         "name": "Segment",
         "key": "cleaned_vertical",
         "type": "dropdown",
         "isMultiSelect": true,
-        "apiUrl": "/api/v1/phm",
+        "apiUrl": "/spriced/platform",
         "functionName": "SegmentDropdownRead",
         "respKey": "segments",
-        "includeMasterFilter":true
-
+        "includeMasterFilter": true
       },
       {
         "name": "Platform",
         "key": "final_em",
         "type": "dropdown",
         "isMultiSelect": true,
-        "apiUrl": "/api/v1/phm",
+        "apiUrl": "/spriced/platform",
         "functionName": "PlatformDropdownRead",
         "respKey": "platforms",
         "dependsOn": "cleaned_vertical",
-        "includeMasterFilter":true
+        "includeMasterFilter": true
       },
       {
         "name": "Project Type",
@@ -31,27 +30,35 @@
         "type": "dropdown",
         "isMultiSelect": false,
         "data": [
-             {
+          {
             "viewValue": "All",
-            "source": ["VPCR","VPI","FAP"]
-
-          }
-          ,
+            "source": [
+              "VPCR",
+              "VPI",
+              "FAP"
+            ]
+          },
           {
             "viewValue": "VPCR",
-            "source": ["VPCR"]
+            "source": [
+              "VPCR"
+            ]
           },
           {
             "viewValue": "VPI",
-            "source": ["VPI"]
+            "source": [
+              "VPI"
+            ]
           },
           {
             "viewValue": "FAP",
-            "source": ["FAP"]
+            "source": [
+              "FAP"
+            ]
           }
         ],
-        "attributeNames":[],
-        "headers":[]
+        "attributeNames": [],
+        "headers": []
       }
     ]
   },
@@ -63,26 +70,51 @@
           "widgetId": "widget1",
           "type": "dynamic-table",
           "class": " col-12 col-md-12 col-sm-12 col-lg-12",
-          "apiUrl": "/phe/spriced/application/ideation",
-          "saveUrl":"/spriced/platform",
-          "saveFunction":"PheInsertUpdateService",
-          "saveKey":"phe_ecosystem",
+          "apiUrl": "/spriced/platform",
+          "respKey": "phe_read_simulation",
+          "saveUrl": "/spriced/platform",
+          "saveFunction": "PheInsertUpdateService",
+          "saveKey": "phe_ecosystem",
           "functionName": "simulationReadService",
           "multiHeader": true,
           "headerUrl": "assets/header-attribute/sim-planning.json",
-          "uploadUrl" :"/phe/spriced/application/upload",
+          "uploadUrl": "/phe/spriced/application/upload",
           "editMode": true,
-          "editRoles":["g_CPHM_phi_product_managers","g_CPHM_phi_admin"],
-          "additionalFilters":[{"project_category":["Simulation"]},{"is_deleted":[false]}],
-          "downloadDataUrl":"/spriced/platform",
-          "downloadFunctionName":"IdeationExportService",
-          "note":["** - Mandatory fields" , "Project score is auto calculated"],
-          "viewNote":"View and compare projects",
-          "editNote":"Add/delete/modify projects",
+          "editRoles": [
+            "g_CPHM_phi_product_managers",
+            "g_CPHM_phi_admin"
+          ],
+          "additionalFilters": [
+            {
+              "project_category": [
+                "Simulation"
+              ]
+            },
+            {
+              "is_deleted": [
+                false
+              ]
+            }
+          ],
+          "downloadDataUrl": "/spriced/platform",
+          "downloadFunctionName": "IdeationExportService",
+          "note": [
+            "** - Mandatory fields",
+            "Project score is auto calculated"
+          ],
+          "viewNote": "View and compare projects",
+          "editNote": "Add/delete/modify projects",
           "highlightKey": "investment_estimate",
-          "buttons":["validation","download","upload","add","refresh","delete"],
-          "totalBudget":true,
-          "availableBudget":true
+          "buttons": [
+            "validation",
+            "download",
+            "upload",
+            "add",
+            "refresh",
+            "delete"
+          ],
+          "totalBudget": true,
+          "availableBudget": true
         }
       ]
     }

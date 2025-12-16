@@ -228,7 +228,7 @@ private initFilterSubscription() {
         ];
       }
       this.service
-        .getApi(this.data.apiUrl, this.data.functionName, filters, this.data)
+        .fetchData(this.data.apiUrl, this.data.functionName, filters, this.data)
         .subscribe({
           next: (res) => {
             if (!this.data.periodType) {
