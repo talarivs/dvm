@@ -82,6 +82,7 @@
           "title": "Set Future Expectations",
           "value": "responseData",
           "class": "col-4 col-md-6 col-sm-6 col-lg-8",
+          "mainKey": "productmetrics-drilldown-read",
           "responseKey": "drillDownTree",
           "apiUrl": "/spriced/platform",
           "saveUrl": "/spriced/platform",

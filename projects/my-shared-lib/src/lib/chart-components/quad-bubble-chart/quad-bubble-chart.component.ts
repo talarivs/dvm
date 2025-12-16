@@ -358,14 +358,14 @@ export class QuadBubbleChartComponent implements OnInit {
       this.service
         .getSimulatedData(this.productId, scoreTree)
         .subscribe((data: any) => {
-          const rawData = this.extractNonEmptyQuarter(data.responseData[0]);
+          const rawData = this.extractNonEmptyQuarter(data?.responseList?.[1]?.responseData?.responseData?.[0]);
           this.generateChart(rawData);
           this.service
             .getSimulatedDrilldown(this.productId, scoreTree)
             .subscribe((resp: any) => {
               const combinedDrillDownData = this.replaceSimulatedScores(
                 simultedData,
-                resp.responseData[0].simulation
+                resp?.responseList?.[1]?.responseData?.responseData?.[0].simulation
               );
               this.service.setDrilldownData({ data: combinedDrillDownData });
             });
@@ -464,7 +464,7 @@ export class QuadBubbleChartComponent implements OnInit {
           },
         };
       }),
-      symbolSize: (d: any) => this.normalizeSize(d[2], 10, 60, data) || 10,
+      symbolSize: (d: any) => this.normalizeSize(d[2], 10, 50, data) || 10,
     }));
   }
 

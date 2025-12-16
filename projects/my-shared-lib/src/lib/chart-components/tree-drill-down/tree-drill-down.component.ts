@@ -83,86 +83,86 @@ export class TreeDrillDownComponent {
   private bubbleClickSub?: Subscription;
   showCard = true;
 
-ngAfterViewInit() {
-  // Basic data subscriptions
-  this.initScores();
-  this.initTitle();
-  this.initDefinitions();
+  ngAfterViewInit() {
+    // Basic data subscriptions
+    this.initScores();
+    this.initTitle();
+    this.initDefinitions();
 
-  if (this.data?.close) {
-    this.initBubbleClick();
+    if (this.data?.close) {
+      this.initBubbleClick();
+    }
+
+    if (this.data?.updateOnclick) {
+      this.initDrilldownDataSubscription();
+    } else {
+      this.initFilterSubscription();
+    }
   }
 
- if (this.data?.updateOnclick) {
-    this.initDrilldownDataSubscription();
-  } else {
-    this.initFilterSubscription();
+
+  private initScores() {
+    this.service.getScores()
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(scores => this.scores = scores);
   }
-}
 
-
-private initScores() {
-  this.service.getScores()
-    .pipe(takeUntil(this.destroy$))
-    .subscribe(scores => this.scores = scores);
-}
-
-private initTitle() {
-  this.service.drilldownTiltle$
-    .pipe(takeUntil(this.destroy$))
-    .subscribe(data => {
-      if (data) {
-        this.loading=true;
-        this.title = data;
-        this.cdr.detectChanges();
-      }
-    });
-}
-
-private initDefinitions() {
-  this.service.getDef()
-    .pipe(takeUntil(this.destroy$))
-    .subscribe(def => this.def = def);
-}
-
-private initBubbleClick() {
-  this.bubbleClickSub = this.service.bubbleClick$
-    .pipe(takeUntil(this.destroy$))
-    .subscribe(widgetId => {
-      this.showCard = widgetId === this.data.showOnSelectionOf;
-      this.cdr.detectChanges();
-    });
-}
-
-
-private initDrilldownDataSubscription() {
-  this.service.drilldownData$
-    .pipe(takeUntil(this.destroy$))
-    .subscribe((newData: any) => {
-      if (newData?.data) {
-        if (this.previousExpansionState.length) {
-          this.reapplyExpandedState(newData.data, this.previousExpansionState);
+  private initTitle() {
+    this.service.drilldownTiltle$
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(data => {
+        if (data) {
+          this.loading = true;
+          this.title = data;
+          this.cdr.detectChanges();
         }
-        this.scoreTree = [...newData.data];
-        this.previousExpansionState = JSON.parse(JSON.stringify(newData.data));
-        this.loading=false;
-        this.cdr.detectChanges();
-      }
-    });
-}
+      });
+  }
 
-private initFilterSubscription() {
-  this.filterState.filters$
-    .pipe(
-      auditTime(1000),
-      filter(filters => !!filters),
-      takeUntil(this.destroy$)
-    )
-    .subscribe(filters => {
-      this.filters = { ...filters.filter };
-      this.loadAndRenderChart(filters.filter);
-    });
-}
+  private initDefinitions() {
+    this.service.getDef()
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(def => this.def = def);
+  }
+
+  private initBubbleClick() {
+    this.bubbleClickSub = this.service.bubbleClick$
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(widgetId => {
+        this.showCard = widgetId === this.data.showOnSelectionOf;
+        this.cdr.detectChanges();
+      });
+  }
+
+
+  private initDrilldownDataSubscription() {
+    this.service.drilldownData$
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((newData: any) => {
+        if (newData?.data) {
+          if (this.previousExpansionState.length) {
+            this.reapplyExpandedState(newData.data, this.previousExpansionState);
+          }
+          this.scoreTree = [...newData.data];
+          this.previousExpansionState = JSON.parse(JSON.stringify(newData.data));
+          this.loading = false;
+          this.cdr.detectChanges();
+        }
+      });
+  }
+
+  private initFilterSubscription() {
+    this.filterState.filters$
+      .pipe(
+        auditTime(1000),
+        filter(filters => !!filters),
+        takeUntil(this.destroy$)
+      )
+      .subscribe(filters => {
+        this.filters = { ...filters.filter };
+        this.loadAndRenderChart(filters.filter);
+      });
+  }
 
 
   generateDrillDown(scenarioPayload: any) {
@@ -235,13 +235,13 @@ private initFilterSubscription() {
               this.scoreTree = this.data?.responseKey
                 ? res[0]
                   ? res[0][this.data.responseKey]
-                  : res[this.data.responseKey]
+                  : res?.responseList?.[1]?.responseData?.[this.data.mainKey][0][this.data.responseKey]
                 : res;
+
               this.productPortfolio =
-                res.product_portfolio || this.portfolioOptions[0];
+                res?.responseList?.[1]?.responseData?.[this.data.mainKey][0].product_portfolio || this.portfolioOptions[0];
             } else {
               this.hasError = false;
-
               if (this.data.periodType == 'combined') {
                 this.scoreTree = this.mergeDrillDownTrees(res.responseData);
                 this.productId = res.responseData[0]?.productId;
@@ -498,7 +498,7 @@ private initFilterSubscription() {
       drillDownTree: this.scoreTree,
     };
 
-    const saveUrl: string = this.data?.saveUrl || '/platform/api/v1/tml';
+    const saveUrl: string = this.data?.saveUrl || '/spriced/platform';
 
     this.service.saveFutureExpectations(payload, saveUrl).subscribe({
       next: (res) => {
@@ -518,17 +518,17 @@ private initFilterSubscription() {
     });
   }
   getScoreColor(score: number) {
-  if (score == null) return { 'background-color': '#adacac90' };
+    if (score == null) return { 'background-color': '#adacac90' };
 
-  if (score >= 0 && score < 4)
-    return { 'background-color': '#c4312b' };
+    if (score >= 0 && score < 4)
+      return { 'background-color': '#c4312b' };
 
-  if (score >= 4 && score < 8)
-    return { 'background-color': '#FFFF66' };
+    if (score >= 4 && score < 8)
+      return { 'background-color': '#FFFF66' };
 
-  if (score >= 8 && score <= 10)
-    return { 'background-color': '#4CAF50' };
+    if (score >= 8 && score <= 10)
+      return { 'background-color': '#4CAF50' };
 
-  return { 'background-color': '#adacac90' };
+    return { 'background-color': '#adacac90' };
   }
 }

@@ -114,13 +114,11 @@ export class ConfigService {
 
   getSimulatedDrilldown(productId: string, data: any) {
     const payload = {
-      functionName: 'SimulationDrillDownService',
-      version: '1.0',
-      requestData: {
-        filter: {
-          attributeNames: ['product_id', 'product_details'],
-          filterName: '',
-          orderBy: {},
+      "requestData": {
+        "filter": {
+          "attributeNames": ["product_id", "product_details"],
+          "filterName": "",
+          "orderBy": {},
           where: [
             {
               attributeValue: [productId],
@@ -129,41 +127,65 @@ export class ConfigService {
               operator: 'IN',
             },
           ],
-          join: {},
-          entity: 'product_header',
+          "join": {},
+          "entity": "product_header"
         },
-        productId: productId,
-        inputNodes: data,
+        "productId": productId,
+        "inputNodes": data
       },
-    };
-    return this.http.post(`${this.apiUrl}/api/v1/phm`, payload);
+      "responseList": {},
+      "entity": "phi",
+      "workflowId": "ABC-123",
+      "endpoints": {
+        "phi": [{
+          "functionName": "SimulationDrillDownService",
+          "version": "1.0"
+        }]
+      },
+      "communicationType": "rest",
+      "version": "1.0"
+
+    }
+
+
+    return this.http.post(`${this.apiUrl}/spriced/platform`, payload);
   }
 
   getSimulatedData(productId: string, data: any) {
     const payload = {
-      functionName: 'SimulationService',
-      version: '1.0',
-      requestData: {
-        filter: {
-          attributeNames: ['product_id', 'product_details'],
-          filterName: '',
-          orderBy: {},
-          where: [
+      "requestData": {
+        "filter": {
+          "attributeNames": ["product_id", "product_details"],
+          "filterName": "",
+          "orderBy": {},
+          "where": [
             {
               attributeValue: [productId],
-              scope: '',
-              attributeName: 'product_id',
-              operator: 'IN',
-            },
+              "scope": "",
+              "attributeName": "product_id",
+              "operator": "IN"
+            }
           ],
-          join: {},
-          entity: 'product_header',
+          "join": {},
+          "entity": "product_header"
         },
-        productId: productId,
-        inputNodes: data,
+        "productId": productId,
+        "inputNodes": data
       },
-    };
-    return this.http.post(`${this.apiUrl}/api/v1/phm`, payload);
+      "responseList": {},
+      "entity": "phi",
+      "workflowId": "ABC-123",
+      "endpoints": {
+        "phi": [{
+          "functionName": "SimulationService",
+          "version": "1.0"
+        }]
+      },
+      "communicationType": "rest",
+      "version": "1.0"
+
+    }
+    return this.http.post(`${this.apiUrl}/spriced/platform`, payload);
   }
 
   downloadScores() {
@@ -548,27 +570,22 @@ export class ConfigService {
   }
 
   saveFutureExpectations(payload: any, url: string) {
-    const finalPayload = {
-      stateVariable: {
-        workflowId: 252,
-        transactionStateStore: {},
-      },
+       const finalPayload = {
       requestData: payload,
-      responseData: {},
-      entity: 'phi',
-      batchId: '3e2b4f5d-8a1b-49e5-935a-76d9f9cfa2d4',
-      workflowId: 'a6721d71-18fb-4b88-b97b-2337c5438799',
-      endpoints: {
-        Survey_history: [
+      "responseList": {},
+      "entity": "phi",
+      "workflowId": "ABC-123",
+      "endpoints": {
+        "phi": [
           {
-            version: '1.0',
-            functionName: 'ProductMetricsDrilldownInsertAndUpdateService',
-          },
-        ],
+            "functionName": "ProductMetricsDrilldownInsertAndUpdateService",
+            "version": "1.0"
+          }
+        ]
       },
-      communicationType: 'rest',
-      version: '1.0',
-    };
+      "communicationType": "rest",
+      "version": "1.0"
+    }
     return this.http.post(this.apiUrl + url, finalPayload);
   }
 
