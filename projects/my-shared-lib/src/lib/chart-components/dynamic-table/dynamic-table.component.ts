@@ -348,9 +348,11 @@ export class DynamicTableComponent {
       .subscribe({
         next: (res) => {
           this.rows = this.data.respKey
-            ? res?.responseList?.[1]?.responseData?.responseData?.[0][this.data.respKey] ??
-            res?.[this.data.respKey] ??
-            []
+            ? res?.responseList?.[1]?.responseData?.responseData?.[0]
+              ? res?.responseList?.[1]?.responseData?.responseData?.[0]?.[this.data.respKey]
+              : res?.responseList?.[1]?.responseData?.responseData?.[this.data.respKey]
+              ?? res?.[this.data.respKey]
+              ?? []
             : res ?? [];
 
           this.rows = this.rows.map((r: any) => {
@@ -384,7 +386,7 @@ export class DynamicTableComponent {
           this.totalBudget = 0;
 
           this.fullData =
-            res?.responseList?.[1]?.responseData?.responseData?.[0]?? [];
+            res?.responseList?.[1]?.responseData?.responseData?.[0] ?? [];
           const isEmpty = !this.rows || !this.rows?.length;
           this.isLoading = false;
           if (isEmpty) {
@@ -607,7 +609,7 @@ export class DynamicTableComponent {
     }));
 
     this.configService
-      .saveData(changedRows, this.filters?.source?.[0], this.data,this.email)
+      .saveData(changedRows, this.filters?.source?.[0], this.data, this.email)
       .subscribe({
         next: () => {
           this.snackBar.open('Records updated successfully!', 'Close', {
@@ -669,7 +671,7 @@ export class DynamicTableComponent {
 
   downloadData() {
     this.isLoading = true;
-    const filters= {...this.filters,...this.columnFilters};
+    const filters = { ...this.filters, ...this.columnFilters };
     this.configService
       .fetchData(
         this.data.downloadDataUrl,
@@ -818,7 +820,7 @@ export class DynamicTableComponent {
     this.columnFilters[columnProp] = [];
     this.searchText = '';
     this.uniqueValuesCache = {};
-     this.applyFilters();
+    this.applyFilters();
     this.closeMenu();
   }
 
