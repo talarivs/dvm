@@ -235,11 +235,11 @@ export class TreeDrillDownComponent {
               this.scoreTree = this.data?.responseKey
                 ? res[0]
                   ? res[0][this.data.responseKey]
-                  : res?.responseList?.[1]?.responseData?.[this.data.mainKey][0][this.data.responseKey]
+                  : res?.responseList?.[0]?.responseData?.[this.data.mainKey][0][this.data.responseKey]
                 : res;
 
               this.productPortfolio =
-                res?.responseList?.[1]?.responseData?.[this.data.mainKey][0].product_portfolio || this.portfolioOptions[0];
+                res?.responseList?.[0]?.responseData?.[this.data.mainKey][0].product_portfolio || this.portfolioOptions[0];
             } else {
               this.hasError = false;
               if (this.data.periodType == 'combined') {

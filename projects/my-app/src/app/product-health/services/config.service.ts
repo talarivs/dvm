@@ -26,18 +26,16 @@ export class ConfigService {
           ]
         }
       },
-      "responseList": {},
+      "responseList": [],
       "entity": "phi",
       "batchId": "test",
       "workflowId": "ABC-123",
-      "endpoints": {
-        "phi": [
-          {
-            "functionName": "ProductMetricsBubble",
-            "version": "1.0"
-          }
-        ]
-      },
+      "endpoints": [
+        {
+          "functionName": "ProductMetricsBubble",
+          "version": "1.0"
+        }
+      ],
       "communicationType": "rest",
       "version": "1.0"
     }
@@ -55,17 +53,15 @@ export class ConfigService {
           }
         ]
       },
-      "responseList": {},
+      "responseList": [],
       "entity": "phi",
       "workflowId": "ABC-123",
-      "endpoints": {
-        "phi": [
-          {
-            "functionName": "SurveyDeleteRequest",
-            "version": "1.0"
-          }
-        ]
-      },
+      "endpoints": [
+        {
+          "functionName": "SurveyDeleteRequest",
+          "version": "1.0"
+        }
+      ],
       "communicationType": "rest",
       "version": "1.0"
     }
@@ -79,17 +75,15 @@ export class ConfigService {
           "product_id": engine + ' ' + marketSeg,
         }
       },
-      "responseList": {},
+      "responseList": [],
       "entity": "phi",
       "workflowId": "ABC-123",
-      "endpoints": {
-        "phi": [
-          {
-            "functionName": "SurveyReadResponse",
-            "version": "1.0"
-          }
-        ]
-      },
+      "endpoints": [
+        {
+          "functionName": "SurveyReadResponse",
+          "version": "1.0"
+        }
+      ],
       "communicationType": "rest",
       "version": "1.0"
     }
@@ -101,17 +95,15 @@ export class ConfigService {
       "requestData": {
         "Survey": payload
       },
-      "responseList": {},
+      "responseList": [],
       "entity": "phi",
       "workflowId": "ABC-123",
-      "endpoints": {
-        "phi": [
-          {
-            "functionName": "SurveyInsertUpdateRequest",
-            "version": "1.0"
-          }
-        ]
-      },
+      "endpoints": [
+        {
+          "functionName": "SurveyInsertUpdateRequest",
+          "version": "1.0"
+        }
+      ],
       "communicationType": "rest",
       "version": "1.0"
     }

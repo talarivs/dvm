@@ -6,7 +6,7 @@ import { environment } from '../../../../my-app/src/environments/environment';
 @Injectable({ providedIn: 'root' })
 export class GlobalService {
   allFilters: any;
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient) { }
   apiUrl = environment.apiUrl;
   defaultWhere: any = { filter: [] };
   globalFilters: any = { filter: [] };
@@ -53,18 +53,17 @@ export class GlobalService {
           ]
         }
       },
-      "responseList": {},
+      "responseList": [],
       "entity": "phi",
       "batchId": "test",
       "workflowId": "ABC-123",
-      "endpoints": {
-        "phi": [
+      "endpoints":
+        [
           {
             "functionName": "DropdownMarketSegmentRead",
             "version": "1.0"
           }
-        ]
-      },
+        ],
       "communicationType": "rest",
       "version": "1.0"
     }
@@ -84,18 +83,16 @@ export class GlobalService {
           ]
         }
       },
-      "responseList": {},
+      "responseList": [],
       "entity": "phi",
       "batchId": "test",
       "workflowId": "ABC-123",
-      "endpoints": {
-        "phi": [
-          {
-            "functionName": "DropdownEngineModelRead",
-            "version": "1.0"
-          }
-        ]
-      },
+      "endpoints": [
+        {
+          "functionName": "DropdownEngineModelRead",
+          "version": "1.0"
+        }
+      ],
       "communicationType": "rest",
       "version": "1.0"
     }

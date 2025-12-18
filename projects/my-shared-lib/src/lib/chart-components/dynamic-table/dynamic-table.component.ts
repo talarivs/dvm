@@ -348,9 +348,9 @@ export class DynamicTableComponent {
       .subscribe({
         next: (res) => {
           this.rows = this.data.respKey
-            ? res?.responseList?.[1]?.responseData?.responseData?.[0]
-              ? res?.responseList?.[1]?.responseData?.responseData?.[0]?.[this.data.respKey]
-              : res?.responseList?.[1]?.responseData?.responseData?.[this.data.respKey]
+            ? res?.responseList?.[0]?.responseData?.responseData?.[0]
+              ? res?.responseList?.[0]?.responseData?.responseData?.[0]?.[this.data.respKey]
+              : res?.responseList?.[0]?.responseData?.responseData?.[this.data.respKey]
               ?? res?.[this.data.respKey]
               ?? []
             : res ?? [];
@@ -386,7 +386,7 @@ export class DynamicTableComponent {
           this.totalBudget = 0;
 
           this.fullData =
-            res?.responseList?.[1]?.responseData?.responseData?.[0] ?? [];
+            res?.responseList?.[0]?.responseData?.[0] ?? [];
           const isEmpty = !this.rows || !this.rows?.length;
           this.isLoading = false;
           if (isEmpty) {

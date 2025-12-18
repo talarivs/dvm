@@ -76,7 +76,7 @@ export class AuditComponent {
   def: any;
   ngOnInit() {
     this.globalService.getMarketSeg().subscribe((res: any) => {
-      this.market = res?.responseList?.[1]?.responseData?.responseData?.[0].segments;
+      this.market = res?.responseList?.[0]?.responseData?.[0].segments;
       this.selectedMarket = this.market[0];
       this.getEngine();
     });
@@ -88,7 +88,7 @@ export class AuditComponent {
     this.globalService
       .getEngineModel([this.selectedMarket])
       .subscribe((engineModel: any) => {
-        engineModel = engineModel.responseList?.[1]?.responseData?.responseData?.[0].engineModels;
+        engineModel = engineModel.responseList?.[0]?.responseData?.[0].engineModels;
         this.engine = this.sortUtil.sortByFirstNumber(engineModel);
         this.filteredEngines = this.engine;
         if (
@@ -106,11 +106,11 @@ export class AuditComponent {
       .readApi(this.selectedMarket, this.selectedEngine)
       .subscribe((res: any) => {
         this.dataSource =
-          res?.responseList?.[1]?.responseData?.survey_history[0].userResponses;
+          res?.responseList?.[0]?.survey_history[0].userResponses;
         this.service
           .getChartRowData([this.selectedMarket], [this.selectedEngine])
           .subscribe((productIds: any) => {
-            productIds = productIds?.responseList?.[1]?.responseData?.responseData?.[0];
+            productIds = productIds?.responseList?.[0]?.responseData?.[0];
             const allProducts: any[] = [];
 
             ['q1', 'q2', 'q3', 'q4'].forEach((quarter) => {

@@ -81,15 +81,13 @@ export class ConfigService {
           "entity": "product_header"
         }
       },
-      "responseList": {},
+      "responseList": [],
       "entity": "phi",
       "workflowId": "ABC-123",
-      "endpoints": {
-        "phi": [{
-          "functionName": "DrillDownService",
-          "version": "1.0"
-        }]
-      },
+      "endpoints": [{
+        "functionName": "DrillDownService",
+        "version": "1.0"
+      }],
       "communicationType": "rest",
       "version": "1.0"
 
@@ -133,15 +131,14 @@ export class ConfigService {
         "productId": productId,
         "inputNodes": data
       },
-      "responseList": {},
+      "responseList": [],
       "entity": "phi",
       "workflowId": "ABC-123",
-      "endpoints": {
-        "phi": [{
+      "endpoints":
+        [{
           "functionName": "SimulationDrillDownService",
           "version": "1.0"
-        }]
-      },
+        }],
       "communicationType": "rest",
       "version": "1.0"
 
@@ -172,15 +169,13 @@ export class ConfigService {
         "productId": productId,
         "inputNodes": data
       },
-      "responseList": {},
+      "responseList": [],
       "entity": "phi",
       "workflowId": "ABC-123",
-      "endpoints": {
-        "phi": [{
-          "functionName": "SimulationService",
-          "version": "1.0"
-        }]
-      },
+      "endpoints": [{
+        "functionName": "SimulationService",
+        "version": "1.0"
+      }],
       "communicationType": "rest",
       "version": "1.0"
 
@@ -341,16 +336,14 @@ export class ConfigService {
     }
     const payload = {
       requestData,
-      "responseList": {},
+      "responseList": [],
       "entity": "phi",
       "batchId": "test",
       "workflowId": "ABC-123",
-      "endpoints": {
-        "phi": [{
-          "functionName": functionName || '',
-          "version": "1.0"
-        }]
-      },
+      "endpoints": [{
+        "functionName": functionName || '',
+        "version": "1.0"
+      }],
       "communicationType": "rest",
       "version": "1.0"
 
@@ -570,19 +563,17 @@ export class ConfigService {
   }
 
   saveFutureExpectations(payload: any, url: string) {
-       const finalPayload = {
+    const finalPayload = {
       requestData: payload,
-      "responseList": {},
+      "responseList": [],
       "entity": "phi",
       "workflowId": "ABC-123",
-      "endpoints": {
-        "phi": [
-          {
-            "functionName": "ProductMetricsDrilldownInsertAndUpdateService",
-            "version": "1.0"
-          }
-        ]
-      },
+      "endpoints": [
+        {
+          "functionName": "ProductMetricsDrilldownInsertAndUpdateService",
+          "version": "1.0"
+        }
+      ],
       "communicationType": "rest",
       "version": "1.0"
     }
@@ -600,17 +591,15 @@ export class ConfigService {
         created_by: email,
         [data.saveKey]: payload,
       },
-      "responseList": {},
+      "responseList": [],
       "entity": "phi",
       "workflowId": "ABC-123",
-      "endpoints": {
-        "phi": [
-          {
-            "functionName": data.saveFunction,
-            "version": "1.0"
-          }
-        ]
-      },
+      "endpoints": [
+        {
+          "functionName": data.saveFunction,
+          "version": "1.0"
+        }
+      ],
       "communicationType": "rest",
       "version": "1.0"
     }

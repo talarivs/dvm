@@ -50,7 +50,7 @@ export class CustomFilterComponent {
           .pipe(
             map((res: any) => {
               filter.optionsList = filter.respKey
-                ? res?.responseList?.[1]?.responseData?.responseData?.[0][filter.respKey]
+                ? res?.responseList?.[0]?.responseData?.[0][filter.respKey]
                 : res;
               return filter;
             }),
@@ -336,7 +336,7 @@ export class CustomFilterComponent {
       .pipe(
         map((res: any) => {
           filter.optionsList = filter.respKey
-            ? res?.responseList?.[1]?.responseData?.responseData?.[0][filter.respKey]
+            ? res?.responseList?.[0]?.responseData?.[0][filter.respKey]
             : res;
           return filter;
         }),

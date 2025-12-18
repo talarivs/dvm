@@ -34,7 +34,7 @@ export class PopupTableComponent {
       .pipe(takeUntil(this.unSubscribe$))
       .subscribe({
         next: (res) => {
-          this.rows = res.responseData?res.responseData:res;
+          this.rows = res?.responseList?.[0]?.responseData?.[0];
           this.isLoading = false;
         },
         error: (err) => {

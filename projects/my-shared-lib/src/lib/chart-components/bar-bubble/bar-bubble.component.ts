@@ -54,7 +54,7 @@ export class BarBubbleComponent {
     this.configService.fetchData(this.data.apiUrl,this.data.functionName, filters, this.data)
       .subscribe({
         next: (res) => {
-          this.chartData = this.data?.responseKey ? res?.responseList?.[1]?.responseData?.[this.data?.responseKey] : res;         
+          this.chartData = this.data?.responseKey ? res?.responseList?.[0]?.responseData[0]?.[this.data?.responseKey] : res;         
           const isEmpty =
             !this.chartData ||
             !this.chartData?.length;

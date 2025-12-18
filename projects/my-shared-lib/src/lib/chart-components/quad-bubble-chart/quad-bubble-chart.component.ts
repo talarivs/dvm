@@ -147,7 +147,7 @@ export class QuadBubbleChartComponent implements OnInit {
     }
 
     this.service.fetchData(this.data.apiUrl, this.data.functionName, filters, this.data).subscribe((data: any) => {
-      this.rawData = data?.responseList?.[1]?.responseData?.responseData?.[0];
+      this.rawData = data?.responseList?.[0]?.responseData?.[0];
       if (this.data.setDrillDown) {
         this.productId = this.extractNames(this.rawData);
         this.setDrilldown(this.productId);
@@ -358,14 +358,14 @@ export class QuadBubbleChartComponent implements OnInit {
       this.service
         .getSimulatedData(this.productId, scoreTree)
         .subscribe((data: any) => {
-          const rawData = this.extractNonEmptyQuarter(data?.responseList?.[1]?.responseData?.responseData?.[0]);
+          const rawData = this.extractNonEmptyQuarter(data?.responseList?.[0]?.responseData?.[0]);
           this.generateChart(rawData);
           this.service
             .getSimulatedDrilldown(this.productId, scoreTree)
             .subscribe((resp: any) => {
               const combinedDrillDownData = this.replaceSimulatedScores(
                 simultedData,
-                resp?.responseList?.[1]?.responseData?.responseData?.[0].simulation
+                resp?.responseList?.[0]?.responseData?.[0].simulation
               );
               this.service.setDrilldownData({ data: combinedDrillDownData });
             });
@@ -868,7 +868,7 @@ export class QuadBubbleChartComponent implements OnInit {
         "entity": "product_header"
     }
       this.service.fetchData(this.data.drilldownUrl, this.data.drillDownFunctionName, filter,{}).subscribe((res: any) => {
-        const data = res?.responseList?.[1]?.responseData?.responseData?.[0].drillDownTree;
+        const data = res?.responseList?.[0]?.responseData?.[0].drillDownTree;
         this.service.setDrilldownData({ data: data, widgetId: this.data.widgetId });
         this.cdr.detectChanges();
         this.bubbleClicked.emit();

@@ -76,7 +76,7 @@ export class LineColumnChartComponent implements OnDestroy {
       .pipe(takeUntil(this.unSubscribe$))
       .subscribe({
         next: (res) => {
-          this.chartData = this.data?.responseKey ? res?.responseList?.[1]?.responseData?.responseData?.[0][this.data.responseKey] : res;
+          this.chartData = this.data?.responseKey ? res?.responseList?.[0]?.responseData?.[0][this.data.responseKey] : res;
           // Handle empty or invalid data
           const isEmpty =
             !this.chartData ||

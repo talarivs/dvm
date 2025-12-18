@@ -115,7 +115,7 @@ export class SurveyComponent implements OnInit {
     // }
     this.globalService.getMarketSeg().subscribe((res: any) => {
       this.market =
-        res?.responseList?.[1]?.responseData?.responseData?.[0].segments;
+        res?.responseList?.[0]?.responseData?.[0].segments;
     });
     this.service.getDef().subscribe((def) => {
       this.def = def;
@@ -143,7 +143,7 @@ export class SurveyComponent implements OnInit {
     this.service
       .getChartRowData(this.marketSegment, this.engine)
       .subscribe((productIds: any) => {
-        productIds = productIds?.responseList?.[1]?.responseData?.responseData?.[0];
+        productIds = productIds?.responseList?.[0]?.responseData?.[0];
         const allProducts: any[] = [];
 
         ['q1', 'q2', 'q3', 'q4'].forEach((quarter) => {
@@ -190,7 +190,7 @@ export class SurveyComponent implements OnInit {
       .getEngineModel(this.marketSegment)
       .subscribe((engineModel: any) => {
         this.engine =
-          engineModel.responseList?.[1]?.responseData?.responseData?.[0].engineModels;
+          engineModel.responseList?.[0]?.responseData?.[0].engineModels;
       });
   }
   getSliderAllClasses(row: any, field: string): string {
