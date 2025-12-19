@@ -71,7 +71,7 @@
           "type": "dynamic-table",
           "class": " col-12 col-md-12 col-sm-12 col-lg-12",
           "apiUrl": "/spriced/platform",
-          "respKey":"phe_read_aop_planning",
+          "respKey":"phe_read_aop",
           "saveUrl": "/spriced/platform",
           "saveFunction":"PheInsertUpdateService",
           "functionName": "AopReadService",
