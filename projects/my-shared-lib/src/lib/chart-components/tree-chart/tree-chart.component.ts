@@ -51,14 +51,14 @@ export class TreeChartComponent {
     }
 
     this.configService
-      .getApi(this.data.apiUrl, this.data.functionName, filters, this.data)
+      .fetchData(this.data.apiUrl, this.data.functionName, filters, this.data)
       .pipe(takeUntil(this.unSubscribe$))
       .subscribe({
         next: (res: any) => {
           this.chartData = this.data?.responseKey
             ? res[0][this.data.responseKey]
-            : res.responseData[0]
-              ? res.responseData[0]
+            : res.responseList[0]
+              ? res.responseList[0].responseData[0]
               : res;
           const isEmpty = !this.chartData;
 

@@ -243,7 +243,7 @@ export class TreeDrillDownComponent {
             } else {
               this.hasError = false;
               if (this.data.periodType == 'combined') {
-                this.scoreTree = this.mergeDrillDownTrees(res?.responseList);
+                this.scoreTree = this.mergeDrillDownTrees(res?.responseList[0].responseData);
                 this.productId = res?.responseList?.[0]?.productId;
               } else {
                 const match = res?.responseList?.[0]?.find(
