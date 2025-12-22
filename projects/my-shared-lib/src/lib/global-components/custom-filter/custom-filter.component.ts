@@ -85,46 +85,67 @@ export class CustomFilterComponent {
     this.resetSub.unsubscribe();
   }
 
+  private getExpandedParentValue(filterKey: string): any[] {
+    const selected = this.selectedValues[filterKey];
+
+    // If NOT All → return as-is
+    if (!Array.isArray(selected) || !selected.includes('All')) {
+      return Array.isArray(selected) ? selected : [selected];
+    }
+
+    // Expand "All" to all option values
+    const filter = this.filters.content.find((f: any) => f.key === filterKey);
+    if (!filter || !filter.optionsList) return [];
+
+    return filter.optionsList.map((opt: any) =>
+      typeof opt === 'object'
+        ? opt.value ?? opt.id ?? opt.name ?? opt
+        : opt
+    );
+  }
+
   public setDefaultSelection(filter: any, emit = true): void {
-    // Case 1: Multi-select
+    // -------------------------------
+    // APPLY DEFAULT SELECTION
+    // -------------------------------
     if (filter.isMultiSelect) {
       if (filter.defaultValue) {
-        // Ensure array type for multi-select
         this.selectedValues[filter.key] = Array.isArray(filter.defaultValue)
           ? filter.defaultValue
           : [filter.defaultValue];
       } else {
         this.selectedValues[filter.key] = ['All'];
       }
-    }
-    // Case 2: Single-select
-    else {
+    } else {
       if (filter.defaultValue) {
         this.selectedValues[filter.key] = filter.defaultValue;
       } else if (filter.key === 'end_date') {
-        // Default to last option for End Date
-        const last = filter.optionsList?.[filter.optionsList.length - 1];
-        this.selectedValues[filter.key] = last ?? null;
+        this.selectedValues[filter.key] =
+          filter.optionsList?.[filter.optionsList.length - 1] ?? null;
       } else {
-        // Default to first option for everything else
-        const first = filter.optionsList?.[0];
-        this.selectedValues[filter.key] = first ?? null;
+        this.selectedValues[filter.key] =
+          filter.optionsList?.[0] ?? null;
       }
     }
 
-    // Trigger dependent filters
+    // -------------------------------
+    // TRIGGER DEPENDENT FILTERS
+    // -------------------------------
     this.filters.content.forEach((f: any) => {
       if (f.dependsOn === filter.key) {
+        const expandedParentValues = this.getExpandedParentValue(filter.key);
+
         const parentValueObj = {
-          [filter.key]: Array.isArray(this.selectedValues[filter.key])
-            ? this.selectedValues[filter.key]
-            : [this.selectedValues[filter.key]],
+          [filter.key]: expandedParentValues,
         };
+
         this.loadDependentFilter(f, parentValueObj);
       }
     });
 
-    // Validate start/end dates if both exist
+    // -------------------------------
+    // DATE VALIDATION
+    // -------------------------------
     if (filter.key === 'start_date' || filter.key === 'end_date') {
       const startVal = this.selectedValues['start_date'];
       const endVal = this.selectedValues['end_date'];
@@ -133,6 +154,7 @@ export class CustomFilterComponent {
 
     if (emit) this.emitSelections();
   }
+
 
 
   public isEndDateOptionDisabled(option: string): boolean {
@@ -185,15 +207,16 @@ export class CustomFilterComponent {
   private multiSelectDebounceTimer: any = null;
   handleSelectionChange(filter: any, clickedValue?: any) {
     if (filter.isMultiSelect) {
-      // Handle clicking "All"
-      if (clickedValue === 'All') {
 
+      // -------------------------
+      // CLICKED "ALL"
+      // -------------------------
+      if (clickedValue === 'All') {
         if (
           this.selectedValues[filter.key]?.includes('All') ||
           this.selectedValues[filter.key]?.length === 0
         ) {
           if (filter.extraKeys?.length) {
-            // logic for multiple keys
             filter.extraKeys.forEach((key: string | number) => {
               this.selectedValues[key] = ['All'];
             });
@@ -202,23 +225,23 @@ export class CustomFilterComponent {
         } else {
           this.selectedValues[filter.key] = [];
         }
+      }
 
-      } else {
-        // Handle clicking an individual option
-
+      // -------------------------
+      // CLICKED INDIVIDUAL VALUE
+      // -------------------------
+      else {
         if (filter.extraKeys?.length) {
           filter.extraKeys.forEach((key: string) => {
             if (this.selectedValues[key]?.includes('All')) {
-              // Remove 'All' completely
               delete this.selectedValues[key];
             }
           });
         }
 
         if (this.selectedValues[filter.key]?.includes('All')) {
-          this.selectedValues[filter.key] = this.selectedValues[filter.key].filter(
-            (val: string) => val !== 'All'
-          );
+          this.selectedValues[filter.key] =
+            this.selectedValues[filter.key].filter((v: any) => v !== 'All');
         }
 
         if (
@@ -235,14 +258,15 @@ export class CustomFilterComponent {
       }
     }
 
-    //  Dependent filters reload with debounce
+    // -------------------------
+    // DEPENDENT FILTER RELOAD (DEBOUNCED)
+    // -------------------------
     clearTimeout(this.multiSelectDebounceTimer);
     this.multiSelectDebounceTimer = setTimeout(() => {
 
+      // EXPAND "ALL" HERE
       const parentValueObj = {
-        [filter.key]: this.normalizeSelectedValues(
-          this.selectedValues[filter.key]
-        ),
+        [filter.key]: this.expandAllIfNeeded(filter),
       };
 
       this.filters.content.forEach((f: any) => {
@@ -259,6 +283,23 @@ export class CustomFilterComponent {
 
     }, 200);
   }
+
+  private expandAllIfNeeded(filter: any): any[] {
+    const selected = this.selectedValues[filter.key];
+
+    // Not multi-select or no All → normal behavior
+    if (!filter.isMultiSelect || !Array.isArray(selected) || !selected.includes('All')) {
+      return this.normalizeSelectedValues(selected);
+    }
+
+    // Expand "All" → all option values
+    return filter.optionsList.map((opt: any) =>
+      typeof opt === 'object'
+        ? opt.value ?? opt.id ?? opt.name ?? opt
+        : opt
+    );
+  }
+
 
 
   private validateDateRange() {
