@@ -43,7 +43,7 @@ export class ConfigService {
     return Menu;
   }
   getQuadrant() {
-    return this.http.get(`${this.apiUrl}/api/v1/current-year`);
+    return this.http.get(`${this.apiUrl}/api/v1/phm/current-year`);
   }
 
   private drilldownDataSource = new BehaviorSubject<any>(null);
@@ -103,7 +103,7 @@ export class ConfigService {
     };
 
     return this.http.post(
-      `${this.apiUrl}/api/v1/user-manual`,
+      `${this.apiUrl}/api/v1/phm/user-manual`,
       payload,
       { responseType: 'blob' }
     );
