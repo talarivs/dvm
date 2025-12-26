@@ -619,6 +619,7 @@ export class DynamicTableComponent {
             panelClass: ['snackbar-success'],
           });
           this.changed = false;
+          this.note='';
           this.getRows();
         },
         error: (err) => {
