@@ -81,7 +81,7 @@
           "downloadDataUrl":"/spriced/platform",
           "downloadFunctionName":"IdeationExportService",
           "downloadExcelDataUrl": "/spriced/platform/generate",
-          "downloadExcelFunctionName": "ProjectListReadService",
+          "downloadExcelFunctionName": "IdeasHopperFilter",
           "note":["** - Mandatory fields" , "Project score is auto calculated"],
           "viewNote":"View and compare projects",
           "editNote":"Add/delete/modify projects",

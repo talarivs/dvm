@@ -100,7 +100,7 @@
           "downloadDataUrl": "/spriced/platform",
           "downloadFunctionName": "IdeationExportService",
           "downloadExcelDataUrl": "/spriced/platform/generate",
-          "downloadExcelFunctionName": "ProjectListReadService",
+          "downloadExcelFunctionName": "SimPlanningFilter",
           "note": [
             "** - Mandatory fields",
             "Project score is auto calculated"
