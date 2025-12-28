@@ -720,49 +720,96 @@ export class DynamicTableComponent {
   }
 
   downloadExcel() {
-    this.isLoading = true;
-    const filters = { ...this.filters, ...this.columnFilters };
-    this.configService.downloadExcel(
-        this.data.downloadExcelDataUrl,
-        this.data.downloadExcelFunctionName,
-        filters,
-        this.data,
-        this.email,
-        { responseType: 'blob', observe: 'response' }
-      ).subscribe({
-      next: (response: any) => {
-        const res: Blob = response.body; // The blob data
+  this.isLoading = true;
 
-        //extract filename from headers
-        let filename = 'exported_data.xlsx';
-        const contentDisposition = response.headers?.get(
-          'Content-Disposition'
-        );
-        if (contentDisposition) {
-          const match = contentDisposition.match(/filename="?(.+)"?/);
-          if (match && match[1]) filename = match[1];
+  const filters = { ...this.filters, ...this.columnFilters };
+
+  this.configService.downloadExcel(
+    this.data.downloadExcelDataUrl,
+    this.data.downloadExcelFunctionName,
+    filters,
+    this.data,
+    this.email
+  ).subscribe({
+    next: (data: any) => {
+      this.isLoading = false;
+
+      if (data?.data?.fileContent) {
+        try {
+          let base64 = data.data.fileContent;
+
+          //  Debug logs (optional – can remove later)
+          console.log('fileContent sample:', base64.substring(0, 100));
+          console.log('fileContent length:', base64.length);
+
+          //  Normalize base64
+          base64 = base64.replace(/\s/g, '');
+          const padding = base64.length % 4;
+          if (padding) {
+            base64 += '='.repeat(4 - padding);
+          }
+
+          // Decode base64
+          const byteCharacters = atob(base64);
+          const byteNumbers = new Array(byteCharacters.length);
+          for (let i = 0; i < byteCharacters.length; i++) {
+            byteNumbers[i] = byteCharacters.charCodeAt(i);
+          }
+
+          const blob = new Blob([new Uint8Array(byteNumbers)], {
+            type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+          });
+
+          //  Filename fallback
+          const filename = data.data.fileName || 'exported_data.xlsx';
+
+          //  Trigger download
+          const url = window.URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          window.URL.revokeObjectURL(url);
+
+        } catch (e) {
+          console.error('Error processing base64 file content:', e);
+          this.snackBar.open('Failed to decode downloaded file.', 'Close', {
+            duration: 5000,
+            horizontalPosition: 'right',
+            verticalPosition: 'top',
+            panelClass: ['snackbar-error'],
+          });
         }
+      } else {
+        console.error('Invalid download response:', data);
+        this.snackBar.open(
+          'Download failed: Response did not contain file content.',
+          'Close',
+          {
+            duration: 5000,
+            horizontalPosition: 'right',
+            verticalPosition: 'top',
+            panelClass: ['snackbar-error'],
+          }
+        );
+      }
+    },
 
-        // Create download link
-        const blob = new Blob([res], {
-          type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-        });
-        const url = window.URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = filename;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        window.URL.revokeObjectURL(url);
-        this.isLoading = false
-      },
-      error: ((err: any) => {
-        this.isLoading = false;
-        console.error('Download error:', err);
-      })
-    });
-  }
+    error: (err: any) => {
+      this.isLoading = false;
+      console.error('Download error:', err);
+      this.snackBar.open('Download failed.', 'Close', {
+        duration: 5000,
+        horizontalPosition: 'right',
+        verticalPosition: 'top',
+        panelClass: ['snackbar-error'],
+      });
+    }
+  });
+}
+
 
 
   private _getFileExtension(filename: string): string {
