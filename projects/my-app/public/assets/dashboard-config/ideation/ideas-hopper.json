@@ -74,15 +74,18 @@
           "multiHeader": true,
           "headerUrl": "assets/header-attribute/ideas-hopper.json",
           "uploadUrl" :"/phe/spriced/application/upload",
+          "uploadExcelUrl": "/spriced/platform/upload",
           "editMode": true,
           "editRoles":["g_CPHM_phi_product_managers","g_CPHM_phi_admin"],
           "additionalFilters":[{"project_category":["Ideation"]},{"is_deleted":[false]}],
           "downloadDataUrl":"/spriced/platform",
           "downloadFunctionName":"IdeationExportService",
+          "downloadExcelDataUrl": "/spriced/platform/generate",
+          "downloadExcelFunctionName": "ProjectListReadService",
           "note":["** - Mandatory fields" , "Project score is auto calculated"],
           "viewNote":"View and compare projects",
           "editNote":"Add/delete/modify projects",
-          "buttons":["validation","download","upload","add","refresh","delete"],
+          "buttons":["validation","download","upload","add","refresh","delete","downloadExcel", "uploadExcel"],
           "totalBudget":true
         }
       ]

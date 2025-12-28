@@ -17,7 +17,7 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatTableModule } from '@angular/material/table';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { SelectionModel } from '@angular/cdk/collections';
-import { auditTime, filter, Subject, takeUntil } from 'rxjs';
+import { auditTime, filter, Observable, Subject, takeUntil } from 'rxjs';
 import { ConfigService } from '../../shared-services/config.service';
 import { GlobalService } from '../../shared-services/global.service';
 import { ColumnMode, NgxDatatableModule } from '@swimlane/ngx-datatable';
@@ -29,6 +29,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { KeycloakService } from 'keycloak-angular';
 import { MtxTooltipModule } from '@ng-matero/extensions/tooltip';
 import { MatMenuModule, MatMenuTrigger } from '@angular/material/menu';
+import { ConfigService as AppConfigService } from '../../../../../my-app/src/app/product-health/services/config.service';
 
 @Component({
   selector: 'lib-dynamic-table',
@@ -83,6 +84,7 @@ export class DynamicTableComponent {
   email: string = '';
   constructor(
     private configService: ConfigService,
+    private appConfigService: AppConfigService,
     private filterState: GlobalService,
     private snackBar: MatSnackBar,
     private dialog: MatDialog,
@@ -717,49 +719,116 @@ export class DynamicTableComponent {
       });
   }
 
+  downloadExcel() {
+    this.isLoading = true;
+    const filters = { ...this.filters, ...this.columnFilters };
+    this.configService.downloadExcel(
+        this.data.downloadExcelDataUrl,
+        this.data.downloadExcelFunctionName,
+        filters,
+        this.data,
+        this.email,
+        { responseType: 'blob', observe: 'response' }
+      ).subscribe({
+      next: (response: any) => {
+        const res: Blob = response.body; // The blob data
+
+        //extract filename from headers
+        let filename = 'exported_data.xlsx';
+        const contentDisposition = response.headers?.get(
+          'Content-Disposition'
+        );
+        if (contentDisposition) {
+          const match = contentDisposition.match(/filename="?(.+)"?/);
+          if (match && match[1]) filename = match[1];
+        }
+
+        // Create download link
+        const blob = new Blob([res], {
+          type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        });
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        window.URL.revokeObjectURL(url);
+        this.isLoading = false
+      },
+      error: ((err: any) => {
+        this.isLoading = false;
+        console.error('Download error:', err);
+      })
+    });
+  }
+
+
   private _getFileExtension(filename: string): string {
     const index = filename.lastIndexOf('.');
     return index !== -1 ? filename.substring(index) : '';
+  }
+  
+  private _handleUpload(uploadObservable: Observable<any>) {
+    uploadObservable.subscribe({
+      next: (res: any) => {
+        this.snackBar.open(res.message, 'Close', {
+          duration: 5000,
+          horizontalPosition: 'right',
+          verticalPosition: 'top',
+        });
+        this.refresh();
+      },
+      error: () => {
+        this.isLoading = false;
+        this.snackBar.open('Upload error', 'Close', {
+          duration: 5000,
+          horizontalPosition: 'right',
+          verticalPosition: 'top',
+          panelClass: ['snackbar-error'],
+        });
+      },
+    });
   }
 
   upload() {
     const dialogRef = this.dialog.open(FileUploadDialogComponent, {
       width: '400px',
       disableClose: true,
+      data: { excel: false },
     });
 
     dialogRef.afterClosed().subscribe((file: File | null) => {
       if (!file) return;
       this.isLoading = true;
-      const renamedFile = new File(
-        [file],
-        'ecosystem' + this._getFileExtension(file.name),
-        {
-          type: file.type,
-        }
+      const uploadServiceObservable = this.configService.upload(
+        file,
+        this.data.uploadUrl,
+        this.filters.project_category[0],
+        this.email
       );
+      this._handleUpload(uploadServiceObservable);
+    });
+  }
 
-      const formData = new FormData();
-      formData.append('fileBytes', renamedFile);
-      this.configService.upload(renamedFile, this.data.uploadUrl, this.filters.project_category[0], this.email).subscribe({
-        next: (res: any) => {
-          this.snackBar.open(res.message, 'Close', {
-            duration: 5000,
-            horizontalPosition: 'right',
-            verticalPosition: 'top',
-          });
-          this.refresh();
-        },
-        error: () => {
-          this.isLoading = false;
-          this.snackBar.open('Upload error', 'Close', {
-            duration: 5000,
-            horizontalPosition: 'right',
-            verticalPosition: 'top',
-            panelClass: ['snackbar-error'],
-          });
-        },
-      });
+  uploadExcel() {
+    const dialogRef = this.dialog.open(FileUploadDialogComponent, {
+      width: '400px',
+      disableClose: true,
+      data: { excel: true },
+    });
+
+    dialogRef.afterClosed().subscribe((file: File | null) => {
+      if (!file) return;
+      this.isLoading = true;
+      const uploadServiceObservable = this.appConfigService.uploadexcel(
+        file,
+        this.data.uploadExcelUrl,
+        this.filters.project_category[0],
+        this.email
+      );
+      this._handleUpload(uploadServiceObservable);
     });
   }
   getHeaderClass(column: any) {

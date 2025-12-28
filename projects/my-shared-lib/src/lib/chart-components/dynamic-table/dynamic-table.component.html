@@ -104,6 +104,14 @@
       style="cursor: pointer; width: 28px"
       >cloud_download</mat-icon
     >
+    <mat-icon
+      *ngIf="data.downloadExcelDataUrl && data.buttons?.includes('downloadExcel')"
+      class="toolbar-item"
+      matTooltip="Download Excel"
+      (click)="downloadExcel()"
+      style="cursor: pointer; width: 28px"
+      >download_for_offline</mat-icon
+    >
     <!-- <mat-icon
         *ngIf="data.upload && isEditMode"
         class="toolbar-item"
@@ -119,6 +127,14 @@
       (click)="upload()"
       style="cursor: pointer"
       >upload</mat-icon
+    >
+    <mat-icon
+      *ngIf="isEditMode && data.buttons?.includes('uploadExcel')"
+      class="toolbar-item"
+      matTooltip="Upload Excel"
+      (click)="uploadExcel()"
+      style="cursor: pointer"
+      >drive_folder_upload</mat-icon
     >
 
     <mat-icon

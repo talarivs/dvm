@@ -79,6 +79,7 @@
           "multiHeader": true,
           "headerUrl": "assets/header-attribute/aop-planning.json",
           "uploadUrl": "/phe/spriced/application/upload",
+          "uploadExcelUrl": "/spriced/platform/upload",
           "editMode": true,
           "editRoles": [
             "g_CPHM_phi_product_managers",
@@ -98,6 +99,8 @@
           ],
           "downloadDataUrl": "/spriced/platform",
           "downloadFunctionName": "IdeationExportService",
+          "downloadExcelDataUrl": "/spriced/platform/generate",
+          "downloadExcelFunctionName": "ProjectListReadService",
           "note": [
             "** - Mandatory fields",
             "Project score is auto calculated"
@@ -105,7 +108,7 @@
           "viewNote": "View and compare projects",
           "editNote": "Add/delete/modify projects",
           "highlightKey": "investment_estimate",
-          "buttons":["validation","download","upload","add","refresh","delete"],
+          "buttons":["validation","download","upload","add","refresh","delete","downloadExcel", "uploadExcel"],
           "totalBudget":true,
           "availableBudget":true
         }

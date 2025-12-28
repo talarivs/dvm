@@ -109,4 +109,26 @@ export class ConfigService {
     }
     return this.http.post(`${this.apiUrl}/spriced/platform`, finalPayload);
   }
+
+  uploadexcel(
+    file: File,
+    uploadUrl: string,
+    projectCategory: string,
+    email: string
+  ) {
+    console.log('appConfigService.uploadexcel called with:', { file, uploadUrl, projectCategory, email });
+    const formData = new FormData();
+    formData.append('file', file);
+    formData.append('entity_name', projectCategory);
+    formData.append('user_id', email);
+
+    const isAbsoluteUrl = uploadUrl.startsWith('http://') || uploadUrl.startsWith('https://');
+    const finalUrl = isAbsoluteUrl ? uploadUrl : `${this.apiUrl}/${uploadUrl}`;
+
+    console.log('Final upload URL:', finalUrl);
+
+    return this.http.post(finalUrl, formData, {
+      headers: new HttpHeaders({ 'Skip-ContentType-Interceptor': 'true' })
+    });
+  }
 }

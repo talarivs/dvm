@@ -361,6 +361,35 @@ export class ConfigService {
       : this.http.get(this.apiUrl + url, httpOptions);
   }
 
+  downloadExcel(
+    url: string,
+    functionName: string,
+    filters: any,
+    data: any,
+    email: string,
+    options?: { responseType?: 'blob' | 'json'; observe?: 'body' | 'response' }
+  ): Observable<any> {
+    const modifiedFilters: { [key: string]: (string[])[] } = {};
+    for (const key in filters) {
+      if (Object.prototype.hasOwnProperty.call(filters, key)) {
+        modifiedFilters[key] = [filters[key]];
+      }
+    }
+
+    const payload = {
+      userId: email,
+      entity: 'ecosystem', 
+      filter: {
+        filterName: functionName,
+        filterValues: modifiedFilters,
+      }, 
+    };
+
+    const httpOptions: any = { ...options };
+    const finalUrl = /^https?:\/\//.test(url) ? url : this.apiUrl + url;
+
+    return this.http.post(finalUrl, payload, httpOptions);
+  }
   buildFilterPayload(
     filters: { [key: string]: string[] | string },
     includeMasterFilter = false,
