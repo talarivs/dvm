@@ -46,7 +46,8 @@
                 "defaultValue": [
                     "VPCR"
                 ],
-                "includeMasterFilter": true
+                "includeMasterFilter": true,
+                "resetToDefaultOnReset": true
             },
             {
                 "name": "Project Status",
