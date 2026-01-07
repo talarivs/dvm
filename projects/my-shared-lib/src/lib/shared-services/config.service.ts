@@ -303,7 +303,55 @@ export class ConfigService {
 
     return params;
   }
+ fetchData2(
+    url: string,
+    functionName: string,
+    filters: any,
+    data: any,
+    method: 'post' | 'get' = 'post',
+    options?: { responseType?: 'blob' | 'json'; observe?: 'body' | 'response' }
+  ): Observable<any> {
+    const useQueryParams = filters?.useQueryParams === true;
 
+    // clone filters to avoid modifying the original
+    const filterCopy = { ...filters };
+
+    // Remove keys listed in deleteKeys
+    if (data?.deleteKeys && Array.isArray(data.deleteKeys)) {
+      data.deleteKeys.forEach((key: string) => {
+        if (key in filterCopy) {
+          delete filterCopy[key];
+        }
+      });
+    }
+
+    // Use the cloned version from here onward
+    const requestData: any = {
+      ...this.mergeExtraKeys(data.extraKeys),
+      ...this.buildFilterPayload(filterCopy, data?.includeMasterFilter || false, data)
+    };
+    if (data?.costFilter?.length > 0) {
+      requestData.costFilter = data.costFilter;
+    }
+    const payload = {
+      requestData,
+      "functionName": functionName,
+      "communicationType": "rest",
+      "version": "1.0"
+
+    };
+
+
+    const queryParams = useQueryParams
+      ? this.buildQueryParams(filterCopy?.queryParams || {})
+      : new HttpParams();
+
+    const httpOptions: any = { params: queryParams, ...options };
+
+    return method === 'post'
+      ? this.http.post(this.apiUrl + url, payload, httpOptions)
+      : this.http.get(this.apiUrl + url, httpOptions);
+  }
   fetchData(
     url: string,
     functionName: string,
@@ -390,6 +438,67 @@ export class ConfigService {
 
     return this.http.post(finalUrl, payload, httpOptions);
   }
+
+  //   buildFilterPayload2(
+  //   filters: { [key: string]: string[] | string },
+  //   includeMasterFilter = false,
+  //   data: any
+  // ) {
+  //   const output: any = {};
+
+  //   // handle master filter
+  //   if (includeMasterFilter) {
+  //     filters['masterfilter'] = ['Include'];
+  //   } else {
+  //      filters['masterfilter'] = ['Exclude'];
+  //   }
+
+  //   // convert normal filters
+  //   Object.entries(filters).forEach(([key, values]) => {
+
+  //     if (values == null) return;
+
+  //     // handle string filters (do NOT wrap in [])
+  //     if (typeof values === 'string') {
+  //       if (values === 'All') return;
+  //       output[key] = values;   // <-- no array
+  //       return;
+  //     }
+
+  //     // handle array filters
+  //     if (!Array.isArray(values) || values.length === 0 || values.includes('All')) {
+  //       return;
+  //     }
+
+  //     // special cleaned_vertical handling
+  //     if (key === 'cleaned_vertical') {
+  //       values = values.map((v) =>
+  //         v.toLowerCase() === 'o&g' ? 'OIL & GAS' : v.toUpperCase()
+  //       );
+  //     }
+
+  //     output[key] = [values];  // normal behavior for arrays
+  //   });
+
+  //   // custom filters (keep existing behavior)
+  //   if (data?.customFilters?.length) {
+  //     data.customFilters.forEach((cf: any) => {
+  //       if (cf.attributeName && cf.attributeValue) {
+  //         output[cf.attributeName] = [cf.attributeValue];
+  //       }
+  //     });
+  //   }
+
+  //   // default filter
+  //   if (Object.keys(output).length === 0) {
+  //     output["is_active"] = [["true"]];
+  //   }
+
+  //   return {
+  //     filter: output,
+  //   };
+  // }
+
   buildFilterPayload(
     filters: { [key: string]: string[] | string },
     includeMasterFilter = false,
