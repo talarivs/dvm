@@ -91,7 +91,7 @@
         "info": true,
         "highlightInvalid": true,
         "tooltip": "imageTooltip",
-        "tooltipUrl": "assets/images/zone-definition.png"
+        "tooltipUrl": "assets/images/zone-definition-2.png"
       },
       {
         "name": "Project Type",
@@ -406,7 +406,7 @@
         "info": true,
         "highlightInvalid": true,
         "tooltip": "imageTooltip",
-        "tooltipUrl": "assets/images/zone-definition.png"
+        "tooltipUrl": "assets/images/zone-definition-2.png"
       },
       {
         "name": "VPI Type",
