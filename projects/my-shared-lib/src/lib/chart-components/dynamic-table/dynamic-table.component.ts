@@ -675,6 +675,51 @@ export class DynamicTableComponent {
   downloadData() {
     this.isLoading = true;
     const filters = { ...this.filters, ...this.columnFilters };
+    if(this.data.downloadRequestKey){
+      this.configService
+      .fetchData2(
+        this.data.downloadDataUrl,
+        this.data.downloadFunctionName,
+        filters,
+        this.data,
+        'post',
+        { responseType: 'blob' as 'json', observe: 'response' as 'body' }
+      )
+      .subscribe({
+        next: (response: any) => {
+          const res: Blob = response.body; // The blob data
+
+          //extract filename from headers
+          let filename = 'exported_data.xlsx';
+          const contentDisposition = response.headers?.get(
+            'Content-Disposition'
+          );
+          if (contentDisposition) {
+            const match = contentDisposition.match(/filename="?(.+)"?/);
+            if (match && match[1]) filename = match[1];
+          }
+
+          // Create download link
+          const blob = new Blob([res], {
+            type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+          });
+          const url = window.URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          window.URL.revokeObjectURL(url);
+          this.isLoading = false
+        },
+        error: ((err) => {
+          this.isLoading = false;
+          console.error('Download error:', err);
+        })
+      });
+    }
+    else{
     this.configService
       .fetchData(
         this.data.downloadDataUrl,
@@ -717,6 +762,7 @@ export class DynamicTableComponent {
           console.error('Download error:', err);
         })
       });
+    }
   }
 
   downloadExcel() {

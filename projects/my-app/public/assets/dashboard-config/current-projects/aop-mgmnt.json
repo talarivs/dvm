@@ -173,7 +173,11 @@
               "name": "PHI parameter impacted",
               "prop": "final_phi_parameter",
               "editable": false,
-              "width": 250
+              "width": 280,
+              "info": true,
+              "tooltip": "imageTooltip",
+              "tooltipUrl": "assets/images/phi-parameter.png",
+              "tooltipImage":"parameterTooltip"
             },
             {
               "name": "Project Need",
@@ -222,8 +226,9 @@
             "g_CPHM_phi_admin"
           ],
           "includeMasterFilter": true,
-          "downloadDataUrl": "/spriced/platform",
+          "downloadDataUrl": "/phe/spriced/application/export",
           "downloadFunctionName": "ExcelExportAOPService",
+          "downloadRequestKey": "true",
           "note": [
             "All projects with spend <$50k have been categorized as Business continuity projects",
             "Year refers to the probable implementation period"

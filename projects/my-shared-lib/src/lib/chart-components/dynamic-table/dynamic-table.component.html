@@ -283,9 +283,15 @@
           >
             info
           </mat-icon>
-          <ng-template #imageTooltip>
-            <img [src]="column.tooltipUrl" style="width: 70vw; height: 70vh" />
-          </ng-template>
+        <ng-template #imageTooltip>
+  <img
+    [src]="column.tooltipUrl"
+    [style.width]="column.tooltipImage === 'parameterTooltip' ? '30vw' : '70vw'"
+    [style.height]="column.tooltipImage === 'parameterTooltip' ? '5vh' : '70vh'"
+  />
+</ng-template>
+
+
 
           <!-------------- filter -------------->
           <div>
