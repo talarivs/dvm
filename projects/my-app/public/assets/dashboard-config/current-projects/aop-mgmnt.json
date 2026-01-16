@@ -224,8 +224,9 @@
             "g_CPHM_phi_admin"
           ],
           "includeMasterFilter": true,
-          "downloadDataUrl": "/spriced/platform",
+          "downloadDataUrl": "/phe/spriced/application/export",
           "downloadFunctionName": "ExcelExportAOPService",
+          "downloadRequestKey": "true",
           "note": [
             "All projects with spend <$50k have been categorized as Business continuity projects",
             "Year refers to the probable implementation period"

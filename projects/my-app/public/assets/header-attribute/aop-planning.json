@@ -253,7 +253,7 @@
         "name": "No.of Hurdle Rates Passed",
         "prop": "no_of_hurdle_rates_passed",
         "editable": true,
-        "width": 250,
+        "width": 290,
         "highlightInvalid": true,
         "type": "dropdown",
         "list": [
