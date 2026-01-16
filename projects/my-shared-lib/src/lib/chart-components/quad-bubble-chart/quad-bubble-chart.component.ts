@@ -57,6 +57,8 @@ export class QuadBubbleChartComponent implements OnInit {
   selectedDataIndex: number | null = null;
   productId: any;
   private destroy$ = new Subject<void>();
+  private statusByName = new Map<string, 'exceeds' | 'meets' | 'under'>();
+
   filters: any;
   generating: boolean = false;
   errorMessage = "Generate Scenarios";
@@ -174,16 +176,31 @@ export class QuadBubbleChartComponent implements OnInit {
   applyStatusFilter() {
     const isStatusAll = this.filters.status?.includes?.('All');
     // Case: All selected in status
-    if (isStatusAll) {
-      this.generateChart(this.rawData);
-      localStorage.setItem('filteredData', JSON.stringify(this.rawData));
-      return;
-    }
+  if (isStatusAll) {
+  this.getStatusTable(this.rawData);   // build exceeds/meets/under lists
+
+  this.statusByName.clear();
+  this.tableData.exceeds.forEach((x: any) => this.statusByName.set(x.name, 'exceeds'));
+  this.tableData.meets.forEach((x: any) => this.statusByName.set(x.name, 'meets'));
+  this.tableData.under.forEach((x: any) => this.statusByName.set(x.name, 'under'));
+
+  this.generateChart(this.rawData);
+  localStorage.setItem('filteredData', JSON.stringify(this.rawData));
+  return;
+}
+
 
     // Prepare status filter names
     let selectedNames: string[] = [];
     if (this.filters.status && !isStatusAll) {
       this.getStatusTable(this.rawData);
+
+      this.statusByName.clear();
+
+this.tableData.exceeds.forEach((x: any) => this.statusByName.set(x.name, 'exceeds'));
+this.tableData.meets.forEach((x: any) => this.statusByName.set(x.name, 'meets'));
+this.tableData.under.forEach((x: any) => this.statusByName.set(x.name, 'under'));
+
       selectedNames = this.filters.status
         .flatMap((item: any) => this.tableData[item] || [])
         .map((entry: any) => entry.name);
@@ -413,6 +430,16 @@ export class QuadBubbleChartComponent implements OnInit {
     return result;
   }
 
+private getStatusLabelColor(name: string): string {
+  const key = this.statusByName.get(name);
+
+  switch (key) {
+    case 'exceeds': return '#05714aff'; // green
+    case 'meets':   return '#000000'; // blue
+    case 'under':   return '#dc2626'; // red
+    default:        return this.config?.labelColor || '#111827';
+  }
+}
 
 
   private buildSeries(data: any, colors: string[]) {
@@ -459,8 +486,8 @@ export class QuadBubbleChartComponent implements OnInit {
           ...point,
           name: displayName, // final display name with scenarioKey appended
           itemStyle: this.getItemStyle(colors[index], point.name),
-          label: {
-            color: this.getBorderColor(actualQuadrant, expectedQuadrant),
+        label: {
+              color: this.getStatusLabelColor(point.name),
           },
         };
       }),

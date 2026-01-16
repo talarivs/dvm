@@ -480,8 +480,11 @@
         "info": true,
         "mandatory": true,
         "highlightInvalid": true,
-        "width": 270,
-        "tooltipText": "Please select major PHI parameter and NOT multiple"
+        "width": 290,
+      
+         "tooltip": "imageTooltip",
+        "tooltipUrl": "assets/images/phi-parameter-edit.png",
+        "tooltipImage":"parameterTooltip"
       },
       {
         "name": "NPV ($ M)",

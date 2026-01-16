@@ -182,7 +182,7 @@
       {
         "name": "PHI parameter impacted",
         "prop": "final_phi_parameter",
-        "width": 250,
+        "width": 290,
         "editable": true,
         "highlightInvalid": true,
         "type": "dropdown",
@@ -217,7 +217,9 @@
           "Business Continuity"
         ],
         "info": true,
-        "tooltipText": "Please select major PHI parameter and NOT multiple",
+        "tooltip": "imageTooltip",
+        "tooltipUrl": "assets/images/phi-parameter-edit.png",
+        "tooltipImage":"parameterTooltip",
         "mandatory": true
       },
       {
@@ -483,7 +485,7 @@
       {
         "name": "PHI parameter impacted",
         "prop": "final_phi_parameter",
-        "width": 250,
+        "width": 290,
         "editable": true,
         "highlightInvalid": true,
         "mandatory": true,
@@ -519,7 +521,9 @@
           "Business Continuity"
         ],
         "info": true,
-        "tooltipText": "Please select major PHI parameter and NOT multiple"
+        "tooltip": "imageTooltip",
+        "tooltipImage":"parameterTooltip",
+        "tooltipUrl": "assets/images/phi-parameter-edit.png"
       },
       {
         "name": "NPV",

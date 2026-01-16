@@ -174,10 +174,8 @@
               "prop": "final_phi_parameter",
               "editable": false,
               "width": 280,
-              "info": true,
-              "tooltip": "imageTooltip",
-              "tooltipUrl": "assets/images/phi-parameter.png",
-              "tooltipImage":"parameterTooltip"
+              "info": true
+              
             },
             {
               "name": "Project Need",
