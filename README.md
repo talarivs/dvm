@@ -295,3 +295,7 @@ The framework includes a ready-to-use authentication system.
 - **Configuration**: Your authentication provider details (e.g., Keycloak URL, realm, clientId) should be set in the environment files (`my-app/src/environments/`).
 
 By following this guide, you can leverage the full power of the generic framework to build and deploy sophisticated data visualization applications quickly and efficiently.
+
+
+# Create New generic component 
+ng generate component chart-components/bullet-chart --project=my-shared-lib
