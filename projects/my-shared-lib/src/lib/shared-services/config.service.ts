@@ -1,6 +1,6 @@
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { BehaviorSubject, Observable, of } from 'rxjs';
+import { BehaviorSubject, filter, Observable, of } from 'rxjs';
 import { Router } from '@angular/router';
 import { environment } from '../../../../my-app/src/environments/environment';
 import { users } from '../../../../my-app/public/assets/role-map/role-map';
@@ -378,7 +378,8 @@ export class ConfigService {
 
     const payload = {
       userId: email,
-      entity: 'ecosystem', 
+      entity: 'ecosystem',
+      filename:filters.project_category,
       filter: {
         filterName: functionName,
         filterValues: modifiedFilters,

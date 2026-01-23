@@ -108,7 +108,7 @@
           "viewNote": "View and compare projects",
           "editNote": "Add/delete/modify projects",
           "highlightKey": "investment_estimate",
-          "buttons":["validation","download","upload","add","refresh","delete","downloadExcel", "uploadExcel"],
+          "buttons":["validation","add","refresh","delete","downloadExcel", "uploadExcel"],
           "totalBudget":true,
           "availableBudget":true
         }

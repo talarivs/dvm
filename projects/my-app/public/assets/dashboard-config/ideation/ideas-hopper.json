@@ -85,7 +85,7 @@
           "note":["** - Mandatory fields" , "Project score is auto calculated"],
           "viewNote":"View and compare projects",
           "editNote":"Add/delete/modify projects",
-          "buttons":["validation","download","upload","add","refresh","delete","downloadExcel", "uploadExcel"],
+          "buttons":["validation","add","refresh","delete","downloadExcel", "uploadExcel"],
           "totalBudget":true
         }
       ]

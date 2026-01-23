@@ -110,8 +110,7 @@
           "highlightKey": "investment_estimate",
           "buttons": [
             "validation",
-            "download",
-            "upload",
+            
             "add",
             "refresh",
             "delete",
