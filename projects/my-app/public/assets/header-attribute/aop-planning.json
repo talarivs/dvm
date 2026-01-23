@@ -93,7 +93,7 @@
         "info": true,
         "highlightInvalid": true,
         "tooltip": "imageTooltip",
-        "tooltipUrl": "assets/images/zone-definition.png"
+        "tooltipUrl": "assets/images/zone-definition-2.png"
       },
       {
         "name": "Project Type",
@@ -182,7 +182,7 @@
       {
         "name": "PHI parameter impacted",
         "prop": "final_phi_parameter",
-        "width": 250,
+        "width": 290,
         "editable": true,
         "highlightInvalid": true,
         "type": "dropdown",
@@ -217,7 +217,9 @@
           "Business Continuity"
         ],
         "info": true,
-        "tooltipText": "Please select major PHI parameter and NOT multiple",
+        "tooltip": "imageTooltip",
+        "tooltipUrl": "assets/images/phi-parameter-edit.png",
+        "tooltipImage":"parameterTooltip",
         "mandatory": true
       },
       {
@@ -251,7 +253,7 @@
         "name": "No.of Hurdle Rates Passed",
         "prop": "no_of_hurdle_rates_passed",
         "editable": true,
-        "width": 250,
+        "width": 290,
         "highlightInvalid": true,
         "type": "dropdown",
         "list": [
@@ -432,7 +434,7 @@
         ],
         "info": true,
         "tooltip": "imageTooltip",
-        "tooltipUrl": "assets/images/zone-definition.png"
+        "tooltipUrl": "assets/images/zone-definition-2.png"
       },
       {
         "name": "New/Carry Over",
@@ -483,7 +485,7 @@
       {
         "name": "PHI parameter impacted",
         "prop": "final_phi_parameter",
-        "width": 250,
+        "width": 290,
         "editable": true,
         "highlightInvalid": true,
         "mandatory": true,
@@ -519,7 +521,9 @@
           "Business Continuity"
         ],
         "info": true,
-        "tooltipText": "Please select major PHI parameter and NOT multiple"
+        "tooltip": "imageTooltip",
+        "tooltipImage":"parameterTooltip",
+        "tooltipUrl": "assets/images/phi-parameter-edit.png"
       },
       {
         "name": "NPV",

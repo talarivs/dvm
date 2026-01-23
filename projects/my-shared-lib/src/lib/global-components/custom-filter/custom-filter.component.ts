@@ -187,6 +187,10 @@ export class CustomFilterComponent {
       if (filter.isMultiSelect) {
         // If currently "All", keep "All", otherwise reset to first value
         const current = this.selectedValues[filter.key];
+          if (filter.resetToDefaultOnReset) {
+        this.setDefaultSelection(filter, false);
+        return;
+      }
         if (
           !current ||
           (Array.isArray(current) &&

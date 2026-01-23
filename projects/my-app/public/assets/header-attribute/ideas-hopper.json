@@ -91,7 +91,7 @@
         "info": true,
         "highlightInvalid": true,
         "tooltip": "imageTooltip",
-        "tooltipUrl": "assets/images/zone-definition.png"
+        "tooltipUrl": "assets/images/zone-definition-2.png"
       },
       {
         "name": "Project Type",
@@ -235,7 +235,7 @@
       {
         "name": "No.of Hurdle Rates Passed",
         "prop": "no_of_hurdle_rates_passed",
-        "width": 260,
+        "width": 290,
         "editable": true,
         "highlightInvalid": true,
         "type": "dropdown",
@@ -406,7 +406,7 @@
         "info": true,
         "highlightInvalid": true,
         "tooltip": "imageTooltip",
-        "tooltipUrl": "assets/images/zone-definition.png"
+        "tooltipUrl": "assets/images/zone-definition-2.png"
       },
       {
         "name": "VPI Type",
@@ -480,8 +480,11 @@
         "info": true,
         "mandatory": true,
         "highlightInvalid": true,
-        "width": 270,
-        "tooltipText": "Please select major PHI parameter and NOT multiple"
+        "width": 290,
+      
+         "tooltip": "imageTooltip",
+        "tooltipUrl": "assets/images/phi-parameter-edit.png",
+        "tooltipImage":"parameterTooltip"
       },
       {
         "name": "NPV ($ M)",

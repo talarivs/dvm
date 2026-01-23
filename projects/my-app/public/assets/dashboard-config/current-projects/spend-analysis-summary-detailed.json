@@ -46,7 +46,8 @@
                 "defaultValue": [
                     "VPCR"
                 ],
-                "includeMasterFilter": true
+                "includeMasterFilter": true,
+                "resetToDefaultOnReset": true
             },
             {
                 "name": "Project Status",
@@ -123,15 +124,17 @@
         {
             "id": "row3",
             "columns": [
+
+                
                 {
-                    "widgetId": "widget4",
+                    "widgetId": "widget3",
                     "type": "line-column-chart",
-                    "title": "Spends by Range",
+                    "title": "Spends by Zones",
                     "class": "col-12 col-md-6 col-sm-12 col-lg-6",
                     "apiUrl": "/spriced/platform",
                     "functionName": "SpendsAnalysisRead",
-                    "key": "range",
-                    "responseKey": "spendsForRange",
+                    "key": "zone",
+                    "responseKey": "spendsForZone",
                     "series": [
                         {
                             "name": "Number of Projects",
@@ -151,14 +154,14 @@
                     "includeMasterFilter": true
                 },
                 {
-                    "widgetId": "widget3",
+                    "widgetId": "widget4",
                     "type": "line-column-chart",
-                    "title": "Spends by Zones",
+                    "title": "Spends by Range",
                     "class": "col-12 col-md-6 col-sm-12 col-lg-6",
                     "apiUrl": "/spriced/platform",
                     "functionName": "SpendsAnalysisRead",
-                    "key": "zone",
-                    "responseKey": "spendsForZone",
+                    "key": "range",
+                    "responseKey": "spendsForRange",
                     "series": [
                         {
                             "name": "Number of Projects",

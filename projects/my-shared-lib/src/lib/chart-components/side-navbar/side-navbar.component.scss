@@ -14,3 +14,23 @@
   {
     color: #fff;
   }
+
+  
+.transparent-icon-button {
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.transparent-icon-button::ng-deep .mat-mdc-button-persistent-ripple {
+  display: none;
+}
+
+.transparent-icon-button .icon {
+  color: white;
+  transition: transform 0.2s ease-in-out;
+}
+
+.transparent-icon-button:hover .icon {
+  transform: scale(1.15);
+}
