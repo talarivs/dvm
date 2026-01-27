@@ -109,13 +109,15 @@ export class ConfigService {
     );
   }
 
- getNotification(): Observable<any> {
-  console.log('ConfigService: Fetching notification from assets JSON');
-  return this.http.get('assets/chart-mock-data/notification.json');
-}
-
-
-
+  getNotification(userId: string): Observable<any> {
+    console.log(`ConfigService: getNotification called for userId: ${userId}`);
+    return this.http.get(`${this.apiUrl}/notification/${userId}`);
+  }
+ 
+  getNotificationDetails(payload: { event_id: string, status: string }): Observable<any> {
+    return this.http.post(`${this.apiUrl}/notification/seen`, payload);
+  }
+  
   getSimulatedDrilldown(productId: string, data: any) {
     const payload = {
       "requestData": {

@@ -1,22 +1,27 @@
 {
-  "data": [
+  "events": [
     {
-      "id": 1,
-      "message": "New comment on your post",
-      "icon": "comment",
-      "read": false
+      "notification_data": "Test",
+      "event_id": "1",
+      "file": {}
     },
     {
-      "id": 2,
-      "message": "You have a new follower",
-      "icon": "person_add",
-      "read": false
+      "notification_data": "User opened dashboard",
+      "event_id": "2",
+      "file": {
+        "file_name": "event2.txt",
+        "file_type": "text/plain",
+        "file_data": "VGhpcyBpcyBhbm90aGVyIGR1bW15IGZpbGUgZm9yIGV2ZW50IDIu"
+      }
     },
     {
-      "id": 3,
-      "message": "Server status is critical",
-      "icon": "error",
-      "read": false
+      "notification_data": "File downloaded",
+      "event_id": "3",
+      "file": {
+        "file_name": "event3.txt",
+        "file_type": "text/plain",
+        "file_data": "VGhpcyBpcyB0aGUgdGhpcmQgZHVtbXkgZmlsZS4="
+      }
     }
   ]
 }

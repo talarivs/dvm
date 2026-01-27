@@ -1,12 +1,16 @@
-import { Component, ChangeDetectorRef } from '@angular/core';
+import { Component, ChangeDetectorRef, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterModule, NavigationEnd } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { OverlayModule } from '@angular/cdk/overlay';
 import { KeycloakService } from 'keycloak-angular';
-import { filter } from 'rxjs';
+import { filter, map } from 'rxjs';
 import { ConfigService } from '../../../../my-shared-lib/src/lib/shared-services/config.service';
+import { MatMenuModule } from '@angular/material/menu';
+import { MatBadgeModule } from '@angular/material/badge';
+import { MatDividerModule } from '@angular/material/divider';
+import { MatButtonModule } from '@angular/material/button';
 
 // Allow optional children for nested submenus
 interface MenuItem {
@@ -16,17 +20,23 @@ interface MenuItem {
   children?: MenuItem[]; // <-- added
 }
 
-import { MatMenuModule } from '@angular/material/menu';
-import { MatBadgeModule } from '@angular/material/badge';
-
 interface Menu {
   [key: string]: MenuItem[];
 }
+
+interface NotificationFile {
+  file_name: string;
+  file_type: string;
+  file_data: string; // base64 encoded string
+}
+
 interface Notification {
-  id: number;
-  message: string;
-  icon: string;
-  read: boolean;
+  notification_data: string;
+  event_id: string;
+  file: NotificationFile | null; // Can be an object or null if no file data
+  read: boolean; // Keep track of read status
+  icon: string; // Keep an icon for display purposes
+  timestamp: Date; // Add timestamp
 }
 @Component({
   selector: 'app-top-bar',
@@ -39,11 +49,13 @@ interface Notification {
     OverlayModule,
     MatMenuModule,
     MatBadgeModule,
+    MatDividerModule,
+    MatButtonModule,
   ],
   templateUrl: './top-bar.component.html',
   styleUrls: ['./top-bar.component.scss'],
 })
-export class TopBarComponent {
+export class TopBarComponent implements OnInit {
   hoveredMenu: string | null = null;
   hoveredSubMenu: string | null = null; // For nested hover
   username: string | undefined;
@@ -58,6 +70,8 @@ export class TopBarComponent {
   routeMap: { [key: string]: string } = {};
   allowedPaths: any;
   quarterYear = '';
+
+  userEmail: string | undefined;
 
   notifications: Notification[] = [];
 
@@ -97,31 +111,113 @@ export class TopBarComponent {
         }
       });
   }
+  
+  async ngOnInit(): Promise<void> {
+    const isLoggedIn = await this.keycloakService.isLoggedIn();
+    if (isLoggedIn) {
+      const userDetails = await this.keycloakService.loadUserProfile();
+      this.username = `${userDetails?.firstName} ${userDetails?.lastName}`.trim() || 'User';
+      this.userEmail = this.keycloakService.getKeycloakInstance().idTokenParsed?.['email'];
+      
+      if (this.userEmail) {
+        this.service.getRole(this.userEmail).subscribe((role: any) => {
+          this.service.getMenu(role).subscribe((menu: any) => {
+            this.allowedPaths = menu;
+            this.filteredMenu = this.filterMenu(this.menu);
+          });
+        });
+        this.loadNotifications();
+      }
+    }
+  }
+
+  loadNotifications(): void {
+    if (!this.userEmail) {
+      console.error("User email is not available to load notifications.");
+      return;
+    }
+    this.service.getNotification(this.userEmail).pipe(
+      map((response: any) => response.events.map((event: any, index: number) => ({
+        ...event,
+        read: false, // Initialize as unread
+        // If event.file is an object and has file_data, assign it, otherwise null
+        file: (event.file && event.file.file_data) ? event.file : null,
+        icon: (event.file && event.file.file_data) ? 'file_download' : 'info', // Assign icon based on file data presence
+        timestamp: new Date(new Date().getTime() - (index * 1000 * 60 * (5 + index))) // Add a dummy timestamp
+      })))
+    ).subscribe({
+      next: (notifications: Notification[]) => {
+        this.notifications = notifications;
+        this.cdr.detectChanges();
+      },
+      error: (err) => console.error('Failed to load notifications', err)
+    });
+  }
+
   onNotificationClick(notification: Notification): void {
-  console.log('Notification clicked:', notification);
+    if (!this.userEmail) {
+      console.error("User email is not available to process notification click.");
+      return;
+    }
+    console.log('Notification clicked:', notification);
+    notification.read = true;
 
-  // Mark as read locally
-  notification.read = true;
+    if (notification.file && notification.file.file_data) {
+      this.downloadFile(notification);
+    } else {
+      const payload = {
+        event_id: notification.event_id,
+        status: 'success' // As per requirement, "as of now keep success"
+      };
+      this.service.getNotificationDetails(payload).subscribe({
+        next: (response) => {
+          console.log('API response:', response);
+          alert(`API Response: ${JSON.stringify(response, null, 2)}`);
+        },
+        error: (error) => {
+          console.error('API error:', error);
+          alert('Failed to get notification details.');
+        },
+      });
+    }
+  }
 
-  // Optional: call API again if you want refreshed list
-  this.service.getNotification().subscribe({
-    next: (res: any) => {
-      console.log('API response:', res);
+  downloadFile(notification: Notification): void {
+    if (!notification.file || !notification.file.file_data) {
+      console.warn('No file data to download for this notification.');
+      alert('No file data available for download.');
+      return;
+    }
 
-      // Map fresh data if backend sends updated status
-      this.notifications = res.data || [];
+    try {
+      const byteCharacters = atob(notification.file.file_data);
+      const byteNumbers = new Array(byteCharacters.length);
+      for (let i = 0; i < byteCharacters.length; i++) {
+        byteNumbers[i] = byteCharacters.charCodeAt(i);
+      }
+      const byteArray = new Uint8Array(byteNumbers);
+      const blob = new Blob([byteArray], { type: notification.file.file_type || 'application/octet-stream' });
 
-      this.cdr.detectChanges();
-    },
-    error: (err) => console.error('API error:', err)
-  });
-}
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = notification.file.file_name || `notification_${notification.event_id}_file`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    } catch (e) {
+      console.error('Error downloading file:', e);
+      alert('Could not download the file. The file data may be corrupt or not in base64 format.');
+    }
+  }
 
+  markAllAsRead(): void {
+    this.notifications.forEach(n => n.read = true);
+  }
 
   getUnreadNotificationCount(): number {
     return this.notifications.filter((n) => !n.read).length;
   }
-
+  
   getQuarter() {
     this.service.getQuadrant().subscribe((data: any) => {
       this.quarterYear = data.quarterYear;
@@ -153,67 +249,6 @@ export class TopBarComponent {
   isActive(mainMenu: string): boolean {
     return this.routeMap[this.currentRoute] === mainMenu;
   }
-
-  // async ngOnInit(): Promise<void> {
-  //   const isLoggedIn = await this.keycloakService.isLoggedIn();
-  //   if (isLoggedIn) {
-  //     const userDetails = await this.keycloakService.loadUserProfile();
-  //     this.username = `${userDetails?.firstName} ${userDetails?.lastName}`.trim() || 'User';
-  //   }
-
-  //   const token: any = this.keycloakService.getKeycloakInstance().tokenParsed;
-
-  //   // // Realm roles
-  //   // const realmRoles = token.realm_access?.roles || [];
-
-  //   // // Client roles
-  //   // const clientId = 'your-angular-client-id';   // change to your client name in Keycloak
-  //   // const clientRoles = token.resource_access?.[clientId]?.roles || [];
-
-  //   // console.log('Realm roles:', realmRoles);
-  //   // console.log('Client roles:', clientRoles); 
-  //   const email =
-  //     this.keycloakService.getKeycloakInstance().idTokenParsed?.['email'];
-  //   this.service.getRole(email).subscribe((role: any) => {
-  //     this.service.getMenu(role).subscribe((menu: any) => {
-  //       this.allowedPaths = menu;
-  //       this.filteredMenu = this.filterMenu(this.menu);
-  //     })
-  //   });
-  // }
-
-  async ngOnInit(): Promise<void> {
-  const isLoggedIn = await this.keycloakService.isLoggedIn();
-  if (isLoggedIn) {
-    const userDetails = await this.keycloakService.loadUserProfile();
-    this.username = `${userDetails?.firstName} ${userDetails?.lastName}`.trim() || 'User';
-  }
-
-  const email =
-    this.keycloakService.getKeycloakInstance().idTokenParsed?.['email'];
-
-  this.service.getRole(email).subscribe((role: any) => {
-    this.service.getMenu(role).subscribe((menu: any) => {
-      this.allowedPaths = menu;
-      this.filteredMenu = this.filterMenu(this.menu);
-    });
-  });
-
-  // 👇 ADD THIS BLOCK RIGHT HERE
-  this.loadNotifications();
-}
-
-
-loadNotifications() {
-  this.service.getNotification().subscribe({
-    next: (res: any) => {
-      this.notifications = res.data || [];
-      this.cdr.detectChanges();
-    },
-    error: (err) => console.error('Notification load error', err)
-  });
-}
-
 
   filterMenu(menu: any): any {
     const allowed = this.allowedPaths;
@@ -321,13 +356,6 @@ loadNotifications() {
       // Open in new tab
       window.open(url, '_blank');
 
-      // Download as well
-      // const a = document.createElement('a');
-      // a.href = url;
-      // a.download = `${this.key}.pdf`;
-      // a.click();
-      // window.URL.revokeObjectURL(url);
     });
   }
-
 }

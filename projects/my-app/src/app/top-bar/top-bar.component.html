@@ -152,23 +152,34 @@
     >
       <mat-icon class="icon custom-badge">notifications</mat-icon>
     </button>
-    <mat-menu #notificationMenu="matMenu" class="notification-menu">
+    <mat-menu #notificationMenu="matMenu" class="notification-menu" xPosition="before">
       <div class="notification-header">
         <h3>Notifications</h3>
-      </div>
-      <ng-container *ngIf="notifications.length > 0; else noNotifications">
-        <button
-          mat-menu-item
-          *ngFor="let notification of notifications"
-          (click)="onNotificationClick(notification)"
-          [class.read]="notification.read"
-        >
-          <mat-icon>{{ notification.icon }}</mat-icon>
-          <span>{{ notification.message }}</span>
+        <button mat-button color="primary" (click)="markAllAsRead()" [disabled]="getUnreadNotificationCount() === 0">
+          Mark all as read
         </button>
+      </div>
+
+      <ng-container *ngIf="notifications.length > 0; else noNotifications">
+        <ng-container *ngFor="let notification of notifications; let last = last">
+          <div
+            class="notification-item"
+            (click)="onNotificationClick(notification)"
+            [class.read]="notification.read"
+          >
+            <mat-icon class="notification-icon">{{ notification.icon }}</mat-icon>
+            <div class="notification-content">
+              <p class="notification-message">{{ notification.notification_data }}</p>
+              <span class="notification-timestamp">{{ notification.timestamp | date:'short' }}</span>
+            </div>
+          </div>
+          <mat-divider *ngIf="!last"></mat-divider>
+        </ng-container>
       </ng-container>
+
       <ng-template #noNotifications>
         <div class="no-notifications">
+          <mat-icon>notifications_off</mat-icon>
           <p>No new notifications</p>
         </div>
       </ng-template>
