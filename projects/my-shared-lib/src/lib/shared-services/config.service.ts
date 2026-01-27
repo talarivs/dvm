@@ -109,6 +109,12 @@ export class ConfigService {
     );
   }
 
+ getNotification(): Observable<any> {
+  console.log('ConfigService: Fetching notification from assets JSON');
+  return this.http.get('assets/chart-mock-data/notification.json');
+}
+
+
 
   getSimulatedDrilldown(productId: string, data: any) {
     const payload = {

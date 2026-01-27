@@ -144,6 +144,38 @@
     <button
       mat-icon-button
       class="transparent-icon-button"
+      [matMenuTriggerFor]="notificationMenu"
+      title="Notifications"
+      [matBadge]="getUnreadNotificationCount()"
+      [matBadgeHidden]="getUnreadNotificationCount() === 0"
+      matBadgeColor="warn"
+    >
+      <mat-icon class="icon custom-badge">notifications</mat-icon>
+    </button>
+    <mat-menu #notificationMenu="matMenu" class="notification-menu">
+      <div class="notification-header">
+        <h3>Notifications</h3>
+      </div>
+      <ng-container *ngIf="notifications.length > 0; else noNotifications">
+        <button
+          mat-menu-item
+          *ngFor="let notification of notifications"
+          (click)="onNotificationClick(notification)"
+          [class.read]="notification.read"
+        >
+          <mat-icon>{{ notification.icon }}</mat-icon>
+          <span>{{ notification.message }}</span>
+        </button>
+      </ng-container>
+      <ng-template #noNotifications>
+        <div class="no-notifications">
+          <p>No new notifications</p>
+        </div>
+      </ng-template>
+    </mat-menu>
+    <button
+      mat-icon-button
+      class="transparent-icon-button"
       title="Help"
       (click)="openHelpPdf()"
     >

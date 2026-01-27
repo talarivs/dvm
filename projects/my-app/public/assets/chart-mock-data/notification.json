@@ -1,0 +1,22 @@
+{
+  "data": [
+    {
+      "id": 1,
+      "message": "New comment on your post",
+      "icon": "comment",
+      "read": false
+    },
+    {
+      "id": 2,
+      "message": "You have a new follower",
+      "icon": "person_add",
+      "read": false
+    },
+    {
+      "id": 3,
+      "message": "Server status is critical",
+      "icon": "error",
+      "read": false
+    }
+  ]
+}

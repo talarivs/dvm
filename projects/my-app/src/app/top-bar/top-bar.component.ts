@@ -16,18 +16,33 @@ interface MenuItem {
   children?: MenuItem[]; // <-- added
 }
 
+import { MatMenuModule } from '@angular/material/menu';
+import { MatBadgeModule } from '@angular/material/badge';
+
 interface Menu {
   [key: string]: MenuItem[];
 }
-
+interface Notification {
+  id: number;
+  message: string;
+  icon: string;
+  read: boolean;
+}
 @Component({
   selector: 'app-top-bar',
   standalone: true,
-  imports: [CommonModule, RouterModule, MatIconModule, MatToolbarModule, OverlayModule],
+  imports: [
+    CommonModule,
+    RouterModule,
+    MatIconModule,
+    MatToolbarModule,
+    OverlayModule,
+    MatMenuModule,
+    MatBadgeModule,
+  ],
   templateUrl: './top-bar.component.html',
-  styleUrls: ['./top-bar.component.scss']
+  styleUrls: ['./top-bar.component.scss'],
 })
-
 export class TopBarComponent {
   hoveredMenu: string | null = null;
   hoveredSubMenu: string | null = null; // For nested hover
@@ -42,9 +57,12 @@ export class TopBarComponent {
   // Create a routeMap that maps each route (including submenus) to its main menu key
   routeMap: { [key: string]: string } = {};
   allowedPaths: any;
-  quarterYear='';
+  quarterYear = '';
+
+  notifications: Notification[] = [];
+
   private mapRoutesRecursive(menuItems: MenuItem[], mainMenu: string) {
-    menuItems.forEach(item => {
+    menuItems.forEach((item) => {
       this.routeMap[item.path] = mainMenu;
       if (item.children) {
         this.mapRoutesRecursive(item.children, mainMenu);
@@ -59,7 +77,7 @@ export class TopBarComponent {
   ) {
     this.menu = this.service.getMenuItems();
     this.getQuarter();
-    Object.keys(this.menu).forEach(mainMenu => {
+    Object.keys(this.menu).forEach((mainMenu) => {
       this.mapRoutesRecursive(this.menu[mainMenu], mainMenu);
     });
 
@@ -75,14 +93,39 @@ export class TopBarComponent {
         // AUTO-SET PDF KEY BASED ON ROUTE
         const pdfKey = this.findPdfKeyForRoute(this.currentRoute);
         if (pdfKey) {
-          localStorage.setItem("key", pdfKey);
+          localStorage.setItem('key', pdfKey);
         }
       });
   }
+  onNotificationClick(notification: Notification): void {
+  console.log('Notification clicked:', notification);
+
+  // Mark as read locally
+  notification.read = true;
+
+  // Optional: call API again if you want refreshed list
+  this.service.getNotification().subscribe({
+    next: (res: any) => {
+      console.log('API response:', res);
+
+      // Map fresh data if backend sends updated status
+      this.notifications = res.data || [];
+
+      this.cdr.detectChanges();
+    },
+    error: (err) => console.error('API error:', err)
+  });
+}
+
+
+  getUnreadNotificationCount(): number {
+    return this.notifications.filter((n) => !n.read).length;
+  }
+
   getQuarter() {
     this.service.getQuadrant().subscribe((data: any) => {
-    this.quarterYear = data.quarterYear;
-    })
+      this.quarterYear = data.quarterYear;
+    });
   }
   findPdfKeyForRoute(route: string): string | null {
     const checkRecursive = (items: any[]): string | null => {
@@ -111,33 +154,66 @@ export class TopBarComponent {
     return this.routeMap[this.currentRoute] === mainMenu;
   }
 
+  // async ngOnInit(): Promise<void> {
+  //   const isLoggedIn = await this.keycloakService.isLoggedIn();
+  //   if (isLoggedIn) {
+  //     const userDetails = await this.keycloakService.loadUserProfile();
+  //     this.username = `${userDetails?.firstName} ${userDetails?.lastName}`.trim() || 'User';
+  //   }
+
+  //   const token: any = this.keycloakService.getKeycloakInstance().tokenParsed;
+
+  //   // // Realm roles
+  //   // const realmRoles = token.realm_access?.roles || [];
+
+  //   // // Client roles
+  //   // const clientId = 'your-angular-client-id';   // change to your client name in Keycloak
+  //   // const clientRoles = token.resource_access?.[clientId]?.roles || [];
+
+  //   // console.log('Realm roles:', realmRoles);
+  //   // console.log('Client roles:', clientRoles); 
+  //   const email =
+  //     this.keycloakService.getKeycloakInstance().idTokenParsed?.['email'];
+  //   this.service.getRole(email).subscribe((role: any) => {
+  //     this.service.getMenu(role).subscribe((menu: any) => {
+  //       this.allowedPaths = menu;
+  //       this.filteredMenu = this.filterMenu(this.menu);
+  //     })
+  //   });
+  // }
+
   async ngOnInit(): Promise<void> {
-    const isLoggedIn = await this.keycloakService.isLoggedIn();
-    if (isLoggedIn) {
-      const userDetails = await this.keycloakService.loadUserProfile();
-      this.username = `${userDetails?.firstName} ${userDetails?.lastName}`.trim() || 'User';
-    }
-
-    const token: any = this.keycloakService.getKeycloakInstance().tokenParsed;
-
-    // // Realm roles
-    // const realmRoles = token.realm_access?.roles || [];
-
-    // // Client roles
-    // const clientId = 'your-angular-client-id';   // change to your client name in Keycloak
-    // const clientRoles = token.resource_access?.[clientId]?.roles || [];
-
-    // console.log('Realm roles:', realmRoles);
-    // console.log('Client roles:', clientRoles); 
-    const email =
-      this.keycloakService.getKeycloakInstance().idTokenParsed?.['email'];
-    this.service.getRole(email).subscribe((role: any) => {
-      this.service.getMenu(role).subscribe((menu: any) => {
-        this.allowedPaths = menu;
-        this.filteredMenu = this.filterMenu(this.menu);
-      })
-    });
+  const isLoggedIn = await this.keycloakService.isLoggedIn();
+  if (isLoggedIn) {
+    const userDetails = await this.keycloakService.loadUserProfile();
+    this.username = `${userDetails?.firstName} ${userDetails?.lastName}`.trim() || 'User';
   }
+
+  const email =
+    this.keycloakService.getKeycloakInstance().idTokenParsed?.['email'];
+
+  this.service.getRole(email).subscribe((role: any) => {
+    this.service.getMenu(role).subscribe((menu: any) => {
+      this.allowedPaths = menu;
+      this.filteredMenu = this.filterMenu(this.menu);
+    });
+  });
+
+  // 👇 ADD THIS BLOCK RIGHT HERE
+  this.loadNotifications();
+}
+
+
+loadNotifications() {
+  this.service.getNotification().subscribe({
+    next: (res: any) => {
+      this.notifications = res.data || [];
+      this.cdr.detectChanges();
+    },
+    error: (err) => console.error('Notification load error', err)
+  });
+}
+
 
   filterMenu(menu: any): any {
     const allowed = this.allowedPaths;

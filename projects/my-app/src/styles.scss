@@ -234,3 +234,13 @@ body {
   color: #666;
   font-style: italic;
 }
+
+////////////////////////////////
+/// 
+.mat-mdc-badge .mdc-badge__content {
+  background-color: #fff !important;
+  color: #d32f2f !important;   /* red number */
+  border: 2px solid #d32f2f;
+}
+
+
