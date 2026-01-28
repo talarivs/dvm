@@ -312,7 +312,7 @@ export class ConfigService {
 
     return params;
   }
- fetchData2(
+  fetchData2(
     url: string,
     functionName: string,
     filters: any,
@@ -436,12 +436,13 @@ export class ConfigService {
     const payload = {
       userId: email,
       entity: 'ecosystem',
-      filename:filters.project_category,
+      filename: String(filters.project_category ?? ''),
       filter: {
         filterName: functionName,
         filterValues: modifiedFilters,
-      }, 
+      },
     };
+
 
     const httpOptions: any = { ...options };
     const finalUrl = /^https?:\/\//.test(url) ? url : this.apiUrl + url;
