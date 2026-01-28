@@ -4,5 +4,5 @@ export const environment = {
   KEYCLOAK_REALM: 'D_CPHI',
   KEYCLOAK_CLIENT_ID: 'D_CPHI_Client',
   apiUrl:"https://cphm.uat.alpha.simadvisory.com",
-  platformUrl:"https://prideful-melanie-yawnfully.ngrok-free.dev"
+  platformUrl:"http://localhost:8081"
 };

@@ -119,7 +119,7 @@ export class ConfigService {
     console.log('appConfigService.uploadexcel called with:', { file, uploadUrl, projectCategory, email });
     const formData = new FormData();
     formData.append('file', file);
-    formData.append('entity_name', projectCategory);
+    formData.append('entity_name', 'ecosystem');
     formData.append('user_id', email);
 
     const isAbsoluteUrl = uploadUrl.startsWith('http://') || uploadUrl.startsWith('https://');
