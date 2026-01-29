@@ -112,11 +112,11 @@ export class ConfigService {
 
   getNotification(userId: string): Observable<any> {
     console.log(`ConfigService: getNotification called for userId: ${userId}`);
-    return this.http.get(`${this.platformUrl}/notification/${userId}`);
+    return this.http.get(`${this.platformUrl}/spriced/platform/notification/${userId}`);
   }
  
   getNotificationDetails(payload: { event_id: string, status: string }): Observable<any> {
-    return this.http.post(`${this.platformUrl}/notification/seen`, payload);
+    return this.http.post(`${this.platformUrl}/spriced/platform/notification/seen`, payload);
   }
   
   getSimulatedDrilldown(productId: string, data: any) {
