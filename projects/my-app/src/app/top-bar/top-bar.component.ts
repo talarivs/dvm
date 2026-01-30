@@ -1,11 +1,11 @@
-import { Component, ChangeDetectorRef, OnInit } from '@angular/core';
+import { Component, ChangeDetectorRef, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterModule, NavigationEnd } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { OverlayModule } from '@angular/cdk/overlay';
 import { KeycloakService } from 'keycloak-angular';
-import { filter, map } from 'rxjs';
+import { catchError, filter, forkJoin, map, of, Subject, switchMap, takeUntil, timer } from 'rxjs';
 import { ConfigService } from '../../../../my-shared-lib/src/lib/shared-services/config.service';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatBadgeModule } from '@angular/material/badge';
@@ -55,7 +55,7 @@ interface Notification {
   templateUrl: './top-bar.component.html',
   styleUrls: ['./top-bar.component.scss'],
 })
-export class TopBarComponent implements OnInit {
+export class TopBarComponent implements OnInit, OnDestroy {
   hoveredMenu: string | null = null;
   hoveredSubMenu: string | null = null; // For nested hover
   username: string | undefined;
@@ -112,13 +112,16 @@ export class TopBarComponent implements OnInit {
       });
   }
   
+  private destroy$ = new Subject<void>();
+  private readonly NOTIFICATION_REFRESH_INTERVAL = 5000; // 2 seconds
+
   async ngOnInit(): Promise<void> {
     const isLoggedIn = await this.keycloakService.isLoggedIn();
     if (isLoggedIn) {
       const userDetails = await this.keycloakService.loadUserProfile();
       this.username = `${userDetails?.firstName} ${userDetails?.lastName}`.trim() || 'User';
       this.userEmail = this.keycloakService.getKeycloakInstance().idTokenParsed?.['email'];
-      
+
       if (this.userEmail) {
         this.service.getRole(this.userEmail).subscribe((role: any) => {
           this.service.getMenu(role).subscribe((menu: any) => {
@@ -126,32 +129,34 @@ export class TopBarComponent implements OnInit {
             this.filteredMenu = this.filterMenu(this.menu);
           });
         });
-        this.loadNotifications();
+
+        timer(0, this.NOTIFICATION_REFRESH_INTERVAL).pipe(
+          takeUntil(this.destroy$),
+          switchMap(() => this.service.getNotification(this.userEmail!)),
+          map((response: any) => response.events.map((event: any, index: number) => ({
+            ...event,
+            read: false,
+            file: (event.file && event.file.file_data) ? event.file : null,
+            icon: (event.file && event.file.file_data) ? 'file_download' : 'info',
+            timestamp: new Date(new Date().getTime() - (index * 1000 * 60 * (5 + index)))
+          }))),
+          catchError(error => {
+            console.error('Failed to poll notifications', error);
+            return of([]);
+          })
+        ).subscribe({
+          next: (notifications: Notification[]) => {
+            this.notifications = notifications.reverse();
+            this.cdr.detectChanges();
+          }
+        });
       }
     }
   }
 
-  loadNotifications(): void {
-    if (!this.userEmail) {
-      console.error("User email is not available to load notifications.");
-      return;
-    }
-    this.service.getNotification(this.userEmail).pipe(
-      map((response: any) => response.events.map((event: any, index: number) => ({
-        ...event,
-        read: false, // Initialize as unread
-        // If event.file is an object and has file_data, assign it, otherwise null
-        file: (event.file && event.file.file_data) ? event.file : null,
-        icon: (event.file && event.file.file_data) ? 'file_download' : 'info', // Assign icon based on file data presence
-        timestamp: new Date(new Date().getTime() - (index * 1000 * 60 * (5 + index))) // Add a dummy timestamp
-      })))
-    ).subscribe({
-      next: (notifications: Notification[]) => {
-        this.notifications = notifications;
-        this.cdr.detectChanges();
-      },
-      error: (err) => console.error('Failed to load notifications', err)
-    });
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
   }
 
   onNotificationClick(notification: Notification): void {
@@ -172,11 +177,14 @@ export class TopBarComponent implements OnInit {
       this.service.getNotificationDetails(payload).subscribe({
         next: (response) => {
           console.log('API response:', response);
-          alert(`API Response: ${JSON.stringify(response, null, 2)}`);
+          // alert(response);
+          // Remove the notification from the list after it's been processed
+          this.notifications = this.notifications.filter(n => n.event_id !== notification.event_id);
+          this.cdr.detectChanges(); // Update the view
         },
         error: (error) => {
-          console.error('API error:', error);
-          alert('Failed to get notification details.');
+          console.error('API error:', error)  ;
+          // alert('Failed to get notification details.');
         },
       });
     }
@@ -211,7 +219,47 @@ export class TopBarComponent implements OnInit {
   }
 
   markAllAsRead(): void {
-    this.notifications.forEach(n => n.read = true);
+    // Partition notifications into those with and without files
+    const withFiles = this.notifications.filter(n => n.file && n.file.file_data);
+    const withoutFiles = this.notifications.filter(n => !n.file || !n.file.file_data);
+
+    // Immediately mark notifications with files as read on the client side
+    withFiles.forEach(n => n.read = true);
+
+    if (withoutFiles.length === 0) {
+      this.cdr.detectChanges();
+      return;
+    }
+
+    const updateCalls = withoutFiles.map(notification => {
+      const payload = {
+        event_id: notification.event_id,
+        status: 'success'
+      };
+      return this.service.getNotificationDetails(payload).pipe(
+        map(() => notification.event_id), // On success, pass the event_id
+        catchError(error => {
+          console.error(`Failed to mark notification ${notification.event_id} as read.`, error);
+          return of(null); // In case of an error, return null
+        })
+      );
+    });
+
+    forkJoin(updateCalls).subscribe(successfulEventIds => {
+      // Filter out nulls from failed API calls
+      const idsToRemove = successfulEventIds.filter(id => id !== null);
+      
+      // Remove the notifications that were successfully updated on the backend
+      const remainingWithoutFiles = withoutFiles.filter(n => !idsToRemove.includes(n.event_id));
+      
+      // For any that failed, just mark them as read on the client
+      remainingWithoutFiles.forEach(n => n.read = true);
+      
+      // The new notifications list contains notifications with files and those that failed to update
+      this.notifications = [...withFiles, ...remainingWithoutFiles];
+      
+      this.cdr.detectChanges();
+    });
   }
 
   getUnreadNotificationCount(): number {
@@ -358,4 +406,8 @@ export class TopBarComponent implements OnInit {
 
     });
   }
+}
+
+function JSON_stringify(response: any, arg1: null, arg2: number) {
+  throw new Error('Function not implemented.');
 }

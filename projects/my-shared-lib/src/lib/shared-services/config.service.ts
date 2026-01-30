@@ -116,7 +116,7 @@ export class ConfigService {
   }
  
   getNotificationDetails(payload: { event_id: string, status: string }): Observable<any> {
-    return this.http.post(`${this.platformUrl}/spriced/platform/notification/seen`, payload);
+    return this.http.post(`${this.platformUrl}/spriced/platform/notification/seen`, payload, { responseType: 'text' });
   }
   
   getSimulatedDrilldown(productId: string, data: any) {
