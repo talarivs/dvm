@@ -1,0 +1,119 @@
+# Quick Start Guide
+
+This guide shows how to use the DVM visualization framework.
+
+## For New Developers (Clone Existing Project)
+
+```bash
+# 1. Clone the repository
+git clone https://github.com/simaiserver/dvm_visualization_tool.git
+cd dvm_visualization_tool
+
+# 2. Checkout your project branch
+git checkout svm-18-dvm-restructure  # or your project branch
+
+# 3. Initialize the shared library submodule
+git submodule init
+git submodule update
+
+# 4. Install dependencies
+npm install
+
+# 5. Start development
+ng serve
+```
+
+## For Creating New Project Branch
+
+```bash
+# 1. Clone the repository
+git clone https://github.com/simaiserver/dvm_visualization_tool.git
+cd dvm_visualization_tool
+
+# 2. Checkout from main/base branch
+git checkout main
+git pull
+
+# 3. Create your project branch
+git checkout -b my-new-project
+
+# 4. Initialize submodules
+git submodule init
+git submodule update
+
+# 5. Install dependencies
+npm install
+
+# 6. Start development
+ng serve
+```
+
+## Override a Component
+
+To customize a shared library component for your project:
+
+```bash
+# 1. Create custom component folder
+mkdir -p custom/chart-components/bar-chart
+
+# 2. Create your custom component (extending the parent)
+# See custom/chart-components/bar-chart/bar-chart.component.ts for example
+
+# 3. Export it in custom/index.ts
+# export { BarChartComponent } from './chart-components/bar-chart/bar-chart.component';
+
+# 4. Update app.config.ts to use custom ChartRendererService
+# See projects/my-app/src/app/app.config.ts for example
+```
+
+## Update Shared Library
+
+```bash
+# Pull latest shared library
+git submodule update --remote libs/shared
+
+# Test your application
+ng serve
+
+# If everything works, commit the update
+git add libs/shared
+git commit -m "chore: update shared library"
+git push
+```
+
+## Pin to Specific Version
+
+```bash
+cd libs/shared
+git fetch --tags
+git checkout v1.0.0  # or desired version
+cd ../..
+git add libs/shared
+git commit -m "chore: pin shared library to v1.0.0"
+git push
+```
+
+## Available Commands
+
+| Command | Description |
+|---------|-------------|
+| `ng serve` | Start development server |
+| `ng build` | Build for production |
+| `ng test` | Run unit tests |
+| `git submodule update --remote` | Update shared library |
+| `npm run create-new-app <name>` | Create new app from template |
+
+## Project Structure
+
+```
+dvm_visualization_tool/
+├── custom/                     # Your component overrides
+│   ├── index.ts               # Export all custom components
+│   ├── chart-components/      # Custom chart components
+│   └── shared-services/       # Custom services
+├── libs/shared/               # Shared library (submodule)
+├── projects/my-app/           # Your application
+│   ├── public/assets/         # Dashboard configs
+│   └── src/app/              # Application code
+└── docs/                      # Documentation
+```
