@@ -12,7 +12,13 @@ import { NgxEchartsModule } from 'ngx-echarts';
 import { KeycloakInitService } from './shared/auth-services/keycloak-init.service';
 import { KeycloakService } from 'keycloak-angular';
 import { authHeadersInterceptor } from './interceptors/auth-headers.interceptor';
-import { PlatformService } from '../../../my-shared-lib/src/lib/shared-services/platform.service.service';
+import { PlatformService } from '../../../../libs/shared/libraries/generic-shared-library/src/lib/shared-services/platform.service.service';
+import { ENVIRONMENT_CONFIG } from '../../../../libs/shared/libraries/generic-shared-library/src/lib/shared-services/environment-config.token';
+import { environment } from '../environments/environment';
+
+// Custom override: ChartRendererService uses custom bar-chart (pink) and pie-chart (70% radius)
+import { ChartRendererService } from '@custom';
+import { ChartRendererService as SharedChartRendererService } from '../../../../libs/shared/libraries/generic-shared-library/src/lib/shared-services/chart-renderer.service';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -42,5 +48,19 @@ export const appConfig: ApplicationConfig = {
 
     KeycloakService,
     // PlatformService,
+
+    // Custom ChartRendererService override (uses pink bar-chart, 70% radius pie-chart)
+    { provide: SharedChartRendererService, useClass: ChartRendererService },
+
+    // Environment config for shared library components
+    {
+      provide: ENVIRONMENT_CONFIG,
+      useValue: {
+        COMPANY_LOGO_SRC: environment.COMPANY_LOGO_SRC,
+        COMPANY_LOGO_TEXT: environment.COMPANY_LOGO_TEXT,
+        HELP_URL: environment.HELP_URL,
+        FEEDBACK_URL: environment.FEEDBACK_URL,
+      },
+    },
   ],
 };

@@ -1,7 +1,7 @@
 import { AfterViewInit, Component, Input, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren, ViewContainerRef } from '@angular/core';
-import { ChartRendererService } from '../../../../my-shared-lib/src/lib/shared-services/chart-renderer.service';
 import { Subscription } from 'rxjs';
-import { ConfigService } from '../../../../my-shared-lib/src/lib/shared-services/config.service';
+import { ChartRendererService } from '../../../../../libs/shared/libraries/generic-shared-library/src/lib/shared-services/chart-renderer.service';
+import { ConfigService } from '../../../../../libs/shared/libraries/generic-shared-library/src/lib/shared-services/config.service';
 
 
 @Component({

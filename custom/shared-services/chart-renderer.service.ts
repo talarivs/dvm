@@ -1,0 +1,127 @@
+/**
+ * Custom ChartRendererService
+ * Overrides the shared library service to use custom components
+ */
+import { Injectable, ViewContainerRef } from '@angular/core';
+
+// Import custom overrides (bar-chart and pie-chart with custom styling)
+import { BarChartComponent } from '../chart-components/bar-chart/bar-chart.component';
+import { PieChartComponent } from '../chart-components/pie-chart/pie-chart.component';
+
+// Import remaining components from shared library
+import { LineChartComponent } from '@shared-lib/chart-components/line-chart/line-chart.component';
+import { BubbleChartComponent } from '@shared-lib/chart-components/bubble-chart/bubble-chart.component';
+import { CountComponent } from '@shared-lib/chart-components/step-line-chart/count.component';
+import { StackedAreaChartComponent } from '@shared-lib/chart-components/stacked-area-chart/stacked-area-chart.component';
+import { WaterfallChartComponent } from '@shared-lib/chart-components/waterfall-chart/waterfall-chart.component';
+import { QuadBubbleChartComponent } from '@shared-lib/chart-components/quad-bubble-chart/quad-bubble-chart.component';
+import { DrillDownComponent } from '@shared-lib/chart-components/drill-down/drill-down.component';
+import { HorizontalBarChartComponent } from '@shared-lib/chart-components/horizontal-bar-chart/horizontal-bar-chart.component';
+import { TreemapChartComponent } from '@shared-lib/chart-components/treemap-chart/treemap-chart.component';
+import { LineColumnChartComponent } from '@shared-lib/chart-components/line-column-chart/line-column-chart.component';
+import { CombinedChartComponent } from '@shared-lib/chart-components/combined-chart/combined-chart.component';
+import { MatSliderComponent } from '@shared-lib/global-components/mat-slider/mat-slider.component';
+import { WaterfallStackChartComponent } from '@shared-lib/chart-components/waterfall-stack-chart/waterfall-stack-chart.component';
+import { InputBoxComponent } from '@shared-lib/global-components/input-box/input-box.component';
+import { TableComponent } from '@shared-lib/global-components/table/table.component';
+import { EditableTableComponent } from '@shared-lib/chart-components/editable-table/editable-table.component';
+import { StackBarChartComponent } from '@shared-lib/chart-components/stack-bar-chart/stack-bar-chart.component';
+import { DynamicEditTableComponent } from '@shared-lib/chart-components/dynamic-edit-table/dynamic-edit-table.component';
+import { UploadFileComponent } from '@shared-lib/chart-components/upload-file/upload-file.component';
+import { NumberStatsComponent } from '../../projects/my-app/src/app/number-stats/number-stats.component';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class ChartRendererService {
+
+  renderChart(
+    type: string,
+    viewContainerRef: ViewContainerRef,
+    chartData: any
+  ): void {
+    viewContainerRef.clear();
+
+    let component: any;
+
+    switch (type) {
+      case 'count':
+        component = CountComponent;
+        break;
+      case 'line-chart':
+        component = LineChartComponent;
+        break;
+      case 'bar-chart':
+        // CUSTOM: Uses custom BarChartComponent with pink/red color
+        component = BarChartComponent;
+        break;
+      case 'pie-chart':
+        // CUSTOM: Uses custom PieChartComponent with 70% radius
+        component = PieChartComponent;
+        break;
+      case 'number-stats':
+        component = NumberStatsComponent;
+        break;
+      case 'bubble-chart':
+        component = BubbleChartComponent;
+        break;
+      case 'stacked-area-chart':
+        component = StackedAreaChartComponent;
+        break;
+      case 'waterfall-chart':
+        component = WaterfallChartComponent;
+        break;
+      case 'quad-bubble-chart':
+        component = QuadBubbleChartComponent;
+        break;
+      case 'drill-down':
+        component = DrillDownComponent;
+        break;
+      case 'horizontal-bar-chart':
+        component = HorizontalBarChartComponent;
+        break;
+      case 'treemap-chart':
+        component = TreemapChartComponent;
+        break;
+      case 'line-column-chart':
+        component = LineColumnChartComponent;
+        break;
+      case 'slider':
+        component = MatSliderComponent;
+        break;
+      case 'combined-chart':
+        component = CombinedChartComponent;
+        break;
+      case 'waterfall-stack':
+        component = WaterfallStackChartComponent;
+        break;
+      case 'input-box':
+        component = InputBoxComponent;
+        break;
+      case 'editable-table':
+        component = EditableTableComponent;
+        break;
+      case 'table':
+        component = TableComponent;
+        break;
+      case 'stack-bar-chart':
+        component = StackBarChartComponent;
+        break;
+      case 'dynamic-edit-table':
+        component = DynamicEditTableComponent;
+        break;
+      case 'upload-file':
+        component = UploadFileComponent;
+        break;
+      default:
+        console.error(`Unknown chart type: ${type}`);
+        return;
+    }
+
+    const componentRef = viewContainerRef.createComponent(component);
+
+    if (componentRef.instance) {
+      (componentRef.instance as any).data = chartData;
+    }
+  }
+}

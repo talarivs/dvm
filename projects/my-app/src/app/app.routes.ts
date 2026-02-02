@@ -1,8 +1,9 @@
 import { Routes } from '@angular/router';
 import { DashboardComponent } from './dashboard/dashboard.component';
-import { BarChartComponent } from '../../../my-shared-lib/src/lib/chart-components/bar-chart/bar-chart.component';
 import { AuthGuard } from './shared/guards/auth.guard';
-import { ChatComponent } from '../../../my-shared-lib/src/lib/global-components/chat/chat.component';
+// Using custom override - bar chart with pink/red color
+import { BarChartComponent } from '@custom';
+import { ChatComponent } from '../../../../libs/shared/libraries/generic-shared-library/src/lib/global-components/chat/chat.component';
 
 export const routes: Routes = [
   {

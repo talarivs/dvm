@@ -2,14 +2,13 @@ import { Component, OnInit, QueryList, ViewChild, ViewChildren, ViewContainerRef
 import { HttpClient, HttpClientModule } from '@angular/common/http';
 import { CommonModule, PlatformLocation  } from '@angular/common';
 import { WidgetRendererComponent } from '../widget-renderer/widget-renderer.component';
-import { ChartRendererService } from '../../../../my-shared-lib/src/lib/shared-services/chart-renderer.service';
 import { ActivatedRoute } from '@angular/router';
-import { ConfigService } from '../../../../my-shared-lib/src/lib/shared-services/config.service';
-import { GlobalFilterComponent } from '../../../../my-shared-lib/src/lib/global-components/global-filter/global-filter.component';
 import { Subscription } from 'rxjs';
-import { GlobalFilterService } from '../../../../my-shared-lib/src/lib/shared-services/global-filter-service';
 import { environment } from '../../environments/environment';
-import { PlatformService } from '../../../../my-shared-lib/src/lib/shared-services/platform.service.service';
+import { GlobalFilterComponent } from '../../../../../libs/shared/libraries/generic-shared-library/src/lib/global-components/global-filter/global-filter.component';
+import { ConfigService } from '../../../../../libs/shared/libraries/generic-shared-library/src/lib/shared-services/config.service';
+import { GlobalFilterService } from '../../../../../libs/shared/libraries/generic-shared-library/src/lib/shared-services/global-filter-service';
+import { PlatformService } from '../../../../../libs/shared/libraries/generic-shared-library/src/lib/shared-services/platform.service.service';
 
 @Component({
   selector: 'app-dashboard',

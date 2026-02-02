@@ -1,301 +1,540 @@
-# MyWorkspace
-
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.5.
-
-## Development server
-
-To start a local development server, run:
-
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
-
-<!-- run schematics  -->
-
-npx schematics ./dist/tools/collection.json:create-new-app --name=my-dvm-app --dry-run=false
-
-## Create new application from base project named my-dvm-app
-
-Run this command on terminal:
-
-`npm run create-new-app {APP-NAME}`
-
-After running this command you will get new app created with from base app name specified on the commmand. And folder structure will be like this:
-
-````text
-APP-NAME
-├───public
-│   └───assets
-│       ├───chart-listeners-configs
-│       ├───chart-mock-data
-│       ├───charts-config
-│       ├───customer-sales-dropdown-config
-│       ├───dashboard-config
-│       ├───dropdown-filtering-configs
-│       ├───pagination-config
-│       ├───quad-axis-chart-data
-│       ├───side-navbar-config
-│       ├───stats-config
-│       └───table-config
-└───src
-    ├───app
-    │   ├───dashboard
-    │   ├───interceptors
-    │   ├───number-stats
-    │   ├───shared
-    │   │   ├───auth-services
-    │   │   ├───dashboard-payload-services
-    │   │   └───guards
-    │   └───widget-renderer
-    └───environments
-
-
-
-
-    It is  configurable for the developers  to choose from which project he wants to create a new project
-    for this
-
-
-
-
-
-# Generic Angular Visualization Framework
+# DVM Visualization Tool
 
 **Version: 2.0**
 
-## 1. Philosophy: Configuration Over Code
+A configuration-driven Angular visualization framework with shared component library support.
 
-Welcome to the Generic Visualization Framework. The fundamental goal of this starter project is to empower developers to build rich, interactive data visualization dashboards with minimal new code.
+## Table of Contents
 
-You do **not** need to build the application from the ground up. This repository provides a pre-built shell (`my-app`) that is dynamically driven by a series of JSON configuration files. Your primary role will be to **define the what, not the how**. You will define what dashboards, widgets, and filters to display, and the framework will handle the rest.
+- [Quick Start](#quick-start)
+- [Project Structure](#project-structure)
+- [Development Guide](#development-guide)
+- [Shared Library Management](#shared-library-management)
+- [Custom Component Overrides](#custom-component-overrides)
+- [Configuration Guide](#configuration-guide)
+- [Coding Standards](#coding-standards)
+- [Available Commands](#available-commands)
+- [Available Components](#available-components)
 
 ---
 
-## 2. How to Start a New Project: A Step-by-Step Guide
+## Quick Start
 
-Follow these steps to bootstrap your new application.
+### Prerequisites
 
-### Step 1: Create Your Project Branch
+- Node.js 18+ and npm 9+
+- Angular CLI 20+
+- Git
 
-All new projects must start from the `generic-base` branch.
+### Initial Setup
+
+
+
 
 ```bash
-# Ensure you are on the latest version of the generic base
-git checkout generic-base
+
+# commands to import the shared library into projects
+# Command to add the submodule in another project 
+git submodule add <repository-url> {{folder-name}}
+
+
+# Clone the repository
+git clone <repository-url>
+cd dvm_visualization_tool
+
+# Initialize submodules (required for shared library)
+git submodule init
+git submodule update
+
+# Install dependencies
+npm install
+
+# Start development server
+npm run start
+# or
+ng serve
+```
+
+The application will be available at `http://localhost:4200/`
+
+---
+
+## Project Structure
+
+```
+dvm_visualization_tool/
+├── angular.json                 # Angular workspace configuration
+├── tsconfig.json                # TypeScript configuration with path aliases
+├── package.json                 # Dependencies and scripts
+│
+├── libs/                        # External libraries (submodules)
+│   └── shared/                  # Shared library submodule
+│       └── libraries/
+│           └── generic-shared-library/
+│               └── src/lib/
+│                   ├── chart-components/    # Chart components
+│                   ├── global-components/   # UI components
+│                   ├── shared-services/     # Shared services
+│                   └── utils/               # Utilities
+│
+├── custom/                      # Custom overrides for shared library
+│   ├── chart-components/        # Chart component overrides
+│   ├── global-components/       # Global component overrides
+│   ├── shared-services/         # Service overrides
+│   └── utils/                   # Utility overrides
+│
+├── projects/
+│   └── my-app/                  # Main application
+│       ├── public/assets/       # Configuration files and assets
+│       │   ├── dashboard-config/    # Dashboard layout configs
+│       │   ├── charts-config/       # Widget configurations
+│       │   └── ...
+│       └── src/
+│           ├── app/
+│           │   ├── dashboard/           # Main dashboard component
+│           │   ├── widget-renderer/     # Dynamic component renderer
+│           │   └── shared/
+│           │       ├── auth-services/   # Keycloak authentication
+│           │       ├── dashboard-payload-services/
+│           │       └── guards/          # Route guards
+│           └── environments/            # Environment configs
+│
+├── tools/                       # Custom schematics
+└── docs/                        # Documentation
+    └── SHARED_LIBRARY_WORKFLOW.md
+```
+
+---
+
+## Development Guide
+
+### Philosophy: Configuration Over Code
+
+This framework is designed for building data visualization dashboards with minimal code. Instead of writing components, you:
+
+1. **Define dashboards** via JSON configuration files
+2. **Configure widgets** (charts, tables) with their data sources
+3. **Set up filters** to interact with your data
+4. The framework handles rendering and interactions
+
+### Starting a New Project
+
+#### Step 1: Create Your Branch
+
+```bash
+git checkout main
 git pull
+git checkout -b <your-project-name>
+```
 
-# Create a new branch for your application
-git checkout -b <your-new-project-name>
-````
-
-### Step 2: Install Dependencies
+#### Step 2: Initialize Submodules
 
 ```bash
+git submodule init
+git submodule update
 npm install
 ```
 
-### Step 3: Define Your Application via JSON Configuration
+#### Step 3: Configure Your Application
 
-This is the most important step. Your entire application is defined by the JSON files you create within the `my-app/public/assets/` directory. You will find example files there to get you started.
+**A. Create Dashboard Configuration**
 
-**A. Configure Your Dashboard Layouts**
-
-A dashboard is a collection of widgets. You define this collection in a layout file.
-
-- **Location**: `my-app/public/assets/dashboard-config/`
-- **Action**: Create a new JSON file (e.g., `example.json`) that lists the widgets you want to display on this page.
-
-_Example: `opportunity-overview.json`_
-
-```json
-[
-  {
-    "widgetId": "widget1",
-    "component": "bar-chart",
-    "configUrl": "/assets/charts-config/sales-by-region-bar.json"
-  },
-  {
-    "widgetId": "widget2",
-    "component": "pie-chart",
-    "configUrl": "/assets/charts-config/deal-status-pie.json"
-  },
-  {
-    "widgetId": "widget3",
-    "component": "table",
-    "configUrl": "/assets/charts-config/recent-activity-table.json"
-  }
-]
-```
-
-**B. Configure Your Widgets**
-
-Each widget (a chart, a table, etc.) needs its own configuration file.
-
-_Example: _
+Location: `projects/my-app/public/assets/dashboard-config/`
 
 ```json
 {
-  "title": "Sales by Region",
-  "type": "line-column-chart",
-  "apiUrl": "/api/v1/data/sales-by-region",
-  "useQueryParams": true,
-  "seriesNames": ["Sales", "Target"],
-  "xAxis": "data.regions",
-  "barSeries": "data.salesData",
-  "lineSeries": "data.targetData"
+  "dashboard-name": "My Dashboard",
+  "filters": {
+    "apiUrl": "/api/filters",
+    "content": [
+      {
+        "name": "Region",
+        "key": "region",
+        "type": "dropdown",
+        "isMultiSelect": true
+      }
+    ]
+  },
+  "pageContent": [
+    {
+      "id": "row1",
+      "columns": [
+        {
+          "widgetId": "widget1",
+          "type": "bar-chart",
+          "title": "Sales by Region",
+          "apiUrl": "/api/data/sales"
+        }
+      ]
+    }
+  ]
 }
 ```
 
-**C. Configure Your Global Filters**
+**B. Configure Routes**
 
-_Example: _
-
-```json
-{
-  "key": "region",
-  "label": "Region",
-  "component": "global-dropdown",
-  "apiUrl": "/api/v1/filters/regions"
-}
-```
-
-\*\*\*\*Now your json file is completed
-
-### Step 4: Configure the Routes
-
-Tell the application which dashboard layout to load for a specific URL.
-
-- **Location**: `my-app/src/app/app.routes.ts`
-- **Action**: Update the routes array to point to your new dashboard configurations.
+Location: `projects/my-app/src/app/app.routes.ts`
 
 ```typescript
 export const routes: Routes = [
   {
-    path: "example-dashboard",
+    path: 'my-dashboard',
     component: DashboardComponent,
     canActivate: [AuthGuard],
-    data: { configFile: "example.json" },
+    data: { dvmWorkflowAppId: 'my-dashboard-config.json' }
   },
-  // Add other routes here
-  { path: "", redirectTo: "/opportunity-overview", pathMatch: "full" },
+  { path: '', redirectTo: '/my-dashboard', pathMatch: 'full' }
 ];
 ```
 
-### Step 5: Configure It in the sidenav.config.json
+**C. Configure Navigation**
 
-To navigate to the particular dashboard easily.
+Location: `projects/my-app/public/assets/side-navbar-config/sidenav.config.json`
 
-- **Location**: `my-app/public/assets/side-navbar-config/sidenav.config.json`
-- **Action**: Update the sidenav array to point to your new dashboard configurations.
-
-```Json
+```json
 [
-
   {
-    "name": "Example Dashboard",
+    "name": "My Dashboard",
     "icon": "dashboard",
-    "path": "example-dashboard",
-    "config_path": "assets/dashboard-config/example.json"
+    "path": "my-dashboard",
+    "config_path": "assets/dashboard-config/my-dashboard-config.json"
   }
 ]
 ```
 
-### Step 5: Run Your Application
+#### Step 4: Run Your Application
 
 ```bash
 ng serve
 ```
 
-Your application will now be running, displaying the dashboards and widgets you defined in your configuration files.
+---
+
+## Shared Library Management
+
+The shared library is maintained as a Git submodule, allowing:
+- Centralized component updates across all projects
+- Version pinning for stability
+- Easy contribution back to the shared library
+
+### Import Paths
+
+Use TypeScript path aliases for clean imports:
+
+```typescript
+// Import from custom (uses shared library by default, or your overrides)
+import { BarChartComponent } from '@custom/chart-components';
+import { GlobalFilterComponent } from '@custom/global-components';
+import { ConfigService } from '@custom/shared-services';
+
+// Direct import from shared library (not recommended, use @custom instead)
+import { ButtonComponent } from '@shared-lib/global-components/button/button.component';
+```
+
+### Updating Shared Library
+
+```bash
+# Pull latest changes
+git submodule update --remote libs/shared
+
+# Test and commit
+npm run start
+git add libs/shared
+git commit -m "chore: update shared library"
+```
+
+### Pin to Specific Version
+
+```bash
+cd libs/shared
+git checkout v1.2.0
+cd ../..
+git add libs/shared
+git commit -m "chore: pin shared library to v1.2.0"
+```
+
+For detailed workflow documentation, see [docs/SHARED_LIBRARY_WORKFLOW.md](docs/SHARED_LIBRARY_WORKFLOW.md).
 
 ---
 
-## 3. How to Use Shared Components
+## Custom Component Overrides
 
-The power of this framework comes from its rich, generic component library located in `my-shared-lib`. You almost never need to use these components directly in your HTML. Instead, you specify them in your **dashboard layout configuration**.
+Override shared library components by placing custom implementations in the `custom/` folder.
 
-**To use a chart component:**
+### Override Process
 
-1.  In your `dashboard-config/example.json` file, add a new widget entry.
-2.  Set the `"component"` property to the selector of the chart you want to use (e.g., `"bar-chart"`, `"pie-chart"`, `"table"`).
-3.  Create a corresponding widget configuration file and link it in the `"configUrl"` property.
+1. Create your component in the appropriate `custom/` subfolder
+2. Update the corresponding index file to export your component
+3. Import from `@custom/*` in your application
 
-The `widget-renderer` will automatically find and render the correct component for you.
+### Example: Override Button Component
 
-### Available Chart & Global Components
+```bash
+# Component already exists at:
+# custom/global-components/button/button.component.ts
+```
 
-| Component Selector   | Description                                |
-| -------------------- | ------------------------------------------ |
-| `bar-chart`          | A standard bar chart.                      |
-| `pie-chart`          | A standard pie chart.                      |
-| `line-column-chart`  | A combination line and column chart.       |
-| `treemap-chart`      | A hierarchical treemap chart.              |
-| `table`              | A generic, read-only data table.           |
-| `editable-table`     | A table with in-line editing capabilities. |
-| `global-dropdown`    | A standard dropdown filter.                |
-| `mat-slider`         | A material design range slider.            |
-| _(...and many more)_ |                                            |
+To activate the override, edit `custom/global-components/index.ts`:
+
+```typescript
+// Comment out the shared library export
+// export { ButtonComponent } from '../../libs/shared/...';
+
+// Export your custom component
+export { ButtonComponent } from './button/button.component';
+```
+
+For detailed override instructions, see [custom/README.md](custom/README.md).
 
 ---
 
-## 4. Authentication
+## Configuration Guide
 
-The framework includes a ready-to-use authentication system.
+### Dashboard Configuration
 
-- **`AuthGuard`**: Protects your routes. Simply add `canActivate: [AuthGuard]` to any route in `app.routes.ts` to make it secure.
-- **`AuthHeadersInterceptor`**: Automatically attaches authentication tokens to all outgoing API requests made by the `ConfigService`.
-- **Configuration**: Your authentication provider details (e.g., Keycloak URL, realm, clientId) should be set in the environment files (`my-app/src/environments/`).
+| Property | Type | Description |
+|----------|------|-------------|
+| `dashboard-name` | string | Display name |
+| `filters` | object | Filter configuration |
+| `filters.apiUrl` | string | API for filter options |
+| `filters.content` | array | Filter definitions |
+| `pageContent` | array | Row and widget layout |
 
-By following this guide, you can leverage the full power of the generic framework to build and deploy sophisticated data visualization applications quickly and efficiently.
+### Widget Configuration
 
+| Property | Type | Description |
+|----------|------|-------------|
+| `widgetId` | string | Unique identifier |
+| `type` | string | Component type (bar-chart, table, etc.) |
+| `title` | string | Widget title |
+| `apiUrl` | string | Data endpoint |
+| `useQueryParams` | boolean | Use query params vs POST body |
+| `filterKey` | array | Keys this widget triggers |
+| `filterListner` | array | Widget IDs that react to this widget |
 
-# Create New generic component 
-ng generate component chart-components/bullet-chart --project=my-shared-lib
+### Filter Configuration
+
+| Property | Type | Description |
+|----------|------|-------------|
+| `name` | string | Display label |
+| `key` | string | Filter key for API |
+| `type` | string | Component type |
+| `isMultiSelect` | boolean | Allow multiple selections |
+| `apiUrl` | string | Optional separate API for options |
+
+---
+
+## Coding Standards
+
+### TypeScript
+
+- Use strict mode (`strict: true` in tsconfig)
+- Prefer `const` over `let`
+- Use TypeScript interfaces for data structures
+- Avoid `any` type - define proper interfaces
+
+```typescript
+// Good
+interface WidgetConfig {
+  widgetId: string;
+  type: string;
+  title?: string;
+  apiUrl: string;
+}
+
+// Avoid
+const config: any = { ... };
+```
+
+### Angular
+
+- Use standalone components (no NgModules)
+- Use signals for reactive state where appropriate
+- Inject services via constructor
+- Use `providedIn: 'root'` for singleton services
+
+```typescript
+@Component({
+  selector: 'app-my-component',
+  standalone: true,
+  imports: [CommonModule, MatButtonModule],
+  templateUrl: './my-component.html'
+})
+export class MyComponent {
+  constructor(private configService: ConfigService) {}
+}
+```
+
+### File Naming
+
+- Components: `feature-name.component.ts`
+- Services: `feature-name.service.ts`
+- Guards: `feature-name.guard.ts`
+- Interfaces: `feature-name.interface.ts`
+
+### Component Structure
+
+```typescript
+@Component({...})
+export class MyComponent implements OnInit, OnDestroy {
+  // 1. Inputs/Outputs
+  @Input() data!: WidgetConfig;
+  @Output() selectionChange = new EventEmitter<string>();
+
+  // 2. Private properties
+  private subscription = new Subscription();
+
+  // 3. Constructor with dependency injection
+  constructor(private service: ConfigService) {}
+
+  // 4. Lifecycle hooks
+  ngOnInit(): void { }
+  ngOnDestroy(): void {
+    this.subscription.unsubscribe();
+  }
+
+  // 5. Public methods
+  onClick(): void { }
+
+  // 6. Private methods
+  private processData(): void { }
+}
+```
+
+### Git Commit Messages
+
+Follow conventional commits:
+
+```
+feat: add new bar chart variant
+fix: resolve filter reset issue
+chore: update shared library to v1.2.0
+docs: update README with override instructions
+refactor: simplify dashboard service
+```
+
+---
+
+## Available Commands
+
+### Development
+
+```bash
+# Start development server
+npm run start
+# or
+ng serve
+
+# Start with specific configuration
+ng serve --configuration=development
+
+# Build for production
+ng build
+ng build --configuration=production
+
+# Build for test/UAT environment
+ng build --configuration=test
+ng build --configuration=uat
+
+# Run unit tests
+ng test
+
+# Lint code
+ng lint
+```
+
+### Submodule Management
+
+```bash
+# Initialize submodules
+git submodule init
+git submodule update
+
+# Update to latest
+git submodule update --remote libs/shared
+
+# Check status
+git submodule status
+```
+
+### Create New Application
+
+```bash
+npm run create-new-app my-new-app
+```
+
+This creates a new application based on the my-app template.
+
+---
+
+## Available Components
+
+### Chart Components
+
+| Selector | Description |
+|----------|-------------|
+| `bar-chart` | Vertical bar chart |
+| `horizontal-bar-chart` | Horizontal bar chart |
+| `stack-bar-chart` | Stacked bar chart |
+| `line-chart` | Line chart |
+| `line-column-chart` | Combined line and column chart |
+| `pie-chart` | Pie/donut chart |
+| `bubble-chart` | Bubble chart |
+| `quad-bubble-chart` | 4-dimensional bubble chart |
+| `treemap-chart` | Hierarchical treemap |
+| `waterfall-chart` | Waterfall chart |
+| `waterfall-stack` | Stacked waterfall chart |
+| `stacked-area-chart` | Stacked area chart |
+| `combined-chart` | Mixed chart types |
+| `drill-down` | Drill-down visualization |
+
+### Table Components
+
+| Selector | Description |
+|----------|-------------|
+| `table` | Read-only data table |
+| `editable-table` | In-line editable table |
+| `dynamic-edit-table` | Dynamic column editable table |
+
+### Global Components
+
+| Selector | Description |
+|----------|-------------|
+| `global-filter` | Filter container |
+| `global-dropdown` | Multi-select dropdown |
+| `button` | Action button |
+| `input-box` | Text input |
+| `mat-slider` | Range slider |
+| `paginator` | Pagination control |
+| `search-container` | Search input |
+| `data-error` | Error display |
+| `confirmation-dialog` | Confirmation modal |
+| `chat` | Chat interface |
+
+---
+
+## Authentication
+
+Built-in Keycloak authentication:
+
+- **AuthGuard**: Protect routes with `canActivate: [AuthGuard]`
+- **AuthHeadersInterceptor**: Auto-attaches tokens to API requests
+- **Configuration**: Set in `environments/environment.ts`
+
+```typescript
+export const environment = {
+  KEYCLOAK_URL: 'https://auth.example.com/auth',
+  KEYCLOAK_REALM: 'YOUR_REALM',
+  KEYCLOAK_CLIENT_ID: 'YOUR_CLIENT',
+  // ...
+};
+```
+
+---
+
+## Additional Resources
+
+- [Angular Documentation](https://angular.dev)
+- [ECharts Documentation](https://echarts.apache.org)
+- [Shared Library Workflow](docs/SHARED_LIBRARY_WORKFLOW.md)
+- [Custom Override Guide](custom/README.md)

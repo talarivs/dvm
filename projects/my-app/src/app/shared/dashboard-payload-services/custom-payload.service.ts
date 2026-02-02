@@ -1,8 +1,8 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Router } from '@angular/router';
-import { GenericPayloadService } from '../../../../../my-shared-lib/src/lib/shared-services/generic-payload.service'
 import { Observable } from 'rxjs';
+import { GenericPayloadService } from '../../../../../../libs/shared/libraries/generic-shared-library/src/lib/shared-services/generic-payload.service';
 
 @Injectable({
   providedIn: 'root'

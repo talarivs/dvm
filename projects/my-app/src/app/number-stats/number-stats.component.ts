@@ -1,10 +1,9 @@
 import { CommonModule, NgStyle } from '@angular/common';
 import { AfterViewInit, Component, Input, OnDestroy } from '@angular/core';
-import { ConfigService } from '../../../../my-shared-lib/src/lib/shared-services/config.service';
-import { GlobalFilterService } from '../../../../my-shared-lib/src/lib/shared-services/global-filter-service';
 import { debounceTime, Subject, Subscription, switchMap, takeUntil } from 'rxjs';
-import { formatStat } from '../../../../my-shared-lib/src/lib/utils/format.utils';
 import { CustomPayloadService } from '../shared/dashboard-payload-services/custom-payload.service';
+import { GlobalFilterService } from '../../../../../libs/shared/libraries/generic-shared-library/src/lib/shared-services/global-filter-service';
+import { formatStat } from '../../../../../libs/shared/libraries/generic-shared-library/src/lib/utils/format.utils';
 
 @Component({
   selector: 'app-number-stats',
