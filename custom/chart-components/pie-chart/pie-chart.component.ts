@@ -2,7 +2,7 @@
  * Custom PieChartComponent - Child Class
  * Extends parent and overrides radius to 70%
  */
-import { Component, AfterViewInit, OnDestroy } from '@angular/core';
+import { Component, AfterViewInit, OnDestroy, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import * as echarts from 'echarts';
 import { PieChartComponent as ParentPieChartComponent } from '@shared-lib/chart-components/pie-chart/pie-chart.component';
@@ -19,12 +19,11 @@ import { GlobalFilterService } from '@shared-lib/shared-services/global-filter-s
 export class PieChartComponent extends ParentPieChartComponent implements AfterViewInit, OnDestroy {
 
   private customChart!: echarts.ECharts;
+  private customConfigService = inject(ConfigService);
+  private customGlobalFilterService = inject(GlobalFilterService);
 
-  constructor(
-    private customConfigService: ConfigService,
-    private customGlobalFilterService: GlobalFilterService
-  ) {
-    super(customConfigService, customGlobalFilterService);
+  constructor() {
+    super();
 
     // Subscribe to filter changes
     this.customGlobalFilterService.filter$.subscribe((filters) => {
