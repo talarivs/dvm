@@ -23,19 +23,19 @@ export const routes: Routes = [
     path: 'opportunity-simulator',
     component: DashboardComponent,
     canActivate: [AuthGuard],
-    data: { dvmWorkflowAppId: 'opportunity-simulator-config.json' },
+    data: { configFile: 'opportunity-simulator-config.json' },
   },
   {
     path: 'opportunity-overview',
     component: DashboardComponent,
     canActivate: [AuthGuard],
-    data: { dvmWorkflowAppId: 'opportunity-overview-config.json' },
+    data: { configFile: 'opportunity-overview-config.json' },
   },
    {
     path: 'europe-impact-report',
     component: DashboardComponent,
     canActivate: [AuthGuard],
-    data: { dvmWorkflowAppId: 'europe-Impact-report.json' },
+    data: { configFile: 'europe-Impact-report.json' },
   },
   {
     path: 'sales-overview',
@@ -45,19 +45,19 @@ export const routes: Routes = [
   {
     path: 'customer-overview',
     component: DashboardComponent,
-    data: { dvmWorkflowAppId: 'customer-overview.json' },
+    data: { configFile: 'customer-overview.json' },
     canActivate: [AuthGuard],
   },
     {
     path: 'cspec-bridge',
     component: DashboardComponent,
-    data: { dvmWorkflowAppId: 'cspec-bridge.json' },
+    data: { configFile: 'cspec-bridge.json' },
     canActivate: [AuthGuard],
     },
     {
     path: 'cspec-sales-bridge',
     component: DashboardComponent,
-    data: { dvmWorkflowAppId: 'cspec-sales-bridge.json' },
+    data: { configFile: 'cspec-sales-bridge.json' },
     canActivate: [AuthGuard],
     },
     {
