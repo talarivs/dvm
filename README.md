@@ -538,3 +538,9 @@ export const environment = {
 - [ECharts Documentation](https://echarts.apache.org)
 - [Shared Library Workflow](docs/SHARED_LIBRARY_WORKFLOW.md)
 - [Custom Override Guide](custom/README.md)
+
+
+
+
+## COMMAND TO CREATE OVERRIDE COMPOBNENT 
+npm run create-override-component -- {{ COMPONENT-NAME }}

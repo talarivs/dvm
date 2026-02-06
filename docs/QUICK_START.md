@@ -117,3 +117,8 @@ dvm_visualization_tool/
 │   └── src/app/              # Application code
 └── docs/                      # Documentation
 ```
+
+
+
+## COMMAND TO CREATE OVERRIDE COMPOBNENT 
+npm run create-override-component -- {{ COMPONENT-NAME }}

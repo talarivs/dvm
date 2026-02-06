@@ -11,7 +11,7 @@
     "build:prod": "ng build --configuration=production",
     "build:schematics": "npx tsc -p tools/tsconfig.schematics.json && cp tools/schematics/collection.json dist/tools/",
     "create-new-app": "node tools/run-schematic.js",
-    "override-component": "node scripts/create-override-component.js",
+    "create-override-component": "node scripts/create-override-component.js",
     "watch": "ng build --watch --configuration development",
     "test": "ng test"
   },
