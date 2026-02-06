@@ -12,6 +12,9 @@ cd dvm_visualization_tool
 # 2. Checkout your project branch
 git checkout svm-18-dvm-restructure  # or your project branch
 
+#Adding Shared Library to a New Project
+git submodule add https://github.com/simaiserver/shared-lib-platform libs/shared
+
 # 3. Initialize the shared library submodule
 git submodule init
 git submodule update
