@@ -2,6 +2,34 @@
 
 This guide shows how to use the DVM visualization framework.
 
+## For Creating New Project Branch
+
+```bash
+# 1. Clone the repository
+git clone https://github.com/simaiserver/dvm_visualization_tool.git
+cd dvm_visualization_tool
+
+# 2. Checkout from main/base branch
+git checkout base-branch_main
+git pull
+
+# 3. Create your project branch
+git checkout -b <project_name>_main
+
+# 4. Add Shared Library to a your new Project
+git submodule add https://github.com/simaiserver/shared-lib-platform libs/shared
+
+# 4. Initialize submodules
+git submodule init
+git submodule update
+
+# 5. Install dependencies
+npm install
+
+# 6. Start development
+ng serve
+```
+
 ## For New Developers (Clone Existing Project)
 
 ```bash
@@ -10,7 +38,7 @@ git clone https://github.com/simaiserver/dvm_visualization_tool.git
 cd dvm_visualization_tool
 
 # 2. Checkout your project branch
-git checkout svm-18-dvm-restructure  # or your project branch
+git checkout <project-branch>  # or your project branch
 
 #Adding Shared Library to a New Project
 git submodule add https://github.com/simaiserver/shared-lib-platform libs/shared
@@ -26,30 +54,11 @@ npm install
 ng serve
 ```
 
-## For Creating New Project Branch
 
-```bash
-# 1. Clone the repository
-git clone https://github.com/simaiserver/dvm_visualization_tool.git
-cd dvm_visualization_tool
 
-# 2. Checkout from main/base branch
-git checkout main
-git pull
+## COMMAND TO CREATE OVERRIDE COMPOBNENT 
+npm run create-override-component -- {{ COMPONENT-NAME }}
 
-# 3. Create your project branch
-git checkout -b my-new-project
-
-# 4. Initialize submodules
-git submodule init
-git submodule update
-
-# 5. Install dependencies
-npm install
-
-# 6. Start development
-ng serve
-```
 
 ## Override a Component
 
@@ -120,8 +129,3 @@ dvm_visualization_tool/
 │   └── src/app/              # Application code
 └── docs/                      # Documentation
 ```
-
-
-
-## COMMAND TO CREATE OVERRIDE COMPOBNENT 
-npm run create-override-component -- {{ COMPONENT-NAME }}
