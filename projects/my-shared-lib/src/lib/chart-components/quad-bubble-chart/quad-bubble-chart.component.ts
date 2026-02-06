@@ -13,6 +13,7 @@ import { CommonModule } from '@angular/common';
 import * as echarts from 'echarts';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTooltipModule } from '@angular/material/tooltip';
+import { Router } from '@angular/router';
 import { ConfigService } from '../../shared-services/config.service';
 import { auditTime, BehaviorSubject, debounceTime, distinctUntilChanged, filter, Subject, take, takeUntil } from 'rxjs';
 import { GlobalService } from '../../shared-services/global.service';
@@ -42,6 +43,7 @@ export class QuadBubbleChartComponent implements OnInit {
   filteredData: any;
   config: any;
   quarterYear: any = "";
+  quarter: any = "";
   tableData: any = {
     exceeds: [],
     meets: [],
@@ -67,6 +69,7 @@ export class QuadBubbleChartComponent implements OnInit {
   constructor(private service: ConfigService,
     private cdr: ChangeDetectorRef,
     private filterState: GlobalService,
+    private router: Router,
   ) { }
 
   ngOnInit(): void {
@@ -78,9 +81,13 @@ export class QuadBubbleChartComponent implements OnInit {
       this.config = resp;
     });
   }
+  private isProductMetricsPage(): boolean {
+    return this.router.url.includes('/product-metrics');
+  }
   getQuarter() {
     this.service.getQuadrant().subscribe((data: any) => {
       this.quarterYear = data.quarterYear;
+      this.quarter = data.quarter;
     })
   }
   ngAfterViewInit() {
@@ -242,9 +249,10 @@ this.tableData.under.forEach((x: any) => this.statusByName.set(x.name, 'under'))
                 return `<div><strong>Market Share:</strong> ${value}${suffix}</div>`;
               })()
               : '';
+          const revenueLabel = this.isProductMetricsPage() ? `${this.quarterYear} Revenue($M)` : 'Revenue($M)';
           const revenue =
             params.value[2] !== null && params.value[2] !== undefined
-              ? `<div><strong>Q3 Revenue($M):</strong> ${params.value[2]}</div>`
+              ? `<div><strong>${revenueLabel}:</strong> ${params.value[2]}</div>`
               : '';
           return `
     <div style="padding: 8px 12px; border-radius: 8px; background: rgba(50, 50, 50); color: #fff; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);">
