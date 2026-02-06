@@ -4,13 +4,13 @@
  */
 import { Injectable, ViewContainerRef } from '@angular/core';
 
-// Import custom overrides (bar-chart and pie-chart with custom styling)
+// Import custom overrides (bar-chart, pie-chart, bubble-chart with custom styling)
 import { BarChartComponent } from '../chart-components/bar-chart/bar-chart.component';
 import { PieChartComponent } from '../chart-components/pie-chart/pie-chart.component';
+import { BubbleChartComponent } from '../chart-components/bubble-chart/bubble-chart.component';
 
 // Import remaining components from shared library
 import { LineChartComponent } from '@shared-lib/chart-components/line-chart/line-chart.component';
-import { BubbleChartComponent } from '@shared-lib/chart-components/bubble-chart/bubble-chart.component';
 import { CountComponent } from '@shared-lib/chart-components/step-line-chart/count.component';
 import { StackedAreaChartComponent } from '@shared-lib/chart-components/stacked-area-chart/stacked-area-chart.component';
 import { WaterfallChartComponent } from '@shared-lib/chart-components/waterfall-chart/waterfall-chart.component';
@@ -63,6 +63,7 @@ export class ChartRendererService {
         component = NumberStatsComponent;
         break;
       case 'bubble-chart':
+        // CUSTOM: Uses custom BubbleChartComponent with pink color
         component = BubbleChartComponent;
         break;
       case 'stacked-area-chart':

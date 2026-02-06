@@ -5,11 +5,13 @@
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
+    "update-shared": "git submodule update --remote libs/shared && git add libs/shared && git commit -m \"chore: update shared library\" && git push",
     "build:dev": "ng build --configuration=development",
     "build:uat": "ng build --configuration=uat",
     "build:prod": "ng build --configuration=production",
     "build:schematics": "npx tsc -p tools/tsconfig.schematics.json && cp tools/schematics/collection.json dist/tools/",
     "create-new-app": "node tools/run-schematic.js",
+    "override-component": "node scripts/create-override-component.js",
     "watch": "ng build --watch --configuration development",
     "test": "ng test"
   },
