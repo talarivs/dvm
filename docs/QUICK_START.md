@@ -57,7 +57,16 @@ ng serve
 
 
 ## COMMAND TO CREATE OVERRIDE COMPOBNENT 
+```bash
+# 1. Create command
 npm run create-override-component -- {{ COMPONENT-NAME }}
+
+# 2. Export it in custom/index.ts
+# export { BarChartComponent } from './chart-components/bar-chart/bar-chart.component';
+
+# 3. Update custom/shared-services/chart-renderer.services.ts file
+# Import custom override component 
+```
 
 
 ## Override a Component

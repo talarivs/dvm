@@ -175,6 +175,10 @@ Location: `projects/my-app/public/assets/dashboard-config/`
 
 Location: `projects/my-app/src/app/app.routes.ts`
 
+```bash
+# route for getting config file from db
+
+```
 ```typescript
 export const routes: Routes = [
   {
@@ -182,6 +186,22 @@ export const routes: Routes = [
     component: DashboardComponent,
     canActivate: [AuthGuard],
     data: { dvmWorkflowAppId: 'my-dashboard-config.json' }
+  },
+  { path: '', redirectTo: '/my-dashboard', pathMatch: 'full' }
+];
+```
+
+```bash
+# route for getting config file local project directory
+
+```
+```typescript
+export const routes: Routes = [
+  {
+    path: 'my-dashboard',
+    component: DashboardComponent,
+    canActivate: [AuthGuard],
+    data: { configFile: 'my-dashboard-config.json' }
   },
   { path: '', redirectTo: '/my-dashboard', pathMatch: 'full' }
 ];
