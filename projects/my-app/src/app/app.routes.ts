@@ -8,7 +8,7 @@ import { ChatComponent } from '../../../../libs/shared/libraries/generic-shared-
 export const routes: Routes = [
   {
     path: '',
-    redirectTo: 'opportunity-overview',
+    redirectTo: 'dashboard',
     pathMatch: 'full',
   },
 

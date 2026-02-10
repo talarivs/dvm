@@ -87,6 +87,76 @@ mkdir -p custom/chart-components/bar-chart
 # See projects/my-app/src/app/app.config.ts for example
 ```
 
+
+
+## Custom Config Service (Custom payload) 
+
+We use a `CustomConfigService` in `custom/shared-services/` to handle API logic.
+
+- It extends the base `ConfigService`.
+- If you need to change how payloads are built globally for custom components, modify:
+  `custom/shared-services/custom-config.service.ts`
+
+### Usage in Components
+
+```bash
+# Use the "getApi" method from the CustomConfigService
+
+```
+Inject `CustomConfigService` instead of `ConfigService`:
+
+```typescript
+import { CustomConfigService } from '../../shared-services/custom-config.service';
+
+constructor(private configService: CustomConfigService) { ... }
+
+```
+
+
+
+### Payload Configuration
+
+You can control the API payload structure directly from `dashboard-config.json` (Widget Config).
+
+# 1. Standard Base Payload
+
+Use this for most widgets. It generates a standard structure with `requestData`, `entity`, `workflowId`, etc.
+
+```json
+{
+   "entity": "quote_details",
+    "workflowId": "QUOTE_DETAILS_SUMMARY_001",
+    "functionName": "QuoteDetailsSummaryService",
+    "version": "1.0",
+}
+```
+
+# 2. Full Payload Override
+
+Use this when a widget needs a completely unique payload structure.
+
+    **Step A:** In `dashboard-config.json`, set `customPayload` to `true`:
+
+    ```json
+    {
+    "skipDefaultPayload": true,
+    "customPayload": true
+    }
+    ```
+
+    **Step B:** In `custom/shared-services/custom-config.service.ts`, intercept the call:
+
+    ```typescript
+    override getApi(url, filters, data) {
+    if (data?.customPayload === true && data?.widgetId === 'myWidget') {
+        return this.http.post(url, myUniquePayload);
+    }
+    return super.getApi(url, filters, data);
+    }
+    ```
+
+
+
 ## Update Shared Library
 
 ```bash
@@ -102,6 +172,7 @@ git commit -m "chore: update shared library"
 git push
 ```
 
+
 ## Pin to Specific Version
 
 ```bash
@@ -114,6 +185,8 @@ git commit -m "chore: pin shared library to v1.0.0"
 git push
 ```
 
+
+
 ## Available Commands
 
 | Command | Description |
@@ -123,6 +196,8 @@ git push
 | `ng test` | Run unit tests |
 | `git submodule update --remote` | Update shared library |
 | `npm run create-new-app <name>` | Create new app from template |
+
+
 
 ## Project Structure
 

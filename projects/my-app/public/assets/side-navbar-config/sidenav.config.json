@@ -7,13 +7,6 @@
     "config_path": "assets/dashboard-config/dashboard-config.json"
   },
   {
-
-    "name": "Opportunity Overview",
-    "icon": "insights",
-    "path": "/opportunity-overview",
-    "config_path": "assets/dashboard-config/opportunity-overview-config.json"
-  },
-  {
     "name":"Chat",
     "icon":"chat",
     "path":"chat"
