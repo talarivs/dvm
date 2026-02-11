@@ -1,0 +1,13 @@
+{
+  "data": {
+    "category": ["Q1 2024", "Q2 2024", "Q3 2024", "Q4 2024", "Q1 2025"],
+    "series": [
+      { "name": "North America", "data": [95, 102, 108, 115, 122] },
+      { "name": "Europe", "data": [72, 76, 82, 86, 91] },
+      { "name": "Asia Pacific", "data": [52, 55, 60, 64, 68] },
+      { "name": "Latin America", "data": [22, 23.5, 25, 26.5, 28] },
+      { "name": "Middle East", "data": [12, 12.5, 13.5, 14, 15] },
+      { "name": "Africa", "data": [8.5, 9, 9.5, 10.5, 11] }
+    ]
+  }
+}
