@@ -1,11 +1,51 @@
-
 {
-    "data":{
-  "category": ["Jan", "Feb", "Mar"],
-  "series": [
-    { "name": "Series A", "data": [120, 200, 150] },
-    { "name": "Series B", "data": [60, 80, 70] },
-    { "name": "Series C", "data": [30, 50, 40] }
-  ]
-}
+    "engineModels": [
+        {
+            "year": 2023,
+            "quarter": "Q4",
+            "engineModel": "QSK 60",
+            "value": 8.365146281000061E7,
+            "total": 2.5434692660343337E8,
+            "percentage": 32.88872561862182
+        },
+        {
+            "year": 2023,
+            "quarter": "Q4",
+            "engineModel": "QSK 70",
+            "value": 8.365146281000061E7,
+            "total": 2.5434692660343337E8,
+            "percentage": 32.88872561862182
+        },
+        {
+            "year": 2023,
+            "quarter": "Q4",
+            "engineModel": "QSK 80",
+            "value": 1.365146281000061E7,
+            "total": 2.5434692660343337E8,
+            "percentage": 32.88872561862182
+        },
+        {
+            "year": 2023,
+            "quarter": "Q3",
+            "engineModel": "QSK 78",
+            "value": 3.5630855646479316E7,
+            "total": 2.5434692660343337E8,
+            "percentage": 14.008762017413087
+        },
+        {
+            "year": 2023,
+            "quarter": "Q1",
+            "engineModel": "QSK 50",
+            "value": 2.314937578389156E7,
+            "total": 2.5434692660343337E8,
+            "percentage": 9.101496170223065
+        },
+        {
+            "year": 2023,
+            "quarter": "Q2",
+            "engineModel": "CPG",
+            "value": 2.3169353520000007E7,
+            "total": 2.5434692660343337E8,
+            "percentage": 9.109350692538404
+        }]
 }

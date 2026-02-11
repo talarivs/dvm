@@ -1,0 +1,11 @@
+{
+  "title": "AI Assistant",
+  "welcomeMessage": "Hello! How can I help you ?",
+  "apiUrl": "/api/chatwindow",
+  
+  "placeholder": "Type your message...",
+  "theme": {
+    "primaryColor": "#007bff",
+    "secondaryColor": "#6c757d"
+  }
+}
