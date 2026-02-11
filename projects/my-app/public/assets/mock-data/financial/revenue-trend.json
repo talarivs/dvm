@@ -1,0 +1,73 @@
+[
+  { "month": "Jan 2024", "businessUnit": "Technology", "value": 28000000 },
+  { "month": "Jan 2024", "businessUnit": "Healthcare", "value": 20500000 },
+  { "month": "Jan 2024", "businessUnit": "Finance", "value": 16000000 },
+  { "month": "Jan 2024", "businessUnit": "Retail", "value": 11500000 },
+  { "month": "Jan 2024", "businessUnit": "Manufacturing", "value": 7300000 },
+
+  { "month": "Feb 2024", "businessUnit": "Technology", "value": 28500000 },
+  { "month": "Feb 2024", "businessUnit": "Healthcare", "value": 20800000 },
+  { "month": "Feb 2024", "businessUnit": "Finance", "value": 16200000 },
+  { "month": "Feb 2024", "businessUnit": "Retail", "value": 11700000 },
+  { "month": "Feb 2024", "businessUnit": "Manufacturing", "value": 7400000 },
+
+  { "month": "Mar 2024", "businessUnit": "Technology", "value": 28500000 },
+  { "month": "Mar 2024", "businessUnit": "Healthcare", "value": 20700000 },
+  { "month": "Mar 2024", "businessUnit": "Finance", "value": 15800000 },
+  { "month": "Mar 2024", "businessUnit": "Retail", "value": 11800000 },
+  { "month": "Mar 2024", "businessUnit": "Manufacturing", "value": 7300000 },
+
+  { "month": "Apr 2024", "businessUnit": "Technology", "value": 30500000 },
+  { "month": "Apr 2024", "businessUnit": "Healthcare", "value": 22500000 },
+  { "month": "Apr 2024", "businessUnit": "Finance", "value": 17000000 },
+  { "month": "Apr 2024", "businessUnit": "Retail", "value": 12000000 },
+  { "month": "Apr 2024", "businessUnit": "Manufacturing", "value": 7200000 },
+
+  { "month": "May 2024", "businessUnit": "Technology", "value": 31000000 },
+  { "month": "May 2024", "businessUnit": "Healthcare", "value": 22800000 },
+  { "month": "May 2024", "businessUnit": "Finance", "value": 17100000 },
+  { "month": "May 2024", "businessUnit": "Retail", "value": 12100000 },
+  { "month": "May 2024", "businessUnit": "Manufacturing", "value": 7150000 },
+
+  { "month": "Jun 2024", "businessUnit": "Technology", "value": 30500000 },
+  { "month": "Jun 2024", "businessUnit": "Healthcare", "value": 22700000 },
+  { "month": "Jun 2024", "businessUnit": "Finance", "value": 16900000 },
+  { "month": "Jun 2024", "businessUnit": "Retail", "value": 11900000 },
+  { "month": "Jun 2024", "businessUnit": "Manufacturing", "value": 7150000 },
+
+  { "month": "Jul 2024", "businessUnit": "Technology", "value": 32500000 },
+  { "month": "Jul 2024", "businessUnit": "Healthcare", "value": 24500000 },
+  { "month": "Jul 2024", "businessUnit": "Finance", "value": 18300000 },
+  { "month": "Jul 2024", "businessUnit": "Retail", "value": 12600000 },
+  { "month": "Jul 2024", "businessUnit": "Manufacturing", "value": 7650000 },
+
+  { "month": "Aug 2024", "businessUnit": "Technology", "value": 33000000 },
+  { "month": "Aug 2024", "businessUnit": "Healthcare", "value": 25000000 },
+  { "month": "Aug 2024", "businessUnit": "Finance", "value": 18500000 },
+  { "month": "Aug 2024", "businessUnit": "Retail", "value": 12800000 },
+  { "month": "Aug 2024", "businessUnit": "Manufacturing", "value": 7700000 },
+
+  { "month": "Sep 2024", "businessUnit": "Technology", "value": 32500000 },
+  { "month": "Sep 2024", "businessUnit": "Healthcare", "value": 24500000 },
+  { "month": "Sep 2024", "businessUnit": "Finance", "value": 18200000 },
+  { "month": "Sep 2024", "businessUnit": "Retail", "value": 12600000 },
+  { "month": "Sep 2024", "businessUnit": "Manufacturing", "value": 7650000 },
+
+  { "month": "Oct 2024", "businessUnit": "Technology", "value": 35000000 },
+  { "month": "Oct 2024", "businessUnit": "Healthcare", "value": 26000000 },
+  { "month": "Oct 2024", "businessUnit": "Finance", "value": 19300000 },
+  { "month": "Oct 2024", "businessUnit": "Retail", "value": 13300000 },
+  { "month": "Oct 2024", "businessUnit": "Manufacturing", "value": 8000000 },
+
+  { "month": "Nov 2024", "businessUnit": "Technology", "value": 35500000 },
+  { "month": "Nov 2024", "businessUnit": "Healthcare", "value": 26500000 },
+  { "month": "Nov 2024", "businessUnit": "Finance", "value": 19500000 },
+  { "month": "Nov 2024", "businessUnit": "Retail", "value": 13500000 },
+  { "month": "Nov 2024", "businessUnit": "Manufacturing", "value": 8100000 },
+
+  { "month": "Dec 2024", "businessUnit": "Technology", "value": 34500000 },
+  { "month": "Dec 2024", "businessUnit": "Healthcare", "value": 25500000 },
+  { "month": "Dec 2024", "businessUnit": "Finance", "value": 19200000 },
+  { "month": "Dec 2024", "businessUnit": "Retail", "value": 13200000 },
+  { "month": "Dec 2024", "businessUnit": "Manufacturing", "value": 7900000 }
+]

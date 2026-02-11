@@ -1,0 +1,8 @@
+[
+  { "businessUnit": "Technology", "value": 380000000 },
+  { "businessUnit": "Healthcare", "value": 282000000 },
+  { "businessUnit": "Finance", "value": 212000000 },
+  { "businessUnit": "Retail", "value": 149000000 },
+  { "businessUnit": "Manufacturing", "value": 90500000 },
+  { "businessUnit": "Others", "value": 40000000 }
+]
