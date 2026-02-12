@@ -199,8 +199,34 @@ Use this when a widget needs a completely unique payload structure.
     }
     return super.getApi(url, filters, data);
     }
+    
     ```
 
+## Pull changes from Shared library
+
+```bash
+# Pull latest shared library
+cd libs/
+git checkout <project-barnch>
+git pull
+
+# If everything works, commit the update
+git add libs/shared
+git commit -m "shared lib updated"
+git push
+```
+
+
+## When cloning from existing project branch
+
+```bash
+# Pull latest shared library
+git clone <project-repo>
+git submodule init
+git submodule update
+git submodule status
+
+```
 
 
 ## Update Shared Library
@@ -217,6 +243,8 @@ git add libs/shared
 git commit -m "chore: update shared library"
 git push
 ```
+
+
 
 
 ## Pin to Specific Version
