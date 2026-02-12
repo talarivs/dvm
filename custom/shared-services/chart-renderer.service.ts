@@ -25,10 +25,10 @@ import { WaterfallStackChartComponent } from '@shared-lib/chart-components/water
 import { InputBoxComponent } from '@shared-lib/global-components/input-box/input-box.component';
 import { TableComponent } from '@shared-lib/global-components/table/table.component';
 import { EditableTableComponent } from '@shared-lib/chart-components/editable-table/editable-table.component';
-import { StackBarChartComponent } from '@shared-lib/chart-components/stack-bar-chart/stack-bar-chart.component';
 import { DynamicEditTableComponent } from '@shared-lib/chart-components/dynamic-edit-table/dynamic-edit-table.component';
 import { UploadFileComponent } from '@shared-lib/chart-components/upload-file/upload-file.component';
 import { NumberStatsComponent } from '../../projects/my-app/src/app/number-stats/number-stats.component';
+import { StackBarChartComponent } from '../../libs/shared-lib-platform/libraries/generic-shared-library/src/lib/chart-components/stack-bar-chart/stack-bar-chart.component';
 
 @Injectable({
   providedIn: 'root'
