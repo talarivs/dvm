@@ -65,6 +65,12 @@ export const routes: Routes = [
     data: { configFile: 'financial-metrics-poc.json' },
     canActivate: [AuthGuard],
   },
+   {
+    path: 'detailed_view',
+    component: DashboardComponent,
+    canActivate: [AuthGuard],
+    data: { configFile: 'psbu_sales_overview.json' },
+  },
   {
     path: 'chat',
     component: ChatComponent,

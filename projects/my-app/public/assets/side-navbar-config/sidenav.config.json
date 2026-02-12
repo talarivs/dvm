@@ -18,6 +18,12 @@
     "path": "/financial-metrics",
     "config_path": "assets/dashboard-config/financial-metrics-poc.json"
   },
+   {
+    "name": "Detailed Overview",
+    "icon": "dashboard",
+    "path": "/detailed_view",
+    "config_path": "assets/dashboard-config/psbu_sales_overview.json"
+  },
   {
     "name": "Chat",
     "icon": "chat",

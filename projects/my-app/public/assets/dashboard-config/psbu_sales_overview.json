@@ -1,0 +1,394 @@
+{
+    "dashboard-name": "Sales Overview Dashboard",
+    "description": "Generic POC dashboard with stacked bar charts and table - uses inline mock data",
+    "filters": {
+        "content": [
+            {
+                "name": "Region",
+                "key": "region",
+                "type": "button-group",
+                "isMultiSelect": true,
+                "options": [
+                    {"key": ["AFRICA", "MIDDLE EAST"], "label": "AME"},
+                    {"key": "CHINA", "label": "CHINA"},
+                    {"key": ["CIS - AME", "CIS - EUROPE"], "label": "CIS"},
+                    {"key": "EUROPE", "label": "EUROPE"},
+                    {"key": "INDIA", "label": "INDIA"},
+                    {"key": "LATIN AMERICA", "label": "Latin<br>America"},
+                    {"key": "NESEA", "label": "NESEA"},
+                    {"key": "NORTH AMERICA", "label": "North<br>America"},
+                    {"key": "SOUTH PACIFIC", "label": "South<br>Pacific"}
+                ]
+            },
+            {
+                "name": "Segment",
+                "key": "segment",
+                "type": "button-group",
+                "isMultiSelect": true,
+                "options": [
+                    {"key": "DEFENSE", "label": "Defense"},
+                    {"key": "MARINE", "label": "Marine"},
+                    {"key": "MINING", "label": "Mining"},
+                    {"key": "OIL & GAS", "label": "Oil & Gas"},
+                    {"key": "POWERGEN", "label": "PowerGen"},
+                    {"key": "RAIL", "label": "Rail"}
+                ]
+            }
+        ]
+    },
+    "leftSidebar": {
+        "buttons": [
+            {
+                "key": "reset_filters",
+                "type": "icon-button",
+                "tooltip": "Reset Filters",
+                "icon": "refresh"
+            },
+            {
+                "key": "insights",
+                "label": "Insights",
+                "hover": true,
+                "type": "button",
+                "active": false
+            },
+            {
+                "key": "sales_overview",
+                "label": "Sales Overview",
+                "type": "button",
+                "active": true
+            }
+        ]
+    },
+    "pageContent": [
+        {
+            "id": "segment-and-table-row",
+            "title": "",
+            "columns": [
+                {
+                  "widgetId": "sales-trend-by-segment-percent",
+                  "type": "stack-bar-chart",
+                  "title": "Sales trend by Segment (%)",
+                  "class": "col-12 col-lg-6",
+                  "data": {
+                    "category": [
+                      "Q4 2023",
+                      "Q1 2024",
+                      "Q2 2024",
+                      "Q3 2024",
+                      "Q4 2024",
+                      "Q1 2025",
+                      "Q2 2025",
+                      "Q3 2025",
+                      "Q4 2025"
+                    ],
+                    "series": [
+                      {
+                        "name": "MINING",
+                        "data": [57, 56, 56, 57, 58, 59, 55, 53, 56]
+                      },
+                      {
+                        "name": "POWERGEN",
+                        "data": [25, 24, 25, 25, 25, 22, 24, 24, 24]
+                      },
+                      {
+                        "name": "MARINE",
+                        "data": [11, 9, 10, 9, 9, 9, 10, 11, 9]
+                      },
+                      { "name": "RAIL", "data": [3, 5, 4, 4, 4, 5, 5, 6, 5] },
+                      {
+                        "name": "OIL & GAS",
+                        "data": [2, 4, 3, 3, 2, 3, 4, 4, 4]
+                      },
+                      { "name": "DEFENSE", "data": [2, 2, 2, 2, 2, 2, 2, 2, 2] }
+                    ]
+                  },
+                  "chartConfig": {
+                    "showLegend": true,
+                    "stackOrder": "desc",
+                    "legendPosition": "top",
+                    "showDataLabels": true,
+                    "showTotalLabels": false,
+                    "barWidth": "60",
+                    "numberFormat": "percentage",
+                    "categoryMatchMode": "contains",
+                    "colorMap": {
+                      "MINING": "#DA291C",
+                      "POWERGEN": "#000000",
+                      "MARINE": "#999999",
+                      "DEFENSE": "#118DFF",
+                      "RAIL": "#1AAB40",
+                      "OIL & GAS": "#7F0404"
+                    },
+                    "seriesOrder": [
+                      "MINING",
+                      "POWERGEN",
+                      "MARINE",
+                      "DEFENSE",
+                      "RAIL",
+                      "OIL & GAS"
+                    ],
+                    "height": "320px"
+                  },
+                  "xAxis": "quarter",
+                  "yAxis": "percentage",
+                  "series": "segment",
+
+                  "filterListner": [
+                    "sales-by-customer-table",
+                    "sales-trend-by-region-percent",
+                    "sales-trend-by-engine-model-percent"
+                  ]
+                },
+                {
+                  "widgetId": "sales-by-customer-table",
+                  "type": "table",
+                  "title": "Sales by Customer",
+                  "class": "col-12 col-lg-6",
+                  "isPagination": true,
+                  "pageSize": 6,
+                  "mockDataUrl": "assets/mock-data/sales-overview/sales-by-customer.json",
+                  "crossFilterColumn": "customer_name",
+                  "crossFilterColumns": ["segment", "region", "engine_model"],
+                  "categoryMatchMode": "contains",
+                  "headerColumns": [
+                    { "key": "customer_name", "label": "Customer Name" },
+                    { "key": "segment", "label": "Segment" },
+                    { "key": "region", "label": "Region" },
+                    { "key": "engine_model", "label": "Engine Model" },
+                    { "key": "Q4_2023", "label": "Q4" },
+                    { "key": "Q1_2024", "label": "Q1" },
+                    { "key": "Q2_2024", "label": "Q2" },
+                    { "key": "Q3_2024", "label": "Q3" },
+                    { "key": "Q4_2024", "label": "Q4" },
+                    { "key": "Q1_2025", "label": "Q1" },
+                    { "key": "Q2_2025", "label": "Q2" },
+                    { "key": "Q3_2025", "label": "Q3" },
+                    { "key": "Q4_2025", "label": "Q4" }
+                  ],
+                  "headerGroups": [
+                    { "label": "", "columns": ["customer_name", "segment", "region", "engine_model"] },
+                    { "label": "2023", "columns": ["Q4_2023"] },
+                    { "label": "2024", "columns": ["Q1_2024", "Q2_2024", "Q3_2024", "Q4_2024"] },
+                    { "label": "2025", "columns": ["Q1_2025", "Q2_2025", "Q3_2025", "Q4_2025"] }
+                  ],
+                  "chartConfig": {
+                    "height": "320px"
+                  },
+                  "filterListner": [
+                    "sales-trend-by-segment-percent",
+                    "sales-trend-by-region-percent",
+                    "sales-trend-by-engine-model-percent"
+                  ]
+                }
+            ]
+        },
+        {
+            "id": "region-and-engine-model-row",
+            "title": "",
+            "columns": [
+                {
+                  "widgetId": "sales-trend-by-region-percent",
+                  "type": "stack-bar-chart",
+                  "title": "Sales trend by Region (%)",
+                  "class": "col-12 col-lg-6",
+                  "data": {
+                    "category": [
+                      "Q4 2023",
+                      "Q1 2024",
+                      "Q2 2024",
+                      "Q3 2024",
+                      "Q4 2024",
+                      "Q1 2025",
+                      "Q2 2025",
+                      "Q3 2025",
+                      "Q4 2025"
+                    ],
+                    "series": [
+                      {
+                        "name": "NORTH AMERICA",
+                        "data": [31, 32, 31, 33, 30, 31, 29, 22, 31]
+                      },
+                      {
+                        "name": "LATIN AMERICA",
+                        "data": [18, 19, 20, 18, 18, 17, 20, 20, 20]
+                      },
+                      {
+                        "name": "SOUTH PACIFIC",
+                        "data": [11, 7, 8, 13, 11, 8, 12, 12, 12]
+                      },
+                      {
+                        "name": "CHINA",
+                        "data": [7, 8, 7, 10, 7, 12, 8, 8, 8]
+                      },
+                      {
+                        "name": "MIDDLE EAST",
+                        "data": [6, 7, 9, 7, 10, 11, 6, 9, 5]
+                      },
+                      { "name": "NESEA", "data": [8, 7, 6, 5, 8, 5, 9, 8, 7] },
+                      { "name": "EUROPE", "data": [6, 6, 6, 5, 5, 6, 5, 6, 6] },
+                      { "name": "AFRICA", "data": [5, 5, 5, 4, 5, 4, 5, 6, 5] },
+                      { "name": "INDIA", "data": [4, 5, 4, 3, 3, 4, 3, 5, 4] },
+                      {
+                        "name": "CIS - AME",
+                        "data": [2, 2, 2, 1, 2, 1, 2, 2, 1]
+                      },
+                      {
+                        "name": "CIS - EUROPE",
+                        "data": [2, 2, 2, 1, 1, 1, 1, 2, 1]
+                      }
+                    ]
+                  },
+                  "chartConfig": {
+                    "showLegend": true,
+                    "barWidth": "50",
+                    "legendPosition": "top",
+                    "legendPageSize": 7,
+                    "showDataLabels": true,
+                    "showTotalLabels": false,
+                    "numberFormat": "percentage",
+                    "categoryMatchMode": "contains",
+                    "colorMap": {
+                      "NORTH AMERICA": "#DA291C",
+                      "LATIN AMERICA": "#000000",
+                      "SOUTH PACIFIC": "#999999",
+                      "CHINA": "#118DFF",
+                      "MIDDLE EAST": "#1AAB40",
+                      "NESEA": "#7F0404",
+                      "EUROPE": "#E0B5B5",
+                      "AFRICA": "#5C2D91",
+                      "INDIA": "#2D8B91",
+                      "CIS - AME": "#000000",
+                      "CIS - EUROPE": "#A5A5A5"
+                    },
+                    "seriesOrder": [
+                      "NORTH AMERICA",
+                      "LATIN AMERICA",
+                      "SOUTH PACIFIC",
+                      "CHINA",
+                      "MIDDLE EAST",
+                      "NESEA",
+                      "EUROPE",
+                      "AFRICA",
+                      "INDIA",
+                      "CIS - AME",
+                      "CIS - EUROPE"
+                    ],
+                    "stackOrder": "desc",
+                    "height": "380px"
+                  },
+                  "xAxis": "quarter",
+                  "yAxis": "value",
+                  "series": "region",
+
+                  "filterListner": [
+                    "sales-trend-by-segment-percent",
+                    "sales-by-customer-table",
+                    "sales-trend-by-engine-model-percent"
+                  ]
+                },
+                {
+                  "widgetId": "sales-trend-by-engine-model-percent",
+                  "type": "stack-bar-chart",
+                  "title": "Sales trend by Engine Model (%)",
+                  "class": "col-12 col-lg-6",
+                  "data": {
+                    "category": [
+                      "Q4 2023",
+                      "Q1 2024",
+                      "Q2 2024",
+                      "Q3 2024",
+                      "Q4 2024",
+                      "Q1 2025",
+                      "Q2 2025",
+                      "Q3 2025",
+                      "Q4 2025"
+                    ],
+                    "series": [
+                      {
+                        "name": "QSK 60",
+                        "data": [33, 33, 34, 34, 35, 35, 30, 30, 32]
+                      },
+                      {
+                        "name": "QSK 78",
+                        "data": [14, 16, 15, 14, 16, 12, 10, 15, 15]
+                      },
+                      {
+                        "name": "QSK 50",
+                        "data": [9, 9, 9, 9, 9, 9, 10, 10, 10]
+                      },
+                      { "name": "CPG", "data": [7, 6, 6, 9, 6, 8, 9, 8, 9] },
+                      { "name": "K 50", "data": [6, 5, 6, 5, 5, 6, 8, 6, 6] },
+                      { "name": "QSK 19", "data": [5, 5, 5, 5, 5, 6, 6, 6, 5] },
+                      { "name": "K 19", "data": [5, 5, 4, 4, 4, 4, 5, 5, 4] },
+                      { "name": "QSK 95", "data": [4, 4, 4, 4, 4, 4, 4, 4, 4] },
+                      { "name": "QST 30", "data": [4, 4, 4, 4, 4, 4, 4, 4, 3] },
+                      { "name": "K 38", "data": [3, 3, 3, 3, 3, 3, 4, 3, 3] },
+                      { "name": "QSK 38", "data": [3, 3, 3, 2, 2, 2, 3, 2, 2] },
+                      { "name": "QSK 23", "data": [2, 2, 2, 2, 2, 2, 2, 2, 2] },
+                      { "name": "V 903", "data": [2, 2, 2, 2, 2, 2, 2, 2, 2] },
+                      { "name": "QSV 91", "data": [1, 1, 1, 1, 1, 1, 1, 1, 1] },
+                      { "name": "QSK 45", "data": [1, 1, 1, 1, 1, 1, 1, 1, 1] },
+                      { "name": "V 28", "data": [1, 1, 1, 1, 1, 1, 1, 1, 1] }
+                    ]
+                  },
+                  "chartConfig": {
+                    "showLegend": true,
+                    "legendPosition": "top",
+                    "legendPageSize": 7,
+                    "barWidth": "50",
+                    "showDataLabels": true,
+                    "showTotalLabels": false,
+                    "stackOrder": "desc",
+                    "numberFormat": "percentage",
+                    "categoryMatchMode": "contains",
+                    "colorMap": {
+                      "QSK 60": "#DA291C",
+                      "QSK 78": "#000000",
+                      "QSK 50": "#999999",
+                      "CPG": "#118DFF",
+                      "K 50": "#1AAB40",
+                      "QSK 19": "#7F0404",
+                      "K 19": "#E0B5B5",
+                      "QSK 95": "#5C2D91",
+                      "QST 30": "#2D8B91",
+                      "K 38": "#4472C4",
+                      "QSK 38": "#A5A5A5",
+                      "QSK 23": "#D12510",
+                      "V 903": "#808080",
+                      "QSV 91": "#62179C",
+                      "QSK 45": "#000000",
+                      "V 28": "#034531"
+                    },
+                    "seriesOrder": [
+                      "QSK 60",
+                      "QSK 78",
+                      "QSK 50",
+                      "CPG",
+                      "K 50",
+                      "QSK 19",
+                      "K 19",
+                      "QSK 95",
+                      "QST 30",
+                      "K 38",
+                      "QSK 38",
+                      "QSK 23",
+                      "V 903",
+                      "QSV 91",
+                      "QSK 45",
+                      "V 28"
+                    ],
+                    "height": "380px"
+                  },
+                  "xAxis": "quarter",
+                  "yAxis": "percentage",
+                  "series": "engineModel",
+                  "filterListner": [
+                    "sales-trend-by-segment-percent",
+                    "sales-by-customer-table",
+                    "sales-trend-by-region-percent"
+                  ]
+                }
+            ]
+        }
+    ]
+}
