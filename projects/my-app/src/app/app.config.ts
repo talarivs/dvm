@@ -17,19 +17,25 @@ import { ENVIRONMENT_CONFIG } from '../../../../libs/shared/libraries/generic-sh
 import { environment } from '../environments/environment';
 
 // Custom override: ChartRendererService uses custom bar-chart (pink) and pie-chart (70% radius)
-import { ChartRendererService } from '@custom';
+import {
+  ChartRendererService,
+  CustomGlobalFilterService,
+  CustomChartFilterHandlerService,
+} from '@custom';
 import { ChartRendererService as SharedChartRendererService } from '../../../../libs/shared/libraries/generic-shared-library/src/lib/shared-services/chart-renderer.service';
+import { GlobalFilterService as SharedGlobalFilterService } from '../../../../libs/shared/libraries/generic-shared-library/src/lib/shared-services/global-filter-service';
+import { ChartFilterHandlerService as SharedChartFilterHandlerService } from '../../../../libs/shared/libraries/generic-shared-library/src/lib/shared-services/chart-filter-handler.service';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideZoneChangeDetection({ eventCoalescing: true }),
     importProvidersFrom(
-      NgxEchartsModule.forRoot({ echarts: () => import('echarts') })
+      NgxEchartsModule.forRoot({ echarts: () => import('echarts') }),
     ),
     provideRouter(routes),
     provideHttpClient(withInterceptors([authHeadersInterceptor])),
 
-     // Keycloak initializer
+    // Keycloak initializer
     {
       provide: APP_INITIALIZER,
       useFactory: (KeycloakInitService: KeycloakInitService) => () =>
@@ -38,7 +44,7 @@ export const appConfig: ApplicationConfig = {
       deps: [KeycloakInitService],
     },
 
-     // Platform API initializer
+    // Platform API initializer
     // {
     //   provide: APP_INITIALIZER,
     //   useFactory: (platformService: PlatformService) => () => platformService.getDashboardConfigFromApi('oh', 'customer-overview').toPromise(),
@@ -51,6 +57,11 @@ export const appConfig: ApplicationConfig = {
 
     // Custom ChartRendererService override (uses pink bar-chart, 70% radius pie-chart)
     { provide: SharedChartRendererService, useClass: ChartRendererService },
+    { provide: SharedGlobalFilterService, useClass: CustomGlobalFilterService },
+    {
+      provide: SharedChartFilterHandlerService,
+      useClass: CustomChartFilterHandlerService,
+    },
 
     // Environment config for shared library components
     {

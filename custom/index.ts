@@ -13,6 +13,11 @@
 // Custom Chart Components
 export { BarChartComponent } from './chart-components/bar-chart/bar-chart.component';
 export { PieChartComponent } from './chart-components/pie-chart/pie-chart.component';
+// export { StackBarChartComponent } from './chart-components/stack-bar-chart/stack-bar-chart.component';
+export { BubbleChartComponent } from './chart-components/bubble-chart/bubble-chart.component';
 
 // Custom Services
 export { ChartRendererService } from './shared-services/chart-renderer.service';
+export { CustomGlobalFilterService } from './shared-services/global-filter.service';
+export { CustomChartFilterHandlerService } from './shared-services/chart-filter-handler.service';
+// export { InputBoxComponent } from './global-components/input-box/input-box.component';
