@@ -1,51 +1,73 @@
 {
-    "engineModels": [
+  "requestData": {
+    "year": ["2016"]
+  },
+  "responseList": [
+    {
+      "engineModels": [
         {
-            "year": 2023,
-            "quarter": "Q4",
-            "engineModel": "QSK 60",
-            "value": 8.365146281000061E7,
-            "total": 2.5434692660343337E8,
-            "percentage": 32.88872561862182
+          "year": 2023,
+          "quarter": "Q4",
+          "engineModel": "QSK 60",
+          "value": 8.365146281000061e7,
+          "total": 2.5434692660343337e8,
+          "percentage": 32.88872561862182
         },
         {
-            "year": 2023,
-            "quarter": "Q4",
-            "engineModel": "QSK 70",
-            "value": 8.365146281000061E7,
-            "total": 2.5434692660343337E8,
-            "percentage": 32.88872561862182
+          "year": 2023,
+          "quarter": "Q4",
+          "engineModel": "QSK 70",
+          "value": 8.365146281000061e7,
+          "total": 2.5434692660343337e8,
+          "percentage": 32.88872561862182
         },
         {
-            "year": 2023,
-            "quarter": "Q4",
-            "engineModel": "QSK 80",
-            "value": 1.365146281000061E7,
-            "total": 2.5434692660343337E8,
-            "percentage": 32.88872561862182
+          "year": 2023,
+          "quarter": "Q4",
+          "engineModel": "QSK 80",
+          "value": 1.365146281000061e7,
+          "total": 2.5434692660343337e8,
+          "percentage": 32.88872561862182
         },
         {
-            "year": 2023,
-            "quarter": "Q3",
-            "engineModel": "QSK 78",
-            "value": 3.5630855646479316E7,
-            "total": 2.5434692660343337E8,
-            "percentage": 14.008762017413087
+          "year": 2023,
+          "quarter": "Q3",
+          "engineModel": "QSK 78",
+          "value": 3.5630855646479316e7,
+          "total": 2.5434692660343337e8,
+          "percentage": 14.008762017413087
         },
         {
-            "year": 2023,
-            "quarter": "Q1",
-            "engineModel": "QSK 50",
-            "value": 2.314937578389156E7,
-            "total": 2.5434692660343337E8,
-            "percentage": 9.101496170223065
+          "year": 2023,
+          "quarter": "Q1",
+          "engineModel": "QSK 50",
+          "value": 2.314937578389156e7,
+          "total": 2.5434692660343337e8,
+          "percentage": 9.101496170223065
         },
         {
-            "year": 2023,
-            "quarter": "Q2",
-            "engineModel": "CPG",
-            "value": 2.3169353520000007E7,
-            "total": 2.5434692660343337E8,
-            "percentage": 9.109350692538404
-        }]
+          "year": 2023,
+          "quarter": "Q2",
+          "engineModel": "CPG",
+          "value": 2.3169353520000007e7,
+          "total": 2.5434692660343337e8,
+          "percentage": 9.109350692538404
+        }
+      ]
+    }
+  ],
+  "entity": "engine_sales_data_latest",
+  "batchId": "test",
+  "workflowId": "ABC-123",
+  "endpoints": [
+    {
+      "functionName": "SalesByRegionBar",
+      "version": "1.0"
+    }
+  ],
+  "version": "1.0",
+  "businessId": "F24B074326854457A0A506C242E83C1D-engine_sales_data_latest-1770837578220",
+  "commitOffset": 32640,
+  "error": null,
+  "commitStatus": "COMMIT_ROLLBACK"
 }

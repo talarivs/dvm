@@ -56,7 +56,10 @@ ng serve
 
 
 
-## COMMAND TO CREATE OVERRIDE COMPOBNENT 
+## COMMAND TO CREATE OVERRIDE CHART COMPOBNENT 
+
+**If the component exists in the shared library, it will create an override.**
+**If it does not exist, it will create a new custom component.**
 ```bash
 # 1. Create command
 npm run create-override-component -- {{ COMPONENT-NAME }}
@@ -67,7 +70,6 @@ npm run create-override-component -- {{ COMPONENT-NAME }}
 # 3. Update custom/shared-services/chart-renderer.services.ts file
 # Import custom override component 
 ```
-
 
 ## Override a Component
 
@@ -86,6 +88,50 @@ mkdir -p custom/chart-components/bar-chart
 # 4. Update app.config.ts to use custom ChartRendererService
 # See projects/my-app/src/app/app.config.ts for example
 ```
+
+
+
+### COMMAND TO CREATE OVERRIDE GLOBAL COMPOBNENT 
+
+You can use the helper command to quickly generate a global component.
+
+**If the component exists in the shared library, it will create an override.**
+**If it does not exist, it will create a new custom component.**
+
+```bash
+npm run create-global-component -- <component-name>
+# Example Override:
+npm run create-global-component -- table
+
+# Example New Component:
+npm run create-global-component -- my-new-widget
+```
+
+This will generate the necessary files in `custom/global-components/`.
+
+
+## Override a Global Component
+
+To create a custom version of a shared global component (like InputBox, Table, etc.):
+
+1.  **Create the Component**:
+    Create your custom component in the `custom/global-components/` directory.
+    Example: `custom/global-components/input-box/input-box.component.ts`
+
+2.  **Update ChartRendererService**:
+    Modify `custom/shared-services/chart-renderer.service.ts` to import your custom component instead of the shared one.
+
+    ```typescript
+    // Change this import:
+    // import { InputBoxComponent } from '@shared-lib/global-components/input-box/input-box.component';
+
+    // To your custom component:
+    import { InputBoxComponent } from "../global-components/input-box/input-box.component";
+    ```
+
+3.  **Verify**:
+    The system will now use your custom component wherever `InputBoxComponent` is requested by the renderer.
+
 
 
 

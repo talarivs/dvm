@@ -12,6 +12,7 @@
     "build:schematics": "npx tsc -p tools/tsconfig.schematics.json && cp tools/schematics/collection.json dist/tools/",
     "create-new-app": "node tools/run-schematic.js",
     "create-override-component": "node scripts/create-override-component.js",
+    "create-global-component": "node scripts/create-global-component.js",
     "watch": "ng build --watch --configuration development",
     "test": "ng test"
   },

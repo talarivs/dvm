@@ -1,4 +1,9 @@
 {
+  "requestData": {
+    "year": ["2016"]
+  },
+  "responseList": [
+    {
   "data": {
     "points": [
       [28604, 77, 17096869, "Australia"],
@@ -7,4 +12,21 @@
       [28599, 75, 4986705, "Finland"]
     ]
   }
+}
+
+  ],
+  "entity": "engine_sales_data_latest",
+  "batchId": "test",
+  "workflowId": "ABC-123",
+  "endpoints": [
+    {
+      "functionName": "SalesByRegionBar",
+      "version": "1.0"
+    }
+  ],
+  "version": "1.0",
+  "businessId": "F24B074326854457A0A506C242E83C1D-engine_sales_data_latest-1770837578220",
+  "commitOffset": 32640,
+  "error": null,
+  "commitStatus": "COMMIT_ROLLBACK"
 }

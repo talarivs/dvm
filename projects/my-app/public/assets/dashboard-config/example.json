@@ -49,7 +49,16 @@
                     "apiUrl": "assets/stats-config/total-sales.json",
                     "prefix": "$",
                     "useFormatStat": true
-                }
+                },
+                
+        {
+          "widgetId": "widget_input_test",
+          "type": "input-box",
+          "title": "Test Global Override",
+          "class": " col-12 col-md-6 col-sm-12 col-lg-4",
+          "label": "Enter Value",
+          "placeholder": "Type here..."
+        }
             ]
         },
         {
