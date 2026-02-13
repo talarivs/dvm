@@ -17,7 +17,7 @@ git pull
 git checkout -b <project_name>_main
 
 # 4. Add Shared Library to a your new Project
-git submodule add https://github.com/simaiserver/shared-lib-platform libs/shared
+git submodule add https://github.com/simaiserver/shared-lib-platform.git libs/shared-lib-platform
 
 # 4. Initialize submodules
 git submodule init
@@ -41,7 +41,7 @@ cd dvm_visualization_tool
 git checkout <project-branch>  # or your project branch
 
 #Adding Shared Library to a New Project
-git submodule add https://github.com/simaiserver/shared-lib-platform libs/shared
+git submodule add https://github.com/simaiserver/shared-lib-platform.git libs/shared-lib-platform
 
 # 3. Initialize the shared library submodule
 git submodule init
