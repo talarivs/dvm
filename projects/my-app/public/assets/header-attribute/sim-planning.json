@@ -219,6 +219,8 @@
                 "prop": "product_being_cannibalized",
                 "width": 230,
                 "editable": true,
+                "info": true,
+                "tooltipText": "This has to be filled if Product Cannibalization is Yes",
                 "type": "dropdown",
                 "list": [
                         "V903 DEFENSE",
@@ -815,6 +817,8 @@
                 "prop": "product_being_cannibalized",
                 "width": 230,
                 "editable": true,
+                "info": true,
+                "tooltipText": "This has to be filled if Product Cannibalization is Yes",
                 "type": "dropdown",
                 "list": [
                         "V903 DEFENSE",
@@ -1326,6 +1330,8 @@
                 "prop": "product_being_cannibalized",
                 "width": 230,
                 "editable": true,
+                "info": true,
+                "tooltipText": "This has to be filled if Product Cannibalization is Yes",
                 "type": "dropdown",
                 "list": [
                         "V903 DEFENSE",
@@ -1837,6 +1843,8 @@
                 "prop": "product_being_cannibalized",
                 "width": 230,
                 "editable": true,
+                "info": true,
+                "tooltipText": "This has to be filled if Product Cannibalization is Yes",
                 "type": "dropdown",
                 "list": [
                         "V903 DEFENSE",
