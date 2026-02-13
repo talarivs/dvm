@@ -32,7 +32,7 @@
         "apiUrl": "/spriced/platform",
         "functionName": "YearDropDownReadService",
         "respKey": "years",
-        "defaultValue": "2025",
+        "defaultValue": "2026",
         "includeMasterFilter": true
       },
       {

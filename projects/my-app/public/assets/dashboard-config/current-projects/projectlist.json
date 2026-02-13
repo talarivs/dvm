@@ -32,7 +32,7 @@
                 "apiUrl": "/spriced/platform",
                 "functionName": "YearDropDownReadService",
                 "respKey": "years",
-                "defaultValue": "2025",
+                "defaultValue": "2026",
                 "includeMasterFilter":true
             },
             {
@@ -44,6 +44,17 @@
                 "functionName": "SourceDropdownReadService",
                 "respKey": "sources",
                 "defaultValue": "VPCR",
+                "includeMasterFilter":true
+            },
+            {
+                "name": "Project Status",
+                "key": "vpcr_status_open_closed_hold",
+                "type": "dropdown",
+                "isMultiSelect": true,
+                "apiUrl": "/api/v1/phm",
+                "functionName": "VpcrStatusDropdownReadService",
+                "respKey": "vpcrStatus",
+                "defaultValue": "Open",
                 "includeMasterFilter":true
             }
         ]
