@@ -21,7 +21,7 @@ import { WidgetRendererComponent } from './widget-renderer/widget-renderer.compo
 import { NgxEchartsModule } from 'ngx-echarts';
 import { KeycloakService } from 'keycloak-angular';
 import { Router } from '@angular/router';
-import { SideNavbarComponent } from '../../../../libs/shared/libraries/generic-shared-library/src/lib/chart-components/side-navbar/side-navbar.component';
+import { SideNavbarComponent } from '@shared-lib/chart-components/side-navbar/side-navbar.component';
 
 @Component({
   selector: 'app-root',

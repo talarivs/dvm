@@ -12,8 +12,8 @@ import { NgxEchartsModule } from 'ngx-echarts';
 import { KeycloakInitService } from './shared/auth-services/keycloak-init.service';
 import { KeycloakService } from 'keycloak-angular';
 import { authHeadersInterceptor } from './interceptors/auth-headers.interceptor';
-import { PlatformService } from '../../../../libs/shared/libraries/generic-shared-library/src/lib/shared-services/platform.service.service';
-import { ENVIRONMENT_CONFIG } from '../../../../libs/shared/libraries/generic-shared-library/src/lib/shared-services/environment-config.token';
+import { PlatformService } from '@shared-lib/shared-services/platform.service.service';
+import { ENVIRONMENT_CONFIG } from '@shared-lib/shared-services/environment-config.token';
 import { environment } from '../environments/environment';
 
 // Custom override: ChartRendererService uses custom bar-chart (pink) and pie-chart (70% radius)
@@ -22,9 +22,9 @@ import {
   CustomGlobalFilterService,
   CustomChartFilterHandlerService,
 } from '@custom';
-import { ChartRendererService as SharedChartRendererService } from '../../../../libs/shared/libraries/generic-shared-library/src/lib/shared-services/chart-renderer.service';
-import { GlobalFilterService as SharedGlobalFilterService } from '../../../../libs/shared/libraries/generic-shared-library/src/lib/shared-services/global-filter-service';
-import { ChartFilterHandlerService as SharedChartFilterHandlerService } from '../../../../libs/shared/libraries/generic-shared-library/src/lib/shared-services/chart-filter-handler.service';
+import { ChartRendererService as SharedChartRendererService } from '@shared-lib/shared-services/chart-renderer.service';
+import { GlobalFilterService as SharedGlobalFilterService } from '@shared-lib/shared-services/global-filter-service';
+import { ChartFilterHandlerService as SharedChartFilterHandlerService } from '@shared-lib/shared-services/chart-filter-handler.service';
 
 export const appConfig: ApplicationConfig = {
   providers: [

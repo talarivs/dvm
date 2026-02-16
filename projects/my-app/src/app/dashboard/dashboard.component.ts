@@ -5,10 +5,10 @@ import { WidgetRendererComponent } from '../widget-renderer/widget-renderer.comp
 import { ActivatedRoute } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { environment } from '../../environments/environment';
-import { GlobalFilterComponent } from '../../../../../libs/shared/libraries/generic-shared-library/src/lib/global-components/global-filter/global-filter.component';
-import { ConfigService } from '../../../../../libs/shared/libraries/generic-shared-library/src/lib/shared-services/config.service';
-import { GlobalFilterService } from '../../../../../libs/shared/libraries/generic-shared-library/src/lib/shared-services/global-filter-service';
-import { PlatformService } from '../../../../../libs/shared/libraries/generic-shared-library/src/lib/shared-services/platform.service.service';
+import { GlobalFilterComponent } from '@shared-lib/global-components/global-filter/global-filter.component';
+import { ConfigService } from '@shared-lib/shared-services/config.service';
+import { GlobalFilterService } from '@shared-lib/shared-services/global-filter-service';
+import { PlatformService } from '@shared-lib/shared-services/platform.service.service';
 
 @Component({
   selector: 'app-dashboard',

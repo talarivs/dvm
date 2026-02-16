@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, timestamp } from 'rxjs';
 import { KeycloakService } from 'keycloak-angular';
-import { ChatApiService } from '../../libs/shared/libraries/generic-shared-library/src/lib/shared-services/chat-api.service';
+import { ChatApiService } from '@shared-lib/shared-services/chat-api.service';
 
 @Injectable({
   providedIn: 'root',

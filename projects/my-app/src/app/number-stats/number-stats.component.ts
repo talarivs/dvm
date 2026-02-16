@@ -2,8 +2,8 @@ import { CommonModule, NgStyle } from '@angular/common';
 import { AfterViewInit, Component, Input, OnDestroy } from '@angular/core';
 import { debounceTime, Subject, Subscription, switchMap, takeUntil } from 'rxjs';
 import { CustomPayloadService } from '../shared/dashboard-payload-services/custom-payload.service';
-import { GlobalFilterService } from '../../../../../libs/shared/libraries/generic-shared-library/src/lib/shared-services/global-filter-service';
-import { formatStat } from '../../../../../libs/shared/libraries/generic-shared-library/src/lib/utils/format.utils';
+import { GlobalFilterService } from '@shared-lib/shared-services/global-filter-service';
+import { formatStat } from '@shared-lib/utils/format.utils';
 
 @Component({
   selector: 'app-number-stats',
@@ -44,7 +44,7 @@ export class NumberStatsComponent implements AfterViewInit, OnDestroy {
               )
             : rawValue;
         },
-        error: (err) => {
+        error: (err: any) => {
           console.error('Error loading stat:', err);
         },
       });
