@@ -38,12 +38,12 @@
           "functionName": "QuoteDetailsSummaryService",
           "version": "1.0",
           "dataKey": "engineModels",
-          "seriesKey": "quarter",
+          "seriesKey": "engineModel",
           "title": "Revenue Growth",
           "class": " col-12 col-md-6 col-sm-12 col-lg-4",
           "apiUrl": "assets/charts-config/stack-bar-config.json",
-          "filterKey": "year,quarter",
-          "filterListner":"widget2,widget3"
+          "filterKey": ["engineModel","year","quarter"],
+          "filterListner":"widget2,widget3,widget4"
         },
         {
           "widgetId": "widget2",
