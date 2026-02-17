@@ -51,7 +51,7 @@
                 "key": "vpcr_status_open_closed_hold",
                 "type": "dropdown",
                 "isMultiSelect": true,
-                "apiUrl": "/api/v1/phm",
+                "apiUrl": "/spriced/platform",
                 "functionName": "VpcrStatusDropdownReadService",
                 "respKey": "vpcrStatus",
                 "defaultValue": "Open",
