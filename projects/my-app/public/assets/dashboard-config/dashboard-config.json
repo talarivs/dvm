@@ -41,7 +41,7 @@
           "seriesKey": "quarter",
           "title": "Revenue Growth",
           "class": " col-12 col-md-6 col-sm-12 col-lg-4",
-          "apiUrl": "/test",
+          "apiUrl": "assets/charts-config/stack-bar-config.json",
           "method":"post",
           "filterKey": "year,quarter",
           "filterListner":"widget2,widget3",

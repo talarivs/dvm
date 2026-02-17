@@ -26,6 +26,9 @@ export class CustomConfigService extends ConfigService {
     data?: any,
     method = 'post',
   ): Observable<any> {
+    console.groupCollapsed(
+      '%c[CustomConfigService] getApi called',
+    );
     // ---------------------------------------------------------
     // CUSTOM PAYLOAD OVERRIDE EXAMPLE
     // If you want a COMPLETELY different payload structure (bypassing the Standard Base Payload),
