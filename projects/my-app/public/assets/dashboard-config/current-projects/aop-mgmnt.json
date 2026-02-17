@@ -26,13 +26,14 @@
       },
       {
         "name": "Year",
-        "key": "new_year",
+        "key": "revised_implementation_date",
         "type": "dropdown",
         "isMultiSelect": true,
         "apiUrl": "/spriced/platform",
         "functionName": "YearDropDownReadService",
         "respKey": "years",
         "defaultValue": "2026",
+        "referencedTable" : "ecosystem",
         "includeMasterFilter": true
       },
       {

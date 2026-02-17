@@ -222,14 +222,14 @@
         "prop": "payback_period",
         "width": 240,
         "editable": true,
-        "highlightInvalid": true,
+        "highlightInvalid": false,
         "type": "dropdown",
         "list": [
           "Payback =< 1 year",
           "1 year < Payback =< 2 years",
           "2 year < Payback =< 3 years",
           "Payback > 3 years",
-          "N/A"
+          ""
         ]
       },
       {
@@ -237,14 +237,14 @@
         "prop": "no_of_hurdle_rates_passed",
         "width": 290,
         "editable": true,
-        "highlightInvalid": true,
+        "highlightInvalid": false,
         "type": "dropdown",
         "list": [
           "0",
           "1",
           "2",
           "3",
-          "NA"
+          ""
         ],
         "tooltip": "imageTooltip",
         "tooltipUrl": "assets/images/hurdlerate.png"
@@ -498,13 +498,13 @@
         "width": 240,
         "editable": true,
         "type": "dropdown",
-        "highlightInvalid": true,
+        "highlightInvalid": false,
         "list": [
           "Payback =< 1 year",
           "1 year < Payback =< 2 years",
           "2 year < Payback =< 3 years",
           "Payback > 3 years",
-          "N/A"
+          ""
         ]
       },
       {
