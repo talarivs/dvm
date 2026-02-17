@@ -202,6 +202,19 @@ Use this when a widget needs a completely unique payload structure.
     
     ```
 
+# 3. Default Request data
+Use this in widgets.It will pass this in inital load
+
+```json
+{
+   "defaultRequesData":{
+            "name":"all"
+          }
+}
+```
+
+
+
 ## Pull changes from Shared library
 
 ```bash
@@ -210,7 +223,14 @@ cd libs/
 git checkout <project-barnch>
 git pull
 
-# If everything works, commit the update
+#push changes in submodule libs/shared
+cd libs/shared
+git status (check branch in which you want to push chnages)
+git add .
+git commit -m "message"
+git push
+
+# then, commit the full update in your project branch
 git add libs/shared
 git commit -m "shared lib updated"
 git push

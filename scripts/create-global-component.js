@@ -58,79 +58,140 @@ function toPascalCase(str) {
 
 const componentClassName = toPascalCase(componentName) + 'Component';
 
+const ts = require('typescript');
+
+  // ---------------- METHOD EXTRACTOR ----------------
+  function extractMethodsFromParent(tsContent, className) {
+    const sourceFile = ts.createSourceFile('temp.ts', tsContent, ts.ScriptTarget.Latest, true);
+    const methods = [];
+
+    function visit(node) {
+      if (ts.isClassDeclaration(node) && node.name?.text === className) {
+        node.members.forEach(member => {
+          if (ts.isMethodDeclaration(member) && member.name) {
+            const methodName = member.name.getText(sourceFile);
+            
+            // Skip lifecycle methods and constructor
+            if (['constructor', 'ngOnInit', 'ngOnChanges', 'ngDoCheck', 'ngAfterContentInit', 
+                 'ngAfterContentChecked', 'ngAfterViewInit', 'ngAfterViewChecked', 'ngOnDestroy'].includes(methodName)) {
+              return;
+            }
+
+            const isPrivate = member.modifiers?.some(m => m.kind === ts.SyntaxKind.PrivateKeyword);
+            if (isPrivate) return;
+
+            const isProtected = member.modifiers?.some(m => m.kind === ts.SyntaxKind.ProtectedKeyword);
+
+            // Extract parameter names only
+            const params = member.parameters.map(p => {
+              const name = p.name.getText(sourceFile);
+              const isOptional = p.questionToken ? '?' : '';
+              return { name, isOptional };
+            });
+
+            // We will use 'any' for all types to avoid import hell
+            const returnType = 'any';
+
+            methods.push({
+              name: methodName,
+              params,
+              returnType,
+              isProtected
+            });
+          }
+        });
+      }
+      ts.forEachChild(node, visit);
+    }
+
+    visit(sourceFile);
+    return methods;
+  }
+
+  // ------------- GENERATE OVERRIDE METHODS -------------
+  function generateOverrideMethods(methods) {
+    return methods.map(m => {
+      // Generate params string: arg1: any, arg2?: any
+      const paramsDecl = m.params
+        .map(p => `${p.name}${p.isOptional}: any`)
+        .join(', ');
+
+      // Generate call args: arg1, arg2
+      const callArgs = m.params
+        .map(p => p.name)
+        .join(', ');
+
+      const access = m.isProtected ? 'protected override ' : 'override ';
+
+      return `
+  ${access}${m.name}(${paramsDecl}): ${m.returnType} {
+    // TODO: Add your custom logic here
+    return super.${m.name}(${callArgs});
+  }`;
+    }).join('\n');
+  }
+
+  // ------------- TRANSFORM FILE -------------
+  function transformTsFile(content, componentName, componentClassName) {
+    const parentImportPath = `@shared-lib/global-components/${componentName}/${componentName}.component`;
+
+    const methods = extractMethodsFromParent(content, componentClassName);
+    const overrides = generateOverrideMethods(methods);
+
+    const template = `/**
+ * Custom ${componentClassName} - Override Component
+ * Auto generated overrides from shared library
+ */
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { ${componentClassName} as Parent${componentClassName} } from '${parentImportPath}';
+
+@Component({
+  selector: 'app-${componentName}',
+  standalone: true,
+  imports: [CommonModule],
+  templateUrl: './${componentName}.component.html',
+  styleUrls: ['./${componentName}.component.scss']
+})
+export class ${componentClassName} extends Parent${componentClassName} {
+  // Constructor is inherited from parent to avoid dependency injection issues
+${overrides}
+}
+`;
+
+    return template;
+  }
+
 if (sourceDir) {
   // OVERRIDE MODE
-  console.log(`Found component '${componentName}' in shared library. Creating override (Full Copy)...`);
+  console.log(`Found component '${componentName}' in shared library. Creating override (Inheritance)...`);
   
   // Create the target directory
   fs.ensureDirSync(targetDir);
 
-  // Copy HTML and SCSS files (view overrides)
-  // We copy everything including specs if needed, but let's stick to the main files
   const files = fs.readdirSync(sourceDir);
+  
   files.forEach(file => {
-    if (!file.endsWith('.ts')) {
-       fs.copySync(path.join(sourceDir, file), path.join(targetDir, file));
+    // Skip spec files
+    if (file.endsWith('.spec.ts')) return;
+
+    const sourceFile = path.join(sourceDir, file);
+    const targetFile = path.join(targetDir, file);
+
+    if (file.endsWith('.ts')) {
+       // TRANSFORM TS
+       const content = fs.readFileSync(sourceFile, 'utf8');
+       const transformed = transformTsFile(content, componentName, componentClassName);
+       fs.writeFileSync(targetFile, transformed);
+       console.log(`✓ Created override: ${file}`);
+    } else {
+       // COPY HTML/SCSS/ASSETS
+       fs.copySync(sourceFile, targetFile);
+       console.log(`✓ Copied: ${file}`);
     }
   });
 
-  // Read the source component file
-  let sourceContent = '';
-  try {
-    const tsFile = files.find(f => f.endsWith('.ts') && !f.endsWith('.spec.ts'));
-    if (tsFile) {
-      sourceContent = fs.readFileSync(path.join(sourceDir, tsFile), 'utf8');
-      
-      // Helper to rewrite import paths
-      // We need to rewrite relative paths to absolute paths pointing to the shared lib
-      // EXCEPT for imports that might reference something inside the component folder itself (siblings)
-      const rewritePath = (importPath) => {
-         if (importPath.startsWith('.')) {
-            // Resolve relative path
-            
-            // Case 1: Shared Services (../../shared-services/...)
-            if (importPath.includes('shared-services')) {
-                return importPath.replace(/(\.\.\/)+shared-services/, '@shared-lib/shared-services');
-            }
-            
-            // Case 2: Sibling component logic (e.g. ./child-component)
-            // If it's ./ and NOT a file we are copying (we only copy the main component files usually? No wait, we copied the dir content?)
-            // If we copied only html/scss context, additional TS files might be missing. 
-            // The previous loop only copied non-ts files. 
-            // If the component has helper TS files, we should probably copy them too OR rewrite them.
-            // For now, let's assume complex components might have helper files. 
-            // SIMPLIFICATION: If we copy ALL files, then ./ imports are fine!
-            // BUT ../ imports need check.
-            
-            // Case 3: Parent/Other Global Component (../global-dropdown)
-            if (importPath.startsWith('../')) {
-                 return importPath.replace(/^\.\.\//, '@shared-lib/global-components/');
-            }
-         }
-         return importPath;
-      };
-
-      // Process lines to rewrite imports
-      const lines = sourceContent.split('\n');
-      const newLines = lines.map(line => {
-          const trimmed = line.trim();
-          if (trimmed.startsWith('import ') && (trimmed.includes("from '.") || trimmed.includes('from ".'))) {
-               return line.replace(/from\s+['"]([^'"]+)['"]/, (match, p1) => {
-                   return `from '${rewritePath(p1)}'`;
-               });
-          }
-          return line;
-      });
-
-      const newContent = newLines.join('\n');
-      fs.writeFileSync(path.join(targetDir, tsFile), newContent);
-      console.log(`Global component '${componentName}' override created successfully in '${targetDir}'.`);
-    } else {
-        console.error("No TS file found in source component.");
-    }
-  } catch (e) {
-    console.error('Error processing source file:', e);
-  }
+  console.log(`Global component '${componentName}' override created successfully in '${targetDir}'.`);
 
 } else {
   // NEW COMPONENT MODE

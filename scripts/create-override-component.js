@@ -8,6 +8,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const ts = require('typescript');
 
 // Configuration
 const SHARED_LIB_PATH = 'libs/shared/libraries/generic-shared-library/src/lib/chart-components';
@@ -19,7 +20,6 @@ const componentName = process.argv[2];
 if (!componentName) {
   console.error('\x1b[31mError: Please provide a component name\x1b[0m');
   console.log('\nUsage: node scripts/create-override-component.js <component-name>');
-  console.log('Example: node scripts/create-override-component.js bubble-chart');
   process.exit(1);
 }
 
@@ -35,112 +35,92 @@ const componentClassName = toPascalCase(componentName) + 'Component';
 const sourcePath = path.join(process.cwd(), SHARED_LIB_PATH, componentName);
 const targetPath = path.join(process.cwd(), CUSTOM_PATH, componentName);
 
-// Check if target already exists
-if (fs.existsSync(targetPath)) {
-  console.error(`\x1b[31mError: Component "${componentName}" already exists in custom folder\x1b[0m`);
-  console.log(`\nPath: ${targetPath}`);
-  process.exit(1);
-}
+// ---------------- METHOD EXTRACTOR ----------------
+function extractMethodsFromParent(tsContent, className) {
+  const sourceFile = ts.createSourceFile('temp.ts', tsContent, ts.ScriptTarget.Latest, true);
+  const methods = [];
 
-// Check if source component exists (OVERRIDE vs NEW)
-if (!fs.existsSync(sourcePath)) {
-  // NEW COMPONENT MODE
-  console.log(`\x1b[33mComponent "${componentName}" not found in shared library. Creating NEW custom component...\x1b[0m`);
-  
-  fs.mkdirSync(targetPath, { recursive: true });
-  
-  // TS File
-  const tsContent = `import { Component, AfterViewInit, OnDestroy } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { ConfigService } from '@shared-lib/shared-services/config.service';
-import { GlobalFilterService } from '@shared-lib/shared-services/global-filter-service';
+  function visit(node) {
+    if (ts.isClassDeclaration(node) && node.name?.text === className) {
+      node.members.forEach(member => {
+        if (ts.isMethodDeclaration(member) && member.name) {
+          const methodName = member.name.getText(sourceFile);
+          
+          // Skip lifecycle methods and constructor
+          if (['constructor', 'ngOnInit', 'ngOnChanges', 'ngDoCheck', 'ngAfterContentInit', 
+               'ngAfterContentChecked', 'ngAfterViewInit', 'ngAfterViewChecked', 'ngOnDestroy'].includes(methodName)) {
+            return;
+          }
 
-@Component({
-  selector: 'app-${componentName}',
-  standalone: true,
-  imports: [CommonModule],
-  templateUrl: './${componentName}.component.html',
-  styleUrls: ['./${componentName}.component.scss']
-})
-export class ${componentClassName} implements AfterViewInit, OnDestroy {
+          const isPrivate = member.modifiers?.some(m => m.kind === ts.SyntaxKind.PrivateKeyword);
+          if (isPrivate) return;
 
-  constructor(
-    private configService: ConfigService,
-    private globalFilterService: GlobalFilterService
-  ) {}
+          const isProtected = member.modifiers?.some(m => m.kind === ts.SyntaxKind.ProtectedKeyword);
 
-  ngAfterViewInit(): void {
-    // Initialization logic
+          // Extract parameter names only
+          const params = member.parameters.map(p => {
+            const name = p.name.getText(sourceFile);
+            const isOptional = p.questionToken ? '?' : '';
+            return { name, isOptional };
+          });
+
+          // We will use 'any' for all types to avoid import hell
+          const returnType = 'any';
+
+          methods.push({
+            name: methodName,
+            params,
+            returnType,
+            isProtected
+          });
+        }
+      });
+    }
+    ts.forEachChild(node, visit);
   }
 
-  ngOnDestroy(): void {
-    // Cleanup logic
-  }
-}
-`;
-  fs.writeFileSync(path.join(targetPath, `${componentName}.component.ts`), tsContent);
-
-  // HTML File
-  const htmlContent = `<div class="${componentName}-container">
-  <p>${componentName} works!</p>
-</div>`;
-  fs.writeFileSync(path.join(targetPath, `${componentName}.component.html`), htmlContent);
-
-  // SCSS File
-  const scssContent = `.${componentName}-container {
-  display: block;
-}`;
-  fs.writeFileSync(path.join(targetPath, `${componentName}.component.scss`), scssContent);
-
-  console.log(`\x1b[32m✓\x1b[0m Created new component: ${CUSTOM_PATH}/${componentName}`);
-
-} else {
-  // OVERRIDE MODE
-  console.log(`\x1b[32mFound component "${componentName}" in shared library. Creating OVERRIDE...\x1b[0m`);
-
-  // Create target directory
-  fs.mkdirSync(targetPath, { recursive: true });
-  console.log(`\x1b[32m✓\x1b[0m Created folder: ${CUSTOM_PATH}/${componentName}`);
-
-  // Get all files from source
-  const files = fs.readdirSync(sourcePath);
-
-  files.forEach(file => {
-    const sourceFile = path.join(sourcePath, file);
-    const targetFile = path.join(targetPath, file);
-
-    // Skip spec files
-    if (file.endsWith('.spec.ts')) {
-      console.log(`\x1b[33m⊘\x1b[0m Skipped: ${file} (test file)`);
-      return;
-    }
-
-    if (file.endsWith('.ts')) {
-      // Read and transform the TypeScript file
-      const content = fs.readFileSync(sourceFile, 'utf8');
-      const transformedContent = transformTsFile(content, componentName, componentClassName);
-      fs.writeFileSync(targetFile, transformedContent);
-      console.log(`\x1b[32m✓\x1b[0m Created: ${file} (with parent extension)`);
-    } else {
-      // Copy other files (html, scss) as-is
-      fs.copyFileSync(sourceFile, targetFile);
-      console.log(`\x1b[32m✓\x1b[0m Copied: ${file}`);
-    }
-  });
+  visit(sourceFile);
+  return methods;
 }
 
+// ------------- GENERATE OVERRIDE METHODS -------------
+function generateOverrideMethods(methods) {
+  return methods.map(m => {
+    // Generate params string: arg1: any, arg2?: any
+    const paramsDecl = m.params
+      .map(p => `${p.name}${p.isOptional}: any`)
+      .join(', ');
+
+    // Generate call args: arg1, arg2
+    const callArgs = m.params
+      .map(p => p.name)
+      .join(', ');
+
+    const access = m.isProtected ? 'protected override ' : 'override ';
+
+    return `
+  ${access}${m.name}(${paramsDecl}): ${m.returnType} {
+    // TODO: Add your custom logic here
+    return super.${m.name}(${callArgs});
+  }`;
+  }).join('\n');
+}
+
+// ------------- TRANSFORM FILE -------------
+// ------------- TRANSFORM FILE -------------
 function transformTsFile(content, componentName, componentClassName) {
   const parentImportPath = `@shared-lib/chart-components/${componentName}/${componentName}.component`;
 
+  const methods = extractMethodsFromParent(content, componentClassName);
+  const overrides = generateOverrideMethods(methods);
+
   const template = `/**
  * Custom ${componentClassName} - Override Component
- * Extends parent from shared library
+ * Auto generated overrides from shared library
  */
-import { Component, AfterViewInit, OnDestroy } from '@angular/core';
+import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ${componentClassName} as Parent${componentClassName} } from '${parentImportPath}';
-import { ConfigService } from '@shared-lib/shared-services/config.service';
-import { GlobalFilterService } from '@shared-lib/shared-services/global-filter-service';
 
 @Component({
   selector: 'app-${componentName}',
@@ -149,38 +129,68 @@ import { GlobalFilterService } from '@shared-lib/shared-services/global-filter-s
   templateUrl: './${componentName}.component.html',
   styleUrls: ['./${componentName}.component.scss']
 })
-export class ${componentClassName} extends Parent${componentClassName} implements AfterViewInit, OnDestroy {
-
-  constructor(
-    private customConfigService: ConfigService,
-    private customGlobalFilterService: GlobalFilterService
-  ) {
-    super(customConfigService, customGlobalFilterService);
-  }
-
-  override ngAfterViewInit(): void {
-    super.ngAfterViewInit();
-    // Add your custom initialization here
-  }
-
-  // Add your custom overrides below
-  // Example:
-  // override someMethod(): void {
-  //   // Custom implementation
-  // }
-
-  override ngOnDestroy(): void {
-    super.ngOnDestroy();
-  }
+export class ${componentClassName} extends Parent${componentClassName} {
+  // Constructor is inherited from parent to avoid dependency injection issues
+${overrides}
 }
 `;
 
   return template;
 }
 
-console.log('\n\x1b[32m✓ Component processing complete!\x1b[0m');
-console.log('\n\x1b[36mNext steps:\x1b[0m');
-console.log(`1. Edit ${CUSTOM_PATH}/${componentName}/${componentName}.component.ts to add your customizations`);
-console.log(`2. Update ${CUSTOM_PATH}/${componentName}/${componentName}.component.html if needed`);
-console.log(`3. Update ${CUSTOM_PATH}/${componentName}/${componentName}.component.scss for custom styles`);
-console.log(`4. Register the component in chart-renderer.service.ts`);
+// ---------------- MAIN LOGIC ----------------
+
+// Check if target already exists
+if (fs.existsSync(targetPath)) {
+  console.error(`\x1b[31mError: Component "${componentName}" already exists in custom folder\x1b[0m`);
+  process.exit(1);
+}
+
+// Check if source component exists (OVERRIDE vs NEW)
+if (!fs.existsSync(sourcePath)) {
+
+  // NEW COMPONENT MODE
+  console.log(`\x1b[33mComponent not found in shared library. Creating NEW custom component...\x1b[0m`);
+
+  fs.mkdirSync(targetPath, { recursive: true });
+
+  const tsContent = `import { Component } from '@angular/core';
+
+@Component({
+  selector: 'app-${componentName}',
+  standalone: true,
+  template: '<p>${componentName} works!</p>'
+})
+export class ${componentClassName} {}
+`;
+
+  fs.writeFileSync(path.join(targetPath, `${componentName}.component.ts`), tsContent);
+
+} else {
+
+  // OVERRIDE MODE
+  console.log(`\x1b[32mFound component in shared library. Creating OVERRIDE...\x1b[0m`);
+
+  fs.mkdirSync(targetPath, { recursive: true });
+
+  const files = fs.readdirSync(sourcePath);
+
+  files.forEach(file => {
+    if (file.endsWith('.spec.ts')) return;
+
+    const sourceFile = path.join(sourcePath, file);
+    const targetFile = path.join(targetPath, file);
+
+    if (file.endsWith('.ts')) {
+      const content = fs.readFileSync(sourceFile, 'utf8');
+      const transformed = transformTsFile(content, componentName, componentClassName);
+      fs.writeFileSync(targetFile, transformed);
+      console.log(`✓ Created override: ${file}`);
+    } else {
+      fs.copyFileSync(sourceFile, targetFile);
+      console.log(`✓ Copied: ${file}`);
+    }
+  });
+}
+
+console.log('\n✓ Component generation complete!');

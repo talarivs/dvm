@@ -38,24 +38,29 @@
           "functionName": "QuoteDetailsSummaryService",
           "version": "1.0",
           "dataKey": "engineModels",
-          "seriesKey": "engineModel",
+          "seriesKey": "quarter",
           "title": "Revenue Growth",
           "class": " col-12 col-md-6 col-sm-12 col-lg-4",
-          "apiUrl": "assets/charts-config/stack-bar-config.json",
-          "filterKey": ["engineModel","year","quarter"],
-          "filterListner":"widget2,widget3,widget4"
+          "apiUrl": "/test",
+          "method":"post",
+          "filterKey": "year,quarter",
+          "filterListner":"widget2,widget3",
+          "defaultRequesData":{
+            "name":"all"
+          }
         },
         {
           "widgetId": "widget2",
           "type": "stack-bar-chart",
           "colors": ["#FFD700", "#800080", "#FF69B4"],
           "title": "Revenue Growth",
-          "skipDefaultPayload":true,
-          "customPayload":true,
           "dataKey": "engineModels",
           "seriesKey": "engineModel",
           "class": " col-12 col-md-6 col-sm-12 col-lg-4",
-          "apiUrl": "assets/charts-config/stack-bar-config.json"
+          "apiUrl": "assets/charts-config/stack-bar-config.json",
+  
+          "filterKey": "year,quarter",
+          "filterListner":"widget2,widget3"
         },
         {
           "widgetId": "widget3",
