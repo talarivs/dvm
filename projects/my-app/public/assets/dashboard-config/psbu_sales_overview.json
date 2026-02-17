@@ -66,7 +66,7 @@
             "columns": [
                 {
                   "widgetId": "sales-trend-by-segment-percent",
-                  "type": "stack-bar-chart",
+                  "type": "stack-bar-chart-generic",
                   "title": "Sales trend by Segment (%)",
                   "class": "col-12 col-lg-6",
                   "data": {
@@ -111,6 +111,7 @@
                     "barWidth": "60",
                     "numberFormat": "percentage",
                     "categoryMatchMode": "contains",
+                    "colorSyncEnabled": true,
                     "colorMap": {
                       "MINING": "#DA291C",
                       "POWERGEN": "#000000",
@@ -141,7 +142,7 @@
                 },
                 {
                   "widgetId": "sales-by-customer-table",
-                  "type": "table",
+                  "type": "table-generic",
                   "title": "Sales by Customer",
                   "class": "col-12 col-lg-6",
                   "isPagination": true,
@@ -188,7 +189,7 @@
             "columns": [
                 {
                   "widgetId": "sales-trend-by-region-percent",
-                  "type": "stack-bar-chart",
+                  "type": "stack-bar-chart-generic",
                   "title": "Sales trend by Region (%)",
                   "class": "col-12 col-lg-6",
                   "data": {
@@ -247,6 +248,7 @@
                     "showTotalLabels": false,
                     "numberFormat": "percentage",
                     "categoryMatchMode": "contains",
+                    "colorSyncEnabled": true,
                     "colorMap": {
                       "NORTH AMERICA": "#DA291C",
                       "LATIN AMERICA": "#000000",
@@ -288,7 +290,7 @@
                 },
                 {
                   "widgetId": "sales-trend-by-engine-model-percent",
-                  "type": "stack-bar-chart",
+                  "type": "stack-bar-chart-generic",
                   "title": "Sales trend by Engine Model (%)",
                   "class": "col-12 col-lg-6",
                   "data": {
@@ -341,6 +343,7 @@
                     "stackOrder": "desc",
                     "numberFormat": "percentage",
                     "categoryMatchMode": "contains",
+                    "colorSyncEnabled": true,
                     "colorMap": {
                       "QSK 60": "#DA291C",
                       "QSK 78": "#000000",
