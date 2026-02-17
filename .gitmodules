@@ -1,6 +1,6 @@
 [submodule "libs/shared"]
 	path = libs/shared
-	url = https://github.com/ajaysim321/shared-submodule-library.git
+	url = https://github.com/simaiserver/shared-lib-platform.git
 [submodule "libs/shared-lib-platform"]
 	path = libs/shared-lib-platform
 	url = https://github.com/simaiserver/shared-lib-platform.git

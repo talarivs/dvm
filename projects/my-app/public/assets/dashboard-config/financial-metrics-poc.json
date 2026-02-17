@@ -51,7 +51,7 @@
       "columns": [
         {
           "widgetId": "revenue-trend-by-business-unit-dollar",
-          "type": "stack-bar-chart",
+          "type": "stack-bar-chart-generic",
           "title": "Revenue ($) trend by Business Unit",
           "class": "col-12 col-lg-4",
           "apiUrl": "/assets/mock-data/financial/revenue-by-business-unit.json",
@@ -70,13 +70,21 @@
             "totalLabelPosition": "top",
             "seriesOrder": ["Technology", "Healthcare", "Finance", "Retail", "Manufacturing", "Others"],
             "stackOrder": "desc",
+            "topNColorsByStackPosition": [
+              "#DA291C",
+              "#000000",
+              "#999999",
+              "#118DFF",
+              "#1AAB40",
+              "#7F0404"
+            ],
             "colorMap": {
-              "Technology": "#2784F5",
-              "Healthcare": "#F5A627",
-              "Finance": "#DA27F5",
-              "Retail": "#EEF527",
-              "Manufacturing": "#484A00",
-              "Others": "#FAFFD1"
+              "Technology": "#DA291C",
+              "Healthcare": "#000000",
+              "Finance": "#999999",
+              "Retail": "#118DFF",
+              "Manufacturing": "#1AAB40",
+              "Others": "#7F0404"
             },
             "showYAxisLabels": false,
             "xAxisLabel": "",
@@ -94,11 +102,11 @@
                     "revenue-trend-by-business-unit-percent",
                     "revenue-trend-by-region-percent",
                     "revenue-trend-by-product-percent"
-     ]   
+     ]
         },
         {
           "widgetId": "revenue-trend-by-region-dollar",
-          "type": "stack-bar-chart",
+          "type": "stack-bar-chart-generic",
           "title": "Revenue ($) trend by Region",
           "class": "col-12 col-lg-4",
           "apiUrl": "/assets/mock-data/financial/revenue-by-region.json",
@@ -117,13 +125,21 @@
             "totalLabelPosition": "top",
             "seriesOrder": ["North America", "Europe", "Asia Pacific", "Latin America", "Middle East", "Africa"],
             "stackOrder": "desc",
+            "topNColorsByStackPosition": [
+              "#DA291C",
+              "#000000",
+              "#999999",
+              "#118DFF",
+              "#1AAB40",
+              "#7F0404"
+            ],
             "colorMap": {
-              "North America": "#000000",
-              "Europe": "#DC2626",
-              "Asia Pacific": "#059669",
-              "Latin America": "#2563EB",
-              "Middle East": "#7C3AED",
-              "Africa": "#6B7280"
+              "North America": "#DA291C",
+              "Europe": "#000000",
+              "Asia Pacific": "#999999",
+              "Latin America": "#118DFF",
+              "Middle East": "#1AAB40",
+              "Africa": "#7F0404"
             },
             "showYAxisLabels": false,
             "xAxisLabel": "",
@@ -141,11 +157,11 @@
                     "revenue-trend-by-business-unit-percent",
                     "revenue-trend-by-region-percent",
                     "revenue-trend-by-product-percent"
-     ]  
+     ]
         },
         {
           "widgetId": "revenue-trend-by-product-dollar",
-          "type": "stack-bar-chart",
+          "type": "stack-bar-chart-generic",
           "title": "Revenue ($) trend by Product Line",
           "class": "col-12 col-lg-4",
           "apiUrl": "/assets/mock-data/financial/revenue-by-product.json",
@@ -163,22 +179,20 @@
             "showTotalLabels": true,
             "totalLabelPosition": "top",
             "topNColorsByStackPosition": [
-              "#DC2626",
+              "#DA291C",
               "#000000",
               "#999999",
-              "#059669",
-              "#2563EB",
-              "#7C3AED",
-              "#6B7280",
-              "#B45309"
+              "#118DFF",
+              "#1AAB40",
+              "#7F0404"
             ],
             "colorMap": {
-              "Enterprise Software": "#DC2626",
+              "Enterprise Software": "#DA291C",
               "Cloud Services": "#000000",
               "Hardware": "#999999",
-              "Consulting": "#059669",
-              "Support": "#2563EB",
-              "Others": "#6B7280"
+              "Consulting": "#118DFF",
+              "Support": "#1AAB40",
+              "Others": "#7F0404"
             },
             "legendScroll": true,
             "maxLegends": 6,
@@ -191,7 +205,7 @@
             "height": "300px",
             "barWidth": "40"
           },
-          
+
           "xAxis": "quarter",
           "yAxis": "value",
           "series": "productLine",
@@ -201,7 +215,7 @@
                     "revenue-trend-by-business-unit-percent",
                     "revenue-trend-by-region-percent",
                     "revenue-trend-by-product-percent"
-     ]  
+     ]
         }
       ]
     },
@@ -211,7 +225,7 @@
       "columns": [
         {
           "widgetId": "revenue-trend-by-business-unit-percent",
-          "type": "stack-bar-chart",
+          "type": "stack-bar-chart-generic",
           "title": "Revenue (%) trend by Business Unit",
           "class": "col-12 col-lg-4",
           "apiUrl": "/assets/mock-data/financial/revenue-by-business-unit.json",
@@ -227,13 +241,21 @@
             "dataLabelPosition": "inside",
             "seriesOrder": ["Technology", "Healthcare", "Finance", "Retail", "Manufacturing", "Others"],
             "stackOrder": "desc",
+            "topNColorsByStackPosition": [
+              "#DA291C",
+              "#000000",
+              "#999999",
+              "#118DFF",
+              "#1AAB40",
+              "#7F0404"
+            ],
             "colorMap": {
-              "Technology": "#2784F5",
-              "Healthcare": "#F5A627",
-              "Finance": "#DA27F5",
-              "Retail": "#EEF527",
-              "Manufacturing": "#484A00",
-              "Others": "#F54927"
+              "Technology": "#DA291C",
+              "Healthcare": "#000000",
+              "Finance": "#999999",
+              "Retail": "#118DFF",
+              "Manufacturing": "#1AAB40",
+              "Others": "#7F0404"
             },
             "showYAxisLabels": false,
             "xAxisLabel": "",
@@ -255,11 +277,11 @@
                     "revenue-trend-by-product-dollar",
                     "revenue-trend-by-region-percent",
                     "revenue-trend-by-product-percent"
-     ]  
+     ]
         },
         {
           "widgetId": "revenue-trend-by-region-percent",
-          "type": "stack-bar-chart",
+          "type": "stack-bar-chart-generic",
           "title": "Revenue (%) trend by Region",
           "class": "col-12 col-lg-4",
           "apiUrl": "/assets/mock-data/financial/revenue-by-region.json",
@@ -275,13 +297,21 @@
             "dataLabelPosition": "inside",
             "seriesOrder": ["North America", "Europe", "Asia Pacific", "Latin America", "Middle East", "Africa"],
             "stackOrder": "desc",
+            "topNColorsByStackPosition": [
+              "#DA291C",
+              "#000000",
+              "#999999",
+              "#118DFF",
+              "#1AAB40",
+              "#7F0404"
+            ],
             "colorMap": {
-              "North America": "#000000",
-              "Europe": "#DC2626",
-              "Asia Pacific": "#059669",
-              "Latin America": "#2563EB",
-              "Middle East": "#7C3AED",
-              "Africa": "#6B7280"
+              "North America": "#DA291C",
+              "Europe": "#000000",
+              "Asia Pacific": "#999999",
+              "Latin America": "#118DFF",
+              "Middle East": "#1AAB40",
+              "Africa": "#7F0404"
             },
             "showYAxisLabels": false,
             "xAxisLabel": "",
@@ -303,11 +333,11 @@
                     "revenue-trend-by-product-dollar",
                     "revenue-trend-by-business-unit-percent",
                     "revenue-trend-by-product-percent"
-     ]  
+     ]
         },
         {
           "widgetId": "revenue-trend-by-product-percent",
-          "type": "stack-bar-chart",
+          "type": "stack-bar-chart-generic",
           "title": "Revenue (%) trend by Product Line",
           "class": "col-12 col-lg-4",
           "apiUrl": "/assets/mock-data/financial/revenue-by-product.json",
@@ -322,22 +352,20 @@
             "showDataLabels": true,
             "dataLabelPosition": "inside",
             "topNColorsByStackPosition": [
-              "#DC2626",
+              "#DA291C",
               "#000000",
               "#999999",
-              "#059669",
-              "#2563EB",
-              "#7C3AED",
-              "#6B7280",
-              "#B45309"
+              "#118DFF",
+              "#1AAB40",
+              "#7F0404"
             ],
             "colorMap": {
-              "Enterprise Software": "#DC2626",
+              "Enterprise Software": "#DA291C",
               "Cloud Services": "#000000",
               "Hardware": "#999999",
-              "Consulting": "#059669",
-              "Support": "#2563EB",
-              "Others": "#6B7280"
+              "Consulting": "#118DFF",
+              "Support": "#1AAB40",
+              "Others": "#7F0404"
             },
             "legendScroll": true,
             "maxLegends": 6,
@@ -363,7 +391,7 @@
                     "revenue-trend-by-product-dollar",
                     "revenue-trend-by-business-unit-percent",
                     "revenue-trend-by-region-percent"
-     ]  
+     ]
         }
       ]
     }

@@ -29,6 +29,8 @@ import { DynamicEditTableComponent } from '@shared-lib/chart-components/dynamic-
 import { UploadFileComponent } from '@shared-lib/chart-components/upload-file/upload-file.component';
 import { NumberStatsComponent } from '../../projects/my-app/src/app/number-stats/number-stats.component';
 import { StackBarChartComponent } from '@shared-lib/chart-components/stack-bar-chart/stack-bar-chart.component';
+import { GenericStackbarChart } from '@shared-lib/generic-components/generic-stackbar-chart/generic-stackbar-chart';
+import { GenericTable } from '@shared-lib/generic-components/generic-table/generic-table';
 
 @Injectable({
   providedIn: 'root'
@@ -113,6 +115,15 @@ export class ChartRendererService {
         break;
       case 'upload-file':
         component = UploadFileComponent;
+        break;
+       // Generic components (use utilities for all functionality)
+            case 'generic-stack-bar-chart':
+            case 'stack-bar-chart-generic':
+                component = GenericStackbarChart;
+                break;
+            case 'generic-table':
+            case 'table-generic':
+                component = GenericTable;
         break;
       default:
         console.error(`Unknown chart type: ${type}`);
