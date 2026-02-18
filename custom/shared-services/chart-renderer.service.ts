@@ -29,8 +29,8 @@ import { DynamicEditTableComponent } from '@shared-lib/chart-components/dynamic-
 import { UploadFileComponent } from '@shared-lib/chart-components/upload-file/upload-file.component';
 import { NumberStatsComponent } from '../../projects/my-app/src/app/number-stats/number-stats.component';
 import { StackBarChartComponent } from '@shared-lib/chart-components/stack-bar-chart/stack-bar-chart.component';
-import { GenericStackbarChart } from '@shared-lib/generic-components/generic-stackbar-chart/generic-stackbar-chart';
-import { GenericTable } from '@shared-lib/generic-components/generic-table/generic-table';
+import { GenericStackbarChart } from '@shared-lib/chart-components/generic-stackbar-chart/generic-stackbar-chart';
+import { GenericTable } from '@shared-lib/chart-components/generic-table/generic-table';
 
 @Injectable({
   providedIn: 'root'
