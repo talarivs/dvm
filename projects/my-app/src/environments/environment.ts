@@ -1,5 +1,8 @@
 export const environment = {
+  production: false,
   KEYCLOAK_URL: 'https://auth.dev.simadvisory.com/auth',
-  KEYCLOAK_REALM: 'D_SPRICED',
-  KEYCLOAK_CLIENT_ID: 'D_SPRICED_Client',
+  KEYCLOAK_REALM: 'D_CPHI',
+  KEYCLOAK_CLIENT_ID: 'D_CPHI_Client',
+  apiUrl:"https://cphm.uat.alpha.simadvisory.com",
+  platformUrl:"https://cphm.uat.alpha.simadvisory.com"
 };

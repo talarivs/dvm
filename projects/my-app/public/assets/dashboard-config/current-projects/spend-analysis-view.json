@@ -1,0 +1,97 @@
+{
+    "dashboard-name": "Spends summary - How is the budget being used",
+    "clearGlobalFilters":true,
+    "customFilters": {
+        "content": [
+                 {
+                "name": "Segment",
+                "key": "cleaned_vertical",
+                "type": "dropdown",
+                "isMultiSelect": true,
+                "apiUrl": "/spriced/platform",
+                "functionName": "SegmentDropdownRead",
+                "respKey": "segments",
+                "includeMasterFilter":true
+
+            },
+            {
+                "name": "Platform",
+                "key": "final_em",
+                "type": "dropdown",
+                "isMultiSelect": true,
+                "apiUrl": "/spriced/platform",
+                "functionName": "PlatformDropdownRead",
+                "respKey": "platforms",
+                "dependsOn": "cleaned_vertical",
+                "includeMasterFilter":true
+
+            },
+            {
+                "name": "Year",
+                "key": "new_year",
+                "type": "dropdown",
+                "isMultiSelect": true,
+                "apiUrl": "/spriced/platform",
+                "functionName": "YearDropDownReadService",
+                "respKey": "years",
+                "defaultValue": "2026",
+                "includeMasterFilter":true
+            },
+            {
+                "name": "Project Type",
+                "key": "source",
+                "type": "dropdown",
+                "isMultiSelect": true,
+                "apiUrl": "/spriced/platform",
+                "functionName": "SourceDropdownReadService",
+                "respKey":"sources",
+                "defaultValue": [
+                    "Implementation",
+                    "PPS",
+                    "VPCR",
+                    "VPI"
+                ],
+                "includeMasterFilter":true
+            },
+            {
+                "name": "Project Status",
+                "key": "vpcr_status_open_closed_hold",
+                "type": "dropdown",
+                "isMultiSelect": true,
+                "apiUrl": "/spriced/platform",
+                "functionName": "VpcrStatusDropdownReadService",
+                "respKey":"vpcrStatus",
+                "includeMasterFilter":true
+            }
+        ]
+    },
+    "pageContent": [
+        {
+            "id": "row1",
+            "columns": [
+                {
+                    "widgetId": "widget1",
+                    "type": "bar-bubble",
+                    "title": "Projects spend distribution across PHI Parameters",
+                    "class": " col-12 col-md-12 col-sm-12 col-lg-12",
+                    "apiUrl": "/spriced/platform",
+                    "tabelUrl":"/spriced/platform",
+                    "responseKey":"phe-spend",
+                    "tableFunction":"spend-summary-service",
+                    "functionName":"phe-spend-service",
+                    "xAxis": [
+                        "0 spend",
+                        "Betw. 0 and 50K",
+                        "Betw. 50K and 100K",
+                        "Betw. 100K and 500K",
+                        "Betw. 500K and 1M",
+                        "More than 1M"
+                    ],
+                    "yAxis": "",
+                    "series": "data.points"
+                }
+            ],
+            "includeMasterFilter":true
+        }
+    ]
+}

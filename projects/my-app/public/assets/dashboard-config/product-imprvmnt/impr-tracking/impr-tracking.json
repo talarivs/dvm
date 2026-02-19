@@ -1,0 +1,162 @@
+{
+    "dashboard-name": "Improvement Tracking Actual to Expected",
+    "clearGlobalFilters": true,
+    "customFilters": {
+        "content": [
+            {
+                "name": "Segment",
+                "key": "cleaned_vertical",
+                "type": "dropdown",
+                "isMultiSelect": false,
+                "apiUrl": "/spriced/platform",
+                "functionName": "DropdownMarketSegmentRead",
+                "respKey": "segments",
+                "defaultValue": "Mining",
+                "attributeNames": [
+                    "cleaned_vertical"
+                ]
+            },
+            {
+                "name": "Platform",
+                "key": "final_em",
+                "type": "dropdown",
+                "isMultiSelect": false,
+                "apiUrl": "/spriced/platform",
+                "functionName": "DropdownEngineModelRead",
+                "respKey": "engineModels",
+                "dependsOn": "cleaned_vertical",
+                "defaultValue": "QSK60",
+                "attributeNames": [
+                    "final_em"
+                ]
+            },
+            {
+                "name": "Start Date",
+                "key": "start_date",
+                "type": "dropdown",
+                "isMultiSelect": false,
+                "apiUrl": "/spriced/platform",
+                "functionName": "QuarterYearDropdown",
+                "respKey": "quarterYears",
+                "valueType": "quarter",
+                "customFilters": [
+                    {
+                        "attributeName": "actual_drill_down_tree",
+                        "operator": "IS NOT",
+                        "attributeValue": "NULL"
+                    }
+                ]
+            },
+            {
+                "name": "End Date",
+                "key": "end_date",
+                "type": "dropdown",
+                "isMultiSelect": false,
+                "apiUrl": "/spriced/platform",
+                "functionName": "QuarterYearDropdown",
+                "respKey": "quarterYears",
+                "valueType": "quarter",
+                "customFilters": [
+                    {
+                        "attributeName": "expected_drill_down_tree",
+                        "operator": "IS NOT",
+                        "attributeValue": "NULL"
+                    }
+                ]
+            },
+            {
+                "name": "PHI bubble movement due to",
+                "key": "version",
+                "type": "dropdown",
+                "isMultiSelect": false,
+                "data": [
+                    {
+                        "viewValue": "Both (internal & external)",
+                        "version": "Project+Forecast"
+                    },
+                    {
+                        "viewValue": "Internal (executed projects)",
+                        "version": "Project"
+                    },
+                    {
+                        "viewValue": "External (market forecast)",
+                        "version": "Forecast"
+                    }
+                ]
+            }
+        ]
+    },
+    "buttons": {
+        "label": "Impact of projects on PHI",
+        "type": "navigate",
+        "url": "/impact-on-phi-a-e"
+    },
+    "pageContent": [
+        {
+            "id": "row1",
+            "columns": [
+                {
+                    "widgetId": "widget11",
+                    "type": "quad-bubble-chart",
+                    "title": "Product Fit Vs Financial Significance",
+                    "class": "col-12 col-md-6 col-sm-12 col-lg-8",
+                    "apiUrl": "/spriced/platform",
+                    "functionName": "BubbleData",
+                    "configUrl": "assets/charts-config/quad-bubble-chart.json",
+                    "attributeNames": [
+                        "product_id",
+                        "segment_code",
+                        "market_segment",
+                        "product_details"
+                    ],
+                    "setDrillDown": false,
+                    "updateOnclick": false,
+                    "showYear": false,
+                    "extraKeys": [
+                        {
+                            "compareKey": "expected"
+                        }
+                    ],
+                    "setExtrakey": true,
+                    "deleteKeys": [
+                        "version"
+                    ]
+                },
+                {
+                    "rows": [
+                        {
+                            "id": "startdaterow",
+                            "columns": [
+                                {
+                                    "widgetId": "startdate",
+                                    "type": "tree-drill-down",
+                                    "height": "70vh",
+                                    "title": "Actual to Expected",
+                                    "class": "col-12 col-md-6 col-sm-12 col-lg-12",
+                                    "apiUrl": "/spriced/platform",
+                                    "functionName": "ProductDrillDown",
+                                    "definitionUrl": "assets/definitions.json",
+                                    "editable": false,
+                                    "periodType": "combined",
+                                    "updateOnclick": false,
+                                    "extraKeys": [
+                                        {
+                                            "compareKey": "expected"
+                                        }
+                                    ],
+                                    "setExtrakey": true,
+                                    "deleteKeys": [
+                                        "version"
+                                    ],
+                                    "skipColorLevels": [
+                                        3
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

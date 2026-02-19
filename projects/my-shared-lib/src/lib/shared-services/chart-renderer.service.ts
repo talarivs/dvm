@@ -16,7 +16,20 @@ import { CombinedChartComponent } from '../chart-components/combined-chart/combi
 import { MatSliderComponent } from '../global-components/mat-slider/mat-slider.component';
 import { WaterfallStackChartComponent } from '../chart-components/waterfall-stack-chart/waterfall-stack-chart.component';
 import { InputBoxComponent } from '../global-components/input-box/input-box.component';
-
+import { TableComponent } from '../global-components/table/table.component';
+import { EditableTableComponent } from '../chart-components/editable-table/editable-table.component';
+import { BarBubbleComponent } from '../chart-components/bar-bubble/bar-bubble.component';
+import { LandingPageComponent } from '../../../../my-app/src/app/landing-page/landing-page.component';
+import { DynamicTableComponent } from '../chart-components/dynamic-table/dynamic-table.component';
+import { SideNavbarComponent } from '../chart-components/side-navbar/side-navbar.component';
+import { TreeDrillDownComponent } from '../chart-components/tree-drill-down/tree-drill-down.component';
+import { LegendTableComponent } from '../global-components/legend-table/legend-table.component';
+import { ScatterChartComponent } from '../chart-components/scatter-chart/scatter-chart.component';
+import { ProductScoreConfigComponent } from '../custom-components/product-score-config/product-score-config.component';
+import { TreeChartComponent } from '../chart-components/tree-chart/tree-chart.component';
+import { HorizontalGroupedBarChartComponent } from '../chart-components/horizontal-grouped-bar-chart/horizontal-grouped-bar-chart.component';
+import { StackBarChartComponent } from '../chart-components/stack-bar-chart/stack-bar-chart.component';
+import { SpacerComponent } from '../global-components/spacer/spacer.component';
 
 @Injectable({
     providedIn: 'root'
@@ -64,27 +77,70 @@ export class ChartRendererService {
             case 'drill-down':
                 component = DrillDownComponent;
                 break;
+            case 'tree-drill-down':
+                component = TreeDrillDownComponent;
+                break;
             case 'horizontal-bar-chart':
                 component = HorizontalBarChartComponent;
-                break;    
+                break;
             case 'treemap-chart':
                 component = TreemapChartComponent;
-                break; 
+                break;
             case 'line-column-chart':
                 component = LineColumnChartComponent;
-                break;  
+                break;
             case 'slider':
                 component = MatSliderComponent;
                 break;
             case 'combined-chart':
                 component = CombinedChartComponent;
-                break;  
+                break;
             case 'waterfall-stack':
                 component = WaterfallStackChartComponent;
-                break;     
+                break;
             case 'input-box':
                 component = InputBoxComponent;
-                break;               
+                break;
+            case 'editable-table':
+                component = EditableTableComponent;
+                break;
+            case 'table':
+                component = TableComponent;
+                break;
+            case 'bar-bubble':
+                component = BarBubbleComponent;
+                break;
+            case 'landing':
+                component = LandingPageComponent;
+                break;
+            case 'dynamic-table':
+                component = DynamicTableComponent;
+                break;
+
+            case 'sidebar':
+                component = SideNavbarComponent;
+                break;
+            case 'legend-table':
+                component = LegendTableComponent;
+                break;
+            case 'scatter-chart':
+                component = ScatterChartComponent;
+                break;
+            case 'product-score-config':
+                component = ProductScoreConfigComponent;
+                break;
+            case 'tree-chart':
+                component = TreeChartComponent;
+                break;
+            case 'horizontal-grouped-bar-chart':
+                component = HorizontalGroupedBarChartComponent;
+                break;
+            case 'stack-bar-chart':
+                component = StackBarChartComponent;
+                break;
+            case 'spacer':
+                component = SpacerComponent;
+                break;
             default:
                 console.error(`Unknown chart type: ${type}`);
                 return;

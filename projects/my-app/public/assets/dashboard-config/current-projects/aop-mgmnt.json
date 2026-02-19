@@ -1,0 +1,246 @@
+{
+  "dashboard-name": "AOP Management",
+  "clearGlobalFilters": true,
+  "customFilters": {
+    "content": [
+      {
+        "name": "Segment",
+        "key": "cleaned_vertical",
+        "type": "dropdown",
+        "isMultiSelect": true,
+        "apiUrl": "/spriced/platform",
+        "functionName": "SegmentDropdownRead",
+        "respKey": "segments",
+        "includeMasterFilter": true
+      },
+      {
+        "name": "Platform",
+        "key": "final_em",
+        "type": "dropdown",
+        "isMultiSelect": true,
+        "apiUrl": "/spriced/platform",
+        "functionName": "PlatformDropdownRead",
+        "respKey": "platforms",
+        "dependsOn": "cleaned_vertical",
+        "includeMasterFilter": true
+      },
+      {
+        "name": "Year",
+        "key": "revised_implementation_date",
+        "type": "dropdown",
+        "isMultiSelect": true,
+        "apiUrl": "/spriced/platform",
+        "functionName": "YearDropDownReadService",
+        "respKey": "years",
+        "defaultValue": "2026",
+        "referencedTable" : "ecosystem",
+        "includeMasterFilter": true
+      },
+      {
+        "name": "PPN",
+        "key": "source",
+        "type": "dropdown",
+        "isMultiSelect": true,
+        "extraKeys":["vpcr_type"],
+        "data": [
+          {
+            "viewValue": "Quality",
+            "source": [
+              "Implementation",
+              "PPS",
+              "VPCR"
+            ],
+            "vpcr_type": [
+              "Quality",
+              "PPS/Quality"
+            ]
+          },
+          {
+            "viewValue": "Customer Tailoring",
+            "source": [
+              "VPCR",
+              "VPI"
+            ],
+            "vpcr_type": [
+              "Customer Tailoring"
+            ]
+          },
+          {
+            "viewValue": "Manufacturing",
+            "source": [
+              "VPCR"
+            ],
+            "vpcr_type": [
+              "Manufacturing"
+            ]
+          },
+          {
+            "viewValue": "Sourcing",
+            "source": [
+              "VPCR"
+            ],
+            "vpcr_type": [
+              "Sourcing"
+            ]
+          },
+          {
+            "viewValue": "Others",
+            "source": [
+              "Field Action Plan"
+            ],
+            "vpcr_type": [
+              "FAP"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "pageContent": [
+    {
+      "id": "row1",
+      "columns": [
+        {
+          "widgetId": "widget1",
+          "type": "dynamic-table",
+          "class": " col-12 col-md-12 col-sm-12 col-lg-12",
+          "apiUrl": "/spriced/platform",
+          "respKey": "projectList",
+          "functionName": "AopListReadService",
+          "attributeNames": [
+            "title",
+            "vpcr_number",
+            "cleaned_vertical",
+            "final_em",
+            "source",
+            "vpcr_type",
+            "new_carryover",
+            "total_cost",
+            "project_need",
+            "final_score",
+            "status_cleaned",
+            "comment",
+            "zone",
+            "final_phi_parameter"
+          ],
+          "headers": [
+            {
+              "name": "Project Title",
+              "text_align": "left",
+              "prop": "title",
+              "width": 600,
+              "editable": false
+            },
+            {
+              "name": "Segment",
+              "prop": "cleaned_vertical",
+              "width": 160,
+              "editable": false
+            },
+            {
+              "name": "Platform",
+              "prop": "final_em",
+              "editable": false
+            },
+            {
+              "name": "Zone",
+              "prop": "zone",
+              "width": 150,
+              "editable": false
+            },
+            {
+              "name": "Project Type",
+              "prop": "vpcr_type",
+              "editable": false
+            },
+            {
+              "name": "Project Number",
+              "prop": "vpcr_number",
+              "editable": false
+            },
+            {
+              "name": "New/Carry Over",
+              "prop": "new_carryover",
+              "editable": false
+            },
+            {
+              "name": "Estimated Total Spend ($)",
+              "prop": "total_cost",
+              "editable": false,
+              "width": 240,
+              "type": "number"
+            },
+            {
+              "name": "PHI parameter impacted",
+              "prop": "final_phi_parameter",
+              "editable": false,
+              "width": 280,
+              "info": true
+              
+            },
+            {
+              "name": "Project Need",
+              "prop": "project_need",
+              "editable": false
+            },
+            {
+              "name": "Project Score",
+              "prop": "final_score",
+              "editable": false,
+              "auto": true,
+              "info": true,
+              "width": 230,
+              "tooltip": "imageTooltip",
+              "tooltipUrl": "assets/images/projectscore.png"
+            },
+            {
+              "name": "Score Error Message",
+              "prop": "score_error_message",
+              "editable": false,
+              "type": "number",
+              "auto": true,
+              "width": 230
+            },
+            {
+              "name": "Project Source",
+              "prop": "sourceEntity",
+              "editable": false
+            },
+            {
+              "name": "Actual Sales (User Input)",
+              "prop": "user_sales",
+              "editable": true,
+              "type": "number"
+            },
+            {
+              "name": "Remarks",
+              "prop": "comment",
+              "editable": false,
+              "width": 700
+            }
+          ],
+          "editMode": true,
+          "editRoles": [
+            "g_CPHM_phi_product_managers",
+            "g_CPHM_phi_admin"
+          ],
+          "includeMasterFilter": true,
+          "downloadDataUrl": "/phe/spriced/application/export",
+          "downloadFunctionName": "ExcelExportAOPService",
+          "downloadRequestKey": "true",
+          "note": [
+            "All projects with spend <$50k have been categorized as Business continuity projects",
+            "Year refers to the probable implementation period"
+          ],
+          "highlightKey": "total_cost",
+          "saveUrl": "/spriced/platform",
+          "saveFunction": "UserRevenueInsertUpdateService",
+          "saveKey": "user_revenue",
+          "buttons":["download","refresh"],
+          "totalBudget":true,
+          "availableBudget":true
+        }
+      ]
+    }
+  ]
+}

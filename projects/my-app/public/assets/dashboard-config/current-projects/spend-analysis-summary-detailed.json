@@ -1,0 +1,246 @@
+{
+    "dashboard-name": "Spends Summary - Where is the budget being used (2025 Q3)-Clarity",
+    "clearGlobalFilters": true,
+    "customFilters": {
+        "content": [
+            {
+                "name": "Segment",
+                "key": "cleaned_vertical",
+                "type": "dropdown",
+                "isMultiSelect": true,
+                "apiUrl": "/spriced/platform",
+                "functionName": "SegmentDropdownRead",
+                "respKey": "segments",
+                "includeMasterFilter": true
+            },
+            {
+                "name": "Platform",
+                "key": "final_em",
+                "type": "dropdown",
+                "isMultiSelect": true,
+                "apiUrl": "/spriced/platform",
+                "functionName": "PlatformDropdownRead",
+                "respKey": "platforms",
+                "dependsOn": "cleaned_vertical",
+                "includeMasterFilter": true
+            },
+            {
+                "name": "Year",
+                "key": "new_year",
+                "type": "dropdown",
+                "isMultiSelect": true,
+                "apiUrl": "/spriced/platform",
+                "functionName": "YearDropDownReadService",
+                "respKey": "years",
+                "defaultValue": "2026",
+                "includeMasterFilter": true
+            },
+            {
+                "name": "Project Type",
+                "key": "source",
+                "type": "dropdown",
+                "isMultiSelect": true,
+                "apiUrl": "/spriced/platform",
+                "functionName": "SourceDropdownReadService",
+                "respKey": "sources",
+                "defaultValue": [
+                    "VPCR"
+                ],
+                "includeMasterFilter": true,
+                "resetToDefaultOnReset": true
+            },
+            {
+                "name": "Project Status",
+                "key": "vpcr_status_open_closed_hold",
+                "type": "dropdown",
+                "isMultiSelect": true,
+                "apiUrl": "/spriced/platform",
+                "functionName": "VpcrStatusDropdownReadService",
+                "respKey": "vpcrStatus",
+                "includeMasterFilter": true
+            }
+        ]
+    },
+    "pageContent": [
+        {
+            "id": "row2",
+            "columns": [
+                {
+                    "widgetId": "widget1",
+                    "type": "line-column-chart",
+                    "title": "Spends by Project Category",
+                    "class": "col-12 col-md-6 col-sm-12 col-lg-6",
+                    "apiUrl": "/spriced/platform",
+                    "functionName": "SpendsAnalysisRead",
+                    "key": "vpcr_type",
+                    "responseKey": "spendsForSource",
+                    "series": [
+                        {
+                            "name": "Number of Projects",
+                            "type": "bar",
+                            "yAxisIndex": 0,
+                            "dataKey": "number_of_projects",
+                            "color": "#3F3F3F"
+                        },
+                        {
+                            "name": "Spend (in $M)",
+                            "type": "line",
+                            "yAxisIndex": 1,
+                            "dataKey": "spend_in_m",
+                            "color": "#d9291e"
+                        }
+                    ],
+                    "includeMasterFilter": true
+                },
+                {
+                    "widgetId": "widget2",
+                    "type": "line-column-chart",
+                    "title": "Spends by Segment",
+                    "class": "col-12 col-md-6 col-sm-12 col-lg-6",
+                    "apiUrl": "/spriced/platform",
+                    "responseKey": "spendsForSegment",
+                    "functionName": "SpendsAnalysisRead",
+                    "key": "cleaned_vertical",
+                    "series": [
+                        {
+                            "name": "Number of Projects",
+                            "type": "bar",
+                            "yAxisIndex": 0,
+                            "dataKey": "number_of_projects",
+                            "color": "#3F3F3F"
+                        },
+                        {
+                            "name": "Spend (in $M)",
+                            "type": "line",
+                            "yAxisIndex": 1,
+                            "dataKey": "spend_in_m",
+                            "color": "#d9291e"
+                        }
+                    ],
+                    "includeMasterFilter": true
+                }
+            ]
+        },
+        {
+            "id": "row3",
+            "columns": [
+
+                
+                {
+                    "widgetId": "widget3",
+                    "type": "line-column-chart",
+                    "title": "Spends by Zones",
+                    "class": "col-12 col-md-6 col-sm-12 col-lg-6",
+                    "apiUrl": "/spriced/platform",
+                    "functionName": "SpendsAnalysisRead",
+                    "key": "zone",
+                    "responseKey": "spendsForZone",
+                    "series": [
+                        {
+                            "name": "Number of Projects",
+                            "type": "bar",
+                            "yAxisIndex": 0,
+                            "dataKey": "number_of_projects",
+                            "color": "#3F3F3F"
+                        },
+                        {
+                            "name": "Spend (in $M)",
+                            "type": "line",
+                            "yAxisIndex": 1,
+                            "dataKey": "spend_in_m",
+                            "color": "#d9291e"
+                        }
+                    ],
+                    "includeMasterFilter": true
+                },
+                {
+                    "widgetId": "widget4",
+                    "type": "line-column-chart",
+                    "title": "Spends by Range",
+                    "class": "col-12 col-md-6 col-sm-12 col-lg-6",
+                    "apiUrl": "/spriced/platform",
+                    "functionName": "SpendsAnalysisRead",
+                    "key": "range",
+                    "responseKey": "spendsForRange",
+                    "series": [
+                        {
+                            "name": "Number of Projects",
+                            "type": "bar",
+                            "yAxisIndex": 0,
+                            "dataKey": "number_of_projects",
+                            "color": "#3F3F3F"
+                        },
+                        {
+                            "name": "Spend (in $M)",
+                            "type": "line",
+                            "yAxisIndex": 1,
+                            "dataKey": "spend_in_m",
+                            "color": "#d9291e"
+                        }
+                    ],
+                    "includeMasterFilter": true
+                }
+            ]
+        },
+        {
+            "id": "row4",
+            "columns": [
+                {
+                    "widgetId": "widget6",
+                    "type": "line-column-chart",
+                    "title": "Spends by Model",
+                    "class": "col-12 col-md-6 col-sm-12 col-lg-6",
+                    "apiUrl": "/spriced/platform",
+                    "functionName": "SpendsAnalysisRead",
+                    "key": "final_em",
+                    "responseKey": "spendsForModel",
+                    "enableScroll": false,
+                    "series": [
+                        {
+                            "name": "Number of Projects",
+                            "type": "bar",
+                            "yAxisIndex": 0,
+                            "dataKey": "number_of_projects",
+                            "color": "#3F3F3F"
+                        },
+                        {
+                            "name": "Spend (in $M)",
+                            "type": "line",
+                            "yAxisIndex": 1,
+                            "dataKey": "spend_in_m",
+                            "color": "#d9291e"
+                        }
+                    ],
+                    "includeMasterFilter": true
+                },
+                {
+                    "widgetId": "widget5",
+                    "type": "line-column-chart",
+                    "title": "Spends by Portfolio",
+                    "class": "col-12 col-md-6 col-sm-12 col-lg-6",
+                    "apiUrl": "/spriced/platform",
+                    "responseKey": "spendsForPortfolio",
+                    "functionName": "SpendsAnalysisRead",
+                    "key": "portfolio",
+                    "series": [
+                        {
+                            "name": "Number of Projects",
+                            "type": "bar",
+                            "yAxisIndex": 0,
+                            "dataKey": "number_of_projects",
+                            "color": "#3F3F3F"
+                        },
+                        {
+                            "name": "Spend (in $M)",
+                            "type": "line",
+                            "yAxisIndex": 1,
+                            "dataKey": "spend_in_m",
+                            "color": "#d9291e"
+                        }
+                    ],
+                    "includeMasterFilter": true
+                }
+            ]
+        }
+    ]
+}

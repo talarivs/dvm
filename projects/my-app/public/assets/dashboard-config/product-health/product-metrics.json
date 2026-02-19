@@ -1,0 +1,114 @@
+{
+  "dashboard-name": "Product Metrics",
+  "clearGlobalFilters": true,
+  "legendTable": {
+    "title": "My Legend",
+    "columns": 2,
+    "rows": 2,
+    "options": [
+      "MIN - Mining",
+      "OG - Oil & Gas",
+      "MX- Marine",
+      "G - Gas"
+    ]
+  },
+  "customFilters": {
+    "content": [
+      {
+        "name": "Segment",
+        "key": "cleaned_vertical",
+        "type": "dropdown",
+        "isMultiSelect": true,
+        "apiUrl": "/spriced/platform",
+        "functionName": "DropdownMarketSegmentRead",
+        "respKey": "segments",
+        "attributeNames": [
+          "cleaned_vertical"
+        ]
+      },
+      {
+        "name": "Platform",
+        "key": "final_em",
+        "type": "dropdown",
+        "isMultiSelect": true,
+        "apiUrl": "/spriced/platform",
+        "functionName": "DropdownEngineModelRead",
+        "respKey": "engineModels",
+        "dependsOn": "cleaned_vertical",
+        "attributeNames": [
+          "final_em"
+        ]
+      },
+      {
+        "name": "Status",
+        "key": "status",
+        "type": "dropdown",
+        "isMultiSelect": true,
+        "data": [
+          {
+            "status": "exceeds",
+            "viewValue": "Exceeds Expectation"
+          },
+          {
+            "status": "meets",
+            "viewValue": "Meets Expectation"
+          },
+          {
+            "status": "under",
+            "viewValue": "Under Performing"
+          }
+        ]
+      }
+    ]
+  },
+  "buttons": {
+    "label": "Status Details",
+    "type": "popup"
+  },
+  "pageContent": [
+    {
+      "id": "row1",
+      "columns": [
+        {
+          "widgetId": "widget11",
+          "type": "quad-bubble-chart",
+          "title": "Product Fit Vs Financial Significance",
+          "class": "col-12 col-md-6 col-sm-12 col-lg-12",
+          "onClick": "col-12 col-md-6 col-sm-12 col-lg-8",
+          "apiUrl": "/spriced/platform",
+          "functionName": "ProductMetricsBubble",
+          "drilldownUrl": "/spriced/platform",
+          "drillDownFunctionName": "DrillDownService",
+          "configUrl": "assets/charts-config/quad-bubble-chart.json",
+          "attributeNames": [
+            "product_id",
+            "segment_code",
+            "market_segment",
+            "product_details"
+          ],
+          "status": true,
+          "download": true,
+          "resize": true,
+          "updateOnclick": true,
+          "showYear": true,
+          "note1": true,
+          "deleteKeys": [
+            "status"
+          ]
+        },
+        {
+          "widgetId": "widget12",
+          "type": "tree-drill-down",
+          "value": "responseData",
+          "class": "col-12 col-md-6 col-sm-12 col-lg-4",
+          "apiUrl": "assets/charts-config/tree.json",
+          "definitionUrl": "assets/definitions.json",
+          "editable": false,
+          "showOnSelectionOf": "widget11",
+          "close": "true",
+          "updateOnclick": true
+        }
+      ]
+    }
+  ]
+}

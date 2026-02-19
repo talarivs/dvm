@@ -1,0 +1,114 @@
+{
+    "dashboard-name": "Spends Summary - Where is the budget being used (2025 Q4)- AOP Dashboard",
+    "pageContent": [
+        {
+            "id": "row1",
+            "columns": [
+                {
+                    "widgetId": "stackedbarchart",
+                    "type": "stack-bar-chart",
+                    "title": "Spend by PPN in $M",
+                    "class": "col-12 col-md-6 col-sm-12 col-lg-8",
+                    "apiUrl": "assets/charts-config/stack-bar-config.json",
+                    "xAxis": "data.category",
+                    "yAxis": "value",
+                    "series": "data.value"
+                },
+                {
+                    "class": " col-12 col-md-6 col-sm-12 col-lg-4",
+                    "widgetId": "cardRow",
+                    "rows": [
+                        {
+                            "widgetId": "spacer1",
+                            "type": "spacer",
+                            "height": "60px"
+                        },
+                        {
+                            "columns": [
+                                
+                                {
+                                    "widgetId": "total",
+                                    "type": "number-stats",
+                                    "key": "total",
+                                    "title": "Total",
+                                    "class": "col-12 col-md-12 col-sm-12 col-lg-6",
+                                    "bgColor": "rgb(240, 240, 240)",
+                                    "apiUrl": "assets/charts-config/numberstat.json",
+                                    "prefix": "$",
+                                    "suffix": "M",
+                                    "useFormatStat": true
+                                }
+                            ]
+                        },
+                        {
+                            "widgetId": "spacer1",
+                            "type": "spacer",
+                            "height": "40px"
+                        },
+                        {
+                            "columns": [
+                                {
+                                    "widgetId": "cardCT",
+                                    "type": "number-stats",
+                                    "key": "Customer Tailoring",
+                                    "title": "Customer Tailoring",
+                                    "class": "col-12 col-md-12 col-sm-12 col-lg-6",
+                                    "bgColor": "rgb(240, 240, 240)",
+                                    "apiUrl": "assets/charts-config/numberstat.json",
+                                    "prefix": "$",
+                                    "suffix": "M",
+                                    "useFormatStat": true
+                                },
+                                {
+                                    "widgetId": "cardManufacturing",
+                                    "type": "number-stats",
+                                    "key": "Manufacturing",
+                                    "title": "Manufacturing",
+                                    "class": "col-12 col-md-12 col-sm-12 col-lg-6",
+                                    "bgColor": "rgb(240, 240, 240)",
+                                    "apiUrl": "assets/charts-config/numberstat.json",
+                                    "prefix": "$",
+                                    "suffix": "M",
+                                    "useFormatStat": true
+                                }
+                            ]
+                        },
+                        {
+                            "widgetId": "spacer2",
+                            "type": "spacer",
+                            "height": "40px"
+                        },
+                        {
+                            "columns": [
+                                {
+                                    "widgetId": "cardQuality",
+                                    "type": "number-stats",
+                                    "key": "Quality",
+                                    "title": "Quality",
+                                    "class": "col-12 col-md-12 col-sm-12 col-lg-6",
+                                    "bgColor": "rgb(240, 240, 240)",
+                                    "apiUrl": "assets/charts-config/numberstat.json",
+                                    "prefix": "$",
+                                    "suffix": "M",
+                                    "useFormatStat": true
+                                },
+                                {
+                                    "widgetId": "cardSourcing",
+                                    "type": "number-stats",
+                                    "key": "Sourcing",
+                                    "title": "Sourcing",
+                                    "class": "col-12 col-md-12 col-sm-12 col-lg-6",
+                                    "bgColor": "rgb(240, 240, 240)",
+                                    "apiUrl": "assets/charts-config/numberstat.json",
+                                    "prefix": "$",
+                                    "suffix": "M",
+                                    "useFormatStat": true
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

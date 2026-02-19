@@ -361,21 +361,22 @@ export class CombinedChartComponent implements AfterViewInit, OnDestroy {
         // Save selection
         this.selectedBubbleIndex = seriesIndex;
         this.selectedDataIndex = dataIndex;
+        
         // Filtering logic
         this.globalFilterService.updateFilterSelection(
           'customer_spec',
           [params.data.customer_spec],
           false,
-          this.widgetId
+          this.widgetId,
+          false
         );
         this.globalFilterService.updateFilterSelection(
           'id',
           [params.data.id],
           false,
-          this.widgetId
+          this.widgetId,
+          true
         );
-        // Optional: if you want to drilldown
-        // this.setDrilldown?.(params.data.name);
       }
     });
   }

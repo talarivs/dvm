@@ -1,0 +1,367 @@
+.tabs-wrapper {
+  display: flex;
+  flex-direction: column;
+  /* stack tabs and description */
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.custom-tab-container {
+  display: flex;
+  border: 1.5px solid #ccc;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.custom-tab {
+  padding: 2px 40px;
+  font-weight: bold;
+  background: white;
+  color: black;
+  cursor: pointer;
+  user-select: none;
+  border-right: 1px solid #ccc;
+  width: 400px;
+  text-align: center;
+}
+
+.custom-tab:last-child {
+  border-right: none;
+}
+
+.custom-tab.active {
+  background: #2b3846e0;
+  color: #fff;
+}
+
+.tab-description-wrapper {
+  margin-top: 5px;
+  text-align: center;
+}
+
+.tab-description {
+  font-size: 12px;
+  color: gray;
+  font-weight: 800;
+  border-top: 1px solid lightgrey;
+  border-right: 1px solid lightgrey;
+  text-align: center;
+}
+
+::ng-deep .ngx-datatable.material .datatable-header .datatable-header-cell {
+  padding: 0.1rem 1.2rem !important;
+}
+
+::ng-deep .ngx-datatable.fixed-header .datatable-header .datatable-header-inner .datatable-header-cell {
+  color: #ffff;
+  font-size: 15px;
+  background-color: #1f1e1e;
+  border-right: 1px solid white;
+  font-weight: 600;
+}
+
+::ng-deep .ngx-datatable.material .datatable-body .datatable-body-row .datatable-body-cell {
+  font-size: 14px;
+  border-right: 1px dotted lightgray;
+  // text-align: center;
+  font-weight: 500;
+}
+
+::ng-deep .ngx-datatable {
+  .sortable .sort-btn:before {
+    font-family: data-table;
+    content: "\21F5";
+  }
+
+  .sortable .sort-btn.datatable-icon-down:before {
+    content: "\2193";
+  }
+
+  .sortable .sort-btn.datatable-icon-up:before {
+    content: "\2191";
+  }
+}
+
+::ng-deep .ngx-datatable .datatable-header .datatable-header-cell .sort-btn {
+  float: right;
+  padding-top: 2.5px;
+}
+
+::ng-deep .ngx-datatable .datatable-header .datatable-header-cell .datatable-header-cell-template-wrap {
+  display: flex;
+  justify-content: space-between;
+}
+
+::ng-deep .datatable-row-odd {
+  background-color: #f0f0f0;
+}
+
+::ng-deep .datatable-row-even {
+  background-color: #ffff;
+}
+
+::ng-deep .ngx-datatable.material .datatable-body-cell {
+  white-space: normal !important;
+  word-break: break-word !important;
+  overflow-wrap: anywhere !important;
+}
+
+::ng-deep .ngx-datatable.material .datatable-body {
+  height: 55vh !important;
+  overflow-y: scroll;
+}
+
+.table-body-wrapper {
+  position: relative;
+}
+
+.spinner-overlay {
+  position: absolute;
+  top: 0;
+  /* top of the table body */
+  left: 0;
+  width: 100%;
+  height: 100%;
+  /* covers only the table body */
+  background: rgba(255, 255, 255, 0.6);
+  /* semi-transparent overlay */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+}
+
+.table-toolbar {
+  display: flex;
+  align-items: center;
+  padding: 1px;
+  background: #2b2b2b;
+  color: #fff;
+  border-radius: 4px 4px 0px 0px;
+  border-bottom: 1px solid #fff;
+  gap: 4px;
+}
+
+.auto-column-header {
+  background-color: #660505 !important;
+}
+
+.toolbar-title {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.deleted-cell {
+  background-color: #ffe5e5;
+  /* light red */
+  color: #888;
+  /* gray text */
+  text-decoration: line-through;
+  /* optional */
+  opacity: 0.7;
+  /* faded look */
+}
+
+.toolbar-item {
+  border-left: 1px solid #ccc;
+  padding-left: 2px;
+}
+
+.budget-item {
+  display: flex;
+  align-items: center;
+  color: #fff;
+  gap: 1rem;
+}
+
+.budget-item label {
+  font-weight: 600;
+  font-size: 14px;
+  color: #fff;
+}
+
+.budget-box {
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background-color: #f9f9f9;
+  width: 80px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 500;
+  color: #000;
+}
+
+.tool-box {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cell-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 4px 8px;
+}
+
+.cdk-overlay-pane {
+  max-width: none !important;
+  max-height: none !important;
+}
+
+::ng-deep .mtx-mdc-tooltip-surface {
+  max-width: none !important;
+  max-height: none !important;
+  width: auto !important;
+  height: auto !important;
+  overflow: visible !important;
+}
+
+.rednote {
+  font-size: 14px;
+  margin-right: 1rem;
+  margin-left: 0.5rem;
+  color: #d50f0f;
+  font-style: italic;
+}
+.note {
+  font-size: 14px;
+  margin-top: 4px;
+  color: #020202;
+  font-style: italic;
+}
+
+::ng-deep .auto-header {
+  font-style: italic !important;
+}
+
+::ng-deep .align-left {
+  text-align: left !important;
+}
+
+::ng-deep .align-center {
+  text-align: center !important;
+}
+
+::ng-deep .align-right {
+  text-align: right !important;
+}
+
+/* Make checkbox background white */
+::ng-deep .mdc-checkbox .mdc-checkbox__background {
+  background-color: white !important;
+  border: 2px solid #000 !important;
+  /* keep a border for visibility */
+}
+
+/* Make checkmark black (or any visible color) */
+::ng-deep .mdc-checkbox .mdc-checkbox__checkmark {
+  color: black !important;
+  stroke: black !important;
+  fill: black !important;
+}
+
+.icon {
+  cursor: pointer;
+  font-size: 15px;
+  padding-top: 0.3rem;
+  margin-left: 6px;
+}
+
+::ng-deep .mat-mdc-menu-content {
+  background-color: white !important;
+}
+
+.icon.active-filter {
+  color: #1976d2;
+  font-weight: bold;
+  transform: scale(1.1);
+  transition: all 0.2s ease;
+}
+
+::ng-deep .budget-item .mdc-label {
+  color: white !important;
+}
+
+::ng-deep .highlight-row {
+  background-color: #5a87be !important;
+  transition: background-color 0.3s ease;
+}
+
+/* Compact Material form field for table cells */
+::ng-deep .multi-select-cell .cell-input.mat-mdc-form-field {
+  width: 100%;
+  margin: -2px;
+}
+
+::ng-deep .multi-select-cell .cell-input .mat-mdc-text-field-wrapper {
+  padding: 0 8px !important;
+  height: 28px !important;
+  min-height: 28px !important;
+  align-items: center !important;
+}
+
+::ng-deep .multi-select-cell .cell-input .mat-mdc-form-field-infix {
+  padding: 0 !important;
+  min-height: 24px !important;
+}
+
+::ng-deep .multi-select-cell .cell-input .mat-mdc-select-trigger {
+  height: 24px !important;
+  font-size: 13px !important;
+  line-height: 24px !important;
+}
+
+::ng-deep .multi-select-cell .cell-input .mat-mdc-form-field-subscript-wrapper {
+  display: none !important;
+}
+
+/* Highlight unmatched dropdown options */
+
+::ng-deep .mat-mdc-option.unmatched-option.mdc-list-item--selected .mdc-list-item__primary-text {
+  color: #e53935 !important;
+  font-style: italic;
+  font-weight: 600;
+}
+
+
+::ng-deep .unmatched-option {
+  color: #e53935 !important;
+  font-weight: 600;
+  font-style: italic;
+}
+
+/* Highlight entire cell when invalid (non-blank unmatched values) */
+.invalid-cell mat-form-field {
+  border: 2px solid #e53935 !important;
+  border-radius: 6px;
+  background-color: #ffebee;
+}
+
+.invalid-cell mat-form-field:hover {
+  box-shadow: 0 0 6px rgba(229, 57, 53, 0.6);
+}
+
+.invalid-cell-input
+{
+  border: 2px solid #e53935 !important;
+  border-radius: 6px;
+  background-color: #ffebee;
+}
+
+.active-filter {
+  color: #d32f2f !important;   // red highlight when active
+}
+
+.highlight-red {
+  color: red;
+  font-weight: 600;
+}
+
+.highlight-green {
+  color: green;
+  font-weight: 600;
+}

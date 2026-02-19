@@ -10,3 +10,237 @@
   ));
 
 @import "@ng-select/ng-select/themes/default.theme.css";
+
+
+
+
+
+//temp styles
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.mat-mdc-select-panel {
+  background-color: #ffffff !important;
+}
+
+.mat-mdc-dialog-surface {
+  border-radius: 0px !important;
+}
+
+
+.mtx-mdc-tooltip-surface 
+{
+  background-color: transparent !important;
+
+}
+.mat-mdc-tooltip {
+  border-radius: 8px;
+  padding: 4px 8px;
+  font-size: 12px;
+  color: #ffffff;
+  font-weight: 800 !important;
+  white-space: pre-line;
+}
+
+.mdc-tooltip--multiline .mat-mdc-tooltip-surface {
+  background-color: #000 !important;
+}
+
+.head {
+  color: #000;
+  font-weight: bold;
+  font-size: 22px;
+}
+
+mat-content.mat-content-hide-toggle {
+  margin-right: 5px;
+}
+
+.singlerow {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.mat-pseudo-checkbox-full.mat-pseudo-checkbox-checked,
+.mat-pseudo-checkbox-full.mat-pseudo-checkbox-indeterminate {
+  background-color: #6995db !important;
+  color: #ffff;
+}
+
+.fullpage-scroll {
+  min-width: 1280px; // or your minimum safe width
+  min-height: 92vh;
+  overflow: auto;
+}
+
+
+
+::ng-deep .mtx-mdc-tooltip-panel {
+  max-width: unset !important;
+  max-height: unset !important;
+  overflow: visible !important;
+  z-index: 3000 !important;
+  background: white;
+}
+
+//////////////////////////////
+//Table
+/////////////////////////////
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+  th,
+  td {
+    border: 1px solid #e0e0e0 !important;
+    text-align: center !important;
+  }
+
+  th {
+    background-color: #2B2B2B !important;
+    color: white;
+    font-weight: 600;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+  }
+
+  td {
+    background-color: #fafafa;
+    font-weight: 500;
+  }
+
+  tr:hover td {
+    background-color: #f1f1f1;
+  }
+}
+
+.mat-mdc-header-row {
+  // line-height: 10px !important;
+  height: 26px !important;
+}
+
+.mat-mdc-footer-row td{
+  font-weight: 600 !important;
+  text-align: center !important;
+  background-color: #fafafa !important;
+}
+
+.mat-mdc-row {
+  height: 40px !important;
+}
+
+////////////////////////////////
+html,
+body {
+  height: 100%;
+  overscroll-behavior-x: none;
+}
+
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+
+.btn {
+    background: #c4312b;
+    color: white;
+    height: 35px;
+    padding: 3px;
+    border-radius: 4px;
+    width: 150px;
+    box-shadow: none !important;
+}
+.reset {
+  background: #2b3846;
+  color: white;
+  height: 35px;
+  padding: 3px;
+  border-radius: 4px;
+  width: 150px;
+  box-shadow: none !important;
+}
+.tabs-wrapper {
+  display: flex;
+  justify-content: center; 
+  margin-bottom: 1rem;
+}
+
+.custom-tab-container {
+  display: inline-flex;
+  border: 1.5px solid #ccc;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.custom-tab {
+  padding: 2px 40px;
+  font-weight: bold;
+  background: white;
+  color: black;
+  cursor: pointer;
+  user-select: none;
+  border-right: 1px solid #ccc;
+  width: 200px;
+  text-align: center;
+}
+
+.custom-tab:last-child {
+  border-right: none;
+}
+
+.custom-tab.active {
+  background: #2b3846e0;
+  color: #fff;
+}
+
+::ng-deep .snackbar-success {
+  background-color: #4caf50 !important;
+  color: #fff;
+  z-index: 2000 !important;
+}
+
+::ng-deep .snackbar-error {
+  background-color: #f44336 !important;
+  color: #fff;
+  z-index: 2000 !important;
+}
+
+.legend-table {
+  border-collapse: collapse;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  font-size: 13px;
+  padding: 10px;
+  margin: 0;
+}
+.legend-cell {
+  padding: 6px 5px;
+  white-space: nowrap;
+  vertical-align: middle;
+  text-align: left !important;
+}
+
+.note {
+  font-size: 13px;
+  color: #666;
+  font-style: italic;
+}
+
+////////////////////////////////
+/// 
+.mat-mdc-badge .mdc-badge__content {
+  background-color: #fff !important;
+  color: #d32f2f !important;   /* red number */
+  border: 2px solid #d32f2f;
+}
+
+

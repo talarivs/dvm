@@ -1,78 +1,63 @@
 import { CommonModule } from '@angular/common';
-import { HttpClient } from '@angular/common/http';
-import { Component, ViewChild } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { MatSidenavModule } from '@angular/material/sidenav';
+import { GlobalFilterComponent } from '../../global-components/global-filter/global-filter.component';
 import { MatIconModule } from '@angular/material/icon';
-import { MatListModule } from '@angular/material/list';
-import { MatSidenav, MatSidenavModule } from '@angular/material/sidenav';
-import { MatToolbarModule } from '@angular/material/toolbar';
-import { MatTooltipModule } from '@angular/material/tooltip';
-import { Router, RouterModule } from '@angular/router';
-import { KeycloakService } from 'keycloak-angular';
+import { ConfigService } from '../../../lib/shared-services/config.service';
 
 @Component({
   selector: 'app-side-navbar',
+  standalone: true,
   imports: [
     CommonModule,
-    MatIconModule,
-    MatSidenavModule,
-    MatToolbarModule,
-    MatListModule,
-    MatTooltipModule,
-    RouterModule,
+    GlobalFilterComponent,
+    MatIconModule
   ],
   templateUrl: './side-navbar.component.html',
   styleUrl: './side-navbar.component.scss',
 })
-export class SideNavbarComponent {
-  isExpanded = true;
-  showSubmenu: boolean = false;
-  isShowing = false;
-  showSubSubMenu: boolean = false;
-  isCollapsed = true;
-  windowWidth = window.innerWidth;
-  username!: string;
+export class SideNavbarComponent implements OnInit {
+  filters: any;
 
-  menuItems: any[] = [];
-
-  constructor(
-    private http: HttpClient,
-    private keycloakService: KeycloakService
-  ) {}
-
-  async ngOnInit(): Promise<void> {
-    const isLoggedIn = await this.keycloakService.isLoggedIn();
-    if (isLoggedIn) {
-      const userDetails = await this.keycloakService.loadUserProfile();
-      this.username =
-        `${userDetails?.firstName} ${userDetails?.lastName}`.trim() || 'user';
-    }
-    this.loadSidenavConfig();
-  }
-  async logout(): Promise<void> {
-    await this.keycloakService.logout(window.location.origin);
-    localStorage.clear();
+  constructor(private service: ConfigService) {}
+  // constructor(
+  //   private router: Router,
+  //   private keycloakService: KeycloakService,
+  //   private cdr: ChangeDetectorRef,
+  //   private service: ConfigService
+  // ) {
+  //   this.menu = this.service.getMenuItems();
+  //   this.getQuarter();
+  //   Object.keys(this.menu).forEach(mainMenu => {
+  //     this.mapRoutesRecursive(this.menu[mainMenu], mainMenu);
+  //   });
+  ngOnInit(): void {
+    this.loadFilters();
   }
 
-  loadSidenavConfig() {
-    this.http
-      .get<any[]>('assets/side-navbar-config/sidenav.config.json')
-      .subscribe((data) => {
-        this.menuItems = data;
-      });
+  loadFilters() {
+    this.filters = { layout: 'columns',year_filter:false
+ };
   }
+   openHelpPdf() {
+    let key: any = localStorage.getItem("key") || 'home'
 
-  toggleSidebar() {
-    this.isCollapsed = !this.isCollapsed;
-  }
+    // if (this.currentRoute == '/landing-page') {
+    //   key = 'home';
+    // }
+    console.log('PDF Key:', key);
+    this.service.getPdf('home').subscribe((blob: Blob) => {
+      const url = window.URL.createObjectURL(blob);
 
-  mouseenter() {
-    if (!this.isExpanded) {
-      this.isShowing = true;
-    }
-  }
-  mouseleave() {
-    if (!this.isExpanded) {
-      this.isShowing = false;
-    }
+      // Open in new tab
+      window.open(url, '_blank');
+
+      // Download as well
+      // const a = document.createElement('a');
+      // a.href = url;
+      // a.download = `${this.key}.pdf`;
+      // a.click();
+      // window.URL.revokeObjectURL(url);
+    });
   }
 }

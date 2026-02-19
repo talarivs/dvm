@@ -1,0 +1,77 @@
+{
+  "dashboard-name": "Basic Simulation",
+  "clearGlobalFilters": true,
+  "notes": [
+    "S_QSKXX_SEG is the simulated bubble.",
+    "To view simulation changes, please change values for factors lowest in the hierarchy"
+  ],
+  "customFilters": {
+    "content": [
+      {
+        "name": "Segment",
+        "key": "cleaned_vertical",
+        "type": "dropdown",
+        "isMultiSelect": false,
+        "apiUrl": "/spriced/platform",
+        "functionName": "DropdownMarketSegmentRead",
+        "respKey": "segments",
+        "attributeNames": [
+          "cleaned_vertical"
+        ],
+        "defaultValue": "Mining"
+      },
+      {
+        "name": "Platform",
+        "key": "final_em",
+        "type": "dropdown",
+        "isMultiSelect": false,
+        "apiUrl": "/spriced/platform",
+        "functionName": "DropdownEngineModelRead",
+        "respKey": "engineModels",
+        "dependsOn": "cleaned_vertical",
+        "attributeNames": [
+          "final_em"
+        ],
+        "defaultValue": "QSK60"
+      }
+    ]
+  },
+  "pageContent": [
+    {
+      "id": "row1",
+      "columns": [
+        {
+          "widgetId": "widget11",
+          "type": "quad-bubble-chart",
+          "title": "Product Fit Vs Financial Significance",
+          "class": "col-12 col-md-6 col-sm-12 col-lg-8",
+          "apiUrl": "/spriced/platform",
+          "functionName": "ProductMetricsBubble",
+          "drilldownUrl": "/spriced/platform",
+          "drillDownFunctionName": "DrillDownService",
+          "configUrl": "assets/charts-config/quad-bubble-chart.json",
+          "attributeNames": [
+            "product_id",
+            "segment_code",
+            "market_segment",
+            "product_details"
+          ],
+          "status": false,
+          "setDrillDown": true,
+          "updateOnclick": true,
+          "showYear": true
+        },
+        {
+          "widgetId": "widget12",
+          "type": "tree-drill-down",
+          "value": "responseData",
+          "class": "col-12 col-md-6 col-sm-12 col-lg-4",
+          "apiUrl": "assets/charts-config/tree.json",
+          "definitionUrl": "assets/definitions.json",
+          "editable": true,
+          "updateOnclick": true
+        }
+      ]
+    }
+  ]
+}

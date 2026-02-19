@@ -1,0 +1,39 @@
+
+.echart {
+  width: 100%;
+  flex-grow: 1;
+}
+
+.custom-legend {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+  margin-left: 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.color-circle {
+  width: 12px;
+  height: 12px;
+}
+
+.year {
+  color: #000;;
+  font-weight: 400;
+  font-size: 16px;
+}
+
+.chart-note {
+  font-size: 13px;
+  color: #666;
+  font-style: italic;
+  border-top: 1px dashed #ccc;
+}
+

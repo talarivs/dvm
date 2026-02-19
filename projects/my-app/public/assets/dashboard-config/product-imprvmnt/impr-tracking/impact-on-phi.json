@@ -1,0 +1,26 @@
+{
+    "keepFilters": true,
+    "pageContent": [
+        {
+            "id": "row1",
+            "columns": [
+                {
+                    "widgetId": "widget11",
+                    "type": "tree-chart",
+                    "title": "Impact of projects on PHI",
+                    "class": "col-12 col-md-6 col-sm-12 col-lg-12",
+                    "apiUrl": "/spriced/platform",
+                    "tableUrl": "/spriced/platform",
+                    "functionName": "ProductDataAnalysis",
+                    "tableFunction": "PopupData",
+                    "close": true,
+                    "url": "/impr-tracking-a-e",
+                    "setExtrakey": true,
+                    "deleteKeys": [
+                        "version"
+                    ]
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,27 @@
+{
+  "events": [
+    {
+      "notification_data": "Test",
+      "event_id": "1",
+      "file": {}
+    },
+    {
+      "notification_data": "User opened dashboard",
+      "event_id": "2",
+      "file": {
+        "file_name": "event2.txt",
+        "file_type": "text/plain",
+        "file_data": "VGhpcyBpcyBhbm90aGVyIGR1bW15IGZpbGUgZm9yIGV2ZW50IDIu"
+      }
+    },
+    {
+      "notification_data": "File downloaded",
+      "event_id": "3",
+      "file": {
+        "file_name": "event3.txt",
+        "file_type": "text/plain",
+        "file_data": "VGhpcyBpcyB0aGUgdGhpcmQgZHVtbXkgZmlsZS4="
+      }
+    }
+  ]
+}

@@ -1,0 +1,601 @@
+<div class="table-body-wrapper" style="position: relative">
+  <!-- Tabs -->
+  <div class="tabs-wrapper" *ngIf="data.editMode">
+    <div class="custom-tab-container">
+      <div class="tab-group">
+        <div
+          class="custom-tab"
+          [class.active]="!isEditMode"
+          (click)="exitEdit()"
+        >
+          View
+        </div>
+        <div class="tab-description">{{ data.viewNote }}</div>
+      </div>
+
+      <div class="tab-group">
+        <div
+          class="custom-tab"
+          [class.active]="isEditMode"
+          (click)="enterEdit()"
+        >
+          Edit
+        </div>
+        <div class="tab-description">{{ data.editNote }}</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div
+  style="display: flex; justify-content: flex-end; gap: 4px; margin-bottom: 4px;align-items: center;"
+>
+  <div *ngIf="note">
+    Note:<strong class="rednote">{{ note }}</strong>
+  </div>
+  <button
+    *ngIf="isEditMode"
+    matTooltip="Save"
+    (click)="save()"
+    class="btn"
+    [disabled]="!changed"
+    style="cursor: pointer"
+  >
+    Save
+  </button>
+</div>
+
+<!-- Toolbar -->
+<div class="table-toolbar">
+  <div *ngIf="data.costFilter" class="budget-item">
+    <mat-checkbox
+      [checked]="selectedFilters.includes('=0')"
+      (change)="selectFilter('=0', $event.checked)"
+    >
+     <label> Project cost = 0 or NULL ({{ fullData?.projectsWithZeroCost || 0 }})</label>
+    </mat-checkbox>
+
+    <mat-checkbox
+      [checked]="selectedFilters.includes('<50k')"
+      (change)="selectFilter('<50k', $event.checked)"
+    >
+     <label> Project cost < $50k ({{ fullData?.projectsLessThan50k || 0 }})</label>
+    </mat-checkbox>
+
+    <mat-checkbox
+      [checked]="selectedFilters.includes('>50k')"
+      (change)="selectFilter('>50k', $event.checked)"
+    >
+      <label>Project cost > $50k ({{ fullData?.projectsGreaterThan50k || 0 }})</label>
+    </mat-checkbox>
+  </div>
+
+  <span class="spacer"></span>
+  <div class="budget-item" *ngIf="data.totalBudget">
+    <label>Total Budget for Selected Projects ($M)</label>
+    <div class="budget-box">{{ totalBudget || 0 }}</div>
+  </div>
+  <div class="budget-item" *ngIf="data.availableBudget">
+    <label>Available Budget ($M)</label>
+    <input
+      class="budget-box"
+      type="number"
+      step="1"
+      (input)="onBudgetInput($event)"
+      [value]="availableBudget"
+    />
+</div>
+  <div class="tool-box">
+    <mat-icon
+      *ngIf="isEditMode && data.buttons?.includes('validation')"
+      class="toolbar-item"
+      matTooltip="Show Only Invalid Rows"
+      (click)="toggleInvalidFilter()"
+      [ngClass]="{ 'active-filter': showInvalidOnly }"
+      style="cursor: pointer"
+    >
+      error_outline
+    </mat-icon>
+    <mat-icon
+      *ngIf="data.downloadDataUrl && data.buttons?.includes('download')"
+      class="toolbar-item"
+      matTooltip="Download Data"
+      (click)="downloadData()"
+      style="cursor: pointer; width: 28px"
+      >cloud_download</mat-icon
+    >
+    <mat-icon
+      *ngIf="data.downloadExcelDataUrl && data.buttons?.includes('downloadExcel')"
+      class="toolbar-item"
+      matTooltip="Download Excel"
+      (click)="downloadExcel()"
+      style="cursor: pointer; width: 28px"
+      >download_for_offline</mat-icon
+    >
+    <!-- <mat-icon
+        *ngIf="data.upload && isEditMode"
+        class="toolbar-item"
+        matTooltip="Download Sample CSV"
+        (click)="downloadCSV()"
+        style="cursor: pointer"
+        >download</mat-icon
+      > -->
+    <mat-icon
+      *ngIf="isEditMode && data.buttons?.includes('upload')"
+      class="toolbar-item"
+      matTooltip="Upload File in CSV Format"
+      (click)="upload()"
+      style="cursor: pointer"
+      >upload</mat-icon
+    >
+    <mat-icon
+      *ngIf="isEditMode && data.buttons?.includes('uploadExcel')"
+      class="toolbar-item"
+      matTooltip="Upload Excel"
+      (click)="uploadExcel()"
+      style="cursor: pointer"
+      >drive_folder_upload</mat-icon
+    >
+
+    <mat-icon
+      *ngIf="isEditMode && data.buttons?.includes('add')"
+      class="toolbar-item"
+      matTooltip="Add Row"
+      (click)="addRow()"
+      style="cursor: pointer"
+      >add</mat-icon
+    >
+
+    <!-- <mat-icon
+        *ngIf="isEditMode"
+        class="toolbar-item"
+        matTooltip="Save"
+        (click)="save()"
+        style="cursor: pointer"
+        >save</mat-icon
+      > -->
+
+    <mat-icon
+      *ngIf="isEditMode && data.buttons?.includes('refresh')"
+      class="toolbar-item"
+      matTooltip="Refresh"
+      (click)="refresh()"
+      style="cursor: pointer"
+      >refresh</mat-icon
+    >
+  </div>
+</div>
+
+<!-- Data Table -->
+<ngx-datatable
+  #table
+  class="material"
+  [rows]="rows"
+  [columnMode]="columnMode"
+  [headerHeight]="30"
+  [footerHeight]="20"
+  [rowHeight]="'auto'"
+  [scrollbarH]="true"
+  [rowClass]="getRowClass"
+  [externalSorting]="true"
+  (sort)="onSort($event)"
+  [count]="rows.length"
+>
+  <!-- S.No Column (row numbering) -->
+  <ngx-datatable-column name="S.No" [width]="100" [sortable]="false">
+    <ng-template ngx-datatable-header-template>
+      <div style="display: flex; align-items: center; justify-content: center">
+        <span style="font-weight: 600">S.No</span>
+        <mat-checkbox
+          [checked]="isAllSelected()"
+          [indeterminate]="isIndeterminate()"
+          (change)="toggleSelectAll($event.checked)"
+          style="margin-top: -20px"
+        ></mat-checkbox>
+      </div>
+    </ng-template>
+
+    <ng-template
+      ngx-datatable-cell-template
+      let-rowIndex="rowIndex"
+      let-row="row"
+    >
+      <div
+        style="
+          display: flex;
+          align-items: flex-end;
+          justify-content: center;
+          margin-top: -10px;
+        "
+      >
+        <div>
+          {{ rowIndex + 1 }}
+        </div>
+        <mat-checkbox
+          (click)="$event.stopPropagation()"
+          (change)="toggleRow(row)"
+          [checked]="isSelected(row)"
+          style="transform: scale(1.2, 1.2); margin: 10px 5px 10px 5px"
+        ></mat-checkbox>
+      </div>
+    </ng-template>
+  </ngx-datatable-column>
+
+  <!-- Dynamic Columns (no numbering for rows) -->
+  <ng-container *ngFor="let column of data.headers">
+    <ngx-datatable-column
+      [name]="column.name"
+      [prop]="column.prop"
+      [width]="column.width || 200"
+      *ngIf="!column.showOnEdit || (column.showOnEdit && isEditMode)"
+      [headerClass]="getHeaderClass(column)"
+      [cellClass]="getCellClass(column)"
+    >
+      <ng-template ngx-datatable-header-template let-col="column">
+        <div
+          style="
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            height: 100%;
+          "
+        >
+          <div>
+            {{ column.name }}
+            <span *ngIf="column.mandatory === true"> **</span>
+          </div>
+          <!-- Show total if enabled -->
+          <div
+            *ngIf="column.showTotal && column.type === 'number'"
+            style="display: flex; align-items: center; margin-left: 8px"
+          >
+            &Sigma;:
+            <div class="budget-box">
+              {{ getColumnTotal(column.prop) | number : "1.0-2" }}
+            </div>
+          </div>
+
+          <mat-icon
+            *ngIf="column.info && column.tooltipText"
+            style="
+              font-size: 15px;
+              margin-left: 5px;
+              margin-top: 5px;
+              cursor: pointer;
+            "
+            [matTooltip]="column.tooltipText"
+            matTooltipShowDelay="300"
+          >
+            info
+          </mat-icon>
+          <mat-icon
+            *ngIf="column.tooltip"
+            style="
+              font-size: 15px;
+              margin-left: 5px;
+              margin-top: 5px;
+              cursor: pointer;
+            "
+            [mtxTooltip]="imageTooltip"
+            mtxTooltipPosition="left"
+            matTooltipShowDelay="300"
+          >
+            info
+          </mat-icon>
+        <ng-template #imageTooltip>
+  <img
+    [src]="column.tooltipUrl"
+    [style.width]="column.tooltipImage === 'parameterTooltip' ? '30vw' : '70vw'"
+    [style.height]="column.tooltipImage === 'parameterTooltip' ? '10vh' : '70vh'"
+  />
+</ng-template>
+
+
+
+          <!-------------- filter -------------->
+          <div>
+            <mat-icon
+              #trigger="matMenuTrigger"
+              (click)="openFilter(column, trigger, $event)"
+              [matMenuTriggerFor]="filterMenu"
+              class="icon"
+              [ngClass]="{
+                'active-filter': columnFilters[column.prop]?.length > 0
+              }"
+              >filter_list</mat-icon
+            >
+
+            <mat-menu #filterMenu="matMenu" style="background-color: #fff">
+              <div (click)="$event.stopPropagation()">
+                <!-- Header bar with close icon -->
+                <div
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    padding: 2px 4px;
+                    font-weight: 600;
+                    background-color: #fff;
+                  "
+                >
+                  <span>{{ activeColumn?.name }}</span>
+                  <mat-icon
+                    style="font-size: 18px; cursor: pointer"
+                    (click)="closeMenu($event)"
+                    >close</mat-icon
+                  >
+                </div>
+
+                <!-- Search -->
+                <input
+                  style="margin: 4px; width: 96%"
+                  placeholder="Search..."
+                  (click)="$event.stopPropagation()"
+                  [(ngModel)]="searchText"
+                  (input)="filterSearch(activeColumn?.prop, $event)"
+                />
+
+                <mat-checkbox
+                  (click)="$event.stopPropagation()"
+                  [checked]="areAllSelected(activeColumn?.prop)"
+                  [indeterminate]="selectPerOne(activeColumn?.prop)"
+                  (change)="toggleAll(activeColumn?.prop, $event.checked)"
+                  style="margin-bottom: 8px; font-weight: 600"
+                >
+                  Select All
+                </mat-checkbox>
+
+                <!-- Checkbox list -->
+                <div
+                  style="
+                    max-height: 300px;
+                    overflow: auto;
+                    display: flex;
+                    flex-direction: column;
+                    background-color: #fff;
+                  "
+                >
+                  <mat-checkbox
+                    *ngFor="let value of getUniqueValues(activeColumn?.prop)"
+                    (click)="$event.stopPropagation()"
+                    [checked]="isValueChecked(activeColumn?.prop, value)"
+                    (change)="
+                      onFilterChange(activeColumn?.prop, value, $event.checked)
+                    "
+                    style="margin-bottom: 4px"
+                  >
+                    {{ value || "(Blank)" }}
+                  </mat-checkbox>
+                </div>
+
+                <!-- Footer -->
+                <div
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    padding: 8px;
+                    border-top: 1px solid #ddd;
+                  "
+                >
+                  <button
+                    mat-stroked-button
+                    style="flex: 1; margin-right: 6px"
+                    class="reset"
+                    (click)="
+                      clearFilter(activeColumn?.prop); $event.stopPropagation()
+                    "
+                  >
+                    Clear
+                  </button>
+                  <button
+                    mat-stroked-button
+                    color="primary"
+                    class="btn"
+                    style="flex: 1; margin-right: 6px"
+                    (click)="applyFilters('close')"
+                  >
+                    Apply
+                  </button>
+                </div>
+              </div>
+            </mat-menu>
+          </div>
+        </div>
+      </ng-template>
+
+      <ng-template
+        ngx-datatable-cell-template
+        let-row="row"
+        let-rowIndex="rowIndex"
+      >
+        <!-- Editable mode -->
+        <ng-container
+          *ngIf="
+            column.editable && isEditMode && !row.is_deleted;
+            else readOnly
+          "
+        >
+          <!-- Dropdown -->
+          <ng-container *ngIf="column.type === 'dropdown'; else textInput">
+            <!-- MULTISELECT -->
+            <div
+              class="multi-select-cell"
+              [ngClass]="{
+                'invalid-cell':
+                  column.highlightInvalid &&
+                  ((column.mandatory && isBlank(rows[rowIndex][column.prop])) ||
+                    hasUnmatchedValues(
+                      rows[rowIndex][column.prop],
+                      column.list
+                    ))
+              }"
+            >
+              <mat-form-field
+                appearance="outline"
+                *ngIf="column.isMultiSelect; else normalSelect"
+                class="cell-input"
+              >
+                <mat-select
+                  [multiple]="true"
+                  [(ngModel)]="rows[rowIndex][column.prop]"
+                  (selectionChange)="
+                    updateCell(rowIndex, column.prop, $event.value)
+                  "
+                >
+                  <!-- Valid options -->
+                  <mat-option
+                    *ngFor="let option of column.list"
+                    [value]="option.value ? option.value : option"
+                  >
+                    {{ option.viewValue ? option.viewValue : option }}
+                  </mat-option>
+
+                  <!-- Unmatched (non-blank) options -->
+                  <ng-container *ngIf="column.highlightInvalid">
+                    <mat-option
+                      *ngFor="
+                        let unmatched of getUnmatchedValues(
+                          rows[rowIndex][column.prop],
+                          column.list
+                        )
+                      "
+                      [value]="unmatched"
+                      class="unmatched-option"
+                    >
+                      {{ unmatched }}
+                    </mat-option>
+                  </ng-container>
+                </mat-select>
+              </mat-form-field>
+            </div>
+
+            <!-- SINGLE SELECT -->
+            <ng-template #normalSelect>
+              <div
+                class="single-select-cell"
+                [ngClass]="{
+                  'invalid-cell':
+                    column.highlightInvalid &&
+                    ((column.mandatory &&
+                      isBlank(rows[rowIndex][column.prop])) ||
+                      hasUnmatchedValues(
+                        rows[rowIndex][column.prop],
+                        column.list
+                      ))
+                }"
+              >
+                <mat-form-field appearance="outline" class="cell-input">
+                  <mat-select
+                    [(ngModel)]="rows[rowIndex][column.prop]"
+                    (selectionChange)="
+                      updateCell(rowIndex, column.prop, $event.value)
+                    "
+                  >
+                    <!-- Valid options -->
+                    <mat-option
+                      *ngFor="let option of column.list"
+                      [value]="option.value ? option.value : option"
+                    >
+                      {{ option.viewValue ? option.viewValue : option }}
+                    </mat-option>
+
+                    <!-- Invalid value (only if highlightInvalid is true) -->
+                    <mat-option
+                      *ngIf="
+                        column.highlightInvalid &&
+                        !isBlank(rows[rowIndex][column.prop]) &&
+                        !isValueInList(rows[rowIndex][column.prop], column.list)
+                      "
+                      [value]="rows[rowIndex][column.prop]"
+                      class="unmatched-option"
+                    >
+                      {{ rows[rowIndex][column.prop] }}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </div>
+            </ng-template>
+          </ng-container>
+
+          <ng-template #textInput>
+            <input
+              class="cell-input"
+              [ngClass]="{
+                'invalid-cell-input':
+                  column.highlightInvalid &&
+                  column.mandatory &&
+                  isBlank(rows[rowIndex][column.prop])
+              }"
+              [type]="column.type || 'text'"
+              [(ngModel)]="rows[rowIndex][column.prop]"
+              (ngModelChange)="
+                onCellValueChange(rowIndex, column.prop, column.type, $event)
+              "
+            />
+          </ng-template>
+        </ng-container>
+
+        <!-- Read-only -->
+        <ng-template #readOnly>
+          <span
+            [ngClass]="{
+              'deleted-cell': row.is_deleted,
+              'highlight-green':
+                column.highlightNull && Number.isFinite(row[column.prop]),
+              'highlight-red':
+                column.highlightNull && !Number.isFinite(row[column.prop])
+            }"
+          >
+            <!-- Date formatting -->
+            <ng-container *ngIf="column.type === 'date'; else checkNumber">
+              {{
+                row[column.prop] ? (row[column.prop] | date : "MM/dd/yyyy") : ""
+              }}
+            </ng-container>
+
+            <!-- Number formatting -->
+            <ng-template #checkNumber>
+              <ng-container *ngIf="column.type === 'number'; else normalCell">
+                {{
+                  Number.isFinite(row[column.prop])
+                    ? (row[column.prop] | number : "1.0-2")
+                    : row[column.prop]
+                }}
+              </ng-container>
+            </ng-template>
+
+            <!-- Default (text or others) -->
+            <ng-template #normalCell>
+              {{ row[column.prop] }}
+            </ng-template>
+          </span>
+        </ng-template>
+      </ng-template>
+    </ngx-datatable-column>
+  </ng-container>
+
+  <!-- Delete row -->
+  <ngx-datatable-column name="Delete" [width]="80" *ngIf="isEditMode && data.buttons?.includes('delete')">
+    <ng-template ngx-datatable-cell-template let-rowIndex="rowIndex">
+      <button mat-icon-button color="warn" (click)="deleteRow(rowIndex)">
+        <mat-icon>delete</mat-icon>
+      </button>
+    </ng-template>
+  </ngx-datatable-column>
+</ngx-datatable>
+
+<div class="spinner-overlay" *ngIf="isLoading">
+  <mat-progress-spinner
+    mode="indeterminate"
+    diameter="40"
+  ></mat-progress-spinner>
+</div>
+<div class="note">
+  <strong>Notes:</strong>
+  <ul style="margin: 4px 0 0 16px; padding: 0">
+    <li *ngFor="let item of data.note">
+      {{ item }}
+    </li>
+  </ul>
+</div>

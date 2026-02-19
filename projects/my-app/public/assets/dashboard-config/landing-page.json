@@ -1,0 +1,13 @@
+{
+  "pageContent": [
+    {
+      "id": "landing",
+      "columns": [
+        {
+          "widgetId": "Widget1",
+          "type": "landing"
+        }
+      ]
+    }
+  ]
+}

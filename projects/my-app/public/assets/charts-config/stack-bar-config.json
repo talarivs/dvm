@@ -1,0 +1,28 @@
+{
+  "data": {
+    "category": [
+      "19-50 Ltr",
+      "45 and 60-95 Ltr",
+      "MARINE",
+      "V903,30 Ltr"
+    ],
+    "series": [
+      {
+        "name": "Customer Tailoring",
+        "data": [2.49, 1.46, 1.42, 1.67]
+      },
+      {
+        "name": "Manufacturing",
+        "data": [3.17, 1.54, 0.22, 1.91]
+      },
+      {
+        "name": "Quality",
+        "data": [2.21, 14.62, 0.12, 1.51]
+      },
+      {
+        "name": "Sourcing",
+        "data": [1.23, 1.14, 0.21, 2.16]
+      }
+    ]
+  }
+}

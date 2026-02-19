@@ -1,0 +1,17 @@
+
+.btn {
+  color: white;
+  height: 35px;
+  padding: 3px;
+  border-radius: 4px;
+  width: 140px;
+  box-shadow: none !important;
+}
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 10%;
+  margin-bottom: 5%;
+}

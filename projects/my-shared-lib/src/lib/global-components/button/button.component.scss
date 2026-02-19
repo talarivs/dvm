@@ -3,13 +3,21 @@
     color: white;
     border: none;
     padding: 6px;
-    margin-top: 29px;
     cursor: pointer;
     border-radius: 4px;
     transition: background-color 0.3s;
-    width: 230px;
+    width: auto;   
+    min-width: 200px; 
+}
+.cdk-overlay-pane {
+  max-width: none !important;
+  max-height: none !important;
 }
 
-.btn-selected {
-    border: 2px solid #083970bf;
+::ng-deep .mtx-mdc-tooltip-surface {
+  max-width: none !important;
+  max-height: none !important;
+  width: auto !important;
+  height: auto !important;
+  overflow: visible !important;
 }

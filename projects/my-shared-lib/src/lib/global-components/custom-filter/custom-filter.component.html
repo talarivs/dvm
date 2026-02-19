@@ -1,0 +1,27 @@
+<div class="filters-row">
+  <mat-form-field *ngFor="let filter of filters?.content" class="filter-field">
+    <mat-label>{{ filter.name }}</mat-label>
+
+    <mat-select
+      [multiple]="filter.isMultiSelect"
+      [(ngModel)]="selectedValues[filter.key]"
+    >
+      <mat-option
+        *ngIf="filter.isMultiSelect"
+        [value]="'All'"
+        (click)="handleSelectionChange(filter, 'All')"
+      >
+        All
+      </mat-option>
+
+      <mat-option
+        *ngFor="let option of filter.optionsList"
+        [value]="option"
+        [disabled]="filter.key === 'end_date' && isEndDateOptionDisabled(option)"
+        (click)="handleSelectionChange(filter, option)"
+      >
+        {{ option?.viewValue || option }}
+      </mat-option>
+    </mat-select>
+  </mat-form-field>
+</div>

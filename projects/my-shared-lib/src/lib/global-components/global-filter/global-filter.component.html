@@ -1,40 +1,71 @@
-<div class="dropdown container-fluid">
-  <form [formGroup]="filterForm">
-    <div class="row flex justify-between">
-      @for(item of filters; track $index){
-      <div class="col-auto">
-        @switch (item?.type) { 
-            @case ('dropdown') {
-                <app-global-dropdown
-                [formControlName]="item.key"
-                [options]="options[item.key] || []"
-                [data]="item"
-                >
-                </app-global-dropdown>
-            } 
-            @case ('slider-range') {
-                <app-mat-slider [data]="item">                     
-                </app-mat-slider>
-            } 
-             @case ('button') {
-       <app-button
-  [data]="item"
-  [selectedKey]="selectedKey"
-  (selectionChange)="onButtonSelectionChange($event)">
-</app-button>
+<!-- <span class="head">Product Health Index</span> -->
+
+<div class="box" [ngClass]="config?.layout || 'columns'">
+
+  <!-- Segment -->
+  <div>
+    <mat-form-field>
+      <mat-label style="color: black;  font-size: 1.1rem">Segment</mat-label>
+      <mat-select [(ngModel)]="selectedMarket" multiple>
+        <mat-option (click)="toggleAllSelection('Market')" [value]="'All'">
+          All
+        </mat-option>
+        <mat-option *ngFor="let item of market" [value]="item" (click)="togglePerOneSelection('Market')">
+          {{ item }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <!-- Platform -->
+  <div>
+    <mat-form-field>
+      <mat-label style="color: black; font-size: 1.1rem">Platform</mat-label>
+      <mat-select [(ngModel)]="selectedEngine" multiple>
+        <mat-option>
+          <ngx-mat-select-search
+            placeholderLabel="Search"
+            ngModel
+            (ngModelChange)="filterEngineSelection($event)"
+            noEntriesFoundLabel="no matching engine found">
+          </ngx-mat-select-search>
+        </mat-option>
+        <mat-option (click)="toggleAllSelection('Engine')" [value]="'All'">All</mat-option>
+        <mat-option *ngFor="let item of filteredEngines" [value]="item" (click)="togglePerOneSelection('Engine')">
+          {{ item }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <!-- Year -->
+<div *ngIf="year_filter">
+  <mat-form-field>
+    <mat-label style="color: black; font-size: 1.1rem">Year</mat-label>
+    <mat-select [(ngModel)]="selectedYear" multiple>
+      <!-- keep your All behavior -->
+      <mat-option (click)="toggleAllSelection('Year')" [value]="'All'">
+        All
+      </mat-option>
+
+      <!-- bind years coming from API -->
+      <mat-option
+        *ngFor="let y of year"
+        [value]="y"
+        (click)="togglePerOneSelection('Year')"
+      >
+        {{ y }}
+      </mat-option>
+    </mat-select>
+  </mat-form-field>
+</div>
 
 
-            } 
-            @default {} 
-          }
-      </div>
-      }
-      <div class="col-auto mt-3">
-        <div (click)="resetButton()" class="reset d-flex align-items-center" style="cursor: pointer;">
-          <mat-icon class="material-symbols-outlined me-1">filter_alt</mat-icon>
-          <span>RESET FILTERS</span>
-        </div>
-      </div>
-    </div>
-  </form>
+  <!-- Reset -->
+  <!--
+  <div (click)="resetSelection()" class="info-icon" style="display: flex; align-items: center; cursor: pointer">
+    <mat-icon>filter_alt</mat-icon><span>Reset Filter</span>
+  </div>
+  -->
+
 </div>

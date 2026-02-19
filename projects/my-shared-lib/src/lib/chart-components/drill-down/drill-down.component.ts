@@ -11,7 +11,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 import { ConfigService } from '../../shared-services/config.service';
 import { MatMenuModule } from '@angular/material/menu';
-import { combineLatest, Subject, Subscription, takeUntil } from 'rxjs';
+import { Subject, Subscription, takeUntil } from 'rxjs';
 import { GlobalFilterService } from '../../shared-services/global-filter-service';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 @Component({
@@ -30,6 +30,7 @@ export class DrillDownComponent implements AfterViewInit, OnDestroy {
   @Input() data!: any;
   grandTotalRow: any;
   filter: any;
+  previouSelection = '';
   @Input() set widgetId(val: string) {
     this._widgetId = val;
   }
@@ -48,13 +49,15 @@ export class DrillDownComponent implements AfterViewInit, OnDestroy {
   @ViewChild('percentageCell', { static: true })
   percentageCell!: TemplateRef<any>;
   @ViewChild('numberCell', { static: true }) numberCell!: TemplateRef<any>;
+  @ViewChild('table') table: any;
 
   selectedCell: any;
   isLoading = true;
-  customerName: any = [];
-  engineModel: any = [];
+  highlightedCells: any = []
   customerSpec: any = [];
-  ids: any = [];
+  customerNameKeys: Set<string> = new Set();
+  engineModelKeys: Set<string> = new Set();
+  customerSpecKeys: Set<string> = new Set();
   private unSubscribe$: Subject<void> = new Subject();
   constructor(
     private configService: ConfigService,
@@ -64,11 +67,8 @@ export class DrillDownComponent implements AfterViewInit, OnDestroy {
   }
 
   ngAfterViewInit(): void {
-    this.engineModel = [];
-    this.customerName = [];
-    this.customerSpec = [];
-    this.ids = [];
-    this.globalFilterService.filter$
+    this.table.recalculate();
+    this.filterSub = this.globalFilterService.filter$
       .pipe(takeUntil(this.unSubscribe$))
       .subscribe((filters: any) => {
         this.filter = filters;
@@ -79,6 +79,11 @@ export class DrillDownComponent implements AfterViewInit, OnDestroy {
   }
 
   private loadAndRenderChart(filters?: any): void {
+    this.highlightedCells = [];
+    this.customerSpec = [];
+    this.customerNameKeys.clear();
+    this.engineModelKeys.clear();
+    this.customerSpecKeys.clear();
     this.configService.getConfig(this.data.apiUrl, {
       ...this.filter,
       useQueryParams: this.data?.useQueryParams || false,
@@ -100,6 +105,7 @@ export class DrillDownComponent implements AfterViewInit, OnDestroy {
     row.expanded = !row.expanded;
     this.flattenTree(this.rawData);
     this.updateVisibleColumns();
+    this.updateHighlightedCells();
   }
 
   flattenTree(data: any[]): void {
@@ -233,72 +239,152 @@ export class DrillDownComponent implements AfterViewInit, OnDestroy {
     return header?.prop;
   }
 
-  highlightedCells = ''
-  onCellClick(rowIdx: number, column: any): void {
-    //   if (column.name == 'Customer Spec') {
-    //     const cellId = `${rowIdx}-${column.prop}`;
-    //     // if (this.highlightedCells.has(cellId)) {
-    //     // this.highlightedCells.delete(cellId);
-    //     // } else {
-    //     this.highlightedCells = cellId;
-    //     // }
-    //   }
+toggleSet(set: Set<string>, key: string): void {
+  if (set.has(key)) set.delete(key);
+  else set.add(key);
+}
+
+setKey(set: Set<string>, key: string, condition: boolean): void {
+  if (condition) set.add(key);
+  else set.delete(key);
+}
+
+toggleArray(arr: string[], value: string): void {
+  const index = arr.indexOf(value);
+  if (index > -1) arr.splice(index, 1);
+  else arr.push(value);
+}
+
+setArray(arr: string[], value: string, add: boolean): void {
+  const index = arr.indexOf(value);
+  if (add && index === -1) arr.push(value);
+  else if (!add && index > -1) arr.splice(index, 1);
+}
+
+buildKey(row: any): string {
+  const parts = [];
+  if (row.parent?.parent) parts.push(row.parent.parent.name); // Customer
+  if (row.parent && row.level >= 2) parts.push(row.parent.name); // Engine Model
+  parts.push(row.name); // Current row
+  return parts.join('|');
+}
+
+onCellActivate(event: any) {
+  if (event.type !== 'click') return;
+
+  const columnName = event.column.name;
+  const row = event.row;
+  const key = this.buildKey(row);
+
+  // --- CUSTOMER NAME LEVEL ---
+  if (columnName === 'Customer Name' && row.level === 1) {
+    const ems = row.children || [];
+
+    // Collect all Customer Spec keys under this Customer Name
+    const allSpecKeys: string[] = [];
+    ems.forEach((em: any) => {
+      const emKey = `${key}|${em.name}`;
+      (em.children || []).forEach((spec: any) => {
+        allSpecKeys.push(`${emKey}|${spec.name}`);
+      });
+    });
+
+    // If all specs selected -> deselect, else select all
+    const allSelected = allSpecKeys.every((specKey) =>
+      this.customerSpecKeys.has(specKey)
+    );
+
+    this.setKey(this.customerNameKeys, key, !allSelected);
+
+    ems.forEach((em: any) => {
+      const emKey = `${key}|${em.name}`;
+      this.setKey(this.engineModelKeys, emKey, !allSelected);
+      (em.children || []).forEach((spec: any) => {
+        const specKey = `${emKey}|${spec.name}`;
+        this.setKey(this.customerSpecKeys, specKey, !allSelected);
+        this.setArray(this.customerSpec, spec.name, !allSelected);
+      });
+    });
   }
 
-  onCellActivate(event: any) {
-    if (event.type === 'click') {
-      // if (event.column.name == 'Customer Name') {
-      //   this.globalFilterService.updateFilterSelection(
-      //     'customer_name',
-      //     event.row['name'],
-      //     false,
-      //     this.widgetId
-      //   );
-      // }
-      // if (event.column.name == 'Engine Model') {
-      //   this.globalFilterService.updateFilterSelection(
-      //     'engine_model_1',
-      //     event.row['name'],
-      //     false,
-      //     this.widgetId
-      //   );
-      // }
-      if (event.column.name == 'Customer Spec') {
-        // if (this.filter.queryParams?.button && this.filter.queryParams?.button[0] == 'FilteredView') {
-        //     this.globalFilterService.updateFilterSelection(
-        //       'id',
-        //       event.row['id'],
-        //       false,
-        //       this.widgetId
-        //     );
-        //     this.globalFilterService.updateFilterSelection(
-        //       'customer_spec',
-        //       event.row['name'],
-        //       false,
-        //       this.widgetId
-        //     );
-        //   }
-        // else {
-        this.globalFilterService.updateFilterSelection(
-          'id',
-          event.row['id'],
-          false,
-          this.widgetId
-        );
-        this.globalFilterService.updateFilterSelection(
-          'customer_spec',
-          event.row['name'],
-          false,
-          this.widgetId
-        );
-      }
-      // }
-      // }
-    }
+  // --- ENGINE MODEL LEVEL ---
+  if (columnName === 'Engine Model' && row.level === 2) {
+    const specs = row.children || [];
+    const specKeys = specs.map((s: any) => `${key}|${s.name}`);
+
+    // If all specs selected -> deselect, else select all
+    const allSelected = specKeys.every((k: string) =>
+      this.customerSpecKeys.has(k)
+    );
+
+    this.setKey(this.engineModelKeys, key, !allSelected);
+
+    specKeys.forEach((specKey: string, i: number) => {
+      this.setKey(this.customerSpecKeys, specKey, !allSelected);
+      this.setArray(this.customerSpec, specs[i].name, !allSelected);
+    });
+
+    // Update Customer Name selection based on all Engine Models
+    const parentKey = this.buildKey(row.parent);
+    const allEMSelected = row.parent.children.every((em: any) =>
+      this.engineModelKeys.has(`${parentKey}|${em.name}`)
+    );
+    this.setKey(this.customerNameKeys, parentKey, allEMSelected);
   }
+
+  // --- CUSTOMER SPEC LEVEL ---
+  if (columnName === 'Customer Spec' && row.level === 3) {
+    this.toggleSet(this.customerSpecKeys, key);
+    this.toggleArray(this.customerSpec, row.name);
+
+    const emKey = this.buildKey(row.parent);
+    const allSpecsSelected = row.parent.children.every((spec: any) =>
+      this.customerSpecKeys.has(`${emKey}|${spec.name}`)
+    );
+    this.setKey(this.engineModelKeys, emKey, allSpecsSelected);
+
+    const custKey = this.buildKey(row.parent?.parent);
+    const allEMSelected = row.parent.parent.children.every((em: any) =>
+      this.engineModelKeys.has(`${custKey}|${em.name}`)
+    );
+    this.setKey(this.customerNameKeys, custKey, allEMSelected);
+  }
+
+  // Refresh visual highlights
+  this.updateHighlightedCells();
+
+  // Update global filter for customer spec
+  this.globalFilterService.updateFilterSelection(
+    'customer_spec',
+    this.customerSpec,
+    false,
+    this.widgetId,
+    true
+  );
+}
+
+
+
+
+  updateHighlightedCells(): void {
+    this.highlightedCells = [];
+    this.flattenedRows.forEach((row, idx) => {
+      const key = this.buildKey(row);
+      if (
+        (row.level === 1 && this.customerNameKeys.has(key)) ||
+        (row.level === 2 && this.engineModelKeys.has(key)) ||
+        (row.level === 3 && this.customerSpecKeys.has(key))
+      ) {
+        this.highlightedCells.push(`${idx}-name`);
+      }
+    });
+  }
+
+
+
   navigateTo(path: string, row: any): void {
     const queryParams: any = {};
-    if (row?.name) queryParams.customerSpec = row.name;
+    if (row?.name) queryParams.customer_spec = row.name;
     const queryString = new URLSearchParams(queryParams).toString();
     const fullUrl = `${location.origin}/${path}?${queryString}`;
     window.open(fullUrl, '_blank');

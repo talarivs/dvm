@@ -1,0 +1,165 @@
+{
+    "dashboard-name": "Project List",
+    "clearGlobalFilters":true,
+    "customFilters": {
+        "content": [
+            {
+                "name": "Segment",
+                "key": "cleaned_vertical",
+                "type": "dropdown",
+                "isMultiSelect": true,
+                "apiUrl": "/spriced/platform",
+                "functionName": "SegmentDropdownRead",
+                "respKey": "segments",
+                "includeMasterFilter":true
+            },
+            {
+                "name": "Platform",
+                "key": "final_em",
+                "type": "dropdown",
+                "isMultiSelect": true,
+                "apiUrl": "/spriced/platform",
+                "functionName": "PlatformDropdownRead",
+                "respKey": "platforms",
+                "dependsOn": "cleaned_vertical",
+                "includeMasterFilter":true
+            },
+            {
+                "name": "Year",
+                "key": "new_year",
+                "type": "dropdown",
+                "isMultiSelect": true,
+                "apiUrl": "/spriced/platform",
+                "functionName": "YearDropDownReadService",
+                "respKey": "years",
+                "defaultValue": "2026",
+                "includeMasterFilter":true
+            },
+            {
+                "name": "Project Type",
+                "key": "source",
+                "type": "dropdown",
+                "isMultiSelect": true,
+                "apiUrl": "/spriced/platform",
+                "functionName": "SourceDropdownReadService",
+                "respKey": "sources",
+                "defaultValue": "VPCR",
+                "includeMasterFilter":true
+            },
+            {
+                "name": "Project Status",
+                "key": "vpcr_status_open_closed_hold",
+                "type": "dropdown",
+                "isMultiSelect": true,
+                "apiUrl": "/spriced/platform",
+                "functionName": "VpcrStatusDropdownReadService",
+                "respKey": "vpcrStatus",
+                "defaultValue": "Open",
+                "includeMasterFilter":true
+            }
+        ]
+    },
+    "pageContent": [
+        {
+            "id": "row1",
+            "columns": [
+                {
+                    "widgetId": "widget1",
+                    "type": "dynamic-table",
+                    "class": " col-12 col-md-12 col-sm-12 col-lg-12",
+                    "apiUrl": "/spriced/platform",
+                    "respKey": "projectList",
+                    "functionName": "ProjectListReadService",
+                    "attributeNames": [
+                        "vpcr_number",
+                        "title",
+                        "vpcr_type",
+                        "final_em",
+                        "cleaned_vertical",
+                        "final_phi_parameter",
+                        "total_cost",
+                        "year_1_volumes",
+                        "revised_implementation_date"
+                    ],
+                    "headers": [
+                        {
+                            "name": "Project Number",
+                            "prop": "vpcr_number",
+                            "editable": true
+                        },
+                        {
+                            "name": "Project Title",
+                            "text_align":"left",
+                            "prop": "title",
+                            "width": 500,
+                            "editable": true
+                        },
+                        {
+                            "name": "Type",
+                            "prop": "vpcr_type",
+                            "editable": true,
+                            "width": 150
+                        },
+                        {
+                            "name": "Model",
+                            "prop": "final_em",
+                            "editable": true,
+                            "width": 110
+
+                        },
+                        {
+                            "name": "Segment",
+                            "prop": "cleaned_vertical",
+                            "editable": true,
+                            "type": "dropdown",
+                            "width": 160,
+                            "list": [
+                                "MINING",
+                                "OIL & GAS",
+                                "RAIL",
+                                "DEFENSE",
+                                "MARINE"
+                            ]
+                        },
+                        {
+                            "name": "PHI parameter impacted",
+                            "prop": "final_phi_parameter",
+                            "editable": true,
+                            "width": 250
+                        },
+                        {
+                            "name": "Total Cost ($)",
+                            "prop": "total_cost",
+                            "editable": true,
+                            "type": "number",
+                            "format": "number:0,0"
+                        },
+                        {
+                            "name": "Annual Volumes",
+                            "prop": "year_1_volumes",
+                            "editable": true,
+                            "info": true,
+                            "tooltipText": "Refers to engine volumes or affected part volumes as entered in Clarity",
+                            "width":220
+
+                        },
+                        {
+                            "name": "Revised Implementation Date(MM/DD/YYYY)",
+                            "prop": "revised_implementation_date",
+                            "editable": true,
+                            "type": "date",
+                            "width": 390
+                        }
+                    ],
+                    "editMode": false,
+                    "costFilter": true,
+                    "includeMasterFilter": true,
+                    "downloadDataUrl": "/phe/spriced/application/export",
+                    "downloadFunctionName": "ProjectListExportService",
+                    "note":["All projects with spend <$50k have been categorized as Business continuity projects","Year refers to the probable implementation period"],
+                    "totalBudget":true
+                }
+            ]
+        }
+    ]
+}

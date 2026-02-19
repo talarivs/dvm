@@ -1,0 +1,51 @@
+.upload-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 8px 0;
+}
+
+.file-input {
+  border: 1px dashed #ccc;
+  padding: 10px;
+  width: 100%;
+  cursor: pointer;
+  border-radius: 8px;
+  background: #fafafa;
+  transition: border-color 0.3s;
+}
+
+.file-input:hover {
+  border-color: #3f51b5;
+}
+
+.placeholder {
+  color: #777;
+  font-size: 0.9rem;
+}
+
+.btn {
+    background: #c4312b;
+    color: white;
+    height: 35px;
+    padding: 3px;
+    border-radius: 4px;
+    width: 150px;
+    box-shadow: none !important;
+    margin-left: 4px;
+}
+.reset {
+  background: #2b3846;
+  color: white;
+  height: 35px;
+  padding: 3px;
+  border-radius: 4px;
+  width: 150px;
+  box-shadow: none !important;
+}
+.error-message {
+  color: #d32f2f;
+  margin-top: 8px;
+  font-size: 14px;
+}

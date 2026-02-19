@@ -1,0 +1,108 @@
+{
+  "dashboard-name": "Set Future Expectations",
+  "customFilters": {
+    "content": [
+      {
+        "name": "Quater Year",
+        "key": "quarter_year",
+        "type": "dropdown",
+        "isMultiSelect": false,
+        "data": [
+          {
+            "viewValue": "Q42025"
+          },
+          {
+            "viewValue": "Q12026"
+          },
+          {
+            "viewValue": "Q22026"
+          },
+          {
+            "viewValue": "Q32026"
+          },
+          {
+            "viewValue": "Q42026"
+          }
+        ]
+      },
+      {
+        "name": "PHI bubble movement due to",
+        "key": "version",
+        "type": "dropdown",
+        "isMultiSelect": false,
+        "data": [
+          {
+            "viewValue": "Both (internal & external)",
+            "version": "Project+Forecast"
+          },
+          {
+            "viewValue": "Internal (executed projects)",
+            "version": "Project"
+          },
+          {
+            "viewValue": "External (market forecast)",
+            "version": "Forecast"
+          }
+        ]
+      },
+      {
+        "name": "Product Category",
+        "key": "cleaned_vertical",
+        "type": "dropdown",
+        "isMultiSelect": false,
+        "apiUrl": "/spriced/platform",
+        "functionName": "DropdownMarketSegmentRead",
+        "respKey": "segments",
+        "attributeNames": [
+          "cleaned_vertical"
+        ]
+      },
+      {
+        "name": "Product Platform",
+        "key": "final_em",
+        "type": "dropdown",
+        "isMultiSelect": false,
+        "apiUrl": "/spriced/platform",
+        "functionName": "DropdownEngineModelRead",
+        "respKey": "engineModels",
+        "dependsOn": "cleaned_vertical",
+        "attributeNames": [
+          "final_em"
+        ]
+      }
+    ]
+  },
+  "pageContent": [
+    {
+      "id": "row1",
+      "columns": [
+        {
+          "widgetId": "widget22",
+          "type": "tree-drill-down",
+          "title": "Set Future Expectations",
+          "value": "responseData",
+          "class": "col-4 col-md-6 col-sm-6 col-lg-8",
+          "mainKey": "productmetrics-drilldown-read",
+          "responseKey": "drillDownTree",
+          "apiUrl": "/spriced/platform",
+          "saveUrl": "/spriced/platform",
+          "functionName": "productmetrics-drilldown-read",
+          "attributeNames": [
+            "uuid",
+            "product_id",
+            "product_platform",
+            "quarter_year",
+            "expected_drill_down_tree",
+            "actual_drill_down_tree",
+            "time"
+          ],
+          "SetFutureExpectations": true,
+          "setExtrakey": true,
+          "deleteKeys": [
+            "version"
+          ]
+        }
+      ]
+    }
+  ]
+}

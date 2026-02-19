@@ -1,0 +1,94 @@
+{
+  "dashboard-name": "Ideas Hopper",
+  "clearGlobalFilters":true,
+  "customFilters": {
+    "content": [
+      {
+        "name": "Segment",
+        "key": "cleaned_vertical",
+        "type": "dropdown",
+        "isMultiSelect": true,
+        "apiUrl": "/spriced/platform",
+        "functionName": "SegmentDropdownRead",
+        "respKey": "segments",
+        "includeMasterFilter":true
+
+      },
+      {
+        "name": "Platform",
+        "key": "final_em",
+        "type": "dropdown",
+        "isMultiSelect": true,
+        "apiUrl": "/spriced/platform",
+        "functionName": "PlatformDropdownRead",
+        "respKey": "platforms",
+        "dependsOn": "cleaned_vertical",
+        "includeMasterFilter":true
+      },
+      {
+        "name": "Project Type",
+        "key": "source",
+        "type": "dropdown",
+        "isMultiSelect": false,
+        "data": [
+          
+          {
+            "viewValue": "All",
+            "source": ["VPCR","VPI","FAP"]
+
+          }
+          ,
+          {
+            "viewValue": "VPCR",
+            "source": ["VPCR"]
+          },
+          {
+            "viewValue": "VPI",
+            "source": ["VPI"]
+          },
+          {
+            "viewValue": "FAP",
+            "source": ["FAP"]
+          }
+
+        ],
+        "attributeNames":[],
+        "headers":[]
+      }
+    ]
+  },
+  "pageContent": [
+    {
+      "id": "row1",
+      "columns": [
+        {
+          "widgetId": "widget1",
+          "type": "dynamic-table",
+          "class": " col-12 col-md-12 col-sm-12 col-lg-12",
+          "apiUrl": "/spriced/platform",
+          "respKey":"phe_read_ideation",
+          "saveUrl": "/spriced/platform",
+          "saveFunction":"PheInsertUpdateService",
+          "functionName": "IdeationReadService",
+          "saveKey":"phe_ecosystem",
+          "multiHeader": true,
+          "headerUrl": "assets/header-attribute/ideas-hopper.json",
+          "uploadUrl" :"/phe/spriced/application/upload",
+          "uploadExcelUrl": "/spriced/platform/upload",
+          "editMode": true,
+          "editRoles":["g_CPHM_phi_product_managers","g_CPHM_phi_admin"],
+          "additionalFilters":[{"project_category":["Ideation"]},{"is_deleted":[false]}],
+          "downloadDataUrl":"/spriced/platform",
+          "downloadFunctionName":"IdeationExportService",
+          "downloadExcelDataUrl": "/spriced/platform/generate",
+          "downloadExcelFunctionName": "IdeasHopperFilter",
+          "note":["** - Mandatory fields" , "Project score is auto calculated"],
+          "viewNote":"View and compare projects",
+          "editNote":"Add/delete/modify projects",
+          "buttons":["validation","add","refresh","delete","downloadExcel", "uploadExcel"],
+          "totalBudget":true
+        }
+      ]
+    }
+  ]
+}
