@@ -6,7 +6,7 @@
 <app-global-filter [config]="configurations?.filters"></app-global-filter>
 }
 
-<div>
+<div style="overflow: hidden;">
   @for (item of configurations?.pageContent; track $index) {
     <div class="row">
       <h4 class="title">{{ item?.title }}</h4>
