@@ -2,12 +2,14 @@
  * Custom BarChartComponent - Child Class
  * Extends parent and overrides bar color to red/pink
  */
-import { Component, AfterViewInit, OnDestroy } from '@angular/core';
+import { Component, AfterViewInit, OnDestroy, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import * as echarts from 'echarts';
+import { Subscription } from 'rxjs';
 import { BarChartComponent as ParentBarChartComponent } from '@shared-lib/chart-components/bar-chart/bar-chart.component';
 import { ConfigService } from '@shared-lib/shared-services/config.service';
 import { GlobalFilterService } from '@shared-lib/shared-services/global-filter-service';
+import { ResponsiveLayoutService } from '@shared-lib/shared-services/responsive-layout.service';
 
 @Component({
   selector: 'app-bar-chart',
@@ -19,6 +21,8 @@ import { GlobalFilterService } from '@shared-lib/shared-services/global-filter-s
 export class BarChartComponent extends ParentBarChartComponent implements AfterViewInit, OnDestroy {
 
   private customChart!: echarts.ECharts;
+  private customResponsiveLayoutService = inject(ResponsiveLayoutService);
+  private customReflowSub?: Subscription;
 
   constructor(
     private customConfigService: ConfigService,
@@ -36,6 +40,9 @@ export class BarChartComponent extends ParentBarChartComponent implements AfterV
 
   override ngAfterViewInit(): void {
     this.loadCustomChart();
+    this.customReflowSub = this.customResponsiveLayoutService.reflow$.subscribe(() => {
+      this.customChart?.resize();
+    });
   }
 
   private loadCustomChart(filters?: any): void {
@@ -89,6 +96,7 @@ export class BarChartComponent extends ParentBarChartComponent implements AfterV
   }
 
   override ngOnDestroy(): void {
+    this.customReflowSub?.unsubscribe();
     this.customChart?.dispose();
   }
 }

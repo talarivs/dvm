@@ -68,7 +68,7 @@
                   "widgetId": "sales-trend-by-segment-percent",
                   "type": "stack-bar-chart-generic",
                   "title": "Sales trend by Segment (%)",
-                  "class": "col-12 col-lg-6",
+                  "class": "col-12 col-md-6 col-sm-12 col-lg-6",
                   "data": {
                     "category": [
                       "Q4 2023",
@@ -144,7 +144,7 @@
                   "widgetId": "sales-by-customer-table",
                   "type": "table-generic",
                   "title": "Sales by Customer",
-                  "class": "col-12 col-lg-6",
+                  "class": "col-12 col-md-6 col-sm-12 col-lg-6",
                   "isPagination": true,
                   "pageSize": 6,
                   "mockDataUrl": "assets/mock-data/sales-overview/sales-by-customer.json",
@@ -191,7 +191,7 @@
                   "widgetId": "sales-trend-by-region-percent",
                   "type": "stack-bar-chart-generic",
                   "title": "Sales trend by Region (%)",
-                  "class": "col-12 col-lg-6",
+                  "class": "col-12 col-md-6 col-sm-12 col-lg-6",
                   "data": {
                     "category": [
                       "Q4 2023",
@@ -292,7 +292,7 @@
                   "widgetId": "sales-trend-by-engine-model-percent",
                   "type": "stack-bar-chart-generic",
                   "title": "Sales trend by Engine Model (%)",
-                  "class": "col-12 col-lg-6",
+                  "class": "col-12 col-md-6 col-sm-12 col-lg-6",
                   "data": {
                     "category": [
                       "Q4 2023",
