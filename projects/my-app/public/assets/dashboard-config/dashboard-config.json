@@ -21,10 +21,8 @@
         "isMultiSelect": true
       }
     ]
-   
   },
   "pageContent": [
-   
     {
       "id": "row1",
       "title": "Chart examples",
@@ -42,11 +40,11 @@
           "title": "Revenue Growth",
           "class": " col-12 col-md-6 col-sm-12 col-lg-4",
           "apiUrl": "assets/charts-config/stack-bar-config.json",
-          "method":"post",
+          "method": "post",
           "filterKey": "year,quarter",
-          "filterListner":"widget2,widget3",
-          "defaultRequesData":{
-            "name":"all"
+          "filterListner": "widget2,widget3",
+          "defaultRequesData": {
+            "name": "all"
           }
         },
         {
@@ -58,19 +56,21 @@
           "seriesKey": "engineModel",
           "class": " col-12 col-md-6 col-sm-12 col-lg-4",
           "apiUrl": "assets/charts-config/stack-bar-config.json",
-  
+
           "filterKey": "year,quarter",
-          "filterListner":"widget2,widget3"
+          "filterListner": "widget2,widget3"
         },
         {
-          "widgetId": "widget3",
-          "type": "bubble-chart",
-          "title": "Revenue Growth",
-          "class": " col-12 col-md-6 col-sm-12 col-lg-4",
-          "apiUrl": "assets/charts-config/bubble-chart-config.json",
-          "xAxis": "data.category",
-          "yAxis": "value",
-          "series": "data.value"
+          "widgetId": "widget12",
+          "type": "tree-drill-down",
+          "title": "Product Fit Score",
+          "value": "responseData",
+          "class": "col-12 col-md-6 col-sm-12 col-lg-4",
+          "apiUrl": "assets/charts-config/tree.json",
+          "method": "get",
+          "height": "48vh",
+          "filterKey": "name",
+          "filterListner": "widget1"
         }
       ]
     },

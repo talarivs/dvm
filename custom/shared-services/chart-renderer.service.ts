@@ -30,7 +30,8 @@ import { UploadFileComponent } from '@shared-lib/chart-components/upload-file/up
 import { NumberStatsComponent } from '../../projects/my-app/src/app/number-stats/number-stats.component';
 import { StackBarChartComponent } from '@shared-lib/chart-components/stack-bar-chart/stack-bar-chart.component';
 import { GenericStackbarChart } from '@shared-lib/chart-components/generic-stackbar-chart/generic-stackbar-chart';
-import { GenericTable } from '@shared-lib/chart-components/generic-table/generic-table';
+import { GenericTableComponent } from '@shared-lib/chart-components/generic-table/generic-table';
+import { TreeDrillDownComponent } from '@shared-lib/chart-components/tree-drill-down/tree-drill-down.component';
 
 @Injectable({
   providedIn: 'root'
@@ -123,8 +124,12 @@ export class ChartRendererService {
                 break;
             case 'generic-table':
             case 'table-generic':
-                component = GenericTable;
+                component = GenericTableComponent;
+                
         break;
+       case 'tree-drill-down':
+                component = TreeDrillDownComponent;
+                break;  
       default:
         console.error(`Unknown chart type: ${type}`);
         return;
