@@ -33,6 +33,7 @@ import { GenericStackbarChart } from '@shared-lib/chart-components/generic-stack
 import { GenericTableComponent } from '@shared-lib/chart-components/generic-table/generic-table';
 import { TreeDrillDownComponent } from '@shared-lib/chart-components/tree-drill-down/tree-drill-down.component';
 
+
 @Injectable({
   providedIn: 'root'
 })
@@ -125,7 +126,7 @@ export class ChartRendererService {
             case 'generic-table':
             case 'table-generic':
                 component = GenericTableComponent;
-                
+
         break;
        case 'tree-drill-down':
                 component = TreeDrillDownComponent;
