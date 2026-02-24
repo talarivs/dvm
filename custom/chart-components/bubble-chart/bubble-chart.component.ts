@@ -3,12 +3,14 @@
  * Extends parent from shared library
  * OVERRIDE: Changed bubble color to pink
  */
-import { Component, AfterViewInit, OnDestroy } from '@angular/core';
+import { Component, AfterViewInit, OnDestroy, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import * as echarts from 'echarts';
+import { Subscription } from 'rxjs';
 import { BubbleChartComponent as ParentBubbleChartComponent } from '@shared-lib/chart-components/bubble-chart/bubble-chart.component';
 import { ConfigService } from '@shared-lib/shared-services/config.service';
 import { GlobalFilterService } from '@shared-lib/shared-services/global-filter-service';
+import { ResponsiveLayoutService } from '@shared-lib/shared-services/responsive-layout.service';
 
 @Component({
   selector: 'app-bubble-chart',
@@ -20,6 +22,8 @@ import { GlobalFilterService } from '@shared-lib/shared-services/global-filter-s
 export class BubbleChartComponent extends ParentBubbleChartComponent implements AfterViewInit, OnDestroy {
 
   private customChart!: echarts.ECharts;
+  private customResponsiveLayoutService = inject(ResponsiveLayoutService);
+  private customReflowSub?: Subscription;
 
   constructor(
     private customConfigService: ConfigService,
@@ -37,6 +41,9 @@ export class BubbleChartComponent extends ParentBubbleChartComponent implements 
 
   override ngAfterViewInit(): void {
     this.loadCustomChart();
+    this.customReflowSub = this.customResponsiveLayoutService.reflow$.subscribe(() => {
+      this.customChart?.resize();
+    });
   }
 
   private loadCustomChart(filters?: any): void {
@@ -111,6 +118,7 @@ export class BubbleChartComponent extends ParentBubbleChartComponent implements 
   }
 
   override ngOnDestroy(): void {
+    this.customReflowSub?.unsubscribe();
     this.customChart?.dispose();
   }
 }

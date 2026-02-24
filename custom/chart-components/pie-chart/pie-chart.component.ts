@@ -5,9 +5,11 @@
 import { Component, AfterViewInit, OnDestroy, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import * as echarts from 'echarts';
+import { Subscription } from 'rxjs';
 import { PieChartComponent as ParentPieChartComponent } from '@shared-lib/chart-components/pie-chart/pie-chart.component';
 import { ConfigService } from '@shared-lib/shared-services/config.service';
 import { GlobalFilterService } from '@shared-lib/shared-services/global-filter-service';
+import { ResponsiveLayoutService } from '@shared-lib/shared-services/responsive-layout.service';
 
 @Component({
   selector: 'app-pie-chart',
@@ -21,6 +23,8 @@ export class PieChartComponent extends ParentPieChartComponent implements AfterV
   private customChart!: echarts.ECharts;
   private customConfigService = inject(ConfigService);
   private customGlobalFilterService = inject(GlobalFilterService);
+  private customResponsiveLayoutService = inject(ResponsiveLayoutService);
+  private customReflowSub?: Subscription;
 
   constructor() {
     super();
@@ -35,6 +39,9 @@ export class PieChartComponent extends ParentPieChartComponent implements AfterV
 
   override ngAfterViewInit(): void {
     this.loadCustomChart();
+    this.customReflowSub = this.customResponsiveLayoutService.reflow$.subscribe(() => {
+      this.customChart?.resize();
+    });
   }
 
   private loadCustomChart(filters?: any): void {
@@ -97,6 +104,7 @@ export class PieChartComponent extends ParentPieChartComponent implements AfterV
   }
 
   override ngOnDestroy(): void {
+    this.customReflowSub?.unsubscribe();
     this.customChart?.dispose();
   }
 }
