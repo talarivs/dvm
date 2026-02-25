@@ -3,33 +3,47 @@
  * Extends parent from shared library
  * OVERRIDE: Changed bubble color to pink
  */
-import { Component, AfterViewInit, OnDestroy } from '@angular/core';
+import { Component, AfterViewInit, OnDestroy, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import * as echarts from 'echarts';
+import { Subscription } from 'rxjs';
 import { BubbleChartComponent as ParentBubbleChartComponent } from '@shared-lib/chart-components/bubble-chart/bubble-chart.component';
 import { ConfigService } from '@shared-lib/shared-services/config.service';
 import { GlobalFilterService } from '@shared-lib/shared-services/global-filter-service';
+import { ChartFilterHandlerService } from '@shared-lib/shared-services/chart-filter-handler.service';
+import { ResponsiveLayoutService } from '@shared-lib/shared-services/responsive-layout.service';
 
 @Component({
   selector: 'app-bubble-chart',
   standalone: true,
   imports: [CommonModule],
   templateUrl: './bubble-chart.component.html',
-  styleUrls: ['./bubble-chart.component.scss']
+  styleUrls: ['./bubble-chart.component.scss'],
 })
-export class BubbleChartComponent extends ParentBubbleChartComponent implements AfterViewInit, OnDestroy {
-
+export class BubbleChartComponent
+  extends ParentBubbleChartComponent
+  implements AfterViewInit, OnDestroy
+{
   private customChart!: echarts.ECharts;
+  private customResponsiveLayoutService = inject(ResponsiveLayoutService);
+  private customReflowSub?: Subscription;
 
   constructor(
     private customConfigService: ConfigService,
-    private customGlobalFilterService: GlobalFilterService
+    private customGlobalFilterService: GlobalFilterService,
+    private customChartFilterHandler: ChartFilterHandlerService,
   ) {
-    super(customConfigService, customGlobalFilterService);
+    super(
+      customConfigService,
+      customGlobalFilterService,
+      customChartFilterHandler,
+    );
 
     // Subscribe to filter changes
     this.customGlobalFilterService.filter$.subscribe((filters) => {
-      if (Object.keys(filters).length !== 0) {
+      if (
+        this.customChartFilterHandler.shouldReload(filters, this.data?.widgetId)
+      ) {
         this.loadCustomChart(filters);
       }
     });
@@ -37,6 +51,11 @@ export class BubbleChartComponent extends ParentBubbleChartComponent implements 
 
   override ngAfterViewInit(): void {
     this.loadCustomChart();
+    this.customReflowSub = this.customResponsiveLayoutService.reflow$.subscribe(
+      () => {
+        this.customChart?.resize();
+      },
+    );
   }
 
   private loadCustomChart(filters?: any): void {
@@ -55,7 +74,7 @@ export class BubbleChartComponent extends ParentBubbleChartComponent implements 
       },
       error: () => {
         this.customChart.hideLoading();
-      }
+      },
     });
   }
 
@@ -71,15 +90,15 @@ export class BubbleChartComponent extends ParentBubbleChartComponent implements 
           Life Expectancy: ${lifeExp}<br/>
           Population: ${pop}
         `;
-        }
+        },
       },
       xAxis: {
         scale: true,
-        min: 0
+        min: 0,
       },
       yAxis: {
         scale: true,
-        min: 60
+        min: 60,
       },
       series: [
         {
@@ -93,13 +112,13 @@ export class BubbleChartComponent extends ParentBubbleChartComponent implements 
             label: {
               show: true,
               formatter: (param: any) => param.data[3],
-              position: 'top'
-            }
+              position: 'top',
+            },
           },
           // OVERRIDE: Changed color from '#5470C6' to pink
-          itemStyle: { color: '#d18aaeff' }
-        }
-      ]
+          itemStyle: { color: '#d18aaeff' },
+        },
+      ],
     };
 
     this.customChart.setOption(option);
@@ -111,6 +130,7 @@ export class BubbleChartComponent extends ParentBubbleChartComponent implements 
   }
 
   override ngOnDestroy(): void {
+    this.customReflowSub?.unsubscribe();
     this.customChart?.dispose();
   }
 }
