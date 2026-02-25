@@ -50,11 +50,9 @@ export class BarChartComponent
 
   override ngAfterViewInit(): void {
     this.loadCustomChart();
-    this.customReflowSub = this.customResponsiveLayoutService.reflow$.subscribe(
-      () => {
-        this.customChart?.resize();
-      },
-    );
+    this.customReflowSub = this.customResponsiveLayoutService.reflow$.subscribe(() => {
+      this.customChart?.resize();
+    });
   }
 
   private loadCustomChart(filters?: any): void {

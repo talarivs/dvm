@@ -9,6 +9,7 @@ import { GlobalFilterComponent } from '@shared-lib/global-components/global-filt
 import { ConfigService } from '@shared-lib/shared-services/config.service';
 import { GlobalFilterService } from '@shared-lib/shared-services/global-filter-service';
 import { PlatformService } from '@shared-lib/shared-services/platform.service.service';
+import { ResponsiveLayoutService } from '@shared-lib/shared-services/responsive-layout.service';
 
 @Component({
   selector: 'app-dashboard',
@@ -37,10 +38,13 @@ export class DashboardComponent implements OnInit {
     public configService: ConfigService,
     private route: ActivatedRoute,
     private globalFilterService: GlobalFilterService,
-    private platformService: PlatformService
+    private platformService: PlatformService,
+    private responsiveLayoutService: ResponsiveLayoutService
   ) {}
 
   ngOnInit() {
+    this.responsiveLayoutService.init();
+
     const data = this.route.snapshot.data;
     if (data['configFile']) {
       this.configFileName = data['configFile'];
@@ -70,6 +74,7 @@ export class DashboardComponent implements OnInit {
         //  API returns an array like:
         if (response?.length) {
           this.configurations = response[0].dvm_workflow_map;
+          this.responsiveLayoutService.setRowCount(this.configurations?.pageContent?.length || 0);
         }
       },
       error: (err) => console.error('Error loading dashboard config:', err),
@@ -80,7 +85,10 @@ export class DashboardComponent implements OnInit {
   loadCharts() {
     const configSub = this.configService
       .getDashboardConfig(this.configFileName)
-      .subscribe((response) => (this.configurations = response));
+      .subscribe((response) => {
+        this.configurations = response;
+        this.responsiveLayoutService.setRowCount(response?.pageContent?.length || 0);
+      });
     this.subscriptions.add(configSub);
   }
 
