@@ -6,10 +6,10 @@
     "config_path": "assets/dashboard-config/dashboard-config.json"
   },
   {
-    "name": "Opportunity Overview",
+    "name": "All Charts",
     "icon": "insights",
-    "path": "/opportunity-overview",
-    "config_path": "assets/dashboard-config/opportunity-overview-config.json"
+    "path": "/all-charts",
+    "config_path": "assets/dashboard-config/all-charts-config.json"
   },
 
   {

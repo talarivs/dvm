@@ -1,4 +1,5 @@
 {
+  "screenFloating": false ,
   "filters": {
     "entity": "quote_details",
     "workflowId": "QUOTE_DETAILS_SUMMARY_001",
@@ -48,7 +49,7 @@
             "widget-tree-drill-down",
             "widget-generic-table"
           ],
-          "height": "250px"
+          "height": "300px"
         },
         {
           "widgetId": "widget-donut",
@@ -121,7 +122,7 @@
             "widget-tree-drill-down",
             "widget-generic-table"
           ],
-          "height": "250px"
+          "height": "300px"
         }
       ]
     },
@@ -129,15 +130,53 @@
       "id": "row2",
       "columns": [
         {
-          "widgetId": "widget-stack-bar",
-          "type": "stack-bar-chart",
-          "title": "Stack Bar Chart",
+          "widgetId": "widget-generic-stack-bar",
+          "type": "stack-bar-chart-generic",
+          "title": "Revenue ($) trend by Business Unit",
           "class": "col-12 col-md-6 col-sm-12 col-lg-4",
-          "apiUrl": "assets/charts-config/stack-bar-config.json",
-          "method": "post",
-          "dataKey": "engineModels",
-          "seriesKey": "engineModel",
-          "filterKey": "year",
+          "apiUrl": "/assets/mock-data/financial/revenue-by-business-unit.json",
+          "useQueryParams": false,
+          "httpMethod": "GET",
+          "chartConfig": {
+            "isStacked": true,
+            "stackType": "normal",
+            "showLegend": true,
+            "legendPosition": "top",
+            "enableFilterSync": true,
+            "showDataLabels": true,
+            "dataLabelPosition": "inside",
+            "totalLabelOffset": [0, -2],
+            "showTotalLabels": true,
+            "totalLabelPosition": "top",
+            "seriesOrder": ["Technology", "Healthcare", "Finance", "Retail", "Manufacturing", "Others"],
+            "stackOrder": "desc",
+            "topNColorsByStackPosition": [
+              "#DA291C",
+              "#000000",
+              "#999999",
+              "#118DFF",
+              "#1AAB40",
+              "#7F0404"
+            ],
+            "colorMap": {
+              "Technology": "#DA291C",
+              "Healthcare": "#000000",
+              "Finance": "#999999",
+              "Retail": "#118DFF",
+              "Manufacturing": "#1AAB40",
+              "Others": "#7F0404"
+            },
+            "showYAxisLabels": false,
+            "xAxisLabel": "",
+            "yAxisLabel": "",
+            "orientation": "vertical",
+            "height": "300px",
+            "barWidth": "40"
+          },
+          "xAxis": "quarter",
+          "yAxis": "value",
+          "series": "businessUnit",
+          "filterKey": "quarter",
           "filterListener": [
             "widget-bar",
             "widget-donut",
@@ -147,12 +186,11 @@
             "widget-stacked-area",
             "widget-horizontal-bar",
             "widget-treemap",
-            "widget-generic-stack-bar",
             "widget-waterfall",
             "widget-tree-drill-down",
             "widget-generic-table"
           ],
-          "height": "250px"
+          "height": "300px"
         },
         {
           "widgetId": "widget-line",
@@ -176,7 +214,7 @@
             "widget-tree-drill-down",
             "widget-generic-table"
           ],
-          "height": "250px"
+          "height": "300px"
         },
         {
           "widgetId": "widget-bubble",
@@ -200,212 +238,7 @@
             "widget-tree-drill-down",
             "widget-generic-table"
           ],
-          "height": "250px"
-        }
-      ]
-    },
-    {
-      "id": "row3",
-      "columns": [
-        {
-          "widgetId": "widget-stacked-area",
-          "type": "stacked-area-chart",
-          "title": "Stacked Area Chart (listens to Bar Chart)",
-          "class": "col-12 col-md-6 col-sm-12 col-lg-4",
-          "apiUrl": "assets/charts-config/stacked-area-chart-config.json",
-          "method": "post",
-          "filterKey": "points",
-          "filterListener": [
-            "widget-bar",
-            "widget-donut",
-            "widget-pie",
-            "widget-stack-bar",
-            "widget-line",
-            "widget-bubble",
-            "widget-horizontal-bar",
-            "widget-treemap",
-            "widget-generic-stack-bar",
-            "widget-waterfall",
-            "widget-tree-drill-down",
-            "widget-generic-table"
-          ],
-          "height": "250px"
-        },
-        {
-          "widgetId": "widget-horizontal-bar",
-          "type": "horizontal-bar-chart",
-          "title": "Horizontal Bar Chart (listens to Stack Bar)",
-          "class": "col-12 col-md-6 col-sm-12 col-lg-4",
-          "apiUrl": "assets/charts-config/horizontal-bar-chart-config.json",
-          "method": "post",
-          "filterKey": "value",
-          "filterListener": [
-            "widget-bar",
-            "widget-donut",
-            "widget-pie",
-            "widget-stack-bar",
-            "widget-line",
-            "widget-bubble",
-            "widget-stacked-area",
-            "widget-treemap",
-            "widget-generic-stack-bar",
-            "widget-waterfall",
-            "widget-tree-drill-down",
-            "widget-generic-table"
-          ],
-          "height": "250px"
-        },
-        {
-          "widgetId": "widget-treemap",
-          "type": "treemap-chart",
-          "title": "Treemap Chart (listens to Pie Chart)",
-          "class": "col-12 col-md-6 col-sm-12 col-lg-4",
-          "apiUrl": "assets/charts-config/treemap-chart-config.json",
-          "method": "post",
-          "series": "data",
-          "filterKey": "name",
-          "filterListener": [
-            "widget-bar",
-            "widget-donut",
-            "widget-pie",
-            "widget-stack-bar",
-            "widget-line",
-            "widget-bubble",
-            "widget-stacked-area",
-            "widget-horizontal-bar",
-            "widget-generic-stack-bar",
-            "widget-waterfall",
-            "widget-tree-drill-down",
-            "widget-generic-table"
-          ],
-          "height": "250px"
-        }
-      ]
-    },
-    {
-      "id": "row4",
-      "columns": [
-        {
-          "widgetId": "widget-generic-stack-bar",
-          "type": "generic-stack-bar-chart",
-          "title": "Generic Stackbar Chart ",
-          "class": "col-12 col-md-6 col-sm-12 col-lg-4",
-          "apiUrl": "assets/charts-config/stack-bar-config.json",
-          "method": "post",
-          "dataKey": "engineModels",
-          "seriesKey": "engineModel",
-          "filterKey": "year",
-          "filterListener": [
-            "widget-bar",
-            "widget-donut",
-            "widget-pie",
-            "widget-stack-bar",
-            "widget-line",
-            "widget-bubble",
-            "widget-stacked-area",
-            "widget-horizontal-bar",
-            "widget-treemap",
-            "widget-waterfall",
-            "widget-tree-drill-down",
-            "widget-generic-table"
-          ],
-          "height": "250px"
-        },
-        {
-          "widgetId": "widget-waterfall",
-          "type": "waterfall-chart",
-          "title": "Waterfall Chart (listens to Pie Chart)",
-          "class": "col-12 col-md-6 col-sm-12 col-lg-4",
-          "apiUrl": "assets/charts-config/waterfall-chart-config.json",
-          "method": "post",
-          "filterKey": "name",
-          "filterListener": [
-            "widget-bar",
-            "widget-donut",
-            "widget-pie",
-            "widget-stack-bar",
-            "widget-line",
-            "widget-bubble",
-            "widget-stacked-area",
-            "widget-horizontal-bar",
-            "widget-treemap",
-            "widget-generic-stack-bar",
-            "widget-tree-drill-down",
-            "widget-generic-table"
-          ],
-          "height": "250px"
-        },
-        {
-          "widgetId": "widget-tree-drill-down",
-          "type": "tree-drill-down",
-          "title": "Tree Drill Down (listens to Stack Bar)",
-          "class": "col-12 col-md-6 col-sm-12 col-lg-4",
-          "apiUrl": "assets/charts-config/tree.json",
-          "method": "post",
-          "value": "responseData",
-          "filterKey": "name",
-          "filterListener": [
-            "widget-bar",
-            "widget-donut",
-            "widget-pie",
-            "widget-stack-bar",
-            "widget-line",
-            "widget-bubble",
-            "widget-stacked-area",
-            "widget-horizontal-bar",
-            "widget-treemap",
-            "widget-generic-stack-bar",
-            "widget-waterfall",
-            "widget-generic-table"
-          ],
-          "height": "250px"
-        }
-      ]
-    },
-    {
-      "id": "row5",
-      "columns": [
-        {
-          "widgetId": "widget-generic-table",
-          "type": "generic-table",
-          "title": "Generic Table (global filter only)",
-          "class": "col-12 col-md-6 col-sm-12 col-lg-4",
-          "apiUrl": "assets/charts-config/table-data.json",
-          "method": "post",
-          "headerColumns": [
-            {
-              "key": "id",
-              "label": "ID"
-            },
-            {
-              "key": "name",
-              "label": "Name"
-            },
-            {
-              "key": "offset",
-              "label": "Offset"
-            },
-            {
-              "key": "business_id",
-              "label": "Business ID"
-            }
-          ],
-          "filterKey": "name",
-          "filterListener": [
-            "widget-bar",
-            "widget-donut",
-            "widget-pie",
-            "widget-stack-bar",
-            "widget-line",
-            "widget-bubble",
-            "widget-stacked-area",
-            "widget-horizontal-bar",
-            "widget-treemap",
-            "widget-generic-stack-bar",
-            "widget-waterfall",
-            "widget-tree-drill-down"
-          ],
-          "height": "250px"
+          "height": "300px"
         }
       ]
     }

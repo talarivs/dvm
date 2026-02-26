@@ -19,41 +19,12 @@ export const routes: Routes = [
     data: { configFile: 'dashboard-config.json' },
   },
   {
-    path: 'opportunity-simulator',
+    path: 'all-charts',
     component: DashboardComponent,
     canActivate: [AuthGuard],
-    data: { configFile: 'opportunity-simulator-config.json' },
+    data: { configFile: 'all-charts.json' },
   },
-  {
-    path: 'opportunity-overview',
-    component: DashboardComponent,
-    canActivate: [AuthGuard],
-    data: { configFile: 'opportunity-overview-config.json' },
-  },
-  {
-    path: 'europe-impact-report',
-    component: DashboardComponent,
-    canActivate: [AuthGuard],
-    data: { configFile: 'europe-Impact-report.json' },
-  },
-  {
-    path: 'customer-overview',
-    component: DashboardComponent,
-    data: { configFile: 'customer-overview.json' },
-    canActivate: [AuthGuard],
-  },
-  {
-    path: 'cspec-bridge',
-    component: DashboardComponent,
-    data: { configFile: 'cspec-bridge.json' },
-    canActivate: [AuthGuard],
-  },
-  {
-    path: 'cspec-sales-bridge',
-    component: DashboardComponent,
-    data: { configFile: 'cspec-sales-bridge.json' },
-    canActivate: [AuthGuard],
-  },
+  
   {
     path: 'financial-metrics',
     component: DashboardComponent,
@@ -74,6 +45,6 @@ export const routes: Routes = [
   },
   {
     path: '**',
-    redirectTo: 'opportunity-overview',
+    redirectTo: 'dashboard',
   },
 ];
