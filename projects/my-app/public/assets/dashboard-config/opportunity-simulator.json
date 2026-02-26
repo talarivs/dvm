@@ -1,4 +1,5 @@
 {
+  "screenFloating": true,
   "dashboard-name": "Opportunity Simulator",
   "filters": {
     "apiUrl": "https://dev-off-highway.alpha.simadvisory.com//off_highway/dashboard/drop-down/overview",

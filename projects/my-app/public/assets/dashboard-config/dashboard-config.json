@@ -1,5 +1,5 @@
 {
-  "screenFloating": false ,
+  "screenFloating": false,
   "filters": {
     "entity": "quote_details",
     "workflowId": "QUOTE_DETAILS_SUMMARY_001",

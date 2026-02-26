@@ -23,3 +23,41 @@
 :host ::ng-deep .card-body {
   padding: clamp(0.5rem, 1vw, 1rem);
 }
+
+// ── No-scroll mode: fit entire dashboard in one screen ──
+:host.no-scroll {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+
+  .dashboard-title {
+    margin-bottom: 4px;
+    flex-shrink: 0;
+  }
+
+  .title {
+    margin-bottom: 2px;
+    margin-top: 2px;
+    font-size: clamp(0.7rem, 1.2vw, 1rem);
+  }
+
+  // Filter area should not shrink
+  ::ng-deep app-global-filter {
+    flex-shrink: 0;
+  }
+}
+
+.no-scroll-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  gap: 2px;
+
+  .chart-row {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+  }
+}

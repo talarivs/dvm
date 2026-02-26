@@ -6,10 +6,12 @@
 <app-global-filter [config]="configurations?.filters"></app-global-filter>
 }
 
-<div style="overflow: hidden;">
+<div class="dashboard-content" [class.no-scroll-content]="!screenFloating" style="overflow: hidden;">
   @for (item of configurations?.pageContent; track $index) {
-    <div class="row">
-      <h4 class="title">{{ item?.title }}</h4>
+    <div class="row chart-row">
+      @if (item?.title) {
+        <h4 class="title">{{ item?.title }}</h4>
+      }
 
       @for (column of item?.columns; track $index) {
         <div class="col {{ column?.class }}">
@@ -21,7 +23,7 @@
           <!-- Nested rows inside column -->
           @if (column?.rows?.length > 0) {
             @for (nestedItem of column.rows; track $index) {
-              
+
               <!-- If nestedItem is a widget (has type) -->
               @if(nestedItem?.type) {
                 <div class="col {{ nestedItem?.class }}">
