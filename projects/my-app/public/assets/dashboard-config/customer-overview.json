@@ -1,4 +1,5 @@
 {
+  "screenFloating": true,
   "dashboard-name": "Customer Overview",
   "filters": {
     "apiUrl": "/off_highway/dashboard/drop-down/overview",

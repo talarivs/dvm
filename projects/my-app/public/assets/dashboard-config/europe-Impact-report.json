@@ -1,4 +1,5 @@
 {
+    "screenFloating": true,
     "dashboard-name": "Europe Impact Report",
     "filters": {
         "apiUrl": "/off_highway/dashboard/drop-down/europe",

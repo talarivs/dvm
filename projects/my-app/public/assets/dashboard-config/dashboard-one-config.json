@@ -1,4 +1,5 @@
 {
+  "screenFloating": true,
   "filters": [
     {
       "name": "Region",
