@@ -1,6 +1,6 @@
-import { Component, OnInit, QueryList, ViewChild, ViewChildren, ViewContainerRef } from '@angular/core';
-import { HttpClient, HttpClientModule } from '@angular/common/http';
-import { CommonModule, PlatformLocation  } from '@angular/common';
+import { Component, HostBinding, OnInit, QueryList, ViewChildren, ViewContainerRef } from '@angular/core';
+import { HttpClientModule } from '@angular/common/http';
+import { CommonModule } from '@angular/common';
 import { WidgetRendererComponent } from '../widget-renderer/widget-renderer.component';
 import { ActivatedRoute } from '@angular/router';
 import { Subscription } from 'rxjs';
@@ -33,6 +33,11 @@ export class DashboardComponent implements OnInit {
   globalDropdownConfig: any;
   selectedYear: number = 2024;
   configFileName!: string;
+  screenFloating = true;
+
+  @HostBinding('class.no-scroll') get noScrollClass() {
+    return !this.screenFloating;
+  }
 
   constructor(
     public configService: ConfigService,
@@ -66,34 +71,43 @@ export class DashboardComponent implements OnInit {
     this.globalFilterService.resetFilterSelection('customer_spec');
   }
 
-   loadDashboardFromApi(projectId: string, appId: string) {
+  loadDashboardFromApi(projectId: string, appId: string) {
     const configSub = this.platformService
-    .getDashboardConfigFromApi(projectId, appId)
-    .subscribe({
-      next: (response) => {
-        //  API returns an array like:
-        if (response?.length) {
-          this.configurations = response[0].dvm_workflow_map;
-          this.responsiveLayoutService.setRowCount(this.configurations?.pageContent?.length || 0);
-        }
-      },
-      error: (err) => console.error('Error loading dashboard config:', err),
-    });
+      .getDashboardConfigFromApi(projectId, appId)
+      .subscribe({
+        next: (response) => {
+          if (response?.length) {
+            this.configurations = response[0].dvm_workflow_map;
+            this.applyScreenFloating(this.configurations);
+            this.responsiveLayoutService.setRowCount(this.configurations?.pageContent?.length || 0);
+          }
+        },
+        error: (err) => console.error('Error loading dashboard config:', err),
+      });
 
-  this.subscriptions.add(configSub);
-}
+    this.subscriptions.add(configSub);
+  }
+
   loadCharts() {
     const configSub = this.configService
       .getDashboardConfig(this.configFileName)
       .subscribe((response) => {
         this.configurations = response;
+        this.applyScreenFloating(response);
         this.responsiveLayoutService.setRowCount(response?.pageContent?.length || 0);
       });
     this.subscriptions.add(configSub);
   }
 
+  private applyScreenFloating(config: any): void {
+    // Default to true (scrolling enabled) if key is not present
+    this.screenFloating = config?.screenFloating !== false;
+    this.responsiveLayoutService.setScreenFloating(this.screenFloating);
+  }
+
   ngOnDestroy() {
     this.subscriptions.unsubscribe();
+    this.responsiveLayoutService.setScreenFloating(true);
     this.globalFilterService.clearAllFilters();
     this.globalFilterService.activeFilter = null;
   }
