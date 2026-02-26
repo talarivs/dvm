@@ -19,7 +19,14 @@ html.dvm-no-scroll {
     overflow: hidden !important;
   }
 
-  // Height chain: sidenav-content > margin-wrapper > fullpage-scroll > app-dashboard
+  // Fix height chain: the wrapper div has margin:1.5rem + height:100%
+  // which overflows parent by 3rem. Correct it to account for margins.
+  .mat-sidenav-content > div,
+  mat-sidenav-content > div {
+    height: calc(100% - 3rem) !important;
+  }
+
+  // Ensure fullpage-scroll fills properly
   .fullpage-scroll {
     height: 100% !important;
     overflow: hidden !important;
