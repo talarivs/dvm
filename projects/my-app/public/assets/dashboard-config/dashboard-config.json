@@ -108,6 +108,46 @@
           "series": "data.value"
         }
       ]
+    },
+    {
+      "id": "row2",
+      "columns": [
+         {
+                    "widgetId": 7,
+                    "type": "donut-chart",
+                    "title": "Sales by Region",
+                    "class": "col-12 col-md-6 col-sm-12 col-lg-2",
+                    "height": "280px",
+                    "colStyle": "padding-left: 5px; padding-right: 5px;",
+                    "entity": "desa_sales_omni",
+                    "workflowId": "ABC-123",
+                    "functionName": "SalesByRegionDonut",
+                    "version": "1.0",            
+                    "apiUrl": "assets/charts-config/donut.json",
+                    "categoryKey": "abo_group_name_c",
+                    "valueKey": "net_sales",
+                    "filterKey": "abo_group_name_c",
+                    "filterListner": "widget-waterfall",
+                    "defaultFilter":{
+                        "name":"All"
+                    },
+                    "top": 4,
+                    "stackOrder": "desc",
+                    "chartConfig": {
+                        "topNColorsByStackPosition": [
+                            "#DA291C",
+                            "#000000",
+                            "#999999",
+                            "#118DFF",
+                            "#1AAB40",
+                            "#7F0404",
+                            "#E0B5B5",
+                            "#5C2D91"
+                        ],
+                        "colorMap": {}
+                    }
+                }
+      ]
     }
   ]
 }

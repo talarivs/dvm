@@ -1,0 +1,73 @@
+{
+    "requestData": {
+        "abo_group_name_c": [
+            "SOUTH EAST ASIA"
+        ]
+    },
+    "responseList": [
+       {
+  "data": [
+    {
+      "bar": [
+        {
+          "abo_group_name_c": "SOUTH EAST ASIA",
+          "total_margin": 34.86,
+          "engine_units_trade": 0.0,
+          "total_cost": 336673.65,
+          "net_sales": 516834.0
+        },
+        {
+          "abo_group_name_c": "NORTH AMERICA",
+          "total_margin": 28.45,
+          "engine_units_trade": 12500.0,
+          "total_cost": 845672.90,
+          "net_sales": 1184567.30
+        },
+        {
+          "abo_group_name_c": "EUROPE",
+          "total_margin": 31.12,
+          "engine_units_trade": 9800.0,
+          "total_cost": 654321.45,
+          "net_sales": 950000.75
+        },
+        {
+          "abo_group_name_c": "LATIN AMERICA",
+          "total_margin": 26.78,
+          "engine_units_trade": 5400.0,
+          "total_cost": 423890.10,
+          "net_sales": 578340.55
+        },
+        {
+          "abo_group_name_c": "MIDDLE EAST",
+          "total_margin": 29.64,
+          "engine_units_trade": 7200.0,
+          "total_cost": 512450.00,
+          "net_sales": 728900.40
+        },
+        {
+          "abo_group_name_c": "AFRICA",
+          "total_margin": 22.15,
+          "engine_units_trade": 3100.0,
+          "total_cost": 210345.75,
+          "net_sales": 320890.60
+        }
+      ]
+    }
+  ]
+}
+    ],
+    "entity": "desa_sales_omni",
+    "batchId": null,
+    "workflowId": "ABC-123",
+    "endpoints": [
+        {
+            "functionName": "SalesByRegionDonut",
+            "version": "1.0"
+        }
+    ],
+    "version": "1.0",
+    "businessId": "E08CABC1904846CDA54542CC90E7CCBF-desa_sales_omni-1770969317177",
+    "commitOffset": 8128,
+    "error": null,
+    "commitStatus": "COMMIT_ROLLBACK"
+}

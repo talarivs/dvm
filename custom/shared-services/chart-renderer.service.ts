@@ -32,7 +32,7 @@ import { StackBarChartComponent } from '@shared-lib/chart-components/stack-bar-c
 import { GenericStackbarChart } from '@shared-lib/chart-components/generic-stackbar-chart/generic-stackbar-chart';
 import { GenericTableComponent } from '@shared-lib/chart-components/generic-table/generic-table';
 import { TreeDrillDownComponent } from '@shared-lib/chart-components/tree-drill-down/tree-drill-down.component';
-
+import { DonutChartComponent } from '@shared-lib/chart-components/donut-chart/donut-chart.component';
 
 @Injectable({
   providedIn: 'root'
@@ -130,7 +130,10 @@ export class ChartRendererService {
         break;
        case 'tree-drill-down':
                 component = TreeDrillDownComponent;
-                break;  
+                break; 
+      case 'donut-chart':
+        component = DonutChartComponent;
+        break;           
       default:
         console.error(`Unknown chart type: ${type}`);
         return;
