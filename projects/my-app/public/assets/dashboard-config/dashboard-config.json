@@ -25,128 +25,388 @@
   "pageContent": [
     {
       "id": "row1",
-      "title": "Chart examples",
       "columns": [
         {
-          "widgetId": "widget1",
-          "type": "stack-bar-chart",
-          "colors": ["#FF5733", "#33FF57", "#3357FF"],
-          "entity": "quote_details",
-          "workflowId": "QUOTE_DETAILS_SUMMARY_001",
-          "functionName": "QuoteDetailsSummaryService",
+          "widgetId": "widget-bar",
+          "type": "bar-chart",
+          "title": "Bar Chart ",
+          "class": "col-12 col-md-6 col-sm-12 col-lg-4",
+          "apiUrl": "assets/charts-config/bar-chart-config.json",
+          "method": "post",
+          "filterKey": "category",
+          "filterListener": [
+            "widget-donut",
+            "widget-pie",
+            "widget-stack-bar",
+            "widget-line",
+            "widget-bubble",
+            "widget-stacked-area",
+            "widget-horizontal-bar",
+            "widget-treemap",
+            "widget-generic-stack-bar",
+            "widget-waterfall",
+            "widget-tree-drill-down",
+            "widget-generic-table"
+          ],
+          "height": "250px"
+        },
+        {
+          "widgetId": "widget-donut",
+          "type": "donut-chart",
+          "title": "Sales by Region",
+          "class": "col-12 col-md-6 col-sm-12 col-lg-4",
+          "height": "250px",
+          "colStyle": "padding-left: 5px; padding-right: 5px;",
+          "entity": "desa_sales_omni",
+          "workflowId": "ABC-123",
+          "functionName": "SalesByRegionDonut",
           "version": "1.0",
-          "dataKey": "engineModels",
-          "seriesKey": "quarter",
-          "title": "Revenue Growth",
-          "class": " col-12 col-md-6 col-sm-12 col-lg-4",
+          "apiUrl": "assets/charts-config/donut.json",
+          "categoryKey": "abo_group_name_c",
+          "valueKey": "net_sales",
+          "filterKey": "abo_group_name_c",
+          "filterListner": "widget-waterfall",
+          "defaultFilter": {
+            "name": "All"
+          },
+          "top": 4,
+          "stackOrder": "desc",
+          "chartConfig": {
+            "topNColorsByStackPosition": [
+              "#DA291C",
+              "#000000",
+              "#999999",
+              "#118DFF",
+              "#1AAB40",
+              "#7F0404",
+              "#E0B5B5",
+              "#5C2D91"
+            ],
+            "colorMap": {}
+          },
+          "filterListener": [
+            "widget-bar",
+            "widget-pie",
+            "widget-stack-bar",
+            "widget-line",
+            "widget-bubble",
+            "widget-stacked-area",
+            "widget-horizontal-bar",
+            "widget-treemap",
+            "widget-generic-stack-bar",
+            "widget-waterfall",
+            "widget-tree-drill-down",
+            "widget-generic-table"
+          ]
+        },
+        {
+          "widgetId": "widget-pie",
+          "type": "pie-chart",
+          "title": "Pie Chart ",
+          "class": "col-12 col-md-6 col-sm-12 col-lg-4",
+          "apiUrl": "assets/charts-config/pie-chart-config.json",
+          "method": "post",
+          "filterKey": "name",
+          "filterListener": [
+            "widget-bar",
+            "widget-donut",
+            "widget-stack-bar",
+            "widget-line",
+            "widget-bubble",
+            "widget-stacked-area",
+            "widget-horizontal-bar",
+            "widget-treemap",
+            "widget-generic-stack-bar",
+            "widget-waterfall",
+            "widget-tree-drill-down",
+            "widget-generic-table"
+          ],
+          "height": "250px"
+        }
+      ]
+    },
+    {
+      "id": "row2",
+      "columns": [
+        {
+          "widgetId": "widget-stack-bar",
+          "type": "stack-bar-chart",
+          "title": "Stack Bar Chart",
+          "class": "col-12 col-md-6 col-sm-12 col-lg-4",
           "apiUrl": "assets/charts-config/stack-bar-config.json",
           "method": "post",
-          "filterKey": "year,quarter",
-          "filterListner": "widget2,widget3",
-          "defaultRequesData": {
-            "name": "all"
-          }
-        },
-        {
-          "widgetId": "widget2",
-          "type": "stack-bar-chart",
-          "colors": ["#FFD700", "#800080", "#FF69B4"],
-          "title": "Revenue Growth",
           "dataKey": "engineModels",
           "seriesKey": "engineModel",
-          "class": " col-12 col-md-6 col-sm-12 col-lg-4",
-          "apiUrl": "assets/charts-config/stack-bar-config.json",
-
-          "filterKey": "year,quarter",
-          "filterListner": "widget2,widget3"
+          "filterKey": "year",
+          "filterListener": [
+            "widget-bar",
+            "widget-donut",
+            "widget-pie",
+            "widget-line",
+            "widget-bubble",
+            "widget-stacked-area",
+            "widget-horizontal-bar",
+            "widget-treemap",
+            "widget-generic-stack-bar",
+            "widget-waterfall",
+            "widget-tree-drill-down",
+            "widget-generic-table"
+          ],
+          "height": "250px"
         },
         {
-          "widgetId": "widget12",
+          "widgetId": "widget-line",
+          "type": "line-chart",
+          "title": "Line Chart (listens to Bar Chart)",
+          "class": "col-12 col-md-6 col-sm-12 col-lg-4",
+          "apiUrl": "assets/charts-config/line-chart-config.json",
+          "method": "post",
+          "filterKey": "value",
+          "filterListener": [
+            "widget-bar",
+            "widget-donut",
+            "widget-pie",
+            "widget-stack-bar",
+            "widget-bubble",
+            "widget-stacked-area",
+            "widget-horizontal-bar",
+            "widget-treemap",
+            "widget-generic-stack-bar",
+            "widget-waterfall",
+            "widget-tree-drill-down",
+            "widget-generic-table"
+          ],
+          "height": "250px"
+        },
+        {
+          "widgetId": "widget-bubble",
+          "type": "bubble-chart",
+          "title": "Bubble Chart (listens to Bar Chart)",
+          "class": "col-12 col-md-6 col-sm-12 col-lg-4",
+          "apiUrl": "assets/charts-config/bubble-chart-config.json",
+          "method": "post",
+          "filterKey": "points",
+          "filterListener": [
+            "widget-bar",
+            "widget-donut",
+            "widget-pie",
+            "widget-stack-bar",
+            "widget-line",
+            "widget-stacked-area",
+            "widget-horizontal-bar",
+            "widget-treemap",
+            "widget-generic-stack-bar",
+            "widget-waterfall",
+            "widget-tree-drill-down",
+            "widget-generic-table"
+          ],
+          "height": "250px"
+        }
+      ]
+    },
+    {
+      "id": "row3",
+      "columns": [
+        {
+          "widgetId": "widget-stacked-area",
+          "type": "stacked-area-chart",
+          "title": "Stacked Area Chart (listens to Bar Chart)",
+          "class": "col-12 col-md-6 col-sm-12 col-lg-4",
+          "apiUrl": "assets/charts-config/stacked-area-chart-config.json",
+          "method": "post",
+          "filterKey": "points",
+          "filterListener": [
+            "widget-bar",
+            "widget-donut",
+            "widget-pie",
+            "widget-stack-bar",
+            "widget-line",
+            "widget-bubble",
+            "widget-horizontal-bar",
+            "widget-treemap",
+            "widget-generic-stack-bar",
+            "widget-waterfall",
+            "widget-tree-drill-down",
+            "widget-generic-table"
+          ],
+          "height": "250px"
+        },
+        {
+          "widgetId": "widget-horizontal-bar",
+          "type": "horizontal-bar-chart",
+          "title": "Horizontal Bar Chart (listens to Stack Bar)",
+          "class": "col-12 col-md-6 col-sm-12 col-lg-4",
+          "apiUrl": "assets/charts-config/horizontal-bar-chart-config.json",
+          "method": "post",
+          "filterKey": "value",
+          "filterListener": [
+            "widget-bar",
+            "widget-donut",
+            "widget-pie",
+            "widget-stack-bar",
+            "widget-line",
+            "widget-bubble",
+            "widget-stacked-area",
+            "widget-treemap",
+            "widget-generic-stack-bar",
+            "widget-waterfall",
+            "widget-tree-drill-down",
+            "widget-generic-table"
+          ],
+          "height": "250px"
+        },
+        {
+          "widgetId": "widget-treemap",
+          "type": "treemap-chart",
+          "title": "Treemap Chart (listens to Pie Chart)",
+          "class": "col-12 col-md-6 col-sm-12 col-lg-4",
+          "apiUrl": "assets/charts-config/treemap-chart-config.json",
+          "method": "post",
+          "series": "data",
+          "filterKey": "name",
+          "filterListener": [
+            "widget-bar",
+            "widget-donut",
+            "widget-pie",
+            "widget-stack-bar",
+            "widget-line",
+            "widget-bubble",
+            "widget-stacked-area",
+            "widget-horizontal-bar",
+            "widget-generic-stack-bar",
+            "widget-waterfall",
+            "widget-tree-drill-down",
+            "widget-generic-table"
+          ],
+          "height": "250px"
+        }
+      ]
+    },
+    {
+      "id": "row4",
+      "columns": [
+        {
+          "widgetId": "widget-generic-stack-bar",
+          "type": "generic-stack-bar-chart",
+          "title": "Generic Stackbar Chart ",
+          "class": "col-12 col-md-6 col-sm-12 col-lg-4",
+          "apiUrl": "assets/charts-config/stack-bar-config.json",
+          "method": "post",
+          "dataKey": "engineModels",
+          "seriesKey": "engineModel",
+          "filterKey": "year",
+          "filterListener": [
+            "widget-bar",
+            "widget-donut",
+            "widget-pie",
+            "widget-stack-bar",
+            "widget-line",
+            "widget-bubble",
+            "widget-stacked-area",
+            "widget-horizontal-bar",
+            "widget-treemap",
+            "widget-waterfall",
+            "widget-tree-drill-down",
+            "widget-generic-table"
+          ],
+          "height": "250px"
+        },
+        {
+          "widgetId": "widget-waterfall",
+          "type": "waterfall-chart",
+          "title": "Waterfall Chart (listens to Pie Chart)",
+          "class": "col-12 col-md-6 col-sm-12 col-lg-4",
+          "apiUrl": "assets/charts-config/waterfall-chart-config.json",
+          "method": "post",
+          "filterKey": "name",
+          "filterListener": [
+            "widget-bar",
+            "widget-donut",
+            "widget-pie",
+            "widget-stack-bar",
+            "widget-line",
+            "widget-bubble",
+            "widget-stacked-area",
+            "widget-horizontal-bar",
+            "widget-treemap",
+            "widget-generic-stack-bar",
+            "widget-tree-drill-down",
+            "widget-generic-table"
+          ],
+          "height": "250px"
+        },
+        {
+          "widgetId": "widget-tree-drill-down",
           "type": "tree-drill-down",
-          "title": "Product Fit Score",
-          "value": "responseData",
+          "title": "Tree Drill Down (listens to Stack Bar)",
           "class": "col-12 col-md-6 col-sm-12 col-lg-4",
           "apiUrl": "assets/charts-config/tree.json",
-          "method": "get",
-          "height": "48vh",
+          "method": "post",
+          "value": "responseData",
           "filterKey": "name",
-          "filterListner": "widget1"
+          "filterListener": [
+            "widget-bar",
+            "widget-donut",
+            "widget-pie",
+            "widget-stack-bar",
+            "widget-line",
+            "widget-bubble",
+            "widget-stacked-area",
+            "widget-horizontal-bar",
+            "widget-treemap",
+            "widget-generic-stack-bar",
+            "widget-waterfall",
+            "widget-generic-table"
+          ],
+          "height": "250px"
         }
       ]
     },
     {
-      "id": "row2",
+      "id": "row5",
       "columns": [
         {
-          "widgetId": "widget4",
-          "type": "stack-bar-chart",
-          "title": "Performance Details",
-          "class": " col-12 col-md-6 col-sm-12 col-lg-4",
-          "apiUrl": "assets/charts-config/stack-bar-config.json",
-          "xAxis": "data.category",
-          "yAxis": "value",
-          "series": "data.value"
-        },
-        {
-          "widgetId": "widget5",
-          "type": "stack-bar-chart",
-          "title": "Revenue Growth",
-          "class": " col-12 col-md-6 col-sm-12 col-lg-4",
-          "apiUrl": "assets/charts-config/stack-bar-config.json",
-          "xAxis": "data.category",
-          "yAxis": "value",
-          "series": "data.value"
-        },
-        {
-          "widgetId": "widget6",
-          "type": "stack-bar-chart",
-          "title": "Revenue Growth",
-          "class": " col-12 col-md-6 col-sm-12 col-lg-4",
-          "apiUrl": "assets/charts-config/stack-bar-config.json",
-          "xAxis": "data.category",
-          "yAxis": "value",
-          "series": "data.value"
+          "widgetId": "widget-generic-table",
+          "type": "generic-table",
+          "title": "Generic Table (global filter only)",
+          "class": "col-12 col-md-6 col-sm-12 col-lg-4",
+          "apiUrl": "assets/charts-config/table-data.json",
+          "method": "post",
+          "headerColumns": [
+            {
+              "key": "id",
+              "label": "ID"
+            },
+            {
+              "key": "name",
+              "label": "Name"
+            },
+            {
+              "key": "offset",
+              "label": "Offset"
+            },
+            {
+              "key": "business_id",
+              "label": "Business ID"
+            }
+          ],
+          "filterKey": "name",
+          "filterListener": [
+            "widget-bar",
+            "widget-donut",
+            "widget-pie",
+            "widget-stack-bar",
+            "widget-line",
+            "widget-bubble",
+            "widget-stacked-area",
+            "widget-horizontal-bar",
+            "widget-treemap",
+            "widget-generic-stack-bar",
+            "widget-waterfall",
+            "widget-tree-drill-down"
+          ],
+          "height": "250px"
         }
-      ]
-    },
-    {
-      "id": "row2",
-      "columns": [
-         {
-                    "widgetId": 7,
-                    "type": "donut-chart",
-                    "title": "Sales by Region",
-                    "class": "col-12 col-md-6 col-sm-12 col-lg-2",
-                    "height": "280px",
-                    "colStyle": "padding-left: 5px; padding-right: 5px;",
-                    "entity": "desa_sales_omni",
-                    "workflowId": "ABC-123",
-                    "functionName": "SalesByRegionDonut",
-                    "version": "1.0",            
-                    "apiUrl": "assets/charts-config/donut.json",
-                    "categoryKey": "abo_group_name_c",
-                    "valueKey": "net_sales",
-                    "filterKey": "abo_group_name_c",
-                    "filterListner": "widget-waterfall",
-                    "defaultFilter":{
-                        "name":"All"
-                    },
-                    "top": 4,
-                    "stackOrder": "desc",
-                    "chartConfig": {
-                        "topNColorsByStackPosition": [
-                            "#DA291C",
-                            "#000000",
-                            "#999999",
-                            "#118DFF",
-                            "#1AAB40",
-                            "#7F0404",
-                            "#E0B5B5",
-                            "#5C2D91"
-                        ],
-                        "colorMap": {}
-                    }
-                }
       ]
     }
   ]

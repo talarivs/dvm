@@ -11,10 +11,10 @@
  */
 
 // Custom Chart Components
-export { BarChartComponent } from './chart-components/bar-chart/bar-chart.component';
-export { PieChartComponent } from './chart-components/pie-chart/pie-chart.component';
+// export { BarChartComponent } from './chart-components/bar-chart/bar-chart.component';
+// export { PieChartComponent } from './chart-components/pie-chart/pie-chart.component';
 // export { StackBarChartComponent } from './chart-components/stack-bar-chart/stack-bar-chart.component';
-export { BubbleChartComponent } from './chart-components/bubble-chart/bubble-chart.component';
+// export { BubbleChartComponent } from './chart-components/bubble-chart/bubble-chart.component';
 
 // Custom Services
 export { ChartRendererService } from './shared-services/chart-renderer.service';
