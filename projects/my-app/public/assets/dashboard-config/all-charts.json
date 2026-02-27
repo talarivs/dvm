@@ -100,7 +100,12 @@
               "autoCapitalizeKeys": true,
               "fields": [
                 { "key": "_name", "label": "Region" },
-                { "key": "_value", "label": "Net Sales", "prefix": "$", "useFormatStat": true },
+                {
+                  "key": "_value",
+                  "label": "Net Sales",
+                  "prefix": "$",
+                  "useFormatStat": true
+                },
                 { "key": "_percentage", "label": "Share", "suffix": "%" }
               ]
             }
@@ -397,6 +402,37 @@
           "dataKey": "engineModels",
           "seriesKey": "engineModel",
           "filterKey": "year",
+          "enableLegendClick": true,
+          "legendKey": "engineModel",
+          "legendListener": [
+            "widget-bar",
+            "widget-donut",
+            "widget-pie",
+            "widget-line",
+            "widget-bubble",
+            "widget-stacked-area",
+            "widget-horizontal-bar",
+            "widget-treemap",
+            "widget-waterfall",
+            "widget-tree-drill-down",
+            "widget-generic-table"
+          ],
+          "enableLabelClick": true,
+          "labelKey": "year",
+          "labelListener": [
+            "widget-bar",
+            "widget-donut",
+            "widget-pie",
+            "widget-line",
+            "widget-bubble",
+            "widget-stacked-area",
+            "widget-horizontal-bar",
+            "widget-treemap",
+            "widget-waterfall",
+            "widget-tree-drill-down",
+            "widget-generic-table"
+          ],
+          "enableColorConsistency": true,
           "chartConfig": {
             "tooltip": {
               "autoCapitalizeKeys": true,
