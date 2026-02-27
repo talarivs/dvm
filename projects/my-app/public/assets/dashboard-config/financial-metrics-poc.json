@@ -92,7 +92,15 @@
             "yAxisLabel": "",
             "orientation": "vertical",
             "height": "300px",
-            "barWidth": "40"
+            "barWidth": "40",
+            "tooltip": {
+              "autoCapitalizeKeys": true,
+              "fields": [
+                { "key": "_category", "label": "Quarter" },
+                { "key": "_series", "label": "Business Unit" },
+                { "key": "_value", "label": "Revenue", "prefix": "$", "useFormatStat": true }
+              ]
+            }
           },
           "xAxis": "quarter",
           "yAxis": "value",
@@ -147,7 +155,15 @@
             "yAxisLabel": "",
             "orientation": "vertical",
             "height": "300px",
-            "barWidth": "40"
+            "barWidth": "40",
+            "tooltip": {
+              "autoCapitalizeKeys": true,
+              "fields": [
+                { "key": "_category", "label": "Quarter" },
+                { "key": "_series", "label": "Region" },
+                { "key": "_value", "label": "Revenue", "prefix": "$", "useFormatStat": true }
+              ]
+            }
           },
           "xAxis": "quarter",
           "yAxis": "value",
@@ -204,7 +220,15 @@
             "yAxisLabel": "",
             "orientation": "vertical",
             "height": "300px",
-            "barWidth": "40"
+            "barWidth": "40",
+            "tooltip": {
+              "autoCapitalizeKeys": true,
+              "fields": [
+                { "key": "_category", "label": "Quarter" },
+                { "key": "_series", "label": "Product Line" },
+                { "key": "_value", "label": "Revenue", "prefix": "$", "useFormatStat": true }
+              ]
+            }
           },
 
           "xAxis": "quarter",
@@ -265,8 +289,12 @@
             "height": "300px",
             "barWidth": "40",
             "tooltip": {
-              "enabled": true,
-              "formatValues": true
+              "autoCapitalizeKeys": true,
+              "fields": [
+                { "key": "_category", "label": "Quarter" },
+                { "key": "_series", "label": "Business Unit" },
+                { "key": "_value", "label": "Share", "suffix": "%", "decimals": 1 }
+              ]
             }
           },
           "xAxis": "quarter",
@@ -321,8 +349,12 @@
             "height": "300px",
             "barWidth": "40",
             "tooltip": {
-              "enabled": true,
-              "formatValues": true
+              "autoCapitalizeKeys": true,
+              "fields": [
+                { "key": "_category", "label": "Quarter" },
+                { "key": "_series", "label": "Region" },
+                { "key": "_value", "label": "Share", "suffix": "%", "decimals": 1 }
+              ]
             }
           },
           "xAxis": "quarter",
@@ -379,8 +411,12 @@
             "height": "300px",
             "barWidth": "40",
             "tooltip": {
-              "enabled": true,
-              "formatValues": true
+              "autoCapitalizeKeys": true,
+              "fields": [
+                { "key": "_category", "label": "Quarter" },
+                { "key": "_series", "label": "Product Line" },
+                { "key": "_value", "label": "Share", "suffix": "%", "decimals": 1 }
+              ]
             }
           },
           "xAxis": "quarter",
