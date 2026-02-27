@@ -43,6 +43,9 @@
                 { "key": "_category", "label": "Category" },
                 { "key": "_value", "label": "Value", "useFormatStat": true }
               ]
+            },
+            "yAxis": {
+              "useFormatStat": true
             }
           },
           "filterListener": [
@@ -207,6 +210,10 @@
                 { "key": "_series", "label": "Business Unit" },
                 { "key": "_value", "label": "Revenue", "prefix": "$", "useFormatStat": true }
               ]
+            },
+            "yAxis": {
+              "useFormatStat": true,
+              "prefix": "$"
             }
           },
           "xAxis": "quarter",
@@ -243,6 +250,9 @@
                 { "key": "_category", "label": "Category" },
                 { "key": "_value", "label": "Value", "useFormatStat": true }
               ]
+            },
+            "yAxis": {
+              "useFormatStat": true
             }
           },
           "filterListener": [
@@ -278,6 +288,9 @@
                 { "key": "1", "label": "Life Expectancy", "decimals": 1 },
                 { "key": "2", "label": "Population", "useFormatStat": true }
               ]
+            },
+            "yAxis": {
+              "useFormatStat": true
             }
           },
           "filterListener": [

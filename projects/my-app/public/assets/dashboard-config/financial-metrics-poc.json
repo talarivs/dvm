@@ -100,6 +100,10 @@
                 { "key": "_series", "label": "Business Unit" },
                 { "key": "_value", "label": "Revenue", "prefix": "$", "useFormatStat": true }
               ]
+            },
+            "yAxis": {
+              "useFormatStat": true,
+              "prefix": "$"
             }
           },
           "xAxis": "quarter",
@@ -163,6 +167,10 @@
                 { "key": "_series", "label": "Region" },
                 { "key": "_value", "label": "Revenue", "prefix": "$", "useFormatStat": true }
               ]
+            },
+            "yAxis": {
+              "useFormatStat": true,
+              "prefix": "$"
             }
           },
           "xAxis": "quarter",
@@ -228,6 +236,10 @@
                 { "key": "_series", "label": "Product Line" },
                 { "key": "_value", "label": "Revenue", "prefix": "$", "useFormatStat": true }
               ]
+            },
+            "yAxis": {
+              "useFormatStat": true,
+              "prefix": "$"
             }
           },
 

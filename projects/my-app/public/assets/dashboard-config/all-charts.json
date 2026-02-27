@@ -42,6 +42,9 @@
                 { "key": "_category", "label": "Category" },
                 { "key": "_value", "label": "Value", "useFormatStat": true }
               ]
+            },
+            "yAxis": {
+              "useFormatStat": true
             }
           },
           "filterListener": [
@@ -174,6 +177,9 @@
                 { "key": "_series", "label": "Engine Model" },
                 { "key": "_value", "label": "Value", "useFormatStat": true }
               ]
+            },
+            "yAxis": {
+              "useFormatStat": true
             }
           },
           "filterListener": [
@@ -207,6 +213,9 @@
                 { "key": "_category", "label": "Category" },
                 { "key": "_value", "label": "Value", "useFormatStat": true }
               ]
+            },
+            "yAxis": {
+              "useFormatStat": true
             }
           },
           "filterListener": [
@@ -242,6 +251,9 @@
                 { "key": "1", "label": "Life Expectancy", "decimals": 1 },
                 { "key": "2", "label": "Population", "useFormatStat": true }
               ]
+            },
+            "yAxis": {
+              "useFormatStat": true
             }
           },
           "filterListener": [
@@ -281,6 +293,9 @@
                 { "key": "_series", "label": "Series" },
                 { "key": "_value", "label": "Value", "useFormatStat": true }
               ]
+            },
+            "yAxis": {
+              "useFormatStat": true
             }
           },
           "filterListener": [
@@ -390,6 +405,9 @@
                 { "key": "_series", "label": "Engine Model" },
                 { "key": "_value", "label": "Value", "useFormatStat": true }
               ]
+            },
+            "yAxis": {
+              "useFormatStat": true
             }
           },
           "filterListener": [
@@ -424,6 +442,9 @@
                 { "key": "_series", "label": "Type" },
                 { "key": "_value", "label": "Amount", "useFormatStat": true }
               ]
+            },
+            "yAxis": {
+              "useFormatStat": true
             }
           },
           "filterListener": [
