@@ -36,6 +36,18 @@
           "apiUrl": "assets/charts-config/bar-chart-config.json",
           "method": "post",
           "filterKey": "category",
+          "chartConfig": {
+            "tooltip": {
+              "autoCapitalizeKeys": true,
+              "fields": [
+                { "key": "_category", "label": "Category" },
+                { "key": "_value", "label": "Value", "useFormatStat": true }
+              ]
+            },
+            "yAxis": {
+              "useFormatStat": true
+            }
+          },
           "filterListener": [
             "widget-donut",
             "widget-pie",
@@ -84,7 +96,15 @@
               "#E0B5B5",
               "#5C2D91"
             ],
-            "colorMap": {}
+            "colorMap": {},
+            "tooltip": {
+              "autoCapitalizeKeys": true,
+              "fields": [
+                { "key": "_name", "label": "Region" },
+                { "key": "_value", "label": "Net Sales", "prefix": "$", "useFormatStat": true },
+                { "key": "_percentage", "label": "Share", "suffix": "%" }
+              ]
+            }
           },
           "filterListener": [
             "widget-bar",
@@ -109,6 +129,16 @@
           "apiUrl": "assets/charts-config/pie-chart-config.json",
           "method": "post",
           "filterKey": "name",
+          "chartConfig": {
+            "tooltip": {
+              "autoCapitalizeKeys": true,
+              "fields": [
+                { "key": "_name", "label": "Name" },
+                { "key": "_value", "label": "Value", "useFormatStat": true },
+                { "key": "_percentage", "label": "Share", "suffix": "%" }
+              ]
+            }
+          },
           "filterListener": [
             "widget-bar",
             "widget-donut",
@@ -172,7 +202,19 @@
             "yAxisLabel": "",
             "orientation": "vertical",
             "height": "300px",
-            "barWidth": "40"
+            "barWidth": "40",
+            "tooltip": {
+              "autoCapitalizeKeys": true,
+              "fields": [
+                { "key": "_category", "label": "Quarter" },
+                { "key": "_series", "label": "Business Unit" },
+                { "key": "_value", "label": "Revenue", "prefix": "$", "useFormatStat": true }
+              ]
+            },
+            "yAxis": {
+              "useFormatStat": true,
+              "prefix": "$"
+            }
           },
           "xAxis": "quarter",
           "yAxis": "value",
@@ -201,6 +243,18 @@
           "apiUrl": "assets/charts-config/line-chart-config.json",
           "method": "post",
           "filterKey": "value",
+          "chartConfig": {
+            "tooltip": {
+              "autoCapitalizeKeys": true,
+              "fields": [
+                { "key": "_category", "label": "Category" },
+                { "key": "_value", "label": "Value", "useFormatStat": true }
+              ]
+            },
+            "yAxis": {
+              "useFormatStat": true
+            }
+          },
           "filterListener": [
             "widget-bar",
             "widget-donut",
@@ -225,6 +279,20 @@
           "apiUrl": "assets/charts-config/bubble-chart-config.json",
           "method": "post",
           "filterKey": "points",
+          "chartConfig": {
+            "tooltip": {
+              "autoCapitalizeKeys": true,
+              "fields": [
+                { "key": "3", "label": "Country" },
+                { "key": "0", "label": "GDP", "useFormatStat": true },
+                { "key": "1", "label": "Life Expectancy", "decimals": 1 },
+                { "key": "2", "label": "Population", "useFormatStat": true }
+              ]
+            },
+            "yAxis": {
+              "useFormatStat": true
+            }
+          },
           "filterListener": [
             "widget-bar",
             "widget-donut",

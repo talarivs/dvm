@@ -129,7 +129,15 @@
                       "RAIL",
                       "OIL & GAS"
                     ],
-                    "height": "320px"
+                    "height": "320px",
+                    "tooltip": {
+                      "autoCapitalizeKeys": true,
+                      "fields": [
+                        { "key": "_category", "label": "Year Quarter" },
+                        { "key": "_series", "label": "Segment" },
+                        { "key": "_value", "label": "Sales", "suffix": "%", "decimals": 1 }
+                      ]
+                    }
                   },
                   "xAxis": "quarter",
                   "yAxis": "percentage",
@@ -277,7 +285,15 @@
                       "CIS - EUROPE"
                     ],
                     "stackOrder": "desc",
-                    "height": "380px"
+                    "height": "380px",
+                    "tooltip": {
+                      "autoCapitalizeKeys": true,
+                      "fields": [
+                        { "key": "_category", "label": "Year Quarter" },
+                        { "key": "_series", "label": "Region" },
+                        { "key": "_value", "label": "Sales", "suffix": "%", "decimals": 1 }
+                      ]
+                    }
                   },
                   "xAxis": "quarter",
                   "yAxis": "value",
@@ -381,7 +397,15 @@
                       "QSK 45",
                       "V 28"
                     ],
-                    "height": "380px"
+                    "height": "380px",
+                    "tooltip": {
+                      "autoCapitalizeKeys": true,
+                      "fields": [
+                        { "key": "_category", "label": "Year Quarter" },
+                        { "key": "_series", "label": "Engine Model" },
+                        { "key": "_value", "label": "Sales", "suffix": "%", "decimals": 1 }
+                      ]
+                    }
                   },
                   "xAxis": "quarter",
                   "yAxis": "percentage",
