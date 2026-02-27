@@ -19,7 +19,14 @@ html.dvm-no-scroll {
     overflow: hidden !important;
   }
 
-  // Height chain: sidenav-content > margin-wrapper > fullpage-scroll > app-dashboard
+  // Fix height chain: the wrapper div has margin:1.5rem + height:100%
+  // which overflows parent by 3rem. Correct it to account for margins.
+  .mat-sidenav-content > div,
+  mat-sidenav-content > div {
+    height: calc(100% - 3rem) !important;
+  }
+
+  // Ensure fullpage-scroll fills properly
   .fullpage-scroll {
     height: 100% !important;
     overflow: hidden !important;
@@ -43,10 +50,57 @@ html.dvm-no-scroll {
     }
   }
 
-  // Override any hardcoded height on chart containers (data.height, vh values)
-  .card-body > div[id],
-  .card-body > div[style*="height"] {
-    height: var(--dvm-chart-height, 200px) !important;
+  // ── Flex-based height propagation: row → col → widget → card → chart ──
+  // Instead of guessing pixel heights with CSS variables, let flex layout
+  // distribute available space automatically. Each chart fills its card-body.
+  .chart-row {
+    > .row {
+      height: 100%;
+    }
+
+    .col, [class*="col-"] {
+      height: 100%;
+    }
+
+    // ViewContainerRef inserts dynamic components as siblings of #chartContainer div.
+    // Flex column: empty div → 0 height, dynamic component → fills space.
+    app-widget-renderer {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+
+      // Target dynamic component hosts (custom elements like app-bar-chart, not div)
+      > :not(div) {
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+      }
+    }
+
+    .card {
+      flex: 1 !important;
+      min-height: 0 !important;
+      display: flex !important;
+      flex-direction: column !important;
+
+      .card-body {
+        flex: 1 !important;
+        min-height: 0 !important;
+        overflow: hidden !important;
+        display: flex !important;
+        flex-direction: column !important;
+
+        // Only chart containers have an id (widgetId).
+        // Legend wrappers, spinners, etc. do NOT have an id.
+        // flex:1 fills remaining space AFTER legends/helpers.
+        > div[id] {
+          flex: 1 !important;
+          min-height: 0 !important;
+          height: 0 !important; // override inline style; let flex size it
+        }
+      }
+    }
   }
 
   // Stat cards compact

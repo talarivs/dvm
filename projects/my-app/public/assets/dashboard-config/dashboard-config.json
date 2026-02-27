@@ -1,5 +1,6 @@
 {
   "screenFloating": false,
+  "dashboard-name": "Dashboard",
   "filters": {
     "entity": "quote_details",
     "workflowId": "QUOTE_DETAILS_SUMMARY_001",
