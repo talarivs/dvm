@@ -1,5 +1,5 @@
 {
-  "screenFloating": false,
+  "screenFloating": true,
   "dashboard-name": "Dashboard",
   "filters": {
     "entity": "quote_details",

@@ -1,5 +1,5 @@
 {
-  "screenFloating": false,
+  "screenFloating": true,
   "dashboard-name": "Financial Metrics ",
   "filters": {
     "content": [
