@@ -46,21 +46,41 @@
             },
             "yAxis": {
               "useFormatStat": true
-            }
+            },
+            "enableQuarterYearAxis": true,
+            "colorSyncEnabled": true
           },
+          "enableColorConsistency": true,
+          "enableLegendClick": true,
+          "legendKey": "category",
+          "legendListener": [
+             "widget-donut",
+            "widget-pie",
+            "widget-generic-stack-bar",
+            "widget-line",
+            "widget-bubble"
+          ],
+          "enableLabelClick": true,
+          "labelKey": "category",
+          "labelListener": [
+             "widget-donut",
+            "widget-pie",
+            "widget-generic-stack-bar",
+            "widget-line",
+            "widget-bubble"
+          ],
+          "enableDoubleXAxis": false,
+          "xAxis2": "",
+          "enableDoubleYAxis": false,
+          "yAxis2": "",
+          "enableXAxis2Click": false,
+          "enableYAxis2Click": false,
           "filterListener": [
             "widget-donut",
             "widget-pie",
-            "widget-stack-bar",
-            "widget-line",
-            "widget-bubble",
-            "widget-stacked-area",
-            "widget-horizontal-bar",
-            "widget-treemap",
             "widget-generic-stack-bar",
-            "widget-waterfall",
-            "widget-tree-drill-down",
-            "widget-generic-table"
+            "widget-line",
+            "widget-bubble"
           ],
           "height": "300px"
         },
@@ -97,6 +117,8 @@
               "#5C2D91"
             ],
             "colorMap": {},
+            "enableQuarterYearAxis": true,
+            "colorSyncEnabled": true,
             "tooltip": {
               "autoCapitalizeKeys": true,
               "fields": [
@@ -106,19 +128,37 @@
               ]
             }
           },
+          "enableColorConsistency": true,
+          "enableLegendClick": true,
+          "legendKey": "abo_group_name_c",
+          "legendListener": [
+             "widget-bar",
+            "widget-pie",
+            "widget-generic-stack-bar",
+            "widget-line",
+            "widget-bubble"
+          ],
+          "enableLabelClick": true,
+          "labelKey": "abo_group_name_c",
+          "labelListener": [
+             "widget-bar",
+            "widget-pie",
+            "widget-generic-stack-bar",
+            "widget-line",
+            "widget-bubble"
+          ],
+          "enableDoubleXAxis": false,
+          "xAxis2": "",
+          "enableDoubleYAxis": false,
+          "yAxis2": "",
+          "enableXAxis2Click": false,
+          "enableYAxis2Click": false,
           "filterListener": [
             "widget-bar",
             "widget-pie",
-            "widget-stack-bar",
-            "widget-line",
-            "widget-bubble",
-            "widget-stacked-area",
-            "widget-horizontal-bar",
-            "widget-treemap",
             "widget-generic-stack-bar",
-            "widget-waterfall",
-            "widget-tree-drill-down",
-            "widget-generic-table"
+            "widget-line",
+            "widget-bubble"
           ]
         },
         {
@@ -137,21 +177,41 @@
                 { "key": "_value", "label": "Value", "useFormatStat": true },
                 { "key": "_percentage", "label": "Share", "suffix": "%" }
               ]
-            }
+            },
+            "enableQuarterYearAxis": true,
+            "colorSyncEnabled": true
           },
+          "enableColorConsistency": true,
+          "enableLegendClick": true,
+          "legendKey": "name",
+          "legendListener": [
+          "widget-bar",
+          "widget-donut",
+          "widget-generic-stack-bar",
+          "widget-line",
+          "widget-bubble"
+          ],
+          "enableLabelClick": true,
+          "labelKey": "name",
+          "labelListener": [
+            "widget-bar",
+          "widget-donut",
+          "widget-generic-stack-bar",
+          "widget-line",
+          "widget-bubble"
+          ],
+          "enableDoubleXAxis": false,
+          "xAxis2": "",
+          "enableDoubleYAxis": false,
+          "yAxis2": "",
+          "enableXAxis2Click": false,
+          "enableYAxis2Click": false,
           "filterListener": [
             "widget-bar",
-            "widget-donut",
-            "widget-stack-bar",
-            "widget-line",
-            "widget-bubble",
-            "widget-stacked-area",
-            "widget-horizontal-bar",
-            "widget-treemap",
-            "widget-generic-stack-bar",
-            "widget-waterfall",
-            "widget-tree-drill-down",
-            "widget-generic-table"
+          "widget-donut",
+          "widget-generic-stack-bar",
+          "widget-line",
+          "widget-bubble"
           ],
           "height": "300px"
         }
@@ -197,6 +257,8 @@
               "Manufacturing": "#1AAB40",
               "Others": "#7F0404"
             },
+            "enableQuarterYearAxis": true,
+            "colorSyncEnabled": true,
             "showYAxisLabels": false,
             "xAxisLabel": "",
             "yAxisLabel": "",
@@ -220,18 +282,37 @@
           "yAxis": "value",
           "series": "businessUnit",
           "filterKey": "quarter",
-          "filterListener": [
+          "enableColorConsistency": true,
+          "enableLegendClick": true,
+          "legendKey": "businessUnit",
+          "legendListener": [
             "widget-bar",
             "widget-donut",
             "widget-pie",
             "widget-line",
-            "widget-bubble",
-            "widget-stacked-area",
-            "widget-horizontal-bar",
-            "widget-treemap",
-            "widget-waterfall",
-            "widget-tree-drill-down",
-            "widget-generic-table"
+            "widget-bubble"
+          ],
+          "enableLabelClick": true,
+          "labelKey": "quarter",
+          "labelListener": [
+           "widget-bar",
+            "widget-donut",
+            "widget-pie",
+            "widget-line",
+            "widget-bubble"
+          ],
+          "enableDoubleXAxis": false,
+          "xAxis2": "",
+          "enableDoubleYAxis": false,
+          "yAxis2": "",
+          "enableXAxis2Click": false,
+          "enableYAxis2Click": false,
+          "filterListener": [
+           "widget-bar",
+            "widget-donut",
+            "widget-pie",
+            "widget-line",
+            "widget-bubble"
           ],
           "height": "300px"
         },
@@ -253,21 +334,41 @@
             },
             "yAxis": {
               "useFormatStat": true
-            }
+            },
+            "enableQuarterYearAxis": true,
+            "colorSyncEnabled": true
           },
+          "enableColorConsistency": true,
+          "enableLegendClick": true,
+          "legendKey": "value",
+          "legendListener": [
+          "widget-bar",
+          "widget-donut",
+          "widget-pie",
+          "widget-generic-stack-bar",
+          "widget-bubble"
+          ],
+          "enableLabelClick": true,
+          "labelKey": "value",
+          "labelListener": [
+          "widget-bar",
+          "widget-donut",
+          "widget-pie",
+          "widget-generic-stack-bar",
+          "widget-bubble"
+          ],
+          "enableDoubleXAxis": false,
+          "xAxis2": "",
+          "enableDoubleYAxis": false,
+          "yAxis2": "",
+          "enableXAxis2Click": false,
+          "enableYAxis2Click": false,
           "filterListener": [
-            "widget-bar",
-            "widget-donut",
-            "widget-pie",
-            "widget-stack-bar",
-            "widget-bubble",
-            "widget-stacked-area",
-            "widget-horizontal-bar",
-            "widget-treemap",
-            "widget-generic-stack-bar",
-            "widget-waterfall",
-            "widget-tree-drill-down",
-            "widget-generic-table"
+           "widget-bar",
+          "widget-donut",
+          "widget-pie",
+          "widget-generic-stack-bar",
+          "widget-bubble"
           ],
           "height": "300px"
         },
@@ -291,21 +392,41 @@
             },
             "yAxis": {
               "useFormatStat": true
-            }
+            },
+            "enableQuarterYearAxis": true,
+            "colorSyncEnabled": true
           },
-          "filterListener": [
+          "enableColorConsistency": true,
+          "enableLegendClick": true,
+          "legendKey": "points",
+          "legendListener": [
+          "widget-bar",
+          "widget-donut",
+          "widget-pie",
+          "widget-generic-stack-bar",
+          "widget-line"
+          ],
+          "enableLabelClick": true,
+          "labelKey": "points",
+          "labelListener": [
             "widget-bar",
-            "widget-donut",
-            "widget-pie",
-            "widget-stack-bar",
-            "widget-line",
-            "widget-stacked-area",
-            "widget-horizontal-bar",
-            "widget-treemap",
-            "widget-generic-stack-bar",
-            "widget-waterfall",
-            "widget-tree-drill-down",
-            "widget-generic-table"
+          "widget-donut",
+          "widget-pie",
+          "widget-generic-stack-bar",
+          "widget-line"
+          ],
+          "enableDoubleXAxis": false,
+          "xAxis2": "",
+          "enableDoubleYAxis": false,
+          "yAxis2": "",
+          "enableXAxis2Click": false,
+          "enableYAxis2Click": false,
+          "filterListener": [
+           "widget-bar",
+          "widget-donut",
+          "widget-pie",
+          "widget-generic-stack-bar",
+          "widget-line"
           ],
           "height": "300px"
         }

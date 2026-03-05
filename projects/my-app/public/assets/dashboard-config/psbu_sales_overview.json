@@ -113,6 +113,7 @@
                     "numberFormat": "percentage",
                     "categoryMatchMode": "contains",
                     "colorSyncEnabled": true,
+                    "enableQuarterYearAxis": true,
                     "colorMap": {
                       "MINING": "#DA291C",
                       "POWERGEN": "#000000",
@@ -147,7 +148,31 @@
                     "sales-by-customer-table",
                     "sales-trend-by-region-percent",
                     "sales-trend-by-engine-model-percent"
-                  ]
+                  ],
+                  "filterKey": "segment",
+                  "enableColorConsistency": true,
+                  "enableLegendClick": true,
+                  "legendKey": "segment",
+                  "legendListener": [
+                    "sales-by-customer-table",
+                    "sales-trend-by-region-percent",
+                    "sales-trend-by-engine-model-percent"],
+                  "enableLabelClick": true,
+                  "labelKey": "quarter",
+                  "labelListener": [
+                    "sales-by-customer-table",
+                    "sales-trend-by-region-percent",
+                    "sales-trend-by-engine-model-percent"],
+                  "enableDoubleXAxis": true,
+                  "xAxis2": "",
+                  "xAxis2Key": "",
+                  "enableXAxis2Click": true,
+                  "xAxis2ClickListener": [],
+                  "enableDoubleYAxis": true,
+                  "yAxis2": "",
+                  "yAxis2Key": "",
+                  "enableYAxis2Click": true,
+                  "yAxis2ClickListener": []
                 },
                 {
                   "widgetId": "sales-by-customer-table",
@@ -185,6 +210,13 @@
                     "height": "320px"
                   },
                   "filterListner": [
+                    "sales-trend-by-segment-percent",
+                    "sales-trend-by-region-percent",
+                    "sales-trend-by-engine-model-percent"
+                  ],
+                  "enableLabelClick": true,
+                  "labelKey": "year",
+                  "labelListener": [
                     "sales-trend-by-segment-percent",
                     "sales-trend-by-region-percent",
                     "sales-trend-by-engine-model-percent"
@@ -258,6 +290,7 @@
                     "numberFormat": "percentage",
                     "categoryMatchMode": "contains",
                     "colorSyncEnabled": true,
+                    "enableQuarterYearAxis": true,
                     "colorMap": {
                       "NORTH AMERICA": "#DA291C",
                       "LATIN AMERICA": "#000000",
@@ -303,7 +336,31 @@
                     "sales-trend-by-segment-percent",
                     "sales-by-customer-table",
                     "sales-trend-by-engine-model-percent"
-                  ]
+                  ],
+                  "filterKey": "region",
+                  "enableColorConsistency": true,
+                  "enableLegendClick": true,
+                  "legendKey": "region",
+                  "legendListener": [ 
+                   "sales-trend-by-segment-percent",
+                    "sales-by-customer-table",
+                    "sales-trend-by-engine-model-percent"],
+                  "enableLabelClick": true,
+                  "labelKey": "quarter",
+                  "labelListener": [ 
+                   "sales-trend-by-segment-percent",
+                    "sales-by-customer-table",
+                    "sales-trend-by-engine-model-percent"],
+                  "enableDoubleXAxis": true,
+                  "xAxis2": "",
+                  "xAxis2Key": "",
+                  "enableXAxis2Click": true,
+                  "xAxis2ClickListener": [],
+                  "enableDoubleYAxis": true,
+                  "yAxis2": "",
+                  "yAxis2Key": "",
+                  "enableYAxis2Click": true,
+                  "yAxis2ClickListener": []
                 },
                 {
                   "widgetId": "sales-trend-by-engine-model-percent",
@@ -361,6 +418,7 @@
                     "numberFormat": "percentage",
                     "categoryMatchMode": "contains",
                     "colorSyncEnabled": true,
+                    "enableQuarterYearAxis": true,
                     "colorMap": {
                       "QSK 60": "#DA291C",
                       "QSK 78": "#000000",
@@ -414,7 +472,33 @@
                     "sales-trend-by-segment-percent",
                     "sales-by-customer-table",
                     "sales-trend-by-region-percent"
-                  ]
+                  ],
+                  "filterKey": "engineModel",
+                  "enableColorConsistency": true,
+                  "enableLegendClick": true,
+                  "legendKey": "engineModel",
+                  "legendListener": [
+                   "sales-trend-by-segment-percent",
+                    "sales-by-customer-table",
+                    "sales-trend-by-region-percent"
+                  ],
+                  "enableLabelClick": true,
+                  "labelKey": "quarter",
+                  "labelListener": [
+                  "sales-trend-by-segment-percent",
+                    "sales-by-customer-table",
+                    "sales-trend-by-region-percent"
+                  ],
+                  "enableDoubleXAxis": true,
+                  "xAxis2": "",
+                  "xAxis2Key": "",
+                  "enableXAxis2Click": true,
+                  "xAxis2ClickListener": [],
+                  "enableDoubleYAxis": true,
+                  "yAxis2": "",
+                  "yAxis2Key": "",
+                  "enableYAxis2Click": true,
+                  "yAxis2ClickListener": []
                 }
             ]
         }

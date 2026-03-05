@@ -104,18 +104,50 @@
             "yAxis": {
               "useFormatStat": true,
               "prefix": "$"
-            }
+            },
+            "enableQuarterYearAxis": true,
+            "colorSyncEnabled": true
           },
           "xAxis": "quarter",
           "yAxis": "value",
           "series": "businessUnit",
-             "filterListner": [
-                    "revenue-trend-by-region-dollar",
-                    "revenue-trend-by-product-dollar",
-                    "revenue-trend-by-business-unit-percent",
-                    "revenue-trend-by-region-percent",
-                    "revenue-trend-by-product-percent"
-     ]
+          "filterListner": [
+            "revenue-trend-by-region-dollar",
+            "revenue-trend-by-product-dollar",
+            "revenue-trend-by-business-unit-percent",
+            "revenue-trend-by-region-percent",
+            "revenue-trend-by-product-percent"
+          ],
+          "filterKey": "businessUnit",
+          "enableColorConsistency": true,
+          "enableLegendClick": true,
+          "legendKey": "businessUnit",
+          "legendListener": [
+            "revenue-trend-by-region-dollar",
+            "revenue-trend-by-product-dollar",
+            "revenue-trend-by-business-unit-percent",
+            "revenue-trend-by-region-percent",
+            "revenue-trend-by-product-percent"
+          ],
+          "enableLabelClick": true,
+          "labelKey": "quarter",
+          "labelListener": [
+            "revenue-trend-by-region-dollar",
+            "revenue-trend-by-product-dollar",
+            "revenue-trend-by-business-unit-percent",
+            "revenue-trend-by-region-percent",
+            "revenue-trend-by-product-percent"
+          ],
+          "enableDoubleXAxis": true,
+          "xAxis2": "",
+          "xAxis2Key": "",
+          "enableXAxis2Click": true,
+          "xAxis2ClickListener": [],
+          "enableDoubleYAxis": true,
+          "yAxis2": "",
+          "yAxis2Key": "",
+          "enableYAxis2Click": true,
+          "yAxis2ClickListener": []
         },
         {
           "widgetId": "revenue-trend-by-region-dollar",
@@ -171,18 +203,50 @@
             "yAxis": {
               "useFormatStat": true,
               "prefix": "$"
-            }
+            },
+            "enableQuarterYearAxis": true,
+            "colorSyncEnabled": true
           },
           "xAxis": "quarter",
           "yAxis": "value",
           "series": "region",
-            "filterListner": [
-                    "revenue-trend-by-business-unit-dollar",
-                    "revenue-trend-by-product-dollar",
-                    "revenue-trend-by-business-unit-percent",
-                    "revenue-trend-by-region-percent",
-                    "revenue-trend-by-product-percent"
-     ]
+          "filterListner": [
+            "revenue-trend-by-business-unit-dollar",
+            "revenue-trend-by-product-dollar",
+            "revenue-trend-by-business-unit-percent",
+            "revenue-trend-by-region-percent",
+            "revenue-trend-by-product-percent"
+          ],
+          "filterKey": "region",
+          "enableColorConsistency": true,
+          "enableLegendClick": true,
+          "legendKey": "region",
+          "legendListener": [
+            "revenue-trend-by-business-unit-dollar",
+            "revenue-trend-by-product-dollar",
+            "revenue-trend-by-business-unit-percent",
+            "revenue-trend-by-region-percent",
+            "revenue-trend-by-product-percent"
+          ],
+          "enableLabelClick": true,
+          "labelKey": "quarter",
+          "labelListener": [
+            "revenue-trend-by-business-unit-dollar",
+            "revenue-trend-by-product-dollar",
+            "revenue-trend-by-business-unit-percent",
+            "revenue-trend-by-region-percent",
+            "revenue-trend-by-product-percent"
+          ],
+          "enableDoubleXAxis": true,
+          "xAxis2": "",
+          "xAxis2Key": "",
+          "enableXAxis2Click": true,
+          "xAxis2ClickListener": [],
+          "enableDoubleYAxis": true,
+          "yAxis2": "",
+          "yAxis2Key": "",
+          "enableYAxis2Click": true,
+          "yAxis2ClickListener": []
         },
         {
           "widgetId": "revenue-trend-by-product-dollar",
@@ -240,19 +304,50 @@
             "yAxis": {
               "useFormatStat": true,
               "prefix": "$"
-            }
+            },
+            "enableQuarterYearAxis": true,
+            "colorSyncEnabled": true
           },
-
           "xAxis": "quarter",
           "yAxis": "value",
           "series": "productLine",
-              "filterListner": [
-                    "revenue-trend-by-business-unit-dollar",
-                    "revenue-trend-by-region-dollar",
-                    "revenue-trend-by-business-unit-percent",
-                    "revenue-trend-by-region-percent",
-                    "revenue-trend-by-product-percent"
-     ]
+          "filterListner": [
+            "revenue-trend-by-business-unit-dollar",
+            "revenue-trend-by-region-dollar",
+            "revenue-trend-by-business-unit-percent",
+            "revenue-trend-by-region-percent",
+            "revenue-trend-by-product-percent"
+          ],
+          "filterKey": "productLine",
+          "enableColorConsistency": true,
+          "enableLegendClick": true,
+          "legendKey": "productLine",
+          "legendListener": [
+            "revenue-trend-by-business-unit-dollar",
+            "revenue-trend-by-region-dollar",
+            "revenue-trend-by-business-unit-percent",
+            "revenue-trend-by-region-percent",
+            "revenue-trend-by-product-percent"
+          ],
+          "enableLabelClick": true,
+          "labelKey": "quarter",
+          "labelListener": [
+            "revenue-trend-by-business-unit-dollar",
+            "revenue-trend-by-region-dollar",
+            "revenue-trend-by-business-unit-percent",
+            "revenue-trend-by-region-percent",
+            "revenue-trend-by-product-percent"
+          ],
+          "enableDoubleXAxis": true,
+          "xAxis2": "",
+          "xAxis2Key": "",
+          "enableXAxis2Click": true,
+          "xAxis2ClickListener": [],
+          "enableDoubleYAxis": true,
+          "yAxis2": "",
+          "yAxis2Key": "",
+          "enableYAxis2Click": true,
+          "yAxis2ClickListener": []
         }
       ]
     },
@@ -307,18 +402,50 @@
                 { "key": "_series", "label": "Business Unit" },
                 { "key": "_value", "label": "Share", "suffix": "%", "decimals": 1 }
               ]
-            }
+            },
+            "enableQuarterYearAxis": true,
+            "colorSyncEnabled": true
           },
           "xAxis": "quarter",
           "yAxis": "percentage",
           "series": "businessUnit",
-              "filterListner": [
-                    "revenue-trend-by-business-unit-dollar",
-                    "revenue-trend-by-region-dollar",
-                    "revenue-trend-by-product-dollar",
-                    "revenue-trend-by-region-percent",
-                    "revenue-trend-by-product-percent"
-     ]
+          "filterListner": [
+            "revenue-trend-by-business-unit-dollar",
+            "revenue-trend-by-region-dollar",
+            "revenue-trend-by-product-dollar",
+            "revenue-trend-by-region-percent",
+            "revenue-trend-by-product-percent"
+          ],
+          "filterKey": "businessUnit",
+          "enableColorConsistency": true,
+          "enableLegendClick": true,
+          "legendKey": "businessUnit",
+          "legendListener": [
+            "revenue-trend-by-business-unit-dollar",
+            "revenue-trend-by-region-dollar",
+            "revenue-trend-by-product-dollar",
+            "revenue-trend-by-region-percent",
+            "revenue-trend-by-product-percent"
+          ],
+          "enableLabelClick": true,
+          "labelKey": "quarter",
+          "labelListener": [
+            "revenue-trend-by-business-unit-dollar",
+            "revenue-trend-by-region-dollar",
+            "revenue-trend-by-product-dollar",
+            "revenue-trend-by-region-percent",
+            "revenue-trend-by-product-percent"
+          ],
+          "enableDoubleXAxis": true,
+          "xAxis2": "",
+          "xAxis2Key": "",
+          "enableXAxis2Click": true,
+          "xAxis2ClickListener": [],
+          "enableDoubleYAxis": true,
+          "yAxis2": "",
+          "yAxis2Key": "",
+          "enableYAxis2Click": true,
+          "yAxis2ClickListener": []
         },
         {
           "widgetId": "revenue-trend-by-region-percent",
@@ -367,18 +494,50 @@
                 { "key": "_series", "label": "Region" },
                 { "key": "_value", "label": "Share", "suffix": "%", "decimals": 1 }
               ]
-            }
+            },
+            "enableQuarterYearAxis": true,
+            "colorSyncEnabled": true
           },
           "xAxis": "quarter",
           "yAxis": "percentage",
           "series": "region",
-              "filterListner": [
-                    "revenue-trend-by-business-unit-dollar",
-                    "revenue-trend-by-region-dollar",
-                    "revenue-trend-by-product-dollar",
-                    "revenue-trend-by-business-unit-percent",
-                    "revenue-trend-by-product-percent"
-     ]
+          "filterListner": [
+            "revenue-trend-by-business-unit-dollar",
+            "revenue-trend-by-region-dollar",
+            "revenue-trend-by-product-dollar",
+            "revenue-trend-by-business-unit-percent",
+            "revenue-trend-by-product-percent"
+          ],
+          "filterKey": "region",
+          "enableColorConsistency": true,
+          "enableLegendClick": true,
+          "legendKey": "region",
+          "legendListener": [
+            "revenue-trend-by-business-unit-dollar",
+            "revenue-trend-by-region-dollar",
+            "revenue-trend-by-product-dollar",
+            "revenue-trend-by-business-unit-percent",
+            "revenue-trend-by-product-percent"
+          ],
+          "enableLabelClick": true,
+          "labelKey": "quarter",
+          "labelListener": [
+            "revenue-trend-by-business-unit-dollar",
+            "revenue-trend-by-region-dollar",
+            "revenue-trend-by-product-dollar",
+            "revenue-trend-by-business-unit-percent",
+            "revenue-trend-by-product-percent"
+          ],
+          "enableDoubleXAxis": true,
+          "xAxis2": "",
+          "xAxis2Key": "",
+          "enableXAxis2Click": true,
+          "xAxis2ClickListener": [],
+          "enableDoubleYAxis": true,
+          "yAxis2": "",
+          "yAxis2Key": "",
+          "enableYAxis2Click": true,
+          "yAxis2ClickListener": []
         },
         {
           "widgetId": "revenue-trend-by-product-percent",
@@ -429,18 +588,50 @@
                 { "key": "_series", "label": "Product Line" },
                 { "key": "_value", "label": "Share", "suffix": "%", "decimals": 1 }
               ]
-            }
+            },
+            "enableQuarterYearAxis": true,
+            "colorSyncEnabled": true
           },
           "xAxis": "quarter",
           "yAxis": "percentage",
           "series": "productLine",
-              "filterListner": [
-                    "revenue-trend-by-business-unit-dollar",
-                    "revenue-trend-by-region-dollar",
-                    "revenue-trend-by-product-dollar",
-                    "revenue-trend-by-business-unit-percent",
-                    "revenue-trend-by-region-percent"
-     ]
+          "filterListner": [
+            "revenue-trend-by-business-unit-dollar",
+            "revenue-trend-by-region-dollar",
+            "revenue-trend-by-product-dollar",
+            "revenue-trend-by-business-unit-percent",
+            "revenue-trend-by-region-percent"
+          ],
+          "filterKey": "productLine",
+          "enableColorConsistency": true,
+          "enableLegendClick": true,
+          "legendKey": "productLine",
+          "legendListener": [
+            "revenue-trend-by-business-unit-dollar",
+            "revenue-trend-by-region-dollar",
+            "revenue-trend-by-product-dollar",
+            "revenue-trend-by-business-unit-percent",
+            "revenue-trend-by-region-percent"
+          ],
+          "enableLabelClick": true,
+          "labelKey": "quarter",
+          "labelListener": [
+            "revenue-trend-by-business-unit-dollar",
+            "revenue-trend-by-region-dollar",
+            "revenue-trend-by-product-dollar",
+            "revenue-trend-by-business-unit-percent",
+            "revenue-trend-by-region-percent"
+          ],
+          "enableDoubleXAxis": true,
+          "xAxis2": "",
+          "xAxis2Key": "",
+          "enableXAxis2Click": true,
+          "xAxis2ClickListener": [],
+          "enableDoubleYAxis": true,
+          "yAxis2": "",
+          "yAxis2Key": "",
+          "enableYAxis2Click": true,
+          "yAxis2ClickListener": []
         }
       ]
     }
