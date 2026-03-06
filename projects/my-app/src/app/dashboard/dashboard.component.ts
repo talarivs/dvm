@@ -1,4 +1,4 @@
-import { Component, HostBinding, OnInit, QueryList, ViewChildren, ViewContainerRef } from '@angular/core';
+import { AfterViewInit, Component, HostBinding, OnInit, QueryList, ViewChildren, ViewContainerRef } from '@angular/core';
 import { HttpClientModule } from '@angular/common/http';
 import { CommonModule } from '@angular/common';
 import { WidgetRendererComponent } from '../widget-renderer/widget-renderer.component';
@@ -23,7 +23,7 @@ import { ResponsiveLayoutService } from '@shared-lib/shared-services/responsive-
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.scss',
 })
-export class DashboardComponent implements OnInit {
+export class DashboardComponent implements OnInit, AfterViewInit {
   configurations: any = {};
   dashboardType: any;
   @ViewChildren('chartContainer', { read: ViewContainerRef })
@@ -71,6 +71,12 @@ export class DashboardComponent implements OnInit {
     this.globalFilterService.resetFilterSelection('customer_spec');
   }
 
+  ngAfterViewInit(): void {
+    // Dashboard-level auto-resize: watches all chart containers and
+    // auto-resizes ECharts instances when their container size changes.
+    this.responsiveLayoutService.startChartAutoResize();
+  }
+
   loadDashboardFromApi(projectId: string, appId: string) {
     const configSub = this.platformService
       .getDashboardConfigFromApi(projectId, appId)
@@ -106,6 +112,7 @@ export class DashboardComponent implements OnInit {
   }
 
   ngOnDestroy() {
+    this.responsiveLayoutService.stopChartAutoResize();
     this.subscriptions.unsubscribe();
     this.responsiveLayoutService.setScreenFloating(true);
     this.globalFilterService.clearAllFilters();
