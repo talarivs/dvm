@@ -18,6 +18,7 @@
         var z = 1 / dpr;
         var s = dpr * 100;
         var tag = document.createElement('style');
+        tag.id = 'dvm-dpr-zoom';
         tag.textContent =
           'html{height:100%;overflow:hidden}' +
           'body{zoom:' + z + ';width:' + s + 'vw;height:' + s + 'vh;overflow:hidden}' +
