@@ -10,15 +10,22 @@
   <script>
     (function () {
       var dpr = window.devicePixelRatio || 1;
-      if (dpr !== 1) {
+      // Apply DPR zoom bypass on screens >= 1024px physical width.
+      // This covers laptops and monitors with OS scaling (125%, 150%, etc.).
+      // Touchscreen laptops are included — only small screens (mobile/tablet) are excluded.
+      var isLargeScreen = window.screen.width >= 1024;
+      if (dpr !== 1 && isLargeScreen) {
         var z = 1 / dpr;
         var s = dpr * 100;
         var tag = document.createElement('style');
         tag.textContent =
           'html{height:100%;overflow:hidden}' +
           'body{zoom:' + z + ';width:' + s + 'vw;height:' + s + 'vh;overflow:hidden}' +
-          ':root{--dvh:' + s + 'vh}';
+          ':root{--dvh:' + s + 'vh;--dvm-dpr-active:1}';
         document.head.appendChild(tag);
+      } else {
+        // No zoom applied — set flag so CSS/JS knows
+        document.documentElement.style.setProperty('--dvm-dpr-active', '0');
       }
     })();
   </script>

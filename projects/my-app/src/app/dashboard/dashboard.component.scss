@@ -1,5 +1,5 @@
 .charts {
-    margin:15px;
+  margin: 15px;
 }
 
 .title {
@@ -22,6 +22,46 @@
 // Ensure card bodies have responsive padding
 :host ::ng-deep .card-body {
   padding: clamp(0.5rem, 1vw, 1rem);
+}
+
+// ── Mobile: reduce margins and padding ──
+@media (max-width: 767.98px) {
+  .charts {
+    margin: 6px;
+  }
+
+  .dashboard-title {
+    font-size: 1.1rem;
+    margin-bottom: 6px;
+  }
+
+  .title {
+    font-size: 0.9rem;
+    margin-bottom: 4px;
+    margin-top: 4px;
+  }
+
+  :host ::ng-deep .card-body {
+    padding: 4px 6px;
+  }
+}
+
+// ── Tablet: moderate spacing ──
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .charts {
+    margin: 10px;
+  }
+
+  .dashboard-title {
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+  }
+
+  .title {
+    font-size: 1rem;
+    margin-bottom: 6px;
+    margin-top: 6px;
+  }
 }
 
 // ── No-scroll mode: fit entire dashboard in one screen ──

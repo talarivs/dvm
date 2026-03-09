@@ -20,6 +20,81 @@
   height: var(--dvm-chart-height, 300px) !important;
 }
 
+// ══════════════════════════════════════════════════════════════════════════════
+// RESPONSIVE BREAKPOINTS — Mobile / Tablet / Small screens
+// ══════════════════════════════════════════════════════════════════════════════
+
+// ── Mobile: < 768px ──
+@media (max-width: 767.98px) {
+  // Reduce card spacing
+  .card {
+    margin-bottom: 8px !important;
+
+    .card-header {
+      padding: 6px 10px !important;
+
+      h4, .card-title h4 {
+        font-size: 0.85rem !important;
+        margin-bottom: 0 !important;
+      }
+    }
+
+    .card-body {
+      padding: 4px 8px !important;
+    }
+  }
+
+  // Charts stack full-width on mobile, give them sensible min-height
+  .chart-row .card .card-body > div[id] {
+    min-height: 200px;
+  }
+
+  // Reduce row gaps
+  .chart-row {
+    margin-bottom: 4px;
+
+    > .row {
+      --bs-gutter-x: 0.5rem;
+    }
+  }
+
+  // Compact stat cards
+  .stat-card {
+    margin-bottom: 4px !important;
+    padding: 6px !important;
+  }
+
+  // Hide sidebar on mobile by default
+  .mat-sidenav {
+    width: 200px !important;
+  }
+}
+
+// ── Tablet: 768px - 1023px ──
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .card {
+    margin-bottom: 10px !important;
+
+    .card-header {
+      padding: 6px 12px !important;
+
+      h4, .card-title h4 {
+        font-size: 0.9rem !important;
+      }
+    }
+
+    .card-body {
+      padding: 6px 10px !important;
+    }
+  }
+
+  .chart-row {
+    > .row {
+      --bs-gutter-x: 0.75rem;
+    }
+  }
+}
+
 // ── screenFloating: false — disable page scroll, fit dashboard in one screen ──
 html.dvm-no-scroll {
   // Disable scrolling on the main content container

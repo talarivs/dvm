@@ -36,7 +36,12 @@ export class DashboardComponent implements OnInit, AfterViewInit {
   screenFloating = true;
 
   @HostBinding('class.no-scroll') get noScrollClass() {
-    return !this.screenFloating;
+    // Use effective state: small screens always get scroll mode
+    return !this.responsiveLayoutService.effectiveScreenFloating;
+  }
+
+  get effectiveScreenFloating(): boolean {
+    return this.responsiveLayoutService.effectiveScreenFloating;
   }
 
   constructor(
