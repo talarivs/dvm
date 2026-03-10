@@ -105,7 +105,6 @@
               "useFormatStat": true,
               "prefix": "$"
             },
-            "enableQuarterYearAxis": true,
             "colorSyncEnabled": true
           },
           "xAxis": "quarter",
@@ -139,15 +138,9 @@
             "revenue-trend-by-product-percent"
           ],
           "enableDoubleXAxis": true,
-          "xAxis2": "",
-          "xAxis2Key": "",
           "enableXAxis2Click": true,
-          "xAxis2ClickListener": [],
           "enableDoubleYAxis": true,
-          "yAxis2": "",
-          "yAxis2Key": "",
-          "enableYAxis2Click": true,
-          "yAxis2ClickListener": []
+          "enableYAxis2Click": true
         },
         {
           "widgetId": "revenue-trend-by-region-dollar",
@@ -204,7 +197,6 @@
               "useFormatStat": true,
               "prefix": "$"
             },
-            "enableQuarterYearAxis": true,
             "colorSyncEnabled": true
           },
           "xAxis": "quarter",
@@ -238,15 +230,9 @@
             "revenue-trend-by-product-percent"
           ],
           "enableDoubleXAxis": true,
-          "xAxis2": "",
-          "xAxis2Key": "",
           "enableXAxis2Click": true,
-          "xAxis2ClickListener": [],
           "enableDoubleYAxis": true,
-          "yAxis2": "",
-          "yAxis2Key": "",
-          "enableYAxis2Click": true,
-          "yAxis2ClickListener": []
+          "enableYAxis2Click": true
         },
         {
           "widgetId": "revenue-trend-by-product-dollar",
@@ -305,7 +291,6 @@
               "useFormatStat": true,
               "prefix": "$"
             },
-            "enableQuarterYearAxis": true,
             "colorSyncEnabled": true
           },
           "xAxis": "quarter",
@@ -339,15 +324,9 @@
             "revenue-trend-by-product-percent"
           ],
           "enableDoubleXAxis": true,
-          "xAxis2": "",
-          "xAxis2Key": "",
           "enableXAxis2Click": true,
-          "xAxis2ClickListener": [],
           "enableDoubleYAxis": true,
-          "yAxis2": "",
-          "yAxis2Key": "",
-          "enableYAxis2Click": true,
-          "yAxis2ClickListener": []
+          "enableYAxis2Click": true
         }
       ]
     },
@@ -403,7 +382,6 @@
                 { "key": "_value", "label": "Share", "suffix": "%", "decimals": 1 }
               ]
             },
-            "enableQuarterYearAxis": true,
             "colorSyncEnabled": true
           },
           "xAxis": "quarter",
@@ -437,15 +415,9 @@
             "revenue-trend-by-product-percent"
           ],
           "enableDoubleXAxis": true,
-          "xAxis2": "",
-          "xAxis2Key": "",
           "enableXAxis2Click": true,
-          "xAxis2ClickListener": [],
           "enableDoubleYAxis": true,
-          "yAxis2": "",
-          "yAxis2Key": "",
-          "enableYAxis2Click": true,
-          "yAxis2ClickListener": []
+          "enableYAxis2Click": true
         },
         {
           "widgetId": "revenue-trend-by-region-percent",
@@ -495,7 +467,6 @@
                 { "key": "_value", "label": "Share", "suffix": "%", "decimals": 1 }
               ]
             },
-            "enableQuarterYearAxis": true,
             "colorSyncEnabled": true
           },
           "xAxis": "quarter",
@@ -529,15 +500,9 @@
             "revenue-trend-by-product-percent"
           ],
           "enableDoubleXAxis": true,
-          "xAxis2": "",
-          "xAxis2Key": "",
           "enableXAxis2Click": true,
-          "xAxis2ClickListener": [],
           "enableDoubleYAxis": true,
-          "yAxis2": "",
-          "yAxis2Key": "",
-          "enableYAxis2Click": true,
-          "yAxis2ClickListener": []
+          "enableYAxis2Click": true
         },
         {
           "widgetId": "revenue-trend-by-product-percent",
@@ -589,7 +554,6 @@
                 { "key": "_value", "label": "Share", "suffix": "%", "decimals": 1 }
               ]
             },
-            "enableQuarterYearAxis": true,
             "colorSyncEnabled": true
           },
           "xAxis": "quarter",
@@ -623,15 +587,9 @@
             "revenue-trend-by-region-percent"
           ],
           "enableDoubleXAxis": true,
-          "xAxis2": "",
-          "xAxis2Key": "",
           "enableXAxis2Click": true,
-          "xAxis2ClickListener": [],
           "enableDoubleYAxis": true,
-          "yAxis2": "",
-          "yAxis2Key": "",
-          "enableYAxis2Click": true,
-          "yAxis2ClickListener": []
+          "enableYAxis2Click": true
         }
       ]
     }

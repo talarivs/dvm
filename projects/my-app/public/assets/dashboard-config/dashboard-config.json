@@ -47,7 +47,6 @@
             "yAxis": {
               "useFormatStat": true
             },
-            "enableQuarterYearAxis": true,
             "colorSyncEnabled": true
           },
           "enableColorConsistency": true,
@@ -70,9 +69,7 @@
             "widget-bubble"
           ],
           "enableDoubleXAxis": false,
-          "xAxis2": "",
           "enableDoubleYAxis": false,
-          "yAxis2": "",
           "enableXAxis2Click": false,
           "enableYAxis2Click": false,
           "filterListener": [
@@ -117,7 +114,6 @@
               "#5C2D91"
             ],
             "colorMap": {},
-            "enableQuarterYearAxis": true,
             "colorSyncEnabled": true,
             "tooltip": {
               "autoCapitalizeKeys": true,
@@ -148,9 +144,7 @@
             "widget-bubble"
           ],
           "enableDoubleXAxis": false,
-          "xAxis2": "",
           "enableDoubleYAxis": false,
-          "yAxis2": "",
           "enableXAxis2Click": false,
           "enableYAxis2Click": false,
           "filterListener": [
@@ -178,7 +172,6 @@
                 { "key": "_percentage", "label": "Share", "suffix": "%" }
               ]
             },
-            "enableQuarterYearAxis": true,
             "colorSyncEnabled": true
           },
           "enableColorConsistency": true,
@@ -201,9 +194,7 @@
           "widget-bubble"
           ],
           "enableDoubleXAxis": false,
-          "xAxis2": "",
           "enableDoubleYAxis": false,
-          "yAxis2": "",
           "enableXAxis2Click": false,
           "enableYAxis2Click": false,
           "filterListener": [
@@ -257,7 +248,6 @@
               "Manufacturing": "#1AAB40",
               "Others": "#7F0404"
             },
-            "enableQuarterYearAxis": true,
             "colorSyncEnabled": true,
             "showYAxisLabels": false,
             "xAxisLabel": "",
@@ -301,12 +291,10 @@
             "widget-line",
             "widget-bubble"
           ],
-          "enableDoubleXAxis": false,
-          "xAxis2": "",
-          "enableDoubleYAxis": false,
-          "yAxis2": "",
-          "enableXAxis2Click": false,
-          "enableYAxis2Click": false,
+          "enableDoubleXAxis": true,
+          "enableXAxis2Click": true,
+          "enableDoubleYAxis": true,
+          "enableYAxis2Click": true,
           "filterListener": [
            "widget-bar",
             "widget-donut",
@@ -335,7 +323,6 @@
             "yAxis": {
               "useFormatStat": true
             },
-            "enableQuarterYearAxis": true,
             "colorSyncEnabled": true
           },
           "enableColorConsistency": true,
@@ -358,9 +345,7 @@
           "widget-bubble"
           ],
           "enableDoubleXAxis": false,
-          "xAxis2": "",
           "enableDoubleYAxis": false,
-          "yAxis2": "",
           "enableXAxis2Click": false,
           "enableYAxis2Click": false,
           "filterListener": [
@@ -393,7 +378,6 @@
             "yAxis": {
               "useFormatStat": true
             },
-            "enableQuarterYearAxis": true,
             "colorSyncEnabled": true
           },
           "enableColorConsistency": true,
@@ -416,9 +400,7 @@
           "widget-line"
           ],
           "enableDoubleXAxis": false,
-          "xAxis2": "",
           "enableDoubleYAxis": false,
-          "yAxis2": "",
           "enableXAxis2Click": false,
           "enableYAxis2Click": false,
           "filterListener": [
