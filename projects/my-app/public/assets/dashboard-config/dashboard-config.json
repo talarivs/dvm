@@ -1,5 +1,5 @@
 {
-  "screenFloating": false,
+  "screenFloating": true,
   "dashboard-name": "Dashboard",
   "filters": {
     "entity": "quote_details",
@@ -309,6 +309,54 @@
           ],
           "height": "300px"
         }
+      ]
+    },
+    {
+      "id": "row3",
+      "columns": [
+        {
+                    "widgetId": 1,
+                    "type": "mixed-stackbar-chart",
+                    "title": "Sales by Region",
+                    "titleAlignment": "center",
+                    "class": "col-12 col-md-6 col-sm-12 col-lg-4",
+                    "height": "300px",                  
+                    "colStyl0e": "padding-left: 0px; padding-right: 10px;", 
+                    "entity": "desa_sales_omni",
+                    "workflowId": "ABC-123",
+                    "functionName": "SalesByRegionBar",
+                    "version": "1.0",                  
+                    "apiUrl": "assets/charts-config/mixed-stack-bar.json",
+                    "method": "post",
+                    "categoryKey": "year",
+                    "seriesKey": "abo_group_name_c",
+                    "valueKey": "net_sales",
+                    "quantityKey": "quantity",
+                    "quantityBackendKey": "engine_units_trade",
+                    "lineValueKey": "net_margin_percent",
+                    "lineLabel": "Margin %",
+                    "filterKey":"year,abo_group_name_c",
+                    "filterListner":"1,2,3,4,5,6,7,8",
+                    "lineColor": " #F37B75",
+                    "defaultFilter":{
+                        "name":"All"
+                    },
+                    "chartConfig": {
+                        "topNColorsByStackPosition": [
+                            "#DA291C",
+                            "#000000",
+                            "#999999",
+                            "#118DFF",
+                            "#1AAB40",
+                            "#7F0404",
+                            "#E0B5B5",
+                            "#5C2D91"
+                        ],
+                        "colorMap": {},
+                        "sortReference": "last"
+                    }
+                
+                }
       ]
     }
   ]
