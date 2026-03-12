@@ -534,7 +534,85 @@
             "widget-tree-drill-down"
           ],
           "height": "250px"
+        },
+        {
+          "widgetId": "widget-configurable-form",
+          "type": "configurable-form",
+          "class": "col-8",
+          "title": "Equipment Specifications",
+          "headerColor": "linear-gradient(135deg, #6b2bd9 0%, #8b3dff 100%)",
+          "height": "600px",
+          "steps": [
+            {
+              "number": 1,
+              "label": "Equipment Details",
+              "active": true
+            }
+          ],
+          "layout": {
+            "columns": 2,
+            "gap": "24px"
+          },
+          "fields": [
+            {
+              "key": "engineType",
+              "label": "Engine Type",
+              "type": "select",
+              "placeholder": "Select Engine Type",
+              "required": true,
+              "options": ["Diesel", "Gas", "Electric"]
+            },
+            {
+              "key": "aor",
+              "label": "AOR (Area of Responsibility)",
+              "type": "select",
+              "placeholder": "Select AOR",
+              "options": ["North America", "EMEA", "APAC"]
+            },
+            {
+              "key": "oemDetails",
+              "label": "OEM Details",
+              "type": "text",
+              "placeholder": "Enter OEM manufacturer details"
+            },
+            {
+              "key": "application",
+              "label": "Application",
+              "type": "select",
+              "placeholder": "Select Application",
+              "options": ["Construction", "Marine", "Power Generation"]
+            },
+            {
+              "key": "segment",
+              "label": "Segment",
+              "type": "select",
+              "placeholder": "Select Segment",
+              "options": ["Industrial", "Commercial", "Agriculture"]
+            },
+            {
+              "key": "certification",
+              "label": "Certification",
+              "type": "select",
+              "placeholder": "Select Certification",
+              "options": ["Tier 4", "Stage V", "EPA"]
+            },
+            {
+              "key": "subSegment",
+              "label": "Sub Segment",
+              "type": "select",
+              "placeholder": "Select Sub Segment",
+              "options": ["Light Duty", "Heavy Duty"]
+            },
+            {
+              "key": "horsepower",
+              "label": "HP (Horsepower)",
+              "type": "number",
+              "placeholder": "Enter horsepower rating"
+            }
+          ],
+          "submitLabel": "Submit Request"
         }
+        
       ]
     }
   ]
