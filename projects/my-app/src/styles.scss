@@ -21,6 +21,20 @@
 }
 
 // ══════════════════════════════════════════════════════════════════════════════
+// DYNAMIC FONT SCALING — for large / TV screens (> 1920px)
+// --dvm-font-scale is set by ResponsiveLayoutService; default 1 for normal screens
+// ══════════════════════════════════════════════════════════════════════════════
+.card .card-header {
+  h4, .card-title h4 {
+    font-size: calc(0.95rem * var(--dvm-font-scale, 1)) !important;
+  }
+}
+
+.stat-card {
+  font-size: calc(1rem * var(--dvm-font-scale, 1));
+}
+
+// ══════════════════════════════════════════════════════════════════════════════
 // RESPONSIVE BREAKPOINTS — Mobile / Tablet / Small screens
 // ══════════════════════════════════════════════════════════════════════════════
 
@@ -124,7 +138,7 @@ html.dvm-no-scroll {
       padding: 4px 10px !important;
 
       h4, .card-title h4 {
-        font-size: 0.85rem !important;
+        font-size: calc(0.85rem * var(--dvm-font-scale, 1)) !important;
         margin-bottom: 0 !important;
       }
     }

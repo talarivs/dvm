@@ -3,7 +3,7 @@
 }
 
 .title {
-  font-size: clamp(1rem, 2vw, 1.5rem);
+  font-size: calc(clamp(1rem, 2vw, 1.5rem) * var(--dvm-font-scale, 1));
   font-weight: 500;
   margin-bottom: 1rem;
   margin-top: 10px;
@@ -13,7 +13,7 @@
 
 .dashboard-title {
   margin-top: 0;
-  font-size: clamp(1.25rem, 3vw, 30px);
+  font-size: calc(clamp(1.25rem, 3vw, 30px) * var(--dvm-font-scale, 1));
   color: rgb(35, 5, 1);
   font-weight: bold;
   margin-bottom: 14px;
@@ -79,7 +79,7 @@
   .title {
     margin-bottom: 2px;
     margin-top: 2px;
-    font-size: clamp(0.7rem, 1.2vw, 1rem);
+    font-size: calc(clamp(0.7rem, 1.2vw, 1rem) * var(--dvm-font-scale, 1));
   }
 
   // Filter area should not shrink
