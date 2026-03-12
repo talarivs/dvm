@@ -9,12 +9,30 @@
         "type": "button-group",
         "isMultiSelect": true,
         "options": [
-          { "key": "North America", "label": "North<br>America" },
-          { "key": "Europe", "label": "Europe" },
-          { "key": "Asia Pacific", "label": "Asia<br>Pacific" },
-          { "key": "Latin America", "label": "Latin<br>America" },
-          { "key": "Middle East", "label": "Middle<br>East" },
-          { "key": "Africa", "label": "Africa" }
+          {
+            "key": "North America",
+            "label": "North<br>America"
+          },
+          {
+            "key": "Europe",
+            "label": "Europe"
+          },
+          {
+            "key": "Asia Pacific",
+            "label": "Asia<br>Pacific"
+          },
+          {
+            "key": "Latin America",
+            "label": "Latin<br>America"
+          },
+          {
+            "key": "Middle East",
+            "label": "Middle<br>East"
+          },
+          {
+            "key": "Africa",
+            "label": "Africa"
+          }
         ]
       },
       {
@@ -23,26 +41,87 @@
         "type": "button-group",
         "isMultiSelect": true,
         "options": [
-          { "key": "Technology", "label": "Technology" },
-          { "key": "Healthcare", "label": "Healthcare" },
-          { "key": "Finance", "label": "Finance" },
-          { "key": "Retail", "label": "Retail" },
-          { "key": "Manufacturing", "label": "Manufacturing" }
+          {
+            "key": "Technology",
+            "label": "Technology"
+          },
+          {
+            "key": "Healthcare",
+            "label": "Healthcare"
+          },
+          {
+            "key": "Finance",
+            "label": "Finance"
+          },
+          {
+            "key": "Retail",
+            "label": "Retail"
+          },
+          {
+            "key": "Manufacturing",
+            "label": "Manufacturing"
+          }
         ]
       }
     ]
   },
   "leftSidebar": {
     "buttons": [
-      { "key": "reset_filters", "label": "", "type": "icon-button", "tooltip": "Reset Filters", "icon": "refresh" },
-      { "key": "insights", "label": "Insights", "type": "button", "hover": true, "active": false },
-      { "key": "quarterly_overview", "label": "Quarterly Overview", "type": "button", "active": true },
-      { "key": "detailed_view_percent", "label": "Detailed View (%)", "type": "button", "active": false },
-      { "key": "detailed_view_dollar", "label": "Detailed View ($)", "type": "button", "active": false },
-      { "key": "product_line", "label": "Product Line", "type": "label" },
-      { "key": "enterprise", "label": "Enterprise", "type": "button", "active": false },
-      { "key": "cloud", "label": "Cloud", "type": "button", "active": false },
-      { "key": "hardware", "label": "Hardware", "type": "button", "active": false }
+      {
+        "key": "reset_filters",
+        "label": "",
+        "type": "icon-button",
+        "tooltip": "Reset Filters",
+        "icon": "refresh"
+      },
+      {
+        "key": "insights",
+        "label": "Insights",
+        "type": "button",
+        "hover": true,
+        "active": false
+      },
+      {
+        "key": "quarterly_overview",
+        "label": "Quarterly Overview",
+        "type": "button",
+        "active": true
+      },
+      {
+        "key": "detailed_view_percent",
+        "label": "Detailed View (%)",
+        "type": "button",
+        "active": false
+      },
+      {
+        "key": "detailed_view_dollar",
+        "label": "Detailed View ($)",
+        "type": "button",
+        "active": false
+      },
+      {
+        "key": "product_line",
+        "label": "Product Line",
+        "type": "label"
+      },
+      {
+        "key": "enterprise",
+        "label": "Enterprise",
+        "type": "button",
+        "active": false
+      },
+      {
+        "key": "cloud",
+        "label": "Cloud",
+        "type": "button",
+        "active": false
+      },
+      {
+        "key": "hardware",
+        "label": "Hardware",
+        "type": "button",
+        "active": false
+      }
     ]
   },
   "pageContent": [
@@ -66,10 +145,20 @@
             "enableFilterSync": true,
             "showDataLabels": true,
             "dataLabelPosition": "inside",
-            "totalLabelOffset": [0, -2],
+            "totalLabelOffset": [
+              0,
+              -2
+            ],
             "showTotalLabels": true,
             "totalLabelPosition": "top",
-            "seriesOrder": ["Technology", "Healthcare", "Finance", "Retail", "Manufacturing", "Others"],
+            "seriesOrder": [
+              "Technology",
+              "Healthcare",
+              "Finance",
+              "Retail",
+              "Manufacturing",
+              "Others"
+            ],
             "stackOrder": "desc",
             "topNColorsByStackPosition": [
               "#DA291C",
@@ -96,9 +185,20 @@
             "tooltip": {
               "autoCapitalizeKeys": true,
               "fields": [
-                { "key": "_category", "label": "Quarter" },
-                { "key": "_series", "label": "Business Unit" },
-                { "key": "_value", "label": "Revenue", "prefix": "$", "useFormatStat": true }
+                {
+                  "key": "_category",
+                  "label": "Quarter"
+                },
+                {
+                  "key": "_series",
+                  "label": "Business Unit"
+                },
+                {
+                  "key": "_value",
+                  "label": "Revenue",
+                  "prefix": "$",
+                  "useFormatStat": true
+                }
               ]
             },
             "yAxis": {
@@ -139,8 +239,10 @@
           ],
           "enableDoubleXAxis": true,
           "enableXAxis2Click": true,
+          "doublexAxisKey": "Year",
           "enableDoubleYAxis": true,
-          "enableYAxis2Click": true
+          "enableYAxis2Click": true,
+          "isMultiSelect": true
         },
         {
           "widgetId": "revenue-trend-by-region-dollar",
@@ -158,10 +260,20 @@
             "enableFilterSync": true,
             "showDataLabels": true,
             "dataLabelPosition": "inside",
-            "totalLabelOffset": [0, -2],
+            "totalLabelOffset": [
+              0,
+              -2
+            ],
             "showTotalLabels": true,
             "totalLabelPosition": "top",
-            "seriesOrder": ["North America", "Europe", "Asia Pacific", "Latin America", "Middle East", "Africa"],
+            "seriesOrder": [
+              "North America",
+              "Europe",
+              "Asia Pacific",
+              "Latin America",
+              "Middle East",
+              "Africa"
+            ],
             "stackOrder": "desc",
             "topNColorsByStackPosition": [
               "#DA291C",
@@ -188,9 +300,20 @@
             "tooltip": {
               "autoCapitalizeKeys": true,
               "fields": [
-                { "key": "_category", "label": "Quarter" },
-                { "key": "_series", "label": "Region" },
-                { "key": "_value", "label": "Revenue", "prefix": "$", "useFormatStat": true }
+                {
+                  "key": "_category",
+                  "label": "Quarter"
+                },
+                {
+                  "key": "_series",
+                  "label": "Region"
+                },
+                {
+                  "key": "_value",
+                  "label": "Revenue",
+                  "prefix": "$",
+                  "useFormatStat": true
+                }
               ]
             },
             "yAxis": {
@@ -231,8 +354,10 @@
           ],
           "enableDoubleXAxis": true,
           "enableXAxis2Click": true,
+          "doublexAxisKey": "Year",
           "enableDoubleYAxis": true,
-          "enableYAxis2Click": true
+          "enableYAxis2Click": true,
+          "isMultiSelect": true
         },
         {
           "widgetId": "revenue-trend-by-product-dollar",
@@ -250,7 +375,10 @@
             "enableFilterSync": true,
             "showDataLabels": true,
             "dataLabelPosition": "inside",
-            "totalLabelOffset": [0, -2],
+            "totalLabelOffset": [
+              0,
+              -2
+            ],
             "showTotalLabels": true,
             "totalLabelPosition": "top",
             "topNColorsByStackPosition": [
@@ -271,7 +399,14 @@
             },
             "legendScroll": true,
             "maxLegends": 6,
-            "seriesOrder": ["Enterprise Software", "Cloud Services", "Hardware", "Consulting", "Support", "Others"],
+            "seriesOrder": [
+              "Enterprise Software",
+              "Cloud Services",
+              "Hardware",
+              "Consulting",
+              "Support",
+              "Others"
+            ],
             "stackOrder": "desc",
             "showYAxisLabels": false,
             "xAxisLabel": "",
@@ -282,9 +417,20 @@
             "tooltip": {
               "autoCapitalizeKeys": true,
               "fields": [
-                { "key": "_category", "label": "Quarter" },
-                { "key": "_series", "label": "Product Line" },
-                { "key": "_value", "label": "Revenue", "prefix": "$", "useFormatStat": true }
+                {
+                  "key": "_category",
+                  "label": "Quarter"
+                },
+                {
+                  "key": "_series",
+                  "label": "Product Line"
+                },
+                {
+                  "key": "_value",
+                  "label": "Revenue",
+                  "prefix": "$",
+                  "useFormatStat": true
+                }
               ]
             },
             "yAxis": {
@@ -325,8 +471,10 @@
           ],
           "enableDoubleXAxis": true,
           "enableXAxis2Click": true,
+          "doublexAxisKey": "Year",
           "enableDoubleYAxis": true,
-          "enableYAxis2Click": true
+          "enableYAxis2Click": true,
+          "isMultiSelect": true
         }
       ]
     },
@@ -350,7 +498,14 @@
             "enableFilterSync": true,
             "showDataLabels": true,
             "dataLabelPosition": "inside",
-            "seriesOrder": ["Technology", "Healthcare", "Finance", "Retail", "Manufacturing", "Others"],
+            "seriesOrder": [
+              "Technology",
+              "Healthcare",
+              "Finance",
+              "Retail",
+              "Manufacturing",
+              "Others"
+            ],
             "stackOrder": "desc",
             "topNColorsByStackPosition": [
               "#DA291C",
@@ -377,9 +532,20 @@
             "tooltip": {
               "autoCapitalizeKeys": true,
               "fields": [
-                { "key": "_category", "label": "Quarter" },
-                { "key": "_series", "label": "Business Unit" },
-                { "key": "_value", "label": "Share", "suffix": "%", "decimals": 1 }
+                {
+                  "key": "_category",
+                  "label": "Quarter"
+                },
+                {
+                  "key": "_series",
+                  "label": "Business Unit"
+                },
+                {
+                  "key": "_value",
+                  "label": "Share",
+                  "suffix": "%",
+                  "decimals": 1
+                }
               ]
             },
             "colorSyncEnabled": true
@@ -416,8 +582,10 @@
           ],
           "enableDoubleXAxis": true,
           "enableXAxis2Click": true,
+          "doublexAxisKey": "Year",
           "enableDoubleYAxis": true,
-          "enableYAxis2Click": true
+          "enableYAxis2Click": true,
+          "isMultiSelect": true
         },
         {
           "widgetId": "revenue-trend-by-region-percent",
@@ -435,7 +603,14 @@
             "enableFilterSync": true,
             "showDataLabels": true,
             "dataLabelPosition": "inside",
-            "seriesOrder": ["North America", "Europe", "Asia Pacific", "Latin America", "Middle East", "Africa"],
+            "seriesOrder": [
+              "North America",
+              "Europe",
+              "Asia Pacific",
+              "Latin America",
+              "Middle East",
+              "Africa"
+            ],
             "stackOrder": "desc",
             "topNColorsByStackPosition": [
               "#DA291C",
@@ -462,9 +637,20 @@
             "tooltip": {
               "autoCapitalizeKeys": true,
               "fields": [
-                { "key": "_category", "label": "Quarter" },
-                { "key": "_series", "label": "Region" },
-                { "key": "_value", "label": "Share", "suffix": "%", "decimals": 1 }
+                {
+                  "key": "_category",
+                  "label": "Quarter"
+                },
+                {
+                  "key": "_series",
+                  "label": "Region"
+                },
+                {
+                  "key": "_value",
+                  "label": "Share",
+                  "suffix": "%",
+                  "decimals": 1
+                }
               ]
             },
             "colorSyncEnabled": true
@@ -501,8 +687,10 @@
           ],
           "enableDoubleXAxis": true,
           "enableXAxis2Click": true,
+          "doublexAxisKey": "Year",
           "enableDoubleYAxis": true,
-          "enableYAxis2Click": true
+          "enableYAxis2Click": true,
+          "isMultiSelect": true
         },
         {
           "widgetId": "revenue-trend-by-product-percent",
@@ -538,7 +726,14 @@
             },
             "legendScroll": true,
             "maxLegends": 6,
-            "seriesOrder": ["Enterprise Software", "Cloud Services", "Hardware", "Consulting", "Support", "Others"],
+            "seriesOrder": [
+              "Enterprise Software",
+              "Cloud Services",
+              "Hardware",
+              "Consulting",
+              "Support",
+              "Others"
+            ],
             "stackOrder": "desc",
             "showYAxisLabels": false,
             "xAxisLabel": "",
@@ -549,9 +744,20 @@
             "tooltip": {
               "autoCapitalizeKeys": true,
               "fields": [
-                { "key": "_category", "label": "Quarter" },
-                { "key": "_series", "label": "Product Line" },
-                { "key": "_value", "label": "Share", "suffix": "%", "decimals": 1 }
+                {
+                  "key": "_category",
+                  "label": "Quarter"
+                },
+                {
+                  "key": "_series",
+                  "label": "Product Line"
+                },
+                {
+                  "key": "_value",
+                  "label": "Share",
+                  "suffix": "%",
+                  "decimals": 1
+                }
               ]
             },
             "colorSyncEnabled": true
@@ -588,8 +794,10 @@
           ],
           "enableDoubleXAxis": true,
           "enableXAxis2Click": true,
+          "doublexAxisKey": "Year",
           "enableDoubleYAxis": true,
-          "enableYAxis2Click": true
+          "enableYAxis2Click": true,
+          "isMultiSelect": true
         }
       ]
     }

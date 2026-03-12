@@ -106,7 +106,8 @@
           "enableDoubleXAxis": true,
           "enableDoubleYAxis": true,
           "enableXAxis2Click": true,
-          "enableYAxis2Click": true
+          "enableYAxis2Click": true,
+          "isMultiSelect": true
         },
         {
           "widgetId": "widget-donut",
@@ -213,7 +214,8 @@
           "enableDoubleXAxis": true,
           "enableDoubleYAxis": true,
           "enableXAxis2Click": true,
-          "enableYAxis2Click": true
+          "enableYAxis2Click": true,
+          "isMultiSelect": true
         },
         {
           "widgetId": "widget-pie",
@@ -296,7 +298,8 @@
           "enableDoubleXAxis": true,
           "enableDoubleYAxis": true,
           "enableXAxis2Click": true,
-          "enableYAxis2Click": true
+          "enableYAxis2Click": true,
+          "isMultiSelect": true
         }
       ]
     },
@@ -388,7 +391,8 @@
           "enableDoubleXAxis": true,
           "enableDoubleYAxis": true,
           "enableXAxis2Click": true,
-          "enableYAxis2Click": true
+          "enableYAxis2Click": true,
+          "isMultiSelect": true
         },
         {
           "widgetId": "widget-line",
@@ -469,7 +473,8 @@
           "enableDoubleXAxis": true,
           "enableDoubleYAxis": true,
           "enableXAxis2Click": true,
-          "enableYAxis2Click": true
+          "enableYAxis2Click": true,
+          "isMultiSelect": true
         },
         {
           "widgetId": "widget-bubble",
@@ -560,7 +565,8 @@
           "enableDoubleXAxis": true,
           "enableDoubleYAxis": true,
           "enableXAxis2Click": true,
-          "enableYAxis2Click": true
+          "enableYAxis2Click": true,
+          "isMultiSelect": true
         }
       ]
     },
@@ -650,7 +656,8 @@
           "enableDoubleXAxis": true,
           "enableDoubleYAxis": true,
           "enableXAxis2Click": true,
-          "enableYAxis2Click": true
+          "enableYAxis2Click": true,
+          "isMultiSelect": true
         },
         {
           "widgetId": "widget-horizontal-bar",
@@ -728,7 +735,8 @@
           "enableDoubleXAxis": true,
           "enableDoubleYAxis": true,
           "enableXAxis2Click": true,
-          "enableYAxis2Click": true
+          "enableYAxis2Click": true,
+          "isMultiSelect": true
         },
         {
           "widgetId": "widget-treemap",
@@ -811,7 +819,8 @@
           "enableDoubleXAxis": true,
           "enableDoubleYAxis": true,
           "enableXAxis2Click": true,
-          "enableYAxis2Click": true
+          "enableYAxis2Click": true,
+          "isMultiSelect": true
         }
       ]
     },
@@ -903,7 +912,8 @@
           "enableDoubleXAxis": true,
           "enableDoubleYAxis": true,
           "enableXAxis2Click": true,
-          "enableYAxis2Click": true
+          "enableYAxis2Click": true,
+          "isMultiSelect": true
         },
         {
           "widgetId": "widget-waterfall",
@@ -988,7 +998,8 @@
           "enableDoubleXAxis": true,
           "enableDoubleYAxis": true,
           "enableXAxis2Click": true,
-          "enableYAxis2Click": true
+          "enableYAxis2Click": true,
+          "isMultiSelect": true
         },
         {
           "widgetId": "widget-tree-drill-down",
@@ -1013,7 +1024,8 @@
             "widget-waterfall",
             "widget-generic-table"
           ],
-          "height": "250px"
+          "height": "250px",
+          "isMultiSelect": true
         }
       ]
     },
@@ -1060,7 +1072,8 @@
             "widget-waterfall",
             "widget-tree-drill-down"
           ],
-          "height": "250px"
+          "height": "250px",
+          "isMultiSelect": true
         }
       ]
     }

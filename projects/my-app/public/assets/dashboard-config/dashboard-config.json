@@ -40,8 +40,15 @@
             "tooltip": {
               "autoCapitalizeKeys": true,
               "fields": [
-                { "key": "_category", "label": "Category" },
-                { "key": "_value", "label": "Value", "useFormatStat": true }
+                {
+                  "key": "_category",
+                  "label": "Category"
+                },
+                {
+                  "key": "_value",
+                  "label": "Value",
+                  "useFormatStat": true
+                }
               ]
             },
             "yAxis": {
@@ -53,7 +60,7 @@
           "enableLegendClick": true,
           "legendKey": "category",
           "legendListener": [
-             "widget-donut",
+            "widget-donut",
             "widget-pie",
             "widget-generic-stack-bar",
             "widget-line",
@@ -62,7 +69,7 @@
           "enableLabelClick": true,
           "labelKey": "category",
           "labelListener": [
-             "widget-donut",
+            "widget-donut",
             "widget-pie",
             "widget-generic-stack-bar",
             "widget-line",
@@ -79,7 +86,8 @@
             "widget-line",
             "widget-bubble"
           ],
-          "height": "300px"
+          "height": "300px",
+          "isMultiSelect": true
         },
         {
           "widgetId": "widget-donut",
@@ -118,9 +126,21 @@
             "tooltip": {
               "autoCapitalizeKeys": true,
               "fields": [
-                { "key": "_name", "label": "Region" },
-                { "key": "_value", "label": "Net Sales", "prefix": "$", "useFormatStat": true },
-                { "key": "_percentage", "label": "Share", "suffix": "%" }
+                {
+                  "key": "_name",
+                  "label": "Region"
+                },
+                {
+                  "key": "_value",
+                  "label": "Net Sales",
+                  "prefix": "$",
+                  "useFormatStat": true
+                },
+                {
+                  "key": "_percentage",
+                  "label": "Share",
+                  "suffix": "%"
+                }
               ]
             }
           },
@@ -128,7 +148,7 @@
           "enableLegendClick": true,
           "legendKey": "abo_group_name_c",
           "legendListener": [
-             "widget-bar",
+            "widget-bar",
             "widget-pie",
             "widget-generic-stack-bar",
             "widget-line",
@@ -137,7 +157,7 @@
           "enableLabelClick": true,
           "labelKey": "abo_group_name_c",
           "labelListener": [
-             "widget-bar",
+            "widget-bar",
             "widget-pie",
             "widget-generic-stack-bar",
             "widget-line",
@@ -153,7 +173,8 @@
             "widget-generic-stack-bar",
             "widget-line",
             "widget-bubble"
-          ]
+          ],
+          "isMultiSelect": true
         },
         {
           "widgetId": "widget-pie",
@@ -167,9 +188,20 @@
             "tooltip": {
               "autoCapitalizeKeys": true,
               "fields": [
-                { "key": "_name", "label": "Name" },
-                { "key": "_value", "label": "Value", "useFormatStat": true },
-                { "key": "_percentage", "label": "Share", "suffix": "%" }
+                {
+                  "key": "_name",
+                  "label": "Name"
+                },
+                {
+                  "key": "_value",
+                  "label": "Value",
+                  "useFormatStat": true
+                },
+                {
+                  "key": "_percentage",
+                  "label": "Share",
+                  "suffix": "%"
+                }
               ]
             },
             "colorSyncEnabled": true
@@ -178,20 +210,20 @@
           "enableLegendClick": true,
           "legendKey": "name",
           "legendListener": [
-          "widget-bar",
-          "widget-donut",
-          "widget-generic-stack-bar",
-          "widget-line",
-          "widget-bubble"
+            "widget-bar",
+            "widget-donut",
+            "widget-generic-stack-bar",
+            "widget-line",
+            "widget-bubble"
           ],
           "enableLabelClick": true,
           "labelKey": "name",
           "labelListener": [
             "widget-bar",
-          "widget-donut",
-          "widget-generic-stack-bar",
-          "widget-line",
-          "widget-bubble"
+            "widget-donut",
+            "widget-generic-stack-bar",
+            "widget-line",
+            "widget-bubble"
           ],
           "enableDoubleXAxis": false,
           "enableDoubleYAxis": false,
@@ -199,12 +231,13 @@
           "enableYAxis2Click": false,
           "filterListener": [
             "widget-bar",
-          "widget-donut",
-          "widget-generic-stack-bar",
-          "widget-line",
-          "widget-bubble"
+            "widget-donut",
+            "widget-generic-stack-bar",
+            "widget-line",
+            "widget-bubble"
           ],
-          "height": "300px"
+          "height": "300px",
+          "isMultiSelect": true
         }
       ]
     },
@@ -227,10 +260,20 @@
             "enableFilterSync": true,
             "showDataLabels": true,
             "dataLabelPosition": "inside",
-            "totalLabelOffset": [0, -2],
+            "totalLabelOffset": [
+              0,
+              -2
+            ],
             "showTotalLabels": true,
             "totalLabelPosition": "top",
-            "seriesOrder": ["Technology", "Healthcare", "Finance", "Retail", "Manufacturing", "Others"],
+            "seriesOrder": [
+              "Technology",
+              "Healthcare",
+              "Finance",
+              "Retail",
+              "Manufacturing",
+              "Others"
+            ],
             "stackOrder": "desc",
             "topNColorsByStackPosition": [
               "#DA291C",
@@ -258,9 +301,20 @@
             "tooltip": {
               "autoCapitalizeKeys": true,
               "fields": [
-                { "key": "_category", "label": "Quarter" },
-                { "key": "_series", "label": "Business Unit" },
-                { "key": "_value", "label": "Revenue", "prefix": "$", "useFormatStat": true }
+                {
+                  "key": "_category",
+                  "label": "Quarter"
+                },
+                {
+                  "key": "_series",
+                  "label": "Business Unit"
+                },
+                {
+                  "key": "_value",
+                  "label": "Revenue",
+                  "prefix": "$",
+                  "useFormatStat": true
+                }
               ]
             },
             "yAxis": {
@@ -285,7 +339,7 @@
           "enableLabelClick": true,
           "labelKey": "quarter",
           "labelListener": [
-           "widget-bar",
+            "widget-bar",
             "widget-donut",
             "widget-pie",
             "widget-line",
@@ -296,13 +350,14 @@
           "enableDoubleYAxis": true,
           "enableYAxis2Click": true,
           "filterListener": [
-           "widget-bar",
+            "widget-bar",
             "widget-donut",
             "widget-pie",
             "widget-line",
             "widget-bubble"
           ],
-          "height": "300px"
+          "height": "300px",
+          "isMultiSelect": true
         },
         {
           "widgetId": "widget-line",
@@ -316,8 +371,15 @@
             "tooltip": {
               "autoCapitalizeKeys": true,
               "fields": [
-                { "key": "_category", "label": "Category" },
-                { "key": "_value", "label": "Value", "useFormatStat": true }
+                {
+                  "key": "_category",
+                  "label": "Category"
+                },
+                {
+                  "key": "_value",
+                  "label": "Value",
+                  "useFormatStat": true
+                }
               ]
             },
             "yAxis": {
@@ -329,33 +391,34 @@
           "enableLegendClick": true,
           "legendKey": "value",
           "legendListener": [
-          "widget-bar",
-          "widget-donut",
-          "widget-pie",
-          "widget-generic-stack-bar",
-          "widget-bubble"
+            "widget-bar",
+            "widget-donut",
+            "widget-pie",
+            "widget-generic-stack-bar",
+            "widget-bubble"
           ],
           "enableLabelClick": true,
           "labelKey": "value",
           "labelListener": [
-          "widget-bar",
-          "widget-donut",
-          "widget-pie",
-          "widget-generic-stack-bar",
-          "widget-bubble"
+            "widget-bar",
+            "widget-donut",
+            "widget-pie",
+            "widget-generic-stack-bar",
+            "widget-bubble"
           ],
           "enableDoubleXAxis": false,
           "enableDoubleYAxis": false,
           "enableXAxis2Click": false,
           "enableYAxis2Click": false,
           "filterListener": [
-           "widget-bar",
-          "widget-donut",
-          "widget-pie",
-          "widget-generic-stack-bar",
-          "widget-bubble"
+            "widget-bar",
+            "widget-donut",
+            "widget-pie",
+            "widget-generic-stack-bar",
+            "widget-bubble"
           ],
-          "height": "300px"
+          "height": "300px",
+          "isMultiSelect": true
         },
         {
           "widgetId": "widget-bubble",
@@ -369,10 +432,25 @@
             "tooltip": {
               "autoCapitalizeKeys": true,
               "fields": [
-                { "key": "3", "label": "Country" },
-                { "key": "0", "label": "GDP", "useFormatStat": true },
-                { "key": "1", "label": "Life Expectancy", "decimals": 1 },
-                { "key": "2", "label": "Population", "useFormatStat": true }
+                {
+                  "key": "3",
+                  "label": "Country"
+                },
+                {
+                  "key": "0",
+                  "label": "GDP",
+                  "useFormatStat": true
+                },
+                {
+                  "key": "1",
+                  "label": "Life Expectancy",
+                  "decimals": 1
+                },
+                {
+                  "key": "2",
+                  "label": "Population",
+                  "useFormatStat": true
+                }
               ]
             },
             "yAxis": {
@@ -384,33 +462,34 @@
           "enableLegendClick": true,
           "legendKey": "points",
           "legendListener": [
-          "widget-bar",
-          "widget-donut",
-          "widget-pie",
-          "widget-generic-stack-bar",
-          "widget-line"
+            "widget-bar",
+            "widget-donut",
+            "widget-pie",
+            "widget-generic-stack-bar",
+            "widget-line"
           ],
           "enableLabelClick": true,
           "labelKey": "points",
           "labelListener": [
             "widget-bar",
-          "widget-donut",
-          "widget-pie",
-          "widget-generic-stack-bar",
-          "widget-line"
+            "widget-donut",
+            "widget-pie",
+            "widget-generic-stack-bar",
+            "widget-line"
           ],
           "enableDoubleXAxis": false,
           "enableDoubleYAxis": false,
           "enableXAxis2Click": false,
           "enableYAxis2Click": false,
           "filterListener": [
-           "widget-bar",
-          "widget-donut",
-          "widget-pie",
-          "widget-generic-stack-bar",
-          "widget-line"
+            "widget-bar",
+            "widget-donut",
+            "widget-pie",
+            "widget-generic-stack-bar",
+            "widget-line"
           ],
-          "height": "300px"
+          "height": "300px",
+          "isMultiSelect": true
         }
       ]
     }
