@@ -25,13 +25,13 @@
   }
 
   .card-title {
-    font-size: 1rem;
+    font-size: calc(0.95rem * var(--dvm-font-scale, 1));
     font-weight: 500;
     color: #333;
   }
 
   .card-value {
-    font-size: 1.85rem;
+    font-size: calc(1.85rem * var(--dvm-font-scale, 1));
     font-weight: 600;
     color: #000;
   }
