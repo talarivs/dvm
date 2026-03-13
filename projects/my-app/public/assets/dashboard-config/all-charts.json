@@ -55,6 +55,7 @@
             },
             "colorSyncEnabled": true
           },
+          "xAxis": "quarter",
           "filterListener": [
             "widget-donut",
             "widget-pie",
@@ -104,9 +105,11 @@
             "widget-generic-table"
           ],
           "enableDoubleXAxis": true,
-          "enableDoubleYAxis": true,
           "enableXAxis2Click": true,
+          "doublexAxisKey": "Year",
+          "enableDoubleYAxis": true,
           "enableYAxis2Click": true,
+
           "isMultiSelect": true
         },
         {
@@ -212,9 +215,11 @@
             "widget-generic-table"
           ],
           "enableDoubleXAxis": true,
-          "enableDoubleYAxis": true,
           "enableXAxis2Click": true,
+          "doublexAxisKey": "Year",
+          "enableDoubleYAxis": true,
           "enableYAxis2Click": true,
+
           "isMultiSelect": true
         },
         {
@@ -296,9 +301,11 @@
             "widget-generic-table"
           ],
           "enableDoubleXAxis": true,
-          "enableDoubleYAxis": true,
           "enableXAxis2Click": true,
+          "doublexAxisKey": "Year",
+          "enableDoubleYAxis": true,
           "enableYAxis2Click": true,
+
           "isMultiSelect": true
         }
       ]
@@ -340,6 +347,7 @@
             },
             "colorSyncEnabled": true
           },
+          "xAxis": "quarter",
           "filterListener": [
             "widget-bar",
             "widget-donut",
@@ -389,9 +397,11 @@
             "widget-generic-table"
           ],
           "enableDoubleXAxis": true,
-          "enableDoubleYAxis": true,
           "enableXAxis2Click": true,
+          "doublexAxisKey": "Year",
+          "enableDoubleYAxis": true,
           "enableYAxis2Click": true,
+
           "isMultiSelect": true
         },
         {
@@ -422,6 +432,7 @@
             },
             "colorSyncEnabled": true
           },
+          "xAxis": "months",
           "filterListener": [
             "widget-bar",
             "widget-donut",
@@ -471,9 +482,11 @@
             "widget-generic-table"
           ],
           "enableDoubleXAxis": true,
-          "enableDoubleYAxis": true,
           "enableXAxis2Click": true,
+          "doublexAxisKey": "Year",
+          "enableDoubleYAxis": true,
           "enableYAxis2Click": true,
+
           "isMultiSelect": true
         },
         {
@@ -514,6 +527,7 @@
             },
             "colorSyncEnabled": true
           },
+          "xAxis": "points",
           "filterListener": [
             "widget-bar",
             "widget-donut",
@@ -563,9 +577,11 @@
             "widget-generic-table"
           ],
           "enableDoubleXAxis": true,
-          "enableDoubleYAxis": true,
           "enableXAxis2Click": true,
+          "doublexAxisKey": "country",
+          "enableDoubleYAxis": true,
           "enableYAxis2Click": true,
+
           "isMultiSelect": true
         }
       ]
@@ -605,6 +621,7 @@
             },
             "colorSyncEnabled": true
           },
+          "xAxis": "points",
           "filterListener": [
             "widget-bar",
             "widget-donut",
@@ -654,9 +671,11 @@
             "widget-generic-table"
           ],
           "enableDoubleXAxis": true,
-          "enableDoubleYAxis": true,
           "enableXAxis2Click": true,
+          "doublexAxisKey": "socialmedia",
+          "enableDoubleYAxis": true,
           "enableYAxis2Click": true,
+
           "isMultiSelect": true
         },
         {
@@ -684,6 +703,7 @@
             },
             "colorSyncEnabled": true
           },
+          "xAxis": "value",
           "filterListener": [
             "widget-bar",
             "widget-donut",
@@ -733,9 +753,11 @@
             "widget-generic-table"
           ],
           "enableDoubleXAxis": true,
-          "enableDoubleYAxis": true,
           "enableXAxis2Click": true,
+          "doublexAxisKey": "engine-model",
+          "enableDoubleYAxis": true,
           "enableYAxis2Click": true,
+
           "isMultiSelect": true
         },
         {
@@ -817,9 +839,11 @@
             "widget-generic-table"
           ],
           "enableDoubleXAxis": true,
-          "enableDoubleYAxis": true,
           "enableXAxis2Click": true,
+          "doublexAxisKey": "Year",
+          "enableDoubleYAxis": true,
           "enableYAxis2Click": true,
+
           "isMultiSelect": true
         }
       ]
@@ -894,6 +918,7 @@
             },
             "colorSyncEnabled": true
           },
+          "xAxis": "quarter",
           "filterListener": [
             "widget-bar",
             "widget-donut",
@@ -910,9 +935,11 @@
           ],
           "height": "250px",
           "enableDoubleXAxis": true,
-          "enableDoubleYAxis": true,
           "enableXAxis2Click": true,
+          "doublexAxisKey": "Year",
+          "enableDoubleYAxis": true,
           "enableYAxis2Click": true,
+
           "isMultiSelect": true
         },
         {
@@ -947,6 +974,7 @@
             },
             "colorSyncEnabled": true
           },
+          "xAxis": "points",
           "filterListener": [
             "widget-bar",
             "widget-donut",
@@ -996,9 +1024,11 @@
             "widget-generic-table"
           ],
           "enableDoubleXAxis": true,
-          "enableDoubleYAxis": true,
           "enableXAxis2Click": true,
+          "doublexAxisKey": "Year",
+          "enableDoubleYAxis": true,
           "enableYAxis2Click": true,
+
           "isMultiSelect": true
         },
         {
@@ -1025,6 +1055,13 @@
             "widget-generic-table"
           ],
           "height": "250px",
+
+          "enableDoubleXAxis": true,
+          "enableXAxis2Click": true,
+          "doublexAxisKey": "Year",
+          "enableDoubleYAxis": true,
+          "enableYAxis2Click": true,
+
           "isMultiSelect": true
         }
       ]
@@ -1073,6 +1110,13 @@
             "widget-tree-drill-down"
           ],
           "height": "250px",
+
+          "enableDoubleXAxis": true,
+          "enableXAxis2Click": true,
+          "doublexAxisKey": "Year",
+          "enableDoubleYAxis": true,
+          "enableYAxis2Click": true,
+
           "isMultiSelect": true
         },
         {

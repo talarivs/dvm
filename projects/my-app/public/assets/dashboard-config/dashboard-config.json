@@ -56,6 +56,7 @@
             },
             "colorSyncEnabled": true
           },
+          "xAxis": "quarter",
           "enableColorConsistency": true,
           "enableLegendClick": true,
           "legendKey": "category",
@@ -75,10 +76,11 @@
             "widget-line",
             "widget-bubble"
           ],
-          "enableDoubleXAxis": false,
-          "enableDoubleYAxis": false,
-          "enableXAxis2Click": false,
-          "enableYAxis2Click": false,
+          "enableDoubleXAxis": true,
+          "enableXAxis2Click": true,
+          "doublexAxisKey": "Year",
+          "enableDoubleYAxis": true,
+          "enableYAxis2Click": true,
           "filterListener": [
             "widget-donut",
             "widget-pie",
@@ -104,6 +106,7 @@
           "categoryKey": "abo_group_name_c",
           "valueKey": "net_sales",
           "filterKey": "abo_group_name_c",
+          "autoSelectFromFilter": "region",
           "filterListner": "widget-waterfall",
           "defaultFilter": {
             "name": "All"
@@ -163,10 +166,11 @@
             "widget-line",
             "widget-bubble"
           ],
-          "enableDoubleXAxis": false,
-          "enableDoubleYAxis": false,
-          "enableXAxis2Click": false,
-          "enableYAxis2Click": false,
+          "enableDoubleXAxis": true,
+          "enableXAxis2Click": true,
+          "doublexAxisKey": "Year",
+          "enableDoubleYAxis": true,
+          "enableYAxis2Click": true,
           "filterListener": [
             "widget-bar",
             "widget-pie",
@@ -225,10 +229,11 @@
             "widget-line",
             "widget-bubble"
           ],
-          "enableDoubleXAxis": false,
-          "enableDoubleYAxis": false,
-          "enableXAxis2Click": false,
-          "enableYAxis2Click": false,
+          "enableDoubleXAxis": true,
+          "enableXAxis2Click": true,
+          "doublexAxisKey": "Year",
+          "enableDoubleYAxis": true,
+          "enableYAxis2Click": true,
           "filterListener": [
             "widget-bar",
             "widget-donut",
@@ -347,6 +352,7 @@
           ],
           "enableDoubleXAxis": true,
           "enableXAxis2Click": true,
+          "doublexAxisKey": "Year",
           "enableDoubleYAxis": true,
           "enableYAxis2Click": true,
           "filterListener": [
@@ -387,6 +393,7 @@
             },
             "colorSyncEnabled": true
           },
+           "xAxis": "months",
           "enableColorConsistency": true,
           "enableLegendClick": true,
           "legendKey": "value",
@@ -406,10 +413,11 @@
             "widget-generic-stack-bar",
             "widget-bubble"
           ],
-          "enableDoubleXAxis": false,
-          "enableDoubleYAxis": false,
-          "enableXAxis2Click": false,
-          "enableYAxis2Click": false,
+           "enableDoubleXAxis": true,
+          "enableXAxis2Click": true,
+          "doublexAxisKey": "Year",
+          "enableDoubleYAxis": true,
+          "enableYAxis2Click": true,
           "filterListener": [
             "widget-bar",
             "widget-donut",
@@ -458,6 +466,7 @@
             },
             "colorSyncEnabled": true
           },
+           "xAxis": "points",
           "enableColorConsistency": true,
           "enableLegendClick": true,
           "legendKey": "points",
@@ -477,10 +486,11 @@
             "widget-generic-stack-bar",
             "widget-line"
           ],
-          "enableDoubleXAxis": false,
-          "enableDoubleYAxis": false,
-          "enableXAxis2Click": false,
-          "enableYAxis2Click": false,
+          "enableDoubleXAxis": true,
+          "enableXAxis2Click": true,
+          "doublexAxisKey": "country",
+          "enableDoubleYAxis": true,
+          "enableYAxis2Click": true,
           "filterListener": [
             "widget-bar",
             "widget-donut",
