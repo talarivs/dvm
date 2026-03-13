@@ -34,6 +34,70 @@
   font-size: calc(1rem * var(--dvm-font-scale, 1));
 }
 
+// ── Sidenav font scaling ──
+.mat-sidenav, mat-sidenav {
+  .mat-mdc-list-item, .mdc-list-item {
+    font-size: calc(14px * var(--dvm-font-scale, 1)) !important;
+    min-height: calc(44px * var(--dvm-font-scale, 1)) !important;
+    padding-top: calc(4px * var(--dvm-font-scale, 1));
+    padding-bottom: calc(4px * var(--dvm-font-scale, 1));
+  }
+  .mat-mdc-list-item .mdc-list-item__primary-text {
+    font-size: calc(14px * var(--dvm-font-scale, 1)) !important;
+  }
+  .mat-icon, .material-icons {
+    font-size: calc(20px * var(--dvm-font-scale, 1)) !important;
+    width: calc(20px * var(--dvm-font-scale, 1)) !important;
+    height: calc(20px * var(--dvm-font-scale, 1)) !important;
+  }
+}
+
+// ── Filter / Dropdown font scaling ──
+.ng-select {
+  font-size: calc(14px * var(--dvm-font-scale, 1)) !important;
+
+  .ng-select-container {
+    font-size: calc(14px * var(--dvm-font-scale, 1)) !important;
+  }
+  .ng-option {
+    font-size: calc(14px * var(--dvm-font-scale, 1)) !important;
+  }
+}
+
+.mat-mdc-form-field {
+  font-size: calc(14px * var(--dvm-font-scale, 1)) !important;
+}
+
+.mat-mdc-select {
+  font-size: calc(14px * var(--dvm-font-scale, 1)) !important;
+}
+
+.mat-mdc-option {
+  font-size: calc(14px * var(--dvm-font-scale, 1)) !important;
+}
+
+// ── NGX-Datatable (drill-down) font scaling ──
+.ngx-datatable {
+  .datatable-header-cell {
+    font-size: calc(14px * var(--dvm-font-scale, 1)) !important;
+  }
+  .datatable-body-cell {
+    font-size: calc(12px * var(--dvm-font-scale, 1)) !important;
+  }
+  .datatable-footer {
+    font-size: calc(14px * var(--dvm-font-scale, 1)) !important;
+  }
+}
+
+// ── Material table font scaling ──
+.mat-mdc-header-cell {
+  font-size: calc(12px * var(--dvm-font-scale, 1)) !important;
+}
+
+.mat-mdc-cell {
+  font-size: calc(11px * var(--dvm-font-scale, 1)) !important;
+}
+
 // ══════════════════════════════════════════════════════════════════════════════
 // RESPONSIVE BREAKPOINTS — Mobile / Tablet / Small screens
 // ══════════════════════════════════════════════════════════════════════════════
