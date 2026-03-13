@@ -356,7 +356,36 @@
                         "sortReference": "last"
                     }
                 
-                }
+                },
+                {
+					"widgetId": 2001,
+					"type": "stacked-horizontal-bar-chart",
+					"title": "Market Share by Engine (PSR)",
+					"titleAlignment": "center",
+					"class": "col-120 col-lg-3",
+					"height": "280px",
+          "rowStyle": "margin-top: -0px !important;margin-left: -15px !important; margin-bottom: 0px !important;",
+					"colStyle": "padding: 5px;",
+					"apiUrl": "assets/charts-config/stack-horizontal-bar-chart.json",
+					
+					 "method": "post",
+            "entity": "desa_sales_omni",
+            "workflowId": "ABC-123",
+            "functionName": "MarketShareByEngine",
+            "version": "1.0",
+					"requestData": { "name": "ALL" },
+					"displacementKey": "displacement_clean_cummins",
+					"kindKey": "cummins_non_cummins",
+					"quantityKey": "quantity",
+					"cumminsValue": "Cummins",
+					"nonCumminsValue": "Non Cummins",
+					"cumminsLabel": "Cummins",
+					"nonCumminsLabel": "Non Cummins",
+					"sortOrder": "desc",
+					"chartConfig": {
+						"barColors": [ "#DC143C", "#000000"]
+					}
+				}
       ]
     }
   ]
