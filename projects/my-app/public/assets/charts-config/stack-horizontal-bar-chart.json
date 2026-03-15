@@ -1,0 +1,179 @@
+{
+    "requestData": {
+        "name": "ALL"
+    },
+    "responseList": [
+        {
+            "data": [
+                {
+                    "bar": [
+                        {
+                            "quantity": 907586.0,
+                            "cummins_non_cummins": "Non Cummins",
+                            "quantity_percentage": 100.0,
+                            "displacement_clean_cummins": "10"
+                        },
+                        {
+                            "quantity": 114633.0,
+                            "cummins_non_cummins": "Cummins",
+                            "quantity_percentage": 35.86,
+                            "displacement_clean_cummins": "11"
+                        },
+                        {
+                            "quantity": 205071.0,
+                            "cummins_non_cummins": "Non Cummins",
+                            "quantity_percentage": 64.14,
+                            "displacement_clean_cummins": "11"
+                        },
+                        {
+                            "quantity": 8052.0,
+                            "cummins_non_cummins": "Cummins",
+                            "quantity_percentage": 2.21,
+                            "displacement_clean_cummins": "12"
+                        },
+                        {
+                            "quantity": 356738.0,
+                            "cummins_non_cummins": "Non Cummins",
+                            "quantity_percentage": 97.79,
+                            "displacement_clean_cummins": "12"
+                        },
+                        {
+                            "quantity": 6082.0,
+                            "cummins_non_cummins": "Cummins",
+                            "quantity_percentage": 0.81,
+                            "displacement_clean_cummins": "14"
+                        },
+                        {
+                            "quantity": 745338.0,
+                            "cummins_non_cummins": "Non Cummins",
+                            "quantity_percentage": 99.19,
+                            "displacement_clean_cummins": "14"
+                        },
+                        {
+                            "quantity": 359700.0,
+                            "cummins_non_cummins": "Cummins",
+                            "quantity_percentage": 39.43,
+                            "displacement_clean_cummins": "15"
+                        },
+                        {
+                            "quantity": 552614.0,
+                            "cummins_non_cummins": "Non Cummins",
+                            "quantity_percentage": 60.57,
+                            "displacement_clean_cummins": "15"
+                        },
+                        {
+                            "quantity": 75865727,
+                            "cummins_non_cummins": "Non Cummins",
+                            "quantity_percentage": 100.0,
+                            "displacement_clean_cummins": "2.8"
+                        },
+                        {
+                            "quantity": 1889.0,
+                            "cummins_non_cummins": "Cummins",
+                            "quantity_percentage": 0.0,
+                            "displacement_clean_cummins": "2.8"
+                        },
+                        {
+                            "quantity": 10129032,
+                            "cummins_non_cummins": "Non Cummins",
+                            "quantity_percentage": 95.63,
+                            "displacement_clean_cummins": "3.3"
+                        },
+                        {
+                            "quantity": 462634.0,
+                            "cummins_non_cummins": "Cummins",
+                            "quantity_percentage": 4.37,
+                            "displacement_clean_cummins": "3.3"
+                        },
+                        {
+                            "quantity": 116020.0,
+                            "cummins_non_cummins": "Cummins",
+                            "quantity_percentage": 2.35,
+                            "displacement_clean_cummins": "3.8"
+                        },
+                        {
+                            "quantity": 4823242.0,
+                            "cummins_non_cummins": "Non Cummins",
+                            "quantity_percentage": 97.65,
+                            "displacement_clean_cummins": "3.8"
+                        },
+                        {
+                            "quantity": 543450.0,
+                            "cummins_non_cummins": "Cummins",
+                            "quantity_percentage": 6.13,
+                            "displacement_clean_cummins": "4.5"
+                        },
+                        {
+                            "quantity": 8323941.0,
+                            "cummins_non_cummins": "Non Cummins",
+                            "quantity_percentage": 93.87,
+                            "displacement_clean_cummins": "4.5"
+                        },
+                        {
+                            "quantity": 1393451.0,
+                            "cummins_non_cummins": "Non Cummins",
+                            "quantity_percentage": 68.12,
+                            "displacement_clean_cummins": "5.9"
+                        },
+                        {
+                            "quantity": 652215.0,
+                            "cummins_non_cummins": "Cummins",
+                            "quantity_percentage": 31.88,
+                            "displacement_clean_cummins": "5.9"
+                        },
+                        {
+                            "quantity": 4373277.0,
+                            "cummins_non_cummins": "Non Cummins",
+                            "quantity_percentage": 89.85,
+                            "displacement_clean_cummins": "6.7"
+                        },
+                        {
+                            "quantity": 494041.0,
+                            "cummins_non_cummins": "Cummins",
+                            "quantity_percentage": 10.15,
+                            "displacement_clean_cummins": "6.7"
+                        },
+                        {
+                            "quantity": 304955.0,
+                            "cummins_non_cummins": "Cummins",
+                            "quantity_percentage": 25.69,
+                            "displacement_clean_cummins": "8.3"
+                        },
+                        {
+                            "quantity": 882047.0,
+                            "cummins_non_cummins": "Non Cummins",
+                            "quantity_percentage": 74.31,
+                            "displacement_clean_cummins": "8.3"
+                        },
+                        {
+                            "quantity": 873331.0,
+                            "cummins_non_cummins": "Non Cummins",
+                            "quantity_percentage": 82.8,
+                            "displacement_clean_cummins": "9"
+                        },
+                        {
+                            "quantity": 181389.0,
+                            "cummins_non_cummins": "Cummins",
+                            "quantity_percentage": 17.2,
+                            "displacement_clean_cummins": "9"
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "entity": "desa_sales_omni",
+    "batchId": null,
+    "workflowId": "ABC-123",
+    "endpoints": [
+        {
+            "functionName": "MarketShareByEngine",
+            "version": "1.0"
+        }
+    ],
+    "version": "1.0",
+    "businessId": "88DA09ED78ED4975ABA27D85FEB9F5EA-desa_sales_omni-1773382515927",
+    "commitOffset": 2022464,
+    "error": null,
+    "commitStatus": "COMMIT_ROLLBACK"
+}
