@@ -27,7 +27,7 @@ import { MatSliderComponent } from '@shared-lib/global-components/mat-slider/mat
 import { WaterfallStackChartComponent } from '@shared-lib/chart-components/waterfall-stack-chart/waterfall-stack-chart.component';
 import { InputBoxComponent } from '@shared-lib/global-components/input-box/input-box.component';
 import { TableComponent } from '@shared-lib/global-components/table/table.component';
-import { ConfigurableFormComponent } from '@shared-lib/global-components/configurable-form/configurable-form.component';
+// import { ConfigurableFormComponent } from '@shared-lib/global-components/configurable-form/configurable-form.component';
 import { EditableTableComponent } from '@shared-lib/chart-components/editable-table/editable-table.component';
 import { DynamicEditTableComponent } from '@shared-lib/chart-components/dynamic-edit-table/dynamic-edit-table.component';
 import { UploadFileComponent } from '@shared-lib/chart-components/upload-file/upload-file.component';
@@ -39,6 +39,7 @@ import { TreeDrillDownComponent } from '@shared-lib/chart-components/tree-drill-
 import { DonutChartComponent } from '@shared-lib/chart-components/donut-chart/donut-chart.component';
 import { MixedStackbarChartComponent } from '@shared-lib/chart-components/mixed-stackbar-chart/mixed-stackbar-chart.component';
 import { StackedHorizontalBarChartComponent } from '@shared-lib/chart-components/stacked-horizontal-bar-chart/stacked-horizontal-bar-chart.component';
+
 
 @Injectable({
   providedIn: 'root'
@@ -109,9 +110,9 @@ export class ChartRendererService {
       case 'input-box':
         component = InputBoxComponent;
         break;
-      case 'configurable-form':
-        component = ConfigurableFormComponent;
-        break;
+      // case 'configurable-form':
+      //   component = ConfigurableFormComponent;
+      //   break;
       case 'editable-table':
         component = EditableTableComponent;
         break;
@@ -143,6 +144,7 @@ export class ChartRendererService {
       case 'donut-chart':
         component = DonutChartComponent;
         break;   
+
       case 'mixed-stackbar-chart':
                 component = MixedStackbarChartComponent;
                 break;    
@@ -150,6 +152,7 @@ export class ChartRendererService {
                 component = StackedHorizontalBarChartComponent;
                 break;                
       default:
+
         console.error(`Unknown chart type: ${type}`);
         return;
     }

@@ -83,18 +83,18 @@
       },
       "type": "dropdown"
     },
-        {
-          "type": "slider-range",
-          "title": "Years for Price Change",
-          "class": "col-12 col-md-6 col-sm-12 col-lg-4",
-          "apiUrl": "assets/charts-config/slider-config.json",
-          "label": "Years for Price Change",
-          "min": 0,
-          "max": 3,
-          "step": 1,
-          "rangeStart": 0,
-          "rangeEnd": 3
-        }
+    {
+      "type": "slider-range",
+      "title": "Years for Price Change",
+      "class": "col-12 col-md-6 col-sm-12 col-lg-4",
+      "apiUrl": "assets/charts-config/slider-config.json",
+      "label": "Years for Price Change",
+      "min": 0,
+      "max": 3,
+      "step": 1,
+      "rangeStart": 0,
+      "rangeEnd": 3
+    }
   ],
   "pageContent": [
     {
@@ -130,7 +130,8 @@
                 {}
               ]
             }
-          ]
+          ],
+          "isMultiSelect": true
         },
         {
           "widgetId": "widget2",
@@ -140,7 +141,8 @@
           "class": "col-12 col-md-6 col-sm-12 col-lg-6",
           "bgColor": "rgb(53, 162, 177)",
           "description": "Active users",
-          "apiUrl": "assets/stats-config/total-customer.json"
+          "apiUrl": "assets/stats-config/total-customer.json",
+          "isMultiSelect": true
         }
       ]
     },
@@ -156,7 +158,8 @@
           "apiUrl": "assets/charts-config/line-chart-config.json",
           "xAxis": "data.category",
           "yAxis": "value",
-          "series": "data.value"
+          "series": "data.value",
+          "isMultiSelect": true
         },
         {
           "widgetId": "widget6",
@@ -166,7 +169,8 @@
           "apiUrl": "assets/charts-config/bar-chart-config.json",
           "xAxis": "data.category",
           "yAxis": "value",
-          "series": "data.value"
+          "series": "data.value",
+          "isMultiSelect": true
         }
       ]
     },
@@ -180,7 +184,8 @@
           "title": "Performance Details",
           "class": " col-12 col-md-6 col-sm-12 col-lg-6",
           "apiUrl": "assets/charts-config/pie-chart-config.json",
-          "series": "data"
+          "series": "data",
+          "isMultiSelect": true
         },
         {
           "widgetId": "widget10",
@@ -189,7 +194,8 @@
           "class": "col-12 col-md-6 col-sm-12 col-lg-6",
           "apiUrl": "assets/charts-config/waterfall-chart-config.json",
           "xAxis": "data.category",
-          "series": "data.series"
+          "series": "data.series",
+          "isMultiSelect": true
         }
       ]
     },
@@ -242,7 +248,8 @@
               "y2": 0,
               "color": "#FFF9C4"
             }
-          ]
+          ],
+          "isMultiSelect": true
         },
         {
           "widgetId": "widget2",
@@ -257,7 +264,8 @@
           },
           "series": "data.value",
           "orientation": "left",
-          "barColor": "#A8D5BA"
+          "barColor": "#A8D5BA",
+          "isMultiSelect": true
         },
         {
           "widgetId": "widget3",
@@ -269,7 +277,8 @@
           "yAxis": "data.category",
           "series": "data.value",
           "orientation": "right",
-          "barColor": "#D3D3D3"
+          "barColor": "#D3D3D3",
+          "isMultiSelect": true
         },
         {
           "widgetId": "widget4",
@@ -277,7 +286,8 @@
           "title": "Department Budget",
           "class": "col-12 col-md-6 col-sm-12 col-lg-4",
           "apiUrl": "assets/charts-config/treemap-chart-config.json",
-          "series": "data"
+          "series": "data",
+          "isMultiSelect": true
         },
         {
           "widgetId": "widget5",
@@ -291,7 +301,8 @@
           "seriesNames": [
             "Projected Engine System Sales",
             "Opportunity %"
-          ]
+          ],
+          "isMultiSelect": true
         }
       ]
     }
