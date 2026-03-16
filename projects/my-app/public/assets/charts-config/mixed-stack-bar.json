@@ -1,0 +1,1030 @@
+{
+    "requestData": {
+        "name": "All"
+    },
+    "responseList": [
+        {
+            "data": [
+                {
+                    "bar": [
+                        {
+                            "year": 2020,
+                            "net_sales": 72350630,
+                            "total_cost": 56180774,
+                            "abo_group_name_c": "LATIN AMERICA",
+                            "engine_units_trade": 8201.0
+                        },
+                        {
+                            "year": 2021,
+                            "net_sales": 106093325,
+                            "total_cost": 84372249,
+                            "abo_group_name_c": "LATIN AMERICA",
+                            "engine_units_trade": 13194.0
+                        },
+                        {
+                            "year": 2022,
+                            "net_sales": 160991420,
+                            "total_cost": 125413425,
+                            "abo_group_name_c": "LATIN AMERICA",
+                            "engine_units_trade": 15570.0
+                        },
+                        {
+                            "year": 2023,
+                            "net_sales": 118992516,
+                            "total_cost": 89180359,
+                            "abo_group_name_c": "LATIN AMERICA",
+                            "engine_units_trade": 10173.0
+                        },
+                        {
+                            "year": 2016,
+                            "net_sales": 80782317,
+                            "total_cost": 70518367,
+                            "abo_group_name_c": "INDIA",
+                            "engine_units_trade": 17454.0
+                        },
+                        {
+                            "year": 2022,
+                            "net_sales": 17881771,
+                            "total_cost": 12230143,
+                            "abo_group_name_c": "MEXICO",
+                            "engine_units_trade": 1837.0
+                        },
+                        {
+                            "year": 2022,
+                            "net_sales": 320965442,
+                            "total_cost": 247366402,
+                            "abo_group_name_c": "EUROPE",
+                            "engine_units_trade": 28240.0
+                        },
+                        {
+                            "year": 2018,
+                            "net_sales": 36174591,
+                            "total_cost": 21470390,
+                            "abo_group_name_c": "MEXICO",
+                            "engine_units_trade": 4556.0
+                        },
+                        {
+                            "year": 2025,
+                            "net_sales": 310448659,
+                            "total_cost": 241848522,
+                            "abo_group_name_c": "INDIA",
+                            "engine_units_trade": 45540.0
+                        },
+                        {
+                            "year": 2019,
+                            "net_sales": 46749580,
+                            "total_cost": 28926356,
+                            "abo_group_name_c": "AME",
+                            "engine_units_trade": 3478.0
+                        },
+                        {
+                            "year": 2021,
+                            "net_sales": 24542206,
+                            "total_cost": 21763601,
+                            "abo_group_name_c": "RUSSIA",
+                            "engine_units_trade": 1796.0
+                        },
+                        {
+                            "year": 2023,
+                            "net_sales": 318003661,
+                            "total_cost": 232267125,
+                            "abo_group_name_c": "EUROPE",
+                            "engine_units_trade": 26450.0
+                        },
+                        {
+                            "year": 2019,
+                            "net_sales": 83856485,
+                            "total_cost": 62765285,
+                            "abo_group_name_c": "LATIN AMERICA",
+                            "engine_units_trade": 8662.0
+                        },
+                        {
+                            "year": 2021,
+                            "net_sales": 33983405,
+                            "total_cost": 25130741,
+                            "abo_group_name_c": "AME",
+                            "engine_units_trade": 3684.0
+                        },
+                        {
+                            "year": 2016,
+                            "net_sales": 80853214,
+                            "total_cost": 62026386,
+                            "abo_group_name_c": "KOREA",
+                            "engine_units_trade": 8902.0
+                        },
+                        {
+                            "year": 2019,
+                            "net_sales": 348650496,
+                            "total_cost": 280147158,
+                            "abo_group_name_c": "EAST ASIA",
+                            "engine_units_trade": 35289.0
+                        },
+                        {
+                            "year": 2017,
+                            "net_sales": 23940853,
+                            "total_cost": 15954255,
+                            "abo_group_name_c": "MEXICO",
+                            "engine_units_trade": 1979.0
+                        },
+                        {
+                            "year": 2016,
+                            "net_sales": 573166920,
+                            "total_cost": 337140704,
+                            "abo_group_name_c": "NORTH AMERICA",
+                            "engine_units_trade": 31146.0
+                        },
+                        {
+                            "year": 2018,
+                            "net_sales": 236429419,
+                            "total_cost": 155185745,
+                            "abo_group_name_c": "AME",
+                            "engine_units_trade": 39518.0
+                        },
+                        {
+                            "year": 2024,
+                            "net_sales": 249526142,
+                            "total_cost": 195415052,
+                            "abo_group_name_c": "INDIA",
+                            "engine_units_trade": 40506.0
+                        },
+                        {
+                            "year": 2018,
+                            "net_sales": 93460189,
+                            "total_cost": 71052585,
+                            "abo_group_name_c": "INDIA",
+                            "engine_units_trade": 24825.0
+                        },
+                        {
+                            "year": 2019,
+                            "net_sales": 87271248,
+                            "total_cost": 74964083,
+                            "abo_group_name_c": "INDIA",
+                            "engine_units_trade": 19848.0
+                        },
+                        {
+                            "year": 2022,
+                            "net_sales": 19934478,
+                            "total_cost": 14951062,
+                            "abo_group_name_c": "SOUTH EAST ASIA",
+                            "engine_units_trade": 2003.0
+                        },
+                        {
+                            "year": 2018,
+                            "net_sales": 332107607,
+                            "total_cost": 243878619,
+                            "abo_group_name_c": "EUROPE",
+                            "engine_units_trade": 31395.0
+                        },
+                        {
+                            "year": 2025,
+                            "net_sales": 74307805,
+                            "total_cost": 52911270,
+                            "abo_group_name_c": "KOREA",
+                            "engine_units_trade": 7901.0
+                        },
+                        {
+                            "year": 2021,
+                            "net_sales": 12036693,
+                            "total_cost": 6997079.0,
+                            "abo_group_name_c": "SOUTH PACIFIC",
+                            "engine_units_trade": 731.0
+                        },
+                        {
+                            "year": 2023,
+                            "net_sales": 47627647,
+                            "total_cost": 7532308.0,
+                            "abo_group_name_c": "SOUTH PACIFIC",
+                            "engine_units_trade": 769.0
+                        },
+                        {
+                            "year": 2023,
+                            "net_sales": 411938048,
+                            "total_cost": 304365841,
+                            "abo_group_name_c": "EAST ASIA",
+                            "engine_units_trade": 41011.0
+                        },
+                        {
+                            "year": 2018,
+                            "net_sales": 385878555,
+                            "total_cost": 301988728,
+                            "abo_group_name_c": "EAST ASIA",
+                            "engine_units_trade": 37583.0
+                        },
+                        {
+                            "year": 2016,
+                            "net_sales": 114167759,
+                            "total_cost": 79866692,
+                            "abo_group_name_c": "EAST ASIA",
+                            "engine_units_trade": 9421.0
+                        },
+                        {
+                            "year": 2016,
+                            "net_sales": 81551764,
+                            "total_cost": 60641844,
+                            "abo_group_name_c": "LATIN AMERICA",
+                            "engine_units_trade": 6504.0
+                        },
+                        {
+                            "year": 2024,
+                            "net_sales": 330112724,
+                            "total_cost": 224232969,
+                            "abo_group_name_c": "NORTH AMERICA",
+                            "engine_units_trade": 25744.0
+                        },
+                        {
+                            "year": 2021,
+                            "net_sales": 554102157,
+                            "total_cost": 454218398,
+                            "abo_group_name_c": "EAST ASIA",
+                            "engine_units_trade": 59522.0
+                        },
+                        {
+                            "year": 2018,
+                            "net_sales": 601958651,
+                            "total_cost": 383445304,
+                            "abo_group_name_c": "NORTH AMERICA",
+                            "engine_units_trade": 41143.0
+                        },
+                        {
+                            "year": 2023,
+                            "net_sales": 161074758,
+                            "total_cost": 124472195,
+                            "abo_group_name_c": "INDIA",
+                            "engine_units_trade": 31833.0
+                        },
+                        {
+                            "year": 2021,
+                            "net_sales": 110805108,
+                            "total_cost": 91813424,
+                            "abo_group_name_c": "INDIA",
+                            "engine_units_trade": 21879.0
+                        },
+                        {
+                            "year": 2020,
+                            "net_sales": 9275121.0,
+                            "total_cost": 5644144.0,
+                            "abo_group_name_c": "SOUTH PACIFIC",
+                            "engine_units_trade": 678.0
+                        },
+                        {
+                            "year": 2020,
+                            "net_sales": 29241783,
+                            "total_cost": 20386753,
+                            "abo_group_name_c": "AME",
+                            "engine_units_trade": 2737.0
+                        },
+                        {
+                            "year": 2023,
+                            "net_sales": 352759321,
+                            "total_cost": 248208572,
+                            "abo_group_name_c": "NORTH AMERICA",
+                            "engine_units_trade": 28092.0
+                        },
+                        {
+                            "year": 2020,
+                            "net_sales": 42351861,
+                            "total_cost": 29352128,
+                            "abo_group_name_c": "JAPAN",
+                            "engine_units_trade": 2830.0
+                        },
+                        {
+                            "year": 2018,
+                            "net_sales": 19471298,
+                            "total_cost": 14090982,
+                            "abo_group_name_c": "RUSSIA",
+                            "engine_units_trade": 1992.0
+                        },
+                        {
+                            "year": 2022,
+                            "net_sales": 118267301,
+                            "total_cost": 94733244,
+                            "abo_group_name_c": "INDIA",
+                            "engine_units_trade": 23765.0
+                        },
+                        {
+                            "year": 2022,
+                            "net_sales": 351079990,
+                            "total_cost": 269869538,
+                            "abo_group_name_c": "EAST ASIA",
+                            "engine_units_trade": 35229.0
+                        },
+                        {
+                            "year": 2025,
+                            "net_sales": 458706448,
+                            "total_cost": 334831841,
+                            "abo_group_name_c": "EAST ASIA",
+                            "engine_units_trade": 49515.0
+                        },
+                        {
+                            "year": 2024,
+                            "net_sales": 137071797,
+                            "total_cost": 103681232,
+                            "abo_group_name_c": "LATIN AMERICA",
+                            "engine_units_trade": 12299.0
+                        },
+                        {
+                            "year": 2022,
+                            "net_sales": 116987353,
+                            "total_cost": 88223387,
+                            "abo_group_name_c": "KOREA",
+                            "engine_units_trade": 12183.0
+                        },
+                        {
+                            "year": 2019,
+                            "net_sales": 8829758.0,
+                            "total_cost": 5421630.0,
+                            "abo_group_name_c": "SOUTH PACIFIC",
+                            "engine_units_trade": 597.0
+                        },
+                        {
+                            "year": 2019,
+                            "net_sales": 73884054,
+                            "total_cost": 50220497,
+                            "abo_group_name_c": "JAPAN",
+                            "engine_units_trade": 5135.0
+                        },
+                        {
+                            "year": 2016,
+                            "net_sales": 31902208,
+                            "total_cost": 17936701,
+                            "abo_group_name_c": "MEXICO",
+                            "engine_units_trade": 1929.0
+                        },
+                        {
+                            "year": 2016,
+                            "net_sales": 75372863,
+                            "total_cost": 46192784,
+                            "abo_group_name_c": "AME",
+                            "engine_units_trade": 5766.0
+                        },
+                        {
+                            "year": 2017,
+                            "net_sales": 237791046,
+                            "total_cost": 175630728,
+                            "abo_group_name_c": "EUROPE",
+                            "engine_units_trade": 20480.0
+                        },
+                        {
+                            "year": 2019,
+                            "net_sales": 17285487,
+                            "total_cost": 9980754.0,
+                            "abo_group_name_c": "MEXICO",
+                            "engine_units_trade": 1417.0
+                        },
+                        {
+                            "year": 2017,
+                            "net_sales": 55990943,
+                            "total_cost": 48202791,
+                            "abo_group_name_c": "INDIA",
+                            "engine_units_trade": 14064.0
+                        },
+                        {
+                            "year": 2017,
+                            "net_sales": 237926918,
+                            "total_cost": 181320589,
+                            "abo_group_name_c": "EAST ASIA",
+                            "engine_units_trade": 22272.0
+                        },
+                        {
+                            "year": 2017,
+                            "net_sales": 531744911,
+                            "total_cost": 335064446,
+                            "abo_group_name_c": "NORTH AMERICA",
+                            "engine_units_trade": 33984.0
+                        },
+                        {
+                            "year": 2020,
+                            "net_sales": 484014962,
+                            "total_cost": 394851367,
+                            "abo_group_name_c": "EAST ASIA",
+                            "engine_units_trade": 48297.0
+                        },
+                        {
+                            "year": 2022,
+                            "net_sales": 51412981,
+                            "total_cost": 35125351,
+                            "abo_group_name_c": "AME",
+                            "engine_units_trade": 4866.0
+                        },
+                        {
+                            "year": 2022,
+                            "net_sales": 17645623,
+                            "total_cost": 10992328,
+                            "abo_group_name_c": "SOUTH PACIFIC",
+                            "engine_units_trade": 1195.0
+                        },
+                        {
+                            "year": 2019,
+                            "net_sales": 14254609,
+                            "total_cost": 9824798.0,
+                            "abo_group_name_c": "SOUTH EAST ASIA",
+                            "engine_units_trade": 1329.0
+                        },
+                        {
+                            "year": 2025,
+                            "net_sales": 39168856,
+                            "total_cost": 28234541,
+                            "abo_group_name_c": "AME",
+                            "engine_units_trade": 2918.0
+                        },
+                        {
+                            "year": 2020,
+                            "net_sales": 14029111,
+                            "total_cost": 9979650.0,
+                            "abo_group_name_c": "SOUTH EAST ASIA",
+                            "engine_units_trade": 1288.0
+                        },
+                        {
+                            "year": 2019,
+                            "net_sales": 550351472,
+                            "total_cost": 354910019,
+                            "abo_group_name_c": "NORTH AMERICA",
+                            "engine_units_trade": 35889.0
+                        },
+                        {
+                            "year": 2022,
+                            "net_sales": 394855279,
+                            "total_cost": 291604365,
+                            "abo_group_name_c": "NORTH AMERICA",
+                            "engine_units_trade": 32736.0
+                        },
+                        {
+                            "year": 2017,
+                            "net_sales": 109512056,
+                            "total_cost": 84888200,
+                            "abo_group_name_c": "KOREA",
+                            "engine_units_trade": 11683.0
+                        },
+                        {
+                            "year": 2023,
+                            "net_sales": 87691920,
+                            "total_cost": 62402245,
+                            "abo_group_name_c": "KOREA",
+                            "engine_units_trade": 8856.0
+                        },
+                        {
+                            "year": 2023,
+                            "net_sales": 16152466,
+                            "total_cost": 10501866,
+                            "abo_group_name_c": "MEXICO",
+                            "engine_units_trade": 1869.0
+                        },
+                        {
+                            "year": 2016,
+                            "net_sales": 7258905.0,
+                            "total_cost": 5418759.0,
+                            "abo_group_name_c": "RUSSIA",
+                            "engine_units_trade": 458.0
+                        },
+                        {
+                            "year": 2019,
+                            "net_sales": 1662509.0,
+                            "total_cost": 1052402.0,
+                            "abo_group_name_c": "UNDEFINED",
+                            "engine_units_trade": 118.0
+                        },
+                        {
+                            "year": 2016,
+                            "net_sales": 45111827,
+                            "total_cost": 30706343,
+                            "abo_group_name_c": "JAPAN",
+                            "engine_units_trade": 3142.0
+                        },
+                        {
+                            "year": 2019,
+                            "net_sales": 257944091,
+                            "total_cost": 201149715,
+                            "abo_group_name_c": "EUROPE",
+                            "engine_units_trade": 22912.0
+                        },
+                        {
+                            "year": 2017,
+                            "net_sales": 51260551,
+                            "total_cost": 34441946,
+                            "abo_group_name_c": "AME",
+                            "engine_units_trade": 4112.0
+                        },
+                        {
+                            "year": 2017,
+                            "net_sales": 14248581,
+                            "total_cost": 9171892.0,
+                            "abo_group_name_c": "SOUTH PACIFIC",
+                            "engine_units_trade": 856.0
+                        },
+                        {
+                            "year": 2018,
+                            "net_sales": 89611016,
+                            "total_cost": 59203047,
+                            "abo_group_name_c": "JAPAN",
+                            "engine_units_trade": 6017.0
+                        },
+                        {
+                            "year": 2018,
+                            "net_sales": 12782986,
+                            "total_cost": 7604904.0,
+                            "abo_group_name_c": "SOUTH PACIFIC",
+                            "engine_units_trade": 1015.0
+                        },
+                        {
+                            "year": 2016,
+                            "net_sales": 185110759,
+                            "total_cost": 135469193,
+                            "abo_group_name_c": "EUROPE",
+                            "engine_units_trade": 15605.0
+                        },
+                        {
+                            "year": 2021,
+                            "net_sales": 50916882,
+                            "total_cost": 35605892,
+                            "abo_group_name_c": "JAPAN",
+                            "engine_units_trade": 3450.0
+                        },
+                        {
+                            "year": 2019,
+                            "net_sales": 75580537,
+                            "total_cost": 59012800,
+                            "abo_group_name_c": "KOREA",
+                            "engine_units_trade": 8046.0
+                        },
+                        {
+                            "year": 2021,
+                            "net_sales": 113044626,
+                            "total_cost": 91040286,
+                            "abo_group_name_c": "KOREA",
+                            "engine_units_trade": 12243.0
+                        },
+                        {
+                            "year": 2021,
+                            "net_sales": 14761233,
+                            "total_cost": 11652623,
+                            "abo_group_name_c": "SOUTH EAST ASIA",
+                            "engine_units_trade": 1487.0
+                        },
+                        {
+                            "year": 2020,
+                            "net_sales": 44602931,
+                            "total_cost": 34478170,
+                            "abo_group_name_c": "KOREA",
+                            "engine_units_trade": 4508.0
+                        },
+                        {
+                            "year": 2024,
+                            "net_sales": 362294311,
+                            "total_cost": 265059377,
+                            "abo_group_name_c": "EAST ASIA",
+                            "engine_units_trade": 38531.0
+                        },
+                        {
+                            "year": 2018,
+                            "net_sales": 109578505,
+                            "total_cost": 86290705,
+                            "abo_group_name_c": "KOREA",
+                            "engine_units_trade": 11035.0
+                        },
+                        {
+                            "year": 2023,
+                            "net_sales": 39188777,
+                            "total_cost": 25727413,
+                            "abo_group_name_c": "AME",
+                            "engine_units_trade": 3184.0
+                        },
+                        {
+                            "year": 2017,
+                            "net_sales": 18785713,
+                            "total_cost": 12786665,
+                            "abo_group_name_c": "SOUTH EAST ASIA",
+                            "engine_units_trade": 1285.0
+                        },
+                        {
+                            "year": 2018,
+                            "net_sales": 24183300,
+                            "total_cost": 16452029,
+                            "abo_group_name_c": "SOUTH EAST ASIA",
+                            "engine_units_trade": 2696.0
+                        },
+                        {
+                            "year": 2024,
+                            "net_sales": 70059331,
+                            "total_cost": 50090767,
+                            "abo_group_name_c": "KOREA",
+                            "engine_units_trade": 7118.0
+                        },
+                        {
+                            "year": 2017,
+                            "net_sales": 16696329,
+                            "total_cost": 12839709,
+                            "abo_group_name_c": "RUSSIA",
+                            "engine_units_trade": 1024.0
+                        },
+                        {
+                            "year": 2022,
+                            "net_sales": 63072983,
+                            "total_cost": 35255551,
+                            "abo_group_name_c": "JAPAN",
+                            "engine_units_trade": 4113.0
+                        },
+                        {
+                            "year": 2017,
+                            "net_sales": 104112683,
+                            "total_cost": 79003330,
+                            "abo_group_name_c": "LATIN AMERICA",
+                            "engine_units_trade": 8971.0
+                        },
+                        {
+                            "year": 2020,
+                            "net_sales": 23129442,
+                            "total_cost": 20424445,
+                            "abo_group_name_c": "RUSSIA",
+                            "engine_units_trade": 1718.0
+                        },
+                        {
+                            "year": 2020,
+                            "net_sales": 56031441,
+                            "total_cost": 47374092,
+                            "abo_group_name_c": "INDIA",
+                            "engine_units_trade": 12023.0
+                        },
+                        {
+                            "year": 2021,
+                            "net_sales": 253796327,
+                            "total_cost": 195476663,
+                            "abo_group_name_c": "EUROPE",
+                            "engine_units_trade": 22005.0
+                        },
+                        {
+                            "year": 2021,
+                            "net_sales": 12830772,
+                            "total_cost": 8998056.0,
+                            "abo_group_name_c": "MEXICO",
+                            "engine_units_trade": 1662.0
+                        },
+                        {
+                            "year": 2020,
+                            "net_sales": 319416254,
+                            "total_cost": 219926829,
+                            "abo_group_name_c": "NORTH AMERICA",
+                            "engine_units_trade": 21617.0
+                        },
+                        {
+                            "year": 2017,
+                            "net_sales": 54421081,
+                            "total_cost": 39005251,
+                            "abo_group_name_c": "JAPAN",
+                            "engine_units_trade": 3885.0
+                        },
+                        {
+                            "year": 2024,
+                            "net_sales": 78215180,
+                            "total_cost": 44574320,
+                            "abo_group_name_c": "JAPAN",
+                            "engine_units_trade": 4726.0
+                        },
+                        {
+                            "year": 2022,
+                            "net_sales": 601467.0,
+                            "total_cost": 370126.0,
+                            "abo_group_name_c": "CIS",
+                            "engine_units_trade": 43.0
+                        },
+                        {
+                            "year": 2019,
+                            "net_sales": 13790270,
+                            "total_cost": 11390000,
+                            "abo_group_name_c": "RUSSIA",
+                            "engine_units_trade": 958.0
+                        },
+                        {
+                            "year": 2018,
+                            "net_sales": 106624660,
+                            "total_cost": 79440569,
+                            "abo_group_name_c": "LATIN AMERICA",
+                            "engine_units_trade": 11461.0
+                        },
+                        {
+                            "year": 2016,
+                            "net_sales": 17349481,
+                            "total_cost": 11105789,
+                            "abo_group_name_c": "SOUTH EAST ASIA",
+                            "engine_units_trade": 1285.0
+                        },
+                        {
+                            "year": 2025,
+                            "net_sales": 16467621,
+                            "total_cost": 12225200,
+                            "abo_group_name_c": "SOUTH EAST ASIA",
+                            "engine_units_trade": 1497.0
+                        },
+                        {
+                            "year": 2020,
+                            "net_sales": 11105206,
+                            "total_cost": 6924791.0,
+                            "abo_group_name_c": "MEXICO",
+                            "engine_units_trade": 1200.0
+                        },
+                        {
+                            "year": 2024,
+                            "net_sales": 243751071,
+                            "total_cost": 174417706,
+                            "abo_group_name_c": "EUROPE",
+                            "engine_units_trade": 18701.0
+                        },
+                        {
+                            "year": 2017,
+                            "net_sales": 606731.0,
+                            "total_cost": 414871.0,
+                            "abo_group_name_c": "CIS",
+                            "engine_units_trade": 43.0
+                        },
+                        {
+                            "year": 2018,
+                            "net_sales": 327112.0,
+                            "total_cost": 210543.0,
+                            "abo_group_name_c": "CIS",
+                            "engine_units_trade": 17.0
+                        },
+                        {
+                            "year": 2020,
+                            "net_sales": 158633786,
+                            "total_cost": 119499318,
+                            "abo_group_name_c": "EUROPE",
+                            "engine_units_trade": 13460.0
+                        },
+                        {
+                            "year": 2020,
+                            "net_sales": 615469.0,
+                            "total_cost": 489597.0,
+                            "abo_group_name_c": "CIS",
+                            "engine_units_trade": 47.0
+                        },
+                        {
+                            "year": 2016,
+                            "net_sales": 1154505.0,
+                            "total_cost": 737701.0,
+                            "abo_group_name_c": "CIS",
+                            "engine_units_trade": 90.0
+                        },
+                        {
+                            "year": 2021,
+                            "net_sales": 387320306,
+                            "total_cost": 289608381,
+                            "abo_group_name_c": "NORTH AMERICA",
+                            "engine_units_trade": 30261.0
+                        },
+                        {
+                            "year": 2024,
+                            "net_sales": 2600325.0,
+                            "total_cost": 1890235.0,
+                            "abo_group_name_c": "UNDEFINED",
+                            "engine_units_trade": 191.0
+                        },
+                        {
+                            "year": 2021,
+                            "net_sales": 2226960.0,
+                            "total_cost": 2058944.0,
+                            "abo_group_name_c": "CIS",
+                            "engine_units_trade": 222.0
+                        },
+                        {
+                            "year": 2019,
+                            "net_sales": 94861.0,
+                            "total_cost": 62127.0,
+                            "abo_group_name_c": "CIS",
+                            "engine_units_trade": 11.0
+                        },
+                        {
+                            "year": 2022,
+                            "net_sales": 11691124,
+                            "total_cost": 11212874,
+                            "abo_group_name_c": "RUSSIA",
+                            "engine_units_trade": 874.0
+                        },
+                        {
+                            "year": 2022,
+                            "net_sales": 120872.0,
+                            "total_cost": 90099.0,
+                            "abo_group_name_c": "UNDEFINED",
+                            "engine_units_trade": 17.0
+                        },
+                        {
+                            "year": 2016,
+                            "net_sales": 12292677,
+                            "total_cost": 8653373.0,
+                            "abo_group_name_c": "SOUTH PACIFIC",
+                            "engine_units_trade": 794.0
+                        },
+                        {
+                            "year": 2016,
+                            "net_sales": 434069.0,
+                            "total_cost": 254822.0,
+                            "abo_group_name_c": "UNDEFINED",
+                            "engine_units_trade": 28.0
+                        },
+                        {
+                            "year": 2024,
+                            "net_sales": 17251957,
+                            "total_cost": 10808709,
+                            "abo_group_name_c": "MEXICO",
+                            "engine_units_trade": 1569.0
+                        },
+                        {
+                            "year": 2024,
+                            "net_sales": 32525989,
+                            "total_cost": 21529809,
+                            "abo_group_name_c": "AME",
+                            "engine_units_trade": 2365.0
+                        },
+                        {
+                            "year": 2023,
+                            "net_sales": 8083138.0,
+                            "total_cost": 5721972.0,
+                            "abo_group_name_c": "UNDEFINED",
+                            "engine_units_trade": 757.0
+                        },
+                        {
+                            "year": 2023,
+                            "net_sales": 15710548,
+                            "total_cost": 10945528,
+                            "abo_group_name_c": "SOUTH EAST ASIA",
+                            "engine_units_trade": 1361.0
+                        },
+                        {
+                            "year": 2024,
+                            "net_sales": 13363267,
+                            "total_cost": 9452085.0,
+                            "abo_group_name_c": "SOUTH EAST ASIA",
+                            "engine_units_trade": 1270.0
+                        },
+                        {
+                            "year": 2020,
+                            "net_sales": 3080726.0,
+                            "total_cost": 2071915.0,
+                            "abo_group_name_c": "UNDEFINED",
+                            "engine_units_trade": 98.0
+                        },
+                        {
+                            "year": 2021,
+                            "net_sales": 357713.0,
+                            "total_cost": 299826.0,
+                            "abo_group_name_c": "UNDEFINED",
+                            "engine_units_trade": 30.0
+                        },
+                        {
+                            "year": 2025,
+                            "net_sales": 48300339,
+                            "total_cost": 37184780,
+                            "abo_group_name_c": "LATIN AMERICA",
+                            "engine_units_trade": 4194.0
+                        },
+                        {
+                            "year": 2025,
+                            "net_sales": 80750357,
+                            "total_cost": 62239815,
+                            "abo_group_name_c": "UNKNOWN",
+                            "engine_units_trade": 7472.0
+                        },
+                        {
+                            "year": 2025,
+                            "net_sales": 266863800,
+                            "total_cost": 194422565,
+                            "abo_group_name_c": "EUROPE",
+                            "engine_units_trade": 20217.0
+                        },
+                        {
+                            "year": 2025,
+                            "net_sales": 299085864,
+                            "total_cost": 205118129,
+                            "abo_group_name_c": "NORTH AMERICA",
+                            "engine_units_trade": 21247.0
+                        },
+                        {
+                            "year": 2025,
+                            "net_sales": 3267510.0,
+                            "total_cost": 2381328.0,
+                            "abo_group_name_c": "SOUTH PACIFIC",
+                            "engine_units_trade": 250.0
+                        },
+                        {
+                            "year": 2025,
+                            "net_sales": 12287040,
+                            "total_cost": 7994975.0,
+                            "abo_group_name_c": "MEXICO",
+                            "engine_units_trade": 1006.0
+                        },
+                        {
+                            "year": 2025,
+                            "net_sales": 62697734,
+                            "total_cost": 37877015,
+                            "abo_group_name_c": "JAPAN",
+                            "engine_units_trade": 3625.0
+                        },
+                        {
+                            "year": 2018,
+                            "net_sales": 564775.0,
+                            "total_cost": 333020.0,
+                            "abo_group_name_c": "UNDEFINED",
+                            "engine_units_trade": 28.0
+                        },
+                        {
+                            "year": 2017,
+                            "net_sales": 78638.0,
+                            "total_cost": 52982.0,
+                            "abo_group_name_c": "UNDEFINED",
+                            "engine_units_trade": 6.0
+                        },
+                        {
+                            "year": 2023,
+                            "net_sales": 82844358,
+                            "total_cost": 45135828,
+                            "abo_group_name_c": "JAPAN",
+                            "engine_units_trade": 5122.0
+                        },
+                        {
+                            "year": 2024,
+                            "net_sales": 357335.0,
+                            "total_cost": 269978.0,
+                            "abo_group_name_c": "SOUTH PACIFIC",
+                            "engine_units_trade": 30.0
+                        },
+                        {
+                            "year": 2025,
+                            "net_sales": 2697542.0,
+                            "total_cost": 1603325.0,
+                            "abo_group_name_c": "CIS",
+                            "engine_units_trade": 154.0
+                        },
+                        {
+                            "year": 2024,
+                            "net_sales": 2154766.0,
+                            "total_cost": 1115495.0,
+                            "abo_group_name_c": "CIS",
+                            "engine_units_trade": 130.0
+                        },
+                        {
+                            "year": 2023,
+                            "net_sales": 609522.0,
+                            "total_cost": 338604.0,
+                            "abo_group_name_c": "CIS",
+                            "engine_units_trade": 40.0
+                        }
+                    ],
+                    "computed": [
+                        {
+                            "year": 2020,
+                            "net_margin_percent": 23.68
+                        },
+                        {
+                            "year": 2021,
+                            "net_margin_percent": 21.34
+                        },
+                        {
+                            "year": 2022,
+                            "net_margin_percent": 24.8
+                        },
+                        {
+                            "year": 2023,
+                            "net_margin_percent": 29.74
+                        },
+                        {
+                            "year": 2016,
+                            "net_margin_percent": 33.67
+                        },
+                        {
+                            "year": 2018,
+                            "net_margin_percent": 29.7
+                        },
+                        {
+                            "year": 2025,
+                            "net_margin_percent": 27.23
+                        },
+                        {
+                            "year": 2019,
+                            "net_margin_percent": 27.24
+                        },
+                        {
+                            "year": 2017,
+                            "net_margin_percent": 29.4
+                        },
+                        {
+                            "year": 2024,
+                            "net_margin_percent": 28.37
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "entity": "desa_sales_omni",
+    "batchId": null,
+    "workflowId": "ABC-123",
+    "endpoints": [
+        {
+            "functionName": "SalesByRegionBar",
+            "version": "1.0"
+        }
+    ],
+    "version": "1.0",
+    "businessId": "B933D0C2F31249279199AD978331361E-desa_sales_omni-1773312837804",
+    "commitOffset": 1996464,
+    "error": null,
+    "commitStatus": "COMMIT_ROLLBACK"
+}

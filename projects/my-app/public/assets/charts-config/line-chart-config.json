@@ -1,7 +1,6 @@
 {
   "data": {
-    "category": ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
+    "category": ["Jan 2024", "Feb 2024", "Mar 2024", "Jan 2025", "Feb 2025", "Mar 2025"],
     "value": [120, 132, 101, 134, 90, 230]
   }
 }
-
