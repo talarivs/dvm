@@ -1,9 +1,9 @@
 .charts {
-    margin:15px;
+  margin: 15px;
 }
 
 .title {
-  font-size: clamp(1rem, 2vw, 1.5rem);
+  font-size: calc(clamp(1rem, 2vw, 1.5rem) * var(--dvm-font-scale, 1));
   font-weight: 500;
   margin-bottom: 1rem;
   margin-top: 10px;
@@ -13,7 +13,7 @@
 
 .dashboard-title {
   margin-top: 0;
-  font-size: clamp(1.25rem, 3vw, 30px);
+  font-size: calc(clamp(1.25rem, 3vw, 30px) * var(--dvm-font-scale, 1));
   color: rgb(35, 5, 1);
   font-weight: bold;
   margin-bottom: 14px;
@@ -22,6 +22,46 @@
 // Ensure card bodies have responsive padding
 :host ::ng-deep .card-body {
   padding: clamp(0.5rem, 1vw, 1rem);
+}
+
+// ── Mobile: reduce margins and padding ──
+@media (max-width: 767.98px) {
+  .charts {
+    margin: 6px;
+  }
+
+  .dashboard-title {
+    font-size: 1.1rem;
+    margin-bottom: 6px;
+  }
+
+  .title {
+    font-size: 0.9rem;
+    margin-bottom: 4px;
+    margin-top: 4px;
+  }
+
+  :host ::ng-deep .card-body {
+    padding: 4px 6px;
+  }
+}
+
+// ── Tablet: moderate spacing ──
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .charts {
+    margin: 10px;
+  }
+
+  .dashboard-title {
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+  }
+
+  .title {
+    font-size: 1rem;
+    margin-bottom: 6px;
+    margin-top: 6px;
+  }
 }
 
 // ── No-scroll mode: fit entire dashboard in one screen ──
@@ -39,7 +79,7 @@
   .title {
     margin-bottom: 2px;
     margin-top: 2px;
-    font-size: clamp(0.7rem, 1.2vw, 1rem);
+    font-size: calc(clamp(0.7rem, 1.2vw, 1rem) * var(--dvm-font-scale, 1));
   }
 
   // Filter area should not shrink

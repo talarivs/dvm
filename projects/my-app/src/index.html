@@ -7,6 +7,31 @@
 
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    (function () {
+      var dpr = window.devicePixelRatio || 1;
+      // Apply DPR zoom bypass on screens >= 1024px CSS width.
+      var isLargeScreen = window.screen.width >= 1024;
+      if (dpr !== 1 && isLargeScreen) {
+        // Ultra-high-res screens (physical width ≥ 3000px, DPR ≥ 2):
+        // bypass to 150% so the viewport is usable (e.g., 2560px instead of 3840px).
+        // Normal screens: bypass to 100% as before.
+        var physW = Math.round(window.screen.width * dpr);
+        var targetDpr = (physW >= 3000 && dpr >= 2) ? 1.5 : 1;
+        var z = targetDpr / dpr;
+        var s = (dpr / targetDpr) * 100;
+        var tag = document.createElement('style');
+        tag.id = 'dvm-dpr-zoom';
+        tag.textContent =
+          'html{height:100%;overflow:hidden}' +
+          'body{zoom:' + z + ';width:' + s + 'vw;height:' + s + 'vh;overflow:hidden}' +
+          ':root{--dvh:' + s + 'vh;--dvm-dpr-active:1;--dvm-target-dpr:' + targetDpr + '}';
+        document.head.appendChild(tag);
+      } else {
+        document.documentElement.style.setProperty('--dvm-dpr-active', '0');
+      }
+    })();
+  </script>
   <link rel="icon" type="image/x-icon" href="imag.png">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
   <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">

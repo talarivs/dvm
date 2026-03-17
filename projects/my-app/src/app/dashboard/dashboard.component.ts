@@ -1,4 +1,4 @@
-import { Component, HostBinding, OnInit, QueryList, ViewChildren, ViewContainerRef } from '@angular/core';
+import { AfterViewInit, Component, HostBinding, OnInit, QueryList, ViewChildren, ViewContainerRef } from '@angular/core';
 import { HttpClientModule } from '@angular/common/http';
 import { CommonModule } from '@angular/common';
 import { WidgetRendererComponent } from '../widget-renderer/widget-renderer.component';
@@ -23,7 +23,7 @@ import { ResponsiveLayoutService } from '@shared-lib/shared-services/responsive-
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.scss',
 })
-export class DashboardComponent implements OnInit {
+export class DashboardComponent implements OnInit, AfterViewInit {
   configurations: any = {};
   dashboardType: any;
   @ViewChildren('chartContainer', { read: ViewContainerRef })
@@ -36,7 +36,12 @@ export class DashboardComponent implements OnInit {
   screenFloating = true;
 
   @HostBinding('class.no-scroll') get noScrollClass() {
-    return !this.screenFloating;
+    // Use effective state: small screens always get scroll mode
+    return !this.responsiveLayoutService.effectiveScreenFloating;
+  }
+
+  get effectiveScreenFloating(): boolean {
+    return this.responsiveLayoutService.effectiveScreenFloating;
   }
 
   constructor(
@@ -69,6 +74,12 @@ export class DashboardComponent implements OnInit {
     this.globalFilterService.activeFilter = null;
 
     this.globalFilterService.resetFilterSelection('customer_spec');
+  }
+
+  ngAfterViewInit(): void {
+    // Dashboard-level auto-resize: watches all chart containers and
+    // auto-resizes ECharts instances when their container size changes.
+    this.responsiveLayoutService.startChartAutoResize();
   }
 
   loadDashboardFromApi(projectId: string, appId: string) {
@@ -106,6 +117,7 @@ export class DashboardComponent implements OnInit {
   }
 
   ngOnDestroy() {
+    this.responsiveLayoutService.stopChartAutoResize();
     this.subscriptions.unsubscribe();
     this.responsiveLayoutService.setScreenFloating(true);
     this.globalFilterService.clearAllFilters();

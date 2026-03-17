@@ -6,7 +6,7 @@
 <app-global-filter [config]="configurations?.filters"></app-global-filter>
 }
 
-<div class="dashboard-content" [class.no-scroll-content]="!screenFloating" style="overflow: hidden;">
+<div class="dashboard-content" [class.no-scroll-content]="!effectiveScreenFloating">
   @for (item of configurations?.pageContent; track $index) {
     <div class="row chart-row">
       @if (item?.title) {
