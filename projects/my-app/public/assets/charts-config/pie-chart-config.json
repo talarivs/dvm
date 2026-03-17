@@ -1,8 +1,33 @@
 {
-  "data": [
-    { "value": 148, "name": "Search Engine" },
-    { "value": 235, "name": "Direct" },
-    { "value": 280, "name": "Email" },
-    { "value": 300, "name": "Video Ads" }
-  ]
+  "requestData": {
+    "year": ["2016"]
+  },
+  "responseList": [
+    {
+      "data": [
+        {
+          "pie": [
+            { "name": "Search Engine", "value": 148 },
+            { "name": "Direct", "value": 235 },
+            { "name": "Email", "value": 280 },
+            { "name": "Video Ads", "value": 300 }
+          ]
+        }
+      ]
+    }
+  ],
+  "entity": "engine_sales_data_latest",
+  "batchId": "test",
+  "workflowId": "ABC-123",
+  "endpoints": [
+    {
+      "functionName": "SalesByRegionBar",
+      "version": "1.0"
+    }
+  ],
+  "version": "1.0",
+  "businessId": "F24B074326854457A0A506C242E83C1D-engine_sales_data_latest-1770837578220",
+  "commitOffset": 32640,
+  "error": null,
+  "commitStatus": "COMMIT_ROLLBACK"
 }

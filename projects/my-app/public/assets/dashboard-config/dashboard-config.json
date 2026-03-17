@@ -35,7 +35,10 @@
           "class": "col-12 col-md-6 col-sm-12 col-lg-4",
           "apiUrl": "assets/charts-config/bar-chart-config.json",
           "method": "post",
-          "filterKey": "category",
+          "dataKey": "bar",
+          "categoryKey": "quarter",
+          "valueKey": "value",
+          "filterKey": "quarter",
           "chartConfig": {
             "tooltip": {
               "autoCapitalizeKeys": true,
@@ -187,6 +190,9 @@
           "class": "col-12 col-md-6 col-sm-12 col-lg-4",
           "apiUrl": "assets/charts-config/pie-chart-config.json",
           "method": "post",
+          "dataKey": "pie",
+          "categoryKey": "name",
+          "valueKey": "value",
           "filterKey": "name",
           "chartConfig": {
             "tooltip": {
@@ -372,7 +378,10 @@
           "class": "col-12 col-md-6 col-sm-12 col-lg-4",
           "apiUrl": "assets/charts-config/line-chart-config.json",
           "method": "post",
-          "filterKey": "value",
+          "dataKey": "line",
+          "categoryKey": "month",
+          "valueKey": "value",
+          "filterKey": "month",
           "chartConfig": {
             "tooltip": {
               "autoCapitalizeKeys": true,
@@ -435,7 +444,8 @@
           "class": "col-12 col-md-6 col-sm-12 col-lg-4",
           "apiUrl": "assets/charts-config/bubble-chart-config.json",
           "method": "post",
-          "filterKey": "points",
+          "dataKey": "bubble",
+          "filterKey": "country",
           "chartConfig": {
             "tooltip": {
               "autoCapitalizeKeys": true,
@@ -559,7 +569,7 @@
           "rowStyle": "margin-top: -0px !important;margin-left: -15px !important; margin-bottom: 0px !important;",
 					"colStyle": "padding: 5px;",
 					"apiUrl": "assets/charts-config/stack-horizontal-bar-chart.json",
-					
+					"dataKey": "bar",
 					 "method": "post",
             "entity": "desa_sales_omni",
             "workflowId": "ABC-123",

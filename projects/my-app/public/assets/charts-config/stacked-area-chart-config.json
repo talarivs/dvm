@@ -1,21 +1,43 @@
 {
-  "data": {
-    "category": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
-    "series": [
-      {
-        "name": "Email",
-        "type": "line",
-        "stack": "Total",
-        "areaStyle": {},
-        "value": [120, 132, 101, 134, 90, 230, 210]
-      },
-      {
-        "name": "Affiliate Ads",
-        "type": "line",
-        "stack": "Total",
-        "areaStyle": {},
-        "value": [220, 182, 191, 234, 290, 330, 310]
-      }
-    ]
-  }
+  "requestData": {
+    "year": ["2016"]
+  },
+  "responseList": [
+    {
+      "data": [
+        {
+          "stackedArea": [
+            { "day": "Mon", "channel": "Email", "value": 120 },
+            { "day": "Mon", "channel": "Affiliate Ads", "value": 220 },
+            { "day": "Tue", "channel": "Email", "value": 132 },
+            { "day": "Tue", "channel": "Affiliate Ads", "value": 182 },
+            { "day": "Wed", "channel": "Email", "value": 101 },
+            { "day": "Wed", "channel": "Affiliate Ads", "value": 191 },
+            { "day": "Thu", "channel": "Email", "value": 134 },
+            { "day": "Thu", "channel": "Affiliate Ads", "value": 234 },
+            { "day": "Fri", "channel": "Email", "value": 90 },
+            { "day": "Fri", "channel": "Affiliate Ads", "value": 290 },
+            { "day": "Sat", "channel": "Email", "value": 230 },
+            { "day": "Sat", "channel": "Affiliate Ads", "value": 330 },
+            { "day": "Sun", "channel": "Email", "value": 210 },
+            { "day": "Sun", "channel": "Affiliate Ads", "value": 310 }
+          ]
+        }
+      ]
+    }
+  ],
+  "entity": "engine_sales_data_latest",
+  "batchId": "test",
+  "workflowId": "ABC-123",
+  "endpoints": [
+    {
+      "functionName": "SalesByRegionBar",
+      "version": "1.0"
+    }
+  ],
+  "version": "1.0",
+  "businessId": "F24B074326854457A0A506C242E83C1D-engine_sales_data_latest-1770837578220",
+  "commitOffset": 32640,
+  "error": null,
+  "commitStatus": "COMMIT_ROLLBACK"
 }

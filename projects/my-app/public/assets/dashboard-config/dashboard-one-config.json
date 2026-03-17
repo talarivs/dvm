@@ -156,9 +156,11 @@
           "title": "Revenue Growth",
           "class": " col-12 col-md-6 col-sm-12 col-lg-6",
           "apiUrl": "assets/charts-config/line-chart-config.json",
-          "xAxis": "data.category",
-          "yAxis": "value",
-          "series": "data.value",
+          "method": "post",
+          "dataKey": "line",
+          "categoryKey": "month",
+          "valueKey": "value",
+          "filterKey": "month",
           "isMultiSelect": true
         },
         {
@@ -167,9 +169,11 @@
           "title": "Sales Overview",
           "class": " col-12 col-md-6 col-sm-12 col-lg-6",
           "apiUrl": "assets/charts-config/bar-chart-config.json",
-          "xAxis": "data.category",
-          "yAxis": "value",
-          "series": "data.value",
+          "method": "post",
+          "dataKey": "bar",
+          "categoryKey": "quarter",
+          "valueKey": "value",
+          "filterKey": "quarter",
           "isMultiSelect": true
         }
       ]
@@ -184,7 +188,11 @@
           "title": "Performance Details",
           "class": " col-12 col-md-6 col-sm-12 col-lg-6",
           "apiUrl": "assets/charts-config/pie-chart-config.json",
-          "series": "data",
+          "method": "post",
+          "dataKey": "pie",
+          "categoryKey": "name",
+          "valueKey": "value",
+          "filterKey": "name",
           "isMultiSelect": true
         },
         {
@@ -193,8 +201,9 @@
           "title": "Quarterly Profit Breakdown",
           "class": "col-12 col-md-6 col-sm-12 col-lg-6",
           "apiUrl": "assets/charts-config/waterfall-chart-config.json",
-          "xAxis": "data.category",
-          "series": "data.series",
+          "method": "post",
+          "dataKey": "waterfall",
+          "filterKey": "name",
           "isMultiSelect": true
         }
       ]
@@ -257,12 +266,11 @@
           "title": "Department Spending",
           "class": "col-12 col-md-6 col-sm-12 col-lg-4",
           "apiUrl": "assets/charts-config/horizontal-bar-chart-config.json",
-          "xAxis": "data.value",
-          "yAxis": {
-            "type": "category",
-            "dataKey": "data.category"
-          },
-          "series": "data.value",
+          "method": "post",
+          "dataKey": "horizontalBar",
+          "categoryKey": "department",
+          "valueKey": "value",
+          "filterKey": "department",
           "orientation": "left",
           "barColor": "#A8D5BA",
           "isMultiSelect": true
@@ -273,9 +281,11 @@
           "title": "Department Spending",
           "class": "col-12 col-md-6 col-sm-12 col-lg-4",
           "apiUrl": "assets/charts-config/horizontal-bar-chart-config.json",
-          "xAxis": "data.value",
-          "yAxis": "data.category",
-          "series": "data.value",
+          "method": "post",
+          "dataKey": "horizontalBar",
+          "categoryKey": "department",
+          "valueKey": "value",
+          "filterKey": "department",
           "orientation": "right",
           "barColor": "#D3D3D3",
           "isMultiSelect": true
@@ -286,7 +296,10 @@
           "title": "Department Budget",
           "class": "col-12 col-md-6 col-sm-12 col-lg-4",
           "apiUrl": "assets/charts-config/treemap-chart-config.json",
+          "method": "post",
+          "dataKey": "treemap",
           "series": "data",
+          "filterKey": "name",
           "isMultiSelect": true
         },
         {

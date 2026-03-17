@@ -34,6 +34,9 @@
           "class": "col-12 col-md-6 col-sm-12 col-lg-4",
           "apiUrl": "assets/charts-config/bar-chart-config.json",
           "method": "post",
+          "dataKey": "bar",
+          "categoryKey": "quarter",
+          "valueKey": "value",
           "filterKey": "category",
           "chartConfig": {
             "tooltip": {
@@ -229,6 +232,9 @@
           "class": "col-12 col-md-6 col-sm-12 col-lg-4",
           "apiUrl": "assets/charts-config/pie-chart-config.json",
           "method": "post",
+          "dataKey": "pie",
+          "categoryKey": "name",
+          "valueKey": "value",
           "filterKey": "name",
           "chartConfig": {
             "tooltip": {
@@ -411,7 +417,10 @@
           "class": "col-12 col-md-6 col-sm-12 col-lg-4",
           "apiUrl": "assets/charts-config/line-chart-config.json",
           "method": "post",
-          "filterKey": "value",
+          "dataKey": "line",
+          "categoryKey": "month",
+          "valueKey": "value",
+          "filterKey": "month",
           "chartConfig": {
             "tooltip": {
               "autoCapitalizeKeys": true,
@@ -496,7 +505,8 @@
           "class": "col-12 col-md-6 col-sm-12 col-lg-4",
           "apiUrl": "assets/charts-config/bubble-chart-config.json",
           "method": "post",
-          "filterKey": "points",
+          "dataKey": "bubble",
+          "filterKey": "country",
           "chartConfig": {
             "tooltip": {
               "autoCapitalizeKeys": true,
@@ -596,7 +606,11 @@
           "class": "col-12 col-md-6 col-sm-12 col-lg-4",
           "apiUrl": "assets/charts-config/stacked-area-chart-config.json",
           "method": "post",
-          "filterKey": "points",
+          "dataKey": "stackedArea",
+          "categoryKey": "day",
+          "seriesKey": "channel",
+          "valueKey": "value",
+          "filterKey": "day",
           "chartConfig": {
             "tooltip": {
               "autoCapitalizeKeys": true,
@@ -685,7 +699,10 @@
           "class": "col-12 col-md-6 col-sm-12 col-lg-4",
           "apiUrl": "assets/charts-config/horizontal-bar-chart-config.json",
           "method": "post",
-          "filterKey": "value",
+          "dataKey": "horizontalBar",
+          "categoryKey": "department",
+          "valueKey": "value",
+          "filterKey": "department",
           "chartConfig": {
             "tooltip": {
               "autoCapitalizeKeys": true,
@@ -767,6 +784,7 @@
           "class": "col-12 col-md-6 col-sm-12 col-lg-4",
           "apiUrl": "assets/charts-config/treemap-chart-config.json",
           "method": "post",
+          "dataKey": "treemap",
           "series": "data",
           "filterKey": "name",
           "chartConfig": {
@@ -949,6 +967,7 @@
           "class": "col-12 col-md-6 col-sm-12 col-lg-4",
           "apiUrl": "assets/charts-config/waterfall-chart-config.json",
           "method": "post",
+          "dataKey": "waterfall",
           "filterKey": "name",
           "chartConfig": {
             "tooltip": {
@@ -1038,6 +1057,7 @@
           "class": "col-12 col-md-6 col-sm-12 col-lg-4",
           "apiUrl": "assets/charts-config/tree.json",
           "method": "post",
+          "dataKey": "responseData",
           "value": "responseData",
           "filterKey": "name",
           "filterListener": [
@@ -1076,6 +1096,7 @@
           "class": "col-12 col-md-6 col-sm-12 col-lg-4",
           "apiUrl": "assets/charts-config/table-data.json",
           "method": "post",
+          "dataKey": "tableRows",
           "headerColumns": [
             {
               "key": "id",

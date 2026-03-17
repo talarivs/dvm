@@ -1,13 +1,35 @@
 {
-  "data": {
-    "category": [
-      "Marketing",
-      "Procurement",
-      "HR",
-      "Support",
-      "Finance",
-      "Sales"
-    ],
-    "value": [5,70, 80, 100, 120, 220]
-  }
+  "requestData": {
+    "year": ["2016"]
+  },
+  "responseList": [
+    {
+      "data": [
+        {
+          "horizontalBar": [
+            { "department": "Marketing", "value": 5 },
+            { "department": "Procurement", "value": 70 },
+            { "department": "HR", "value": 80 },
+            { "department": "Support", "value": 100 },
+            { "department": "Finance", "value": 120 },
+            { "department": "Sales", "value": 220 }
+          ]
+        }
+      ]
+    }
+  ],
+  "entity": "engine_sales_data_latest",
+  "batchId": "test",
+  "workflowId": "ABC-123",
+  "endpoints": [
+    {
+      "functionName": "SalesByRegionBar",
+      "version": "1.0"
+    }
+  ],
+  "version": "1.0",
+  "businessId": "F24B074326854457A0A506C242E83C1D-engine_sales_data_latest-1770837578220",
+  "commitOffset": 32640,
+  "error": null,
+  "commitStatus": "COMMIT_ROLLBACK"
 }
