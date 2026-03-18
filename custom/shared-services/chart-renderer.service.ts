@@ -39,7 +39,8 @@ import { TreeDrillDownComponent } from '@shared-lib/chart-components/tree-drill-
 import { DonutChartComponent } from '@shared-lib/chart-components/donut-chart/donut-chart.component';
 import { MixedStackbarChartComponent } from '@shared-lib/chart-components/mixed-stackbar-chart/mixed-stackbar-chart.component';
 import { StackedHorizontalBarChartComponent } from '@shared-lib/chart-components/stacked-horizontal-bar-chart/stacked-horizontal-bar-chart.component';
-
+import { MultiLevelComparisonChartComponent } from '@shared-lib/chart-components/multi-level-comparison-chart/multi-level-comparison-chart.component';
+import { ClusteredBarComponent } from '@shared-lib/chart-components/clustered-bar-chart/clustered-bar-chart.component';
 
 @Injectable({
   providedIn: 'root'
@@ -80,6 +81,9 @@ export class ChartRendererService {
       case 'stacked-area-chart':
         component = StackedAreaChartComponent;
         break;
+        case 'clustered-bar-chart':
+        component = ClusteredBarComponent;
+        break;
       case 'waterfall-chart':
         component = WaterfallChartComponent;
         break;
@@ -109,6 +113,9 @@ export class ChartRendererService {
         break;
       case 'input-box':
         component = InputBoxComponent;
+        break;
+      case 'multi-level-comparison-chart':
+        component = MultiLevelComparisonChartComponent;
         break;
       // case 'configurable-form':
       //   component = ConfigurableFormComponent;
