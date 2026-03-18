@@ -1,0 +1,1081 @@
+{
+    "requestData": {
+        "name": "All"
+    },
+    "responseList": [
+        {
+            "data": [
+                {
+                    "bar": [
+                        {
+                            "year": 2018,
+                            "engine_c": "B5.9",
+                            "avg_price": 5487.77,
+                            "displacement": 5.9
+                        },
+                        {
+                            "year": 2019,
+                            "engine_c": "B5.9",
+                            "avg_price": 5667.11,
+                            "displacement": 5.9
+                        },
+                        {
+                            "year": 2020,
+                            "engine_c": "B5.9",
+                            "avg_price": 5706.53,
+                            "displacement": 5.9
+                        },
+                        {
+                            "year": 2021,
+                            "engine_c": "B5.9",
+                            "avg_price": 5509.5,
+                            "displacement": 5.9
+                        },
+                        {
+                            "year": 2022,
+                            "engine_c": "B5.9",
+                            "avg_price": 6020.2,
+                            "displacement": 5.9
+                        },
+                        {
+                            "year": 2023,
+                            "engine_c": "B5.9",
+                            "avg_price": 5098.59,
+                            "displacement": 5.9
+                        },
+                        {
+                            "year": 2024,
+                            "engine_c": "B5.9",
+                            "avg_price": 4711.71,
+                            "displacement": 5.9
+                        },
+                        {
+                            "year": 2025,
+                            "engine_c": "B5.9",
+                            "avg_price": 4425.74,
+                            "displacement": 5.9
+                        },
+                        {
+                            "year": 2018,
+                            "engine_c": "B3.9",
+                            "avg_price": 4569.66,
+                            "displacement": 3.9
+                        },
+                        {
+                            "year": 2019,
+                            "engine_c": "B3.9",
+                            "avg_price": 3746.72,
+                            "displacement": 3.9
+                        },
+                        {
+                            "year": 2020,
+                            "engine_c": "B3.9",
+                            "avg_price": 3275.75,
+                            "displacement": 3.9
+                        },
+                        {
+                            "year": 2021,
+                            "engine_c": "B3.9",
+                            "avg_price": 3438.02,
+                            "displacement": 3.9
+                        },
+                        {
+                            "year": 2022,
+                            "engine_c": "B3.9",
+                            "avg_price": 3949.27,
+                            "displacement": 3.9
+                        },
+                        {
+                            "year": 2023,
+                            "engine_c": "B3.9",
+                            "avg_price": 4019.79,
+                            "displacement": 3.9
+                        },
+                        {
+                            "year": 2024,
+                            "engine_c": "B3.9",
+                            "avg_price": 4253.98,
+                            "displacement": 3.9
+                        },
+                        {
+                            "year": 2025,
+                            "engine_c": "B3.9",
+                            "avg_price": 3949.6,
+                            "displacement": 3.9
+                        },
+                        {
+                            "year": 2018,
+                            "engine_c": "B6.7",
+                            "avg_price": 10660.35,
+                            "displacement": 6.7
+                        },
+                        {
+                            "year": 2019,
+                            "engine_c": "B6.7",
+                            "avg_price": 10461.93,
+                            "displacement": 6.7
+                        },
+                        {
+                            "year": 2020,
+                            "engine_c": "B6.7",
+                            "avg_price": 9340.51,
+                            "displacement": 6.7
+                        },
+                        {
+                            "year": 2021,
+                            "engine_c": "B6.7",
+                            "avg_price": 9690.97,
+                            "displacement": 6.7
+                        },
+                        {
+                            "year": 2022,
+                            "engine_c": "B6.7",
+                            "avg_price": 11394.76,
+                            "displacement": 6.7
+                        },
+                        {
+                            "year": 2023,
+                            "engine_c": "B6.7",
+                            "avg_price": 12599.16,
+                            "displacement": 6.7
+                        },
+                        {
+                            "year": 2024,
+                            "engine_c": "B6.7",
+                            "avg_price": 12429.57,
+                            "displacement": 6.7
+                        },
+                        {
+                            "year": 2025,
+                            "engine_c": "B6.7",
+                            "avg_price": 12341.03,
+                            "displacement": 6.7
+                        },
+                        {
+                            "year": 2018,
+                            "engine_c": "L9-G",
+                            "avg_price": 28280.0,
+                            "displacement": 9.0
+                        },
+                        {
+                            "year": 2021,
+                            "engine_c": "L9-G",
+                            "avg_price": 23078.0,
+                            "displacement": 9.0
+                        },
+                        {
+                            "year": 2018,
+                            "engine_c": "C8.3",
+                            "avg_price": 13364.53,
+                            "displacement": 8.3
+                        },
+                        {
+                            "year": 2019,
+                            "engine_c": "C8.3",
+                            "avg_price": 13436.63,
+                            "displacement": 8.3
+                        },
+                        {
+                            "year": 2020,
+                            "engine_c": "C8.3",
+                            "avg_price": 12929.13,
+                            "displacement": 8.3
+                        },
+                        {
+                            "year": 2021,
+                            "engine_c": "C8.3",
+                            "avg_price": 11966.1,
+                            "displacement": 8.3
+                        },
+                        {
+                            "year": 2022,
+                            "engine_c": "C8.3",
+                            "avg_price": 12447.95,
+                            "displacement": 8.3
+                        },
+                        {
+                            "year": 2023,
+                            "engine_c": "C8.3",
+                            "avg_price": 12725.48,
+                            "displacement": 8.3
+                        },
+                        {
+                            "year": 2024,
+                            "engine_c": "C8.3",
+                            "avg_price": 11700.77,
+                            "displacement": 8.3
+                        },
+                        {
+                            "year": 2025,
+                            "engine_c": "C8.3",
+                            "avg_price": 10636.22,
+                            "displacement": 8.3
+                        },
+                        {
+                            "year": 2018,
+                            "engine_c": "B4.5",
+                            "avg_price": 10272.11,
+                            "displacement": 4.5
+                        },
+                        {
+                            "year": 2019,
+                            "engine_c": "B4.5",
+                            "avg_price": 8727.22,
+                            "displacement": 4.5
+                        },
+                        {
+                            "year": 2020,
+                            "engine_c": "B4.5",
+                            "avg_price": 8648.06,
+                            "displacement": 4.5
+                        },
+                        {
+                            "year": 2021,
+                            "engine_c": "B4.5",
+                            "avg_price": 10220.09,
+                            "displacement": 4.5
+                        },
+                        {
+                            "year": 2022,
+                            "engine_c": "B4.5",
+                            "avg_price": 8931.28,
+                            "displacement": 4.5
+                        },
+                        {
+                            "year": 2023,
+                            "engine_c": "B4.5",
+                            "avg_price": 9691.76,
+                            "displacement": 4.5
+                        },
+                        {
+                            "year": 2024,
+                            "engine_c": "B4.5",
+                            "avg_price": 10100.59,
+                            "displacement": 4.5
+                        },
+                        {
+                            "year": 2025,
+                            "engine_c": "B4.5",
+                            "avg_price": 10168.18,
+                            "displacement": 4.5
+                        },
+                        {
+                            "year": 2018,
+                            "engine_c": "B3.3",
+                            "avg_price": 4806.82,
+                            "displacement": 3.3
+                        },
+                        {
+                            "year": 2019,
+                            "engine_c": "B3.3",
+                            "avg_price": 3130.5,
+                            "displacement": 3.3
+                        },
+                        {
+                            "year": 2020,
+                            "engine_c": "B3.3",
+                            "avg_price": 4108.98,
+                            "displacement": 3.3
+                        },
+                        {
+                            "year": 2021,
+                            "engine_c": "B3.3",
+                            "avg_price": 3532.26,
+                            "displacement": 3.3
+                        },
+                        {
+                            "year": 2022,
+                            "engine_c": "B3.3",
+                            "avg_price": 3721.96,
+                            "displacement": 3.3
+                        },
+                        {
+                            "year": 2023,
+                            "engine_c": "B3.3",
+                            "avg_price": 3665.88,
+                            "displacement": 3.3
+                        },
+                        {
+                            "year": 2024,
+                            "engine_c": "B3.3",
+                            "avg_price": 3606.33,
+                            "displacement": 3.3
+                        },
+                        {
+                            "year": 2025,
+                            "engine_c": "B3.3",
+                            "avg_price": 3872.54,
+                            "displacement": 3.3
+                        },
+                        {
+                            "year": 2018,
+                            "engine_c": "N14-G",
+                            "avg_price": 34638.44,
+                            "displacement": 14.0
+                        },
+                        {
+                            "year": 2019,
+                            "engine_c": "N14-G",
+                            "avg_price": 30132.87,
+                            "displacement": 14.0
+                        },
+                        {
+                            "year": 2020,
+                            "engine_c": "N14-G",
+                            "avg_price": 30927.85,
+                            "displacement": 14.0
+                        },
+                        {
+                            "year": 2021,
+                            "engine_c": "N14-G",
+                            "avg_price": 33215.39,
+                            "displacement": 14.0
+                        },
+                        {
+                            "year": 2022,
+                            "engine_c": "N14-G",
+                            "avg_price": 35019.11,
+                            "displacement": 14.0
+                        },
+                        {
+                            "year": 2023,
+                            "engine_c": "N14-G",
+                            "avg_price": 38681.01,
+                            "displacement": 14.0
+                        },
+                        {
+                            "year": 2024,
+                            "engine_c": "N14-G",
+                            "avg_price": 34951.28,
+                            "displacement": 14.0
+                        },
+                        {
+                            "year": 2025,
+                            "engine_c": "N14-G",
+                            "avg_price": 36377.47,
+                            "displacement": 14.0
+                        },
+                        {
+                            "year": 2018,
+                            "engine_c": "G12",
+                            "avg_price": 19508.6,
+                            "displacement": 12.0
+                        },
+                        {
+                            "year": 2019,
+                            "engine_c": "G12",
+                            "avg_price": 18954.68,
+                            "displacement": 12.0
+                        },
+                        {
+                            "year": 2020,
+                            "engine_c": "G12",
+                            "avg_price": 16855.1,
+                            "displacement": 12.0
+                        },
+                        {
+                            "year": 2021,
+                            "engine_c": "G12",
+                            "avg_price": 15866.92,
+                            "displacement": 12.0
+                        },
+                        {
+                            "year": 2022,
+                            "engine_c": "G12",
+                            "avg_price": 19536.35,
+                            "displacement": 12.0
+                        },
+                        {
+                            "year": 2023,
+                            "engine_c": "G12",
+                            "avg_price": 20120.45,
+                            "displacement": 12.0
+                        },
+                        {
+                            "year": 2024,
+                            "engine_c": "G12",
+                            "avg_price": 20896.73,
+                            "displacement": 12.0
+                        },
+                        {
+                            "year": 2025,
+                            "engine_c": "G12",
+                            "avg_price": 18084.51,
+                            "displacement": 12.0
+                        },
+                        {
+                            "year": 2018,
+                            "engine_c": "C8.3-G",
+                            "avg_price": 13251.02,
+                            "displacement": 8.3
+                        },
+                        {
+                            "year": 2019,
+                            "engine_c": "C8.3-G",
+                            "avg_price": 17457.52,
+                            "displacement": 8.3
+                        },
+                        {
+                            "year": 2020,
+                            "engine_c": "C8.3-G",
+                            "avg_price": 20732.29,
+                            "displacement": 8.3
+                        },
+                        {
+                            "year": 2021,
+                            "engine_c": "C8.3-G",
+                            "avg_price": 20571.92,
+                            "displacement": 8.3
+                        },
+                        {
+                            "year": 2022,
+                            "engine_c": "C8.3-G",
+                            "avg_price": 24454.19,
+                            "displacement": 8.3
+                        },
+                        {
+                            "year": 2023,
+                            "engine_c": "C8.3-G",
+                            "avg_price": 19675.03,
+                            "displacement": 8.3
+                        },
+                        {
+                            "year": 2024,
+                            "engine_c": "C8.3-G",
+                            "avg_price": 20984.48,
+                            "displacement": 8.3
+                        },
+                        {
+                            "year": 2025,
+                            "engine_c": "C8.3-G",
+                            "avg_price": 24899.0,
+                            "displacement": 8.3
+                        },
+                        {
+                            "year": 2023,
+                            "engine_c": "R2.8",
+                            "avg_price": 657500.0,
+                            "displacement": 2.8
+                        },
+                        {
+                            "year": 2024,
+                            "engine_c": "R2.8",
+                            "avg_price": 6561.0,
+                            "displacement": 2.8
+                        },
+                        {
+                            "year": 2018,
+                            "engine_c": "M11",
+                            "avg_price": 18956.94,
+                            "displacement": 11.0
+                        },
+                        {
+                            "year": 2019,
+                            "engine_c": "M11",
+                            "avg_price": 18832.77,
+                            "displacement": 11.0
+                        },
+                        {
+                            "year": 2020,
+                            "engine_c": "M11",
+                            "avg_price": 18545.91,
+                            "displacement": 11.0
+                        },
+                        {
+                            "year": 2021,
+                            "engine_c": "M11",
+                            "avg_price": 18881.99,
+                            "displacement": 11.0
+                        },
+                        {
+                            "year": 2022,
+                            "engine_c": "M11",
+                            "avg_price": 19149.67,
+                            "displacement": 11.0
+                        },
+                        {
+                            "year": 2023,
+                            "engine_c": "M11",
+                            "avg_price": 21667.12,
+                            "displacement": 11.0
+                        },
+                        {
+                            "year": 2024,
+                            "engine_c": "M11",
+                            "avg_price": 22830.15,
+                            "displacement": 11.0
+                        },
+                        {
+                            "year": 2025,
+                            "engine_c": "M11",
+                            "avg_price": 20503.5,
+                            "displacement": 11.0
+                        },
+                        {
+                            "year": 2024,
+                            "engine_c": "M10",
+                            "avg_price": 19240.0,
+                            "displacement": 10.0
+                        },
+                        {
+                            "year": 2025,
+                            "engine_c": "M10",
+                            "avg_price": 18660.0,
+                            "displacement": 10.0
+                        },
+                        {
+                            "year": 2018,
+                            "engine_c": "L9",
+                            "avg_price": 19277.07,
+                            "displacement": 9.0
+                        },
+                        {
+                            "year": 2019,
+                            "engine_c": "L9",
+                            "avg_price": 20446.95,
+                            "displacement": 9.0
+                        },
+                        {
+                            "year": 2020,
+                            "engine_c": "L9",
+                            "avg_price": 16580.55,
+                            "displacement": 9.0
+                        },
+                        {
+                            "year": 2021,
+                            "engine_c": "L9",
+                            "avg_price": 15764.72,
+                            "displacement": 9.0
+                        },
+                        {
+                            "year": 2022,
+                            "engine_c": "L9",
+                            "avg_price": 17369.55,
+                            "displacement": 9.0
+                        },
+                        {
+                            "year": 2023,
+                            "engine_c": "L9",
+                            "avg_price": 17983.36,
+                            "displacement": 9.0
+                        },
+                        {
+                            "year": 2024,
+                            "engine_c": "L9",
+                            "avg_price": 18580.61,
+                            "displacement": 9.0
+                        },
+                        {
+                            "year": 2025,
+                            "engine_c": "L9",
+                            "avg_price": 16909.75,
+                            "displacement": 9.0
+                        },
+                        {
+                            "year": 2018,
+                            "engine_c": "N14",
+                            "avg_price": 27249.05,
+                            "displacement": 14.0
+                        },
+                        {
+                            "year": 2019,
+                            "engine_c": "N14",
+                            "avg_price": 18222.37,
+                            "displacement": 14.0
+                        },
+                        {
+                            "year": 2020,
+                            "engine_c": "N14",
+                            "avg_price": 21295.5,
+                            "displacement": 14.0
+                        },
+                        {
+                            "year": 2021,
+                            "engine_c": "N14",
+                            "avg_price": 23251.77,
+                            "displacement": 14.0
+                        },
+                        {
+                            "year": 2022,
+                            "engine_c": "N14",
+                            "avg_price": 26800.26,
+                            "displacement": 14.0
+                        },
+                        {
+                            "year": 2023,
+                            "engine_c": "N14",
+                            "avg_price": 24027.69,
+                            "displacement": 14.0
+                        },
+                        {
+                            "year": 2024,
+                            "engine_c": "N14",
+                            "avg_price": 22990.07,
+                            "displacement": 14.0
+                        },
+                        {
+                            "year": 2025,
+                            "engine_c": "N14",
+                            "avg_price": 20041.89,
+                            "displacement": 14.0
+                        },
+                        {
+                            "year": 2021,
+                            "engine_c": "M15",
+                            "avg_price": 45516.0,
+                            "displacement": 15.0
+                        },
+                        {
+                            "year": 2022,
+                            "engine_c": "M15",
+                            "avg_price": 26721.77,
+                            "displacement": 15.0
+                        },
+                        {
+                            "year": 2023,
+                            "engine_c": "M15",
+                            "avg_price": 24663.06,
+                            "displacement": 15.0
+                        },
+                        {
+                            "year": 2024,
+                            "engine_c": "M15",
+                            "avg_price": 25958.04,
+                            "displacement": 15.0
+                        },
+                        {
+                            "year": 2025,
+                            "engine_c": "M15",
+                            "avg_price": 27544.12,
+                            "displacement": 15.0
+                        },
+                        {
+                            "year": 2019,
+                            "engine_c": "F4.5",
+                            "avg_price": 11643.0,
+                            "displacement": 4.5
+                        },
+                        {
+                            "year": 2020,
+                            "engine_c": "F4.5",
+                            "avg_price": 12258.35,
+                            "displacement": 4.5
+                        },
+                        {
+                            "year": 2021,
+                            "engine_c": "F4.5",
+                            "avg_price": 8079.33,
+                            "displacement": 4.5
+                        },
+                        {
+                            "year": 2022,
+                            "engine_c": "F4.5",
+                            "avg_price": 6837.29,
+                            "displacement": 4.5
+                        },
+                        {
+                            "year": 2023,
+                            "engine_c": "F4.5",
+                            "avg_price": 6119.92,
+                            "displacement": 4.5
+                        },
+                        {
+                            "year": 2024,
+                            "engine_c": "F4.5",
+                            "avg_price": 5538.99,
+                            "displacement": 4.5
+                        },
+                        {
+                            "year": 2025,
+                            "engine_c": "F4.5",
+                            "avg_price": 5661.72,
+                            "displacement": 4.5
+                        },
+                        {
+                            "year": 2018,
+                            "engine_c": "F2.8",
+                            "avg_price": 4964.77,
+                            "displacement": 2.8
+                        },
+                        {
+                            "year": 2019,
+                            "engine_c": "F2.8",
+                            "avg_price": 4758.93,
+                            "displacement": 2.8
+                        },
+                        {
+                            "year": 2020,
+                            "engine_c": "F2.8",
+                            "avg_price": 4213.18,
+                            "displacement": 2.8
+                        },
+                        {
+                            "year": 2021,
+                            "engine_c": "F2.8",
+                            "avg_price": 4585.21,
+                            "displacement": 2.8
+                        },
+                        {
+                            "year": 2022,
+                            "engine_c": "F2.8",
+                            "avg_price": 4788.81,
+                            "displacement": 2.8
+                        },
+                        {
+                            "year": 2023,
+                            "engine_c": "F2.8",
+                            "avg_price": 4796.02,
+                            "displacement": 2.8
+                        },
+                        {
+                            "year": 2024,
+                            "engine_c": "F2.8",
+                            "avg_price": 4830.13,
+                            "displacement": 2.8
+                        },
+                        {
+                            "year": 2025,
+                            "engine_c": "F2.8",
+                            "avg_price": 4998.84,
+                            "displacement": 2.8
+                        },
+                        {
+                            "year": 2018,
+                            "engine_c": "F3.8",
+                            "avg_price": 6208.7,
+                            "displacement": 3.8
+                        },
+                        {
+                            "year": 2019,
+                            "engine_c": "F3.8",
+                            "avg_price": 6031.96,
+                            "displacement": 3.8
+                        },
+                        {
+                            "year": 2020,
+                            "engine_c": "F3.8",
+                            "avg_price": 5796.47,
+                            "displacement": 3.8
+                        },
+                        {
+                            "year": 2021,
+                            "engine_c": "F3.8",
+                            "avg_price": 5758.88,
+                            "displacement": 3.8
+                        },
+                        {
+                            "year": 2022,
+                            "engine_c": "F3.8",
+                            "avg_price": 6332.08,
+                            "displacement": 3.8
+                        },
+                        {
+                            "year": 2023,
+                            "engine_c": "F3.8",
+                            "avg_price": 6683.89,
+                            "displacement": 3.8
+                        },
+                        {
+                            "year": 2024,
+                            "engine_c": "F3.8",
+                            "avg_price": 6916.87,
+                            "displacement": 3.8
+                        },
+                        {
+                            "year": 2025,
+                            "engine_c": "F3.8",
+                            "avg_price": 6727.18,
+                            "displacement": 3.8
+                        },
+                        {
+                            "year": 2018,
+                            "engine_c": "B5.9-G",
+                            "avg_price": 11114.95,
+                            "displacement": 5.9
+                        },
+                        {
+                            "year": 2019,
+                            "engine_c": "B5.9-G",
+                            "avg_price": 9242.04,
+                            "displacement": 5.9
+                        },
+                        {
+                            "year": 2020,
+                            "engine_c": "B5.9-G",
+                            "avg_price": 9949.0,
+                            "displacement": 5.9
+                        },
+                        {
+                            "year": 2021,
+                            "engine_c": "B5.9-G",
+                            "avg_price": 14540.75,
+                            "displacement": 5.9
+                        },
+                        {
+                            "year": 2022,
+                            "engine_c": "B5.9-G",
+                            "avg_price": 11632.0,
+                            "displacement": 5.9
+                        },
+                        {
+                            "year": 2019,
+                            "engine_c": "X12",
+                            "avg_price": 18873.38,
+                            "displacement": 12.0
+                        },
+                        {
+                            "year": 2020,
+                            "engine_c": "X12",
+                            "avg_price": 20768.5,
+                            "displacement": 12.0
+                        },
+                        {
+                            "year": 2021,
+                            "engine_c": "X12",
+                            "avg_price": 24219.5,
+                            "displacement": 12.0
+                        },
+                        {
+                            "year": 2022,
+                            "engine_c": "X12",
+                            "avg_price": 21861.4,
+                            "displacement": 12.0
+                        },
+                        {
+                            "year": 2023,
+                            "engine_c": "X12",
+                            "avg_price": 33122.38,
+                            "displacement": 12.0
+                        },
+                        {
+                            "year": 2024,
+                            "engine_c": "X12",
+                            "avg_price": 25712.53,
+                            "displacement": 12.0
+                        },
+                        {
+                            "year": 2025,
+                            "engine_c": "X12",
+                            "avg_price": 17785.01,
+                            "displacement": 12.0
+                        },
+                        {
+                            "year": 2023,
+                            "engine_c": "Z14",
+                            "avg_price": 31023.53,
+                            "displacement": 14.0
+                        },
+                        {
+                            "year": 2024,
+                            "engine_c": "Z14",
+                            "avg_price": 54672.96,
+                            "displacement": 14.0
+                        },
+                        {
+                            "year": 2018,
+                            "engine_c": "X15",
+                            "avg_price": 39162.1,
+                            "displacement": 15.0
+                        },
+                        {
+                            "year": 2019,
+                            "engine_c": "X15",
+                            "avg_price": 43383.7,
+                            "displacement": 15.0
+                        },
+                        {
+                            "year": 2020,
+                            "engine_c": "X15",
+                            "avg_price": 30414.5,
+                            "displacement": 15.0
+                        },
+                        {
+                            "year": 2021,
+                            "engine_c": "X15",
+                            "avg_price": 28090.44,
+                            "displacement": 15.0
+                        },
+                        {
+                            "year": 2022,
+                            "engine_c": "X15",
+                            "avg_price": 30151.83,
+                            "displacement": 15.0
+                        },
+                        {
+                            "year": 2023,
+                            "engine_c": "X15",
+                            "avg_price": 31640.29,
+                            "displacement": 15.0
+                        },
+                        {
+                            "year": 2024,
+                            "engine_c": "X15",
+                            "avg_price": 33008.53,
+                            "displacement": 15.0
+                        },
+                        {
+                            "year": 2025,
+                            "engine_c": "X15",
+                            "avg_price": 33681.45,
+                            "displacement": 15.0
+                        }
+                    ],
+                    "compute": [
+                        {
+                            "avg_pct": -19.35,
+                            "end_year": 2025,
+                            "engine_c": "B5.9",
+                            "start_year": 2018
+                        },
+                        {
+                            "avg_pct": -13.57,
+                            "end_year": 2025,
+                            "engine_c": "B3.9",
+                            "start_year": 2018
+                        },
+                        {
+                            "avg_pct": 15.77,
+                            "end_year": 2025,
+                            "engine_c": "B6.7",
+                            "start_year": 2018
+                        },
+                        {
+                            "avg_pct": -18.39,
+                            "end_year": 2021,
+                            "engine_c": "L9-G",
+                            "start_year": 2018
+                        },
+                        {
+                            "avg_pct": -20.41,
+                            "end_year": 2025,
+                            "engine_c": "C8.3",
+                            "start_year": 2018
+                        },
+                        {
+                            "avg_pct": -1.01,
+                            "end_year": 2025,
+                            "engine_c": "B4.5",
+                            "start_year": 2018
+                        },
+                        {
+                            "avg_pct": -19.44,
+                            "end_year": 2025,
+                            "engine_c": "B3.3",
+                            "start_year": 2018
+                        },
+                        {
+                            "avg_pct": 5.02,
+                            "end_year": 2025,
+                            "engine_c": "N14-G",
+                            "start_year": 2018
+                        },
+                        {
+                            "avg_pct": -7.3,
+                            "end_year": 2025,
+                            "engine_c": "G12",
+                            "start_year": 2018
+                        },
+                        {
+                            "avg_pct": 87.9,
+                            "end_year": 2025,
+                            "engine_c": "C8.3-G",
+                            "start_year": 2018
+                        },
+                        {
+                            "avg_pct": -99.0,
+                            "end_year": 2024,
+                            "engine_c": "R2.8",
+                            "start_year": 2023
+                        },
+                        {
+                            "avg_pct": 8.16,
+                            "end_year": 2025,
+                            "engine_c": "M11",
+                            "start_year": 2018
+                        },
+                        {
+                            "avg_pct": -3.01,
+                            "end_year": 2025,
+                            "engine_c": "M10",
+                            "start_year": 2024
+                        },
+                        {
+                            "avg_pct": -12.28,
+                            "end_year": 2025,
+                            "engine_c": "L9",
+                            "start_year": 2018
+                        },
+                        {
+                            "avg_pct": -26.45,
+                            "end_year": 2025,
+                            "engine_c": "N14",
+                            "start_year": 2018
+                        },
+                        {
+                            "avg_pct": -39.48,
+                            "end_year": 2025,
+                            "engine_c": "M15",
+                            "start_year": 2021
+                        },
+                        {
+                            "avg_pct": -51.37,
+                            "end_year": 2025,
+                            "engine_c": "F4.5",
+                            "start_year": 2019
+                        },
+                        {
+                            "avg_pct": 0.69,
+                            "end_year": 2025,
+                            "engine_c": "F2.8",
+                            "start_year": 2018
+                        },
+                        {
+                            "avg_pct": 8.35,
+                            "end_year": 2025,
+                            "engine_c": "F3.8",
+                            "start_year": 2018
+                        },
+                        {
+                            "avg_pct": 4.65,
+                            "end_year": 2022,
+                            "engine_c": "B5.9-G",
+                            "start_year": 2018
+                        },
+                        {
+                            "avg_pct": -5.77,
+                            "end_year": 2025,
+                            "engine_c": "X12",
+                            "start_year": 2019
+                        },
+                        {
+                            "avg_pct": 76.23,
+                            "end_year": 2024,
+                            "engine_c": "Z14",
+                            "start_year": 2023
+                        },
+                        {
+                            "avg_pct": -13.99,
+                            "end_year": 2025,
+                            "engine_c": "X15",
+                            "start_year": 2018
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "entity": "engine_sales_data_latest",
+    "batchId": null,
+    "workflowId": "ABC-123",
+    "endpoints": [
+        {
+            "functionName": "AveragePriceByEngineModelTrend",
+            "version": "1.0"
+        }
+    ],
+    "version": "1.0",
+    "businessId": "9A128417A4DA4FB7A5DDD5A64AD69FB9-engine_sales_data_latest-1773819020073",
+    "commitOffset": 2127296,
+    "error": null,
+    "commitStatus": "COMMIT_ROLLBACK"
+}
