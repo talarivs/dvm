@@ -13,5 +13,7 @@ export const environment = {
   NOTIFICATION_ENABLED: "true",
   USER_ENABLED: "true",
   LOGOUT_ENABLED: "true",
+  ICON_URL: "assets/icon.png",
+  TAB_NAME: "DVM Visualization Tool",
   agentApiUrl: 'http://localhost:8081',
 };
