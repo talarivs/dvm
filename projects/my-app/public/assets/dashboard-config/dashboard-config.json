@@ -554,8 +554,8 @@
 					"type": "stacked-horizontal-bar-chart",
 					"title": "Market Share by Engine (PSR)",
 					"titleAlignment": "center",
-					"class": "col-120 col-lg-3",
-					"height": "280px",
+					"class": "col-120 col-lg-4",
+					"height": "300px",
           "rowStyle": "margin-top: -0px !important;margin-left: -15px !important; margin-bottom: 0px !important;",
 					"colStyle": "padding: 5px;",
 					"apiUrl": "assets/charts-config/stack-horizontal-bar-chart.json",
@@ -577,7 +577,81 @@
 					"chartConfig": {
 						"barColors": [ "#DC143C", "#000000"]
 					}
+				},
+        {
+          "widgetId": 3,
+          "type": "clustered-bar-chart",
+          "title": "Sales by Application ",
+          "titleAlignment": "center",
+          "marginleft": "300px",
+          "class": "col-12 col-lg-4",
+          "height": "325px",
+          "colStyle": "padding: 5px;",
+          "apiUrl": "/assets/charts-config/clustered-bar-chart.json",
+          "method": "post",
+          "entity": "desa_sales_omni",
+          "workflowId": "ABC-123",
+          "functionName": "SalesByApplicationBarDashboard2",
+          "version": "1.0",
+          "defaultFilter": { "name": "All" },
+          "categoryKey": "engine_application_name",
+          
+          "valueKey": "sales_percent",
+          "quantityKey": "quantity",
+          "filterKey": "engine_application_name",
+          "filterListner": "1,2,4,102,101,106",
+          "showPercentage": false,
+          "chartConfig": {
+            "topNColorsByStackPosition": [
+              "#DA291C",
+              "#000000",
+              "#999999",
+              "#118DFF",
+              "#1AAB40",
+              "#7F0404",
+              "#E0B5B5",
+              "#5C2D91"
+            ],
+            "colorMap": {},
+            "showLegend": false
+          }
+        },
+        {
+					"widgetId": 2000,
+					"type": "multi-level-comparison-chart",
+					"title": "Sales by Global Accounts",
+					"titleAlignment": "center",
+					"class": "col-12 col-lg-13",
+					"height": "300px",
+					"colStyle": "padding: 5px;",
+					"apiUrl": "assets/charts-config/multi-level.json",
+					"method": "post",
+					"entity": "engine_sales_data_latest",
+					"workflowId": "ABC-123",
+					"functionName": "AveragePriceByEngineModelTrend",
+					"altFunctionName": "AveragePriceYearlyChangeTrend",
+					"altFunctionLabel": "YoY",
+					"altFunctionToggleLabel": "Agg. Change",
+					"altChangeKey": "yoy_change",
+					"version": "1.0",
+					"requestData": { "name": "ALL" },
+					"defaultFilter": { "name": "All" },
+					"responsePath": "responseList.0.data.0.bar",
+					"engineKey": "engine_c",
+					"yearKey": "year",
+					"valueKey": "avg_price",
+					"startYearKey": "start_year",
+					"endYearKey": "end_year",
+					"changeKey": "avg_pct",
+					"filterKey": "global_account",
+					"sortKey": "avg_price",
+					"sortOrder": "desc",
+					"chartConfig": {
+						"barColors": ["#008B8B", "#DC143C", "#696969", "#4169E1", "#DAA520", "#CD5C5C", "#9370DB", "#2F4F4F", "#FF8C00", "#8B0000", "#556B2F", "#6495ED", "#B8860B", "#483D8B", "#00CED1", "#9400D3", "#FF6347", "#4682B4", "#32CD32", "#FF1493", "#00FA9A", "#FFD700", "#8A2BE2", "#A0522D"],
+						"colorMap": {}
+					}
 				}
+      
       ]
     }
   ]
