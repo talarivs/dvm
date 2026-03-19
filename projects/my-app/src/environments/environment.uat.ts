@@ -7,6 +7,8 @@ export const environment = {
   HELP_URL: "https://google.com",
   COMPANY_LOGO_SRC: "assets/image.png",
   COMPANY_LOGO_TEXT: "CIPAT - Insights and Planning",
+   SECONDARY_LOGO_SRC: "assets/secondary-logo.png",
+  SECONDARY_COLOR: '#9ccafb',
   HELP_ENABLED: "true",
   FEEDBACK_URL: "https://docs.google.com/forms/u/0/",
   FEEDBACK_ENABLED: "true",
