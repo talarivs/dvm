@@ -7,8 +7,9 @@ export const environment = {
   HELP_URL: "https://google.com",
   COMPANY_LOGO_SRC: "https://assets.alpha.simadvisory.com/logos/image.png",
   COMPANY_LOGO_TEXT: "DVM",
-  SECONDARY_LOGO_SRC: "",
+  SECONDARY_LOGO_SRC: "https://assets.alpha.simadvisory.com/Make-in-india.png",
   SECONDARY_COLOR: '#9ccafb',
+  SECONDARY_COLOR_2: '#9ccafb',
   ICON_URL: "https://assets.alpha.simadvisory.com/logos/image.png",
   TAB_NAME: "DVM",
   HELP_ENABLED: "true",
@@ -20,5 +21,5 @@ export const environment = {
   agentApiUrl: 'http://localhost:8081',
   USE_ALT_SIDENAV: false,
   ALT_COMPANY_LOGO_SRC: 'https://assets.alpha.simadvisory.com/cummins_white.png',
-  ALT_SECONDARY_LOGO_SRC: 'https://assets.alpha.simadvisory.com/logos/image.png',
+  ALT_SECONDARY_LOGO_SRC: 'https://assets.alpha.simadvisory.com/logos/sim-logo-white.png',
 };

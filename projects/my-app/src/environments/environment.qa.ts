@@ -11,6 +11,7 @@ export const environment = {
   TAB_NAME: "DVM",
    SECONDARY_LOGO_SRC: "assets/secondary-logo.png",
   SECONDARY_COLOR: '#9ccafb',
+  SECONDARY_COLOR_2: '#9ccafb',
   HELP_ENABLED: "true",
   FEEDBACK_URL: "https://docs.google.com/forms/u/0/",
   FEEDBACK_ENABLED: "true",
