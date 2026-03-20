@@ -16,5 +16,8 @@ export const environment = {
   FEEDBACK_ENABLED: "true",
   NOTIFICATION_ENABLED: "true",
   USER_ENABLED: "true",
-  LOGOUT_ENABLED: "true"
+  LOGOUT_ENABLED: "true",
+  USE_ALT_SIDENAV: false,
+  ALT_COMPANY_LOGO_SRC: 'https://assets.alpha.simadvisory.com/cummins_white.png',
+  ALT_SECONDARY_LOGO_SRC: 'https://assets.alpha.simadvisory.com/logos/image.png',
 };

@@ -9,12 +9,15 @@ export const environment = {
   COMPANY_LOGO_TEXT: "DVM Charts",
   ICON_URL: "https://assets.alpha.simadvisory.com/logos/image.png",
   TAB_NAME: "DVM",
-   SECONDARY_LOGO_SRC: "assets/secondary-logo.png",
+  SECONDARY_LOGO_SRC: "assets/secondary-logo.png",
   SECONDARY_COLOR: '#9ccafb',
   HELP_ENABLED: "true",
   FEEDBACK_URL: "https://docs.google.com/forms/u/0/",
   FEEDBACK_ENABLED: "true",
   NOTIFICATION_ENABLED: "true",
   USER_ENABLED: "true",
-  LOGOUT_ENABLED: "true"
+  LOGOUT_ENABLED: "true",
+  USE_ALT_SIDENAV: false,
+  ALT_COMPANY_LOGO_SRC: 'https://assets.alpha.simadvisory.com/cummins_white.png',
+  ALT_SECONDARY_LOGO_SRC: 'https://assets.alpha.simadvisory.com/logos/image.png',
 };
