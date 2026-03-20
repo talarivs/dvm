@@ -9,8 +9,6 @@ export const environment = {
   COMPANY_LOGO_TEXT: "DVM Charts",
   ICON_URL: "https://assets.alpha.simadvisory.com/logos/image.png",
   TAB_NAME: "DVM",
-  COMPANY_LOGO_SRC: "assets/image.png",
-  COMPANY_LOGO_TEXT: "CIPAT - Insights and Planning",
    SECONDARY_LOGO_SRC: "assets/secondary-logo.png",
   SECONDARY_COLOR: '#9ccafb',
   HELP_ENABLED: "true",
