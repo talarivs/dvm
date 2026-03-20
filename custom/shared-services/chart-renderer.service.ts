@@ -41,6 +41,8 @@ import { MixedStackbarChartComponent } from '@shared-lib/chart-components/mixed-
 import { StackedHorizontalBarChartComponent } from '@shared-lib/chart-components/stacked-horizontal-bar-chart/stacked-horizontal-bar-chart.component';
 import { MultiLevelComparisonChartComponent } from '@shared-lib/chart-components/multi-level-comparison-chart/multi-level-comparison-chart.component';
 import { ClusteredBarComponent } from '@shared-lib/chart-components/clustered-bar-chart/clustered-bar-chart.component';
+import { BarLine } from '@shared-lib/chart-components/bar-line/bar-line';
+import { MbarMline } from '@shared-lib/chart-components/mbar-mline/mbar-mline';
 
 @Injectable({
   providedIn: 'root'
@@ -157,7 +159,13 @@ export class ChartRendererService {
         break;
         case 'clustered-bar-chart':
         component = ClusteredBarComponent;
-        break;                        
+        break;      
+      case 'bar-line':
+                      component = BarLine;
+                      break;
+      case 'mbar-mline':
+                component = MbarMline;
+                break;                                    
       default:
 
 

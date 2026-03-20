@@ -737,7 +737,16 @@
             "showLegend": false,
             "colorSyncEnabled": true
           }
-        },
+        }
+         
+            
+      
+      ]
+    },
+     {
+      "id": "row4",
+      "columns": [
+      
         {
 					"widgetId": "widget-multi-level-comparison-chart",
 					"type": "multi-level-comparison-chart",
@@ -774,6 +783,172 @@
             "colorSyncEnabled": true
 					}
 				}
+        ,
+                  {
+                    "widgetId": "widget3",
+                    "type": "number-stats",
+                    "key": "Average Margin % (2025)",
+                    "parentKey": "summaryData",
+                    "customPayload": true,
+                    "skipDefaultPayload": true,
+                    "class": "col-2 col-md-12 col-sm-12 col-lg-2",
+                    "bgColor": "rgb(240, 240, 240)",
+                    "apiUrl": "assets/charts-config/number-stats.json",
+                     "method": "get",
+                    "suffix": "%",
+                    "useFormatStat": true
+                },
+                {
+                    "widgetId": "widget3",
+                    "type": "number-stats",
+                    "key": "Average Margin % (2025)",
+                    "parentKey": "summaryData",
+                    "customPayload": true,
+                    "skipDefaultPayload": true,
+                    "class": "col-2 col-md-12 col-sm-12 col-lg-2",
+                    "bgColor": "rgb(240, 240, 240)",
+                    "apiUrl": "assets/charts-config/number-stats.json",
+                     "method": "get",
+                    "suffix": "%",
+                    "useFormatStat": true
+                }
+                
+         
+            
+      
+      ]
+    },
+      {
+      "id": "row5",
+      "columns": [
+      
+        {
+                    "widgetId": "test",
+                    "type": "bar-line",
+                    "class": "col-4",
+                    "title": "$ Margin and Margin % Trend",
+                    "apiUrl": "assets/charts-config/bar-line.json",
+                    "method":"get",
+                    "useQueryParams": true,
+                  
+                    "skipDefaultPayload": true,
+                    "customPayload": true,
+                    "barValueField": "margin",
+                    "lineValueField": "percentage",
+                    "dimensionField": "year",
+                    "categoryFields": [
+                        "quarter",
+                        "year"
+                    ],
+                    "quarterField": "quarter",
+                    "yearField": "year",
+                    "useSingleMetricSeries": true,
+                  
+                    "chartConfig": {
+                     
+                        "enableQuarterYearAxis": true,
+                        "yearAxisOffset": 20,
+                        "yearLabelFontWeight": 400,
+                        "barSeriesName": "Margin ($)",
+                        "lineSeriesName": "Margin %",
+                        "barScale": 1000000,
+                        "barSuffix": "M",
+                        "lineSuffix": "%",
+                        "lineDecimals": 0,
+                        "colors": [
+                            "#DA291C",
+                            "#000000"
+                        ],
+                        "barMaxWidth": 35,
+                        "lineSymbol": "circle",
+                        "lineSymbolSize": 7,
+                        "lineWidth": 2,
+                        "showBarLabels": true,
+                        "showLineLabels": true,
+                        "xAxisRotate": 0,
+                        "gridTop": 40,
+                        "gridBottom": 60
+                    },
+                    "filterKey": [
+                        "qtr",
+                        "year"
+                    ]
+                },
+                {
+                    "type": "mbar-mline",
+                    "widgetId": "msbi-sales-margin-by-engine-family",
+                    "class": "col-8 col-md-6 col-sm-12 col-lg-4",
+                    "title": "Sales($) and Margin(%) trend by ECC (Top 10)",
+                    "apiUrl": "assets/charts-config/mbar-line.json",
+                    "version": "1.0",
+                    "marginBottom": "0px",
+                    "filterKey": [
+                        "engine_family",
+                        "year"
+                    ],
+                    "seriesKey": "series",
+                    "skipDefaultPayload": true,
+                    "customPayload": true,
+                    "categoryKey": "engine_family",
+                    "chartConfig": {
+                        "dimensionField": "year",
+                        "barValueField": "gross_value",
+                        "lineValueField": "percentage",
+                        "barYears": [
+                            2024,
+                            2025,
+                            2026
+                        ],
+                        "lineYears": [
+                            2024,
+                            2025,
+                            2026
+                        ],
+                        "lineNamePrefix": "Margin ",
+                        "barScale": 1000000,
+                        "barSuffix": "M",
+                        "lineSuffix": "%",
+                        "lineDecimals": 0,
+                        "leftAxisName": "Sales ($M)",
+                        "rightAxisName": "Margin %",
+                        "colors": [
+                            "#DA291C",
+                            "#000000",
+                            "#999999",
+                            "#118DFF",
+                            "#1AAB40",
+                            "#7F0404",
+                            "#E0B5B5",
+                            "#5C2D91",
+                            "#FFC300",
+                            "#FF5733",
+                            "#C70039",
+                            "#900C3F",
+                            "#581845",
+                            "#1E90FF",
+                            "#32CD32",
+                            "#FF1493",
+                            "#FFD700",
+                            "#00CED1",
+                            "#000000"
+                        ],
+                        "xAxisRotate": 20,
+                        "showBarLabels": true,
+                        "showLineLabels": true
+                    },
+                    "legendListener": [
+                        "sales-by-customer-table"
+                    ],
+                    "legendFilterKey": [
+                        "year"
+                    ],
+                    "filterListener": [
+                        "sales-by-customer-table"
+                    ]
+                }
+                
+         
+            
       
       ]
     }
