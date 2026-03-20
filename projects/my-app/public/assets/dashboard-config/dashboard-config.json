@@ -785,13 +785,13 @@
 				}
         ,
                   {
-                    "widgetId": "widget3",
+                    "widgetId": "widget-number-stats",
                     "type": "number-stats",
                     "key": "Average Margin % (2025)",
                     "parentKey": "summaryData",
                     "customPayload": true,
                     "skipDefaultPayload": true,
-                    "class": "col-2 col-md-12 col-sm-12 col-lg-2",
+                    "class": "col-6 col-md-6 col-sm-12 col-lg-6",
                     "bgColor": "rgb(240, 240, 240)",
                     "apiUrl": "assets/charts-config/number-stats.json",
                      "method": "get",
@@ -799,13 +799,13 @@
                     "useFormatStat": true
                 },
                 {
-                    "widgetId": "widget3",
+                    "widgetId": "widget-number-stats",
                     "type": "number-stats",
                     "key": "Average Margin % (2025)",
                     "parentKey": "summaryData",
                     "customPayload": true,
                     "skipDefaultPayload": true,
-                    "class": "col-2 col-md-12 col-sm-12 col-lg-2",
+                    "class": "col-6 col-md-6 col-sm-12 col-lg-6",
                     "bgColor": "rgb(240, 240, 240)",
                     "apiUrl": "assets/charts-config/number-stats.json",
                      "method": "get",
@@ -823,9 +823,10 @@
       "columns": [
       
         {
-                    "widgetId": "test",
+                    "widgetId": "widget-bar-line",
                     "type": "bar-line",
-                    "class": "col-4",
+                    "class": "col-12 col-md-6 col-sm-12 col-lg-5",
+                    "height": "400px",
                     "title": "$ Margin and Margin % Trend",
                     "apiUrl": "assets/charts-config/bar-line.json",
                     "method":"get",
@@ -863,7 +864,7 @@
                         "lineSymbol": "circle",
                         "lineSymbolSize": 7,
                         "lineWidth": 2,
-                        "showBarLabels": true,
+                        "showBarLabels": false,
                         "showLineLabels": true,
                         "xAxisRotate": 0,
                         "gridTop": 40,
@@ -877,7 +878,7 @@
                 {
                     "type": "mbar-mline",
                     "widgetId": "msbi-sales-margin-by-engine-family",
-                    "class": "col-8 col-md-6 col-sm-12 col-lg-4",
+                    "class": "col-12 col-md-6 col-sm-12 col-lg-7",
                     "title": "Sales($) and Margin(%) trend by ECC (Top 10)",
                     "apiUrl": "assets/charts-config/mbar-line.json",
                     "version": "1.0",
@@ -932,9 +933,10 @@
                             "#00CED1",
                             "#000000"
                         ],
-                        "xAxisRotate": 20,
-                        "showBarLabels": true,
-                        "showLineLabels": true
+                        "xAxisRotate": 35,
+                        "showBarLabels": false,
+                        "showLineLabels": false,
+                        "gridBottom": 80
                     },
                     "legendListener": [
                         "sales-by-customer-table"
