@@ -5,6 +5,10 @@ export const environment = {
   KEYCLOAK_CLIENT_ID: 'D_SPRICED_Client',
   PROJECT_ID: 'oh',
   HELP_URL: "https://google.com",
+  COMPANY_LOGO_SRC: "https://assets.alpha.simadvisory.com/logos/image.png",
+  COMPANY_LOGO_TEXT: "DVM Charts",
+  ICON_URL: "https://assets.alpha.simadvisory.com/logos/image.png",
+  TAB_NAME: "DVM",
   COMPANY_LOGO_SRC: "assets/image.png",
   COMPANY_LOGO_TEXT: "CIPAT - Insights and Planning",
    SECONDARY_LOGO_SRC: "assets/secondary-logo.png",
@@ -14,5 +18,5 @@ export const environment = {
   FEEDBACK_ENABLED: "true",
   NOTIFICATION_ENABLED: "true",
   USER_ENABLED: "true",
-  LOGOUT_ENABLED: "true",
+  LOGOUT_ENABLED: "true"
 };
