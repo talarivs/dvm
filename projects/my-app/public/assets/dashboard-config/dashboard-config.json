@@ -719,8 +719,6 @@
           
           "valueKey": "sales_percent",
           "quantityKey": "quantity",
-          "filterKey": "engine_application_name",
-          "filterListner": "1,2,4,102,101,106",
           "showPercentage": false,
           "chartConfig": {
             "topNColorsByStackPosition": [
@@ -736,7 +734,57 @@
             "colorMap": {},
             "showLegend": false,
             "colorSyncEnabled": true
-          }
+          },
+
+
+
+          "filterKey": "engine_application_name",
+					"filterListener": [
+            "widget-bar",
+            "widget-donut",
+            "widget-pie",
+            "widget-generic-stack-bar",
+            "widget-line",
+            "widget-bubble",
+            "widget-mixed-stackbar-chart",
+            "widget-stacked-horizontal-bar-chart"
+          ],
+					"enableColorConsistency": true,
+					"colorSyncEnabled": true,
+					"enableLegendClick": true,
+					"legendKey": "engine_application_name",
+					"legendListener": [
+            "widget-bar",
+            "widget-donut",
+            "widget-pie",
+            "widget-generic-stack-bar",
+            "widget-line",
+            "widget-bubble",
+            "widget-mixed-stackbar-chart",
+            "widget-stacked-horizontal-bar-chart"
+          ],
+					"enableLabelClick": true,
+					"labelKey": "engine_application_name",
+					"labelListener": [
+             "widget-bar",
+            "widget-donut",
+            "widget-pie",
+            "widget-generic-stack-bar",
+            "widget-line",
+            "widget-bubble",
+            "widget-mixed-stackbar-chart",
+            "widget-stacked-horizontal-bar-chart"
+          ],
+					"enableDoubleXAxis": true,
+					"enableXAxis2Click": true,
+					"doublexAxisKey": "engine_application_name",
+					"enableDoubleYAxis": true,
+					"enableYAxis2Click": true,
+					"doubleyAxisKey": "sales_percent",
+					"isMultiSelect": true
+
+
+
         }
          
             
@@ -777,6 +825,49 @@
 					"filterKey": "global_account",
 					"sortKey": "avg_price",
 					"sortOrder": "desc",
+					"filterListener": [
+						"widget-bar",
+						"widget-donut",
+						"widget-pie",
+						"widget-generic-stack-bar",
+						"widget-line",
+						"widget-bubble",
+						"widget-mixed-stackbar-chart",
+						"widget-stacked-horizontal-bar-chart"
+					],
+					"enableColorConsistency": true,
+					"colorSyncEnabled": true,
+					"enableLegendClick": true,
+					"legendKey": "engine_application_name",
+					"legendListener": [
+						"widget-bar",
+						"widget-donut",
+						"widget-pie",
+						"widget-generic-stack-bar",
+						"widget-line",
+						"widget-bubble",
+						"widget-mixed-stackbar-chart",
+						"widget-stacked-horizontal-bar-chart"
+					],
+					"enableLabelClick": true,
+					"labelKey": "engine_c",
+					"labelListener": [
+						"widget-bar",
+						"widget-donut",
+						"widget-pie",
+						"widget-generic-stack-bar",
+						"widget-line",
+						"widget-bubble",
+						"widget-mixed-stackbar-chart",
+						"widget-stacked-horizontal-bar-chart"
+					],
+					"enableDoubleXAxis": true,
+					"enableXAxis2Click": true,
+					"doublexAxisKey": "year",
+					"enableDoubleYAxis": true,
+					"enableYAxis2Click": true,
+					"doubleyAxisKey": "avg_price",
+					"isMultiSelect": true,
 					"chartConfig": {
 						"barColors": ["#008B8B", "#DC143C", "#696969", "#4169E1", "#DAA520", "#CD5C5C", "#9370DB", "#2F4F4F", "#FF8C00", "#8B0000", "#556B2F", "#6495ED", "#B8860B", "#483D8B", "#00CED1", "#9400D3", "#FF6347", "#4682B4", "#32CD32", "#FF1493", "#00FA9A", "#FFD700", "#8A2BE2", "#A0522D"],
 						"colorMap": {},
@@ -845,7 +936,50 @@
                     "filterKey": [
                         "qtr",
                         "year"
-                    ]
+                    ],
+                    "filterListener": [
+                        "widget-bar",
+                        "widget-donut",
+                        "widget-pie",
+                        "widget-generic-stack-bar",
+                        "widget-line",
+                        "widget-bubble",
+                        "widget-mixed-stackbar-chart",
+                        "widget-stacked-horizontal-bar-chart"
+                    ],
+                    "enableColorConsistency": true,
+                    "colorSyncEnabled": true,
+                    "enableLegendClick": true,
+                    "legendKey": "engine_application_name",
+                    "legendListener": [
+                        "widget-bar",
+                        "widget-donut",
+                        "widget-pie",
+                        "widget-generic-stack-bar",
+                        "widget-line",
+                        "widget-bubble",
+                        "widget-mixed-stackbar-chart",
+                        "widget-stacked-horizontal-bar-chart"
+                    ],
+                    "enableLabelClick": true,
+                    "labelKey": "quarter",
+                    "labelListener": [
+                        "widget-bar",
+                        "widget-donut",
+                        "widget-pie",
+                        "widget-generic-stack-bar",
+                        "widget-line",
+                        "widget-bubble",
+                        "widget-mixed-stackbar-chart",
+                        "widget-stacked-horizontal-bar-chart"
+                    ],
+                    "enableDoubleXAxis": true,
+                    "enableXAxis2Click": true,
+                    "doublexAxisKey": "year",
+                    "enableDoubleYAxis": true,
+                    "enableYAxis2Click": true,
+                    "doubleyAxisKey": "percentage",
+                    "isMultiSelect": true
                 },
                 {
                     "type": "mbar-mline",
@@ -910,15 +1044,52 @@
                         "showLineLabels": false,
                         "gridBottom": 80
                     },
+                    "filterListener": [
+                        "widget-bar",
+                        "widget-donut",
+                        "widget-pie",
+                        "widget-generic-stack-bar",
+                        "widget-line",
+                        "widget-bubble",
+                        "widget-mixed-stackbar-chart",
+                        "widget-stacked-horizontal-bar-chart"
+                    ],
+                    "enableColorConsistency": true,
+                    "colorSyncEnabled": true,
+                    "enableLegendClick": true,
+                    "legendKey": "engine_application_name",
                     "legendListener": [
-                        "sales-by-customer-table"
+                        "widget-bar",
+                        "widget-donut",
+                        "widget-pie",
+                        "widget-generic-stack-bar",
+                        "widget-line",
+                        "widget-bubble",
+                        "widget-mixed-stackbar-chart",
+                        "widget-stacked-horizontal-bar-chart"
                     ],
                     "legendFilterKey": [
                         "year"
                     ],
-                    "filterListener": [
-                        "sales-by-customer-table"
-                    ]
+                    "enableLabelClick": true,
+                    "labelKey": "engine_family",
+                    "labelListener": [
+                        "widget-bar",
+                        "widget-donut",
+                        "widget-pie",
+                        "widget-generic-stack-bar",
+                        "widget-line",
+                        "widget-bubble",
+                        "widget-mixed-stackbar-chart",
+                        "widget-stacked-horizontal-bar-chart"
+                    ],
+                    "enableDoubleXAxis": true,
+                    "enableXAxis2Click": true,
+                    "doublexAxisKey": "year",
+                    "enableDoubleYAxis": true,
+                    "enableYAxis2Click": true,
+                    "doubleyAxisKey": "percentage",
+                    "isMultiSelect": true
                 }
                 ,
                   {
