@@ -43,6 +43,7 @@ import { MultiLevelComparisonChartComponent } from '@shared-lib/chart-components
 import { ClusteredBarComponent } from '@shared-lib/chart-components/clustered-bar-chart/clustered-bar-chart.component';
 import { BarLine } from '@shared-lib/chart-components/bar-line/bar-line';
 import { MbarMline } from '@shared-lib/chart-components/mbar-mline/mbar-mline';
+import { Notes } from '@shared-lib/global-components/notes/notes';
 
 @Injectable({
   providedIn: 'root'
@@ -165,7 +166,10 @@ export class ChartRendererService {
                       break;
       case 'mbar-mline':
                 component = MbarMline;
-                break;                                    
+                break;  
+                case 'notes':
+                  component = Notes;
+                  break;                                  
       default:
 
 

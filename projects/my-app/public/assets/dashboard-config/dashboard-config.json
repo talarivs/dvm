@@ -783,35 +783,7 @@
             "colorSyncEnabled": true
 					}
 				}
-        ,
-                  {
-                    "widgetId": "widget-number-stats",
-                    "type": "number-stats",
-                    "key": "Average Margin % (2025)",
-                    "parentKey": "summaryData",
-                    "customPayload": true,
-                    "skipDefaultPayload": true,
-                    "class": "col-6 col-md-6 col-sm-12 col-lg-6",
-                    "bgColor": "rgb(240, 240, 240)",
-                    "apiUrl": "assets/charts-config/number-stats.json",
-                     "method": "get",
-                    "suffix": "%",
-                    "useFormatStat": true
-                },
-                {
-                    "widgetId": "widget-number-stats",
-                    "type": "number-stats",
-                    "key": "Average Margin % (2025)",
-                    "parentKey": "summaryData",
-                    "customPayload": true,
-                    "skipDefaultPayload": true,
-                    "class": "col-6 col-md-6 col-sm-12 col-lg-6",
-                    "bgColor": "rgb(240, 240, 240)",
-                    "apiUrl": "assets/charts-config/number-stats.json",
-                     "method": "get",
-                    "suffix": "%",
-                    "useFormatStat": true
-                }
+        
                 
          
             
@@ -825,7 +797,7 @@
         {
                     "widgetId": "widget-bar-line",
                     "type": "bar-line",
-                    "class": "col-12 col-md-6 col-sm-12 col-lg-5",
+                    "class": "col-12 col-md-6 col-sm-12 col-lg-4",
                     "height": "400px",
                     "title": "$ Margin and Margin % Trend",
                     "apiUrl": "assets/charts-config/bar-line.json",
@@ -878,7 +850,7 @@
                 {
                     "type": "mbar-mline",
                     "widgetId": "msbi-sales-margin-by-engine-family",
-                    "class": "col-12 col-md-6 col-sm-12 col-lg-7",
+                    "class": "col-12 col-md-6 col-sm-12 col-lg-4",
                     "title": "Sales($) and Margin(%) trend by ECC (Top 10)",
                     "apiUrl": "assets/charts-config/mbar-line.json",
                     "version": "1.0",
@@ -948,10 +920,53 @@
                         "sales-by-customer-table"
                     ]
                 }
+                ,
+                  {
+                    "widgetId": "widget-number-stats",
+                    "type": "number-stats",
+                    "key": "Average Margin % (2025)",
+                    "parentKey": "summaryData",
+                    "customPayload": true,
+                    "skipDefaultPayload": true,
+                    "class": "col-6 col-md-6 col-sm-12 col-lg-2",
+                    "bgColor": "rgb(240, 240, 240)",
+                    "apiUrl": "assets/charts-config/number-stats.json",
+                     "method": "get",
+                    "suffix": "%",
+                    "useFormatStat": true
+                },
+                {
+                    "widgetId": "widget-number-stats",
+                    "type": "number-stats",
+                    "key": "Average Margin % (2025)",
+                    "parentKey": "summaryData",
+                    "customPayload": true,
+                    "skipDefaultPayload": true,
+                    "class": "col-6 col-md-6 col-sm-12 col-lg-2",
+                    "bgColor": "rgb(240, 240, 240)",
+                    "apiUrl": "assets/charts-config/number-stats.json",
+                     "method": "get",
+                    "suffix": "%",
+                    "useFormatStat": true
+                }
                 
-         
-            
+                
+      ]
+    },
+    {
+      "id": "row5",
+      "columns": [
       
+        {
+          "widgetId": "widget7",
+          "type": "notes",
+          "title": "Notes",
+          "class": "col-12",
+          "notesApiUrl": "assets/notes/notes-config.json",
+          "method":"get"
+        }
+                
+                
       ]
     }
   ]
