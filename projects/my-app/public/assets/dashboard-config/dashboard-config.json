@@ -68,7 +68,9 @@
             "widget-pie",
             "widget-generic-stack-bar",
             "widget-line",
-            "widget-bubble"
+            "widget-bubble",
+             "widget-mixed-stackbar-chart",
+            "widget-stacked-horizontal-bar-chart"
           ],
           "enableLabelClick": true,
           "labelKey": "category",
@@ -77,7 +79,9 @@
             "widget-pie",
             "widget-generic-stack-bar",
             "widget-line",
-            "widget-bubble"
+            "widget-bubble",
+            "widget-mixed-stackbar-chart",
+            "widget-stacked-horizontal-bar-chart"
           ],
           "enableDoubleXAxis": true,
           "enableXAxis2Click": true,
@@ -89,7 +93,9 @@
             "widget-pie",
             "widget-generic-stack-bar",
             "widget-line",
-            "widget-bubble"
+            "widget-bubble",
+            "widget-mixed-stackbar-chart",
+            "widget-stacked-horizontal-bar-chart"
           ],
           "height": "300px",
           "isMultiSelect": true
@@ -158,7 +164,9 @@
             "widget-pie",
             "widget-generic-stack-bar",
             "widget-line",
-            "widget-bubble"
+            "widget-bubble",
+             "widget-mixed-stackbar-chart",
+            "widget-stacked-horizontal-bar-chart"
           ],
           "enableLabelClick": true,
           "labelKey": "abo_group_name_c",
@@ -167,7 +175,9 @@
             "widget-pie",
             "widget-generic-stack-bar",
             "widget-line",
-            "widget-bubble"
+            "widget-bubble",
+            "widget-mixed-stackbar-chart",
+            "widget-stacked-horizontal-bar-chart"
           ],
           "enableDoubleXAxis": true,
           "enableXAxis2Click": true,
@@ -179,7 +189,9 @@
             "widget-pie",
             "widget-generic-stack-bar",
             "widget-line",
-            "widget-bubble"
+            "widget-bubble",
+            "widget-mixed-stackbar-chart",
+            "widget-stacked-horizontal-bar-chart"
           ],
           "isMultiSelect": true
         },
@@ -224,7 +236,9 @@
             "widget-donut",
             "widget-generic-stack-bar",
             "widget-line",
-            "widget-bubble"
+            "widget-bubble",
+           "widget-mixed-stackbar-chart",
+            "widget-stacked-horizontal-bar-chart"
           ],
           "enableLabelClick": true,
           "labelKey": "name",
@@ -233,7 +247,9 @@
             "widget-donut",
             "widget-generic-stack-bar",
             "widget-line",
-            "widget-bubble"
+            "widget-bubble",
+           "widget-mixed-stackbar-chart",
+            "widget-stacked-horizontal-bar-chart"
           ],
           "enableDoubleXAxis": true,
           "enableXAxis2Click": true,
@@ -245,7 +261,9 @@
             "widget-donut",
             "widget-generic-stack-bar",
             "widget-line",
-            "widget-bubble"
+            "widget-bubble",
+           "widget-mixed-stackbar-chart",
+            "widget-stacked-horizontal-bar-chart"
           ],
           "height": "300px",
           "isMultiSelect": true
@@ -345,7 +363,9 @@
             "widget-donut",
             "widget-pie",
             "widget-line",
-            "widget-bubble"
+            "widget-bubble",
+            "widget-mixed-stackbar-chart",
+            "widget-stacked-horizontal-bar-chart"
           ],
           "enableLabelClick": true,
           "labelKey": "quarter",
@@ -354,7 +374,9 @@
             "widget-donut",
             "widget-pie",
             "widget-line",
-            "widget-bubble"
+            "widget-bubble",
+            "widget-mixed-stackbar-chart",
+            "widget-stacked-horizontal-bar-chart"
           ],
           "enableDoubleXAxis": true,
           "enableXAxis2Click": true,
@@ -366,7 +388,9 @@
             "widget-donut",
             "widget-pie",
             "widget-line",
-            "widget-bubble"
+            "widget-bubble",
+            "widget-mixed-stackbar-chart",
+            "widget-stacked-horizontal-bar-chart"
           ],
           "height": "300px",
           "isMultiSelect": true
@@ -411,7 +435,9 @@
             "widget-donut",
             "widget-pie",
             "widget-generic-stack-bar",
-            "widget-bubble"
+            "widget-bubble",
+            "widget-mixed-stackbar-chart",
+            "widget-stacked-horizontal-bar-chart"
           ],
           "enableLabelClick": true,
           "labelKey": "value",
@@ -420,7 +446,9 @@
             "widget-donut",
             "widget-pie",
             "widget-generic-stack-bar",
-            "widget-bubble"
+            "widget-bubble",
+            "widget-mixed-stackbar-chart",
+            "widget-stacked-horizontal-bar-chart"
           ],
            "enableDoubleXAxis": true,
           "enableXAxis2Click": true,
@@ -432,7 +460,9 @@
             "widget-donut",
             "widget-pie",
             "widget-generic-stack-bar",
-            "widget-bubble"
+            "widget-bubble",
+            "widget-mixed-stackbar-chart",
+            "widget-stacked-horizontal-bar-chart"
           ],
           "height": "300px",
           "isMultiSelect": true
@@ -485,7 +515,9 @@
             "widget-donut",
             "widget-pie",
             "widget-generic-stack-bar",
-            "widget-line"
+            "widget-line",
+            "widget-mixed-stackbar-chart",
+            "widget-stacked-horizontal-bar-chart"
           ],
           "enableLabelClick": true,
           "labelKey": "points",
@@ -494,7 +526,9 @@
             "widget-donut",
             "widget-pie",
             "widget-generic-stack-bar",
-            "widget-line"
+            "widget-line",
+            "widget-mixed-stackbar-chart",
+            "widget-stacked-horizontal-bar-chart"
           ],
           "enableDoubleXAxis": true,
           "enableXAxis2Click": true,
@@ -517,7 +551,7 @@
       "id": "row3",
       "columns": [
         {
-                    "widgetId": 1,
+                    "widgetId": "widget-mixed-stackbar-chart",
                     "type": "mixed-stackbar-chart",
                     "title": "Sales by Region",
                     "titleAlignment": "center",
@@ -538,7 +572,51 @@
                     "lineValueKey": "net_margin_percent",
                     "lineLabel": "Margin %",
                     "filterKey":"year,abo_group_name_c",
-                    "filterListner":"1,2,3,4,5,6,7,8",
+                    "filterListener":[
+                      "widget-bar",
+                      "widget-donut",
+                      "widget-pie",
+                      "widget-generic-stack-bar",
+                      "widget-line",
+                      "widget-bubble",
+                     
+                      "widget-stacked-horizontal-bar-chart"
+                    ],
+                    "xAxis": "year",
+                     "yAxis": "",
+                    "enableColorConsistency": true,
+                    "colorSyncEnabled": true,
+                    "enableLegendClick": true,
+                    "legendKey": "abo_group_name_c",
+                    "legendListener": [
+                      "widget-bar",
+                      "widget-donut",
+                      "widget-pie",
+                      "widget-generic-stack-bar",
+                      "widget-line",
+                      "widget-bubble",
+
+                      "widget-stacked-horizontal-bar-chart"
+                    ],
+                    "enableLabelClick": true,
+                    "labelKey": "year",
+                    "labelListener": [
+                       "widget-bar",
+                      "widget-donut",
+                      "widget-pie",
+                      "widget-generic-stack-bar",
+                      "widget-line",
+                      "widget-bubble",
+
+                      "widget-stacked-horizontal-bar-chart"
+                    ],
+                    "enableDoubleXAxis": true,
+                    "enableXAxis2Click": true,
+                    "doublexAxisKey": "year",
+                    "enableDoubleYAxis": true,
+                    "enableYAxis2Click": true,
+                    "doubleyAxisKey": "net_margin_percent",
+                    "isMultiSelect": true,
                     "lineColor": " #F37B75",
                     "defaultFilter":{
                         "name":"All"
@@ -555,17 +633,18 @@
                             "#5C2D91"
                         ],
                         "colorMap": {},
-                        "sortReference": "last"
+                        "sortReference": "last",
+                        "colorSyncEnabled": true
                     }
                 
                 },
                 {
-					"widgetId": 2001,
+					"widgetId": "widget-stacked-horizontal-bar-chart",
 					"type": "stacked-horizontal-bar-chart",
 					"title": "Market Share by Engine (PSR)",
 					"titleAlignment": "center",
-					"class": "col-120 col-lg-3",
-					"height": "280px",
+					"class": "col-12 col-md-6 col-sm-12 col-lg-4",
+					"height": "300px",
           "rowStyle": "margin-top: -0px !important;margin-left: -15px !important; margin-bottom: 0px !important;",
 					"colStyle": "padding: 5px;",
 					"apiUrl": "assets/charts-config/stack-horizontal-bar-chart.json",
@@ -584,17 +663,59 @@
 					"cumminsLabel": "Cummins",
 					"nonCumminsLabel": "Non Cummins",
 					"sortOrder": "desc",
+					"filterKey": "displacement_clean_cummins",
+					"filterListener": [
+            "widget-bar",
+            "widget-donut",
+            "widget-pie",
+            "widget-generic-stack-bar",
+            "widget-line",
+            "widget-bubble",
+            "widget-mixed-stackbar-chart"
+          ],
+					"enableColorConsistency": true,
+					"colorSyncEnabled": true,
+					"enableLegendClick": true,
+					"legendKey": "cummins_non_cummins",
+					"legendListener": [
+            "widget-bar",
+            "widget-donut",
+            "widget-pie",
+            "widget-generic-stack-bar",
+            "widget-line",
+            "widget-bubble",
+            "widget-mixed-stackbar-chart"
+          ],
+					"enableLabelClick": true,
+					"labelKey": "displacement_clean_cummins",
+					"labelListener": [
+             "widget-bar",
+            "widget-donut",
+            "widget-pie",
+            "widget-generic-stack-bar",
+            "widget-line",
+            "widget-bubble",
+            "widget-mixed-stackbar-chart"
+          ],
+					"enableDoubleXAxis": true,
+					"enableXAxis2Click": true,
+					"doublexAxisKey": "quantity",
+					"enableDoubleYAxis": true,
+					"enableYAxis2Click": true,
+					"doubleyAxisKey": "displacement_clean_cummins",
+					"isMultiSelect": true,
 					"chartConfig": {
-						"barColors": [ "#DC143C", "#000000"]
+						"barColors": [ "#DC143C", "#000000"],
+						"colorSyncEnabled": true
 					}
 				},
-         {
-          "widgetId": 3,
+        {
+          "widgetId": "widget-clustered-bar-chart",
           "type": "clustered-bar-chart",
           "title": "Sales by Application ",
           "titleAlignment": "center",
           "marginleft": "-15px",
-          "class": "col-12 col-lg-3",
+          "class": "col-12 col-md-6 col-sm-12 col-lg-4",
           "height": "325px",
           "colStyle": "padding: 5px;",
           "apiUrl": "/assets/charts-config/clustered-bar-chart.json",
@@ -608,8 +729,6 @@
           
           "valueKey": "sales_percent",
           "quantityKey": "quantity",
-          "filterKey": "engine_application_name",
-          "filterListner": "1,2,4,102,101,106",
           "showPercentage": false,
           "chartConfig": {
             "topNColorsByStackPosition": [
@@ -623,15 +742,75 @@
               "#5C2D91"
             ],
             "colorMap": {},
-            "showLegend": false
-          }
-        },
+            "showLegend": false,
+            "colorSyncEnabled": true
+          },
+
+
+
+          "filterKey": "engine_application_name",
+					"filterListener": [
+            "widget-bar",
+            "widget-donut",
+            "widget-pie",
+            "widget-generic-stack-bar",
+            "widget-line",
+            "widget-bubble",
+            "widget-mixed-stackbar-chart",
+            "widget-stacked-horizontal-bar-chart"
+          ],
+					"enableColorConsistency": true,
+					"colorSyncEnabled": true,
+					"enableLegendClick": true,
+					"legendKey": "engine_application_name",
+					"legendListener": [
+            "widget-bar",
+            "widget-donut",
+            "widget-pie",
+            "widget-generic-stack-bar",
+            "widget-line",
+            "widget-bubble",
+            "widget-mixed-stackbar-chart",
+            "widget-stacked-horizontal-bar-chart"
+          ],
+					"enableLabelClick": true,
+					"labelKey": "engine_application_name",
+					"labelListener": [
+             "widget-bar",
+            "widget-donut",
+            "widget-pie",
+            "widget-generic-stack-bar",
+            "widget-line",
+            "widget-bubble",
+            "widget-mixed-stackbar-chart",
+            "widget-stacked-horizontal-bar-chart"
+          ],
+					"enableDoubleXAxis": true,
+					"enableXAxis2Click": true,
+					"doublexAxisKey": "engine_application_name",
+					"enableDoubleYAxis": true,
+					"enableYAxis2Click": true,
+					"doubleyAxisKey": "sales_percent",
+					"isMultiSelect": true
+
+
+
+        }
+         
+            
+      
+      ]
+    },
+     {
+      "id": "row4",
+      "columns": [
+      
         {
-					"widgetId": 2000,
+					"widgetId": "widget-multi-level-comparison-chart",
 					"type": "multi-level-comparison-chart",
 					"title": "Sales by Global Accounts",
 					"titleAlignment": "center",
-					"class": "col-12 col-lg-13",
+					"class": "col-12",
 					"height": "290px",
 					"colStyle": "padding: 5px;",
 					"apiUrl": "assets/charts-config/multi-level.json",
@@ -656,13 +835,321 @@
 					"filterKey": "global_account",
 					"sortKey": "avg_price",
 					"sortOrder": "desc",
+					"filterListener": [
+						"widget-bar",
+						"widget-donut",
+						"widget-pie",
+						"widget-generic-stack-bar",
+						"widget-line",
+						"widget-bubble",
+						"widget-mixed-stackbar-chart",
+						"widget-stacked-horizontal-bar-chart"
+					],
+					"enableColorConsistency": true,
+					"colorSyncEnabled": true,
+					"enableLegendClick": true,
+					"legendKey": "engine_application_name",
+					"legendListener": [
+						"widget-bar",
+						"widget-donut",
+						"widget-pie",
+						"widget-generic-stack-bar",
+						"widget-line",
+						"widget-bubble",
+						"widget-mixed-stackbar-chart",
+						"widget-stacked-horizontal-bar-chart"
+					],
+					"enableLabelClick": true,
+					"labelKey": "engine_c",
+					"labelListener": [
+						"widget-bar",
+						"widget-donut",
+						"widget-pie",
+						"widget-generic-stack-bar",
+						"widget-line",
+						"widget-bubble",
+						"widget-mixed-stackbar-chart",
+						"widget-stacked-horizontal-bar-chart"
+					],
+					"enableDoubleXAxis": true,
+					"enableXAxis2Click": true,
+					"doublexAxisKey": "year",
+					"enableDoubleYAxis": true,
+					"enableYAxis2Click": true,
+					"doubleyAxisKey": "avg_price",
+					"isMultiSelect": true,
 					"chartConfig": {
 						"barColors": ["#008B8B", "#DC143C", "#696969", "#4169E1", "#DAA520", "#CD5C5C", "#9370DB", "#2F4F4F", "#FF8C00", "#8B0000", "#556B2F", "#6495ED", "#B8860B", "#483D8B", "#00CED1", "#9400D3", "#FF6347", "#4682B4", "#32CD32", "#FF1493", "#00FA9A", "#FFD700", "#8A2BE2", "#A0522D"],
-						"colorMap": {}
+						"colorMap": {},
+            "colorSyncEnabled": true
 					}
 				}
+        
+                
+         
+            
+      
+      ]
+    },
+      {
+      "id": "row5",
+      "columns": [
+      
+        {
+                    "widgetId": "widget-bar-line",
+                    "type": "bar-line",
+                    "class": "col-12 col-md-6 col-sm-12 col-lg-4",
+                    "height": "400px",
+                    "title": "$ Margin and Margin % Trend",
+                    "apiUrl": "assets/charts-config/bar-line.json",
+                    "method":"get",
+                    "useQueryParams": true,
+                  
+                    "skipDefaultPayload": true,
+                    "customPayload": true,
+                    "barValueField": "margin",
+                    "lineValueField": "percentage",
+                    "dimensionField": "year",
+                    "categoryFields": [
+                        "quarter",
+                        "year"
+                    ],
+                    "quarterField": "quarter",
+                    "yearField": "year",
+                    "useSingleMetricSeries": true,
+                  
+                    "chartConfig": {
+                     
+                        "enableQuarterYearAxis": true,
+                        "yearAxisOffset": 20,
+                        "yearLabelFontWeight": 400,
+                        "barSeriesName": "Margin ($)",
+                        "lineSeriesName": "Margin %",
+                        "barScale": 1000000,
+                        "barSuffix": "M",
+                        "lineSuffix": "%",
+                        "lineDecimals": 0,
+                        "colors": [
+                            "#DA291C",
+                            "#000000"
+                        ],
+                        "barMaxWidth": 35,
+                        "lineSymbol": "circle",
+                        "lineSymbolSize": 7,
+                        "lineWidth": 2,
+                        "showBarLabels": false,
+                        "showLineLabels": true,
+                        "xAxisRotate": 0,
+                        "gridTop": 40,
+                        "gridBottom": 60
+                    },
+                    "filterKey": [
+                        "qtr",
+                        "year"
+                    ],
+                    "filterListener": [
+                        "widget-bar",
+                        "widget-donut",
+                        "widget-pie",
+                        "widget-generic-stack-bar",
+                        "widget-line",
+                        "widget-bubble",
+                        "widget-mixed-stackbar-chart",
+                        "widget-stacked-horizontal-bar-chart"
+                    ],
+                    "enableColorConsistency": true,
+                    "colorSyncEnabled": true,
+                    "enableLegendClick": true,
+                    "legendKey": "engine_application_name",
+                    "legendListener": [
+                        "widget-bar",
+                        "widget-donut",
+                        "widget-pie",
+                        "widget-generic-stack-bar",
+                        "widget-line",
+                        "widget-bubble",
+                        "widget-mixed-stackbar-chart",
+                        "widget-stacked-horizontal-bar-chart"
+                    ],
+                    "enableYAxisClick": true,
+                    "enableLabelClick": true,
+                    "labelKey": "quarter",
+                    "labelListener": [
+                        "widget-bar",
+                        "widget-donut",
+                        "widget-pie",
+                        "widget-generic-stack-bar",
+                        "widget-line",
+                        "widget-bubble",
+                        "widget-mixed-stackbar-chart",
+                        "widget-stacked-horizontal-bar-chart"
+                    ],
+                    "enableDoubleXAxis": true,
+                    "enableXAxis2Click": true,
+                    "doublexAxisKey": "year",
+                    "enableDoubleYAxis": true,
+                    "enableYAxis2Click": true,
+                    "doubleyAxisKey": "percentage",
+                    "isMultiSelect": true
+                },
+                {
+                    "type": "mbar-mline",
+                    "widgetId": "msbi-sales-margin-by-engine-family",
+                    "class": "col-12 col-md-6 col-sm-12 col-lg-4",
+                    "title": "Sales($) and Margin(%) trend by ECC (Top 10)",
+                    "apiUrl": "assets/charts-config/mbar-line.json",
+                    "version": "1.0",
+                    "marginBottom": "0px",
+                    "filterKey": [
+                        "engine_family",
+                        "year"
+                    ],
+                    "seriesKey": "series",
+                    "skipDefaultPayload": true,
+                    "customPayload": true,
+                    "categoryKey": "engine_family",
+                    "chartConfig": {
+                        "dimensionField": "year",
+                        "barValueField": "gross_value",
+                        "lineValueField": "percentage",
+                        "barYears": [
+                            2024,
+                            2025,
+                            2026
+                        ],
+                        "lineYears": [
+                            2024,
+                            2025,
+                            2026
+                        ],
+                        "lineNamePrefix": "Margin ",
+                        "barScale": 1000000,
+                        "barSuffix": "M",
+                        "lineSuffix": "%",
+                        "lineDecimals": 0,
+                        "leftAxisName": "Sales ($M)",
+                        "rightAxisName": "Margin %",
+                        "colors": [
+                            "#DA291C",
+                            "#000000",
+                            "#999999",
+                            "#118DFF",
+                            "#1AAB40",
+                            "#7F0404",
+                            "#E0B5B5",
+                            "#5C2D91",
+                            "#FFC300",
+                            "#FF5733",
+                            "#C70039",
+                            "#900C3F",
+                            "#581845",
+                            "#1E90FF",
+                            "#32CD32",
+                            "#FF1493",
+                            "#FFD700",
+                            "#00CED1",
+                            "#000000"
+                        ],
+                        "xAxisRotate": 35,
+                        "showBarLabels": false,
+                        "showLineLabels": false,
+                        "gridBottom": 80
+                    },
+                    "filterListener": [
+                        "widget-bar",
+                        "widget-donut",
+                        "widget-pie",
+                        "widget-generic-stack-bar",
+                        "widget-line",
+                        "widget-bubble",
+                        "widget-mixed-stackbar-chart",
+                        "widget-stacked-horizontal-bar-chart"
+                    ],
+                    "enableColorConsistency": true,
+                    "colorSyncEnabled": true,
+                    "enableLegendClick": true,
+                    "legendKey": "engine_application_name",
+                    "legendListener": [
+                        "widget-bar",
+                        "widget-donut",
+                        "widget-pie",
+                        "widget-generic-stack-bar",
+                        "widget-line",
+                        "widget-bubble",
+                        "widget-mixed-stackbar-chart",
+                        "widget-stacked-horizontal-bar-chart"
+                    ],
+                    "legendFilterKey": [
+                        "year"
+                    ],
+                    "enableLabelClick": true,
+                    "labelKey": "engine_family",
+                    "labelListener": [
+                        "widget-bar",
+                        "widget-donut",
+                        "widget-pie",
+                        "widget-generic-stack-bar",
+                        "widget-line",
+                        "widget-bubble",
+                        "widget-mixed-stackbar-chart",
+                        "widget-stacked-horizontal-bar-chart"
+                    ],
+                    "enableDoubleXAxis": true,
+                    "enableXAxis2Click": true,
+                    "doublexAxisKey": "year",
+                    "enableDoubleYAxis": true,
+                    "enableYAxis2Click": true,
+                    "doubleyAxisKey": "percentage",
+                    "isMultiSelect": true
+                }
+                ,
+                  {
+                    "widgetId": "widget-number-stats",
+                    "type": "number-stats",
+                    "key": "Average Margin % (2025)",
+                    "parentKey": "summaryData",
+                    "customPayload": true,
+                    "skipDefaultPayload": true,
+                    "class": "col-6 col-md-6 col-sm-12 col-lg-2",
+                    "bgColor": "rgb(240, 240, 240)",
+                    "apiUrl": "assets/charts-config/number-stats.json",
+                     "method": "get",
+                    "suffix": "%",
+                    "useFormatStat": true
+                },
+                {
+                    "widgetId": "widget-number-stats",
+                    "type": "number-stats",
+                    "key": "Average Margin % (2025)",
+                    "parentKey": "summaryData",
+                    "customPayload": true,
+                    "skipDefaultPayload": true,
+                    "class": "col-6 col-md-6 col-sm-12 col-lg-2",
+                    "bgColor": "rgb(240, 240, 240)",
+                    "apiUrl": "assets/charts-config/number-stats.json",
+                     "method": "get",
+                    "suffix": "%",
+                    "useFormatStat": true
+                }
+                
+                
+      ]
+    },
+    {
+      "id": "row5",
+      "columns": [
+      
+        {
+          "widgetId": "widget7",
+          "type": "notes",
+          "title": "Notes",
+          "class": "col-12",
+          "notesApiUrl": "assets/notes/notes-config.json",
+          "method":"get"
+        }
+                
+                
       ]
     }
-    
   ]
 }

@@ -23,6 +23,9 @@ import { KeycloakService } from 'keycloak-angular';
 import { Router } from '@angular/router';
 import { SideNavbarComponent } from '@shared-lib/chart-components/side-navbar/side-navbar.component';
 
+import { environment } from '../environments/environment';
+import { Title } from '@angular/platform-browser';
+
 @Component({
   selector: 'app-root',
   providers: [HttpClientModule],
@@ -46,11 +49,33 @@ export class AppComponent implements OnInit {
   data: any;
   constructor(
     private keycloakService: KeycloakService,
-    private router: Router
+    private router: Router,
+    private titleService: Title
   ) {
     this.init();
   }
-  ngOnInit(): void {}
+  
+  ngOnInit(): void {
+    this.setTabAndIcon();
+  }
+
+  private setTabAndIcon(): void {
+    if (environment.TAB_NAME) {
+      this.titleService.setTitle(environment.TAB_NAME);
+    }
+    
+    if (environment.ICON_URL) {
+      let link: HTMLLinkElement | null = document.querySelector("link[rel*='icon']");
+      if (!link) {
+        link = document.createElement('link');
+        link.type = 'image/x-icon';
+        link.rel = 'icon';
+        document.getElementsByTagName('head')[0].appendChild(link);
+      }
+      link.href = environment.ICON_URL;
+    }
+  }
+
   async init() {
     const loggedIn = await this.keycloakService.isLoggedIn();
     if (!loggedIn) {

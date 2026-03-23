@@ -19,6 +19,10 @@
 .chart-row .card .card-body > div[id] {
   height: var(--dvm-chart-height, 300px) !important;
 }
+// Charts that need more vertical space (complex layouts with dual axes, comparison lines, etc.)
+.chart-row .card .card-body > div[id].dvm-chart-tall {
+  height: var(--dvm-chart-height-lg, 455px) !important;
+}
 
 // ══════════════════════════════════════════════════════════════════════════════
 // DYNAMIC FONT SCALING — for large / TV screens (> 1920px)

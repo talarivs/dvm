@@ -41,6 +41,9 @@ import { MixedStackbarChartComponent } from '@shared-lib/chart-components/mixed-
 import { StackedHorizontalBarChartComponent } from '@shared-lib/chart-components/stacked-horizontal-bar-chart/stacked-horizontal-bar-chart.component';
 import { MultiLevelComparisonChartComponent } from '@shared-lib/chart-components/multi-level-comparison-chart/multi-level-comparison-chart.component';
 import { ClusteredBarComponent } from '@shared-lib/chart-components/clustered-bar-chart/clustered-bar-chart.component';
+import { BarLine } from '@shared-lib/chart-components/bar-line/bar-line';
+import { MbarMline } from '@shared-lib/chart-components/mbar-mline/mbar-mline';
+import { Notes } from '@shared-lib/global-components/notes/notes';
 
 @Injectable({
   providedIn: 'root'
@@ -81,9 +84,6 @@ export class ChartRendererService {
       case 'stacked-area-chart':
         component = StackedAreaChartComponent;
         break;
-        case 'clustered-bar-chart':
-        component = ClusteredBarComponent;
-        break;
       case 'waterfall-chart':
         component = WaterfallChartComponent;
         break;
@@ -113,9 +113,6 @@ export class ChartRendererService {
         break;
       case 'input-box':
         component = InputBoxComponent;
-        break;
-      case 'multi-level-comparison-chart':
-        component = MultiLevelComparisonChartComponent;
         break;
       // case 'configurable-form':
       //   component = ConfigurableFormComponent;
@@ -157,8 +154,24 @@ export class ChartRendererService {
                 break;    
       case 'stacked-horizontal-bar-chart':
                 component = StackedHorizontalBarChartComponent;
-                break;                
+                break;  
+      case 'multi-level-comparison-chart':
+        component = MultiLevelComparisonChartComponent;
+        break;
+        case 'clustered-bar-chart':
+        component = ClusteredBarComponent;
+        break;      
+      case 'bar-line':
+                      component = BarLine;
+                      break;
+      case 'mbar-mline':
+                component = MbarMline;
+                break;  
+                case 'notes':
+                  component = Notes;
+                  break;                                  
       default:
+
 
         console.error(`Unknown chart type: ${type}`);
         return;
