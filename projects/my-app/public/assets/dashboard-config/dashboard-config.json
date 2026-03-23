@@ -961,6 +961,7 @@
                         "widget-mixed-stackbar-chart",
                         "widget-stacked-horizontal-bar-chart"
                     ],
+                    "enableYAxisClick": true,
                     "enableLabelClick": true,
                     "labelKey": "quarter",
                     "labelListener": [
