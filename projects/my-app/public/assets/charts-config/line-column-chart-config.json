@@ -1,7 +1,32 @@
 {
-  "data": {
-    "years": ["2025", "2026", "2027", "2028"],
-    "sales": [17588, 18301, 19043, 19816],
-    "opportunity": ["", 4.06, 4.06, 4.06]
-  }
+  "requestData": {
+    "year": ["2016"]
+  },
+  "responseList": [
+    {
+      "data": [
+        {
+          "data": {
+            "years": ["2025", "2026", "2027", "2028"],
+            "sales": [17588, 18301, 19043, 19816],
+            "opportunity": ["", 4.06, 4.06, 4.06]
+          }
+        }
+      ]
+    }
+  ],
+  "entity": "engine_sales_data_latest",
+  "batchId": "test",
+  "workflowId": "ABC-123",
+  "endpoints": [
+    {
+      "functionName": "SalesByRegionBar",
+      "version": "1.0"
+    }
+  ],
+  "version": "1.0",
+  "businessId": "F24B074326854457A0A506C242E83C1D-engine_sales_data_latest-1770837578220",
+  "commitOffset": 32640,
+  "error": null,
+  "commitStatus": "COMMIT_ROLLBACK"
 }

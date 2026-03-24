@@ -1,9 +1,34 @@
 {
-    "Average Margin % (2023)": 66.40552058933572,
-    "Average Margin % (2024)": 66.05705273555188,
-    "Average Margin % (2025)": 67.15602745818389,
-    "totalRecords": 3,
-    "totalPages": 1,
-    "currentPage": 0,
-    "pageSize": 1000
+  "requestData": {
+    "year": ["2016"]
+  },
+  "responseList": [
+    {
+      "data": [
+        {
+          "Average Margin % (2023)": 66.40552058933572,
+          "Average Margin % (2024)": 66.05705273555188,
+          "Average Margin % (2025)": 67.15602745818389,
+          "totalRecords": 3,
+          "totalPages": 1,
+          "currentPage": 0,
+          "pageSize": 1000
+        }
+      ]
+    }
+  ],
+  "entity": "engine_sales_data_latest",
+  "batchId": "test",
+  "workflowId": "ABC-123",
+  "endpoints": [
+    {
+      "functionName": "SalesByRegionBar",
+      "version": "1.0"
+    }
+  ],
+  "version": "1.0",
+  "businessId": "F24B074326854457A0A506C242E83C1D-engine_sales_data_latest-1770837578220",
+  "commitOffset": 32640,
+  "error": null,
+  "commitStatus": "COMMIT_ROLLBACK"
 }
