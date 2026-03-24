@@ -60,6 +60,7 @@
             "colorSyncEnabled": true
           },
           "xAxis": "quarter",
+          "enableYAxisClick": true,
           "enableColorConsistency": true,
           "enableLegendClick": true,
           "legendKey": "category",
@@ -406,6 +407,7 @@
           "categoryKey": "month",
           "valueKey": "value",
           "filterKey": "month",
+          "enableYAxisClick": true,
           "chartConfig": {
             "tooltip": {
               "autoCapitalizeKeys": true,

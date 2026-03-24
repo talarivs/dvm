@@ -75,6 +75,7 @@
           ],
           "height": "250px",
           "enableColorConsistency": true,
+          "enableYAxisClick": true,
           "enableLegendClick": true,
           "legendKey": "category",
           "legendListener": [
@@ -458,6 +459,7 @@
           ],
           "height": "250px",
           "enableColorConsistency": true,
+          "enableYAxisClick": true,
           "enableLegendClick": true,
           "legendKey": "value",
           "legendListener": [
