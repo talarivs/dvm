@@ -1,99 +1,124 @@
 {
-    "data": [
+  "requestData": {
+    "year": ["2016"]
+  },
+  "responseList": [
+    {
+      "data": [
         {
-            "year": 2023,
-            "quarter": "Q1",
-            "margin": 2.172500604100006E8,
-            "total": 2.172500604100006E8,
-            "percentage": 67.53378033126343
-        },
-        {
-            "year": 2023,
-            "quarter": "Q2",
-            "margin": 2.0178462692E8,
-            "total": 2.0178462692E8,
-            "percentage": 66.30829483479333
-        },
-        {
-            "year": 2023,
-            "quarter": "Q3",
-            "margin": 1.8969972164000005E8,
-            "total": 1.8969972164000005E8,
-            "percentage": 66.08163624148996
-        },
-        {
-            "year": 2023,
-            "quarter": "Q4",
-            "margin": 1.664965323100004E8,
-            "total": 1.664965323100004E8,
-            "percentage": 65.4604066087728
-        },
-        {
-            "year": 2024,
-            "quarter": "Q1",
-            "margin": 2.0378447983000016E8,
-            "total": 2.0378447983000016E8,
-            "percentage": 66.9877707573216
-        },
-        {
-            "year": 2024,
-            "quarter": "Q2",
-            "margin": 2.0945003733999997E8,
-            "total": 2.0945003733999997E8,
-            "percentage": 66.40460383946252
-        },
-        {
-            "year": 2024,
-            "quarter": "Q3",
-            "margin": 2.109957749000001E8,
-            "total": 2.109957749000001E8,
-            "percentage": 65.7695452827369
-        },
-        {
-            "year": 2024,
-            "quarter": "Q4",
-            "margin": 2.010109128799997E8,
-            "total": 2.010109128799997E8,
-            "percentage": 65.08401081761168
-        },
-        {
-            "year": 2025,
-            "quarter": "Q1",
-            "margin": 2.1975037524000084E8,
-            "total": 2.1975037524000084E8,
-            "percentage": 66.60279777099285
-        },
-        {
-            "year": 2025,
-            "quarter": "Q2",
-            "margin": 2.26811957E8,
-            "total": 2.26811957E8,
-            "percentage": 68.39307530444727
-        },
-        {
-            "year": 2025,
-            "quarter": "Q3",
-            "margin": 2.10372406400001E8,
-            "total": 2.10372406400001E8,
-            "percentage": 66.78125649173333
-        },
-        {
-            "year": 2025,
-            "quarter": "Q4",
-            "margin": 2.03591342E8,
-            "total": 2.03591342E8,
-            "percentage": 66.79627883103392
-        },
-        {
-            "year": 2026,
-            "quarter": "Q1",
-            "margin": 1.4249124346000007E8,
-            "total": 1.4249124346000007E8,
-            "percentage": 68.67408192791912
+          "data": [
+            {
+              "year": 2023,
+              "quarter": "Q1",
+              "margin": 2.172500604100006e8,
+              "total": 2.172500604100006e8,
+              "percentage": 67.53378033126343
+            },
+            {
+              "year": 2023,
+              "quarter": "Q2",
+              "margin": 2.0178462692e8,
+              "total": 2.0178462692e8,
+              "percentage": 66.30829483479333
+            },
+            {
+              "year": 2023,
+              "quarter": "Q3",
+              "margin": 1.8969972164000005e8,
+              "total": 1.8969972164000005e8,
+              "percentage": 66.08163624148996
+            },
+            {
+              "year": 2023,
+              "quarter": "Q4",
+              "margin": 1.664965323100004e8,
+              "total": 1.664965323100004e8,
+              "percentage": 65.4604066087728
+            },
+            {
+              "year": 2024,
+              "quarter": "Q1",
+              "margin": 2.0378447983000016e8,
+              "total": 2.0378447983000016e8,
+              "percentage": 66.9877707573216
+            },
+            {
+              "year": 2024,
+              "quarter": "Q2",
+              "margin": 2.0945003733999997e8,
+              "total": 2.0945003733999997e8,
+              "percentage": 66.40460383946252
+            },
+            {
+              "year": 2024,
+              "quarter": "Q3",
+              "margin": 2.109957749000001e8,
+              "total": 2.109957749000001e8,
+              "percentage": 65.7695452827369
+            },
+            {
+              "year": 2024,
+              "quarter": "Q4",
+              "margin": 2.010109128799997e8,
+              "total": 2.010109128799997e8,
+              "percentage": 65.08401081761168
+            },
+            {
+              "year": 2025,
+              "quarter": "Q1",
+              "margin": 2.1975037524000084e8,
+              "total": 2.1975037524000084e8,
+              "percentage": 66.60279777099285
+            },
+            {
+              "year": 2025,
+              "quarter": "Q2",
+              "margin": 2.26811957e8,
+              "total": 2.26811957e8,
+              "percentage": 68.39307530444727
+            },
+            {
+              "year": 2025,
+              "quarter": "Q3",
+              "margin": 2.10372406400001e8,
+              "total": 2.10372406400001e8,
+              "percentage": 66.78125649173333
+            },
+            {
+              "year": 2025,
+              "quarter": "Q4",
+              "margin": 2.03591342e8,
+              "total": 2.03591342e8,
+              "percentage": 66.79627883103392
+            },
+            {
+              "year": 2026,
+              "quarter": "Q1",
+              "margin": 1.4249124346000007e8,
+              "total": 1.4249124346000007e8,
+              "percentage": 68.67408192791912
+            }
+          ],
+          "totalRecords": 13,
+          "totalPages": 1,
+          "currentPage": 0,
+          "pageSize": 1000
         }
-    ],
-    "totalRecords": 13,
-    "totalPages": 1,
-    "currentPage": 0,
-    "pageSize": 1000
+      ]
+    }
+  ],
+  "entity": "engine_sales_data_latest",
+  "batchId": "test",
+  "workflowId": "ABC-123",
+  "endpoints": [
+    {
+      "functionName": "SalesByRegionBar",
+      "version": "1.0"
+    }
+  ],
+  "version": "1.0",
+  "businessId": "F24B074326854457A0A506C242E83C1D-engine_sales_data_latest-1770837578220",
+  "commitOffset": 32640,
+  "error": null,
+  "commitStatus": "COMMIT_ROLLBACK"
 }

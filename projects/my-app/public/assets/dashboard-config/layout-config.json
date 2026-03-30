@@ -141,8 +141,9 @@
           "title": "Opprtunity by Segment and Customer",
           "class": "col-12 col-md-10 col-sm-12 col-lg-6",
           "apiUrl": "assets/charts-config/waterfall-chart-config.json",
-          "xAxis": "data.category",
-          "series": "data.series"
+          "method": "post",
+          "dataKey": "waterfall",
+          "filterKey": "name"
         },
         {
           "title": "Opprtunity",
@@ -193,9 +194,11 @@
                   "title": "Sales Overview",
                   "class": " col-12 col-md-6 col-sm-12 col-lg-6",
                   "apiUrl": "assets/charts-config/bar-chart-config.json",
-                  "xAxis": "data.category",
-                  "yAxis": "value",
-                  "series": "data.value"
+                  "method": "post",
+                  "dataKey": "bar",
+                  "categoryKey": "quarter",
+                  "valueKey": "value",
+                  "filterKey": "quarter"
                 },
                 {
                   "widgetId": "widget9",
@@ -203,9 +206,11 @@
                   "title": "Sales Overview",
                   "class": " col-12 col-md-6 col-sm-12 col-lg-6",
                   "apiUrl": "assets/charts-config/bar-chart-config.json",
-                  "xAxis": "data.category",
-                  "yAxis": "value",
-                  "series": "data.value"
+                  "method": "post",
+                  "dataKey": "bar",
+                  "categoryKey": "quarter",
+                  "valueKey": "value",
+                  "filterKey": "quarter"
                 }
               ]
             }

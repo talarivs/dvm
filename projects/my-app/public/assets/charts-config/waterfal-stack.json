@@ -1,23 +1,48 @@
 {
-    "base": {
-        "pid": 7154.43,
-        "dbu_prices": {
-            "dbu_current_price": 9604.43,
-            "dbu_proposed_price": 10100.19767957
-        },
-        "final_prices": {
-            "current_price": 11102.013883,
-            "proposed_price": 13131.110423666665
+  "requestData": {
+    "year": ["2016"]
+  },
+  "responseList": [
+    {
+      "data": [
+        {
+          "base": {
+            "pid": 7154.43,
+            "dbu_prices": {
+              "dbu_current_price": 9604.43,
+              "dbu_proposed_price": 10100.19767957
+            },
+            "final_prices": {
+              "current_price": 11102.013883,
+              "proposed_price": 13131.110423666665
+            }
+          },
+          "series": {
+            "aco": 2450.0,
+            "ebu_disc": 0.0,
+            "ces_dn": 0.0,
+            "ces_disc": 0.0,
+            "ebu_ces_imp": 495.7676795699999,
+            "dbu_mar": 1497.583883,
+            "dbu_imp": 1533.3288610966667
+          },
+          "price_change": 0.18276833032183518
         }
-    },
-    "series": {
-        "aco": 2450.0,
-        "ebu_disc": 0.0,
-        "ces_dn": 0.0,
-        "ces_disc": 0.0,
-        "ebu_ces_imp": 495.7676795699999,
-        "dbu_mar": 1497.583883,
-        "dbu_imp": 1533.3288610966667
-    },
-    "price_change": 0.18276833032183518
+      ]
+    }
+  ],
+  "entity": "engine_sales_data_latest",
+  "batchId": "test",
+  "workflowId": "ABC-123",
+  "endpoints": [
+    {
+      "functionName": "SalesByRegionBar",
+      "version": "1.0"
+    }
+  ],
+  "version": "1.0",
+  "businessId": "F24B074326854457A0A506C242E83C1D-engine_sales_data_latest-1770837578220",
+  "commitOffset": 32640,
+  "error": null,
+  "commitStatus": "COMMIT_ROLLBACK"
 }

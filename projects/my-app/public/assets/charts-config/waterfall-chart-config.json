@@ -1,29 +1,54 @@
 {
-  "data": {
-    "category": ["Nov 1", "Nov 2", "Nov 3", "Nov 4", "Nov 5", "Nov 6", "Nov 7"],
-    "series": [
-      {
-        "name": "Placeholder",
-        "type": "bar",
-        "stack": "Total",
-        "silent": true,
-        "itemStyle": { "borderColor": "transparent", "color": "transparent" },
-        "data": [0, 800, 1100, 1300, 1250, 1250, 1400]
-      },
-      {
-        "name": "Income",
-        "type": "bar",
-        "stack": "Total",
-        "label": { "show": true, "position": "top" },
-        "data": [800, 300, 200, "-", "-", 150, 200]
-      },
-      {
-        "name": "Expenses",
-        "type": "bar",
-        "stack": "Total",
-        "label": { "show": true, "position": "bottom" },
-        "data": ["-", "-", "-", 100, 150, "-", "-"]
-      }
-    ]
-  }
+  "requestData": {
+    "year": ["2016"]
+  },
+  "responseList": [
+    {
+      "data": [
+        {
+          "waterfall": {
+            "category": ["Nov 1", "Nov 2", "Nov 3", "Nov 4", "Nov 5", "Nov 6", "Nov 7"],
+            "series": [
+              {
+                "name": "Placeholder",
+                "type": "bar",
+                "stack": "Total",
+                "silent": true,
+                "itemStyle": { "borderColor": "transparent", "color": "transparent" },
+                "data": [0, 800, 1100, 1300, 1250, 1250, 1400]
+              },
+              {
+                "name": "Income",
+                "type": "bar",
+                "stack": "Total",
+                "label": { "show": true, "position": "top" },
+                "data": [800, 300, 200, "-", "-", 150, 200]
+              },
+              {
+                "name": "Expenses",
+                "type": "bar",
+                "stack": "Total",
+                "label": { "show": true, "position": "bottom" },
+                "data": ["-", "-", "-", 100, 150, "-", "-"]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "entity": "engine_sales_data_latest",
+  "batchId": "test",
+  "workflowId": "ABC-123",
+  "endpoints": [
+    {
+      "functionName": "SalesByRegionBar",
+      "version": "1.0"
+    }
+  ],
+  "version": "1.0",
+  "businessId": "F24B074326854457A0A506C242E83C1D-engine_sales_data_latest-1770837578220",
+  "commitOffset": 32640,
+  "error": null,
+  "commitStatus": "COMMIT_ROLLBACK"
 }

@@ -1,59 +1,84 @@
 {
-  "data": [
+  "requestData": {
+    "year": ["2016"]
+  },
+  "responseList": [
     {
-      "name": "Sales",
-      "value": 9000,
-      "children": [
-        { "name": "Online", "value": 5000 },
-        { "name": "Offline", "value": 4000 }
-      ]
-    },
-    {
-      "name": "Marketing",
-      "value": 8000,
-      "children": [
-        { "name": "SEO", "value": 3000 },
-        { "name": "Social Media", "value": 2500 },
-        { "name": "Email Campaigns", "value": 1500 },
-        { "name": "TV Ads", "value": 1000 }
-      ]
-    },
-    {
-      "name": "Operations",
-      "value": 7000,
-      "children": [
-        { "name": "Logistics", "value": 3000 },
-        { "name": "Customer Support", "value": 2000 },
-        { "name": "Procurement", "value": 2000 }
-      ]
-    },
-    {
-      "name": "Product",
-      "value": 10000,
-      "children": [
-        { "name": "Development", "value": 5000 },
-        { "name": "QA", "value": 2000 },
-        { "name": "UI/UX", "value": 1500 },
-        { "name": "Product Management", "value": 1500 }
-      ]
-    },
-    {
-      "name": "HR",
-      "value": 3000,
-      "children": [
-        { "name": "Recruitment", "value": 1200 },
-        { "name": "Training", "value": 1000 },
-        { "name": "Employee Engagement", "value": 800 }
-      ]
-    },
-    {
-      "name": "Finance",
-      "value": 6000,
-      "children": [
-        { "name": "Budgeting", "value": 2500 },
-        { "name": "Accounting", "value": 2000 },
-        { "name": "Audit", "value": 1500 }
+      "data": [
+        {
+          "treemap": [
+            {
+              "name": "Sales",
+              "value": 9000,
+              "children": [
+                { "name": "Online", "value": 5000 },
+                { "name": "Offline", "value": 4000 }
+              ]
+            },
+            {
+              "name": "Marketing",
+              "value": 8000,
+              "children": [
+                { "name": "SEO", "value": 3000 },
+                { "name": "Social Media", "value": 2500 },
+                { "name": "Email Campaigns", "value": 1500 },
+                { "name": "TV Ads", "value": 1000 }
+              ]
+            },
+            {
+              "name": "Operations",
+              "value": 7000,
+              "children": [
+                { "name": "Logistics", "value": 3000 },
+                { "name": "Customer Support", "value": 2000 },
+                { "name": "Procurement", "value": 2000 }
+              ]
+            },
+            {
+              "name": "Product",
+              "value": 10000,
+              "children": [
+                { "name": "Development", "value": 5000 },
+                { "name": "QA", "value": 2000 },
+                { "name": "UI/UX", "value": 1500 },
+                { "name": "Product Management", "value": 1500 }
+              ]
+            },
+            {
+              "name": "HR",
+              "value": 3000,
+              "children": [
+                { "name": "Recruitment", "value": 1200 },
+                { "name": "Training", "value": 1000 },
+                { "name": "Employee Engagement", "value": 800 }
+              ]
+            },
+            {
+              "name": "Finance",
+              "value": 6000,
+              "children": [
+                { "name": "Budgeting", "value": 2500 },
+                { "name": "Accounting", "value": 2000 },
+                { "name": "Audit", "value": 1500 }
+              ]
+            }
+          ]
+        }
       ]
     }
-  ]
+  ],
+  "entity": "engine_sales_data_latest",
+  "batchId": "test",
+  "workflowId": "ABC-123",
+  "endpoints": [
+    {
+      "functionName": "SalesByRegionBar",
+      "version": "1.0"
+    }
+  ],
+  "version": "1.0",
+  "businessId": "F24B074326854457A0A506C242E83C1D-engine_sales_data_latest-1770837578220",
+  "commitOffset": 32640,
+  "error": null,
+  "commitStatus": "COMMIT_ROLLBACK"
 }

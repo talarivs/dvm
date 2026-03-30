@@ -1,175 +1,111 @@
 {
-  "responseData": [
+  "requestData": {
+    "year": ["2016"]
+  },
+  "responseList": [
     {
-      "productId": "K38 Mining",
-      "drillDownTree": [
+      "data": [
         {
-          "name": "Product Fit for Market Score",
-          "score": 7.5,
-          "children": [
+          "responseData": [
             {
-              "name": "Compliance with KBFs",
-              "score": 6.96,
-              "children": [
+              "productId": "K38 Mining",
+              "drillDownTree": [
                 {
-                  "name": "TCO",
-                  "score": 7.22
+                  "name": "Product Fit for Market Score",
+                  "score": 7.5,
+                  "children": [
+                    {
+                      "name": "Compliance with KBFs",
+                      "score": 6.96,
+                      "children": [
+                        { "name": "TCO", "score": 7.22 },
+                        { "name": "Affordability", "score": 6.89 },
+                        { "name": "Availability", "score": 8.22 },
+                        { "name": "Sustainability", "score": 4.78 },
+                        { "name": "Productivity", "score": 7.67 }
+                      ]
+                    },
+                    {
+                      "name": "Lead Times",
+                      "score": 5.0,
+                      "children": [
+                        { "name": "Actual Lead Time (weeks)", "score": 13.0 },
+                        { "name": "Market Expected Lead Time (weeks)", "score": 12.0 }
+                      ]
+                    },
+                    {
+                      "name": "Quality Costs as % of Sales Score",
+                      "score": 10.0,
+                      "children": [
+                        { "name": "Reactive Cost ($M)", "score": 0.0 },
+                        { "name": "Warranty Cost ($M)", "score": 0.08 },
+                        { "name": "Proactive Cost ($M)", "score": 0.0 },
+                        { "name": "Actual Revenue ($M)", "score": 15.14 },
+                        { "name": "Quality as % of Sale", "score": 0.53 }
+                      ]
+                    }
+                  ]
                 },
                 {
-                  "name": "Affordability",
-                  "score": 6.89
-                },
-                {
-                  "name": "Availability",
-                  "score": 8.22
-                },
-                {
-                  "name": "Sustainability",
-                  "score": 4.78
-                },
-                {
-                  "name": "Productivity",
-                  "score": 7.67
-                }
-              ]
-            },
-            {
-              "name": "Lead Times",
-              "score": 5.0,
-              "children": [
-                {
-                  "name": "Actual Lead Time (weeks)",
-                  "score": 13.0
-                },
-                {
-                  "name": "Market Expected Lead Time (weeks)",
-                  "score": 12.0
-                }
-              ]
-            },
-            {
-              "name": "Quality Costs as % of Sales Score",
-              "score": 10.0,
-              "children": [
-                {
-                  "name": "Reactive Cost ($M)",
-                  "score": 0.0
-                },
-                {
-                  "name": "Warranty Cost ($M)",
-                  "score": 0.08
-                },
-                {
-                  "name": "Proactive Cost ($M)",
-                  "score": 0.0
-                },
-                {
-                  "name": "Actual Revenue ($M)",
-                  "score": 15.14
-                },
-                {
-                  "name": "Quality as % of Sale",
-                  "score": 0.53
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "name": "Financial & Strategic Significance Score",
-          "score": 8.6,
-          "children": [
-            {
-              "name": "Revenue ($M)",
-              "score": 7.0,
-              "children": [
-                {
-                  "name": "Actual Revenue ($M)",
-                  "score": 15.14
-                },
-                {
-                  "name": "Forecasted Revenue ($M)",
-                  "score": 7.04
-                }
-              ]
-            },
-            {
-              "name": "Revenue as % of Forecasted revenue",
-              "score": 10.0,
-              "children": [
-                {
-                  "name": "Revenue %",
-                  "score": 215.06
-                }
-              ]
-            },
-            {
-              "name": "Aftermarket revenue",
-              "score": 1.0,
-              "children": [
-                {
-                  "name": "Actual Aftermarket Revenue ($M)",
-                  "score": 2.87
-                },
-                {
-                  "name": "Forecasted Aftermarket Revenue ($M)",
-                  "score": 3.4
-                }
-              ]
-            },
-            {
-              "name": "Aftermarket revenue as % of Forecasted aftermarket revenue",
-              "score": 8.0,
-              "children": [
-                {
-                  "name": "Aftermarket Revenue %",
-                  "score": 84.41
-                }
-              ]
-            },
-            {
-              "name": "Profitability / FF GM % (New Engines)",
-              "score": 10.0,
-              "children": [
-                {
-                  "name": "Profitability %",
-                  "score": 51.75
-                }
-              ]
-            },
-            {
-              "name": "Product Cost $/HP (Reactive Cost)",
-              "score": 10.0,
-              "children": [
-                {
-                  "name": "Quarter $/HP",
-                  "score": 49.55
-                },
-                {
-                  "name": "Base $/HP",
-                  "score": 54.69
-                },
-                {
-                  "name": "Product Cost % Difference",
-                  "score": -9.4
-                },
-                {
-                  "name": "Certification Config",
-                  "score": "CONS-Non-Certified-SS-1200"
-                }
-              ]
-            },
-            {
-              "name": "Strategic Importance",
-              "score": 10.0,
-              "children": [
-                {
-                  "name": "Largest OEM",
-                  "score": "XUZHOU CONSTRUCTION MACHINERY BONDED CO LTD"
-                },
-                {
-                  "name": "Key Market",
-                  "score": "Yes"
+                  "name": "Financial & Strategic Significance Score",
+                  "score": 8.6,
+                  "children": [
+                    {
+                      "name": "Revenue ($M)",
+                      "score": 7.0,
+                      "children": [
+                        { "name": "Actual Revenue ($M)", "score": 15.14 },
+                        { "name": "Forecasted Revenue ($M)", "score": 7.04 }
+                      ]
+                    },
+                    {
+                      "name": "Revenue as % of Forecasted revenue",
+                      "score": 10.0,
+                      "children": [
+                        { "name": "Revenue %", "score": 215.06 }
+                      ]
+                    },
+                    {
+                      "name": "Aftermarket revenue",
+                      "score": 1.0,
+                      "children": [
+                        { "name": "Actual Aftermarket Revenue ($M)", "score": 2.87 },
+                        { "name": "Forecasted Aftermarket Revenue ($M)", "score": 3.4 }
+                      ]
+                    },
+                    {
+                      "name": "Aftermarket revenue as % of Forecasted aftermarket revenue",
+                      "score": 8.0,
+                      "children": [
+                        { "name": "Aftermarket Revenue %", "score": 84.41 }
+                      ]
+                    },
+                    {
+                      "name": "Profitability / FF GM % (New Engines)",
+                      "score": 10.0,
+                      "children": [
+                        { "name": "Profitability %", "score": 51.75 }
+                      ]
+                    },
+                    {
+                      "name": "Product Cost $/HP (Reactive Cost)",
+                      "score": 10.0,
+                      "children": [
+                        { "name": "Quarter $/HP", "score": 49.55 },
+                        { "name": "Base $/HP", "score": 54.69 },
+                        { "name": "Product Cost % Difference", "score": -9.4 },
+                        { "name": "Certification Config", "score": "CONS-Non-Certified-SS-1200" }
+                      ]
+                    },
+                    {
+                      "name": "Strategic Importance",
+                      "score": 10.0,
+                      "children": [
+                        { "name": "Largest OEM", "score": "XUZHOU CONSTRUCTION MACHINERY BONDED CO LTD" },
+                        { "name": "Key Market", "score": "Yes" }
+                      ]
+                    }
+                  ]
                 }
               ]
             }
@@ -177,5 +113,19 @@
         }
       ]
     }
-  ]
+  ],
+  "entity": "engine_sales_data_latest",
+  "batchId": "test",
+  "workflowId": "ABC-123",
+  "endpoints": [
+    {
+      "functionName": "SalesByRegionBar",
+      "version": "1.0"
+    }
+  ],
+  "version": "1.0",
+  "businessId": "F24B074326854457A0A506C242E83C1D-engine_sales_data_latest-1770837578220",
+  "commitOffset": 32640,
+  "error": null,
+  "commitStatus": "COMMIT_ROLLBACK"
 }

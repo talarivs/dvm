@@ -1,6 +1,35 @@
 {
-  "data": {
-    "category": ["Q1 2024", "Q2 2024", "Q3 2024", "Q1 2025", "Q2 2025", "Q3 2025"],
-    "value": [1100, 2100, 1300, 1400, 2300, 1600]
-  }
+  "requestData": {
+    "year": ["2016"]
+  },
+  "responseList": [
+    {
+      "data": [
+        {
+          "bar": [
+            { "quarter": "Q1 2024", "value": 1100 },
+            { "quarter": "Q2 2024", "value": 2100 },
+            { "quarter": "Q3 2024", "value": 1300 },
+            { "quarter": "Q1 2025", "value": 1400 },
+            { "quarter": "Q2 2025", "value": 2300 },
+            { "quarter": "Q3 2025", "value": 1600 }
+          ]
+        }
+      ]
+    }
+  ],
+  "entity": "engine_sales_data_latest",
+  "batchId": "test",
+  "workflowId": "ABC-123",
+  "endpoints": [
+    {
+      "functionName": "SalesByRegionBar",
+      "version": "1.0"
+    }
+  ],
+  "version": "1.0",
+  "businessId": "F24B074326854457A0A506C242E83C1D-engine_sales_data_latest-1770837578220",
+  "commitOffset": 32640,
+  "error": null,
+  "commitStatus": "COMMIT_ROLLBACK"
 }
