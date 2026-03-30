@@ -1096,6 +1096,8 @@
           "type": "generic-table",
           "title": "Generic Table (global filter only)",
           "class": "col-12 col-md-6 col-sm-12 col-lg-4",
+          "freezeColumn": true,
+          "freezeRow": true,
           "apiUrl": "assets/charts-config/table-data.json",
           "method": "post",
           "dataKey": "tableRows",

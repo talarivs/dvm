@@ -109,6 +109,8 @@
           "type": "table",
           "class": "col-12 col-md-5 col-sm-12 col-lg-6",
           "title": "cspec-table",
+          "freezeColumn": true,
+          "freezeRow": true,
           "apiUrl": "/off_highway/dashboard/customerSpec/Sales",
           "headerColumns": [
             { "key": "customer_spec", "label": "Customer\nSpec" },
