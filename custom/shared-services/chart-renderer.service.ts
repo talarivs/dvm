@@ -44,6 +44,7 @@ import { ClusteredBarComponent } from '@shared-lib/chart-components/clustered-ba
 import { BarLine } from '@shared-lib/chart-components/bar-line/bar-line';
 import { MbarMline } from '@shared-lib/chart-components/mbar-mline/mbar-mline';
 import { Notes } from '@shared-lib/global-components/notes/notes';
+import { GanttChartComponent } from '@shared-lib/chart-components/gantt-chart/gantt-chart.component';
 
 @Injectable({
   providedIn: 'root'
@@ -169,7 +170,10 @@ export class ChartRendererService {
                 break;  
                 case 'notes':
                   component = Notes;
-                  break;                                  
+                  break;  
+      case 'gantt-chart':
+                component = GanttChartComponent;
+                break;                                            
       default:
 
 

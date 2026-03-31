@@ -1088,8 +1088,60 @@
         }
       ]
     },
-    {
+      {
       "id": "row5",
+      "columns": [
+        {
+          "widgetId": "widget-data1-gantt",
+          "type": "gantt-chart",
+          "title": "Product Roadmap Gantt Chart",
+          "class": "col-12 col-md-6 col-sm-12 col-lg-12",
+          "apiUrl": "assets/charts-config/gantt-chart-config.json",
+          "method": "post",
+          "height": "550px",
+          "xAxis": "timeline",
+          "chartConfig": {
+            "taskPath": "data",
+            "timelineMode": "monthly",
+            "upperTimelineMode": "yearly",
+            "timelineStep": 1,
+            "colorBy": "status",
+            "taskLabelWidth": 300,
+            "taskLabelFontSize": 10,
+            "timelineLabelFontSize": 10,
+            "upperTimelineLabelFontSize": 8,
+            "progressLabelFontSize": 10,
+            "rowLabelMode": "group-task",
+            "showLegend": true,
+            "showProgressTrack": true,
+            "showProgressLabel": true,
+             "colorMap": {                                                                                                                     
+    "Complete": "#2f855a",                                                                                                          
+    "In Progress": "#dd6b20",                                                                                                       
+    "Planned": "#2b6cb0"                                                                                                            
+  }   
+          },
+          "taskNameKey": "task",
+          "startKey": "startDate",
+          "endKey": "endDate",
+          "groupKey": "track",
+          "statusKey": "status",
+          "ownerKey": "owner",
+          "progressKey": "progress",
+          "enableColorConsistency": false,
+          "enableLegendClick": false,
+          "legendKey": "status",
+          "legendListener": [],
+          "enableLabelClick": true,
+          "labelKey": "task",
+          "labelListener": [],
+          "isMultiSelect": true
+        }
+        
+      ]
+    },
+    {
+      "id": "row6",
       "columns": [
         {
           "widgetId": "widget-generic-table",
@@ -1222,6 +1274,7 @@
         
       ]
     }
+  
   ]
 }
 
