@@ -38,6 +38,9 @@
           "categoryKey": "quarter",
           "valueKey": "value",
           "filterKey": "category",
+          "listenerFilterKeys": {
+            "widget-pie": { "name": "quarter", "points": "value" }
+          },
           "chartConfig": {
             "tooltip": {
               "autoCapitalizeKeys": true,
@@ -131,6 +134,10 @@
           "categoryKey": "abo_group_name_c",
           "valueKey": "net_sales",
           "filterKey": "abo_group_name_c",
+          "listenerFilterKeys": {
+            "widget-bar": ["abo_group_name_c", "region"],
+            "widget-line": ["abo_group_name_c", "total_margin"]
+          },
           "filterListner": "widget-waterfall",
           "defaultFilter": {
             "name": "All"
@@ -330,6 +337,13 @@
           "dataKey": "engineModels",
           "seriesKey": "engineModel",
           "filterKey": "year",
+
+          "listenerFilterKeys": {
+            "widget-bar": ["year", "quarter", "engineModel", "quarter"],
+            "widget-line": ["year", "value", "total"]
+          },
+
+
           "chartConfig": {
             "tooltip": {
               "autoCapitalizeKeys": true,

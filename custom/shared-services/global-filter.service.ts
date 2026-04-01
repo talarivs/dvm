@@ -16,6 +16,7 @@ export class CustomGlobalFilterService extends GlobalFilterService {
     widgetId?: string,
     emit: boolean = true,
     filterListener?: string,
+    listenerExtraParams?: { [widgetId: string]: { [key: string]: any } },
   ): void {
     const keys = Array.isArray(keyOrKeys)
       ? keyOrKeys
@@ -44,6 +45,7 @@ export class CustomGlobalFilterService extends GlobalFilterService {
         widgetId: this.widgetId,
         changedFilterKey: keys.length === 1 ? keys[0] : keys,
         filterListener,
+        ...(listenerExtraParams ? { listenerExtraParams } : {}),
       };
 
       this.filterSubject.next(filterData);
