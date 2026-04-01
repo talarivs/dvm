@@ -1,94 +1,122 @@
 {
-  "data": [
+  "requestData": {
+    "year": [
+      "2026",
+      "2027"
+    ]
+  },
+  "responseList": [
     {
-      "track": "Discovery",
-      "task": "Customer interviews and roadmap validation",
-      "startDate": "2026-01-06",
-      "endDate": "2026-02-14",
-      "status": "Complete",
-      "progress": 100,
-      "owner": "Product Strategy"
-    },
-    {
-      "track": "Foundation",
-      "task": "Design system v2 rollout",
-      "startDate": "2026-02-03",
-      "endDate": "2026-05-08",
-      "status": "In Progress",
-      "progress": 78,
-      "owner": "Experience Platform"
-    },
-    {
-      "track": "Core Platform",
-      "task": "Unified identity and access service",
-      "startDate": "2026-02-17",
-      "endDate": "2026-07-17",
-      "status": "In Progress",
-      "progress": 62,
-      "owner": "Platform Engineering"
-    },
-    {
-      "track": "Compliance",
-      "task": "SOC 2 evidence automation",
-      "startDate": "2026-03-02",
-      "endDate": "2026-11-27",
-      "status": "testing",
-      "progress": 45,
-      "owner": "Security"
-    },
-    {
-      "track": "Mobile Experience",
-      "task": "Offline mode beta",
-      "startDate": "2026-04-06",
-      "endDate": "2026-08-21",
-      "status": "Planned",
-      "progress": 18,
-      "owner": "Mobile Team"
-    },
-    {
-      "track": "AI Assist",
-      "task": "Recommendation engine alpha",
-      "startDate": "2026-05-11",
-      "endDate": "2026-09-18",
-      "status": "In Progress",
-      "progress": 55,
-      "owner": "Applied AI"
-    },
-    {
-      "track": "Growth",
-      "task": "Self-serve billing and plan management",
-      "startDate": "2026-06-01",
-      "endDate": "2026-10-30",
-      "status": "Planned",
-      "progress": 0,
-      "owner": "Growth Engineering"
-    },
-    {
-      "track": "Marketplace",
-      "task": "Partner integration toolkit",
-      "startDate": "2026-07-06",
-      "endDate": "2026-12-11",
-      "status": "Planned",
-      "progress": 10,
-      "owner": "Ecosystem"
-    },
-    {
-      "track": "Data Platform",
-      "task": "Event pipeline migration",
-      "startDate": "2026-08-03",
-      "endDate": "2027-02-12",
-      "status": "Planned",
-      "progress": 22,
-      "owner": "Data Platform"
-    },
-    {
-      "track": "Expansion",
-      "task": "Multi-region launch readiness",
-      "startDate": "2026-10-05",
-      "endDate": "2027-06-25",
-      "status": "Planned",
-      "progress": 5,
-      "owner": "Platform Operations"
+      "data": [
+        {
+          "ganttData": [
+            {
+              "track": "Discovery",
+              "task": "Customer interviews and roadmap validation",
+              "startDate": "2026-01-06",
+              "endDate": "2026-02-14",
+              "status": "Complete",
+              "progress": 100,
+              "owner": "Product Strategy"
+            },
+            {
+              "track": "Foundation",
+              "task": "Design system v2 rollout",
+              "startDate": "2026-02-03",
+              "endDate": "2026-05-08",
+              "status": "In Progress",
+              "progress": 78,
+              "owner": "Experience Platform"
+            },
+            {
+              "track": "Core Platform",
+              "task": "Unified identity and access service",
+              "startDate": "2026-02-17",
+              "endDate": "2026-07-17",
+              "status": "In Progress",
+              "progress": 62,
+              "owner": "Platform Engineering"
+            },
+            {
+              "track": "Compliance",
+              "task": "SOC 2 evidence automation",
+              "startDate": "2026-03-02",
+              "endDate": "2026-11-27",
+              "status": "testing",
+              "progress": 45,
+              "owner": "Security"
+            },
+            {
+              "track": "Mobile Experience",
+              "task": "Offline mode beta",
+              "startDate": "2026-04-06",
+              "endDate": "2026-08-21",
+              "status": "Planned",
+              "progress": 18,
+              "owner": "Mobile Team"
+            },
+            {
+              "track": "AI Assist",
+              "task": "Recommendation engine alpha",
+              "startDate": "2026-05-11",
+              "endDate": "2026-09-18",
+              "status": "In Progress",
+              "progress": 55,
+              "owner": "Applied AI"
+            },
+            {
+              "track": "Growth",
+              "task": "Self-serve billing and plan management",
+              "startDate": "2026-06-01",
+              "endDate": "2026-10-30",
+              "status": "Planned",
+              "progress": 0,
+              "owner": "Growth Engineering"
+            },
+            {
+              "track": "Marketplace",
+              "task": "Partner integration toolkit",
+              "startDate": "2026-07-06",
+              "endDate": "2026-12-11",
+              "status": "Planned",
+              "progress": 10,
+              "owner": "Ecosystem"
+            },
+            {
+              "track": "Data Platform",
+              "task": "Event pipeline migration",
+              "startDate": "2026-08-03",
+              "endDate": "2027-02-12",
+              "status": "Planned",
+              "progress": 22,
+              "owner": "Data Platform"
+            },
+            {
+              "track": "Expansion",
+              "task": "Multi-region launch readiness",
+              "startDate": "2026-10-05",
+              "endDate": "2027-06-25",
+              "status": "Planned",
+              "progress": 5,
+              "owner": "Platform Operations"
+            }
+          ]
+        }
+      ]
     }
-  ]
+  ],
+  "entity": "roadmap_data_2026_2027",
+  "batchId": "test",
+  "workflowId": "ABC-123",
+  "endpoints": [
+    {
+      "functionName": "getRoadmapDetails",
+      "version": "1.0"
+    }
+  ],
+  "version": "1.0",
+  "businessId": "F24B074326854457A0A506C242E83C1D-roadmap_data-1770837578220",
+  "commitOffset": 32640,
+  "error": null,
+  "commitStatus": "COMMIT_ROLLBACK"
 }
