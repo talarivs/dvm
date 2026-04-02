@@ -39,7 +39,8 @@
           "valueKey": "value",
           "filterKey": "category",
           "listenerFilterKeys": {
-            "widget-pie": { "name": "quarter", "points": "value" }
+           
+            "widget-pie": ["category","quarter", "value"]
           },
           "chartConfig": {
             "tooltip": {
