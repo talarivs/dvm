@@ -81,7 +81,6 @@
           "enableColorConsistency": true,
           "enableYAxisClick": true,
           "enableLegendClick": true,
-          "legendKey": "category",
           "legendListener": [
             "widget-donut",
             "widget-pie",
@@ -97,7 +96,6 @@
             "widget-generic-table"
           ],
           "enableLabelClick": true,
-          "labelKey": "category",
           "labelListener": [
             "widget-donut",
             "widget-pie",
@@ -194,7 +192,6 @@
           ],
           "enableColorConsistency": true,
           "enableLegendClick": true,
-          "legendKey": "abo_group_name_c",
           "legendListener": [
             "widget-bar",
             "widget-pie",
@@ -210,7 +207,6 @@
             "widget-generic-table"
           ],
           "enableLabelClick": true,
-          "labelKey": "abo_group_name_c",
           "labelListener": [
             "widget-bar",
             "widget-pie",
