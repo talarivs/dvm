@@ -304,6 +304,8 @@
           "type": "table-generic",
           "title": "Sales by Customer",
           "class": "col-12 col-md-6 col-sm-12 col-lg-6",
+          "freezeColumn": true,
+          "freezeRow": true,
           "isPagination": true,
           "pageSize": 6,
           "mockDataUrl": "assets/mock-data/sales-overview/sales-by-customer.json",

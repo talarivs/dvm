@@ -11,6 +11,7 @@
       "bar": [
         {
           "abo_group_name_c": "SOUTH EAST ASIA",
+          "region": "APAC",
           "total_margin": 34.86,
           "engine_units_trade": 0.0,
           "total_cost": 336673.65,
@@ -18,6 +19,7 @@
         },
         {
           "abo_group_name_c": "NORTH AMERICA",
+          "region": "NAM",
           "total_margin": 28.45,
           "engine_units_trade": 12500.0,
           "total_cost": 845672.90,
@@ -25,6 +27,7 @@
         },
         {
           "abo_group_name_c": "EUROPE",
+          "region": "EMEA",
           "total_margin": 31.12,
           "engine_units_trade": 9800.0,
           "total_cost": 654321.45,
@@ -32,6 +35,7 @@
         },
         {
           "abo_group_name_c": "LATIN AMERICA",
+          "region": "LATAM",
           "total_margin": 26.78,
           "engine_units_trade": 5400.0,
           "total_cost": 423890.10,
@@ -39,6 +43,7 @@
         },
         {
           "abo_group_name_c": "MIDDLE EAST",
+          "region": "MEA",
           "total_margin": 29.64,
           "engine_units_trade": 7200.0,
           "total_cost": 512450.00,
@@ -46,6 +51,7 @@
         },
         {
           "abo_group_name_c": "AFRICA",
+          "region": "AFR",
           "total_margin": 22.15,
           "engine_units_trade": 3100.0,
           "total_cost": 210345.75,

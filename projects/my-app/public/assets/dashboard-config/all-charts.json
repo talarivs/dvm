@@ -37,7 +37,11 @@
           "dataKey": "bar",
           "categoryKey": "quarter",
           "valueKey": "value",
-          "filterKey": "category",
+          "filterKey": "value",
+          "listenerFilterKeys": {
+           
+            "widget-donut": ["quarter"]
+          },
           "chartConfig": {
             "tooltip": {
               "autoCapitalizeKeys": true,
@@ -77,7 +81,6 @@
           "enableColorConsistency": true,
           "enableYAxisClick": true,
           "enableLegendClick": true,
-          "legendKey": "category",
           "legendListener": [
             "widget-donut",
             "widget-pie",
@@ -93,7 +96,6 @@
             "widget-generic-table"
           ],
           "enableLabelClick": true,
-          "labelKey": "category",
           "labelListener": [
             "widget-donut",
             "widget-pie",
@@ -130,7 +132,10 @@
           "apiUrl": "assets/charts-config/donut.json",
           "categoryKey": "abo_group_name_c",
           "valueKey": "net_sales",
-          "filterKey": "abo_group_name_c",
+          "filterKey": "region",
+          "listenerFilterKeys": {
+            "widget-line": ["total_margin"]
+          },
           "filterListner": "widget-waterfall",
           "defaultFilter": {
             "name": "All"
@@ -187,7 +192,6 @@
           ],
           "enableColorConsistency": true,
           "enableLegendClick": true,
-          "legendKey": "abo_group_name_c",
           "legendListener": [
             "widget-bar",
             "widget-pie",
@@ -203,7 +207,6 @@
             "widget-generic-table"
           ],
           "enableLabelClick": true,
-          "labelKey": "abo_group_name_c",
           "labelListener": [
             "widget-bar",
             "widget-pie",
@@ -330,6 +333,13 @@
           "dataKey": "engineModels",
           "seriesKey": "engineModel",
           "filterKey": "year",
+
+          "listenerFilterKeys": {
+            "widget-bar": ["year", "quarter", "engineModel", "quarter"],
+            "widget-line": ["year", "value", "total"]
+          },
+
+
           "chartConfig": {
             "tooltip": {
               "autoCapitalizeKeys": true,
@@ -1148,6 +1158,8 @@
           "type": "generic-table",
           "title": "Generic Table (global filter only)",
           "class": "col-12 col-md-6 col-sm-12 col-lg-4",
+          "freezeColumn": true,
+          "freezeRow": true,
           "apiUrl": "assets/charts-config/table-data.json",
           "method": "post",
           "dataKey": "tableRows",

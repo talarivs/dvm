@@ -161,6 +161,8 @@
           "type": "drill-down",
           "title": "Opprtunity by Segment and Customer",
           "class": "col-12 col-md-10 col-sm-12 col-lg-6",
+          "freezeColumn": true,
+          "freezeRow": true,
           "apiUrl": "/off_highway/dashboard/impactCustomer",
           "headers": [
             {

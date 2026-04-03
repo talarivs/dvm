@@ -22,6 +22,8 @@
                           "type": "dynamic-edit-table",
                           "class": "col-12 col-md-5 col-sm-12 col-lg-12",
                           "title": "cspec-table",
+                          "freezeColumn": true,
+                          "freezeRow": true,
                           "apiUrl": "/assets/charts-config/table-data.json",
                           "searchable": true,
                           "skipDefaultPayload":true

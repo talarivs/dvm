@@ -227,6 +227,8 @@
               "type": "editable-table",
               "title": "Opportunity Simulator Table",
               "class": "col-12",
+              "freezeColumn": true,
+              "freezeRow": true,
               "apiUrl": "/off_highway/dashboard/totalOpportunity/validate",
               "submitApiUrl": "/off_highway/dashboard/totalOpportunity/cagr",
               "useQueryParams": true,
