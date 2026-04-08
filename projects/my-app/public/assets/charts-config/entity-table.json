@@ -1,0 +1,73 @@
+{
+  "requestData": {
+    "entity": ["All"]
+  },
+  "responseList": [
+    {
+      "data": [
+        {
+          "data": [
+            {
+              "id": "ENT-001",
+              "entityName": "Global Manufacturing Corp",
+              "region": "North America",
+              "category": "Industrial",
+              "status": "Active",
+              "revenue": 2500000,
+              "lastModified": "2024-04-01"
+            },
+            {
+              "id": "ENT-002",
+              "entityName": "Euro Logistics Ltd",
+              "region": "Europe",
+              "category": "Services",
+              "status": "Active",
+              "revenue": 1850000,
+              "lastModified": "2024-03-28"
+            },
+            {
+              "id": "ENT-003",
+              "entityName": "APAC Tech Solutions",
+              "region": "Asia Pacific",
+              "category": "Technology",
+              "status": "Inactive",
+              "revenue": 920000,
+              "lastModified": "2024-03-15"
+            },
+            {
+              "id": "ENT-004",
+              "entityName": "LatAm Trade Group",
+              "region": "Latin America",
+              "category": "Industrial",
+              "status": "Pending",
+              "revenue": 740000,
+              "lastModified": "2024-04-05"
+            },
+            {
+              "id": "ENT-005",
+              "entityName": "Middle East Energy",
+              "region": "Middle East",
+              "category": "Energy",
+              "status": "Active",
+              "revenue": 4200000,
+              "lastModified": "2024-04-02"
+            },
+            {
+              "id": "ENT-006",
+              "entityName": "Nordic Marine",
+              "region": "Europe",
+              "category": "Marine",
+              "status": "Active",
+              "revenue": 1100000,
+              "lastModified": "2024-03-20"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "entity": "entity_management_data",
+  "version": "1.0",
+  "businessId": "B-ENTITY-MGMT-001",
+  "commitStatus": "COMMIT_SUCCESS"
+}
