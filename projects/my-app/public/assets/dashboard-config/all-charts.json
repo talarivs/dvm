@@ -121,7 +121,7 @@
         {
           "widgetId": "widget-donut",
           "type": "donut-chart",
-          "title": "Sales by Region",
+          "title": "Donut Chart",
           "class": "col-12 col-md-6 col-sm-12 col-lg-4",
           "height": "250px",
           "colStyle": "padding-left: 5px; padding-right: 5px;",
@@ -1157,7 +1157,7 @@
         {
           "widgetId": "widget-generic-table",
           "type": "generic-table",
-          "title": "Generic Table (global filter only)",
+          "title": "Generic Table ",
           "class": "col-12 col-md-6 col-sm-12 col-lg-4",
           "freezeColumn": true,
           "freezeRow": true,
@@ -1304,7 +1304,6 @@
     },
     {
       "id": "row7",
-      "title": "Mixed Stackbar & Stacked Horizontal Bar & Clustered Bar",
       "columns": [
         {
           "widgetId": "widget-mixed-stackbar-chart",
@@ -1472,7 +1471,6 @@
     },
     {
       "id": "row8",
-      "title": "Multi-Level Comparison Chart",
       "columns": [
         {
           "widgetId": "widget-multi-level-comparison-chart",
@@ -1539,14 +1537,13 @@
     },
     {
       "id": "row9",
-      "title": "Bar-Line, MBar-MLine & Number Stats",
       "columns": [
         {
           "widgetId": "widget-bar-line",
           "type": "bar-line",
           "title": "Bar-Line",
           "class": "col-12 col-md-6 col-sm-12 col-lg-4",
-          "height": "400px",
+        
           "apiUrl": "assets/charts-config/bar-line.json",
           "method": "get",
           "useQueryParams": true,
