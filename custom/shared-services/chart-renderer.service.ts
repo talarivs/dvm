@@ -45,6 +45,8 @@ import { BarLine } from '@shared-lib/chart-components/bar-line/bar-line';
 import { MbarMline } from '@shared-lib/chart-components/mbar-mline/mbar-mline';
 import { Notes } from '@shared-lib/global-components/notes/notes';
 import { GanttChartComponent } from '@shared-lib/chart-components/gantt-chart/gantt-chart.component';
+import { EntityManagementComponent } from '@shared-lib/chart-components/entity-management/entity-management.component';
+import { SideEntityFormComponent } from '@shared-lib/chart-components/side-entity-form/side-entity-form.component';
 
 @Injectable({
   providedIn: 'root'
@@ -173,7 +175,14 @@ export class ChartRendererService {
                   break;  
       case 'gantt-chart':
                 component = GanttChartComponent;
-                break;                                            
+                break;  
+       case 'entity-table':
+                      component = EntityManagementComponent;
+                      break;   
+                  case 'entity-form':
+                      component = SideEntityFormComponent;
+                      break;            
+
       default:
 
 
