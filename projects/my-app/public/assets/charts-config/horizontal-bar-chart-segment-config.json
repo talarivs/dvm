@@ -1,0 +1,245 @@
+{
+  "requestData": {
+    "name": "ALL"
+  },
+  "responseList": [
+    {
+      "data": [
+        {
+          "groups": [
+            {
+              "label": "Agriculture",
+              "filterValue": "Agriculture",
+              "segments": [
+                {
+                  "label": "Cummins",
+                  "value": 420,
+                  "color": "#0f766e"
+                },
+                {
+                  "label": "Non Cummins",
+                  "value": 580,
+                  "color": "#cbd5e1"
+                }
+              ],
+              "children": [
+                {
+                  "label": "Harvesters",
+                  "filterValue": "Harvesters",
+                  "segments": [
+                    {
+                      "label": "Cummins",
+                      "value": 160,
+                      "color": "#0f766e"
+                    },
+                    {
+                      "label": "Non Cummins",
+                      "value": 140,
+                      "color": "#cbd5e1"
+                    }
+                  ]
+                },
+                {
+                  "label": "Tractors",
+                  "filterValue": "Tractors",
+                  "segments": [
+                    {
+                      "label": "Cummins",
+                      "value": 120,
+                      "color": "#0f766e"
+                    },
+                    {
+                      "label": "Non Cummins",
+                      "value": 210,
+                      "color": "#cbd5e1"
+                    }
+                  ]
+                },
+                 {
+                  "label": "R and D",
+                  "filterValue": "R and D",
+                  "segments": [
+                    {
+                      "label": "Cummins",
+                      "value": 120,
+                      "color": "#0f766e"
+                    },
+                    {
+                      "label": "Non Cummins",
+                      "value": 210,
+                      "color": "#cbd5e1"
+                    }
+                  ]
+                },
+                 {
+                  "label": "Vector",
+                  "filterValue": "Vector",
+                  "segments": [
+                    {
+                      "label": "Cummins",
+                      "value": 120,
+                      "color": "#0f766e"
+                    },
+                    {
+                      "label": "Non Cummins",
+                      "value": 210,
+                      "color": "#cbd5e1"
+                    }
+                  ]
+                },
+                {
+                  "label": "Sprayers",
+                  "filterValue": "Sprayers",
+                  "segments": [
+                    {
+                      "label": "Cummins",
+                      "value": 140,
+                      "color": "#0f766e"
+                    },
+                    {
+                      "label": "Non Cummins",
+                      "value": 230,
+                      "color": "#cbd5e1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Construction",
+              "filterValue": "Construction",
+              "segments": [
+                {
+                  "label": "Cummins",
+                  "value": 560,
+                  "color": "#0f766e"
+                },
+                {
+                  "label": "Non Cummins",
+                  "value": 440,
+                  "color": "#cbd5e1"
+                }
+              ],
+              "children": [
+                {
+                  "label": "Excavators",
+                  "filterValue": "Excavators",
+                  "segments": [
+                    {
+                      "label": "Cummins",
+                      "value": 200,
+                      "color": "#0f766e"
+                    },
+                    {
+                      "label": "Non Cummins",
+                      "value": 120,
+                      "color": "#cbd5e1"
+                    }
+                  ]
+                },
+                {
+                  "label": "Loaders",
+                  "filterValue": "Loaders",
+                  "segments": [
+                    {
+                      "label": "Cummins",
+                      "value": 180,
+                      "color": "#0f766e"
+                    },
+                    {
+                      "label": "Non Cummins",
+                      "value": 140,
+                      "color": "#cbd5e1"
+                    }
+                  ]
+                },
+                {
+                  "label": "Graders",
+                  "filterValue": "Graders",
+                  "segments": [
+                    {
+                      "label": "Cummins",
+                      "value": 180,
+                      "color": "#0f766e"
+                    },
+                    {
+                      "label": "Non Cummins",
+                      "value": 180,
+                      "color": "#cbd5e1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Power Generation",
+              "filterValue": "Power Generation",
+              "segments": [
+                {
+                  "label": "Cummins",
+                  "value": 310,
+                  "color": "#0f766e"
+                },
+                {
+                  "label": "Non Cummins",
+                  "value": 690,
+                  "color": "#cbd5e1"
+                }
+              ],
+              "children": [
+                {
+                  "label": "Prime Power",
+                  "filterValue": "Prime Power",
+                  "segments": [
+                    {
+                      "label": "Cummins",
+                      "value": 120,
+                      "color": "#0f766e"
+                    },
+                    {
+                      "label": "Non Cummins",
+                      "value": 280,
+                      "color": "#cbd5e1"
+                    }
+                  ]
+                },
+                {
+                  "label": "Standby",
+                  "filterValue": "Standby",
+                  "segments": [
+                    {
+                      "label": "Cummins",
+                      "value": 90,
+                      "color": "#0f766e"
+                    },
+                    {
+                      "label": "Non Cummins",
+                      "value": 230,
+                      "color": "#cbd5e1"
+                    }
+                  ]
+                },
+                {
+                  "label": "Mobile Sets",
+                  "filterValue": "Mobile Sets",
+                  "segments": [
+                    {
+                      "label": "Cummins",
+                      "value": 100,
+                      "color": "#0f766e"
+                    },
+                    {
+                      "label": "Non Cummins",
+                      "value": 180,
+                      "color": "#cbd5e1"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

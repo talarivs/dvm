@@ -1,1 +1,9 @@
-<div #chartContainer></div>
+@if (!requiredFilterMet) {
+  <div class="required-filter-placeholder">
+    <div class="placeholder-content">
+      <i class="fa fa-filter placeholder-icon"></i>
+      <p class="placeholder-message">Select <strong>{{ requiredFilterLabel }}</strong> filter to see data</p>
+    </div>
+  </div>
+}
+<div #chartContainer [hidden]="!requiredFilterMet"></div>

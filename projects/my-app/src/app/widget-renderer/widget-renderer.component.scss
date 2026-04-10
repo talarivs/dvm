@@ -1,0 +1,31 @@
+.required-filter-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--dvm-chart-height, 300px);
+  background-color: #f8f9fa;
+  border: 1px dashed #dee2e6;
+  border-radius: 8px;
+  margin: 0 1rem;
+
+  .placeholder-content {
+    text-align: center;
+    color: #6c757d;
+
+    .placeholder-icon {
+      font-size: calc(2rem * var(--dvm-font-scale, 1));
+      margin-bottom: 0.75rem;
+      display: block;
+      color: #adb5bd;
+    }
+
+    .placeholder-message {
+      font-size: calc(1rem * var(--dvm-font-scale, 1));
+      margin: 0;
+
+      strong {
+        color: #495057;
+      }
+    }
+  }
+}
