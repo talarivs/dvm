@@ -47,6 +47,7 @@ import { Notes } from '@shared-lib/global-components/notes/notes';
 import { GanttChartComponent } from '@shared-lib/chart-components/gantt-chart/gantt-chart.component';
 import { EntityManagementComponent } from '@shared-lib/chart-components/entity-management/entity-management.component';
 import { SideEntityFormComponent } from '@shared-lib/chart-components/side-entity-form/side-entity-form.component';
+import { StackedLineChartComponent } from '@shared-lib/chart-components/stacked-line-chart/stacked-line-chart.component';
 
 @Injectable({
   providedIn: 'root'
@@ -96,6 +97,12 @@ export class ChartRendererService {
       case 'drill-down':
         component = DrillDownComponent;
         break;
+      case 'stacked-line-chart':
+        component = StackedLineChartComponent;
+        break;
+      case 'stacked-line':
+        component = StackedLineChartComponent;
+        break;
       case 'horizontal-bar-chart':
         component = HorizontalBarChartComponent;
         break;
@@ -135,53 +142,53 @@ export class ChartRendererService {
       case 'upload-file':
         component = UploadFileComponent;
         break;
-       // Generic components (use utilities for all functionality)
-            case 'generic-stack-bar-chart':
-            case 'stack-bar-chart-generic':
-                component = GenericStackbarChart;
-                break;
-            case 'generic-table':
-            case 'table-generic':
-                component = GenericTableComponent;
+      // Generic components (use utilities for all functionality)
+      case 'generic-stack-bar-chart':
+      case 'stack-bar-chart-generic':
+        component = GenericStackbarChart;
+        break;
+      case 'generic-table':
+      case 'table-generic':
+        component = GenericTableComponent;
 
         break;
-       case 'tree-drill-down':
-                component = TreeDrillDownComponent;
-                break; 
+      case 'tree-drill-down':
+        component = TreeDrillDownComponent;
+        break;
       case 'donut-chart':
         component = DonutChartComponent;
-        break;   
+        break;
 
       case 'mixed-stackbar-chart':
-                component = MixedStackbarChartComponent;
-                break;    
+        component = MixedStackbarChartComponent;
+        break;
       case 'stacked-horizontal-bar-chart':
-                component = StackedHorizontalBarChartComponent;
-                break;  
+        component = StackedHorizontalBarChartComponent;
+        break;
       case 'multi-level-comparison-chart':
         component = MultiLevelComparisonChartComponent;
         break;
-        case 'clustered-bar-chart':
+      case 'clustered-bar-chart':
         component = ClusteredBarComponent;
-        break;      
+        break;
       case 'bar-line':
-                      component = BarLine;
-                      break;
+        component = BarLine;
+        break;
       case 'mbar-mline':
-                component = MbarMline;
-                break;  
-                case 'notes':
-                  component = Notes;
-                  break;  
+        component = MbarMline;
+        break;
+      case 'notes':
+        component = Notes;
+        break;
       case 'gantt-chart':
-                component = GanttChartComponent;
-                break;  
-       case 'entity-table':
-                      component = EntityManagementComponent;
-                      break;   
-                  case 'entity-form':
-                      component = SideEntityFormComponent;
-                      break;            
+        component = GanttChartComponent;
+        break;
+      case 'entity-table':
+        component = EntityManagementComponent;
+        break;
+      case 'entity-form':
+        component = SideEntityFormComponent;
+        break;
 
       default:
 
