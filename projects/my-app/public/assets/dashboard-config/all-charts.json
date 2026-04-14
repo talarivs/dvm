@@ -1,5 +1,6 @@
 {
   "screenFloating": true,
+   "dashboard-name": "All Charts",
   "filters": {
     "entity": "quote_details",
     "workflowId": "QUOTE_DETAILS_SUMMARY_001",
@@ -117,73 +118,43 @@
           "enableYAxis2Click": true,
           "isMultiSelect": true
         },
-        {
-          "widgetId": "widget-donut",
-          "type": "donut-chart",
-          "title": "Donut Chart",
+         {
+          "widgetId": "widget-horizontal-bar",
+          "type": "horizontal-bar-chart",
+          "title": "Horizontal Bar Chart (listens to Stack Bar)",
           "class": "col-12 col-md-6 col-sm-12 col-lg-4",
-          "colStyle": "padding-left: 5px; padding-right: 5px;",
-          "entity": "desa_sales_omni",
-          "workflowId": "ABC-123",
-          "functionName": "SalesByRegionDonut",
-          "version": "1.0",
-          "apiUrl": "assets/charts-config/donut.json",
-          "categoryKey": "abo_group_name_c",
-          "valueKey": "net_sales",
-          "filterKey": "region",
-          "listenerFilterKeys": {
-            "widget-line": [
-              "total_margin"
-            ]
-          },
-          "filterListner": "widget-waterfall",
-          "defaultFilter": {
-            "name": "All"
-          },
-          "top": 4,
-          "stackOrder": "desc",
+          "apiUrl": "assets/charts-config/horizontal-bar-chart-config.json",
+          "method": "post",
+          "dataKey": "horizontalBar",
+          "categoryKey": "department",
+          "valueKey": "value",
+          "filterKey": "department",
           "chartConfig": {
-            "topNColorsByStackPosition": [
-              "#DA291C",
-              "#000000",
-              "#999999",
-              "#118DFF",
-              "#1AAB40",
-              "#7F0404",
-              "#E0B5B5",
-              "#5C2D91"
-            ],
-            "colorMap": {},
             "tooltip": {
               "autoCapitalizeKeys": true,
               "fields": [
                 {
-                  "key": "_name",
-                  "label": "Region"
+                  "key": "_category",
+                  "label": "Category"
                 },
                 {
                   "key": "_value",
-                  "label": "Net Sales",
-                  "prefix": "$",
+                  "label": "Value",
                   "useFormatStat": true
-                },
-                {
-                  "key": "_percentage",
-                  "label": "Share",
-                  "suffix": "%"
                 }
               ]
             },
             "colorSyncEnabled": true
           },
+          "xAxis": "value",
           "filterListener": [
             "widget-bar",
+            "widget-donut",
             "widget-pie",
             "widget-stack-bar",
             "widget-line",
             "widget-bubble",
             "widget-stacked-area",
-            "widget-horizontal-bar",
             "widget-treemap",
             "widget-generic-stack-bar",
             "widget-waterfall",
@@ -192,14 +163,15 @@
           ],
           "enableColorConsistency": true,
           "enableLegendClick": true,
+          "legendKey": "value",
           "legendListener": [
             "widget-bar",
+            "widget-donut",
             "widget-pie",
             "widget-stack-bar",
             "widget-line",
             "widget-bubble",
             "widget-stacked-area",
-            "widget-horizontal-bar",
             "widget-treemap",
             "widget-generic-stack-bar",
             "widget-waterfall",
@@ -207,14 +179,15 @@
             "widget-generic-table"
           ],
           "enableLabelClick": true,
+          "labelKey": "value",
           "labelListener": [
             "widget-bar",
+            "widget-donut",
             "widget-pie",
             "widget-stack-bar",
             "widget-line",
             "widget-bubble",
             "widget-stacked-area",
-            "widget-horizontal-bar",
             "widget-treemap",
             "widget-generic-stack-bar",
             "widget-waterfall",
@@ -223,7 +196,7 @@
           ],
           "enableDoubleXAxis": true,
           "enableXAxis2Click": true,
-          "doublexAxisKey": "Year",
+          "doublexAxisKey": "engine-model",
           "enableDoubleYAxis": true,
           "enableYAxis2Click": true,
           "isMultiSelect": true
@@ -233,7 +206,7 @@
           "type": "pie-chart",
           "title": "Pie Chart ",
           "class": "col-12 col-md-6 col-sm-12 col-lg-4",
-          "requiredFilterKey": "region",
+          "requiredFilterKey": "",
           "apiUrl": "assets/charts-config/pie-chart-config.json",
           "method": "post",
           "dataKey": "pie",
@@ -428,7 +401,7 @@
           "type": "line-chart",
           "title": "Line Chart (listens to Bar Chart)",
           "class": "col-12 col-md-6 col-sm-12 col-lg-4",
-          "requiredFilterKey": "region",
+          "requiredFilterKey": "",
           "apiUrl": "assets/charts-config/line-chart-config.json",
           "method": "post",
           "dataKey": "line",
@@ -615,7 +588,7 @@
           "type": "stacked-area-chart",
           "title": "Stacked Area Chart (listens to Bar Chart)",
           "class": "col-12 col-md-6 col-sm-12 col-lg-4",
-          "requiredFilterKey": "dbu_ebu_direct",
+          "requiredFilterKey": "",
           "apiUrl": "assets/charts-config/stacked-area-chart-config.json",
           "method": "post",
           "dataKey": "stackedArea",
@@ -702,43 +675,73 @@
           "enableYAxis2Click": true,
           "isMultiSelect": true
         },
-        {
-          "widgetId": "widget-horizontal-bar",
-          "type": "horizontal-bar-chart",
-          "title": "Horizontal Bar Chart (listens to Stack Bar)",
+       {
+          "widgetId": "widget-donut",
+          "type": "donut-chart",
+          "title": "Donut Chart",
           "class": "col-12 col-md-6 col-sm-12 col-lg-4",
-          "apiUrl": "assets/charts-config/horizontal-bar-chart-config.json",
-          "method": "post",
-          "dataKey": "horizontalBar",
-          "categoryKey": "department",
-          "valueKey": "value",
-          "filterKey": "department",
+          "colStyle": "padding-left: 5px; padding-right: 5px;",
+          "entity": "desa_sales_omni",
+          "workflowId": "ABC-123",
+          "functionName": "SalesByRegionDonut",
+          "version": "1.0",
+          "apiUrl": "assets/charts-config/donut.json",
+          "categoryKey": "abo_group_name_c",
+          "valueKey": "net_sales",
+          "filterKey": "region",
+          "listenerFilterKeys": {
+            "widget-line": [
+              "total_margin"
+            ]
+          },
+          "filterListner": "widget-waterfall",
+          "defaultFilter": {
+            "name": "All"
+          },
+          "top": 4,
+          "stackOrder": "desc",
           "chartConfig": {
+            "topNColorsByStackPosition": [
+              "#DA291C",
+              "#000000",
+              "#999999",
+              "#118DFF",
+              "#1AAB40",
+              "#7F0404",
+              "#E0B5B5",
+              "#5C2D91"
+            ],
+            "colorMap": {},
             "tooltip": {
               "autoCapitalizeKeys": true,
               "fields": [
                 {
-                  "key": "_category",
-                  "label": "Category"
+                  "key": "_name",
+                  "label": "Region"
                 },
                 {
                   "key": "_value",
-                  "label": "Value",
+                  "label": "Net Sales",
+                  "prefix": "$",
                   "useFormatStat": true
+                },
+                {
+                  "key": "_percentage",
+                  "label": "Share",
+                  "suffix": "%"
                 }
               ]
             },
             "colorSyncEnabled": true
           },
-          "xAxis": "value",
           "filterListener": [
             "widget-bar",
-            "widget-donut",
             "widget-pie",
             "widget-stack-bar",
             "widget-line",
             "widget-bubble",
             "widget-stacked-area",
+            "widget-horizontal-bar",
             "widget-treemap",
             "widget-generic-stack-bar",
             "widget-waterfall",
@@ -747,15 +750,14 @@
           ],
           "enableColorConsistency": true,
           "enableLegendClick": true,
-          "legendKey": "value",
           "legendListener": [
             "widget-bar",
-            "widget-donut",
             "widget-pie",
             "widget-stack-bar",
             "widget-line",
             "widget-bubble",
             "widget-stacked-area",
+            "widget-horizontal-bar",
             "widget-treemap",
             "widget-generic-stack-bar",
             "widget-waterfall",
@@ -763,15 +765,14 @@
             "widget-generic-table"
           ],
           "enableLabelClick": true,
-          "labelKey": "value",
           "labelListener": [
             "widget-bar",
-            "widget-donut",
             "widget-pie",
             "widget-stack-bar",
             "widget-line",
             "widget-bubble",
             "widget-stacked-area",
+            "widget-horizontal-bar",
             "widget-treemap",
             "widget-generic-stack-bar",
             "widget-waterfall",
@@ -780,7 +781,7 @@
           ],
           "enableDoubleXAxis": true,
           "enableXAxis2Click": true,
-          "doublexAxisKey": "engine-model",
+          "doublexAxisKey": "Year",
           "enableDoubleYAxis": true,
           "enableYAxis2Click": true,
           "isMultiSelect": true
