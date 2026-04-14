@@ -11,17 +11,12 @@
 
 @import "@ng-select/ng-select/themes/default.theme.css";
 
-// ── screenFloating: true — override fixed inline heights with responsive CSS variable ──
-// Many chart configs set data.height ("250px", "300px") which the template uses as
-// inline style, bypassing the responsive CSS variable. This rule forces all chart
-// containers to use the CSS variable instead, making them responsive to viewport.
-// The html.dvm-no-scroll rule below has higher specificity and overrides this for no-scroll mode.
-.chart-row .card .card-body > div[id] {
-  height: var(--dvm-chart-height, 300px) !important;
-}
-// Charts that need more vertical space (complex layouts with dual axes, comparison lines, etc.)
-.chart-row .card .card-body > div[id].dvm-chart-tall {
-  height: var(--dvm-chart-height-lg, 455px) !important;
+// ── screenFloating: true — respect per-widget height from dashboard JSON ──
+// Height is resolved in component templates as:
+//   data.height (if provided) -> fallback CSS variable
+// This keeps widget-level control while still allowing responsive defaults.
+.chart-row .card {
+  margin-bottom: 0.95rem !important;
 }
 
 // ══════════════════════════════════════════════════════════════════════════════

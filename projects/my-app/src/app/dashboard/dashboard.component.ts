@@ -88,7 +88,7 @@ export class DashboardComponent implements OnInit, AfterViewInit {
       .subscribe({
         next: (response) => {
           if (response?.length) {
-            this.configurations = response[0].dvm_workflow_map;
+            this.configurations = this.applyWidgetHeights(response[0].dvm_workflow_map);
             this.applyScreenFloating(this.configurations);
             this.responsiveLayoutService.setRowCount(this.configurations?.pageContent?.length || 0);
           }
@@ -103,9 +103,9 @@ export class DashboardComponent implements OnInit, AfterViewInit {
     const configSub = this.configService
       .getDashboardConfig(this.configFileName)
       .subscribe((response) => {
-        this.configurations = response;
-        this.applyScreenFloating(response);
-        this.responsiveLayoutService.setRowCount(response?.pageContent?.length || 0);
+        this.configurations = this.applyWidgetHeights(response);
+        this.applyScreenFloating(this.configurations);
+        this.responsiveLayoutService.setRowCount(this.configurations?.pageContent?.length || 0);
       });
     this.subscriptions.add(configSub);
   }
@@ -114,6 +114,52 @@ export class DashboardComponent implements OnInit, AfterViewInit {
     // Default to true (scrolling enabled) if key is not present
     this.screenFloating = config?.screenFloating !== false;
     this.responsiveLayoutService.setScreenFloating(this.screenFloating);
+  }
+
+  private applyWidgetHeights(config: any): any {
+    if (!config || !Array.isArray(config.pageContent)) {
+      return config;
+    }
+
+    const updatedPageContent = config.pageContent.map((row: any) => ({
+      ...row,
+      columns: this.normalizeColumns(row?.columns || []),
+    }));
+
+    return {
+      ...config,
+      pageContent: updatedPageContent,
+    };
+  }
+
+  private normalizeColumns(columns: any[]): any[] {
+    return columns.map((column: any) => {
+      const updatedColumn = { ...column };
+
+      if (updatedColumn?.type) {
+        updatedColumn.height = this.resolveWidgetHeight(updatedColumn);
+      }
+
+      if (Array.isArray(updatedColumn?.columns)) {
+        updatedColumn.columns = this.normalizeColumns(updatedColumn.columns);
+      }
+
+      if (Array.isArray(updatedColumn?.rows)) {
+        updatedColumn.rows = updatedColumn.rows.map((nestedRow: any) => ({
+          ...nestedRow,
+          columns: this.normalizeColumns(nestedRow?.columns || []),
+          ...(nestedRow?.type
+            ? { height: this.resolveWidgetHeight(nestedRow) }
+            : {}),
+        }));
+      }
+
+      return updatedColumn;
+    });
+  }
+
+  private resolveWidgetHeight(widget: any): string {
+    return this.responsiveLayoutService.resolveWidgetHeight(widget?.height);
   }
 
   ngOnDestroy() {
