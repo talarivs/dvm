@@ -698,7 +698,7 @@
           "defaultFilter": {
             "name": "All"
           },
-          "top": 4,
+     
           "stackOrder": "desc",
           "chartConfig": {
             "topNColorsByStackPosition": [
