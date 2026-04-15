@@ -1,6 +1,6 @@
 {
   "screenFloating": true,
-   "dashboard-name": "All Charts",
+  "dashboard-name": "All Charts",
   "filters": {
     "entity": "quote_details",
     "workflowId": "QUOTE_DETAILS_SUMMARY_001",
@@ -118,7 +118,7 @@
           "enableYAxis2Click": true,
           "isMultiSelect": true
         },
-         {
+        {
           "widgetId": "widget-horizontal-bar",
           "type": "horizontal-bar-chart",
           "title": "Horizontal Bar Chart (listens to Stack Bar)",
@@ -675,7 +675,7 @@
           "enableYAxis2Click": true,
           "isMultiSelect": true
         },
-       {
+        {
           "widgetId": "widget-donut",
           "type": "donut-chart",
           "title": "Donut Chart",
@@ -1093,7 +1093,7 @@
           "widgetId": "widget-data1-gantt",
           "type": "gantt-chart",
           "title": "Product Roadmap Gantt Chart",
-          "class": "col-12 col-md-6 col-sm-12 col-lg-12",
+          "class": "col-12 col-md-12 col-sm-12 col-lg-12",
           "apiUrl": "assets/charts-config/gantt-chart-config.json",
           "method": "post",
           "xAxis": "timeline",
@@ -1144,7 +1144,10 @@
           "widgetId": "widget-generic-table",
           "type": "generic-table",
           "title": "Generic Table ",
-          "class": "col-12 col-md-6 col-sm-12 col-lg-4",
+          "class": "col-12 col-md-12 col-sm-12 col-lg-12",
+          "heightSm": "20vh",
+          "heightMd": "30vh",
+          "heightLg": "40vh",
           "freezeColumn": true,
           "freezeColumns": [
             "id"
@@ -1206,7 +1209,10 @@
         {
           "widgetId": "widget-entity-table",
           "type": "entity-table",
-          "class": "col-12 col-md-8",
+          "class": "col-12 col-md-8 col-sm-8 col-lg-8",
+          "heightSm": "60vh",
+          "heightMd": "40vh",
+          "heightLg": "40vh",
           "apiUrl": "assets/charts-config/entity-table.json",
           "method": "POST",
           "headers": {
@@ -1285,7 +1291,10 @@
         {
           "widgetId": "widget2",
           "type": "entity-form",
-          "class": "col-12 col-md-4",
+          "class": "col-12 col-md-4 col-sm-4 col-lg-4",
+          "heightSm": "60vh",
+          "heightMd": "40vh",
+          "heightLg": "40vh",
           "embedQueryParams": true,
           "embeddedParams": [
             "entity"
@@ -1559,7 +1568,7 @@
           "type": "multi-level-comparison-chart",
           "title": "Multi-level comparison chart",
           "titleAlignment": "center",
-          "class": "col-12",
+          "class": "col-12 col-md-12 col-sm-12 col-lg-12",
           "apiUrl": "assets/charts-config/multi-level.json",
           "method": "post",
           "altFunctionLabel": "YoY",
@@ -1892,7 +1901,7 @@
           "widgetId": "widget-horizontal-bar-chart-segment",
           "type": "horizontal-bar-chart-segment",
           "title": "100% Stacked Horizontal Bar Chart",
-          "class": "col-12",
+          "class": "col-12 col-md-12 col-sm-12 col-lg-12",
           "apiUrl": "assets/charts-config/horizontal-bar-chart-segment-config.json",
           "method": "get",
           "filterKey": "category",

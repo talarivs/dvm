@@ -54,6 +54,13 @@ export class DashboardComponent implements OnInit, AfterViewInit {
 
   ngOnInit() {
     this.responsiveLayoutService.init();
+    this.subscriptions.add(
+      this.responsiveLayoutService.reflow$.subscribe(() => {
+        if (this.configurations?.pageContent?.length) {
+          this.applyWidgetHeightsInPlace(this.configurations);
+        }
+      })
+    );
 
     const data = this.route.snapshot.data;
     if (data['configFile']) {
@@ -132,6 +139,44 @@ export class DashboardComponent implements OnInit, AfterViewInit {
     };
   }
 
+  private applyWidgetHeightsInPlace(config: any): void {
+    if (!config || !Array.isArray(config.pageContent)) {
+      return;
+    }
+
+    for (const row of config.pageContent) {
+      this.applyColumnHeightsInPlace(row?.columns || []);
+    }
+  }
+
+  private applyColumnHeightsInPlace(columns: any[]): void {
+    for (const column of columns) {
+      if (column?.type) {
+        column.height = this.resolveWidgetHeight(column);
+      }
+
+      if (Array.isArray(column?.columns)) {
+        this.applyColumnHeightsInPlace(column.columns);
+      }
+
+      if (Array.isArray(column?.rows)) {
+        for (const nestedRow of column.rows) {
+          if (nestedRow?.type) {
+            nestedRow.height = this.resolveWidgetHeight(nestedRow);
+          }
+
+          if (Array.isArray(nestedRow?.columns)) {
+            this.applyColumnHeightsInPlace(nestedRow.columns);
+          }
+
+          if (Array.isArray(nestedRow?.rows)) {
+            this.applyColumnHeightsInPlace(nestedRow.rows);
+          }
+        }
+      }
+    }
+  }
+
   private normalizeColumns(columns: any[]): any[] {
     return columns.map((column: any) => {
       const updatedColumn = { ...column };
@@ -159,7 +204,7 @@ export class DashboardComponent implements OnInit, AfterViewInit {
   }
 
   private resolveWidgetHeight(widget: any): string {
-    return this.responsiveLayoutService.resolveWidgetHeight(widget?.height);
+    return this.responsiveLayoutService.resolveWidgetHeight(widget);
   }
 
   ngOnDestroy() {
