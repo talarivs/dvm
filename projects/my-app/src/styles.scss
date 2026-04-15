@@ -19,6 +19,26 @@
   margin-bottom: 0.95rem !important;
 }
 
+// Reduce vertical whitespace between card title/header and chart content
+// across all dashboard chart cards (overrides inline paddings in components).
+.chart-row .card {
+  .card-header {
+    padding-top: 4px !important;
+    padding-bottom: 4px !important;
+    border-bottom: none !important;
+
+    h4, h5, h6,
+    .card-title h4, .card-title h5, .card-title h6 {
+      margin-bottom: 0 !important;
+    }
+  }
+
+  .card-body {
+    padding-top: 0px !important;
+    padding-bottom: 1px !important;
+  }
+}
+
 // ══════════════════════════════════════════════════════════════════════════════
 // DYNAMIC FONT SCALING — for large / TV screens (> 1920px)
 // --dvm-font-scale is set by ResponsiveLayoutService; default 1 for normal screens
