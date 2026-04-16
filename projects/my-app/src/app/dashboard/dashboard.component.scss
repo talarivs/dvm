@@ -7,14 +7,14 @@
   font-weight: 500;
   margin-bottom: 1rem;
   margin-top: 10px;
-  color: #222;
+  color: var(--dvm-content-text, #222);
   text-align: start;
 }
 
 .dashboard-title {
   margin-top: 0;
   font-size: calc(clamp(1.25rem, 3vw, 30px) * var(--dvm-font-scale, 1));
-  color: rgb(35, 5, 1);
+  color: var(--dvm-content-heading-text, rgb(35, 5, 1));
   font-weight: bold;
   margin-bottom: 14px;
 }

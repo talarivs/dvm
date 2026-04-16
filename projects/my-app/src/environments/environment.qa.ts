@@ -19,6 +19,7 @@ export const environment = {
   USER_ENABLED: "true",
   LOGOUT_ENABLED: "true",
   agentApiUrl: 'http://localhost:8081',
+  THEME_NAME: 'default',
   USE_ALT_SIDENAV: false,
   ALT_COMPANY_LOGO_SRC: 'https://assets.alpha.simadvisory.com/cummins_white.png',
   ALT_SECONDARY_LOGO_SRC: 'https://assets.alpha.simadvisory.com/logos/image.png',

@@ -1,4 +1,5 @@
 {
+  "theme": "dark",
   "screenFloating": true,
   "dashboard-name": "All Charts",
   "filters": {

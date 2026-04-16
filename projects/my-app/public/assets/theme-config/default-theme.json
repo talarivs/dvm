@@ -3,10 +3,10 @@
   "layout": {
     "sidebar": {
       "bg": "#9ccafb",
-      "text": "black",
+      "text": "#000000",
       "hoverBg": "rgba(255, 255, 255, 0.1)",
-      "activeBg": "rgba(255, 255, 255, 0.05)",
-      "borderColor": "white"
+      "activeBg": "rgba(255, 255, 255, 0.15)",
+      "borderColor": "transparent"
     },
     "toolbar": {
       "bg": "#9ccafb",
@@ -21,12 +21,12 @@
   },
   "card": {
     "bg": "#ffffff",
-    "headerBg": "#ffffff",
+    "headerBg": "transparent",
     "headerText": "#222",
     "bodyBg": "#ffffff",
-    "borderColor": "#d1d1d1",
-    "shadow": "0 2px 6px rgba(0, 0, 0, 0.04)",
-    "hoverShadow": "0 6px 16px rgba(0, 0, 0, 0.1)"
+    "borderColor": "transparent",
+    "shadow": "none",
+    "hoverShadow": "none"
   },
   "chart": {
     "palette": [
@@ -51,7 +51,7 @@
       "#4DB6AC",
       "#7986CB"
     ],
-    "bg": "#fff",
+    "bg": "transparent",
     "textColor": "#333",
     "axisLineColor": "#999",
     "axisLabelColor": "#333",
@@ -75,7 +75,7 @@
     "hoverBg": "#f0f0f0",
     "borderColor": "#e0e0e0",
     "commonBg": "#DCEAF7",
-    "nonCommonBg": "#000000",
+    "nonCommonBg": "#f2f2f2",
     "frozenBg": "#ffffff",
     "frozenBorderColor": "#d0d0d0"
   },
@@ -122,8 +122,8 @@
   },
   "button": {
     "primaryBg": "#b4061b",
-    "primaryText": "white",
-    "primaryHoverBg": "#b4061b",
+    "primaryText": "#ffffff",
+    "primaryHoverBg": "#9a0517",
     "secondaryBg": "#ffffff",
     "secondaryText": "#1f2937",
     "disabledBg": "#e0e0e0"

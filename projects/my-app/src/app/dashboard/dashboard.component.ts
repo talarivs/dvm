@@ -3,13 +3,15 @@ import { HttpClientModule } from '@angular/common/http';
 import { CommonModule } from '@angular/common';
 import { WidgetRendererComponent } from '../widget-renderer/widget-renderer.component';
 import { ActivatedRoute } from '@angular/router';
-import { Subscription } from 'rxjs';
+import { Subscription, of } from 'rxjs';
+import { switchMap, tap } from 'rxjs/operators';
 import { environment } from '../../environments/environment';
 import { GlobalFilterComponent } from '@shared-lib/global-components/global-filter/global-filter.component';
 import { ConfigService } from '@shared-lib/shared-services/config.service';
 import { GlobalFilterService } from '@shared-lib/shared-services/global-filter-service';
 import { PlatformService } from '@shared-lib/shared-services/platform.service.service';
 import { ResponsiveLayoutService } from '@shared-lib/shared-services/responsive-layout.service';
+import { ThemeService } from '@shared-lib/shared-services/theme.service';
 
 @Component({
   selector: 'app-dashboard',
@@ -49,7 +51,8 @@ export class DashboardComponent implements OnInit, AfterViewInit {
     private route: ActivatedRoute,
     private globalFilterService: GlobalFilterService,
     private platformService: PlatformService,
-    private responsiveLayoutService: ResponsiveLayoutService
+    private responsiveLayoutService: ResponsiveLayoutService,
+    private themeService: ThemeService
   ) {}
 
   ngOnInit() {
@@ -92,13 +95,29 @@ export class DashboardComponent implements OnInit, AfterViewInit {
   loadDashboardFromApi(projectId: string, appId: string) {
     const configSub = this.platformService
       .getDashboardConfigFromApi(projectId, appId)
+      .pipe(
+        // Load theme FIRST, then render dashboard (CSS vars ready before charts init)
+        switchMap((response: any) => {
+          if (!response?.length) return of(null);
+          const config = response[0].dvm_workflow_map;
+          const themeName = config?.theme || (environment as any).THEME_NAME || 'default';
+          return this.themeService.loadTheme(themeName).pipe(
+            tap((theme) => {
+              this.themeService.initFromLoaded(themeName, theme);
+              if (config?.themeOverrides) {
+                this.themeService.setDashboardOverrides(config.themeOverrides);
+              }
+            }),
+            switchMap(() => of(config)),
+          );
+        }),
+      )
       .subscribe({
-        next: (response) => {
-          if (response?.length) {
-            this.configurations = this.applyWidgetHeights(response[0].dvm_workflow_map);
-            this.applyScreenFloating(this.configurations);
-            this.responsiveLayoutService.setRowCount(this.configurations?.pageContent?.length || 0);
-          }
+        next: (config: any) => {
+          if (!config) return;
+          this.configurations = this.applyWidgetHeights(config);
+          this.applyScreenFloating(this.configurations);
+          this.responsiveLayoutService.setRowCount(this.configurations?.pageContent?.length || 0);
         },
         error: (err) => console.error('Error loading dashboard config:', err),
       });
@@ -109,6 +128,21 @@ export class DashboardComponent implements OnInit, AfterViewInit {
   loadCharts() {
     const configSub = this.configService
       .getDashboardConfig(this.configFileName)
+      .pipe(
+        // Load theme FIRST, then render dashboard (CSS vars ready before charts init)
+        switchMap((response: any) => {
+          const themeName = response?.theme || (environment as any).THEME_NAME || 'default';
+          return this.themeService.loadTheme(themeName).pipe(
+            tap((theme) => {
+              this.themeService.initFromLoaded(themeName, theme);
+              if (response?.themeOverrides) {
+                this.themeService.setDashboardOverrides(response.themeOverrides);
+              }
+            }),
+            switchMap(() => of(response)),
+          );
+        }),
+      )
       .subscribe((response) => {
         this.configurations = this.applyWidgetHeights(response);
         this.applyScreenFloating(this.configurations);
@@ -208,6 +242,7 @@ export class DashboardComponent implements OnInit, AfterViewInit {
   }
 
   ngOnDestroy() {
+    this.themeService.clearDashboardOverrides();
     this.responsiveLayoutService.stopChartAutoResize();
     this.subscriptions.unsubscribe();
     this.responsiveLayoutService.setScreenFloating(true);

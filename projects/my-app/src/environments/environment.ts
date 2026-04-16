@@ -19,6 +19,9 @@ export const environment = {
   USER_ENABLED: "true",
   LOGOUT_ENABLED: "true",
   agentApiUrl: 'http://localhost:8081',
+  // Theme applied at app init (dev/qa default; uat/prod = 'dark')
+  // Individual dashboards can override via "theme" / "themeOverrides" in their JSON.
+  THEME_NAME: 'default',
   USE_ALT_SIDENAV: false,
   ALT_COMPANY_LOGO_SRC: 'https://assets.alpha.simadvisory.com/cummins_white.png',
   ALT_SECONDARY_LOGO_SRC: 'https://assets.alpha.simadvisory.com/logos/image.png',
