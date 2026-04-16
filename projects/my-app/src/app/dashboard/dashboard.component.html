@@ -1,4 +1,9 @@
-<h2 class="dashboard-title" *ngIf="configurations?.['dashboard-name']">{{ configurations['dashboard-name'] }}</h2>
+<div class="dashboard-toolbar">
+  <h2 class="dashboard-title" *ngIf="configurations?.['dashboard-name']">{{ configurations['dashboard-name'] }}</h2>
+  <button type="button" class="layout-mode-toggle" (click)="toggleEditMode()">
+    {{ editMode ? 'Save' : 'Edit' }}
+  </button>
+</div>
 
 @if (configurations?.filters) {
   <app-global-filter [config]="configurations?.filters"></app-global-filter>
@@ -8,6 +13,7 @@
   <div
     #gridContainer
     class="dashboard-grid"
+    [class.editing]="editMode"
     [class.interacting]="isInteracting"
     [ngStyle]="gridStyle">
 
@@ -17,25 +23,39 @@
         [class.dragging]="isDragging(entry.item.id)"
         [class.resizing]="isResizing(entry.item.id)"
         [class.locked]="entry.item.locked"
+        [class.editing]="editMode"
+        (pointerdown)="onWidgetPointerDown($event, entry.item)"
         [ngStyle]="widgetStyle(entry.item)">
-
-        <button
-          type="button"
-          class="drag-handle"
-          [disabled]="!canDrag(entry.item)"
-          [attr.aria-label]="'Move ' + label(entry.rec.widget)"
-          (pointerdown)="startDrag($event, entry.item)">
-          move
-        </button>
 
         <app-widget-renderer [charts]="entry.rec.widget"></app-widget-renderer>
 
         <button
           type="button"
-          class="resize-handle"
+          class="resize-handle resize-nw"
           [disabled]="!canResize(entry.item)"
           [attr.aria-label]="'Resize ' + label(entry.rec.widget)"
-          (pointerdown)="startResize($event, entry.item)">
+          (pointerdown)="startResize($event, entry.item, 'nw')">
+        </button>
+        <button
+          type="button"
+          class="resize-handle resize-ne"
+          [disabled]="!canResize(entry.item)"
+          [attr.aria-label]="'Resize ' + label(entry.rec.widget)"
+          (pointerdown)="startResize($event, entry.item, 'ne')">
+        </button>
+        <button
+          type="button"
+          class="resize-handle resize-sw"
+          [disabled]="!canResize(entry.item)"
+          [attr.aria-label]="'Resize ' + label(entry.rec.widget)"
+          (pointerdown)="startResize($event, entry.item, 'sw')">
+        </button>
+        <button
+          type="button"
+          class="resize-handle resize-se"
+          [disabled]="!canResize(entry.item)"
+          [attr.aria-label]="'Resize ' + label(entry.rec.widget)"
+          (pointerdown)="startResize($event, entry.item, 'se')">
         </button>
       </article>
     }

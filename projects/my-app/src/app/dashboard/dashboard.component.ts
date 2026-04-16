@@ -41,6 +41,7 @@ interface WidgetRec {
 interface Interaction {
   mode: 'drag' | 'resize';
   id: string;
+  corner?: 'nw' | 'ne' | 'sw' | 'se';
   pointerId: number;
   startClientX: number;
   startClientY: number;
@@ -76,6 +77,7 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
   containerWidth = 0;
   activeDragId: string | null = null;
   activeResizeId: string | null = null;
+  editMode = false;
   grid = {
     version: 1,
     breakpoints: { ...BPS },
@@ -226,12 +228,12 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
   @HostListener('window:pointercancel', ['$event'])
   onPointerUp(event: PointerEvent): void {
     if (!this.interaction || event.pointerId !== this.interaction.pointerId) return;
-    this.finishInteraction(true);
+    this.finishInteraction(false);
   }
 
   @HostListener('window:blur')
   onBlur(): void {
-    if (this.interaction) this.finishInteraction(true);
+    if (this.interaction) this.finishInteraction(false);
   }
 
   widgetStyle(item: GridItem): Record<string, string> {
@@ -242,13 +244,39 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
     return String(widget?.title || widget?.widgetId || 'widget');
   }
 
-  canDrag(item: GridItem): boolean { return this.grid.draggable && !item.locked; }
-  canResize(item: GridItem): boolean { return this.grid.resizable && !item.locked; }
+  canDrag(item: GridItem): boolean { return this.editMode && this.grid.draggable && !item.locked; }
+  canResize(item: GridItem): boolean { return this.editMode && this.grid.resizable && !item.locked; }
   isDragging(id: string): boolean { return this.activeDragId === id; }
   isResizing(id: string): boolean { return this.activeResizeId === id; }
 
+  toggleEditMode(): void {
+    if (this.editMode) {
+      if (this.interaction) {
+        this.finishInteraction(true);
+      } else {
+        this.writePersisted();
+      }
+      this.editMode = false;
+      this.activeDragId = null;
+      this.activeResizeId = null;
+      return;
+    }
+    this.editMode = true;
+  }
+
   startDrag(event: PointerEvent, item: GridItem): void { this.startInteraction(event, item, 'drag'); }
-  startResize(event: PointerEvent, item: GridItem): void { this.startInteraction(event, item, 'resize'); }
+  startResize(event: PointerEvent, item: GridItem, corner: 'nw' | 'ne' | 'sw' | 'se'): void {
+    this.startInteraction(event, item, 'resize', corner);
+  }
+  onWidgetPointerDown(event: PointerEvent, item: GridItem): void {
+    if (!this.editMode || !this.canDrag(item)) return;
+    const target = event.target as HTMLElement | null;
+    if (!target) return;
+    if (target.closest('.resize-handle')) return;
+    // Preserve chart interactions: drag starts only from card header.
+    if (!target.closest('.card-header')) return;
+    this.startDrag(event, item);
+  }
 
   private applyConfig(): void {
     this.responsiveLayoutService.setScreenFloating(this.configurations?.screenFloating !== false);
@@ -285,11 +313,16 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
     this.grid.rawLayouts = typeof c?.layouts === 'object' && c?.layouts ? c.layouts : {};
   }
 
-  private startInteraction(event: PointerEvent, item: GridItem, mode: 'drag' | 'resize'): void {
+  private startInteraction(
+    event: PointerEvent,
+    item: GridItem,
+    mode: 'drag' | 'resize',
+    corner?: 'nw' | 'ne' | 'sw' | 'se'
+  ): void {
     if (event.button !== 0 || (mode === 'drag' && !this.canDrag(item)) || (mode === 'resize' && !this.canResize(item))) return;
     event.preventDefault(); event.stopPropagation();
     this.interaction = {
-      mode, id: item.id, pointerId: event.pointerId, startClientX: event.clientX, startClientY: event.clientY,
+      mode, id: item.id, corner, pointerId: event.pointerId, startClientX: event.clientX, startClientY: event.clientY,
       startX: item.x, startY: item.y, startW: item.w, startH: item.h,
     };
     this.activeDragId = mode === 'drag' ? item.id : null;
@@ -308,8 +341,38 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
     if (this.interaction.mode === 'drag') {
       this.updateItem(item.id, { x: this.clamp(this.interaction.startX + dx, 0, this.cols - item.w), y: Math.max(0, this.interaction.startY + dy) });
     } else {
-      const maxW = Math.min(item.maxW, this.cols - item.x);
-      this.updateItem(item.id, { w: this.clamp(this.interaction.startW + dx, item.minW, maxW), h: this.clamp(this.interaction.startH + dy, item.minH, item.maxH) });
+      const i = this.interaction;
+      const corner = i.corner ?? 'se';
+      let x = i.startX;
+      let y = i.startY;
+      let w = i.startW;
+      let h = i.startH;
+
+      if (corner === 'se') {
+        const maxW = Math.min(item.maxW, this.cols - i.startX);
+        w = this.clamp(i.startW + dx, item.minW, maxW);
+        h = this.clamp(i.startH + dy, item.minH, item.maxH);
+      } else if (corner === 'sw') {
+        const maxW = Math.min(item.maxW, i.startX + i.startW);
+        w = this.clamp(i.startW - dx, item.minW, maxW);
+        x = i.startX + (i.startW - w);
+        h = this.clamp(i.startH + dy, item.minH, item.maxH);
+      } else if (corner === 'ne') {
+        const maxW = Math.min(item.maxW, this.cols - i.startX);
+        const maxH = Math.min(item.maxH, i.startY + i.startH);
+        w = this.clamp(i.startW + dx, item.minW, maxW);
+        h = this.clamp(i.startH - dy, item.minH, maxH);
+        y = i.startY + (i.startH - h);
+      } else {
+        const maxW = Math.min(item.maxW, i.startX + i.startW);
+        const maxH = Math.min(item.maxH, i.startY + i.startH);
+        w = this.clamp(i.startW - dx, item.minW, maxW);
+        h = this.clamp(i.startH - dy, item.minH, maxH);
+        x = i.startX + (i.startW - w);
+        y = i.startY + (i.startH - h);
+      }
+
+      this.updateItem(item.id, { x, y, w, h });
     }
   }
 

@@ -1,9 +1,31 @@
+.dashboard-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
 .dashboard-title {
   margin-top: 0;
   margin-bottom: 12px;
   font-size: calc(clamp(1.25rem, 3vw, 30px) * var(--dvm-font-scale, 1));
   font-weight: 700;
   color: rgb(35, 5, 1);
+}
+
+.layout-mode-toggle {
+  border: 1px solid #b9c0cb;
+  border-radius: 8px;
+  padding: 7px 14px;
+  font-weight: 600;
+  font-size: 12px;
+  background: #fff;
+  color: #2f3742;
+  cursor: pointer;
+}
+
+.layout-mode-toggle:hover {
+  background: #f3f6fa;
 }
 
 .dashboard-content {
@@ -34,33 +56,8 @@
   transition: none;
 }
 
-.drag-handle {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  z-index: 30;
-  border: 1px solid #d9dce2;
-  border-radius: 6px;
-  background: rgba(255, 255, 255, 0.95);
-  color: #60656f;
-  font-size: 11px;
-  line-height: 1;
-  padding: 6px 7px;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  cursor: move;
-  touch-action: none;
-}
-
-.drag-handle[disabled] {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
 .resize-handle {
   position: absolute;
-  right: 5px;
-  bottom: 5px;
   z-index: 30;
   width: 14px;
   height: 14px;
@@ -73,14 +70,50 @@
   touch-action: none;
 }
 
+.resize-nw {
+  top: 5px;
+  left: 5px;
+  transform: rotate(180deg);
+}
+
+.resize-ne {
+  top: 5px;
+  right: 5px;
+  transform: rotate(270deg);
+}
+
+.resize-sw {
+  bottom: 5px;
+  left: 5px;
+  transform: rotate(90deg);
+}
+
+.resize-se {
+  right: 5px;
+  bottom: 5px;
+}
+
 .resize-handle[disabled] {
   cursor: not-allowed;
   opacity: 0.4;
 }
 
-.grid-widget.locked .drag-handle,
 .grid-widget.locked .resize-handle {
   display: none;
+}
+
+.grid-widget:not(.editing) .resize-handle {
+  display: none;
+}
+
+:host ::ng-deep .dashboard-grid.editing .grid-widget .card .card-header {
+  cursor: move;
+  user-select: none;
+  touch-action: none;
+}
+
+:host ::ng-deep .dashboard-grid.editing .grid-widget.dragging .card .card-header {
+  cursor: grabbing;
 }
 
 .grid-widget app-widget-renderer {
@@ -136,8 +169,8 @@
     margin-bottom: 6px;
   }
 
-  .drag-handle {
-    font-size: 10px;
-    padding: 5px 6px;
+  .layout-mode-toggle {
+    padding: 6px 10px;
+    font-size: 11px;
   }
 }
