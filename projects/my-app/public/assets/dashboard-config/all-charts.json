@@ -1684,8 +1684,8 @@
         {
           "widgetId": "widget-number-stats-1",
           "type": "number-stats",
-          "key": "number-stats",
-          "parentKey": "summaryData",
+          "title": "Average Margin % (2025)",
+          "key": "Average Margin % (2025)",
           "customPayload": true,
           "skipDefaultPayload": true,
           "class": "col-6 col-md-6 col-sm-12 col-lg-2",
@@ -1698,8 +1698,8 @@
         {
           "widgetId": "widget-number-stats-2",
           "type": "number-stats",
-          "key": "Average Margin % (2025)",
-          "parentKey": "summaryData",
+          "title": "Average Margin % (2023)",
+          "key": "Average Margin % (2023)",
           "customPayload": true,
           "skipDefaultPayload": true,
           "class": "col-6 col-md-6 col-sm-12 col-lg-2",
