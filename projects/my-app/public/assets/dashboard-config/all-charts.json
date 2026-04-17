@@ -1171,6 +1171,7 @@
           "heightSm": "20vh",
           "heightMd": "30vh",
           "heightLg": "40vh",
+          "dividerColumns": ["id", "name", "offset"],
           "freezeColumn": true,
           "freezeColumns": [
             "id"

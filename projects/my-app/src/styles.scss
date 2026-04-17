@@ -20,21 +20,29 @@
 // Content area background
 .mat-sidenav-content,
 mat-sidenav-content {
-  background-color: var(--dvm-content-bg, #f5f5f5);
+  background-color: var(--dvm-content-bg, #f5f5f5) !important;
   color: var(--dvm-content-text, #222);
+}
+
+// Override Bootstrap's body background for theme support
+body {
+  --bs-body-bg: var(--dvm-content-bg, #f5f5f5);
 }
 
 // Card theme — applies to all chart/widget cards across the app
 .card {
-  background-color: var(--dvm-card-bg, #fff);
-  border-color: var(--dvm-card-border-color, transparent);
+  --bs-card-bg: var(--dvm-card-bg, #fff);
+  --bs-card-border-color: var(--dvm-card-border-color, transparent);
+  background-color: var(--dvm-card-bg, #fff) !important;
+  border-color: var(--dvm-card-border-color, transparent) !important;
   box-shadow: var(--dvm-card-shadow, none);
 
   .card-header {
-    background-color: var(--dvm-card-header-bg, transparent);
+    background-color: var(--dvm-card-header-bg, transparent) !important;
   }
   .card-body {
-    background-color: var(--dvm-card-body-bg, #fff);
+    --bs-card-bg: var(--dvm-card-body-bg, #fff);
+    background-color: var(--dvm-card-body-bg, #fff) !important;
   }
 }
 
