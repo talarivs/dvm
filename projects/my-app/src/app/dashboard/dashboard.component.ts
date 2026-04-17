@@ -12,6 +12,7 @@ import { GlobalFilterService } from '@shared-lib/shared-services/global-filter-s
 import { PlatformService } from '@shared-lib/shared-services/platform.service.service';
 import { ResponsiveLayoutService } from '@shared-lib/shared-services/responsive-layout.service';
 import { ThemeService } from '@shared-lib/shared-services/theme.service';
+import { CapitalCasePipe } from '@shared-lib/pipes/capital-case.pipe';
 
 @Component({
   selector: 'app-dashboard',
@@ -20,6 +21,7 @@ import { ThemeService } from '@shared-lib/shared-services/theme.service';
     WidgetRendererComponent,
     CommonModule,
     GlobalFilterComponent,
+    CapitalCasePipe,
   ],
   standalone: true,
   templateUrl: './dashboard.component.html',
