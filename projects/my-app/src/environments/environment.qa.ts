@@ -5,8 +5,13 @@ export const environment = {
   KEYCLOAK_CLIENT_ID: 'D_SPRICED_Client',
   PROJECT_ID: 'oh',
   HELP_URL: "https://google.com",
+  // CLIENT_LOGO_SRC — image URL. If set (Use Case 2), shown alone in toolbar.
+  // If both CLIENT_LOGO_SRC and CLIENT_LOGO_ICON are empty (Use Case 1), default SIM Advisory branding is used.
+  CLIENT_LOGO_SRC: "",
+ CLIENT_LOGO_ICON: "insights",
+  CLIENT_LOGO_TEXT: "Client LOGO",
   COMPANY_LOGO_SRC: "https://assets.alpha.simadvisory.com/logos/image.png",
-  COMPANY_LOGO_TEXT: "DVM Charts",
+  COMPANY_LOGO_TEXT: "SIMA",
   ICON_URL: "https://assets.alpha.simadvisory.com/logos/image.png",
   TAB_NAME: "DVM",
    SECONDARY_LOGO_SRC: "assets/secondary-logo.png",
