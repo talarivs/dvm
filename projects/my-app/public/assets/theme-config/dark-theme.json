@@ -51,7 +51,7 @@
       "#14b8a6",
       "#818cf8"
     ],
-    "bg": "#1f2937",
+    "bg": "transparent",
     "textColor": "#e5e7eb",
     "axisLineColor": "#6b7280",
     "axisLabelColor": "#d1d5db",

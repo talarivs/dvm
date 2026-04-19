@@ -1,4 +1,14 @@
 {
+  "theme": "dark",
+  "themeOverrides": {
+    "card": {
+      "headerBg": "#FF6B35",
+      "headerText": "#ffffff"
+    },
+    "chart": {
+      "palette": ["#5470C6", "#91CC75", "#FAC858", "#EE6666", "#73C0DE"]
+    }
+  },
   "screenFloating": true,
   "dashboard-name": "All Charts",
   "filters": {
@@ -32,6 +42,20 @@
           "widgetId": "widget-bar",
           "type": "bar-chart",
           "title": "Bar Chart ",
+          "themeOverrides": {
+            "chart": {
+              "palette": ["#E63946", "#F77F00", "#FCBF49"]
+            },
+            "card": {
+              "headerBg": "#1D3557",
+              "headerText": "#F1FAEE"
+            },
+            "tooltip": {
+              "bg": "#1D3557",
+              "textColor": "#F1FAEE",
+              "borderColor": "#457B9D"
+            }
+          },
           "class": "col-12 col-md-6 col-sm-12 col-lg-4",
           "apiUrl": "assets/charts-config/bar-chart-config.json",
           "method": "post",
@@ -121,7 +145,7 @@
         {
           "widgetId": "widget-horizontal-bar",
           "type": "horizontal-bar-chart",
-          "title": "Horizontal Bar Chart (listens to Stack Bar)",
+          "title": "Horizontal Bar Chart (Listens To Stack Bar)",
           "class": "col-12 col-md-6 col-sm-12 col-lg-4",
           "apiUrl": "assets/charts-config/horizontal-bar-chart-config.json",
           "method": "post",
@@ -399,7 +423,7 @@
         {
           "widgetId": "widget-line",
           "type": "line-chart",
-          "title": "Line Chart (listens to Bar Chart)",
+          "title": "Line Chart (Listens To Bar Chart)",
           "class": "col-12 col-md-6 col-sm-12 col-lg-4",
           "requiredFilterKey": "",
           "apiUrl": "assets/charts-config/line-chart-config.json",
@@ -487,7 +511,7 @@
         {
           "widgetId": "widget-bubble",
           "type": "bubble-chart",
-          "title": "Bubble Chart (listens to Bar Chart)",
+          "title": "Bubble Chart (Listens To Bar Chart)",
           "class": "col-12 col-md-6 col-sm-12 col-lg-4",
           "apiUrl": "assets/charts-config/bubble-chart-config.json",
           "method": "post",
@@ -586,7 +610,7 @@
         {
           "widgetId": "widget-stacked-area",
           "type": "stacked-area-chart",
-          "title": "Stacked Area Chart (listens to Bar Chart)",
+          "title": "Stacked Area Chart (Listens To Bar Chart)",
           "class": "col-12 col-md-6 col-sm-12 col-lg-4",
           "requiredFilterKey": "",
           "apiUrl": "assets/charts-config/stacked-area-chart-config.json",
@@ -788,7 +812,7 @@
         {
           "widgetId": "widget-treemap",
           "type": "treemap-chart",
-          "title": "Treemap Chart (listens to Pie Chart)",
+          "title": "Treemap Chart (Listens To Pie Chart)",
           "class": "col-12 col-md-6 col-sm-12 col-lg-4",
           "apiUrl": "assets/charts-config/treemap-chart-config.json",
           "method": "post",
@@ -967,7 +991,7 @@
         {
           "widgetId": "widget-waterfall",
           "type": "waterfall-chart",
-          "title": "Waterfall Chart (listens to Pie Chart)",
+          "title": "Waterfall Chart (Listens To Pie Chart)",
           "class": "col-12 col-md-6 col-sm-12 col-lg-4",
           "apiUrl": "assets/charts-config/waterfall-chart-config.json",
           "method": "post",
@@ -1055,7 +1079,7 @@
         {
           "widgetId": "widget-tree-drill-down",
           "type": "tree-drill-down",
-          "title": "Tree Drill Down (listens to Stack Bar)",
+          "title": "Tree Drill Down (Listens To Stack Bar)",
           "class": "col-12 col-md-6 col-sm-12 col-lg-4",
           "apiUrl": "assets/charts-config/tree.json",
           "method": "post",
@@ -1147,6 +1171,7 @@
           "heightSm": "20vh",
           "heightMd": "30vh",
           "heightLg": "40vh",
+          "dividerColumns": ["id", "name", "offset"],
           "freezeColumn": true,
           "freezeColumns": [
             "id"

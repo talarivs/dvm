@@ -1,5 +1,5 @@
 <h2 class="dashboard-title" *ngIf="configurations?.['dashboard-name']">
-    {{ configurations['dashboard-name'] }}
+    {{ configurations['dashboard-name'] | capitalCase }}
 </h2>
 
 @if(!!configurations?.filters) {

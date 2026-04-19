@@ -402,7 +402,7 @@
         {
           "widgetId": "widget-line",
           "type": "line-chart",
-          "title": "Line Chart (listens to Bar Chart)",
+          "title": "Line Chart (Listens To Bar Chart)",
           "class": "col-12 col-md-6 col-sm-12 col-lg-4",
           "apiUrl": "assets/charts-config/line-chart-config.json",
           "method": "post",
@@ -475,7 +475,7 @@
         {
           "widgetId": "widget-bubble",
           "type": "bubble-chart",
-          "title": "Bubble Chart (listens to Bar Chart)",
+          "title": "Bubble Chart (Listens To Bar Chart)",
           "class": "col-12 col-md-6 col-sm-12 col-lg-4",
           "apiUrl": "assets/charts-config/bubble-chart-config.json",
           "method": "post",
