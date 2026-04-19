@@ -270,11 +270,13 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
   }
   onWidgetPointerDown(event: PointerEvent, item: GridItem): void {
     if (!this.editMode || !this.canDrag(item)) return;
-    const target = event.target as HTMLElement | null;
-    if (!target) return;
+    const target = event.target;
+    if (!(target instanceof Element)) return;
     if (target.closest('.resize-handle')) return;
-    // Preserve chart interactions: drag starts only from card header.
-    if (!target.closest('.card-header')) return;
+    const host = event.currentTarget as HTMLElement | null;
+    const hasHeader = !!host?.querySelector('.card-header');
+    // If widget has a card header, drag starts from header only.
+    if (hasHeader && !target.closest('.card-header')) return;
     this.startDrag(event, item);
   }
 

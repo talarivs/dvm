@@ -14,18 +14,31 @@
 }
 
 .layout-mode-toggle {
-  border: 1px solid #b9c0cb;
+  border: 1px solid #2563eb;
   border-radius: 8px;
   padding: 7px 14px;
   font-weight: 600;
   font-size: 12px;
-  background: #fff;
-  color: #2f3742;
+  background: #2563eb;
+  color: #ffffff;
   cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
 }
 
 .layout-mode-toggle:hover {
-  background: #f3f6fa;
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+}
+
+.layout-mode-toggle.editing {
+  background: #16a34a;
+  border-color: #16a34a;
+  color: #ffffff;
+}
+
+.layout-mode-toggle.editing:hover {
+  background: #15803d;
+  border-color: #15803d;
 }
 
 .dashboard-content {
@@ -41,8 +54,8 @@
 .grid-widget {
   position: relative;
   min-height: 0;
-  overflow: hidden;
-  border-radius: 10px;
+  overflow: visible;
+  border-radius: 0;
   transition: transform 120ms ease, box-shadow 120ms ease;
 }
 
@@ -135,12 +148,13 @@
   height: 100%;
   display: flex;
   flex-direction: column;
+  overflow: visible;
 }
 
 :host ::ng-deep .dashboard-grid .grid-widget .card .card-body {
   flex: 1;
   min-height: 0;
-  overflow: hidden;
+  overflow: visible;
   display: flex;
   flex-direction: column;
 }

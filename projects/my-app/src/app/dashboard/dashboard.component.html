@@ -1,12 +1,16 @@
 <div class="dashboard-toolbar">
   <h2 class="dashboard-title" *ngIf="configurations?.['dashboard-name']">{{ configurations['dashboard-name'] }}</h2>
-  <button type="button" class="layout-mode-toggle" (click)="toggleEditMode()">
+  <button
+    type="button"
+    class="layout-mode-toggle"
+    [class.editing]="editMode"
+    (click)="toggleEditMode()">
     {{ editMode ? 'Save' : 'Edit' }}
   </button>
 </div>
 
 @if (configurations?.filters) {
-  <app-global-filter [config]="configurations?.filters"></app-global-filter>
+  <app-global-filter [config]="configurations?.filters" [editMode]="editMode"></app-global-filter>
 }
 
 <div class="dashboard-content" [class.no-scroll-content]="!effectiveScreenFloating">
