@@ -10,6 +10,132 @@
   ));
 
 @import "@ng-select/ng-select/themes/default.theme.css";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+// ══════════════════════════════════════════════════════════════════════════════
+// TYPOGRAPHY — Design Spec (Inter font family)
+//
+// From design spec:
+//   Heading 1: Inter Medium,  24px / 32px — page heading, dashboard heading
+//   Heading 2: Inter Medium,  20px / 28px — sub section titles
+//   Heading 3: Inter Medium,  16px / 18px — card headings
+//   Subtitle:  Inter Regular, 14px / 20px — descriptions, subtitles
+//   Input/Label: Inter Regular, 14px / 20px — form labels, placeholders
+//   Tab/Button:  Inter Medium,  14px / 20px — buttons, tabs
+//
+// Colors from spec:
+//   Primary:     #043D63
+//   Body text:   #0A0A0A
+//   Subtitle:    #505050
+//   Placeholder: #505050
+//   Border:      #030000, 20%
+//   Btn text:    #FFFFFF
+// ══════════════════════════════════════════════════════════════════════════════
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0;
+  color: var(--dvm-content-text, #0A0A0A);
+}
+
+// ── Heading 1: page heading, dashboard heading ──
+h1, .h1, .dashboard-title {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: calc(24px * var(--dvm-font-scale, 1));
+  line-height: calc(32px * var(--dvm-font-scale, 1));
+  letter-spacing: 0;
+  color: var(--dvm-content-heading-text, #0A0A0A);
+}
+
+// ── Heading 2: sub section titles ──
+h2, .h2 {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: calc(20px * var(--dvm-font-scale, 1));
+  line-height: calc(28px * var(--dvm-font-scale, 1));
+  letter-spacing: 0;
+  color: var(--dvm-content-heading-text, #0A0A0A);
+}
+
+// ── Heading 3: card headings ──
+h3, .h3 {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: calc(16px * var(--dvm-font-scale, 1));
+  line-height: calc(18px * var(--dvm-font-scale, 1));
+  letter-spacing: 0;
+  color: var(--dvm-card-header-text, #0A0A0A);
+}
+
+// ── Heading 4-6: subtitles, labels ──
+h4, .h4, h5, .h5, h6, .h6 {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: calc(14px * var(--dvm-font-scale, 1));
+  line-height: calc(20px * var(--dvm-font-scale, 1));
+  letter-spacing: 0;
+  color: var(--dvm-card-header-text, #0A0A0A);
+}
+
+// ── Subtitle: descriptions, subtitles ──
+.subtitle, .card-subtitle {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: calc(14px * var(--dvm-font-scale, 1));
+  line-height: calc(20px * var(--dvm-font-scale, 1));
+  letter-spacing: 0;
+  color: #505050;
+}
+
+// ── Input / Label: form fields ──
+input, select, textarea, .mat-mdc-input-element {
+  font-family: 'Inter', sans-serif !important;
+  font-weight: 400;
+  font-size: calc(14px * var(--dvm-font-scale, 1)) !important;
+  line-height: calc(20px * var(--dvm-font-scale, 1));
+  letter-spacing: 0;
+  color: var(--dvm-form-input-text, #0A0A0A);
+}
+
+input::placeholder, textarea::placeholder {
+  color: var(--dvm-form-placeholder-color, #505050) !important;
+}
+
+label, .mat-mdc-form-field-label {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: calc(14px * var(--dvm-font-scale, 1));
+  line-height: calc(20px * var(--dvm-font-scale, 1));
+  color: var(--dvm-form-label-color, #0A0A0A);
+}
+
+// ── Tab / Button text ──
+button, .btn, .mat-mdc-button, .mat-mdc-raised-button, .mat-mdc-tab {
+  font-family: 'Inter', sans-serif !important;
+  font-weight: 500;
+  font-size: calc(14px * var(--dvm-font-scale, 1));
+  line-height: calc(20px * var(--dvm-font-scale, 1));
+  letter-spacing: 0;
+}
+
+// ── Sidebar / Toolbar text ──
+.mat-sidenav, mat-sidenav {
+  font-family: 'Inter', sans-serif;
+
+  .mat-mdc-list-item, .mdc-list-item {
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    color: var(--dvm-sidebar-text, #ffffff);
+  }
+}
+
+.mat-toolbar, mat-toolbar {
+  font-family: 'Inter', sans-serif !important;
+  font-weight: 500;
+}
 
 // ══════════════════════════════════════════════════════════════════════════════
 // THEME CSS VARIABLES — applied by ThemeService at runtime
