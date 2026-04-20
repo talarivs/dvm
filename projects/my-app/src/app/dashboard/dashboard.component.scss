@@ -208,7 +208,7 @@
   min-height: 0;
 }
 
-:host ::ng-deep .dashboard-grid .grid-widget app-widget-renderer > :not(div) {
+:host ::ng-deep .dashboard-grid .grid-widget app-widget-renderer> :not(div) {
   display: flex;
   flex-direction: column;
   flex: 1 1 auto;
@@ -231,12 +231,17 @@
   flex-direction: column;
 }
 
-:host ::ng-deep .dashboard-grid .grid-widget .card .card-body > div[id] {
+:host ::ng-deep .dashboard-grid .grid-widget .card .card-body>div[id] {
   flex: 1 1 auto;
   min-height: 0;
   height: 100% !important;
 }
 
+.chart-row {
+  margin-bottom: 0.5rem;
+}
+
+// Ensure card bodies have responsive padding
 :host ::ng-deep .card-body {
   padding: clamp(0.5rem, 1vw, 1rem);
 }

@@ -2,15 +2,15 @@
   "name": "light",
   "layout": {
     "sidebar": {
-      "bg": "#9ccafb",
-      "text": "#000000",
-      "hoverBg": "rgba(255, 255, 255, 0.1)",
+      "bg": "#043D63",
+      "text": "#ffffff",
+      "hoverBg": "rgba(255, 255, 255, 0.08)",
       "activeBg": "rgba(255, 255, 255, 0.15)",
       "borderColor": "transparent"
     },
     "toolbar": {
-      "bg": "#9ccafb",
-      "text": "rgb(37, 32, 97)",
+      "bg": "#043D63",
+      "text": "#ffffff",
       "shadow": "0 4px 6px rgba(0, 0, 0, 0.3)"
     },
     "content": {
@@ -21,8 +21,8 @@
   },
   "card": {
     "bg": "#ffffff",
-    "headerBg": "transparent",
-    "headerText": "#222",
+    "headerBg": "#043D63",
+    "headerText": "#ffffff",
     "bodyBg": "#ffffff",
     "borderColor": "transparent",
     "shadow": "none",
@@ -68,8 +68,8 @@
     "fontSize": 13
   },
   "table": {
-    "headerBg": "black",
-    "headerText": "white",
+    "headerBg": "#043D63",
+    "headerText": "#ffffff",
     "rowBg": "#ffffff",
     "altRowBg": "#f5f5f5",
     "hoverBg": "#f0f0f0",
