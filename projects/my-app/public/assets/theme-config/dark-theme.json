@@ -2,14 +2,14 @@
   "name": "dark",
   "layout": {
     "sidebar": {
-      "bg": "#111827",
+      "bg": "#043D63",
       "text": "#f9fafb",
       "hoverBg": "rgba(255, 255, 255, 0.08)",
       "activeBg": "rgba(255, 255, 255, 0.14)",
       "borderColor": "#374151"
     },
     "toolbar": {
-      "bg": "#111827",
+      "bg": "#043D63",
       "text": "#f9fafb",
       "shadow": "0 4px 6px rgba(0, 0, 0, 0.45)"
     },
@@ -21,8 +21,8 @@
   },
   "card": {
     "bg": "#1f2937",
-    "headerBg": "#111827",
-    "headerText": "#f9fafb",
+    "headerBg": "#043D63",
+    "headerText": "#ffffff",
     "bodyBg": "#1f2937",
     "borderColor": "#374151",
     "shadow": "0 2px 6px rgba(0, 0, 0, 0.45)",
@@ -68,8 +68,8 @@
     "fontSize": 13
   },
   "table": {
-    "headerBg": "#0f172a",
-    "headerText": "#f9fafb",
+    "headerBg": "#043D63",
+    "headerText": "#ffffff",
     "rowBg": "#1f2937",
     "altRowBg": "#111827",
     "hoverBg": "#273449",
