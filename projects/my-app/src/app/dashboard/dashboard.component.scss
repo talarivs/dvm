@@ -5,12 +5,25 @@
   gap: 12px;
 }
 
+.charts {
+  margin: 15px;
+}
+
+.title {
+  font-size: calc(clamp(1rem, 2vw, 1.5rem) * var(--dvm-font-scale, 1));
+  font-weight: 500;
+  margin-bottom: 1rem;
+  margin-top: 10px;
+  color: var(--dvm-content-text, #222);
+  text-align: start;
+}
+
 .dashboard-title {
   margin-top: 0;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
   font-size: calc(clamp(1.25rem, 3vw, 30px) * var(--dvm-font-scale, 1));
   font-weight: 700;
-  color: rgb(35, 5, 1);
+  color: var(--dvm-content-heading-text, rgb(35, 5, 1));
 }
 
 .layout-mode-toggle {
@@ -22,7 +35,11 @@
   background: #2563eb;
   color: #ffffff;
   cursor: pointer;
-  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease,
+    box-shadow 140ms ease;
 }
 
 .layout-mode-toggle:hover {
@@ -56,7 +73,7 @@
   min-height: 0;
   overflow: visible;
   border-radius: 0;
-  transition: transform 120ms ease, box-shadow 120ms ease;
+  transition: transform 120ms ease, box-shadow 120ms ease, opacity 120ms ease;
 }
 
 .grid-widget.dragging,
@@ -169,10 +186,7 @@
   opacity: 0.4;
 }
 
-.grid-widget.locked .resize-handle {
-  display: none;
-}
-
+.grid-widget.locked .resize-handle,
 .grid-widget:not(.editing) .resize-handle {
   display: none;
 }
@@ -223,11 +237,38 @@
   height: 100% !important;
 }
 
+:host ::ng-deep .card-body {
+  padding: clamp(0.5rem, 1vw, 1rem);
+}
+
+:host.no-scroll {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+
+  .dashboard-title {
+    margin-bottom: 4px;
+    flex-shrink: 0;
+  }
+
+  .title {
+    margin-bottom: 2px;
+    margin-top: 2px;
+    font-size: calc(clamp(0.7rem, 1.2vw, 1rem) * var(--dvm-font-scale, 1));
+  }
+
+  ::ng-deep app-global-filter {
+    flex-shrink: 0;
+  }
+}
+
 .no-scroll-content {
   flex: 1;
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  gap: clamp(8px, 1.5vh, 25px);
 }
 
 .no-scroll-content .dashboard-grid {
@@ -236,13 +277,44 @@
 }
 
 @media (max-width: 767.98px) {
+  .charts {
+    margin: 6px;
+  }
+
   .dashboard-title {
     font-size: 1.1rem;
     margin-bottom: 6px;
   }
 
+  .title {
+    font-size: 0.9rem;
+    margin-bottom: 4px;
+    margin-top: 4px;
+  }
+
   .layout-mode-toggle {
     padding: 6px 10px;
     font-size: 11px;
+  }
+
+  :host ::ng-deep .card-body {
+    padding: 4px 6px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .charts {
+    margin: 10px;
+  }
+
+  .dashboard-title {
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+  }
+
+  .title {
+    font-size: 1rem;
+    margin-bottom: 6px;
+    margin-top: 6px;
   }
 }

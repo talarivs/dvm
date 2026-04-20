@@ -1,6 +1,6 @@
 import { CommonModule, NgStyle } from '@angular/common';
 import { AfterViewInit, Component, Input, OnDestroy } from '@angular/core';
-import { debounceTime, Subject, Subscription, switchMap, takeUntil } from 'rxjs';
+import { Subject, Subscription, switchMap, takeUntil } from 'rxjs';
 import { CustomPayloadService } from '../shared/dashboard-payload-services/custom-payload.service';
 import { GlobalFilterService } from '@shared-lib/shared-services/global-filter-service';
 import { formatStat } from '@shared-lib/utils/format.utils';
@@ -24,7 +24,14 @@ export class NumberStatsComponent implements AfterViewInit, OnDestroy {
   ) { }
 
   ngAfterViewInit(): void {
-    this.loadStat(); // load initially without filters if any
+    this.filterSub = this.loadStat()
+      .pipe(takeUntil(this.unSubscribe$))
+      .subscribe({
+        next: (res: any) => this.updateStat(res),
+        error: (err: any) => {
+          console.error('Error loading stat:', err);
+        },
+      });
 
     this.globalFilterService.filter$
       .pipe(
@@ -32,18 +39,7 @@ export class NumberStatsComponent implements AfterViewInit, OnDestroy {
         switchMap((filters) => this.loadStat(filters))
       )
       .subscribe({
-        next: (res: any) => {
-          const parent = this.data?.parentKey ? res[this.data?.parentKey] : res;
-          const rawValue = parent?.[this.data.key];
-
-          this.stat = this.data?.useFormatStat
-            ? formatStat(
-                rawValue,
-                this.data?.key || '',
-                this.data?.prefix || ''
-              )
-            : rawValue;
-        },
+        next: (res: any) => this.updateStat(res),
         error: (err: any) => {
           console.error('Error loading stat:', err);
         },
@@ -58,7 +54,27 @@ export class NumberStatsComponent implements AfterViewInit, OnDestroy {
     return this.configService.getConfig(this.data?.apiUrl, {
       ...filters,
       useQueryParams: this.data?.useQueryParams || false
-    })
+    }, this.data?.method || 'post')
+  }
+
+  private updateStat(res: any): void {
+    const normalized =
+      res?.responseList?.[0]?.data?.[0] ??
+      res?.data?.[0] ??
+      res;
+    const parent = this.data?.parentKey
+      ? normalized?.[this.data?.parentKey] ?? res?.[this.data?.parentKey]
+      : normalized;
+    const source = parent ?? normalized;
+    const rawValue = source?.[this.data.key];
+
+    this.stat = this.data?.useFormatStat
+      ? formatStat(
+          rawValue,
+          this.data?.key || '',
+          this.data?.prefix || ''
+        )
+      : rawValue;
   }
 
   ngOnDestroy(): void {

@@ -22,6 +22,7 @@ import { NgxEchartsModule } from 'ngx-echarts';
 import { KeycloakService } from 'keycloak-angular';
 import { Router } from '@angular/router';
 import { SideNavbarComponent } from '@shared-lib/chart-components/side-navbar/side-navbar.component';
+import { ThemeService } from '@shared-lib/shared-services/theme.service';
 
 import { environment } from '../environments/environment';
 import { Title } from '@angular/platform-browser';
@@ -50,13 +51,27 @@ export class AppComponent implements OnInit {
   constructor(
     private keycloakService: KeycloakService,
     private router: Router,
-    private titleService: Title
+    private titleService: Title,
+    private themeService: ThemeService
   ) {
     this.init();
   }
-  
+
   ngOnInit(): void {
     this.setTabAndIcon();
+    this.initTheme();
+  }
+
+  /**
+   * Initialize the base theme from environment configuration.
+   * - dev / qa / test → 'default' (light)
+   * - uat / prod      → 'dark'
+   *
+   * Dashboard JSON configs may still override this via "theme" / "themeOverrides".
+   */
+  private initTheme(): void {
+    const themeName = (environment as any).THEME_NAME || 'default';
+    this.themeService.init(themeName);
   }
 
   private setTabAndIcon(): void {

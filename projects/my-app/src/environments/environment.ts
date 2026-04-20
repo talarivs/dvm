@@ -5,8 +5,15 @@ export const environment = {
   KEYCLOAK_CLIENT_ID: 'D_SPRICED_Client',
   PROJECT_ID: 'oh',
   HELP_URL: "https://google.com",
+  // CLIENT_LOGO_SRC — image URL. If set (Use Case 2), shown alone in toolbar.
+  // If both CLIENT_LOGO_SRC and CLIENT_LOGO_ICON are empty (Use Case 1), default SIM Advisory branding is used.
+  CLIENT_LOGO_SRC: "",
+  // CLIENT_LOGO_ICON — mat-icon name (alternative to image URL). Used with CLIENT_LOGO_TEXT.
+  CLIENT_LOGO_ICON: "insights",
+  CLIENT_LOGO_TEXT: "Client LOGO",
+  // Default SIM Advisory branding (Use Case 1 fallback)
   COMPANY_LOGO_SRC: "https://assets.alpha.simadvisory.com/logos/image.png",
-  COMPANY_LOGO_TEXT: "DVM Charts",
+  COMPANY_LOGO_TEXT: "SIMA",
   ICON_URL: "https://assets.alpha.simadvisory.com/logos/image.png",
   TAB_NAME: "DVM",
   SECONDARY_LOGO_SRC: "assets/secondary-logo.png",
@@ -19,6 +26,9 @@ export const environment = {
   USER_ENABLED: "true",
   LOGOUT_ENABLED: "true",
   agentApiUrl: 'http://localhost:8081',
+  // Theme applied at app init (dev/qa default; uat/prod = 'dark')
+  // Individual dashboards can override via "theme" / "themeOverrides" in their JSON.
+  THEME_NAME: 'default',
   USE_ALT_SIDENAV: false,
   ALT_COMPANY_LOGO_SRC: 'https://assets.alpha.simadvisory.com/cummins_white.png',
   ALT_SECONDARY_LOGO_SRC: 'https://assets.alpha.simadvisory.com/logos/image.png',

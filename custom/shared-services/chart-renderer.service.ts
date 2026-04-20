@@ -47,11 +47,8 @@ import { Notes } from '@shared-lib/global-components/notes/notes';
 import { GanttChartComponent } from '@shared-lib/chart-components/gantt-chart/gantt-chart.component';
 import { EntityManagementComponent } from '@shared-lib/chart-components/entity-management/entity-management.component';
 import { SideEntityFormComponent } from '@shared-lib/chart-components/side-entity-form/side-entity-form.component';
-<<<<<<< qwerty
-import { StackedLineChartComponent } from '@shared-lib/chart-components/stacked-line-chart/stacked-line-chart.component';
-=======
+// import { StackedLineChartComponent } from '@shared-lib/chart-components/stacked-line-chart/stacked-line-chart.component';
 import { HorizontalBarChartSegmentComponent } from '@shared-lib/chart-components/horizontal-bar-chart-segment/horizontal-bar-chart-segment.component';
->>>>>>> base-branch_dev
 
 @Injectable({
   providedIn: 'root'
@@ -101,12 +98,7 @@ export class ChartRendererService {
       case 'drill-down':
         component = DrillDownComponent;
         break;
-      case 'stacked-line-chart':
-        component = StackedLineChartComponent;
-        break;
-      case 'stacked-line':
-        component = StackedLineChartComponent;
-        break;
+
       case 'horizontal-bar-chart':
         component = HorizontalBarChartComponent;
         break;
@@ -193,13 +185,10 @@ export class ChartRendererService {
       case 'entity-form':
         component = SideEntityFormComponent;
         break;
-<<<<<<< qwerty
-=======
 
       case 'horizontal-bar-chart-segment':
         component = HorizontalBarChartSegmentComponent;
         break;
->>>>>>> base-branch_dev
 
       default:
 

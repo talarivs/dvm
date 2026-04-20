@@ -11,7 +11,8 @@ import {
 import { HttpClientModule } from '@angular/common/http';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
-import { Subscription } from 'rxjs';
+import { Subscription, of } from 'rxjs';
+import { switchMap, tap } from 'rxjs/operators';
 import { environment } from '../../environments/environment';
 import { WidgetRendererComponent } from '../widget-renderer/widget-renderer.component';
 import { GlobalFilterComponent } from '@shared-lib/global-components/global-filter/global-filter.component';
@@ -20,6 +21,8 @@ import { GlobalFilterService } from '@shared-lib/shared-services/global-filter-s
 import { PlatformService } from '@shared-lib/shared-services/platform.service.service';
 import { ResponsiveLayoutService } from '@shared-lib/shared-services/responsive-layout.service';
 import * as echarts from 'echarts';
+import { ThemeService } from '@shared-lib/shared-services/theme.service';
+import { CapitalCasePipe } from '@shared-lib/pipes/capital-case.pipe';
 
 interface GridItem {
   id: string;
@@ -86,7 +89,13 @@ const NON_FOCUS_WIDGET_TYPES = new Set<string>([
 
 @Component({
   selector: 'app-dashboard',
-  imports: [HttpClientModule, WidgetRendererComponent, CommonModule, GlobalFilterComponent],
+  imports: [
+    HttpClientModule,
+    WidgetRendererComponent,
+    CommonModule,
+    GlobalFilterComponent,
+    CapitalCasePipe,
+  ],
   standalone: true,
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.scss',
@@ -101,6 +110,7 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   configurations: any = {};
+  screenFloating: boolean = true;
   configFileName!: string;
   sourceKey = 'dashboard';
   widgets: WidgetRec[] = [];
@@ -187,11 +197,21 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
     private route: ActivatedRoute,
     private globalFilterService: GlobalFilterService,
     private platformService: PlatformService,
-    private responsiveLayoutService: ResponsiveLayoutService
-  ) {}
+    private responsiveLayoutService: ResponsiveLayoutService,
+    private themeService: ThemeService
+  ) { }
 
   ngOnInit(): void {
     this.responsiveLayoutService.init();
+
+    this.subs.add(
+      this.responsiveLayoutService.reflow$.subscribe(() => {
+        if (this.configurations?.pageContent?.length) {
+          this.applyWidgetHeightsInPlace(this.configurations);
+        }
+      })
+    );
+
     const data = this.route.snapshot.data;
     if (data['configFile']) {
       this.configFileName = data['configFile'];
@@ -219,35 +239,201 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
   ngOnDestroy(): void {
     this.finishInteraction(true);
     this.gridObserver?.disconnect();
+
+    // ✅ from other branch
+    this.themeService.clearDashboardOverrides();
+
     this.responsiveLayoutService.stopChartAutoResize();
     this.subs.unsubscribe();
+
     this.stopFocusTooltipSync();
     void this.exitFocusMode();
     this.syncFocusBodyClass();
+
     this.responsiveLayoutService.setScreenFloating(true);
+
     this.globalFilterService.clearAllFilters();
     this.globalFilterService.activeFilter = null;
   }
+  loadDashboardFromApi(projectId: string, appId: string) {
+    const configSub = this.platformService
+      .getDashboardConfigFromApi(projectId, appId)
+      .pipe(
+        switchMap((response: any) => {
+          if (!response?.length) return of(null);
 
-  loadDashboardFromApi(projectId: string, appId: string): void {
-    const sub = this.platformService.getDashboardConfigFromApi(projectId, appId).subscribe({
-      next: (response) => {
-        if (!response?.length) return;
-        this.configurations = response[0].dvm_workflow_map;
+          const config = response[0].dvm_workflow_map;
+          const themeName =
+            config?.theme || (environment as any).THEME_NAME || 'default';
+
+          return this.themeService.loadTheme(themeName).pipe(
+            tap((theme) => {
+              this.themeService.initFromLoaded(themeName, theme);
+
+              if (config?.themeOverrides) {
+                this.themeService.setDashboardOverrides(config.themeOverrides);
+              }
+            }),
+            switchMap(() => of(config))
+          );
+        })
+      )
+      .subscribe({
+        next: (config: any) => {
+          if (!config) return;
+
+          // ✅ HEIGHT SYSTEM
+          this.configurations = this.applyWidgetHeights(config);
+
+          // ✅ SCREEN FLOATING
+          this.applyScreenFloating(this.configurations);
+
+          // ✅ GRID ENGINE (CRITICAL)
+          this.applyConfig();
+
+          // ✅ RESPONSIVE SERVICE
+          this.responsiveLayoutService.setRowCount(
+            this.configurations?.pageContent?.length || 0
+          );
+        },
+        error: (err) =>
+          console.error('Error loading dashboard config:', err),
+      });
+
+    this.subs.add(configSub); // ✅ fixed
+  }
+
+  loadCharts() {
+    const configSub = this.configService
+      .getDashboardConfig(this.configFileName)
+      .pipe(
+        switchMap((response: any) => {
+          const themeName =
+            response?.theme || (environment as any).THEME_NAME || 'default';
+
+          return this.themeService.loadTheme(themeName).pipe(
+            tap((theme) => {
+              this.themeService.initFromLoaded(themeName, theme);
+
+              if (response?.themeOverrides) {
+                this.themeService.setDashboardOverrides(
+                  response.themeOverrides
+                );
+              }
+            }),
+            switchMap(() => of(response))
+          );
+        })
+      )
+      .subscribe((response) => {
+        // ✅ HEIGHT SYSTEM
+        this.configurations = this.applyWidgetHeights(response);
+
+        // ✅ SCREEN FLOATING
+        this.applyScreenFloating(this.configurations);
+
+        // ✅ GRID ENGINE (CRITICAL)
         this.applyConfig();
-      },
-      error: (err) => console.error('Error loading dashboard config:', err),
-    });
-    this.subs.add(sub);
+
+        // ✅ RESPONSIVE SERVICE
+        this.responsiveLayoutService.setRowCount(
+          this.configurations?.pageContent?.length || 0
+        );
+      });
+
+    this.subs.add(configSub); // ✅ fixed
+  }
+  private applyScreenFloating(config: any): void {
+    // Default to true (scrolling enabled) if key is not present
+    this.screenFloating = config?.screenFloating !== false;
+    this.responsiveLayoutService.setScreenFloating(this.screenFloating);
   }
 
-  loadCharts(): void {
-    const sub = this.configService.getDashboardConfig(this.configFileName).subscribe((response) => {
-      this.configurations = response;
-      this.applyConfig();
-    });
-    this.subs.add(sub);
+  private applyWidgetHeights(config: any): any {
+    if (!config || !Array.isArray(config.pageContent)) {
+      return config;
+    }
+
+    const updatedPageContent = config.pageContent.map((row: any) => ({
+      ...row,
+      columns: this.normalizeColumns(row?.columns || []),
+    }));
+
+    return {
+      ...config,
+      pageContent: updatedPageContent,
+    };
   }
+
+  private applyWidgetHeightsInPlace(config: any): void {
+    if (!config || !Array.isArray(config.pageContent)) {
+      return;
+    }
+
+    for (const row of config.pageContent) {
+      this.applyColumnHeightsInPlace(row?.columns || []);
+    }
+  }
+
+  private applyColumnHeightsInPlace(columns: any[]): void {
+    for (const column of columns) {
+      if (column?.type) {
+        column.height = this.resolveWidgetHeight(column);
+      }
+
+      if (Array.isArray(column?.columns)) {
+        this.applyColumnHeightsInPlace(column.columns);
+      }
+
+      if (Array.isArray(column?.rows)) {
+        for (const nestedRow of column.rows) {
+          if (nestedRow?.type) {
+            nestedRow.height = this.resolveWidgetHeight(nestedRow);
+          }
+
+          if (Array.isArray(nestedRow?.columns)) {
+            this.applyColumnHeightsInPlace(nestedRow.columns);
+          }
+
+          if (Array.isArray(nestedRow?.rows)) {
+            this.applyColumnHeightsInPlace(nestedRow.rows);
+          }
+        }
+      }
+    }
+  }
+
+  private normalizeColumns(columns: any[]): any[] {
+    return columns.map((column: any) => {
+      const updatedColumn = { ...column };
+
+      if (updatedColumn?.type) {
+        updatedColumn.height = this.resolveWidgetHeight(updatedColumn);
+      }
+
+      if (Array.isArray(updatedColumn?.columns)) {
+        updatedColumn.columns = this.normalizeColumns(updatedColumn.columns);
+      }
+
+      if (Array.isArray(updatedColumn?.rows)) {
+        updatedColumn.rows = updatedColumn.rows.map((nestedRow: any) => ({
+          ...nestedRow,
+          columns: this.normalizeColumns(nestedRow?.columns || []),
+          ...(nestedRow?.type
+            ? { height: this.resolveWidgetHeight(nestedRow) }
+            : {}),
+        }));
+      }
+
+      return updatedColumn;
+    });
+  }
+
+  private resolveWidgetHeight(widget: any): string {
+    return this.responsiveLayoutService.resolveWidgetHeight(widget);
+  }
+
+
 
   @HostListener('window:resize')
   onViewportChange(): void {
@@ -428,8 +614,7 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
     }
 
     if (!raw || typeof raw !== 'object') {
-      this.focusMode = { enabled: false, includeTypes: new Set<string>(), excludeTypes: new Set<string>() };
-      void this.exitFocusMode();
+      this.focusMode = { enabled: true, includeTypes: new Set<string>(), excludeTypes: new Set<string>() };
       return;
     }
 
@@ -654,7 +839,7 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
 
   private finishInteraction(persist: boolean): void {
     if (!this.interaction) return;
-    try { this.interactionTarget?.releasePointerCapture?.(this.interaction.pointerId); } catch {}
+    try { this.interactionTarget?.releasePointerCapture?.(this.interaction.pointerId); } catch { }
     this.interaction = undefined; this.interactionTarget = undefined; this.activeDragId = null; this.activeResizeId = null; this.queued = null; this.raf = false;
     if (persist) this.writePersisted();
   }
@@ -764,7 +949,7 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
 
   private writePersisted(): void {
     if (!this.grid.persist) return;
-    try { localStorage.setItem(this.persistKey(), JSON.stringify({ version: this.grid.version, layouts: this.layouts })); } catch {}
+    try { localStorage.setItem(this.persistKey(), JSON.stringify({ version: this.grid.version, layouts: this.layouts })); } catch { }
   }
 
   private persistKey(): string {
