@@ -34,40 +34,7 @@
     ]
   },
   "pageContent": [
-      {
-      "id": "row1",
-      "columns": [
-        
-        {
-          "widgetId": "widget-number-stats-1",
-          "type": "number-stats",
-          "title": "Average Margin % (2025)",
-          "key": "Average Margin % (2025)",
-          "customPayload": true,
-          "skipDefaultPayload": true,
-          "class": "col-6 col-md-6 col-sm-12 col-lg-2",
-          "bgColor": "rgb(240, 240, 240)",
-          "apiUrl": "assets/charts-config/number-stats.json",
-          "method": "get",
-          "suffix": "%",
-          "useFormatStat": true
-        },
-        {
-          "widgetId": "widget-number-stats-2",
-          "type": "number-stats",
-          "title": "Average Margin % (2023)",
-          "key": "Average Margin % (2023)",
-          "customPayload": true,
-          "skipDefaultPayload": true,
-          "class": "col-6 col-md-6 col-sm-12 col-lg-2",
-          "bgColor": "rgb(240, 240, 240)",
-          "apiUrl": "assets/charts-config/number-stats.json",
-          "method": "get",
-          "suffix": "%",
-          "useFormatStat": true
-        }
-      ]
-    },
+     
     {
       "id": "row2",
       "columns": [

@@ -375,71 +375,99 @@
           "enableYAxis2Click": true,
           "isMultiSelect": true
         },
-        {
-          "widgetId": "widget-stacked-horizontal-bar-chart",
-          "type": "stacked-horizontal-bar-chart",
-          "title": "Stacked horizontal bar chart",
-          "titleAlignment": "center",
+          {
+          "widgetId": "widget-bubble",
+          "type": "bubble-chart",
+          "title": "Bubble Chart (Listens To Bar Chart)",
           "class": "col-12 col-md-6 col-sm-12 col-lg-4",
-          "apiUrl": "assets/charts-config/stack-horizontal-bar-chart.json",
-          "dataKey": "bar",
+          "apiUrl": "assets/charts-config/bubble-chart-config.json",
           "method": "post",
-          "displacementKey": "displacement_clean_cummins",
-          "kindKey": "cummins_non_cummins",
-          "quantityKey": "quantity",
-          "cumminsValue": "Cummins",
-          "nonCumminsValue": "Non Cummins",
-          "cumminsLabel": "Cummins",
-          "nonCumminsLabel": "Non Cummins",
-          "sortOrder": "desc",
-          "filterKey": "displacement_clean_cummins",
+          "dataKey": "bubble",
+          "filterKey": "country",
+          "chartConfig": {
+            "tooltip": {
+              "autoCapitalizeKeys": true,
+              "fields": [
+                {
+                  "key": "3",
+                  "label": "Country"
+                },
+                {
+                  "key": "0",
+                  "label": "GDP",
+                  "useFormatStat": true
+                },
+                {
+                  "key": "1",
+                  "label": "Life Expectancy",
+                  "decimals": 1
+                },
+                {
+                  "key": "2",
+                  "label": "Population",
+                  "useFormatStat": true
+                }
+              ]
+            },
+            "yAxis": {
+              "useFormatStat": true
+            },
+            "colorSyncEnabled": true
+          },
+          "xAxis": "points",
           "filterListener": [
             "widget-bar",
             "widget-donut",
             "widget-pie",
-            "widget-generic-stack-bar",
+            "widget-stack-bar",
             "widget-line",
-            "widget-bubble",
-            "widget-mixed-stackbar-chart"
+            "widget-stacked-area",
+            "widget-horizontal-bar",
+            "widget-treemap",
+            "widget-generic-stack-bar",
+            "widget-waterfall",
+            "widget-tree-drill-down",
+            "widget-generic-table"
           ],
           "enableColorConsistency": true,
-          "colorSyncEnabled": true,
           "enableLegendClick": true,
-          "legendKey": "cummins_non_cummins",
+          "legendKey": "points",
           "legendListener": [
             "widget-bar",
             "widget-donut",
             "widget-pie",
-            "widget-generic-stack-bar",
+            "widget-stack-bar",
             "widget-line",
-            "widget-bubble",
-            "widget-mixed-stackbar-chart"
+            "widget-stacked-area",
+            "widget-horizontal-bar",
+            "widget-treemap",
+            "widget-generic-stack-bar",
+            "widget-waterfall",
+            "widget-tree-drill-down",
+            "widget-generic-table"
           ],
           "enableLabelClick": true,
-          "labelKey": "displacement_clean_cummins",
+          "labelKey": "points",
           "labelListener": [
             "widget-bar",
             "widget-donut",
             "widget-pie",
-            "widget-generic-stack-bar",
+            "widget-stack-bar",
             "widget-line",
-            "widget-bubble",
-            "widget-mixed-stackbar-chart"
+            "widget-stacked-area",
+            "widget-horizontal-bar",
+            "widget-treemap",
+            "widget-generic-stack-bar",
+            "widget-waterfall",
+            "widget-tree-drill-down",
+            "widget-generic-table"
           ],
           "enableDoubleXAxis": true,
           "enableXAxis2Click": true,
-          "doublexAxisKey": "quantity",
+          "doublexAxisKey": "country",
           "enableDoubleYAxis": true,
           "enableYAxis2Click": true,
-          "doubleyAxisKey": "displacement_clean_cummins",
-          "isMultiSelect": true,
-          "chartConfig": {
-            "barColors": [
-              "#DC143C",
-              "#000000"
-            ],
-            "colorSyncEnabled": true
-          }
+          "isMultiSelect": true
         },
         {
           "widgetId": "widget-generic-stack-bar",
