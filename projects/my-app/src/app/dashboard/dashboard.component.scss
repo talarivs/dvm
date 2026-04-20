@@ -19,6 +19,10 @@
   margin-bottom: 14px;
 }
 
+.chart-row {
+  margin-bottom: 0.5rem;
+}
+
 // Ensure card bodies have responsive padding
 :host ::ng-deep .card-body {
   padding: clamp(0.5rem, 1vw, 1rem);
