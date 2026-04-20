@@ -19,6 +19,7 @@ import { ConfigService } from '@shared-lib/shared-services/config.service';
 import { GlobalFilterService } from '@shared-lib/shared-services/global-filter-service';
 import { PlatformService } from '@shared-lib/shared-services/platform.service.service';
 import { ResponsiveLayoutService } from '@shared-lib/shared-services/responsive-layout.service';
+import * as echarts from 'echarts';
 
 interface GridItem {
   id: string;
@@ -51,8 +52,37 @@ interface Interaction {
   startH: number;
 }
 
+interface FocusModeSettings {
+  enabled: boolean;
+  includeTypes: Set<string>;
+  excludeTypes: Set<string>;
+}
+
+interface TooltipSnapshotEntry {
+  appendToBody?: boolean;
+  appendTo?: unknown;
+}
+
 const BPS: Record<string, number> = { xl: 1536, lg: 1200, md: 996, sm: 768, xs: 480, xxs: 0 };
 const COLS: Record<string, number> = { xl: 12, lg: 12, md: 10, sm: 6, xs: 4, xxs: 2 };
+const NON_FOCUS_WIDGET_TYPES = new Set<string>([
+  'slider',
+  'input-box',
+  'configurable-form',
+  'editable-table',
+  'table',
+  'dynamic-edit-table',
+  'upload-file',
+  'notes',
+  'static-screen',
+  'multiselect-toggle',
+  'generic-table',
+  'table-generic',
+  'number-stats',
+  'numberstatscomponent',
+  'entity-table',
+  'entity-form',
+]);
 
 @Component({
   selector: 'app-dashboard',
@@ -66,6 +96,9 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
   @HostBinding('class.no-scroll') get noScrollClass() {
     return !this.responsiveLayoutService.effectiveScreenFloating;
   }
+  @HostBinding('class.focus-active') get focusActiveClass() {
+    return !!this.focusedWidgetId;
+  }
 
   configurations: any = {};
   configFileName!: string;
@@ -77,6 +110,12 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
   containerWidth = 0;
   activeDragId: string | null = null;
   activeResizeId: string | null = null;
+  focusedWidgetId: string | null = null;
+  focusMode: FocusModeSettings = {
+    enabled: false,
+    includeTypes: new Set<string>(),
+    excludeTypes: new Set<string>(),
+  };
   editMode = false;
   grid = {
     version: 1,
@@ -102,6 +141,8 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
   private queued: { x: number; y: number } | null = null;
   private raf = false;
   private gridObserver?: ResizeObserver;
+  private tooltipAppendSnapshot = new WeakMap<HTMLElement, TooltipSnapshotEntry[]>();
+  private focusTooltipSyncTimer?: ReturnType<typeof setInterval>;
 
   get effectiveScreenFloating(): boolean {
     return this.responsiveLayoutService.effectiveScreenFloating;
@@ -109,6 +150,10 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
 
   get isInteracting(): boolean {
     return !!this.interaction;
+  }
+
+  get hasFocusWidget(): boolean {
+    return !!this.focusedWidgetId;
   }
 
   get orderedBps(): string[] {
@@ -176,6 +221,9 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
     this.gridObserver?.disconnect();
     this.responsiveLayoutService.stopChartAutoResize();
     this.subs.unsubscribe();
+    this.stopFocusTooltipSync();
+    void this.exitFocusMode();
+    this.syncFocusBodyClass();
     this.responsiveLayoutService.setScreenFloating(true);
     this.globalFilterService.clearAllFilters();
     this.globalFilterService.activeFilter = null;
@@ -236,6 +284,29 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
     if (this.interaction) this.finishInteraction(false);
   }
 
+  @HostListener('window:keydown.escape')
+  onEscape(): void {
+    void this.exitFocusMode();
+  }
+
+  @HostListener('document:fullscreenchange')
+  onFullscreenChange(): void {
+    const prevFocusedId = this.focusedWidgetId;
+    const active = document.fullscreenElement as HTMLElement | null;
+    const nextId = active?.getAttribute('data-widget-id') || null;
+    if (active) {
+      this.syncChartTooltipContainer(active, true);
+      this.startFocusTooltipSync(active);
+    } else {
+      this.stopFocusTooltipSync();
+    }
+    if (!nextId && prevFocusedId) {
+      const prevEl = this.getWidgetElement(prevFocusedId);
+      if (prevEl) this.syncChartTooltipContainer(prevEl, false);
+    }
+    this.setFocusedWidget(nextId);
+  }
+
   widgetStyle(item: GridItem): Record<string, string> {
     return { 'grid-column': `${item.x + 1} / span ${item.w}`, 'grid-row': `${item.y + 1} / span ${item.h}` };
   }
@@ -244,8 +315,33 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
     return String(widget?.title || widget?.widgetId || 'widget');
   }
 
-  canDrag(item: GridItem): boolean { return this.editMode && this.grid.draggable && !item.locked; }
-  canResize(item: GridItem): boolean { return this.editMode && this.grid.resizable && !item.locked; }
+  isFocused(id: string): boolean {
+    return this.focusedWidgetId === id;
+  }
+
+  canShowFocusToggle(widget: any): boolean {
+    if (!this.focusMode.enabled) return false;
+    const type = this.normalizeType(widget?.type);
+    if (!type) return false;
+    if (this.focusMode.excludeTypes.has(type)) return false;
+    if (this.focusMode.includeTypes.size) return this.focusMode.includeTypes.has(type);
+    return !NON_FOCUS_WIDGET_TYPES.has(type);
+  }
+
+  onFocusTogglePointerDown(event: PointerEvent): void {
+    event.stopPropagation();
+  }
+
+  toggleFocus(id: string): void {
+    if (this.focusedWidgetId === id) {
+      void this.exitFocusMode();
+      return;
+    }
+    void this.enterFocusMode(id);
+  }
+
+  canDrag(item: GridItem): boolean { return this.editMode && !this.hasFocusWidget && this.grid.draggable && !item.locked; }
+  canResize(item: GridItem): boolean { return this.editMode && !this.hasFocusWidget && this.grid.resizable && !item.locked; }
   isDragging(id: string): boolean { return this.activeDragId === id; }
   isResizing(id: string): boolean { return this.activeResizeId === id; }
 
@@ -272,7 +368,7 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
     if (!this.editMode || !this.canDrag(item)) return;
     const target = event.target;
     if (!(target instanceof Element)) return;
-    if (target.closest('.resize-handle')) return;
+    if (target.closest('.resize-handle') || target.closest('.focus-mode-toggle')) return;
     const host = event.currentTarget as HTMLElement | null;
     const hasHeader = !!host?.querySelector('.card-header');
     // If widget has a card header, drag starts from header only.
@@ -284,6 +380,11 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
     this.responsiveLayoutService.setScreenFloating(this.configurations?.screenFloating !== false);
     this.widgets = this.extractWidgets(this.configurations?.pageContent ?? []);
     this.widgetMap = new Map(this.widgets.map((w) => [w.id, w]));
+    this.resolveFocusModeConfig();
+    if (this.focusedWidgetId) {
+      const focusedRec = this.widgetMap.get(this.focusedWidgetId);
+      if (!focusedRec || !this.canShowFocusToggle(focusedRec.widget)) void this.exitFocusMode();
+    }
     this.resolveGridConfig();
     this.layouts = {};
     const persisted = this.readPersisted();
@@ -313,6 +414,179 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
     this.grid.defaultMinH = this.num(c?.defaultMinH, 2);
     this.grid.defaultMaxH = this.num(c?.defaultMaxH, 16);
     this.grid.rawLayouts = typeof c?.layouts === 'object' && c?.layouts ? c.layouts : {};
+  }
+
+  private resolveFocusModeConfig(): void {
+    const dashboardConfig = this.configurations?.focusMode;
+    const gridConfig = this.configurations?.layoutConfig?.focusMode ?? this.configurations?.gridLayout?.focusMode;
+    const raw = dashboardConfig ?? gridConfig;
+
+    if (typeof raw === 'boolean') {
+      this.focusMode = { enabled: raw, includeTypes: new Set<string>(), excludeTypes: new Set<string>() };
+      if (!raw) void this.exitFocusMode();
+      return;
+    }
+
+    if (!raw || typeof raw !== 'object') {
+      this.focusMode = { enabled: false, includeTypes: new Set<string>(), excludeTypes: new Set<string>() };
+      void this.exitFocusMode();
+      return;
+    }
+
+    const cfg = raw as Record<string, unknown>;
+    this.focusMode = {
+      enabled: cfg['enabled'] !== false,
+      includeTypes: new Set<string>(this.mapStrings(cfg['includeTypes'] ?? cfg['types'] ?? cfg['chartTypes'])),
+      excludeTypes: new Set<string>(this.mapStrings(cfg['excludeTypes'] ?? cfg['disabledTypes'])),
+    };
+
+    if (!this.focusMode.enabled) void this.exitFocusMode();
+  }
+
+  private async enterFocusMode(id: string): Promise<void> {
+    const rec = this.widgetMap.get(id);
+    if (!rec || !this.canShowFocusToggle(rec.widget)) return;
+
+    const target = this.getWidgetElement(id);
+    if (!target?.requestFullscreen) return;
+
+    if (this.interaction) this.finishInteraction(false);
+    try {
+      if (document.fullscreenElement && document.fullscreenElement !== target) {
+        const active = document.fullscreenElement as HTMLElement | null;
+        if (active) this.syncChartTooltipContainer(active, false);
+        this.stopFocusTooltipSync();
+        await document.exitFullscreen();
+      }
+      await target.requestFullscreen();
+      this.syncChartTooltipContainer(target, true);
+      this.startFocusTooltipSync(target);
+      this.setFocusedWidget(id);
+    } catch (error) {
+      console.error('Unable to enter focus mode fullscreen:', error);
+      this.syncChartTooltipContainer(target, false);
+      this.stopFocusTooltipSync();
+      this.setFocusedWidget(null);
+    }
+  }
+
+  private async exitFocusMode(): Promise<void> {
+    this.stopFocusTooltipSync();
+    const active = document.fullscreenElement as HTMLElement | null;
+    if (active) this.syncChartTooltipContainer(active, false);
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+    } catch (error) {
+      console.error('Unable to exit focus mode fullscreen:', error);
+    } finally {
+      this.setFocusedWidget(null);
+    }
+  }
+
+  private setFocusedWidget(id: string | null): void {
+    let nextId = id;
+    if (nextId) {
+      const rec = this.widgetMap.get(nextId);
+      if (!rec || !this.canShowFocusToggle(rec.widget)) nextId = null;
+    }
+    if (this.focusedWidgetId === nextId) return;
+
+    if (this.interaction) this.finishInteraction(false);
+    this.focusedWidgetId = nextId;
+    this.syncFocusBodyClass();
+    requestAnimationFrame(() => this.responsiveLayoutService.triggerReflow());
+  }
+
+  private getWidgetElement(id: string): HTMLElement | null {
+    return this.gridContainerRef?.nativeElement
+      ?.querySelector(`.grid-widget[data-widget-id="${id}"]`) as HTMLElement | null;
+  }
+
+  private syncChartTooltipContainer(widgetEl: HTMLElement, fullscreen: boolean, triggerReflow = true): void {
+    const chartDoms = this.collectChartDoms(widgetEl);
+    chartDoms.forEach((chartHost) => {
+      const chart = echarts.getInstanceByDom(chartHost);
+      if (!chart) return;
+
+      const option = chart.getOption() as any;
+      const tooltipList = Array.isArray(option?.tooltip)
+        ? option.tooltip
+        : (option?.tooltip ? [option.tooltip] : []);
+      if (!tooltipList.length) return;
+
+      if (fullscreen) {
+        if (!this.tooltipAppendSnapshot.has(chartHost)) {
+          this.tooltipAppendSnapshot.set(
+            chartHost,
+            tooltipList.map((t: any) => ({
+              appendToBody: (t && typeof t === 'object' && typeof t.appendToBody === 'boolean') ? t.appendToBody : undefined,
+              appendTo: (t && typeof t === 'object') ? t.appendTo : undefined,
+            }))
+          );
+        }
+
+        const patch = tooltipList.map((t: any) => ({
+          ...(t && typeof t === 'object' ? t : {}),
+          appendToBody: false,
+          appendTo: widgetEl,
+        }));
+        chart.setOption({ tooltip: patch.length === 1 ? patch[0] : patch }, { lazyUpdate: true });
+        return;
+      }
+
+      const snapshot = this.tooltipAppendSnapshot.get(chartHost);
+      if (!snapshot?.length) return;
+      const patch = tooltipList.map((t: any, idx: number) => {
+        const snap = snapshot[idx];
+        return {
+          ...(t && typeof t === 'object' ? t : {}),
+          appendToBody: snap?.appendToBody === true,
+          appendTo: snap && 'appendTo' in snap ? snap.appendTo : null,
+        };
+      });
+      chart.setOption({ tooltip: patch.length === 1 ? patch[0] : patch }, { lazyUpdate: true });
+      this.tooltipAppendSnapshot.delete(chartHost);
+    });
+
+    if (triggerReflow) {
+      requestAnimationFrame(() => this.responsiveLayoutService.triggerReflow());
+    }
+  }
+
+  private collectChartDoms(widgetEl: HTMLElement): HTMLElement[] {
+    const found = new Set<HTMLElement>();
+    const els = widgetEl.querySelectorAll('*');
+    els.forEach((n) => {
+      const chart = echarts.getInstanceByDom(n as HTMLElement);
+      if (chart) {
+        const dom = chart.getDom() as HTMLElement;
+        if (dom) found.add(dom);
+      }
+    });
+    return [...found];
+  }
+
+  private startFocusTooltipSync(widgetEl: HTMLElement): void {
+    this.stopFocusTooltipSync();
+    this.focusTooltipSyncTimer = setInterval(() => {
+      const active = document.fullscreenElement as HTMLElement | null;
+      if (!active || active !== widgetEl) {
+        this.stopFocusTooltipSync();
+        return;
+      }
+      this.syncChartTooltipContainer(widgetEl, true, false);
+    }, 300);
+  }
+
+  private stopFocusTooltipSync(): void {
+    if (!this.focusTooltipSyncTimer) return;
+    clearInterval(this.focusTooltipSyncTimer);
+    this.focusTooltipSyncTimer = undefined;
+  }
+
+  private syncFocusBodyClass(): void {
+    if (typeof document === 'undefined') return;
+    document.body.classList.toggle('dashboard-focus-active', !!this.focusedWidgetId);
   }
 
   private startInteraction(
@@ -520,6 +794,18 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
       if (m?.[1]) return this.clamp(Number(m[1]), 1, 12);
     }
     return 12;
+  }
+  private normalizeType(type: unknown): string {
+    return typeof type === 'string' ? type.trim().toLowerCase() : '';
+  }
+  private mapStrings(v: unknown): string[] {
+    if (!Array.isArray(v)) return [];
+    const out = new Set<string>();
+    for (const item of v) {
+      const normalized = this.normalizeType(item);
+      if (normalized) out.add(normalized);
+    }
+    return [...out];
   }
   private mapNumbers(v: any, fallback: Record<string, number>): Record<string, number> {
     if (!v || typeof v !== 'object') return { ...fallback };

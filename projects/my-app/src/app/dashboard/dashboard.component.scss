@@ -69,6 +69,64 @@
   transition: none;
 }
 
+.focus-mode-toggle {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 40;
+  width: 30px;
+  height: 30px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #1f2937;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.focus-mode-toggle:hover {
+  border-color: #2563eb;
+  color: #2563eb;
+}
+
+.focus-mode-toggle.active {
+  border-color: #2563eb;
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.dashboard-grid.has-focus .grid-widget {
+  opacity: 0.15;
+  pointer-events: none;
+}
+
+.dashboard-grid.has-focus .grid-widget.focused {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.grid-widget:fullscreen {
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  padding: 12px;
+  background: #ffffff;
+  overflow: auto;
+}
+
+.grid-widget:fullscreen .focus-mode-toggle {
+  top: 14px;
+  right: 14px;
+  z-index: 1250;
+}
+
+.grid-widget:fullscreen .resize-handle {
+  display: none;
+}
+
 .resize-handle {
   position: absolute;
   z-index: 30;

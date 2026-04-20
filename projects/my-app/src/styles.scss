@@ -275,3 +275,7 @@ html.dvm-no-scroll {
     padding: 4px !important;
   }
 }
+
+body.dashboard-focus-active {
+  overflow: hidden !important;
+}

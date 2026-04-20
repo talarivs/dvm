@@ -1,5 +1,7 @@
 # Dashboard Grid Layout: Changes and Technical Explanation
 
+For Focus Mode fullscreen behavior, see: `docs/dashboard-focus-mode-fullscreen.md`.
+
 ## 1) Purpose
 This document explains:
 - what was changed to implement draggable/resizable dashboard widgets,
@@ -13,6 +15,23 @@ The goal was to support:
 - responsive breakpoints,
 - size constraints (`minW/maxW/minH/maxH`),
 - persisted layout state from JSON + local storage.
+
+## 1.1 Simple Explanation (Plain Language)
+Think of the dashboard like movable tiles on graph paper.
+
+- Each chart is one tile with coordinates (`x`,`y`) and size (`w`,`h`).
+- When you click `Edit`, move/resize is enabled.
+- While you drag or resize, charts rearrange so they do not overlap.
+- Nothing is permanently saved until you click `Save`.
+- On `Save`, the latest positions/sizes are stored in browser local storage.
+- Next time you open the same dashboard (same browser/profile), it reads that saved layout and places charts in the same positions.
+
+Simple flow:
+1. Open dashboard -> load config.
+2. Build layout -> apply previously saved layout if found.
+3. Click `Edit` -> move/resize charts.
+4. Click `Save` -> store layout (`x,y,w,h`) per breakpoint.
+5. Reload app -> restore saved layout.
 
 ## 2) Files Changed
 - `projects/my-app/src/app/dashboard/dashboard.component.ts`
@@ -157,10 +176,14 @@ Why it matters:
 - `applyInteraction` converts pixel movement to grid deltas:
   - drag updates `x,y`,
   - resize updates `w,h` respecting min/max limits.
-- `onPointerUp` / `onBlur` -> `finishInteraction`, then persist.
+- `onPointerUp` / `onBlur` -> `finishInteraction(false)` (interaction ends, but no persistence write yet).
+- `toggleEditMode`:
+  - `Edit` -> `Save` label means edit mode is active.
+  - Clicking `Save` (while edit mode is active) calls persistence write.
 
 Why it matters:
-- Updates are smooth, constrained, and durable.
+- Updates are smooth and constrained during interaction.
+- Persistence is explicit and controlled by the user via `Save`.
 
 ## 4.7 Reflow and Safety
 - `updateItem` applies change to target item then repacks whole layout.
@@ -199,6 +222,60 @@ Why it matters:
 Why it matters:
 - Layout changes persist across reloads and sessions.
 
+## 4.11 Runtime Logic (End-to-End)
+The runtime logic currently works like this:
+1. Load dashboard config (`file` or `API`).
+2. Flatten widgets from nested JSON.
+3. Build default layout from classes/heights.
+4. Merge JSON-defined layout (`layoutConfig.layouts`) if present.
+5. Merge locally persisted layout (if present).
+6. Pack/compact to enforce non-overlap.
+7. During drag/resize:
+   - update target widget coordinates,
+   - re-pack all widgets so neighbors reflow automatically.
+8. On pointer release:
+   - stop interaction,
+   - keep changes in memory (not written yet).
+9. On `Save` click:
+   - write coordinates/sizes to browser local storage.
+
+## 4.12 Exactly What Gets Saved on Save Click
+When `Save` is clicked in dashboard edit mode:
+- `toggleEditMode()` calls `writePersisted()`.
+- The component writes to `localStorage`:
+  - key: `dashboard-grid:<persistKeyOrRoute>`
+  - value:
+    ```json
+    {
+      "version": 1,
+      "layouts": {
+        "xl": [{ "id":"widget-1", "x":0, "y":0, "w":4, "h":4, "minW":2, "maxW":12, "minH":2, "maxH":16, "locked":false }],
+        "lg": [...],
+        "md": [...],
+        "sm": [...],
+        "xs": [...],
+        "xxs": [...]
+      }
+    }
+    ```
+
+This means both position and size are saved (`x,y,w,h`) per breakpoint.
+
+## 4.13 Will Layout Stay After Logout/Close/Reopen?
+Yes, in normal browser usage, if you clicked `Save`, layout usually remains after:
+- page refresh,
+- app close/open,
+- browser restart,
+- app logout/login (as long as localStorage is not cleared).
+
+Important limits:
+- Storage is browser + machine + profile specific (not shared across devices/browsers).
+- Incognito/private sessions may clear it automatically.
+- If app code clears localStorage on logout, layout will be lost.
+- If user edits layout but does not click `Save`, only in-memory state changes and may be lost on reload.
+
+If cross-device or account-level persistence is required, this must be saved to backend DB/API instead of only localStorage.
+
 ## 5) Template and Styling Notes
 
 ### Template (`dashboard.component.html`)
@@ -222,6 +299,9 @@ The component can read optional `layoutConfig` or `gridLayout` in dashboard JSON
 - `draggable`, `resizable`, `persist`, `persistKey`,
 - `defaultWidth/defaultHeight/defaultMinW/defaultMinH/defaultMaxH`,
 - `layouts` per breakpoint.
+- `focusMode` (dashboard-level fullscreen toggle controls):
+  - `true/false` to enable or disable globally,
+  - or object form: `{ "enabled": true, "includeTypes": [...], "excludeTypes": [...] }`.
 
 It also supports per-item fields in layout entries:
 - `id` (or legacy `i`),
@@ -240,4 +320,3 @@ It also supports per-item fields in layout entries:
 - Build verified with `npm run build -- --configuration development`.
 - Drag/resize/reflow/persistence path implemented.
 - Chart visibility regression was fixed by CSS height-chain updates.
-
