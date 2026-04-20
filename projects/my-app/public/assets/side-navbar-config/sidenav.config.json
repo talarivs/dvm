@@ -9,7 +9,7 @@
     "name": "All Charts",
     "icon": "insights",
     "path": "/all-charts",
-    "config_path": "assets/dashboard-config/all-charts-config.json"
+    "config_path": "assets/dashboard-config/all-charts.json"
   },
 
   {

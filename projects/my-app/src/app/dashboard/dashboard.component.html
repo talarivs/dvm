@@ -17,7 +17,11 @@
         <div class="col {{ column?.class }}">
           <!-- If column is a widget -->
           @if (column?.type) {
-            <app-widget-renderer [charts]="column"></app-widget-renderer>
+            @defer (on viewport) {
+              <app-widget-renderer [charts]="column"></app-widget-renderer>
+            } @placeholder {
+              <div style="min-height: 180px;"></div>
+            }
           }
 
           <!-- Nested rows inside column -->
@@ -27,7 +31,11 @@
               <!-- If nestedItem is a widget (has type) -->
               @if(nestedItem?.type) {
                 <div class="col {{ nestedItem?.class }}">
-                  <app-widget-renderer [charts]="nestedItem"></app-widget-renderer>
+                  @defer (on viewport) {
+                    <app-widget-renderer [charts]="nestedItem"></app-widget-renderer>
+                  } @placeholder {
+                    <div style="min-height: 180px;"></div>
+                  }
                 </div>
               }
 
@@ -37,7 +45,11 @@
                   <h4 class="title">{{ nestedItem?.title }}</h4>
                   @for (nestedCol of nestedItem.columns; track $index) {
                     <div class="col {{ nestedCol?.class }}">
-                      <app-widget-renderer [charts]="nestedCol"></app-widget-renderer>
+                      @defer (on viewport) {
+                        <app-widget-renderer [charts]="nestedCol"></app-widget-renderer>
+                      } @placeholder {
+                        <div style="min-height: 180px;"></div>
+                      }
                     </div>
                   }
                 </div>
