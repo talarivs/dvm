@@ -1,8 +1,7 @@
 {
-
   "themeOverrides": {
     "card": {
-      "headerBg": "#FF6B35",
+      "headerBg": "#043D63",
       "headerText": "#ffffff"
     },
     "chart": {
