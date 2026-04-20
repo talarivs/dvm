@@ -115,6 +115,11 @@
   color: #1d4ed8;
 }
 
+.focus-mode-toggle .material-icons {
+  font-size: 18px;
+  line-height: 1;
+}
+
 .dashboard-grid.has-focus .grid-widget {
   opacity: 0.15;
   pointer-events: none;

@@ -501,6 +501,15 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
     return String(widget?.title || widget?.widgetId || 'widget');
   }
 
+  focusToggleIcon(id: string): string {
+    return this.isFocused(id) ? 'close_fullscreen' : 'open_in_full';
+  }
+
+  focusToggleLabel(id: string, widget: any): string {
+    const action = this.isFocused(id) ? 'Close focus for ' : 'Open focus for ';
+    return `${action}${this.label(widget)}`;
+  }
+
   isFocused(id: string): boolean {
     return this.focusedWidgetId === id;
   }
