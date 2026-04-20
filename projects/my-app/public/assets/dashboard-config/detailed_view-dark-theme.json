@@ -6,8 +6,8 @@
       "headerText": "#ffffff"
     }
   },
-  "screenFloating": false,
-  "dashboard-name": "Sales Overview Dashboard",
+  "screenFloating": true,
+  "dashboard-name": "Detailed View Dashboard - Dark Theme",
   "description": "Generic POC dashboard with stacked bar charts and table - uses inline mock data",
     "filters": {
     "entity": "quote_details",
@@ -443,46 +443,73 @@
           }
         },
         {
-          "widgetId": "widget-generic-table",
-          "type": "generic-table",
-          "title": "Generic Table ",
+          "widgetId": "widget-generic-stack-bar",
+          "type": "generic-stack-bar-chart",
+          "title": "Generic Stackbar Chart ",
           "class": "col-12 col-md-6 col-sm-12 col-lg-4",
-          "heightSm": "20vh",
-          "heightMd": "30vh",
-          "heightLg": "40vh",
-          "dividerColumns": ["id", "name", "offset"],
-          "freezeColumn": true,
-          "freezeColumns": [
-            "id"
-          ],
-          "freezeRow": true,
-          "freezeBodyRows": [
-            "last"
-          ],
-          "freezeHeaderHeight": 48,
-          "freezeBodyRowHeight": 28,
-          "apiUrl": "assets/charts-config/table-data.json",
+          "apiUrl": "assets/charts-config/stack-bar-config.json",
           "method": "post",
-          "dataKey": "tableRows",
-          "headerColumns": [
-            {
-              "key": "id",
-              "label": "ID"
-            },
-            {
-              "key": "name",
-              "label": "Name"
-            },
-            {
-              "key": "offset",
-              "label": "Offset"
-            },
-            {
-              "key": "business_id",
-              "label": "Business ID"
-            }
+          "dataKey": "engineModels",
+          "seriesKey": "engineModel",
+          "filterKey": "year",
+          "enableLegendClick": true,
+          "legendKey": "engineModel",
+          "legendListener": [
+            "widget-bar",
+            "widget-donut",
+            "widget-pie",
+            "widget-stack-bar",
+            "widget-line",
+            "widget-bubble",
+            "widget-stacked-area",
+            "widget-horizontal-bar",
+            "widget-treemap",
+            "widget-waterfall",
+            "widget-tree-drill-down",
+            "widget-generic-table"
           ],
-          "filterKey": "name",
+          "enableLabelClick": true,
+          "labelKey": "year",
+          "labelListener": [
+            "widget-bar",
+            "widget-donut",
+            "widget-pie",
+            "widget-stack-bar",
+            "widget-line",
+            "widget-bubble",
+            "widget-stacked-area",
+            "widget-horizontal-bar",
+            "widget-treemap",
+            "widget-waterfall",
+            "widget-tree-drill-down",
+            "widget-generic-table"
+          ],
+          "enableColorConsistency": true,
+          "chartConfig": {
+            "tooltip": {
+              "autoCapitalizeKeys": true,
+              "fields": [
+                {
+                  "key": "_category",
+                  "label": "Quarter"
+                },
+                {
+                  "key": "_series",
+                  "label": "Engine Model"
+                },
+                {
+                  "key": "_value",
+                  "label": "Value",
+                  "useFormatStat": true
+                }
+              ]
+            },
+            "yAxis": {
+              "useFormatStat": true
+            },
+            "colorSyncEnabled": true
+          },
+          "xAxis": "quarter",
           "filterListener": [
             "widget-bar",
             "widget-donut",
@@ -493,13 +520,13 @@
             "widget-stacked-area",
             "widget-horizontal-bar",
             "widget-treemap",
-            "widget-generic-stack-bar",
             "widget-waterfall",
-            "widget-tree-drill-down"
+            "widget-tree-drill-down",
+            "widget-generic-table"
           ],
           "enableDoubleXAxis": true,
           "enableXAxis2Click": true,
-          "doublexAxisKey": "Year",
+          "doublexAxisKey": "year",
           "enableDoubleYAxis": true,
           "enableYAxis2Click": true,
           "isMultiSelect": true
