@@ -1,4 +1,10 @@
 {
+  "themeOverrides": {
+    "card": {
+      "headerBg": "#043D63",
+      "headerText": "#ffffff"
+    }
+  },
   "screenFloating": true,
   "dashboard-name": "Dashboard",
   "filters": {
