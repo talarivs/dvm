@@ -13,6 +13,10 @@ export const environment = {
   CLIENT_LOGO_TEXT: "Client LOGO",
   COMPANY_LOGO_SRC: "https://assets.alpha.simadvisory.com/logos/image.png",
   COMPANY_LOGO_TEXT: "SIMA",
+  // DEFAULT_COMPANY_LOGO — local SVG SIM Advisory logo; takes precedence over COMPANY_LOGO_SRC when set.
+  DEFAULT_COMPANY_LOGO: "assets/default-company-logo.svg",
+  // DEFAULT_MAKE_INDIA_LOGO — local SVG Make-in-India logo; takes precedence over SECONDARY_LOGO_SRC when set.
+  DEFAULT_MAKE_INDIA_LOGO: "assets/default-make-in-India-logo.svg",
   SECONDARY_LOGO_SRC: "https://assets.alpha.simadvisory.com/Make-in-india.png",
   SECONDARY_COLOR: '#9ccafb',
   SECONDARY_COLOR_2: '#9ccafb',

@@ -162,6 +162,8 @@ body {
   background-color: var(--dvm-card-bg, #fff) !important;
   border-color: var(--dvm-card-border-color, transparent) !important;
   box-shadow: var(--dvm-card-shadow, none);
+  border-radius: 8px;
+  overflow: hidden;
 
   .card-header {
     background-color: var(--dvm-card-header-bg, transparent) !important;

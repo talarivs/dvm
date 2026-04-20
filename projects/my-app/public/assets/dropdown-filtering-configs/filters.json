@@ -13,6 +13,10 @@
     "dbu_ebu_direct": [
         "DBU",
         "EBU Direct"
+    ],
+    "engine_model": [
+        "E2.9",
+        "FY.1"
     ]
       }]
     

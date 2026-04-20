@@ -12,6 +12,14 @@
     "config_path": "assets/dashboard-config/all-charts.json"
   },
   {
+    "name": "All Charts with dark theme",
+    "icon": "insights",
+    "path": "/all-charts-dark-theme",
+    "config_path": "assets/dashboard-config/all-charts-theme.json"
+    
+  },
+
+  {
     "name": "Financial Metrics",
     "icon": "analytics",
     "path": "/financial-metrics",
@@ -22,6 +30,18 @@
     "icon": "dashboard",
     "path": "/detailed_view",
     "config_path": "assets/dashboard-config/psbu_sales_overview.json"
+  },
+   {
+    "name": "DVM Charts dark theme",
+    "icon": "dashboard",
+    "path": "/dvm-charts_dark-theme",
+    "config_path": "assets/dashboard-config/detailed_view-dark-theme.json"
+  },
+    {
+    "name": "DVM Charts",
+    "icon": "dashboard",
+    "path": "/dvm-charts",
+    "config_path": "assets/dashboard-config/detailed_view-light-theme.json"
   },
   {
     "name": "Chat",
