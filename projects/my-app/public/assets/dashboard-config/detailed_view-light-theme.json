@@ -254,7 +254,7 @@
         {
           "widgetId": "widget-tree-drill-down",
           "type": "tree-drill-down",
-          "title": "Tree Drill Down (Listens To Stack Bar)",
+          "title": "Tree Drill Down",
           "class": "col-12 col-md-6 col-sm-12 col-lg-4",
           "apiUrl": "assets/charts-config/tree.json",
           "method": "post",
@@ -290,7 +290,7 @@
         {
           "widgetId": "widget-waterfall",
           "type": "waterfall-chart",
-          "title": "Waterfall Chart (Listens To Pie Chart)",
+          "title": "Waterfall Chart",
           "class": "col-12 col-md-6 col-sm-12 col-lg-4",
           "apiUrl": "assets/charts-config/waterfall-chart-config.json",
           "method": "post",
@@ -378,7 +378,7 @@
           {
           "widgetId": "widget-bubble",
           "type": "bubble-chart",
-          "title": "Bubble Chart (Listens To Bar Chart)",
+          "title": "Bubble Chart",
           "class": "col-12 col-md-6 col-sm-12 col-lg-4",
           "apiUrl": "assets/charts-config/bubble-chart-config.json",
           "method": "post",
@@ -472,7 +472,7 @@
         {
           "widgetId": "widget-generic-stack-bar",
           "type": "generic-stack-bar-chart",
-          "title": "Generic Stackbar Chart ",
+          "title": "Stackbar Chart ",
           "class": "col-12 col-md-6 col-sm-12 col-lg-4",
           "apiUrl": "assets/charts-config/stack-bar-config.json",
           "method": "post",

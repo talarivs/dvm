@@ -242,6 +242,26 @@
   height: 100% !important;
 }
 
+:host ::ng-deep .dashboard-grid .grid-widget .card .card-header .card-title {
+  width: 100%;
+  text-align: center;
+}
+
+:host ::ng-deep .dashboard-grid .grid-widget .card .card-header .card-title h1,
+:host ::ng-deep .dashboard-grid .grid-widget .card .card-header .card-title h2,
+:host ::ng-deep .dashboard-grid .grid-widget .card .card-header .card-title h3,
+:host ::ng-deep .dashboard-grid .grid-widget .card .card-header .card-title h4,
+:host ::ng-deep .dashboard-grid .grid-widget .card .card-header .card-title h5,
+:host ::ng-deep .dashboard-grid .grid-widget .card .card-header .card-title h6 {
+  text-align: inherit;
+  width: 100%;
+  margin: 0;
+}
+
+.dashboard-content {
+  padding-bottom: 16px;
+}
+
 .chart-row {
   margin-bottom: 0.5rem;
 }
