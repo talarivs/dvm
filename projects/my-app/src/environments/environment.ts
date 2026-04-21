@@ -9,8 +9,8 @@ export const environment = {
   // If both CLIENT_LOGO_SRC and CLIENT_LOGO_ICON are empty (Use Case 1), default SIM Advisory branding is used.
   CLIENT_LOGO_SRC: "",
   // CLIENT_LOGO_ICON — mat-icon name (alternative to image URL). Used with CLIENT_LOGO_TEXT.
-  CLIENT_LOGO_ICON: "insights",
-  CLIENT_LOGO_TEXT: "Client LOGO",
+  CLIENT_LOGO_ICON: "",
+  CLIENT_LOGO_TEXT: "",
   // Default SIM Advisory branding (Use Case 1 fallback)
   COMPANY_LOGO_SRC: "https://assets.alpha.simadvisory.com/logos/image.png",
   COMPANY_LOGO_TEXT: "SIMA",
