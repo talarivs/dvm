@@ -6,7 +6,7 @@
     "config_path": "assets/dashboard-config/detailed_view-light-theme.json"
   },
   {
-    "name": "DVM Charts dark theme",
+    "name": "DVM Charts Dark theme",
     "icon": "dashboard",
     "path": "/dvm-charts_dark-theme",
     "config_path": "assets/dashboard-config/detailed_view-dark-theme.json"
@@ -19,7 +19,7 @@
     "config_path": "assets/dashboard-config/all-charts.json"
   },
   {
-    "name": "All Charts with dark theme",
+    "name": "All Charts Dark theme",
     "icon": "insights",
     "path": "/all-charts-dark-theme",
     "config_path": "assets/dashboard-config/all-charts-theme.json"
