@@ -9,16 +9,15 @@
     "name": "All Charts",
     "icon": "insights",
     "path": "/all-charts",
-    "config_path": "assets/dashboard-config/all-charts-config.json"
+    "config_path": "assets/dashboard-config/all-charts.json"
   },
-
   {
     "name": "Financial Metrics",
     "icon": "analytics",
     "path": "/financial-metrics",
     "config_path": "assets/dashboard-config/financial-metrics-poc.json"
   },
-   {
+  {
     "name": "Detailed Overview",
     "icon": "dashboard",
     "path": "/detailed_view",
