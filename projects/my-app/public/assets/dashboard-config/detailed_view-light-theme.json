@@ -6,7 +6,7 @@
     }
   },
   "screenFloating": true,
-  "dashboard-name": "Detailed View Light theme",
+  "dashboard-name": "Detailed View Dashboard",
   "description": "Generic POC dashboard with stacked bar charts and table - uses inline mock data",
     "filters": {
     "entity": "quote_details",

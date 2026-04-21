@@ -10,7 +10,7 @@
     }
   },
   "screenFloating": true,
-  "dashboard-name": "All Charts",
+  "dashboard-name": "DVM Components",
   "filters": {
     "entity": "quote_details",
     "workflowId": "QUOTE_DETAILS_SUMMARY_001",
