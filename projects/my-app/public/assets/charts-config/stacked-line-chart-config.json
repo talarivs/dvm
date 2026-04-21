@@ -1,0 +1,63 @@
+{
+  "requestData": {
+    "year": ["2026"]
+  },
+  "responseList": [
+    {
+      "data": [
+        {
+          "stackedLine": [
+            { "day": "Mon", "channel": "Email", "value": 120, "stack": "Total" },
+            { "day": "Tue", "channel": "Email", "value": 132, "stack": "Total" },
+            { "day": "Wed", "channel": "Email", "value": 101, "stack": "Total" },
+            { "day": "Thu", "channel": "Email", "value": 134, "stack": "Total" },
+            { "day": "Fri", "channel": "Email", "value": 90, "stack": "Total" },
+            { "day": "Sat", "channel": "Email", "value": 230, "stack": "Total" },
+            { "day": "Sun", "channel": "Email", "value": 210, "stack": "Total" },
+
+            { "day": "Mon", "channel": "Union Ads", "value": 220, "stack": "Total" },
+            { "day": "Tue", "channel": "Union Ads", "value": 182, "stack": "Total" },
+            { "day": "Wed", "channel": "Union Ads", "value": 191, "stack": "Total" },
+            { "day": "Thu", "channel": "Union Ads", "value": 234, "stack": "Total" },
+            { "day": "Fri", "channel": "Union Ads", "value": 290, "stack": "Total" },
+            { "day": "Sat", "channel": "Union Ads", "value": 330, "stack": "Total" },
+            { "day": "Sun", "channel": "Union Ads", "value": 310, "stack": "Total" },
+
+            { "day": "Mon", "channel": "Video Ads", "value": 150, "stack": "Total" },
+            { "day": "Tue", "channel": "Video Ads", "value": 232, "stack": "Total" },
+            { "day": "Wed", "channel": "Video Ads", "value": 201, "stack": "Total" },
+            { "day": "Thu", "channel": "Video Ads", "value": 154, "stack": "Total" },
+            { "day": "Fri", "channel": "Video Ads", "value": 190, "stack": "Total" },
+            { "day": "Sat", "channel": "Video Ads", "value": 330, "stack": "Total" },
+            { "day": "Sun", "channel": "Video Ads", "value": 410, "stack": "Total" },
+
+            { "day": "Mon", "channel": "Direct", "value": 320, "stack": "Total" },
+            { "day": "Tue", "channel": "Direct", "value": 332, "stack": "Total" },
+            { "day": "Wed", "channel": "Direct", "value": 301, "stack": "Total" },
+            { "day": "Thu", "channel": "Direct", "value": 334, "stack": "Total" },
+            { "day": "Fri", "channel": "Direct", "value": 390, "stack": "Total" },
+            { "day": "Sat", "channel": "Direct", "value": 330, "stack": "Total" },
+            { "day": "Sun", "channel": "Direct", "value": 320, "stack": "Total" },
+
+            { "day": "Mon", "channel": "Search Engine", "value": 820, "stack": "Total" },
+            { "day": "Tue", "channel": "Search Engine", "value": 932, "stack": "Total" },
+            { "day": "Wed", "channel": "Search Engine", "value": 901, "stack": "Total" },
+            { "day": "Thu", "channel": "Search Engine", "value": 934, "stack": "Total" },
+            { "day": "Fri", "channel": "Search Engine", "value": 1290, "stack": "Total" },
+            { "day": "Sat", "channel": "Search Engine", "value": 1330, "stack": "Total" },
+            { "day": "Sun", "channel": "Search Engine", "value": 1320, "stack": "Total" }
+          ]
+        }
+      ]
+    }
+  ],
+  "entity": "engine_sales_data_latest",
+  "workflowId": "ABC-123",
+  "endpoints": [
+    {
+      "functionName": "SalesByStackedLine",
+      "version": "1.0"
+    }
+  ],
+  "version": "1.0"
+}
