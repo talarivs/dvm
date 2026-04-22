@@ -127,6 +127,7 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
     excludeTypes: new Set<string>(),
   };
   editMode = false;
+  layoutEditEnabled = false;
   grid = {
     version: 1,
     breakpoints: { ...BPS },
@@ -541,6 +542,8 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
   isResizing(id: string): boolean { return this.activeResizeId === id; }
 
   toggleEditMode(): void {
+    if (!this.layoutEditEnabled) return;
+
     if (this.editMode) {
       if (this.interaction) {
         this.finishInteraction(true);
@@ -581,6 +584,7 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
       if (!focusedRec || !this.canShowFocusToggle(focusedRec.widget)) void this.exitFocusMode();
     }
     this.resolveGridConfig();
+    this.resolveLayoutEditConfig();
     this.layouts = {};
     const persisted = this.readPersisted();
     for (const bp of this.orderedBps) {
@@ -611,9 +615,39 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
     this.grid.rawLayouts = typeof c?.layouts === 'object' && c?.layouts ? c.layouts : {};
   }
 
+  private resolveLayoutEditConfig(): void {
+    const c = this.configurations?.layoutConfig ?? this.configurations?.gridLayout ?? {};
+    const enabled = this.firstEnabledFlag(
+      this.configurations?.enableEdit,
+      this.configurations?.editable,
+      this.configurations?.editMode,
+      this.configurations?.layoutEdit,
+      this.configurations?.layoutEditMode,
+      c?.enableEdit,
+      c?.editable,
+      c?.edit,
+      c?.editMode,
+      c?.layoutEdit
+    );
+
+    this.layoutEditEnabled = enabled === true;
+
+    if (!this.layoutEditEnabled && this.editMode) {
+      if (this.interaction) this.finishInteraction(false);
+      this.editMode = false;
+      this.activeDragId = null;
+      this.activeResizeId = null;
+    }
+  }
+
   private resolveFocusModeConfig(): void {
-    const dashboardConfig = this.configurations?.focusMode;
-    const gridConfig = this.configurations?.layoutConfig?.focusMode ?? this.configurations?.gridLayout?.focusMode;
+    const dashboardConfig = this.configurations?.focusMode
+      ?? this.configurations?.enableFocusMode
+      ?? this.configurations?.focus;
+    const gridConfig = this.configurations?.layoutConfig?.focusMode
+      ?? this.configurations?.layoutConfig?.enableFocusMode
+      ?? this.configurations?.gridLayout?.focusMode
+      ?? this.configurations?.gridLayout?.enableFocusMode;
     const raw = dashboardConfig ?? gridConfig;
 
     if (typeof raw === 'boolean') {
@@ -623,13 +657,14 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
     }
 
     if (!raw || typeof raw !== 'object') {
-      this.focusMode = { enabled: true, includeTypes: new Set<string>(), excludeTypes: new Set<string>() };
+      this.focusMode = { enabled: false, includeTypes: new Set<string>(), excludeTypes: new Set<string>() };
+      void this.exitFocusMode();
       return;
     }
 
     const cfg = raw as Record<string, unknown>;
     this.focusMode = {
-      enabled: cfg['enabled'] !== false,
+      enabled: this.toEnabledFlag(cfg) === true,
       includeTypes: new Set<string>(this.mapStrings(cfg['includeTypes'] ?? cfg['types'] ?? cfg['chartTypes'])),
       excludeTypes: new Set<string>(this.mapStrings(cfg['excludeTypes'] ?? cfg['disabledTypes'])),
     };
@@ -991,6 +1026,25 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
   }
   private normalizeType(type: unknown): string {
     return typeof type === 'string' ? type.trim().toLowerCase() : '';
+  }
+  private firstEnabledFlag(...values: unknown[]): boolean | null {
+    for (const value of values) {
+      const enabled = this.toEnabledFlag(value);
+      if (enabled !== null) return enabled;
+    }
+    return null;
+  }
+  private toEnabledFlag(value: unknown): boolean | null {
+    if (typeof value === 'boolean') return value;
+    if (!value || typeof value !== 'object') return null;
+
+    const cfg = value as Record<string, unknown>;
+    if (typeof cfg['enabled'] === 'boolean') return cfg['enabled'];
+    if (typeof cfg['enable'] === 'boolean') return cfg['enable'];
+    if (typeof cfg['visible'] === 'boolean') return cfg['visible'];
+    if (typeof cfg['show'] === 'boolean') return cfg['show'];
+
+    return null;
   }
   private mapStrings(v: unknown): string[] {
     if (!Array.isArray(v)) return [];

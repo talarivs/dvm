@@ -3,9 +3,11 @@
     {{ configurations['dashboard-name'] | capitalCase }}
   </h2>
 
+  @if (layoutEditEnabled) {
   <button type="button" class="layout-mode-toggle" [class.editing]="editMode" (click)="toggleEditMode()">
     {{ editMode ? 'Save' : 'Edit' }}
   </button>
+  }
 </div>
 
 @if (configurations?.filters) {
