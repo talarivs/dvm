@@ -5,6 +5,8 @@
       "headerText": "#ffffff"
     }
   },
+  "enableEdit": true,
+  "focusMode": true,
   "screenFloating": true,
   "dashboard-name": "Detailed View Dashboard",
   "description": "Generic POC dashboard with stacked bar charts and table - uses inline mock data",
