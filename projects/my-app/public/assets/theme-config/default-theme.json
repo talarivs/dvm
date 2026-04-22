@@ -22,8 +22,8 @@
 
   "card": {
     "bg": "#ffffff",
-    "headerBg": "#043D63",
-    "headerText": "#ffffff",
+    "headerBg": "#ffffff",
+    "headerText": "#0A0A0A",
     "bodyBg": "#ffffff",
     "borderColor": "rgba(0, 0, 0, 0.2)",
     "shadow": "0 1px 3px rgba(0, 0, 0, 0.06)",

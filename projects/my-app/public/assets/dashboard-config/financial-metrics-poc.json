@@ -1,11 +1,5 @@
 {
   "theme":"light",
-  "themeOverrides": {
-    "card": {
-      "headerBg": "#043D63",
-      "headerText": "#ffffff"
-    }
-  },
   "screenFloating": false,
   "dashboard-name": "Financial Metrics ",
   "filters": {

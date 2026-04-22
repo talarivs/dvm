@@ -9,7 +9,7 @@
     }
   },
   "screenFloating": true,
-  "dashboard-name": "All Charts",
+  "dashboard-name": "DVM Components",
   "filters": {
     "entity": "quote_details",
     "workflowId": "QUOTE_DETAILS_SUMMARY_001",
@@ -34,40 +34,7 @@
     ]
   },
   "pageContent": [
-      {
-      "id": "row1",
-      "columns": [
-        
-        {
-          "widgetId": "widget-number-stats-1",
-          "type": "number-stats",
-          "title": "Average Margin % (2025)",
-          "key": "Average Margin % (2025)",
-          "customPayload": true,
-          "skipDefaultPayload": true,
-          "class": "col-6 col-md-6 col-sm-12 col-lg-2",
-          "bgColor": "rgb(240, 240, 240)",
-          "apiUrl": "assets/charts-config/number-stats.json",
-          "method": "get",
-          "suffix": "%",
-          "useFormatStat": true
-        },
-        {
-          "widgetId": "widget-number-stats-2",
-          "type": "number-stats",
-          "title": "Average Margin % (2023)",
-          "key": "Average Margin % (2023)",
-          "customPayload": true,
-          "skipDefaultPayload": true,
-          "class": "col-6 col-md-6 col-sm-12 col-lg-2",
-          "bgColor": "rgb(240, 240, 240)",
-          "apiUrl": "assets/charts-config/number-stats.json",
-          "method": "get",
-          "suffix": "%",
-          "useFormatStat": true
-        }
-      ]
-    },
+     
     {
       "id": "row2",
       "columns": [
@@ -730,7 +697,6 @@
           "doublexAxisKey": "socialmedia",
           "enableDoubleYAxis": true,
           "enableYAxis2Click": true,
-
           "isMultiSelect": true
         },
         {
@@ -1714,7 +1680,9 @@
           "type": "gantt-chart",
           "title": "Product Roadmap Gantt Chart",
           "class": "col-12 col-md-12 col-sm-12 col-lg-12",
+          "height": "10vh",
           "apiUrl": "assets/charts-config/gantt-chart-config.json",
+
           "method": "post",
           "xAxis": "timeline",
           "chartConfig": {
@@ -1833,6 +1801,9 @@
           "widgetId": "widget-entity-table",
           "type": "entity-table",
           "class": "col-12 col-md-8 col-sm-8 col-lg-8",
+          "heightSm": "30vh",
+          "heightMd": "40vh", 
+          "heightLg": "40vh",
           "apiUrl": "assets/charts-config/entity-table.json",
           "method": "POST",
           "headers": {
@@ -1912,7 +1883,6 @@
           "widgetId": "widget2",
           "type": "entity-form",
           "class": "col-12 col-md-4 col-sm-4 col-lg-4",
-
           "embedQueryParams": true,
           "embeddedParams": [
             "entity"

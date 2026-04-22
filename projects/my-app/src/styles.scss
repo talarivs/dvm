@@ -150,6 +150,19 @@ mat-sidenav-content {
   color: var(--dvm-content-text, #222);
 }
 
+// Sidenav and toolbar backgrounds should visually match the card header.
+// Uses --dvm-card-header-bg directly so the three surfaces stay aligned in
+// every theme. !important overrides the inline style="" on side-navbar.
+.mat-sidenav,
+mat-sidenav {
+  background-color: var(--dvm-card-header-bg, var(--dvm-sidebar-bg, #97c6f9)) !important;
+}
+
+.mat-toolbar,
+mat-toolbar {
+  background-color: var(--dvm-card-header-bg, var(--dvm-toolbar-bg, #9ccafb)) !important;
+}
+
 // Override Bootstrap's body background for theme support
 body {
   --bs-body-bg: var(--dvm-content-bg, #f5f5f5);
@@ -190,20 +203,9 @@ body {
     padding-bottom: 4px !important;
     border-bottom: none !important;
 
-    .card-title {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center !important;
-      justify-content: center;
-      text-align: center !important;
-    }
-
     h4, h5, h6,
     .card-title h4, .card-title h5, .card-title h6 {
       margin-bottom: 0 !important;
-      width: 100%;
-      text-align: center !important;
     }
   }
 
@@ -256,6 +258,38 @@ body {
   .ng-option {
     font-size: calc(14px * var(--dvm-font-scale, 1)) !important;
   }
+}
+
+// ── ng-select dropdown chevron — rotates on open ──
+// Hide default triangle and draw a fresh chevron via pseudo-element so the
+// default theme's open-state border overrides can't fight the rotation.
+.ng-select .ng-arrow-wrapper {
+  width: calc(24px * var(--dvm-font-scale, 1)) !important;
+  padding-right: calc(8px * var(--dvm-font-scale, 1)) !important;
+  position: relative;
+
+  .ng-arrow {
+    display: none !important;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: calc(8px * var(--dvm-font-scale, 1));
+    height: calc(8px * var(--dvm-font-scale, 1));
+    border-right: 2px solid var(--dvm-content-text, #555);
+    border-bottom: 2px solid var(--dvm-content-text, #555);
+    transform: translate(-50%, -75%) rotate(45deg);
+    transform-origin: center;
+    transition: transform 0.25s ease-in-out;
+    pointer-events: none;
+  }
+}
+
+.ng-select.ng-select-opened .ng-arrow-wrapper::after {
+  transform: translate(-50%, -25%) rotate(-135deg);
 }
 
 .mat-mdc-form-field {
@@ -464,4 +498,8 @@ html.dvm-no-scroll {
     margin-bottom: 4px !important;
     padding: 4px !important;
   }
+}
+
+body.dashboard-focus-active {
+  overflow: hidden !important;
 }

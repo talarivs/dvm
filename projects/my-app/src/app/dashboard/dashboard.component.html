@@ -1,63 +1,64 @@
-<h2 class="dashboard-title" *ngIf="configurations?.['dashboard-name']">
+<div class="dashboard-toolbar">
+  <h2 class="dashboard-title" *ngIf="configurations?.['dashboard-name']">
     {{ configurations['dashboard-name'] | capitalCase }}
-</h2>
+  </h2>
 
-@if(!!configurations?.filters) {
+  <button type="button" class="layout-mode-toggle" [class.editing]="editMode" (click)="toggleEditMode()">
+    {{ editMode ? 'Save' : 'Edit' }}
+  </button>
+</div>
+
+@if (configurations?.filters) {
 <app-global-filter [config]="configurations?.filters"></app-global-filter>
 }
 
 <div class="dashboard-content" [class.no-scroll-content]="!effectiveScreenFloating">
-  @for (item of configurations?.pageContent; track $index) {
-    <div class="row chart-row">
-      @if (item?.title) {
-        <h4 class="title">{{ item?.title }}</h4>
+  <div #gridContainer class="dashboard-grid" [class.editing]="editMode" [class.interacting]="isInteracting"
+    [class.has-focus]="hasFocusWidget" [ngStyle]="gridStyle">
+
+    @for (entry of viewItems; track entry.item.id) {
+    <article class="grid-widget" [class.dragging]="isDragging(entry.item.id)"
+      [class.resizing]="isResizing(entry.item.id)" [class.locked]="entry.item.locked" [class.editing]="editMode"
+      [class.focused]="isFocused(entry.item.id)" [attr.data-widget-id]="entry.item.id"
+      (pointerdown)="onWidgetPointerDown($event, entry.item)" [ngStyle]="widgetStyle(entry.item)">
+
+      <!-- Widget Renderer with lazy loading -->
+      @defer (on viewport) {
+      <app-widget-renderer [charts]="entry.rec.widget">
+      </app-widget-renderer>
+      } @placeholder {
+      <div style="min-height: 180px;"></div>
       }
 
-      @for (column of item?.columns; track $index) {
-        <div class="col {{ column?.class }}">
-          <!-- If column is a widget -->
-          @if (column?.type) {
-            @defer (on viewport) {
-              <app-widget-renderer [charts]="column"></app-widget-renderer>
-            } @placeholder {
-              <div style="min-height: 180px;"></div>
-            }
-          }
-
-          <!-- Nested rows inside column -->
-          @if (column?.rows?.length > 0) {
-            @for (nestedItem of column.rows; track $index) {
-
-              <!-- If nestedItem is a widget (has type) -->
-              @if(nestedItem?.type) {
-                <div class="col {{ nestedItem?.class }}">
-                  @defer (on viewport) {
-                    <app-widget-renderer [charts]="nestedItem"></app-widget-renderer>
-                  } @placeholder {
-                    <div style="min-height: 180px;"></div>
-                  }
-                </div>
-              }
-
-              <!-- If nestedItem is a row (has columns) -->
-              @if(nestedItem?.columns?.length > 0) {
-                <div class="row">
-                  <h4 class="title">{{ nestedItem?.title }}</h4>
-                  @for (nestedCol of nestedItem.columns; track $index) {
-                    <div class="col {{ nestedCol?.class }}">
-                      @defer (on viewport) {
-                        <app-widget-renderer [charts]="nestedCol"></app-widget-renderer>
-                      } @placeholder {
-                        <div style="min-height: 180px;"></div>
-                      }
-                    </div>
-                  }
-                </div>
-              }
-            }
-          }
-        </div>
+      <!-- Focus Mode Toggle -->
+      @if (canShowFocusToggle(entry.rec.widget)) {
+      <button type="button" class="focus-mode-toggle" [class.active]="isFocused(entry.item.id)" [attr.aria-label]="
+              focusToggleLabel(entry.item.id, entry.rec.widget)
+            " [attr.title]="focusToggleLabel(entry.item.id, entry.rec.widget)"
+        (pointerdown)="onFocusTogglePointerDown($event)" (click)="toggleFocus(entry.item.id)">
+        <span class="material-icons">{{ focusToggleIcon(entry.item.id) }}</span>
+      </button>
       }
-    </div>
-  }
+
+      <!-- Resize Handles -->
+      <button type="button" class="resize-handle resize-nw" [disabled]="!canResize(entry.item)"
+        [attr.aria-label]="'Resize ' + label(entry.rec.widget)"
+        (pointerdown)="startResize($event, entry.item, 'nw')"></button>
+
+      <button type="button" class="resize-handle resize-ne" [disabled]="!canResize(entry.item)"
+        [attr.aria-label]="'Resize ' + label(entry.rec.widget)"
+        (pointerdown)="startResize($event, entry.item, 'ne')"></button>
+
+      <button type="button" class="resize-handle resize-sw" [disabled]="!canResize(entry.item)"
+        [attr.aria-label]="'Resize ' + label(entry.rec.widget)"
+        (pointerdown)="startResize($event, entry.item, 'sw')"></button>
+
+      <button type="button" class="resize-handle resize-se" [disabled]="!canResize(entry.item)"
+        [attr.aria-label]="'Resize ' + label(entry.rec.widget)"
+        (pointerdown)="startResize($event, entry.item, 'se')"></button>
+
+    </article>
+    }
+
+  </div>
 </div>
