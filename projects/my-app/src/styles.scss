@@ -214,6 +214,16 @@ body {
   }
 }
 
+// ── Theme toggle tooltip — match sidenav/toolbar blue bg ──
+// Mat tooltip renders in a CDK overlay outside component encapsulation,
+// so the matTooltipClass styles must live in global styles.
+.mat-mdc-tooltip.theme-toggle-tooltip {
+  .mdc-tooltip__surface {
+    background-color: var(--dvm-sidebar-bg, #043D63) !important;
+    color: var(--dvm-sidebar-text, #ffffff) !important;
+  }
+}
+
 // ══════════════════════════════════════════════════════════════════════════════
 // DYNAMIC FONT SCALING — for large / TV screens (> 1920px)
 // --dvm-font-scale is set by ResponsiveLayoutService; default 1 for normal screens
