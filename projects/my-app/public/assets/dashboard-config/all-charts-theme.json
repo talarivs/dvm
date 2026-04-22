@@ -1,5 +1,8 @@
 {
   "theme": "dark",
+  "enableEdit": true,
+  "focusMode": true,
+
   "themeOverrides": {
     "card": {
       "headerBg": "#043D63",
