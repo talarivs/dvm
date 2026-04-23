@@ -1,0 +1,272 @@
+{
+  "widgetId": "widget-multi-series-bar-line-combo-demo",
+  "type": "multi-series-bar-line-combo-chart",
+  "title": "Grouped Bar and Multi-Line Trend Chart",
+  "data": [
+    {
+      "quarter": "Q1",
+      "year": 2025,
+      "current_price": 132000,
+      "proposed_price": 138500,
+      "benchmark_price": 128000,
+      "current_margin": 18.4,
+      "proposed_margin": 21.2
+    },
+    {
+      "quarter": "Q2",
+      "year": 2025,
+      "current_price": 136400,
+      "proposed_price": 143200,
+      "benchmark_price": 129500,
+      "current_margin": 18.9,
+      "proposed_margin": 22.1
+    },
+    {
+      "quarter": "Q3",
+      "year": 2025,
+      "current_price": 140200,
+      "proposed_price": 147100,
+      "benchmark_price": 130800,
+      "current_margin": 19.6,
+      "proposed_margin": 22.8
+    },
+    {
+      "quarter": "Q4",
+      "year": 2025,
+      "current_price": 143000,
+      "proposed_price": 149800,
+      "benchmark_price": 132000,
+      "current_margin": 20.3,
+      "proposed_margin": 23.4
+    },
+    {
+      "quarter": "Q1",
+      "year": 2026,
+      "current_price": 145600,
+      "proposed_price": 153500,
+      "benchmark_price": 133200,
+      "current_margin": 20.9,
+      "proposed_margin": 24.2
+    },
+    {
+      "quarter": "Q2",
+      "year": 2026,
+      "current_price": 149700,
+      "proposed_price": 157900,
+      "benchmark_price": 135000,
+      "current_margin": 21.6,
+      "proposed_margin": 24.9
+    },
+    {
+      "quarter": "Q3",
+      "year": 2026,
+      "current_price": 152300,
+      "proposed_price": 161400,
+      "benchmark_price": 136400,
+      "current_margin": 22.1,
+      "proposed_margin": 25.6
+    },
+    {
+      "quarter": "Q4",
+      "year": 2026,
+      "current_price": 156800,
+      "proposed_price": 166300,
+      "benchmark_price": 138000,
+      "current_margin": 22.7,
+      "proposed_margin": 26.2
+    }
+  ],
+  "chartConfig": {
+    "enableFlatArrayResponse": true,
+    "enableQuarterYearAxis": true,
+    "categoryFields": ["quarter", "year"],
+    "barScale": 1000,
+    "barSuffix": "K",
+    "barDecimals": 0,
+    "lineSuffix": "%",
+    "lineDecimals": 1,
+    "showLinePointValues": true,
+    "showDataLabels": false,
+    "lineLabelPlacement": "top-band",
+    "lineLabelBandTop": 72,
+    "lineLabelBandRowGap": 15,
+    "lineLabelLayout": {
+      "placement": "top-band",
+      "hideOverlap": false
+    },
+    "lineLabelDistance": 0,
+    "legendToggleMode": "visibility",
+    "legendOrient": "horizontal",
+    "legendTop": 8,
+    "legendLeft": "center",
+    "legendWidth": "68%",
+    "legendHeight": 26,
+    "legendFontSize": 11,
+    "legendTextColor": "#334155",
+    "legendItemGap": 18,
+    "enableDataZoom": false,
+    "gridTop": 110,
+    "xAxisRotate": 0,
+    "lineSymbol": "circle",
+    "lineSymbolSize": 6,
+    "lineWidth": 2,
+    "series": [
+      {
+        "mode": "bar",
+        "name": "Current Price",
+        "valueField": "current_price",
+        "dimensionField": "__all__",
+        "dimensionValue": "__all__",
+        "yAxisIndex": 0,
+        "color": "#2563eb",
+        "valueScale": 1000,
+        "valueSuffix": "K",
+        "valueDecimals": 0
+      },
+      {
+        "mode": "bar",
+        "name": "Proposed Price",
+        "valueField": "proposed_price",
+        "dimensionField": "__all__",
+        "dimensionValue": "__all__",
+        "yAxisIndex": 0,
+        "color": "#0f766e",
+        "valueScale": 1000,
+        "valueSuffix": "K",
+        "valueDecimals": 0
+      },
+      {
+        "mode": "bar",
+        "name": "Benchmark Price",
+        "valueField": "benchmark_price",
+        "dimensionField": "__all__",
+        "dimensionValue": "__all__",
+        "yAxisIndex": 0,
+        "color": "#94a3b8",
+        "valueScale": 1000,
+        "valueSuffix": "K",
+        "valueDecimals": 0
+      },
+      {
+        "mode": "line",
+        "name": "Current Margin",
+        "valueField": "current_margin",
+        "dimensionField": "__all__",
+        "dimensionValue": "__all__",
+        "yAxisIndex": 1,
+        "color": "#f97316",
+        "lineStyleType": "dashed",
+        "lineSymbol": "diamond",
+        "lineSymbolSize": 7,
+        "valueSuffix": "%",
+        "valueDecimals": 1,
+        "labelPosition": "top",
+        "labelBandRow": 1,
+        "labelOffset": [0, 0]
+      },
+      {
+        "mode": "line",
+        "name": "Proposed Margin",
+        "valueField": "proposed_margin",
+        "dimensionField": "__all__",
+        "dimensionValue": "__all__",
+        "yAxisIndex": 1,
+        "color": "#7c3aed",
+        "lineStyleType": "solid",
+        "lineSymbol": "triangle",
+        "lineSymbolSize": 7,
+        "valueSuffix": "%",
+        "valueDecimals": 1,
+        "labelPosition": "top",
+        "labelBandRow": 0,
+        "labelOffset": [0, 0]
+      }
+    ],
+    "yAxes": [
+      {
+        "name": "Price (K USD)",
+        "suffix": "K",
+        "decimals": 0,
+        "position": "left",
+        "min": 110
+      },
+      {
+        "name": "Margin %",
+        "suffix": "%",
+        "decimals": 1,
+        "position": "right",
+        "min": 16,
+        "max": 28
+      }
+    ],
+    "annotations": {
+      "regions": [
+        {
+          "name": "Price Revision Window",
+          "startCategory": "Q2 2025",
+          "endCategory": "Q4 2025",
+          "color": "rgba(250, 204, 21, 0.20)"
+        }
+      ],
+      "lines": [
+        {
+          "name": "Target Margin 24%",
+          "axis": "y",
+          "value": 24,
+          "color": "#15803d",
+          "style": "dotted",
+          "width": 2
+        }
+      ],
+      "points": [
+        {
+          "name": "Launch Baseline",
+          "category": "Q1 2026",
+          "value": 24.2,
+          "color": "#1d4ed8",
+          "symbol": "pin",
+          "size": 30
+        }
+      ]
+    }
+  },
+  "integrationExamples": {
+    "dashboardWidgetEntry": {
+      "widgetId": "widget-multi-series-bar-line-combo-api",
+      "type": "multi-series-bar-line-combo-chart",
+      "title": "Grouped Bar and Multi-Line Trend Chart",
+      "class": "col-12",
+      "height": "420px",
+      "apiUrl": "/off_highway/dashboard/grouped-price-trend",
+      "dataKey": "records",
+      "enableColorConsistency": true,
+      "enableLegendClick": true,
+      "enableLabelClick": true,
+      "legendKey": "series",
+      "labelKey": "__comboCategory",
+      "filterKey": "__comboCategory",
+      "legendListener": ["widget-bar", "widget-donut", "widget-pie", "widget-stack-bar", "widget-line"],
+      "labelListener": ["widget-bar", "widget-donut", "widget-pie", "widget-stack-bar", "widget-line"],
+      "filterListener": ["widget-bar", "widget-donut", "widget-pie", "widget-stack-bar", "widget-line"]
+    },
+    "apiResponseShape": {
+      "data": {
+        "records": [
+          {
+            "quarter": "Q1",
+            "year": 2026,
+            "current_price": 145600,
+            "proposed_price": 153500,
+            "benchmark_price": 133200,
+            "current_margin": 20.9,
+            "proposed_margin": 24.2
+          }
+        ],
+        "totalRecords": 8,
+        "totalPages": 1,
+        "currentPage": 1,
+        "pageSize": 8
+      }
+    }
+  }
+}
