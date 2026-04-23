@@ -14,7 +14,7 @@
 <app-global-filter [config]="configurations?.filters"></app-global-filter>
 }
 
-<div class="dashboard-content" [class.no-scroll-content]="!effectiveScreenFloating">
+<div #dashboardContent class="dashboard-content" [class.no-scroll-content]="!effectiveScreenFloating">
   <div #gridContainer class="dashboard-grid" [class.editing]="editMode" [class.interacting]="isInteracting"
     [class.has-focus]="hasFocusWidget" [ngStyle]="gridStyle">
 

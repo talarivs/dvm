@@ -66,6 +66,13 @@ interface TooltipSnapshotEntry {
   appendTo?: unknown;
 }
 
+interface CompactViewportSnapshot {
+  width: number;
+  height: number;
+  scale: number;
+  requiredHeight: number;
+}
+
 const BPS: Record<string, number> = { xl: 1536, lg: 1200, md: 996, sm: 768, xs: 480, xxs: 0 };
 const COLS: Record<string, number> = { xl: 12, lg: 12, md: 10, sm: 6, xs: 4, xxs: 2 };
 const NON_FOCUS_WIDGET_TYPES = new Set<string>([
@@ -101,6 +108,11 @@ const NON_FOCUS_WIDGET_TYPES = new Set<string>([
   styleUrl: './dashboard.component.scss',
 })
 export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
+  private static readonly COMPACT_BASELINE_BROWSER_ZOOM_MAX = 1.02;
+  private static readonly COMPACT_EXIT_MARGIN_PX = 24;
+  private static readonly COMPACT_ENTER_MARGIN_PX = 72;
+
+  @ViewChild('dashboardContent') dashboardContentRef?: ElementRef<HTMLElement>;
   @ViewChild('gridContainer') gridContainerRef?: ElementRef<HTMLElement>;
   @HostBinding('class.no-scroll') get noScrollClass() {
     return !this.responsiveLayoutService.effectiveScreenFloating;
@@ -154,6 +166,9 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
   private gridObserver?: ResizeObserver;
   private tooltipAppendSnapshot = new WeakMap<HTMLElement, TooltipSnapshotEntry[]>();
   private focusTooltipSyncTimer?: ReturnType<typeof setInterval>;
+  private compactFitRafId: number | null = null;
+  private compactScrollLock = false;
+  private compactScrollLockSnapshot: CompactViewportSnapshot | null = null;
 
   get effectiveScreenFloating(): boolean {
     return this.responsiveLayoutService.effectiveScreenFloating;
@@ -194,6 +209,7 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   constructor(
+    private hostRef: ElementRef<HTMLElement>,
     public configService: ConfigService,
     private route: ActivatedRoute,
     private globalFilterService: GlobalFilterService,
@@ -210,6 +226,7 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
         if (this.configurations?.pageContent?.length) {
           this.applyWidgetHeightsInPlace(this.configurations);
         }
+        this.queueCompactFitMeasurement();
       })
     );
 
@@ -232,14 +249,23 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
 
   ngAfterViewInit(): void {
     this.responsiveLayoutService.startChartAutoResize();
-    this.gridObserver = new ResizeObserver(() => this.onViewportChange());
+    this.gridObserver = new ResizeObserver(() => {
+      this.onViewportChange();
+      this.queueCompactFitMeasurement();
+    });
+    if (this.dashboardContentRef?.nativeElement) this.gridObserver.observe(this.dashboardContentRef.nativeElement);
     if (this.gridContainerRef?.nativeElement) this.gridObserver.observe(this.gridContainerRef.nativeElement);
     this.onViewportChange();
+    this.queueCompactFitMeasurement();
   }
 
   ngOnDestroy(): void {
     this.finishInteraction(true);
     this.gridObserver?.disconnect();
+    if (this.compactFitRafId !== null) {
+      cancelAnimationFrame(this.compactFitRafId);
+      this.compactFitRafId = null;
+    }
 
     // ✅ from other branch
     this.themeService.clearDashboardOverrides();
@@ -252,6 +278,9 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
     this.syncFocusBodyClass();
 
     this.responsiveLayoutService.setScreenFloating(true);
+    this.responsiveLayoutService.setCompactLayoutFitOverride(null);
+    this.compactScrollLock = false;
+    this.compactScrollLockSnapshot = null;
 
     this.globalFilterService.clearAllFilters();
     this.globalFilterService.activeFilter = null;
@@ -348,6 +377,11 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
     // Default to true (scrolling enabled) if key is not present
     this.screenFloating = config?.screenFloating !== false;
     this.responsiveLayoutService.setScreenFloating(this.screenFloating);
+    if (this.screenFloating) {
+      this.responsiveLayoutService.setCompactLayoutFitOverride(null);
+      this.compactScrollLock = false;
+      this.compactScrollLockSnapshot = null;
+    }
   }
 
   private applyWidgetHeights(config: any): any {
@@ -442,6 +476,8 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
     this.currentBp = this.resolveBp(window.innerWidth);
     if (!this.layouts[this.currentBp]?.length) this.layouts[this.currentBp] = this.buildDefaultLayout(this.currentBp);
     this.updateRowsForResponsiveService();
+    this.releaseCompactScrollLockIfViewportImproved();
+    this.queueCompactFitMeasurement();
   }
 
   @HostListener('window:pointermove', ['$event'])
@@ -586,19 +622,32 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
     this.resolveGridConfig();
     this.resolveLayoutEditConfig();
     this.layouts = {};
-    const persisted = this.readPersisted();
+      const persisted = this.readPersisted();
     for (const bp of this.orderedBps) {
       const base = this.buildDefaultLayout(bp);
       const raw = this.parseRawLayout(this.grid.rawLayouts[bp] ?? [], bp);
       const mergedA = raw.length ? this.merge(base, raw, bp) : base;
-      const mergedB = persisted?.[bp]?.length ? this.merge(mergedA, persisted[bp], bp) : mergedA;
+      const mergedB = persisted?.[bp]?.length ? this.merge(mergedA, persisted[bp], bp, { preserveBaseHeight: true }) : mergedA;
       this.layouts[bp] = this.pack(mergedB, null, this.grid.columns[bp] ?? 12);
     }
     this.onViewportChange();
+    this.queueCompactFitMeasurement();
   }
 
   private resolveGridConfig(): void {
     const c = this.configurations?.layoutConfig ?? this.configurations?.gridLayout ?? {};
+    const defaultWidgetHeight =
+      String(
+        this.configurations?.defaultWidgetHeight ??
+        this.configurations?.defaultHeight ??
+        this.configurations?.defaultheight ??
+        c?.defaultWidgetHeight ??
+        c?.defaultheight ??
+        ''
+      ).trim();
+    if (defaultWidgetHeight) {
+      this.responsiveLayoutService.setDefaultWidgetHeight(defaultWidgetHeight);
+    }
     this.grid.breakpoints = this.mapNumbers(c?.breakpoints, BPS);
     this.grid.columns = this.mapNumbers(c?.columns ?? c?.cols, COLS);
     this.grid.rowHeight = this.num(c?.rowHeight, 72);
@@ -902,7 +951,7 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
     const cols = this.grid.columns[bp] ?? 12;
     const raw = this.widgets.map((rec) => {
       const w = this.clamp(this.spanToCols(this.span(rec.widget?.class, bp), cols), 1, cols);
-      const h = this.clamp(this.heightToRows(rec.widget?.height), this.grid.defaultMinH, this.grid.defaultMaxH);
+      const h = this.clamp(this.heightToRows(this.resolveWidgetHeightForBreakpoint(rec.widget, bp)), this.grid.defaultMinH, this.grid.defaultMaxH);
       const minW = this.clamp(this.num(rec.widget?.minW, this.grid.defaultMinW), 1, cols);
       const minH = this.clamp(this.num(rec.widget?.minH, this.grid.defaultMinH), 1, this.grid.defaultMaxH);
       return { id: rec.id, x: 0, y: 0, w: this.clamp(w, minW, cols), h, minW, maxW: this.clamp(this.num(rec.widget?.maxW, cols), minW, cols), minH, maxH: this.clamp(this.num(rec.widget?.maxH, this.grid.defaultMaxH), minH, this.grid.defaultMaxH), locked: !!rec.widget?.locked };
@@ -929,10 +978,21 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
     }).filter((x) => !!x.id && this.widgetMap.has(x.id));
   }
 
-  private merge(base: GridItem[], overlay: GridItem[], bp: string): GridItem[] {
+  private merge(
+    base: GridItem[],
+    overlay: GridItem[],
+    bp: string,
+    options?: { preserveBaseHeight?: boolean }
+  ): GridItem[] {
     const cols = this.grid.columns[bp] ?? 12;
     const map = new Map(overlay.map((x) => [x.id, x]));
-    return base.map((b) => this.sanitize(map.has(b.id) ? { ...b, ...map.get(b.id)! } : { ...b }, cols));
+    return base.map((b) => {
+      const merged = map.has(b.id) ? { ...b, ...map.get(b.id)! } : { ...b };
+      if (options?.preserveBaseHeight) {
+        merged.h = b.h;
+      }
+      return this.sanitize(merged, cols);
+    });
   }
 
   private pack(items: GridItem[], activeId: string | null, cols: number): GridItem[] {
@@ -1007,12 +1067,165 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
     this.responsiveLayoutService.setRowCount(Math.max(1, Math.ceil(max / Math.max(1, this.grid.defaultH))));
   }
 
+  private queueCompactFitMeasurement(): void {
+    if (this.screenFloating) {
+      this.responsiveLayoutService.setCompactLayoutFitOverride(null);
+      return;
+    }
+    if (this.compactFitRafId !== null) {
+      cancelAnimationFrame(this.compactFitRafId);
+    }
+    this.compactFitRafId = requestAnimationFrame(() => {
+      this.compactFitRafId = requestAnimationFrame(() => {
+        this.compactFitRafId = null;
+        this.measureCompactFit();
+      });
+    });
+  }
+
+  private measureCompactFit(): void {
+    if (this.screenFloating) {
+      this.responsiveLayoutService.setCompactLayoutFitOverride(null);
+      return;
+    }
+
+    const contentEl = this.dashboardContentRef?.nativeElement;
+    const hostEl = this.hostRef.nativeElement;
+    if (!contentEl || !hostEl) return;
+
+    const viewportHost =
+      hostEl.closest('mat-sidenav-content, .mat-sidenav-content') as HTMLElement | null;
+    const viewportBottom = viewportHost?.getBoundingClientRect().bottom ?? window.innerHeight;
+    const contentTop = contentEl.getBoundingClientRect().top;
+    const availableHeight = Math.max(0, Math.floor(viewportBottom - contentTop));
+    const browserZoomScale = window.visualViewport?.scale ?? 1;
+    const requiredHeight = this.responsiveLayoutService.getEstimatedCompactRequiredHeight();
+    const currentlyCompact = !this.effectiveScreenFloating;
+    const currentSnapshot = this.getCompactViewportSnapshot(requiredHeight);
+    const heightMargin = currentlyCompact
+      ? DashboardComponent.COMPACT_EXIT_MARGIN_PX
+      : DashboardComponent.COMPACT_ENTER_MARGIN_PX;
+
+    let fits =
+      browserZoomScale <= DashboardComponent.COMPACT_BASELINE_BROWSER_ZOOM_MAX &&
+      availableHeight >= (requiredHeight + heightMargin);
+
+    if (!currentlyCompact && this.compactScrollLock) {
+      const locked = this.compactScrollLockSnapshot;
+      const viewportImproved = !!locked && (
+        currentSnapshot.width >= locked.width + 48 ||
+        currentSnapshot.height >= locked.height + 48 ||
+        currentSnapshot.scale <= locked.scale - 0.05
+      );
+      const heightDemandImproved = !!locked &&
+        currentSnapshot.requiredHeight <= Math.max(0, locked.requiredHeight - 24);
+
+      if (!viewportImproved && !heightDemandImproved) {
+        fits = false;
+      }
+    }
+
+    if (currentlyCompact) {
+      const gridEl = this.gridContainerRef?.nativeElement;
+      const contentOverflow = contentEl.scrollHeight > (contentEl.clientHeight + 2);
+      const gridOverflow = !!gridEl && gridEl.scrollHeight > (contentEl.clientHeight + 2);
+      const minChartHeight = this.findSmallestChartHostHeight(gridEl);
+      const chartTooShort =
+        minChartHeight > 0 &&
+        minChartHeight < this.responsiveLayoutService.getCompactMinimumChartHeight();
+
+      if (contentOverflow || gridOverflow || chartTooShort) {
+        fits = false;
+      }
+    }
+
+    if (!fits) {
+      this.compactScrollLock = true;
+      this.compactScrollLockSnapshot = currentSnapshot;
+    } else if (currentlyCompact || this.compactScrollLock) {
+      this.compactScrollLock = false;
+      this.compactScrollLockSnapshot = null;
+    }
+
+    this.responsiveLayoutService.setCompactLayoutFitOverride(fits);
+  }
+
+  private findSmallestChartHostHeight(gridEl?: HTMLElement): number {
+    if (!gridEl) return 0;
+
+    let minHeight = Number.POSITIVE_INFINITY;
+    const chartHosts = gridEl.querySelectorAll('.card-body > div[id]');
+    chartHosts.forEach((el) => {
+      const height = (el as HTMLElement).clientHeight;
+      if (height > 0 && height < minHeight) {
+        minHeight = height;
+      }
+    });
+
+    return Number.isFinite(minHeight) ? minHeight : 0;
+  }
+
+  private getCompactViewportSnapshot(requiredHeight = this.responsiveLayoutService.getEstimatedCompactRequiredHeight()): CompactViewportSnapshot {
+    return {
+      width: window.innerWidth,
+      height: window.innerHeight,
+      scale: window.visualViewport?.scale ?? 1,
+      requiredHeight,
+    };
+  }
+
+  private releaseCompactScrollLockIfViewportImproved(): void {
+    if (this.screenFloating || !this.compactScrollLock || !this.compactScrollLockSnapshot) return;
+
+    const current = this.getCompactViewportSnapshot();
+    const locked = this.compactScrollLockSnapshot;
+    const widthImproved = current.width >= locked.width + 48;
+    const heightImproved = current.height >= locked.height + 48;
+    const scaleImproved = current.scale <= locked.scale - 0.05;
+    const requiredHeightImproved = current.requiredHeight <= Math.max(0, locked.requiredHeight - 24);
+
+    if (widthImproved || heightImproved || scaleImproved || requiredHeightImproved) {
+      this.compactScrollLock = false;
+      this.compactScrollLockSnapshot = null;
+    }
+  }
+
   private resolveBp(width: number): string { return this.orderedBps.find((bp) => width >= (this.grid.breakpoints[bp] ?? 0)) ?? 'lg'; }
   private cellW(): number { return (Math.max(0, this.containerWidth - (this.cols - 1) * this.grid.gap)) / Math.max(1, this.cols); }
   private spanToCols(span: number, cols: number): number { return Math.round((span / 12) * cols) || cols; }
+  private getGridItemChromeHeightPx(): number {
+    const fontScale = Math.max(1, this.responsiveLayoutService.getFontScale());
+    return Math.round(72 * fontScale);
+  }
+  private resolveWidgetHeightForBreakpoint(widget: any, bp: string): unknown {
+    if (!widget || typeof widget !== 'object') {
+      return widget;
+    }
+
+    if ((bp === 'xxs' || bp === 'xs' || bp === 'sm') && widget.heightSm != null && widget.heightSm !== '') {
+      return widget.heightSm;
+    }
+
+    if (bp === 'md' && widget.heightMd != null && widget.heightMd !== '') {
+      return widget.heightMd;
+    }
+
+    if ((bp === 'lg' || bp === 'xl') && widget.heightLg != null && widget.heightLg !== '') {
+      return widget.heightLg;
+    }
+
+    if (widget.height != null && widget.height !== '') {
+      return widget.height;
+    }
+
+    return widget?.chartConfig?.height ?? this.responsiveLayoutService.getDefaultWidgetHeight();
+  }
   private heightToRows(height: unknown): number {
-    const px = typeof height === 'number' ? height : (typeof height === 'string' && /^(\d+(\.\d+)?)(px)?$/i.test(height.trim()) ? Number(height) : 0);
-    return px > 0 ? Math.ceil((px + this.grid.gap) / (this.grid.rowHeight + this.grid.gap)) : this.grid.defaultH;
+    const px = this.responsiveLayoutService.resolveHeightToPixels(height) ?? 0;
+    const totalPx = px > 0 ? px + this.getGridItemChromeHeightPx() : 0;
+    return px > 0
+      ? Math.ceil((totalPx + this.grid.gap) / (this.grid.rowHeight + this.grid.gap))
+      : this.grid.defaultH;
   }
   private span(cls: unknown, bp: string): number {
     if (typeof cls !== 'string') return 12;
