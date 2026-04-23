@@ -1,0 +1,200 @@
+{
+  "requestData": {},
+  "responseList": [
+    {
+      "data": [
+        {
+          "data": {
+            "categories": ["Q1", "Q2", "Q3", "Q4", "Q5", "Q6", "Q7", "Q8"],
+            "points": [
+              {
+                "category": "Q1",
+                "customer": "Customer A",
+                "oem": "OEM Alpha",
+                "series": "Customer A / OEM Alpha",
+                "value": -8,
+                "label": "A1"
+              },
+              {
+                "category": "Q2",
+                "customer": "Customer A",
+                "oem": "OEM Alpha",
+                "series": "Customer A / OEM Alpha",
+                "value": 6,
+                "label": "A2"
+              },
+              {
+                "category": "Q2",
+                "customer": "Customer B",
+                "oem": "OEM Beta",
+                "series": "Customer B / OEM Beta",
+                "value": 14,
+                "label": "B2"
+              },
+              {
+                "category": "Q3",
+                "customer": "Customer C",
+                "oem": "OEM Gamma",
+                "series": "Customer C / OEM Gamma",
+                "value": -18,
+                "label": "C3"
+              },
+              {
+                "category": "Q4",
+                "customer": "Customer B",
+                "oem": "OEM Beta",
+                "series": "Customer B / OEM Beta",
+                "value": 22,
+                "label": "B4"
+              },
+              {
+                "category": "Q1",
+                "customer": "Customer D",
+                "oem": "OEM Delta",
+                "series": "Customer D / OEM Delta",
+                "value": 3,
+                "label": "D1"
+              },
+              {
+                "category": "Q3",
+                "customer": "Customer D",
+                "oem": "OEM Delta",
+                "series": "Customer D / OEM Delta",
+                "value": 18,
+                "label": "D3"
+              },
+              {
+                "category": "Q1",
+                "customer": "Customer E",
+                "oem": "OEM Epsilon",
+                "series": "Customer E / OEM Epsilon",
+                "value": -24,
+                "label": "E1"
+              },
+              {
+                "category": "Q4",
+                "customer": "Customer E",
+                "oem": "OEM Epsilon",
+                "series": "Customer E / OEM Epsilon",
+                "value": -6,
+                "label": "E4"
+              },
+              {
+                "category": "Q2",
+                "customer": "Customer F",
+                "oem": "OEM Zeta",
+                "series": "Customer F / OEM Zeta",
+                "value": -12,
+                "label": "F2"
+              },
+              {
+                "category": "Q3",
+                "customer": "Customer F",
+                "oem": "OEM Zeta",
+                "series": "Customer F / OEM Zeta",
+                "value": 26,
+                "label": "F3"
+              },
+              {
+                "category": "Q4",
+                "customer": "Customer G",
+                "oem": "OEM Eta",
+                "series": "Customer G / OEM Eta",
+                "value": 9,
+                "label": "G4"
+              },
+              {
+                "category": "Q5",
+                "customer": "Customer A",
+                "oem": "OEM Alpha",
+                "series": "Customer A / OEM Alpha",
+                "value": 16,
+                "label": "A5"
+              },
+              {
+                "category": "Q5",
+                "customer": "Customer C",
+                "oem": "OEM Gamma",
+                "series": "Customer C / OEM Gamma",
+                "value": -10,
+                "label": "C5"
+              },
+              {
+                "category": "Q6",
+                "customer": "Customer B",
+                "oem": "OEM Beta",
+                "series": "Customer B / OEM Beta",
+                "value": -2,
+                "label": "B6"
+              },
+              {
+                "category": "Q6",
+                "customer": "Customer D",
+                "oem": "OEM Delta",
+                "series": "Customer D / OEM Delta",
+                "value": 24,
+                "label": "D6"
+              },
+              {
+                "category": "Q7",
+                "customer": "Customer E",
+                "oem": "OEM Epsilon",
+                "series": "Customer E / OEM Epsilon",
+                "value": 5,
+                "label": "E7"
+              },
+              {
+                "category": "Q7",
+                "customer": "Customer F",
+                "oem": "OEM Zeta",
+                "series": "Customer F / OEM Zeta",
+                "value": -21,
+                "label": "F7"
+              },
+              {
+                "category": "Q8",
+                "customer": "Customer G",
+                "oem": "OEM Eta",
+                "series": "Customer G / OEM Eta",
+                "value": 28,
+                "label": "G8"
+              },
+              {
+                "category": "Q8",
+                "customer": "Customer A",
+                "oem": "OEM Alpha",
+                "series": "Customer A / OEM Alpha",
+                "value": -14,
+                "label": "A8"
+              }
+            ],
+            "benchmarkBands": [
+              {
+                "name": "OEM Low Benchmark",
+                "from": -15,
+                "to": -5,
+                "color": "#DCEAF7",
+                "opacity": 0.35
+              },
+              {
+                "name": "OEM Target Benchmark",
+                "from": -5,
+                "to": 10,
+                "color": "#E8F5E9",
+                "opacity": 0.35
+              },
+              {
+                "name": "OEM High Benchmark",
+                "from": 10,
+                "to": 25,
+                "color": "#FFF3CD",
+                "opacity": 0.35
+              }
+            ],
+            "annotations": []
+          }
+        }
+      ]
+    }
+  ]
+}
