@@ -505,3 +505,15 @@ html.dvm-no-scroll {
 body.dashboard-focus-active {
   overflow: hidden !important;
 }
+
+// Theme Options icon tooltip — larger text, sidenav-navy background
+.mat-mdc-tooltip.dvm-theme-tooltip {
+  .mdc-tooltip__surface {
+    background-color: var(--dvm-sidebar-bg, #043D63);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 12px 12px;
+    border-radius: 6px;
+  }
+}
