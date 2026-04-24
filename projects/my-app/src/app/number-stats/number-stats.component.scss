@@ -1,5 +1,9 @@
+// .card.stat-card combines the Bootstrap .card class + .stat-card class.
+// Need !important to win against .card { background-color: ... !important }
+// in global styles.scss, otherwise stat-card bg defaults to dark on dark themes.
+.card.stat-card,
 .stat-card {
-  background-color: var(--dvm-stat-card-bg, #fdfdfb);
+  background-color: var(--dvm-stat-card-bg, #fdfdfb) !important;
   border: calc(1.5px * var(--dvm-font-scale, 1)) solid var(--dvm-stat-card-border-color, #626060);
   border-radius: calc(10px * var(--dvm-font-scale, 1));
   box-shadow: var(--dvm-stat-card-shadow, 0 calc(2px * var(--dvm-font-scale, 1)) calc(6px * var(--dvm-font-scale, 1)) rgba(0, 0, 0, 0.04));
