@@ -63,15 +63,15 @@ export class AppComponent implements OnInit {
   }
 
   /**
-   * Initialize the base theme from environment configuration.
-   * - dev / qa / test → 'default' (light)
-   * - uat / prod      → 'dark'
-   *
-   * Dashboard JSON configs may still override this via "theme" / "themeOverrides".
+   * Initialize the active theme.
+   * Priority: user's saved theme (localStorage) > environment default > 'default'.
+   * Custom overrides (from Custom Theme tab) are layered on top automatically.
+   * Dashboard JSONs may still override this via "theme" / "themeOverrides".
    */
   private initTheme(): void {
-    const themeName = (environment as any).THEME_NAME || 'default';
-    this.themeService.init(themeName);
+    const fallback = (environment as any).THEME_NAME || 'default';
+    this.themeService.loadManifest().subscribe();
+    this.themeService.initFromPersistence(fallback);
   }
 
   private setTabAndIcon(): void {

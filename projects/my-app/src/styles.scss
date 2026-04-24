@@ -33,7 +33,7 @@
 // ══════════════════════════════════════════════════════════════════════════════
 
 body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: var(--dvm-font-family, 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif);
   font-size: 14px;
   line-height: 20px;
   letter-spacing: 0;
@@ -150,17 +150,19 @@ mat-sidenav-content {
   color: var(--dvm-content-text, #222);
 }
 
-// Sidenav and toolbar backgrounds should visually match the card header.
-// Uses --dvm-card-header-bg directly so the three surfaces stay aligned in
-// every theme. !important overrides the inline style="" on side-navbar.
+// Sidenav and toolbar respect their own theme tokens so that user-level
+// custom overrides (Custom Theme tab) can change them independently of the
+// card header. If a theme wants them to match card-header-bg, set the same
+// value in sidebar.bg / toolbar.bg inside the theme JSON.
+// !important overrides the inline style="" on side-navbar.
 .mat-sidenav,
 mat-sidenav {
-  background-color: var(--dvm-card-header-bg, var(--dvm-sidebar-bg, #97c6f9)) !important;
+  background-color: var(--dvm-sidebar-bg, #97c6f9) !important;
 }
 
 .mat-toolbar,
 mat-toolbar {
-  background-color: var(--dvm-card-header-bg, var(--dvm-toolbar-bg, #9ccafb)) !important;
+  background-color: var(--dvm-toolbar-bg, #9ccafb) !important;
 }
 
 // Override Bootstrap's body background for theme support

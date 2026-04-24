@@ -1,0 +1,35 @@
+{
+  "defaultTheme": "default",
+  "themes": [
+    {
+      "id": "default",
+      "name": "Base Light",
+      "type": "light",
+      "preview": { "primary": "#043D63", "surface": "#ffffff", "accent": "#DA291C" }
+    },
+    {
+      "id": "dark",
+      "name": "Executive Dark",
+      "type": "dark",
+      "preview": { "primary": "#111827", "surface": "#1f2937", "accent": "#60a5fa" }
+    },
+    {
+      "id": "light",
+      "name": "Soft Blue",
+      "type": "light",
+      "preview": { "primary": "#9ccafb", "surface": "#ffffff", "accent": "#5470C6" }
+    },
+    {
+      "id": "corporate-blue",
+      "name": "Corporate Blue",
+      "type": "light",
+      "preview": { "primary": "#1F4E79", "surface": "#ffffff", "accent": "#5B9BD5" }
+    },
+    {
+      "id": "premium-gold",
+      "name": "Premium Gold",
+      "type": "light",
+      "preview": { "primary": "#8B6914", "surface": "#FFFBEB", "accent": "#D4A017" }
+    }
+  ]
+}
