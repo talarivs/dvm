@@ -2,15 +2,15 @@
   "name": "dark",
   "layout": {
     "sidebar": {
-      "bg": "#111827",
-      "text": "#f9fafb",
+      "bg": "#043D63",
+      "text": "#ffffff",
       "hoverBg": "rgba(255, 255, 255, 0.08)",
-      "activeBg": "rgba(255, 255, 255, 0.14)",
-      "borderColor": "#374151"
+      "activeBg": "rgba(255, 255, 255, 0.15)",
+      "borderColor": "transparent"
     },
     "toolbar": {
-      "bg": "#111827",
-      "text": "#f9fafb",
+      "bg": "#043D63",
+      "text": "#ffffff",
       "shadow": "0 4px 6px rgba(0, 0, 0, 0.45)"
     },
     "content": {
