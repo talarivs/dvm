@@ -147,6 +147,13 @@ button, .btn, .mat-mdc-button, .mat-mdc-raised-button, .mat-mdc-tab {
 .mat-sidenav-content,
 mat-sidenav-content {
   background-color: var(--dvm-content-bg, #f5f5f5) !important;
+  // Optional dashboard background image set via Custom Theme tab.
+  // ThemeService writes `none` when no image is configured.
+  background-image: var(--dvm-content-bg-image, none);
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
   color: var(--dvm-content-text, #222);
 }
 
@@ -177,7 +184,8 @@ body {
   background-color: var(--dvm-card-bg, #fff) !important;
   border-color: var(--dvm-card-border-color, transparent) !important;
   box-shadow: var(--dvm-card-shadow, none);
-  border-radius: 8px;
+  // Configurable card corner radius via Custom Theme tab.
+  border-radius: var(--dvm-card-border-radius, 8px);
   overflow: hidden;
 
   .card-header {
