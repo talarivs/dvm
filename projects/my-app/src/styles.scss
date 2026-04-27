@@ -150,17 +150,16 @@ mat-sidenav-content {
   color: var(--dvm-content-text, #222);
 }
 
-// Sidenav and toolbar backgrounds should visually match the card header.
-// Uses --dvm-card-header-bg directly so the three surfaces stay aligned in
-// every theme. !important overrides the inline style="" on side-navbar.
+// Sidenav and toolbar backgrounds driven by ThemeService layout tokens.
+// !important overrides the inline style="" on side-navbar.
 .mat-sidenav,
 mat-sidenav {
-  background-color: var(--dvm-card-header-bg, var(--dvm-sidebar-bg, #97c6f9)) !important;
+  background-color: var(--dvm-sidebar-bg, #97c6f9) !important;
 }
 
 .mat-toolbar,
 mat-toolbar {
-  background-color: var(--dvm-card-header-bg, var(--dvm-toolbar-bg, #9ccafb)) !important;
+  background-color: var(--dvm-toolbar-bg, #9ccafb) !important;
 }
 
 // Override Bootstrap's body background for theme support
@@ -212,6 +211,16 @@ body {
   .card-body {
     padding-top: 0px !important;
     padding-bottom: 1px !important;
+  }
+}
+
+// ── Theme toggle tooltip — match sidenav/toolbar blue bg ──
+// Mat tooltip renders in a CDK overlay outside component encapsulation,
+// so the matTooltipClass styles must live in global styles.
+.mat-mdc-tooltip.theme-toggle-tooltip {
+  .mdc-tooltip__surface {
+    background-color: var(--dvm-sidebar-bg, #043D63) !important;
+    color: var(--dvm-sidebar-text, #ffffff) !important;
   }
 }
 

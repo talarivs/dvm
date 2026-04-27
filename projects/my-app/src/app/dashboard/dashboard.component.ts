@@ -293,7 +293,9 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
           if (!response?.length) return of(null);
 
           const config = response[0].dvm_workflow_map;
+          // User toolbar toggle wins over dashboard config / env default.
           const themeName =
+            this.themeService.getUserPreference() ||
             config?.theme || (environment as any).THEME_NAME || 'default';
 
           return this.themeService.loadTheme(themeName).pipe(
@@ -338,7 +340,9 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
       .getDashboardConfig(this.configFileName)
       .pipe(
         switchMap((response: any) => {
+          // User toolbar toggle wins over dashboard config / env default.
           const themeName =
+            this.themeService.getUserPreference() ||
             response?.theme || (environment as any).THEME_NAME || 'default';
 
           return this.themeService.loadTheme(themeName).pipe(
