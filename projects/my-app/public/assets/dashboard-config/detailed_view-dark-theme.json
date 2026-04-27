@@ -6,7 +6,7 @@
       "headerText": "#ffffff"
     }
   },
-  "screenFloating": true,
+  "screenFloating": false,
   "dashboard-name": "Detailed View Dashboard ",
   "description": "Generic POC dashboard with stacked bar charts and table - uses inline mock data",
     "filters": {
