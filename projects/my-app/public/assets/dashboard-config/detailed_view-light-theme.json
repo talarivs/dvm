@@ -1,7 +1,7 @@
 {
   "enableEdit": true,
   "focusMode": true,
-  "screenFloating": true,
+  "screenFloating": false,
   "dashboard-name": "Detailed View Dashboard",
   "description": "Generic POC dashboard with stacked bar charts and table - uses inline mock data",
     "filters": {
@@ -67,6 +67,7 @@
           "title": "Mixed stackbar chart",
           "titleAlignment": "center",
           "class": "col-12 col-md-6 col-sm-12 col-lg-4",
+          
           "apiUrl": "assets/charts-config/mixed-stack-bar.json",
           "method": "post",
           "categoryKey": "year",

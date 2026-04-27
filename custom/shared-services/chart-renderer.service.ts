@@ -49,6 +49,10 @@ import { EntityManagementComponent } from '@shared-lib/chart-components/entity-m
 import { SideEntityFormComponent } from '@shared-lib/chart-components/side-entity-form/side-entity-form.component';
 import { StackedLineChartComponent } from '@shared-lib/chart-components/stacked-line-chart/stacked-line-chart.component';
 import { HorizontalBarChartSegmentComponent } from '@shared-lib/chart-components/horizontal-bar-chart-segment/horizontal-bar-chart-segment.component';
+import { ConfigurableMultiSeriesScatterChartComponent } from '@shared-lib/chart-components/configurable-multi-series-scatter-chart/configurable-multi-series-scatter-chart.component';
+import { RangeBidirectionalSliderComponent } from '@shared-lib/chart-components/range-bidirectional-slider/range-bidirectional-slider.component';
+import { MultiSeriesBarLineComboChartComponent } from '@shared-lib/chart-components/multi-series-bar-line-combo-chart/multi-series-bar-line-combo-chart.component';
+import { ConfigDrivenSuperTableComponent } from '@shared-lib/chart-components/config-driven-super-table/config-driven-super-table.component';
 
 @Injectable({
   providedIn: 'root'
@@ -92,6 +96,15 @@ export class ChartRendererService {
       case 'waterfall-chart':
         component = WaterfallChartComponent;
         break;
+      case 'Multi-series-scatter-chart':
+        component = ConfigurableMultiSeriesScatterChartComponent;
+            break;
+      case 'multi-series-bar-line-combo-chart':
+        component = MultiSeriesBarLineComboChartComponent;
+            break;
+      case 'config-driven-super-table':
+        component = ConfigDrivenSuperTableComponent;
+            break;
       case 'quad-bubble-chart':
         component = QuadBubbleChartComponent;
         break;
@@ -100,6 +113,9 @@ export class ChartRendererService {
         break;
       case 'stacked-line-chart':
         component = StackedLineChartComponent;
+        break;
+      case 'range-bidirectional-slider':
+        component = RangeBidirectionalSliderComponent;
         break;
       case 'stacked-line':
         component = StackedLineChartComponent;

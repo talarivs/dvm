@@ -8,7 +8,7 @@ import { ChatComponent } from '@shared-lib/global-components/chat/chat.component
 export const routes: Routes = [
   {
     path: '',
-    redirectTo: 'dashboard',
+    redirectTo: 'all-charts',
     pathMatch: 'full',
   },
 
