@@ -1,5 +1,6 @@
 {
   "name": "base-light",
+  "fontFamily": "'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
   "layout": {
     "sidebar": {
       "bg": "#1E3A5F",
@@ -11,7 +12,7 @@
     "toolbar": {
       "bg": "#1E3A5F",
       "text": "#F8FAFC",
-      "shadow": "0 2px 6px rgba(30, 58, 95, 0.25)"
+      "shadow": "0 1px 3px rgba(15, 23, 42, 0.08)"
     },
     "content": {
       "bg": "#FAFBFD",
@@ -26,6 +27,7 @@
     "headerText": "#1E3A5F",
     "bodyBg": "#ffffff",
     "borderColor": "#E2E8F0",
+    "borderRadius": "8px",
     "shadow": "0 1px 3px rgba(15, 23, 42, 0.06)",
     "hoverShadow": "0 4px 12px rgba(15, 23, 42, 0.12)"
   },

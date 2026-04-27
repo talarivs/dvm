@@ -4,10 +4,6 @@
   "focusMode": true,
 
   "themeOverrides": {
-    "card": {
-      "headerBg": "#043D63",
-      "headerText": "#ffffff"
-    },
     "chart": {
       "palette": ["#5470C6", "#91CC75", "#FAC858", "#EE6666", "#73C0DE"]
     }

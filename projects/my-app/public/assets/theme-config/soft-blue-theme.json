@@ -1,31 +1,33 @@
 {
   "name": "soft-blue",
+  "fontFamily": "'Helvetica Neue', Helvetica, Arial, sans-serif",
   "layout": {
     "sidebar": {
-      "bg": "#B0D4F5",
+      "bg": "#DCEBFA",
       "text": "#0F2940",
-      "hoverBg": "rgba(15, 41, 64, 0.08)",
-      "activeBg": "rgba(37, 99, 235, 0.18)",
+      "hoverBg": "rgba(37, 99, 235, 0.10)",
+      "activeBg": "rgba(37, 99, 235, 0.20)",
       "borderColor": "transparent"
     },
     "toolbar": {
       "bg": "#B0D4F5",
-      "text": "#0F2940",
-      "shadow": "0 2px 6px rgba(37, 99, 235, 0.15)"
+      "text": "#1E40AF",
+      "shadow": "0 1px 4px rgba(37, 99, 235, 0.10)"
     },
     "content": {
       "bg": "#F0F7FE",
-      "text": "#0F2940",
+      "text": "#1E40AF",
       "headingText": "#1E40AF"
     }
   },
 
   "card": {
     "bg": "#ffffff",
-    "headerBg": "#DCEBFA",
+    "headerBg": "#E0EDFA",
     "headerText": "#1E40AF",
     "bodyBg": "#ffffff",
     "borderColor": "#C7DEF4",
+    "borderRadius": "16px",
     "shadow": "0 1px 3px rgba(37, 99, 235, 0.08)",
     "hoverShadow": "0 4px 12px rgba(37, 99, 235, 0.15)"
   },

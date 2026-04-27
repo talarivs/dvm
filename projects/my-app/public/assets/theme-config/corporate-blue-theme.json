@@ -1,5 +1,6 @@
 {
   "name": "corporate-blue",
+  "fontFamily": "'Roboto', 'Helvetica Neue', Arial, sans-serif",
   "layout": {
     "sidebar": {
       "bg": "#1F4E79",
@@ -14,18 +15,19 @@
       "shadow": "0 2px 8px rgba(0, 0, 0, 0.2)"
     },
     "content": {
-      "bg": "#F7F9FC",
-      "text": "#1A1A1A",
-      "headingText": "#1F4E79"
+      "bg": "#EEF4FA",
+      "text": "#0A2540",
+      "headingText": "#0B2E50"
     }
   },
 
   "card": {
     "bg": "#ffffff",
-    "headerBg": "#EAF2F8",
-    "headerText": "#1F4E79",
+    "headerBg": "#DCEAF6",
+    "headerText": "#0B2E50",
     "bodyBg": "#ffffff",
     "borderColor": "#D9E2EC",
+    "borderRadius": "4px",
     "shadow": "0 2px 8px rgba(31, 78, 121, 0.08)",
     "hoverShadow": "0 4px 14px rgba(31, 78, 121, 0.15)"
   },

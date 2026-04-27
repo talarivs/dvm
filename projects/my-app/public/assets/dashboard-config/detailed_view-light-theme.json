@@ -1,10 +1,4 @@
 {
-  "themeOverrides": {
-    "card": {
-      "headerBg": "#043D63",
-      "headerText": "#ffffff"
-    }
-  },
   "enableEdit": true,
   "focusMode": true,
   "screenFloating": true,

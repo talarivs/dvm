@@ -1,11 +1,12 @@
 {
   "name": "premium-gold",
+  "fontFamily": "'Georgia', 'Times New Roman', 'Cambria', serif",
   "layout": {
     "sidebar": {
       "bg": "#8B6914",
-      "text": "#FFF8E1",
-      "hoverBg": "rgba(255, 248, 225, 0.1)",
-      "activeBg": "rgba(255, 248, 225, 0.2)",
+      "text": "#F5E6B8",
+      "hoverBg": "rgba(212, 160, 23, 0.12)",
+      "activeBg": "rgba(212, 160, 23, 0.22)",
       "borderColor": "transparent"
     },
     "toolbar": {
@@ -14,18 +15,19 @@
       "shadow": "0 2px 8px rgba(139, 105, 20, 0.25)"
     },
     "content": {
-      "bg": "#FFFBEB",
-      "text": "#2A2010",
+      "bg": "#FAF6E8",
+      "text": "#3A2E10",
       "headingText": "#6B4F0E"
     }
   },
 
   "card": {
     "bg": "#ffffff",
-    "headerBg": "#FFF4D0",
+    "headerBg": "#c9b688",
     "headerText": "#6B4F0E",
     "bodyBg": "#ffffff",
     "borderColor": "#E6D7A8",
+    "borderRadius": "12px",
     "shadow": "0 2px 8px rgba(139, 105, 20, 0.1)",
     "hoverShadow": "0 4px 14px rgba(139, 105, 20, 0.18)"
   },
