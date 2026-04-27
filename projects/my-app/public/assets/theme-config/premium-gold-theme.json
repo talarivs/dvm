@@ -26,10 +26,10 @@
     "headerBg": "#c9b688",
     "headerText": "#6B4F0E",
     "bodyBg": "#ffffff",
-    "borderColor": "#E6D7A8",
-    "borderRadius": "12px",
-    "shadow": "0 2px 8px rgba(139, 105, 20, 0.1)",
-    "hoverShadow": "0 4px 14px rgba(139, 105, 20, 0.18)"
+    "borderColor": "#D4BB78",
+    "borderRadius": "14px",
+    "shadow": "0 6px 20px rgba(139, 105, 20, 0.18)",
+    "hoverShadow": "0 14px 32px rgba(139, 105, 20, 0.30)"
   },
 
   "chart": {
