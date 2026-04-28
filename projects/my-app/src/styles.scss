@@ -190,6 +190,10 @@ body {
 
   .card-header {
     background-color: var(--dvm-card-header-bg, transparent) !important;
+    // Visible separator between header and chart body. Theme-aware via
+    // --dvm-card-border-color; fallback is a translucent neutral that reads
+    // on both light and dark backgrounds.
+    border-bottom: 1px solid var(--dvm-card-border-color, rgba(127, 127, 127, 0.35)) !important;
   }
   .card-body {
     --bs-card-bg: var(--dvm-card-body-bg, #fff);
@@ -211,7 +215,10 @@ body {
   .card-header {
     padding-top: 4px !important;
     padding-bottom: 4px !important;
-    border-bottom: none !important;
+    // Visible separator between header and chart body. Uses
+    // --dvm-card-header-text at low alpha so the line always reads against
+    // the header bg (works for light + dark themes alike).
+    border-bottom: 10px solid var(--dvm-card-border-color, rgba(255, 255, 255, 0.15)) !important;
 
     h4, h5, h6,
     .card-title h4, .card-title h5, .card-title h6 {

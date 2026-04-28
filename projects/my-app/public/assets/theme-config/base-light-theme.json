@@ -23,8 +23,8 @@
 
   "card": {
     "bg": "#ffffff",
-    "headerBg": "#F4F7FB",
-    "headerText": "#1E3A5F",
+    "headerBg": "#1E3A5F",
+    "headerText": "#FFFFFF",
     "bodyBg": "#ffffff",
     "borderColor": "#CBD5E1",
     "borderRadius": "10px",
