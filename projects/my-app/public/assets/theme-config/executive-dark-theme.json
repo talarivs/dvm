@@ -129,5 +129,112 @@
     "trackBg": "#0F172A",
     "thumbBg": "#475569",
     "borderColor": "#334155"
+  },
+
+  "dashboard": {
+    "pageContent": [
+      {
+        "id": "ed-row1",
+        "columns": [
+          {
+            "widgetId": "sb-treemap",
+            "type": "treemap-chart",
+            "title": "Treemap Chart",
+            "class": "col-12",
+            "apiUrl": "assets/charts-config/treemap-chart-config.json",
+            "method": "post",
+            "dataKey": "treemap"
+          }
+        ]
+      },
+      {
+        "id": "ed-row2",
+        "columns": [
+          {
+            "widgetId": "ed-bar",
+            "type": "bar-chart",
+            "title": "Bar Chart",
+            "class": "col-12 col-md-6 col-lg-4",
+            "apiUrl": "assets/charts-config/bar-chart-config.json",
+            "method": "post",
+            "dataKey": "bar",
+            "categoryKey": "quarter",
+            "valueKey": "value"
+          },
+          {
+            "widgetId": "ed-pie",
+            "type": "pie-chart",
+            "title": "Pie Chart",
+            "class": "col-12 col-md-6 col-lg-4",
+            "apiUrl": "assets/charts-config/pie-chart-config.json",
+            "method": "post",
+            "dataKey": "pie",
+            "categoryKey": "name",
+            "valueKey": "value"
+          },
+          {
+            "widgetId": "ed-donut",
+            "type": "donut-chart",
+            "title": "Donut Chart",
+            "class": "col-12 col-md-6 col-lg-4",
+            "apiUrl": "assets/charts-config/donut.json",
+            "method": "post",
+            "categoryKey": "abo_group_name_c",
+            "valueKey": "net_sales"
+          }
+        ]
+      },
+      {
+        "id": "ed-row3",
+        "columns": [
+          {
+            "widgetId": "ed-line",
+            "type": "line-chart",
+            "title": "Line Chart",
+            "class": "col-12 col-md-6 col-lg-6",
+            "apiUrl": "assets/charts-config/line-chart-config.json",
+            "method": "post",
+            "dataKey": "line",
+            "categoryKey": "month",
+            "valueKey": "value"
+          },
+          {
+            "widgetId": "ed-area",
+            "type": "stacked-area-chart",
+            "title": "Stacked Area Chart",
+            "class": "col-12 col-md-6 col-lg-6",
+            "apiUrl": "assets/charts-config/stacked-area-chart-config.json",
+            "method": "post",
+            "dataKey": "stackedArea",
+            "categoryKey": "day",
+            "seriesKey": "channel",
+            "valueKey": "value"
+          }
+        ]
+      },
+      {
+        "id": "ed-row4",
+        "columns": [
+          {
+            "widgetId": "ed-treemap",
+            "type": "treemap-chart",
+            "title": "Treemap Chart",
+            "class": "col-12 col-md-6 col-lg-6",
+            "apiUrl": "assets/charts-config/treemap-chart-config.json",
+            "method": "post",
+            "dataKey": "treemap"
+          },
+          {
+            "widgetId": "ed-bubble",
+            "type": "bubble-chart",
+            "title": "Bubble Chart",
+            "class": "col-12 col-md-6 col-lg-6",
+            "apiUrl": "assets/charts-config/bubble-chart-config.json",
+            "method": "post",
+            "dataKey": "bubble"
+          }
+        ]
+      }
+    ]
   }
 }

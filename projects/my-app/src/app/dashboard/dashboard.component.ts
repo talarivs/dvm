@@ -159,6 +159,8 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
   };
 
   private subs = new Subscription();
+  private originalDashboardConfig: any = null;
+  private appliedLayoutSignature: string | null = null;
   private interaction?: Interaction;
   private interactionTarget?: HTMLElement;
   private queued: { x: number; y: number } | null = null;
@@ -227,6 +229,26 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
           this.applyWidgetHeightsInPlace(this.configurations);
         }
         this.queueCompactFitMeasurement();
+      })
+    );
+
+    // React to template switches from the Theme Selector dialog: if the new
+    // template ships its own dashboard.pageContent, re-apply the layout. We
+    // skip the first emission (initial load is set by loadCharts /
+    // loadDashboardFromApi) and we skip color-only changes (custom-tab tweaks)
+    // by comparing the resolved layout signature against what's already
+    // applied — preserves chart state and avoids unnecessary re-renders.
+    this.subs.add(
+      this.themeService.theme$.subscribe((theme) => {
+        if (!this.originalDashboardConfig || !theme) return;
+        const themePageContent = (theme as any)?.dashboard?.pageContent;
+        const effectivePageContent =
+          Array.isArray(themePageContent) && themePageContent.length
+            ? themePageContent
+            : this.originalDashboardConfig.pageContent;
+        const nextSignature = JSON.stringify(effectivePageContent ?? null);
+        if (nextSignature === this.appliedLayoutSignature) return;
+        this.applyDashboardResponse(this.originalDashboardConfig, theme);
       })
     );
 
@@ -306,27 +328,15 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
                 this.themeService.setDashboardOverrides(config.themeOverrides);
               }
             }),
-            switchMap(() => of(config))
+            switchMap((theme) => of({ config, theme }))
           );
         })
       )
       .subscribe({
-        next: (config: any) => {
-          if (!config) return;
-
-          // ✅ HEIGHT SYSTEM
-          this.configurations = this.applyWidgetHeights(config);
-
-          // ✅ SCREEN FLOATING
-          this.applyScreenFloating(this.configurations);
-
-          // ✅ GRID ENGINE (CRITICAL)
-          this.applyConfig();
-
-          // ✅ RESPONSIVE SERVICE
-          this.responsiveLayoutService.setRowCount(
-            this.configurations?.pageContent?.length || 0
-          );
+        next: (payload: any) => {
+          if (!payload?.config) return;
+          this.originalDashboardConfig = payload.config;
+          this.applyDashboardResponse(payload.config, payload.theme);
         },
         error: (err) =>
           console.error('Error loading dashboard config:', err),
@@ -355,27 +365,48 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
                 );
               }
             }),
-            switchMap(() => of(response))
+            switchMap((theme) => of({ response, theme }))
           );
         })
       )
-      .subscribe((response) => {
-        // ✅ HEIGHT SYSTEM
-        this.configurations = this.applyWidgetHeights(response);
-
-        // ✅ SCREEN FLOATING
-        this.applyScreenFloating(this.configurations);
-
-        // ✅ GRID ENGINE (CRITICAL)
-        this.applyConfig();
-
-        // ✅ RESPONSIVE SERVICE
-        this.responsiveLayoutService.setRowCount(
-          this.configurations?.pageContent?.length || 0
-        );
+      .subscribe(({ response, theme }) => {
+        this.originalDashboardConfig = response;
+        this.applyDashboardResponse(response, theme);
       });
 
     this.subs.add(configSub); // ✅ fixed
+  }
+
+  /**
+   * Resolve the effective dashboard layout (theme override or original config),
+   * apply it to `configurations`, and rebuild the grid.
+   *
+   * A theme can ship its own `dashboard.pageContent` (e.g. soft-blue uses a
+   * 2-3-1 row arrangement). When present, it replaces the dashboard JSON's
+   * pageContent; otherwise the dashboard's own layout is kept. This is opt-in
+   * per template so non-layout themes don't disturb the page.
+   */
+  private applyDashboardResponse(response: any, theme: any): void {
+    const themePageContent = theme?.dashboard?.pageContent;
+    const effective =
+      Array.isArray(themePageContent) && themePageContent.length
+        ? { ...response, pageContent: themePageContent }
+        : response;
+    this.appliedLayoutSignature = JSON.stringify(effective?.pageContent ?? null);
+
+    // ✅ HEIGHT SYSTEM
+    this.configurations = this.applyWidgetHeights(effective);
+
+    // ✅ SCREEN FLOATING
+    this.applyScreenFloating(this.configurations);
+
+    // ✅ GRID ENGINE (CRITICAL)
+    this.applyConfig();
+
+    // ✅ RESPONSIVE SERVICE
+    this.responsiveLayoutService.setRowCount(
+      this.configurations?.pageContent?.length || 0
+    );
   }
   private applyScreenFloating(config: any): void {
     // Default to true (scrolling enabled) if key is not present
