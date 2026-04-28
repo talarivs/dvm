@@ -33,6 +33,15 @@
         "key": "dbu_ebu_direct",
         "options": "dbu_ebu_direct",
         "type": "dropdown",
+        "dependOn":"region",
+        "isMultiSelect": true
+      },
+      {
+        "name": "Engine Model",
+        "key": "engine_model",
+        "options": "engine_model",
+        "type": "dropdown",
+        "dependOn":["dbu_ebu_direct","region"],
         "isMultiSelect": true
       }
     ]
@@ -173,6 +182,7 @@
           "categoryKey": "department",
           "valueKey": "value",
           "filterKey": "department",
+          "requiredFilterKey": "region",
           "chartConfig": {
             "tooltip": {
               "autoCapitalizeKeys": true,
