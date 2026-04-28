@@ -27,13 +27,16 @@
 }
 
 .layout-mode-toggle {
-  border: 1px solid #2563eb;
-  border-radius: 8px;
+  // Theme-aware: follows --dvm-btn-primary-* tokens (set per template / by
+  // the mapping engine from the client's primaryColor). Fallbacks match
+  // the previous hardcoded blue so older themes don't visually regress.
+  border: 1px solid var(--dvm-btn-primary-bg, #2563eb);
+  border-radius: var(--dvm-card-border-radius, 8px);
   padding: 7px 14px;
   font-weight: 600;
   font-size: 12px;
-  background: #2563eb;
-  color: #ffffff;
+  background: var(--dvm-btn-primary-bg, #2563eb);
+  color: var(--dvm-btn-primary-text, #ffffff);
   cursor: pointer;
   transition:
     background-color 140ms ease,
@@ -43,19 +46,21 @@
 }
 
 .layout-mode-toggle:hover {
-  background: #1d4ed8;
-  border-color: #1d4ed8;
+  background: var(--dvm-btn-primary-hover-bg, #1d4ed8);
+  border-color: var(--dvm-btn-primary-hover-bg, #1d4ed8);
 }
 
+// "Save" state (editing) — pin to the dialog confirm tokens so it reads as a
+// commit affordance (typically green-ish in the framework defaults but
+// overridable per-theme via dialog.confirmBtnBg / confirmBtnText).
 .layout-mode-toggle.editing {
-  background: #16a34a;
-  border-color: #16a34a;
-  color: #ffffff;
+  background: var(--dvm-dialog-confirm-btn-bg, #16a34a);
+  border-color: var(--dvm-dialog-confirm-btn-bg, #16a34a);
+  color: var(--dvm-dialog-confirm-btn-text, #ffffff);
 }
 
 .layout-mode-toggle.editing:hover {
-  background: #15803d;
-  border-color: #15803d;
+  filter: brightness(0.92);
 }
 
 .dashboard-content {
