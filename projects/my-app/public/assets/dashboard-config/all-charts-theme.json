@@ -41,6 +41,23 @@
           "widgetId": "widget-bar",
           "type": "bar-chart",
           "title": "Bar Chart ",
+          "filters": {
+            "placement": "above-card",
+            "entity": "quote_details",
+            "workflowId": "QUOTE_DETAILS_SUMMARY_001",
+            "functionName": "QuoteDetailsSummaryService",
+            "version": "1",
+            "apiUrl": "assets/dropdown-filtering-configs/filters.json",
+            "content": [
+              {
+                "name": "Engine Model",
+                "key": "engine_model",
+                "options": "engine_model",
+                "type": "dropdown",
+                "isMultiSelect": true
+              }
+            ]
+          },
           "themeOverrides": {
             "chart": {
               "palette": ["#E63946", "#F77F00", "#FCBF49"]
@@ -423,6 +440,23 @@
           "widgetId": "widget-line",
           "type": "line-chart",
           "title": "Line Chart (Listens To Bar Chart)",
+          "filters": {
+            "placement": "inside-card",
+            "entity": "quote_details",
+            "workflowId": "QUOTE_DETAILS_SUMMARY_001",
+            "functionName": "QuoteDetailsSummaryService",
+            "version": "1",
+            "apiUrl": "assets/dropdown-filtering-configs/filters.json",
+            "content": [
+              {
+                "name": "Region",
+                "key": "region",
+                "options": "region",
+                "type": "button",
+                "isMultiSelect": false
+              }
+            ]
+          },
           "class": "col-12 col-md-6 col-sm-12 col-lg-4",
           "requiredFilterKey": "",
           "apiUrl": "assets/charts-config/line-chart-config.json",
