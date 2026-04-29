@@ -1,0 +1,24 @@
+{
+  "layouts": [
+    {
+      "id": "layout-1",
+      "name": "Layout 1",
+      "rowCounts": [2, 3, 1]
+    },
+    {
+      "id": "layout-2",
+      "name": "Layout 2",
+      "rowCounts": [3, 4]
+    },
+    {
+      "id": "layout-3",
+      "name": "Layout 3",
+      "rowCounts": [1, 2, 3, 4]
+    },
+    {
+      "id": "layout-4",
+      "name": "Layout 4",
+      "rowCounts": [3, 3, 3]
+    }
+  ]
+}
