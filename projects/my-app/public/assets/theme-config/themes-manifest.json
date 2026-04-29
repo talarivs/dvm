@@ -1,11 +1,17 @@
 {
-  "defaultTheme": "base-light",
+  "defaultTheme": "default",
   "themes": [
+    {
+      "id": "default",
+      "name": "Default Theme",
+      "type": "light",
+      "preview": { "primary": "#1E3A5F", "surface": "#ffffff", "accent": "#DC2626" }
+    },
     {
       "id": "base-light",
       "name": "Base Light",
       "type": "light",
-      "preview": { "primary": "#1E3A5F", "surface": "#ffffff", "accent": "#DC2626" }
+      "preview": { "primary": "#3a6fb6", "surface": "#ffffff", "accent": "#DC2626" }
     },
     {
       "id": "executive-dark",

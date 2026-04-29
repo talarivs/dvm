@@ -3,14 +3,14 @@
   "fontFamily": "'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
   "layout": {
     "sidebar": {
-      "bg": "#1E3A5F",
+      "bg": "#1c67cc",
       "text": "#F8FAFC",
       "hoverBg": "rgba(255, 255, 255, 0.08)",
       "activeBg": "rgba(255, 255, 255, 0.16)",
       "borderColor": "transparent"
     },
     "toolbar": {
-      "bg": "#1E3A5F",
+      "bg": "#1c67cc",
       "text": "#F8FAFC",
       "shadow": "0 1px 3px rgba(15, 23, 42, 0.08)"
     },
@@ -23,8 +23,8 @@
 
   "card": {
     "bg": "#ffffff",
-    "headerBg": "#1E3A5F",
-    "headerText": "#FFFFFF",
+   "headerBg": "#75a8ed",
+    "headerText": "#ffff",
     "bodyBg": "#ffffff",
     "borderColor": "#CBD5E1",
     "borderRadius": "10px",
