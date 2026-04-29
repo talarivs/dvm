@@ -23,6 +23,12 @@
     "path": "/detailed_view",
     "config_path": "assets/dashboard-config/psbu_sales_overview.json"
   },
+    {
+    "name": "Revenue Overview",
+    "icon": "dashboard",
+    "path": "/revenue",
+    "config_path": "assets/dashboard-config/PAT/revenue.json"
+  },
   {
     "name": "Chat",
     "icon": "chat",

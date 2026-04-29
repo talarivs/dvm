@@ -8,7 +8,7 @@ import { ChatComponent } from '@shared-lib/global-components/chat/chat.component
 export const routes: Routes = [
   {
     path: '',
-    redirectTo: 'dashboard',
+    redirectTo: 'revenue',
     pathMatch: 'full',
   },
 
@@ -17,6 +17,12 @@ export const routes: Routes = [
     component: DashboardComponent,
     canActivate: [AuthGuard],
     data: { configFile: 'dashboard-config.json' },
+  },
+   {
+    path: 'revenue',
+    component: DashboardComponent,
+    canActivate: [AuthGuard],
+    data: { configFile: 'PAT/revenue.json' },
   },
   {
     path: 'all-charts',

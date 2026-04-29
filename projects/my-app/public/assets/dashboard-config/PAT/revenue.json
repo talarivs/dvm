@@ -1,0 +1,218 @@
+
+
+
+{
+            "dashboard-name": "CMI Revenue & Margin Trend",
+            "filters": {
+                "apiUrl": "",
+                "content": []
+            },
+            "pageContent": [
+                {
+                    "id": "row1",
+                    "columns": [
+                        {
+                            "widgetId": "widget-generic-stack-bar",
+                            "type": "stack-bar-chart",
+                            "title": "Global OEM's",
+                            "class": "col-12 col-md-12 col-sm-12 col-lg-12",
+                            "apiUrl": "/spriced/platform",
+                            "method": "post",
+                             "defaultRequestData": {
+                                         "uuid": null
+                             },
+                              "headers": {
+                                   "X-TENANT-ID": "tenantA"
+                                   },
+                           
+                            "dataKey": "engineModels",
+                            "seriesKey": "product_category",
+                            "categoryFields": ["oem_name", "year"],
+                            "enableDoubleXAxis": true,
+                            "filterKey": "year",
+                            "enableLegendClick": true,
+                            "legendKey": "region",
+                            "legendListener": [
+                                "widget-bar",
+                                "widget-donut",
+                                "widget-pie",
+                                "widget-line",
+                                "widget-bubble",
+                                "widget-stacked-area",
+                                "widget-horizontal-bar",
+                                "widget-treemap",
+                                "widget-waterfall",
+                                "widget-tree-drill-down",
+                                "widget-generic-table"
+                            ],
+                            "enableLabelClick": true,
+                            "labelKey": "year",
+                            "labelListener": [
+                                "widget-bar",
+                                "widget-donut",
+                                "widget-pie",
+                                "widget-line",
+                                "widget-bubble",
+                                "widget-stacked-area",
+                                "widget-horizontal-bar",
+                                "widget-treemap",
+                                "widget-waterfall",
+                                "widget-tree-drill-down",
+                                "widget-generic-table"
+                            ],
+                            "enableColorConsistency": true,
+                            "chartConfig": {
+                                "xAxis2GroupRegex": "^.+(?=\\s\\d{4})",
+                                "colorMap": {
+                                    "PSBU": "#FF0000",
+                                    "EBU": "#000000"
+                                },
+                                "tooltip": {
+                                    "trigger": "item",
+                                    "autoCapitalizeKeys": true,
+                                    "fields": [
+                                        {
+                                            "key": "_category",
+                                            "label": "Year"
+                                        },
+                                        {
+                                            "key": "_series",
+                                            "label": "Region"
+                                        },
+                                        {
+                                            "key": "_value",
+                                            "label": "Value",
+                                            "useFormatStat": true
+                                        }
+                                    ]
+                                },
+                                "yAxis": {
+                                    "useFormatStat": true
+                                }
+                            },
+                            "filterListener": [
+                                "widget-bar",
+                                "widget-donut",
+                                "widget-pie",
+                                "widget-stack-bar",
+                                "widget-line",
+                                "widget-bubble",
+                                "widget-stacked-area",
+                                "widget-horizontal-bar",
+                                "widget-treemap",
+                                "widget-waterfall",
+                                "widget-tree-drill-down",
+                                "widget-generic-table"
+                            ],
+                            "height": "250px",
+                            "functionName": "StackBarChartService",
+                            "version": "1.0"
+                        }
+                    ]
+                },
+                {
+                    "id": "row2",
+                    "columns": [
+                        {
+                            "widgetId": "widget-generic-stack-br",
+                            "type": "stack-bar-chart",
+                            "title": "China OEM's",
+                            "class": "col-12 col-md-12 col-sm-12 col-lg-12",
+                            "apiUrl": "/spriced/platform",
+                            "method": "post",
+                            "dataKey": "engineModels",
+                            "seriesKey": "product_category",
+                            "categoryFields": ["oem_name", "year"],
+                            "enableDoubleXAxis": true,
+                            "defaultRequestData": {
+                                         "uuid": null
+                             },
+                              "headers": {
+                                   "X-TENANT-ID": "tenantA"
+                                   },
+                            "filterKey": "year",
+                            "enableLegendClick": true,
+                            "legendKey": "region",
+                            "legendListener": [
+                                "widget-bar",
+                                "widget-donut",
+                                "widget-pie",
+                                "widget-line",
+                                "widget-bubble",
+                                "widget-stacked-area",
+                                "widget-horizontal-bar",
+                                "widget-treemap",
+                                "widget-waterfall",
+                                "widget-tree-drill-down",
+                                "widget-generic-table"
+                            ],
+                            "enableLabelClick": true,
+                            "labelKey": "year",
+                            "labelListener": [
+                                "widget-bar",
+                                "widget-donut",
+                                "widget-pie",
+                                "widget-line",
+                                "widget-bubble",
+                                "widget-stacked-area",
+                                "widget-horizontal-bar",
+                                "widget-treemap",
+                                "widget-waterfall",
+                                "widget-tree-drill-down",
+                                "widget-generic-table"
+                            ],
+                            "enableColorConsistency": true,
+                            "chartConfig": {
+                                "xAxis2GroupRegex": "^.+(?=\\s\\d{4})",
+                                "colorMap": {
+                                    "PSBU": "#FF0000",
+                                    "EBU": "#000000"
+                                },
+                                "tooltip": {
+                                    "trigger": "item",
+                                    "autoCapitalizeKeys": true,
+                                    "fields": [
+                                        {
+                                            "key": "_category",
+                                            "label": "Year"
+                                        },
+                                        {
+                                            "key": "_series",
+                                            "label": "Product Category"
+                                        },
+                                        {
+                                            "key": "_value",
+                                            "label": "Value",
+                                            "useFormatStat": true
+                                        }
+                                    ]
+                                },
+                                "yAxis": {
+                                    "useFormatStat": true
+                                }
+                            },
+                            "filterListener": [
+                                "widget-bar",
+                                "widget-donut",
+                                "widget-pie",
+                                "widget-stack-bar",
+                                "widget-line",
+                                "widget-bubble",
+                                "widget-stacked-area",
+                                "widget-horizontal-bar",
+                                "widget-treemap",
+                                "widget-waterfall",
+                                "widget-tree-drill-down",
+                                "widget-generic-table"
+                            ],
+                            "height": "250px",
+                            "functionName": "StackBarChart2Service",
+                            "version": "1.0"
+                        }
+                    ]
+                }
+            ]
+        }
+ 
+ 
+

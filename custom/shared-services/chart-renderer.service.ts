@@ -10,7 +10,7 @@ import { Injectable, ViewContainerRef } from '@angular/core';
 // import { BubbleChartComponent } from '../chart-components/bubble-chart/bubble-chart.component';
 
 // Import remaining components from shared library
-import { BarChartComponent } from '@shared-lib/chart-components/bar-chart/bar-chart.component';
+import { BarChartComponent } from '../chart-components/bar-chart/bar-chart.component';
 import { PieChartComponent } from '@shared-lib/chart-components/pie-chart/pie-chart.component';
 import { BubbleChartComponent } from '@shared-lib/chart-components/bubble-chart/bubble-chart.component';
 import { LineChartComponent } from '@shared-lib/chart-components/line-chart/line-chart.component';
@@ -32,7 +32,7 @@ import { EditableTableComponent } from '@shared-lib/chart-components/editable-ta
 import { DynamicEditTableComponent } from '@shared-lib/chart-components/dynamic-edit-table/dynamic-edit-table.component';
 import { UploadFileComponent } from '@shared-lib/chart-components/upload-file/upload-file.component';
 import { NumberStatsComponent } from '../../projects/my-app/src/app/number-stats/number-stats.component';
-import { StackBarChartComponent } from '@shared-lib/chart-components/stack-bar-chart/stack-bar-chart.component';
+
 import { GenericStackbarChart } from '@shared-lib/chart-components/generic-stackbar-chart/generic-stackbar-chart';
 import { GenericTableComponent } from '@shared-lib/chart-components/generic-table/generic-table';
 import { TreeDrillDownComponent } from '@shared-lib/chart-components/tree-drill-down/tree-drill-down.component';
@@ -51,9 +51,7 @@ import { StackedLineChartComponent } from '@shared-lib/chart-components/stacked-
 import { HorizontalBarChartSegmentComponent } from '@shared-lib/chart-components/horizontal-bar-chart-segment/horizontal-bar-chart-segment.component';
 import { ConfigurableMultiSeriesScatterChartComponent } from '@shared-lib/chart-components/configurable-multi-series-scatter-chart/configurable-multi-series-scatter-chart.component';
 import { RangeBidirectionalSliderComponent } from '@shared-lib/chart-components/range-bidirectional-slider/range-bidirectional-slider.component';
-import { MultiSeriesBarLineComboChartComponent } from '@shared-lib/chart-components/multi-series-bar-line-combo-chart/multi-series-bar-line-combo-chart.component';
-import { ConfigDrivenSuperTableComponent } from '@shared-lib/chart-components/config-driven-super-table/config-driven-super-table.component';
-
+import { StackBarChartComponent } from '../chart-components/stack-bar-chart/stack-bar-chart.component';
 @Injectable({
   providedIn: 'root'
 })
@@ -100,11 +98,7 @@ export class ChartRendererService {
         component = ConfigurableMultiSeriesScatterChartComponent;
             break;
       case 'multi-series-bar-line-combo-chart':
-        component = MultiSeriesBarLineComboChartComponent;
-            break;
-      case 'config-driven-super-table':
-        component = ConfigDrivenSuperTableComponent;
-            break;
+      
       case 'quad-bubble-chart':
         component = QuadBubbleChartComponent;
         break;
