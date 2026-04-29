@@ -33,7 +33,7 @@
 // ══════════════════════════════════════════════════════════════════════════════
 
 body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: var(--dvm-font-family, 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif);
   font-size: 14px;
   line-height: 20px;
   letter-spacing: 0;
@@ -147,10 +147,20 @@ button, .btn, .mat-mdc-button, .mat-mdc-raised-button, .mat-mdc-tab {
 .mat-sidenav-content,
 mat-sidenav-content {
   background-color: var(--dvm-content-bg, #f5f5f5) !important;
+  // Optional dashboard background image set via Custom Theme tab.
+  // ThemeService writes `none` when no image is configured.
+  background-image: var(--dvm-content-bg-image, none);
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
   color: var(--dvm-content-text, #222);
 }
 
-// Sidenav and toolbar backgrounds driven by ThemeService layout tokens.
+// Sidenav and toolbar respect their own theme tokens so that user-level
+// custom overrides (Custom Theme tab) can change them independently of the
+// card header. If a theme wants them to match card-header-bg, set the same
+// value in sidebar.bg / toolbar.bg inside the theme JSON.
 // !important overrides the inline style="" on side-navbar.
 .mat-sidenav,
 mat-sidenav {
@@ -174,11 +184,16 @@ body {
   background-color: var(--dvm-card-bg, #fff) !important;
   border-color: var(--dvm-card-border-color, transparent) !important;
   box-shadow: var(--dvm-card-shadow, none);
-  border-radius: 8px;
+  // Configurable card corner radius via Custom Theme tab.
+  border-radius: var(--dvm-card-border-radius, 8px);
   overflow: hidden;
 
   .card-header {
     background-color: var(--dvm-card-header-bg, transparent) !important;
+    // Visible separator between header and chart body. Theme-aware via
+    // --dvm-card-border-color; fallback is a translucent neutral that reads
+    // on both light and dark backgrounds.
+    border-bottom: 1px solid var(--dvm-card-border-color, rgba(127, 127, 127, 0.35)) !important;
   }
   .card-body {
     --bs-card-bg: var(--dvm-card-body-bg, #fff);
@@ -200,7 +215,10 @@ body {
   .card-header {
     padding-top: 4px !important;
     padding-bottom: 4px !important;
-    border-bottom: none !important;
+    // Visible separator between header and chart body. Uses
+    // --dvm-card-header-text at low alpha so the line always reads against
+    // the header bg (works for light + dark themes alike).
+    border-bottom: 10px solid var(--dvm-card-border-color, rgba(255, 255, 255, 0.15)) !important;
 
     h4, h5, h6,
     .card-title h4, .card-title h5, .card-title h6 {
@@ -511,4 +529,16 @@ html.dvm-no-scroll {
 
 body.dashboard-focus-active {
   overflow: hidden !important;
+}
+
+// Theme Options icon tooltip — larger text, sidenav-navy background
+.mat-mdc-tooltip.dvm-theme-tooltip {
+  .mdc-tooltip__surface {
+    background-color: var(--dvm-sidebar-bg, #043D63);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 12px 12px;
+    border-radius: 6px;
+  }
 }
