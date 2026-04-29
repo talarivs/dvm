@@ -1,3 +1,10 @@
+.dashboard-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
 .charts {
   margin: 15px;
 }
@@ -7,16 +14,265 @@
   font-weight: 500;
   margin-bottom: 1rem;
   margin-top: 10px;
-  color: #222;
+  color: var(--dvm-content-text, #222);
   text-align: start;
 }
 
 .dashboard-title {
   margin-top: 0;
-  font-size: calc(clamp(1.25rem, 3vw, 30px) * var(--dvm-font-scale, 1));
-  color: rgb(35, 5, 1);
-  font-weight: bold;
   margin-bottom: 14px;
+  font-size: calc(clamp(1.25rem, 3vw, 30px) * var(--dvm-font-scale, 1));
+  font-weight: 700;
+  color: var(--dvm-content-heading-text, rgb(35, 5, 1));
+}
+
+.layout-mode-toggle {
+  // Theme-aware: follows --dvm-btn-primary-* tokens (set per template / by
+  // the mapping engine from the client's primaryColor). Fallbacks match
+  // the previous hardcoded blue so older themes don't visually regress.
+  border: 1px solid var(--dvm-btn-primary-bg, #2563eb);
+  border-radius: var(--dvm-card-border-radius, 8px);
+  padding: 7px 14px;
+  font-weight: 600;
+  font-size: 12px;
+  background: var(--dvm-btn-primary-bg, #2563eb);
+  color: var(--dvm-btn-primary-text, #ffffff);
+  cursor: pointer;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease,
+    box-shadow 140ms ease;
+}
+
+.layout-mode-toggle:hover {
+  background: var(--dvm-btn-primary-hover-bg, #1d4ed8);
+  border-color: var(--dvm-btn-primary-hover-bg, #1d4ed8);
+}
+
+// "Save" state (editing) — pin to the dialog confirm tokens so it reads as a
+// commit affordance (typically green-ish in the framework defaults but
+// overridable per-theme via dialog.confirmBtnBg / confirmBtnText).
+.layout-mode-toggle.editing {
+  background: var(--dvm-dialog-confirm-btn-bg, #16a34a);
+  border-color: var(--dvm-dialog-confirm-btn-bg, #16a34a);
+  color: var(--dvm-dialog-confirm-btn-text, #ffffff);
+}
+
+.layout-mode-toggle.editing:hover {
+  filter: brightness(0.92);
+}
+
+.dashboard-content {
+  width: 100%;
+}
+
+.dashboard-grid {
+  display: grid;
+  width: 100%;
+  align-items: stretch;
+}
+
+.grid-widget {
+  position: relative;
+  min-height: 0;
+  overflow: visible;
+  border-radius: 0;
+  transition: transform 120ms ease, box-shadow 120ms ease, opacity 120ms ease;
+}
+
+.grid-widget.dragging,
+.grid-widget.resizing {
+  z-index: 20;
+  box-shadow: 0 0 0 2px rgba(17, 141, 255, 0.35);
+}
+
+.dashboard-grid.interacting .grid-widget {
+  transition: none;
+}
+
+.focus-mode-toggle {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 40;
+  width: 30px;
+  height: 30px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #1f2937;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.focus-mode-toggle:hover {
+  border-color: #2563eb;
+  color: #2563eb;
+}
+
+.focus-mode-toggle.active {
+  border-color: #2563eb;
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.focus-mode-toggle .material-icons {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.dashboard-grid.has-focus .grid-widget {
+  opacity: 0.15;
+  pointer-events: none;
+}
+
+.dashboard-grid.has-focus .grid-widget.focused {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.grid-widget:fullscreen {
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  padding: 12px;
+  background: #ffffff;
+  overflow: auto;
+}
+
+.grid-widget:fullscreen .focus-mode-toggle {
+  top: 14px;
+  right: 14px;
+  z-index: 1250;
+}
+
+.grid-widget:fullscreen .resize-handle {
+  display: none;
+}
+
+.resize-handle {
+  position: absolute;
+  z-index: 30;
+  width: 14px;
+  height: 14px;
+  border: 0;
+  background:
+    linear-gradient(135deg, transparent 0 45%, #888 46% 52%, transparent 53%),
+    linear-gradient(135deg, transparent 0 65%, #888 66% 72%, transparent 73%);
+  cursor: nwse-resize;
+  opacity: 0.9;
+  touch-action: none;
+}
+
+.resize-nw {
+  top: 5px;
+  left: 5px;
+  transform: rotate(180deg);
+}
+
+.resize-ne {
+  top: 5px;
+  right: 5px;
+  transform: rotate(270deg);
+}
+
+.resize-sw {
+  bottom: 5px;
+  left: 5px;
+  transform: rotate(90deg);
+}
+
+.resize-se {
+  right: 5px;
+  bottom: 5px;
+}
+
+.resize-handle[disabled] {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.grid-widget.locked .resize-handle,
+.grid-widget:not(.editing) .resize-handle {
+  display: none;
+}
+
+:host ::ng-deep .dashboard-grid.editing .grid-widget .card .card-header {
+  cursor: move;
+  user-select: none;
+  touch-action: none;
+}
+
+:host ::ng-deep .dashboard-grid.editing .grid-widget.dragging .card .card-header {
+  cursor: grabbing;
+}
+
+.grid-widget app-widget-renderer {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+:host ::ng-deep .dashboard-grid .grid-widget app-widget-renderer> :not(div) {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+:host ::ng-deep .dashboard-grid .grid-widget .card {
+  margin: 0 !important;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+:host ::ng-deep .dashboard-grid .grid-widget .card .card-body {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+:host ::ng-deep .dashboard-grid .grid-widget .card .card-body>div[id] {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100% !important;
+}
+
+:host ::ng-deep .dashboard-grid .grid-widget .card .card-header .card-title {
+  width: 100%;
+  text-align: center;
+}
+
+:host ::ng-deep .dashboard-grid .grid-widget .card .card-header .card-title h1,
+:host ::ng-deep .dashboard-grid .grid-widget .card .card-header .card-title h2,
+:host ::ng-deep .dashboard-grid .grid-widget .card .card-header .card-title h3,
+:host ::ng-deep .dashboard-grid .grid-widget .card .card-header .card-title h4,
+:host ::ng-deep .dashboard-grid .grid-widget .card .card-header .card-title h5,
+:host ::ng-deep .dashboard-grid .grid-widget .card .card-header .card-title h6 {
+  text-align: inherit;
+  width: 100%;
+  margin: 0;
+}
+
+.dashboard-content {
+  padding-bottom: 16px;
+}
+
+.chart-row {
+  margin-bottom: 0.5rem;
+}
+
+.dashboard-content {
+  padding-bottom: 16px;
 }
 
 // Ensure card bodies have responsive padding
@@ -24,47 +280,6 @@
   padding: clamp(0.5rem, 1vw, 1rem);
 }
 
-// ── Mobile: reduce margins and padding ──
-@media (max-width: 767.98px) {
-  .charts {
-    margin: 6px;
-  }
-
-  .dashboard-title {
-    font-size: 1.1rem;
-    margin-bottom: 6px;
-  }
-
-  .title {
-    font-size: 0.9rem;
-    margin-bottom: 4px;
-    margin-top: 4px;
-  }
-
-  :host ::ng-deep .card-body {
-    padding: 4px 6px;
-  }
-}
-
-// ── Tablet: moderate spacing ──
-@media (min-width: 768px) and (max-width: 1023.98px) {
-  .charts {
-    margin: 10px;
-  }
-
-  .dashboard-title {
-    font-size: 1.3rem;
-    margin-bottom: 10px;
-  }
-
-  .title {
-    font-size: 1rem;
-    margin-bottom: 6px;
-    margin-top: 6px;
-  }
-}
-
-// ── No-scroll mode: fit entire dashboard in one screen ──
 :host.no-scroll {
   display: flex;
   flex-direction: column;
@@ -82,7 +297,6 @@
     font-size: calc(clamp(0.7rem, 1.2vw, 1rem) * var(--dvm-font-scale, 1));
   }
 
-  // Filter area should not shrink
   ::ng-deep app-global-filter {
     flex-shrink: 0;
   }
@@ -94,10 +308,52 @@
   flex-direction: column;
   overflow: hidden;
   gap: clamp(8px, 1.5vh, 25px);
+}
 
-  .chart-row {
-    flex: 1;
-    min-height: 0;
-    overflow: hidden;
+.no-scroll-content .dashboard-grid {
+  flex: 1;
+  min-height: 0;
+}
+
+@media (max-width: 767.98px) {
+  .charts {
+    margin: 6px;
+  }
+
+  .dashboard-title {
+    font-size: 1.1rem;
+    margin-bottom: 6px;
+  }
+
+  .title {
+    font-size: 0.9rem;
+    margin-bottom: 4px;
+    margin-top: 4px;
+  }
+
+  .layout-mode-toggle {
+    padding: 6px 10px;
+    font-size: 11px;
+  }
+
+  :host ::ng-deep .card-body {
+    padding: 4px 6px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .charts {
+    margin: 10px;
+  }
+
+  .dashboard-title {
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+  }
+
+  .title {
+    font-size: 1rem;
+    margin-bottom: 6px;
+    margin-top: 6px;
   }
 }

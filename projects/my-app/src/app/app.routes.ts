@@ -8,7 +8,7 @@ import { ChatComponent } from '@shared-lib/global-components/chat/chat.component
 export const routes: Routes = [
   {
     path: '',
-    redirectTo: 'dashboard',
+    redirectTo: 'all-charts',
     pathMatch: 'full',
   },
 
@@ -24,6 +24,13 @@ export const routes: Routes = [
     canActivate: [AuthGuard],
     data: { configFile: 'all-charts.json' },
   },
+
+   {
+    path: 'all-charts-dark-theme',
+    component: DashboardComponent,
+    canActivate: [AuthGuard],
+    data: { configFile: 'all-charts-theme.json' },
+  },
   
   {
     path: 'financial-metrics',
@@ -37,6 +44,20 @@ export const routes: Routes = [
     canActivate: [AuthGuard],
     data: { configFile: 'psbu_sales_overview.json' },
   },
+  {
+    path: 'dvm-charts_dark-theme',
+    component: DashboardComponent,
+    canActivate: [AuthGuard],
+    data: { configFile: 'detailed_view-dark-theme.json' },
+  },
+
+  {
+    path: 'dvm-charts',
+    component: DashboardComponent,
+    canActivate: [AuthGuard],
+    data: { configFile: 'detailed_view-light-theme.json' },
+  },
+
   {
     path: 'chat',
     component: ChatComponent,

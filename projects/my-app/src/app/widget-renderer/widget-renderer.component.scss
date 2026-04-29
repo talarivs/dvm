@@ -1,12 +1,85 @@
+:host {
+  display: block;
+  height: 100%;
+}
+
+.widget-renderer {
+  height: 100%;
+}
+
+.local-filter-dock {
+  margin-bottom: 0.95rem;
+}
+
+.local-filter-dock.inside-card-dock {
+  margin-bottom: 0;
+}
+
+.local-filter-host {
+  display: block;
+  --dvm-filter-bg: transparent;
+  --dvm-filter-radius: 8px;
+  --dvm-filter-control-width: 168px;
+  --dvm-filter-control-inner-width: 168px;
+  --dvm-filter-control-height: 30px;
+  --dvm-filter-label-size: 0.72rem;
+  --dvm-filter-input-font-size: 12px;
+  --dvm-filter-button-font-size: 11px;
+  --dvm-filter-button-padding-y: 5px;
+  --dvm-filter-button-padding-x: 9px;
+  --dvm-filter-button-width: auto;
+  --dvm-filter-button-bg: rgba(255, 255, 255, 0.02);
+}
+
+.local-filter-host.inside-card {
+  margin-bottom: 0.95rem;
+}
+
+.local-filter-host ::ng-deep .dropdown {
+  padding-top: 0;
+  background-color: transparent;
+}
+
+.local-filter-host ::ng-deep .row.flex {
+  row-gap: 6px;
+}
+
+.local-filter-host ::ng-deep .col-auto,
+.local-filter-host ::ng-deep .col {
+  margin-bottom: 0;
+}
+
+.local-filter-host ::ng-deep .mat-mdc-form-field {
+  margin-bottom: 0;
+}
+
+.local-filter-host ::ng-deep .mat-mdc-text-field-wrapper {
+  background-color: transparent !important;
+}
+
+.local-filter-host ::ng-deep .filter-label {
+  margin-bottom: 3px;
+}
+
+.local-filter-host ::ng-deep .reset {
+  padding-top: 8px;
+
+  mat-icon {
+    font-size: calc(18px * var(--dvm-font-scale, 1));
+    width: calc(18px * var(--dvm-font-scale, 1));
+    height: calc(18px * var(--dvm-font-scale, 1));
+  }
+}
+
 .required-filter-placeholder {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: var(--dvm-chart-height, 300px);
+  min-height: 100%;
   background-color: #f8f9fa;
   border: 1px dashed #dee2e6;
   border-radius: 8px;
-  margin: 0 1rem;
+  margin: 0;
 
   .placeholder-content {
     text-align: center;

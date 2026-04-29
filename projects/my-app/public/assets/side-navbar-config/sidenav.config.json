@@ -1,10 +1,5 @@
 [
-  {
-    "name": "dashboard",
-    "icon": "insights",
-    "path": "/dashboard",
-    "config_path": "assets/dashboard-config/dashboard-config.json"
-  },
+  
   {
     "name": "All Charts",
     "icon": "insights",
@@ -12,17 +7,28 @@
     "config_path": "assets/dashboard-config/all-charts.json"
   },
   {
-    "name": "Financial Metrics",
-    "icon": "analytics",
-    "path": "/financial-metrics",
-    "config_path": "assets/dashboard-config/financial-metrics-poc.json"
+    "name": "All Charts Dark theme",
+    "icon": "insights",
+    "path": "/all-charts-dark-theme",
+    "config_path": "assets/dashboard-config/all-charts-theme.json"
+    
+  },
+    {
+
+    "name": "DVM Charts",
+    "icon": "dashboard",
+    "path": "/dvm-charts",
+    "config_path": "assets/dashboard-config/detailed_view-light-theme.json"
   },
   {
-    "name": "Detailed Overview",
+    "name": "DVM Charts Dark theme",
     "icon": "dashboard",
-    "path": "/detailed_view",
-    "config_path": "assets/dashboard-config/psbu_sales_overview.json"
+    "path": "/dvm-charts_dark-theme",
+    "config_path": "assets/dashboard-config/detailed_view-dark-theme.json"
   },
+    
+  
+   
   {
     "name": "Chat",
     "icon": "chat",
