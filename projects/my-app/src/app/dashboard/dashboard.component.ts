@@ -90,6 +90,7 @@ const NON_FOCUS_WIDGET_TYPES = new Set<string>([
   'table-generic',
   'number-stats',
   'numberstatscomponent',
+  'range-bidirectional-slider',
   'entity-table',
   'entity-form',
 ]);
