@@ -85,6 +85,11 @@ export class ChartRendererService {
         // CUSTOM: Uses custom PieChartComponent with 70% radius
         component = PieChartComponent;
         break;
+      case 'mine-assessment-drilldown-dashboard':
+      case 'mine-assessment-dashboard':
+      case 'tree-driven-donut-analysis-chart':
+        component = MineAssessmentDrilldownDashboardComponent;
+        break;
       case 'number-stats':
         component = NumberStatsComponent;
         break;

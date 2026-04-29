@@ -1,6 +1,6 @@
 {
   "theme": "dark",
-  "screenFloating": true,
+  "screenFloating": false,
   "dashboard-name": "Detailed View Dashboard ",
   "description": "Generic POC dashboard with stacked bar charts and table - uses inline mock data",
     "filters": {
@@ -552,6 +552,364 @@
           "enableDoubleYAxis": true,
           "enableYAxis2Click": true,
           "isMultiSelect": true
+        }
+      ]
+    },
+                            {
+      "id": "row-mine-assessment",
+      "columns": [
+        {
+          "widgetId": "widget-mine-assessment-drilldown-dashboard",
+          "type": "mine-assessment-drilldown-dashboard",
+          "title": "Mine Assessment",
+          "class": "col-12",
+          "apiUrl": "assets/charts-config/mine-assessment-drilldown-dashboard.json",
+          "method": "get",
+          "dataKey": "mineAssessment",
+          "height": "720px",
+          "filterKey": "parameter",
+          "filterListener": [
+            "widget-bar",
+            "widget-donut",
+            "widget-pie",
+            "widget-stack-bar",
+            "widget-line",
+            "widget-bubble",
+            "widget-stacked-area",
+            "widget-horizontal-bar",
+            "widget-treemap",
+            "widget-generic-stack-bar",
+            "widget-waterfall",
+            "widget-tree-drill-down",
+            "widget-generic-table"
+          ],
+          "dashboardConfig": {
+            "dataPath": "mineAssessment",
+            "treePath": "parameters",
+            "summaryPath": "summary",
+            "thresholds": [
+              {
+                "min": 0,
+                "max": 2.99,
+                "color": "#12b82f",
+                "textColor": "#ffffff"
+              },
+              {
+                "min": 3,
+                "max": 5.99,
+                "color": "#f4b400",
+                "textColor": "#ffffff"
+              },
+              {
+                "min": 6,
+                "max": 10,
+                "color": "#ff4d57",
+                "textColor": "#ffffff"
+              }
+            ],
+            "colors": [
+              "#dc2f2f",
+              "#2379d1",
+              "#388f3c",
+              "#f58200",
+              "#8424aa",
+              "#455f6b",
+              "#00897b",
+              "#c2185b"
+            ],
+            "colorMap": {
+              "Revenue": "#dc2f2f",
+              "EBITDA": "#2379d1",
+              "Liquidity runway": "#388f3c",
+              "Mine Outlook": "#f58200",
+              "Commodity Volatility": "#8424aa",
+              "Remaining Mine Life": "#455f6b"
+            },
+            "nodeMapping": {
+              "id": "id",
+              "label": "parameter",
+              "value": "weightage",
+              "score": "score",
+              "color": "color",
+              "status": "status",
+              "children": "children"
+            },
+            "summary": {
+              "sourcePath": "summary",
+              "nodeLinkKey": "parameter",
+              "scoreFormat": {
+                "type": "number",
+                "decimals": 1
+              },
+              "mapping": {
+                "id": "id",
+                "label": "parameter",
+                "score": "score",
+                "color": "color",
+                "textColor": "textColor",
+                "nodeId": "nodeId"
+              }
+            },
+            "selection": {
+              "mode": "multi",
+              "cascade": true,
+              "initialExpandDepth": 1,
+              "updateChartOnExpand": true
+            },
+            "tree": {
+              "title": "Assessment Drill Down",
+              "displayMode": "summary-dropdown",
+              "showPanel": false,
+              "sourcePath": "parameters",
+              "enableSearch": true,
+              "searchPlaceholder": "Search parameters",
+              "rowClickAction": "select",
+              "indentSize": 18,
+              "valueFormat": {
+                "type": "percent",
+                "decimals": 0
+              }
+            },
+            "donut": {
+              "rootLabel": "Mine Level Parameters Weightage",
+              "radius": [
+                "42%",
+                "70%"
+              ],
+              "center": [
+                "50%",
+                "50%"
+              ],
+              "labelMode": "value",
+              "labelFontSize": 10,
+              "labelLineHeight": 12,
+              "labelWidth": 74,
+              "labelMaxLineLength": 10,
+              "labelMaxLines": 2,
+              "labelFormat": {
+                "type": "percent",
+                "decimals": 0
+              },
+              "valueFormat": {
+                "type": "percent",
+                "decimals": 0
+              },
+              "centerLabel": {
+                "lines": [
+                  "{label}"
+                ]
+              },
+              "tooltip": {
+                "fields": [
+                  {
+                    "key": "_name",
+                    "label": "Parameter"
+                  },
+                  {
+                    "key": "_value",
+                    "label": "Weightage",
+                    "type": "percent",
+                    "decimals": 0
+                  },
+                  {
+                    "key": "score",
+                    "label": "Score",
+                    "type": "number",
+                    "decimals": 1
+                  },
+                  {
+                    "key": "status",
+                    "label": "Status"
+                  }
+                ]
+              }
+            },
+            "infoCards": {
+              "preferSelected": false,
+              "definitions": [
+                {
+                  "title": "Remaining Mine Life",
+                  "nodeLabel": "Remaining Mine Life",
+                  "position": "top",
+                  "items": [
+                    {
+                      "label": "End Year",
+                      "valuePath": "endYear",
+                      "format": {
+                        "type": "number",
+                        "decimals": 0
+                      }
+                    },
+                    {
+                      "label": "Years Remaining",
+                      "valuePath": "yearsRemaining",
+                      "format": {
+                        "type": "number",
+                        "decimals": 0
+                      }
+                    }
+                  ]
+                },
+                {
+                  "title": "Revenue",
+                  "nodeLabel": "Revenue",
+                  "position": "right",
+                  "items": [
+                    {
+                      "label": "Status",
+                      "valuePath": "status"
+                    },
+                    {
+                      "label": "2025 Revenue",
+                      "valuePath": "revenue2025",
+                      "format": {
+                        "type": "currency",
+                        "currency": "USD",
+                        "decimals": 0,
+                        "suffix": " M"
+                      }
+                    },
+                    {
+                      "label": "YoY Change (2024-2025)",
+                      "valuePath": "yearOverYearChange",
+                      "format": {
+                        "type": "percent",
+                        "decimals": 0
+                      }
+                    }
+                  ]
+                },
+                {
+                  "title": "EBITDA",
+                  "nodeLabel": "EBITDA",
+                  "position": "right-bottom",
+                  "items": [
+                    {
+                      "label": "Status",
+                      "valuePath": "status"
+                    },
+                    {
+                      "label": "2025 EBITDA",
+                      "valuePath": "ebitda2025",
+                      "format": {
+                        "type": "currency",
+                        "currency": "USD",
+                        "decimals": 0,
+                        "suffix": " M"
+                      }
+                    },
+                    {
+                      "label": "YoY Change (2024-2025)",
+                      "valuePath": "yearOverYearChange",
+                      "format": {
+                        "type": "percent",
+                        "decimals": 1
+                      }
+                    },
+                    {
+                      "label": "Margin",
+                      "valuePath": "margin",
+                      "format": {
+                        "type": "percent",
+                        "decimals": 0
+                      }
+                    }
+                  ]
+                },
+                {
+                  "title": "Liquidity runway",
+                  "nodeLabel": "Liquidity runway",
+                  "position": "bottom",
+                  "items": [
+                    {
+                      "label": "Status",
+                      "valuePath": "status"
+                    },
+                    {
+                      "label": "2025 Cash Flow",
+                      "valuePath": "cashFlow2025",
+                      "format": {
+                        "type": "currency",
+                        "currency": "USD",
+                        "decimals": 0,
+                        "suffix": " M"
+                      }
+                    },
+                    {
+                      "label": "Runway",
+                      "valuePath": "runwayMonths",
+                      "format": {
+                        "type": "number",
+                        "decimals": 0,
+                        "suffix": " Months"
+                      }
+                    },
+                    {
+                      "label": "2025 Operating Expense",
+                      "valuePath": "operatingExpense2025",
+                      "format": {
+                        "type": "currency",
+                        "currency": "USD",
+                        "decimals": 0,
+                        "suffix": " M"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "title": "Mine Outlook",
+                  "nodeLabel": "Mine Outlook",
+                  "position": "left-bottom",
+                  "items": [
+                    {
+                      "label": "Status",
+                      "valuePath": "status"
+                    },
+                    {
+                      "label": "Details",
+                      "valuePath": "outlookDetails"
+                    }
+                  ]
+                },
+                {
+                  "title": "Commodity Volatility",
+                  "nodeLabel": "Commodity Volatility",
+                  "position": "left",
+                  "items": [
+                    {
+                      "label": "Status",
+                      "valuePath": "status"
+                    },
+                    {
+                      "label": "Mineral extracted",
+                      "valuePath": "mineralExtracted"
+                    },
+                    {
+                      "label": "Volatility",
+                      "valuePath": "volatility",
+                      "format": {
+                        "type": "percent",
+                        "decimals": 0
+                      }
+                    }
+                  ]
+                }
+              ],
+              "sourcePath": "infoCards",
+              "selectedSourcePath": "detailCards",
+              "cardMapping": {
+                "id": "id",
+                "title": "title",
+                "position": "position",
+                "items": "items"
+              },
+              "itemMapping": {
+                "label": "label",
+                "value": "value",
+                "format": "format"
+              }
+            }
+          }
         }
       ]
     }
