@@ -252,6 +252,11 @@
           "type": "notes",
           "title": "Notes",
           "class": "col-12",
+          "minH": 1,
+          "maxH": 1,
+          "heightSm": "12vh",
+          "heightMd": "10vh",
+          "heightLg": "10vh",
           "notesApiUrl": "assets/notes/notes-config.json",
           "method": "get"
         }

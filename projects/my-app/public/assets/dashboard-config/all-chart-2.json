@@ -614,26 +614,10 @@
         {
           "widgetId": "widget-data1-gantt",
           "type": "gantt-chart",
-          "filters": {
-            "placement": "above-card",
-            "entity": "quote_details",
-            "workflowId": "QUOTE_DETAILS_SUMMARY_001",
-            "functionName": "QuoteDetailsSummaryService",
-            "version": "1",
-            "apiUrl": "assets/dropdown-filtering-configs/filters.json",
-            "content": [
-              {
-                "name": "Engine Model",
-                "key": "engine_model",
-                "options": "engine_model",
-                "type": "dropdown",
-                "isMultiSelect": true
-              }
-            ]
-          },
+         
           "title": "Product Roadmap Gantt Chart",
           "class": "col-12 col-md-12 col-sm-12 col-lg-12",
-          "heightLg": "70vh",
+          "heightLg": "50vh",
           "apiUrl": "assets/charts-config/gantt-chart-config.json",
           "method": "post",
           "xAxis": "timeline",
@@ -682,11 +666,12 @@
     {
       "id": "row4",
       "columns": [
+     
         {
           "widgetId": "widget-configurable-multi-series-scatter-chart",
           "type": "configurable-multi-series-scatter-chart",
           "title": "Configurable Multi-Series Scatter Chart",
-          "class": "col-12",
+          "class": "col-12 col-md-12 col-sm-12 col-lg-8",
           "apiUrl": "assets/charts-config/configurable-multi-series-scatter-chart-config.json",
           "method": "get",
           "filterKey": "category",
