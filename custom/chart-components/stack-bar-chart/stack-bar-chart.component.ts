@@ -194,14 +194,16 @@ export class StackBarChartComponent extends ParentStackBarChartComponent {
         axisPointer: { type: 'shadow' },
         ...(formatter ? { formatter } : {}),
       },
-      legend: {
-        data: seriesData.map((s) => s.name),
-        top: 10,
-        right: 10,
-        type: 'scroll',
-      },
+      ...(this.data?.chartConfig?.legend ? {
+        legend: {
+          data: seriesData.map((s) => s.name),
+          top: 10,
+          right: 10,
+          type: 'scroll',
+        }
+      } : {}),
       grid: {
-        top: '20%',
+        top: this.data?.chartConfig?.legend ? '20%' : '15%',
         left: '2%',
         right: `${4 + gridAdj.extraRight}%`,
         bottom: `${20 + gridAdj.extraBottom}%`,
@@ -289,7 +291,7 @@ export class StackBarChartComponent extends ParentStackBarChartComponent {
             if (v <= 0) return '';
             return Math.round(v / 1_000_000) + 'M';
           },
-          fontSize: 10, // Small size to fit bar width
+          fontSize: 8, // Small size to fit bar width
           fontWeight: '600',
           align: 'center',
         },

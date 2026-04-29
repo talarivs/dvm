@@ -62,6 +62,7 @@
                             ],
                             "enableColorConsistency": true,
                             "chartConfig": {
+                                "legend": true,
                                 "xAxis2GroupRegex": "^.+(?=\\s\\d{4})",
                                 "colorMap": {
                                     "PSBU": "#FF0000",
@@ -163,6 +164,7 @@
                             ],
                             "enableColorConsistency": true,
                             "chartConfig": {
+                                "legend": false,
                                 "xAxis2GroupRegex": "^.+(?=\\s\\d{4})",
                                 "colorMap": {
                                     "PSBU": "#FF0000",
