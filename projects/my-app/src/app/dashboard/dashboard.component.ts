@@ -202,7 +202,9 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
     return {
       'grid-template-columns': `repeat(${this.cols}, minmax(0, 1fr))`,
       'grid-auto-rows': `${this.grid.rowHeight}px`,
-      gap: `${this.grid.gap}px`,
+      // Custom Theme tab's "Widget spacing" choice writes --dvm-widget-gap;
+      // when unset, fall back to the dashboard JSON's own gap value.
+      gap: `var(--dvm-widget-gap, ${this.grid.gap}px)`,
     };
   }
 
