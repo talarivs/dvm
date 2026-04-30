@@ -1037,6 +1037,11 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
         const base = String(n.widgetId ?? n.id ?? `widget-${out.length + 1}`).replace(/[^a-zA-Z0-9-_]/g, '-');
         const idx = (count.get(base) ?? 0) + 1; count.set(base, idx);
         out.push({ id: idx === 1 ? base : `${base}__${idx}`, widget: n });
+        // A typed node is a widget config. Its own `columns`/`rows` can be
+        // component-specific config, such as super-table columns, not dashboard
+        // layout children. Stop here to avoid rendering those configs as blank
+        // dashboard widgets.
+        return;
       }
       if (Array.isArray(n.columns)) n.columns.forEach((x: any) => visit(x));
       if (Array.isArray(n.rows)) n.rows.forEach((x: any) => visit(x));
