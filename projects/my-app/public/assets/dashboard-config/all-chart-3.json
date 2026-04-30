@@ -77,7 +77,7 @@
           "freezeHeaderHeight": 48,
           "freezeBodyRowHeight": 28,
           "apiUrl": "assets/charts-config/table-data.json",
-          "method": "post",
+          "method": "get",
           "dataKey": "tableRows",
           "headerColumns": [
             {
@@ -119,12 +119,12 @@
           "heightMd": "40vh",
           "heightLg": "40vh",
           "apiUrl": "assets/charts-config/entity-table.json",
-          "method": "POST",
+          "method": "get",
           "headers": {
             "X-Session-ID": "manual-track-001"
           },
           "key": null,
-          "embedQueryParams": true,
+          "embedQueryParams": false,
           "embeddedParams": [
             "entity"
           ],
@@ -221,7 +221,7 @@
                   "actionId": "save",
                   "style": "save-btn",
                   "apiUrl": "/api/v1/pvm/{}/update",
-                  "method": "Post",
+                  "method": "get",
                   "headers": {
                     "Authorization": "Bearer YOUR_DUMMY_TOKEN",
                     "X-Session-ID": "manual-track-001"

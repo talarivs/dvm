@@ -4,6 +4,7 @@ import {
   ElementRef,
   HostBinding,
   HostListener,
+  inject,
   OnDestroy,
   OnInit,
   ViewChild,
@@ -161,6 +162,7 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
   };
 
   private subs = new Subscription();
+  private layoutService = inject(LayoutService);
   /** Untouched response from the most recent loadCharts/loadDashboardFromApi.
    *  Held so the LayoutService can reshape its pageContent on layout switches
    *  without re-fetching the dashboard. */
@@ -227,7 +229,6 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
     private platformService: PlatformService,
     private responsiveLayoutService: ResponsiveLayoutService,
     private themeService: ThemeService,
-    private layoutService: LayoutService,
   ) { }
 
   ngOnInit(): void {
