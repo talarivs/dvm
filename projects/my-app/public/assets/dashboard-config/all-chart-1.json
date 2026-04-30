@@ -20,6 +20,7 @@
     "functionName": "QuoteDetailsSummaryService",
     "version": "1",
     "apiUrl": "assets/dropdown-filtering-configs/filters.json",
+    "method": "get",
     "content": [
       {
         "name": "Region",
