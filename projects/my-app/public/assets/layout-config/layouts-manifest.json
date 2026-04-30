@@ -1,0 +1,39 @@
+{
+  "layouts": [
+    {
+      "id": "layout-1",
+      "name": "Layout 1",
+      "rowCounts": [2, 3, 1]
+    },
+    {
+      "id": "layout-2",
+      "name": "Layout 2",
+      "rowCounts": [3, 4]
+    },
+    {
+      "id": "layout-3",
+      "name": "Layout 3",
+      "rowCounts": [1, 2, 3, 4]
+    },
+    {
+      "id": "layout-4",
+      "name": "Layout 4",
+      "rowCounts": [3, 3, 3]
+    },
+    {
+      "id": "card-3x2",
+      "name": "Card 3×2",
+      "rowCounts": [3, 3]
+    },
+    {
+      "id": "card-2x3",
+      "name": "Card 2×3",
+      "rowCounts": [2, 2, 2]
+    },
+    {
+      "id": "card-1x6",
+      "name": "Card 1×6",
+      "rowCounts": [1, 1, 1, 1, 1, 1]
+    }
+  ]
+}
