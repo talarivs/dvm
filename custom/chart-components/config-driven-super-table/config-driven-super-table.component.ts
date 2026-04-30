@@ -123,6 +123,43 @@ export class ConfigDrivenSuperTableComponent extends ParentConfigDrivenSuperTabl
     return style;
   }
 
+  get weightageCellsPerColumn(): Array<any> {
+    const visibleColumns = Array.isArray(this.visibleColumns) ? this.visibleColumns : [];
+    const cells = this.weightageCells || [];
+    const byKey: Record<string, any> = {};
+    cells.forEach((c: any) => {
+      byKey[String(c.key || c.id || '')] = c;
+      byKey[String(Number(c.leftOffset || 0))] = c;
+    });
+    return visibleColumns.map((col: any) => byKey[String(col.key)] || byKey[String(Number(col.leftOffset || 0))] || { id: `weightage-placeholder-${col.key}`, key: col.key, value: '' });
+  }
+
+  private formatMillions(num: number): string {
+    const millions = num / 1e6;
+    if (!Number.isFinite(millions)) return '';
+    if (Math.abs(millions) >= 10) return `${Math.round(millions)}M`;
+    if (Math.abs(millions) >= 1) return `${millions.toFixed(1)}M`;
+    return `${millions.toFixed(2)}M`;
+  }
+
+  private parseMillionsInput(input: string): number | null {
+    if (input === undefined || input === null) return null;
+    let raw = String(input).trim();
+    if (raw === '') return null;
+    raw = raw.replace(/,/g, '');
+    const last = raw.slice(-1).toLowerCase();
+    if (last === 'm') {
+      const v = parseFloat(raw.slice(0, -1));
+      return Number.isFinite(v) ? v * 1e6 : null;
+    }
+    if (last === 'k') {
+      const v = parseFloat(raw.slice(0, -1));
+      return Number.isFinite(v) ? v * 1e3 : null;
+    }
+    const asNum = Number(raw);
+    return Number.isFinite(asNum) ? asNum : null;
+  }
+
   private getWeightageSource(): any {
     const tableConfig = this.data as any;
     return this.apiWeightageConfig || tableConfig?.weightage || tableConfig?.weightages || null;
@@ -543,13 +580,35 @@ export class ConfigDrivenSuperTableComponent extends ParentConfigDrivenSuperTabl
   }
 
   override getCellValue(row: any, column: any): any {
-    // TODO: Add your custom logic here
-    return super.getCellValue(row, column);
+    const raw = super.getCellValue(row, column);
+    try {
+      const resolved = (this as any).getResolvedCellConfig?.(row, column) || column;
+      if (resolved && resolved.type === 'currency') {
+        const num = Number(raw);
+        if (Number.isFinite(num)) return this.formatMillions(num);
+      }
+    } catch (e) {
+      // ignore and fall back
+    }
+    return raw;
   }
 
   override getDisplayValue(row: any, column: any): any {
-    // TODO: Add your custom logic here
-    return super.getDisplayValue(row, column);
+    const rawDisplay = super.getDisplayValue(row, column);
+    try {
+      const resolved = (this as any).getResolvedCellConfig?.(row, column) || column;
+      if (resolved && resolved.type === 'currency') {
+        const raw = super.getCellValue(row, column);
+        const num = Number(raw);
+        if (Number.isFinite(num)) return this.formatMillions(num);
+        // if underlying value is a string already formatted, try parsing it
+        const parsed = this.parseMillionsInput(String(rawDisplay));
+        if (parsed !== null) return this.formatMillions(parsed);
+      }
+    } catch (e) {
+      // fall back to default
+    }
+    return rawDisplay;
   }
 
   override resolveImageSource(value: any): any {
@@ -583,7 +642,20 @@ export class ConfigDrivenSuperTableComponent extends ParentConfigDrivenSuperTabl
   }
 
   override onTextInput(row: any, column: any, event: any): any {
-    // TODO: Add your custom logic here
+    try {
+      const resolved = (this as any).getResolvedCellConfig?.(row, column) || column;
+      const rawValue = (event.target as HTMLInputElement | HTMLTextAreaElement).value;
+      if (resolved && resolved.type === 'currency') {
+        const parsed = this.parseMillionsInput(rawValue);
+        if (parsed !== null) {
+          return super.applyCellValue(row, column, parsed);
+        }
+        return; // ignore invalid input
+      }
+    } catch (e) {
+      // fall back to default handler
+    }
+
     return super.onTextInput(row, column, event);
   }
 

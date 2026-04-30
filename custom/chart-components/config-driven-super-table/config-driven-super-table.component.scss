@@ -139,12 +139,25 @@
 }
 
 .unified-table .weightage-cell {
-  background: #dbeafe;
+  background: #93c5fd;
   color: #0f172a;
   font-size: calc(13px * var(--dvm-font-scale, 1));
   font-weight: 700;
   letter-spacing: 0.01em;
   text-transform: none;
+  /* make vertical separators visually continuous into the weightage row */
+  border-right: 1px solid #ffffff;
+}
+
+/* Make header separators white so they visually align with weightage separators */
+.unified-table thead th {
+  border-right: 1px solid #ffffff;
+}
+
+/* Ensure frozen edge separators match the white look */
+.unified-table th.frozen-column-edge::after,
+.unified-table td.frozen-column-edge::after {
+  background: #ffffff;
 }
 
 .weightage-input {
@@ -152,7 +165,7 @@
   height: 30px;
   border: 1px solid #93c5fd;
   border-radius: 6px;
-  background: #eff6ff;
+  background: #c7e9ff;
   color: #1e3a8a;
   font-size: calc(13px * var(--dvm-font-scale, 1));
   font-weight: 700;
