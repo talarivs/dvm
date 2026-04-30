@@ -98,14 +98,17 @@
   z-index: 40;
   width: 30px;
   height: 30px;
-  // Pull from card tokens so the button blends with the card it sits on.
-  // Light themes keep the original white-on-slate-border look via fallbacks;
-  // dark themes get a dark button with a light icon — the previous hardcoded
-  // white tile flashed bright white on top of every dark card.
+  // Pull from card + content tokens so the button blends with the card it
+  // sits on. Light themes keep the original white-on-slate-border look via
+  // fallbacks; dark themes get a dark button with a light icon. Icon color
+  // uses --dvm-content-text (the dashboard body-text token) instead of
+  // --dvm-card-header-text — the latter is white on light themes (because
+  // card headers are dark blue), which made the icon invisible on the
+  // white button bg.
   border: 1px solid var(--dvm-card-border-color, #cbd5e1);
   border-radius: 6px;
   background: var(--dvm-card-bg, #ffffff);
-  color: var(--dvm-card-header-text, #1f2937);
+  color: var(--dvm-content-text, #1f2937);
   display: inline-flex;
   align-items: center;
   justify-content: center;
