@@ -1,0 +1,26 @@
+{
+    "dashboard-name": "",
+  
+    "pageContent": [
+        {
+            "id": "row1",
+            "columns": [
+                {
+                    "widgetId": "widget-image-1",
+                    "type": "image-show",
+                    "title": "",
+                    "class": "col-12 col-md-12 col-sm-12",
+                    "data": {
+                        "imagePath": "assets/your-image.png",
+                        "title": "",
+                        "description": "",
+                        "alt": "Brand logo",
+                        "showImage": true
+                       
+                    }
+                    
+                }
+            ]
+        }
+    ]
+}

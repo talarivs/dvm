@@ -25,3 +25,4 @@ export { CustomChartFilterHandlerService } from './shared-services/chart-filter-
 // export { InputBoxComponent } from './global-components/input-box/input-box.component';
 export { StackBarChartComponent } from './chart-components/stack-bar-chart/stack-bar-chart.component';
 export { BarChartComponent } from './chart-components/bar-chart/bar-chart.component';
+export { ImageShow } from './global-components/image-show/image-show';

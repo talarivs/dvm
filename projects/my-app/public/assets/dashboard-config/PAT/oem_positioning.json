@@ -1,0 +1,96 @@
+{
+  "dashboard-name": "OEM Positioning Matrix",
+  "filters": {
+    "apiUrl": "",
+    "content": []
+  },
+  "pageContent": [
+    {
+      "id": "row1",
+      "columns": [
+        {
+          "widgetId": "widget-config-driven-super-table",
+          "type": "config-driven-super-table",
+          "title": "OEM Positioning & Weighted Score Matrix",
+          "class": "col-12",
+          "apiUrl": "assets/charts-config/config-driven-super-table-config.json",
+          "method": "get",
+          "rowsPath": "data",
+          "height": "70vh",
+          "tableHeight": "100vh",
+          "rowHeight": 52,
+          "headerRowHeight": 52,
+          "editable": true,
+          "columns": [
+            {
+              "key": "oem",
+              "label": "OEM",
+              "width": 180,
+              "type": "text",
+              "editable": true,
+              "sticky": "left"
+            },
+            {
+              "key": "contractualShareOfWallet",
+              "label": "Contractual Share of Wallet",
+              "width": 220,
+              "type": "text"
+            },
+            {
+              "key": "avgIMRevenue",
+              "label": "Avg IM Revenue (2023-25)",
+              "width": 180,
+              "type": "currency"
+            },
+            {
+              "key": "avgCMRevenue",
+              "label": "Avg CM (IM+EBU) Revenue (2023-25)",
+              "width": 220,
+              "type": "currency"
+            },
+            {
+              "key": "applicableIMShare",
+              "label": "Applicable IM Share (%)",
+              "width": 180,
+              "type": "percentage"
+            },
+            {
+              "key": "futurePotential",
+              "label": "IM Future Potential",
+              "width": 160,
+              "type": "badge",
+              "badgeConfig": {
+                "High": "green",
+                "Medium": "orange",
+                "Low": "red"
+              }
+            },
+            {
+              "key": "imMargin",
+              "label": "IM Margin % (Last FY)",
+              "width": 180,
+              "type": "percentage"
+            },
+            {
+              "key": "wlScore",
+              "label": "WL Score",
+              "width": 140,
+              "type": "heatmap",
+              "heatmapConfig": {
+                "min": 0,
+                "max": 8,
+                "colors": ["#ef4444", "#facc15", "#22c55e"]
+              }
+            },
+            {
+              "key": "positioning",
+              "label": "OEM Positioning",
+              "width": 220,
+              "type": "text"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

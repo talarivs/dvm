@@ -50,6 +50,19 @@ export const routes: Routes = [
     data: { configFile: 'chat-config/chat-config.json' },
   },
   {
+    path: 'login',
+    component: DashboardComponent,
+    canActivate: [AuthGuard],
+    data: { configFile: 'PAT/login_page.json' },
+  },
+   {
+    path: 'oem_positioning',
+    component: DashboardComponent,
+    canActivate: [AuthGuard],
+    data: { configFile: 'PAT/oem_positioning.json' },
+  },
+
+  {
     path: '**',
     redirectTo: 'dashboard',
   },

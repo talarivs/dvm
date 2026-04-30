@@ -1,37 +1,40 @@
 [
   {
-    "name": "dashboard",
-    "icon": "insights",
-    "path": "/dashboard",
-    "config_path": "assets/dashboard-config/dashboard-config.json"
-  },
-  {
-    "name": "All Charts",
-    "icon": "insights",
-    "path": "/all-charts",
-    "config_path": "assets/dashboard-config/all-charts.json"
-  },
-  {
-    "name": "Financial Metrics",
-    "icon": "analytics",
-    "path": "/financial-metrics",
-    "config_path": "assets/dashboard-config/financial-metrics-poc.json"
-  },
-  {
-    "name": "Detailed Overview",
+    "name": "PAT Dashboard",
     "icon": "dashboard",
-    "path": "/detailed_view",
-    "config_path": "assets/dashboard-config/psbu_sales_overview.json"
+    "children": [
+       {
+      "name": "Login Page",
+      "icon": "login",
+      "path": "/login",
+      "config_path": "assets/dashboard-config/PAT/login_page.json"
+    },
+      {
+        "name": "Revenue Overview",
+        "icon": "dashboard",
+        "path": "/revenue",
+        "config_path": "assets/dashboard-config/PAT/revenue.json"
+      },
+      {
+      "name": "OEM Positioning",
+      "icon": "dashboard",
+      "path": "/oem_positioning",
+      "config_path": "assets/dashboard-config/PAT/oem_positioning.json"
+    },
+       {
+      "name": "All Charts",
+      "icon": "dashboard",
+      "path": "/all-charts",
+      "config_path": "assets/dashboard-config/all-charts.json"
+    }
+    ]
   },
-    {
-    "name": "Revenue Overview",
-    "icon": "dashboard",
-    "path": "/revenue",
-    "config_path": "assets/dashboard-config/PAT/revenue.json"
-  },
+    
   {
     "name": "Chat",
     "icon": "chat",
     "path": "chat"
   }
 ]
+  
+  

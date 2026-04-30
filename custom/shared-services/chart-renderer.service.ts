@@ -32,7 +32,7 @@ import { EditableTableComponent } from '@shared-lib/chart-components/editable-ta
 import { DynamicEditTableComponent } from '@shared-lib/chart-components/dynamic-edit-table/dynamic-edit-table.component';
 import { UploadFileComponent } from '@shared-lib/chart-components/upload-file/upload-file.component';
 import { NumberStatsComponent } from '../../projects/my-app/src/app/number-stats/number-stats.component';
-
+import { ImageShow } from '../global-components/image-show/image-show';
 import { GenericStackbarChart } from '@shared-lib/chart-components/generic-stackbar-chart/generic-stackbar-chart';
 import { GenericTableComponent } from '@shared-lib/chart-components/generic-table/generic-table';
 import { TreeDrillDownComponent } from '@shared-lib/chart-components/tree-drill-down/tree-drill-down.component';
@@ -52,6 +52,7 @@ import { HorizontalBarChartSegmentComponent } from '@shared-lib/chart-components
 import { ConfigurableMultiSeriesScatterChartComponent } from '@shared-lib/chart-components/configurable-multi-series-scatter-chart/configurable-multi-series-scatter-chart.component';
 import { RangeBidirectionalSliderComponent } from '@shared-lib/chart-components/range-bidirectional-slider/range-bidirectional-slider.component';
 import { StackBarChartComponent } from '../chart-components/stack-bar-chart/stack-bar-chart.component';
+import { ConfigDrivenSuperTableComponent } from '@shared-lib/chart-components/config-driven-super-table/config-driven-super-table.component';
 @Injectable({
   providedIn: 'root'
 })
@@ -72,6 +73,12 @@ export class ChartRendererService {
         break;
       case 'line-chart':
         component = LineChartComponent;
+        break;
+       case 'image-show':
+        component = ImageShow;
+        break;
+        case 'config-driven-super-table':
+        component = ConfigDrivenSuperTableComponent;
         break;
       case 'bar-chart':
         // CUSTOM: Uses custom BarChartComponent with pink/red color
