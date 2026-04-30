@@ -348,6 +348,17 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
         next: (config: any) => {
           if (!config) return;
           this.originalDashboardConfig = config;
+          // Per-dashboard layout: tell the service which dashboard is active
+          // (sourceKey = appId here) and what its JSON-declared default is,
+          // so the resolved layout reflects this dashboard's saved pick or
+          // its `layoutId` field. Must precede applyDashboardWithLayout —
+          // the resulting activeLayoutId$ emission also fires the layout
+          // subscription, but the signature check makes the second pass a
+          // no-op.
+          this.layoutService.setActiveDashboardKey(
+            this.sourceKey,
+            config?.layoutId ?? null,
+          );
           this.applyDashboardWithLayout(config);
         },
         error: (err) =>
@@ -387,6 +398,11 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
       )
       .subscribe((response) => {
         this.originalDashboardConfig = response;
+        // Per-dashboard layout — see loadDashboardFromApi for the rationale.
+        this.layoutService.setActiveDashboardKey(
+          this.sourceKey,
+          response?.layoutId ?? null,
+        );
         this.applyDashboardWithLayout(response);
       });
 
