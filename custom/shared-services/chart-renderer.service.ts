@@ -53,6 +53,8 @@ import { ConfigurableMultiSeriesScatterChartComponent } from '@shared-lib/chart-
 import { RangeBidirectionalSliderComponent } from '@shared-lib/chart-components/range-bidirectional-slider/range-bidirectional-slider.component';
 import { MultiSeriesBarLineComboChartComponent } from '@shared-lib/chart-components/multi-series-bar-line-combo-chart/multi-series-bar-line-combo-chart.component';
 import { ConfigDrivenSuperTableComponent } from '@shared-lib/chart-components/config-driven-super-table/config-driven-super-table.component';
+import { MineAssessmentDrilldownDashboardComponent } from '@shared-lib/chart-components/mine-assessment-drilldown-dashboard/mine-assessment-drilldown-dashboard.component';
+
 
 @Injectable({
   providedIn: 'root'
@@ -83,6 +85,11 @@ export class ChartRendererService {
         // CUSTOM: Uses custom PieChartComponent with 70% radius
         component = PieChartComponent;
         break;
+      case 'mine-assessment-drilldown-dashboard':
+      case 'mine-assessment-dashboard':
+      case 'tree-driven-donut-analysis-chart':
+        component = MineAssessmentDrilldownDashboardComponent;
+        break;
       case 'number-stats':
         component = NumberStatsComponent;
         break;
@@ -96,6 +103,9 @@ export class ChartRendererService {
       case 'waterfall-chart':
         component = WaterfallChartComponent;
         break;
+      case 'configurable-multi-series-scatter-chart':
+      case 'multi-series-scatter-chart':
+      case 'multi-series-scatter':
       case 'Multi-series-scatter-chart':
         component = ConfigurableMultiSeriesScatterChartComponent;
             break;
