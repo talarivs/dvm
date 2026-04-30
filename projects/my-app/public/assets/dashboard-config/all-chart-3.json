@@ -1,0 +1,800 @@
+{
+  "enableEdit": true,
+  "focusMode": true,
+  "themeOverrides": {
+    "chart": {
+      "palette": [
+        "#5470C6",
+        "#91CC75",
+        "#FAC858",
+        "#EE6666",
+        "#73C0DE"
+      ]
+    }
+  },
+  "screenFloating": true,
+  "dashboard-name": "Components Library 3",
+  "filters": {
+    "entity": "quote_details",
+    "workflowId": "QUOTE_DETAILS_SUMMARY_001",
+    "functionName": "QuoteDetailsSummaryService",
+    "version": "1",
+    "apiUrl": "assets/dropdown-filtering-configs/filters.json",
+    "content": [
+      {
+        "name": "Region",
+        "key": "region",
+        "options": "region",
+        "type": "dropdown",
+        "isMultiSelect": true
+      },
+      {
+        "name": "DBU/EBU Direct",
+        "key": "dbu_ebu_direct",
+        "options": "dbu_ebu_direct",
+        "type": "dropdown",
+        "dependOn": "region",
+        "isMultiSelect": true
+      },
+      {
+        "name": "Engine Model",
+        "key": "engine_model",
+        "options": "engine_model",
+        "type": "dropdown",
+        "dependOn": [
+          "dbu_ebu_direct",
+          "region"
+        ],
+        "isMultiSelect": true
+      }
+    ]
+  },
+  "pageContent": [
+    {
+      "id": "row6",
+      "columns": [
+        {
+          "widgetId": "widget-generic-table",
+          "type": "generic-table",
+          "title": "Generic Table ",
+          "class": "col-12 col-md-12 col-sm-12 col-lg-12",
+          "heightSm": "20vh",
+          "heightMd": "30vh",
+          "heightLg": "40vh",
+          "dividerColumns": [
+            "id",
+            "name",
+            "offset"
+          ],
+          "freezeColumn": true,
+          "freezeColumns": [
+            "id"
+          ],
+          "freezeRow": true,
+          "freezeBodyRows": [
+            "last"
+          ],
+          "freezeHeaderHeight": 48,
+          "freezeBodyRowHeight": 28,
+          "apiUrl": "assets/charts-config/table-data.json",
+          "method": "post",
+          "dataKey": "tableRows",
+          "headerColumns": [
+            {
+              "key": "id",
+              "label": "ID"
+            },
+            {
+              "key": "name",
+              "label": "Name"
+            },
+            {
+              "key": "offset",
+              "label": "Offset"
+            },
+            {
+              "key": "business_id",
+              "label": "Business ID"
+            }
+          ],
+          "filterKey": "name",
+          "filterListener": [],
+          "enableDoubleXAxis": true,
+          "enableXAxis2Click": true,
+          "doublexAxisKey": "Year",
+          "enableDoubleYAxis": true,
+          "enableYAxis2Click": true,
+          "isMultiSelect": true
+        }
+      ]
+    },
+    {
+      "id": "row6",
+      "columns": [
+        {
+          "widgetId": "widget-entity-table",
+          "type": "entity-table",
+          "class": "col-12 col-md-8 col-sm-8 col-lg-8",
+          "heightSm": "60vh",
+          "heightMd": "40vh",
+          "heightLg": "40vh",
+          "apiUrl": "assets/charts-config/entity-table.json",
+          "method": "POST",
+          "headers": {
+            "X-Session-ID": "manual-track-001"
+          },
+          "key": null,
+          "embedQueryParams": true,
+          "embeddedParams": [
+            "entity"
+          ],
+          "excludePayloadParams": [
+            "model"
+          ],
+          "queryParamsKeys": [
+            "entity"
+          ],
+          "useQueryParams": true,
+          "skipDefaultPayload": true,
+          "customPayload": {
+            "filters": [],
+            "sorters": [
+              {
+                "direction": "DESC",
+                "property": "id"
+              }
+            ],
+            "pager": {
+              "pageNumber": 0,
+              "pageSize": 50
+            }
+          },
+          "header": {
+            "dropdowns": [
+              {
+                "label": "Model",
+                "key": "model",
+                "options": {
+                  "apiUrl": "assets/mock-data/model-options.json"
+                },
+                "defaultValue": "NRP"
+              },
+              {
+                "label": "Entity",
+                "key": "entity",
+                "options": {
+                  "apiUrl": "assets/mock-data/entity-options.json"
+                },
+                "defaultValue": "010 - Part",
+                "isQueryParam": true
+              }
+            ],
+            "title": "",
+            "actions": [
+              {
+                "icon": "add",
+                "actionId": "add",
+                "tooltip": "Add New"
+              },
+              {
+                "icon": "filter_list",
+                "actionId": "filter",
+                "tooltip": "Filter"
+              },
+              {
+                "icon": "refresh",
+                "actionId": "refresh",
+                "tooltip": "Refresh Data"
+              }
+            ]
+          },
+          "pagination": {
+            "enabled": true,
+            "pageSize": 50
+          }
+        },
+        {
+          "widgetId": "widget2",
+          "type": "entity-form",
+          "class": "col-12 col-md-4 col-sm-4 col-lg-4",
+          "heightSm": "60vh",
+          "heightMd": "40vh",
+          "heightLg": "40vh",
+          "embedQueryParams": true,
+          "embeddedParams": [
+            "entity"
+          ],
+          "excludePayloadParams": [
+            "model"
+          ],
+          "sections": [
+            {
+              "isExpanded": true,
+              "actions": [
+                {
+                  "label": "Reset",
+                  "actionId": "reset",
+                  "style": "reset-btn"
+                },
+                {
+                  "label": "Save",
+                  "actionId": "save",
+                  "style": "save-btn",
+                  "apiUrl": "/api/v1/pvm/{}/update",
+                  "method": "Post",
+                  "headers": {
+                    "Authorization": "Bearer YOUR_DUMMY_TOKEN",
+                    "X-Session-ID": "manual-track-001"
+                  },
+                  "refreshWidgets": [
+                    "widget1"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "Related Entities",
+              "isExpanded": true
+            }
+          ],
+          "filterListner": [
+            "widget-entity-table"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "row10",
+      "title": "Notes",
+      "columns": [
+        {
+          "widgetId": "widget-notes",
+          "type": "notes",
+          "title": "Notes",
+          "class": "col-12",
+          "minH": 1,
+          "maxH": 1,
+          "heightSm": "12vh",
+          "heightMd": "10vh",
+          "heightLg": "10vh",
+          "notesApiUrl": "assets/notes/notes-config.json",
+          "method": "get"
+        }
+      ]
+    },
+    {
+      "id": "row-super-table",
+      "columns": [
+        {
+          "widgetId": "widget-config-driven-super-table",
+          "type": "config-driven-super-table",
+          "title": "Config-Driven Super Table (Dynamic Data Grid)",
+          "class": "col-12 col-md-12 col-sm-12 col-lg-12",
+          "apiUrl": "assets/charts-config/config-driven-super-table-config.json",
+          "method": "get",
+          "rowsPath": "data",
+          "heightLg": "80vh",
+    
+          "rowHeight": 120,
+          "headerRowHeight": 22,
+          "editable": true,
+          "defaultSort": {
+            "key": "forecast",
+            "direction": "desc"
+          },
+          "drillDown": {
+            "enabled": true,
+            "childKey": "children",
+            "rowIdKey": "id",
+            "toggleColumnKey": "account",
+            "defaultExpandedLevel": 3
+          },
+          "freezePane": {
+            "topRows": 0,
+            "leftColumns": 1,
+            "topRowHeight": 100
+          },
+          "rowEditableKey": "isEditable",
+          "selectionEventName": "superTableSelection",
+          "controls": [
+            {
+              "key": "regionSelector",
+              "label": "Region",
+              "type": "select",
+              "defaultValue": "ALL",
+              "options": [
+                {
+                  "label": "All Regions",
+                  "value": "ALL"
+                },
+                {
+                  "label": "North America",
+                  "value": "North America"
+                },
+                {
+                  "label": "Europe",
+                  "value": "Europe"
+                },
+                {
+                  "label": "APAC",
+                  "value": "APAC"
+                },
+                {
+                  "label": "Latin America",
+                  "value": "Latin America"
+                },
+                {
+                  "label": "Middle East & Africa",
+                  "value": "Middle East & Africa"
+                }
+              ],
+              "filterKey": "region",
+              "asQueryParam": false,
+              "optionsApiUrl": "assets/charts-config/super-table-region-options.json",
+              "optionsMethod": "get",
+              "optionsResponsePath": "data",
+              "optionsLabelKey": "label",
+              "optionsValueKey": "value",
+              "reloadOptionsOnFilterChange": false
+            },
+            {
+              "key": "statusSelector",
+              "label": "Status",
+              "type": "select",
+              "defaultValue": "ALL",
+              "options": [
+                {
+                  "label": "All Statuses",
+                  "value": "ALL"
+                },
+                {
+                  "label": "Draft",
+                  "value": "Draft"
+                },
+                {
+                  "label": "Review",
+                  "value": "Review"
+                },
+                {
+                  "label": "Approved",
+                  "value": "Approved"
+                },
+                {
+                  "label": "Blocked",
+                  "value": "Blocked"
+                }
+              ],
+              "filterKey": "status",
+              "asQueryParam": false,
+              "optionsApiUrl": "assets/charts-config/super-table-status-options.json",
+              "optionsMethod": "get",
+              "optionsResponsePath": "data",
+              "optionsLabelKey": "label",
+              "optionsValueKey": "value",
+              "reloadOptionsOnFilterChange": false
+            },
+            {
+              "key": "refresh",
+              "label": "Refresh",
+              "type": "button",
+              "eventName": "superTableRefresh"
+            }
+          ],
+          "tableActions": [
+            {
+              "label": "Export",
+              "value": "export",
+              "eventName": "superTableAction",
+              "apiUrl": "assets/charts-config/super-table-action-export.json",
+              "method": "get",
+              "responsePath": "data",
+              "requestParams": {
+                "action": "$action.value",
+                "region": "$controls.regionSelector",
+                "status": "$controls.statusSelector"
+              }
+            },
+            {
+              "label": "Save",
+              "value": "save",
+              "eventName": "superTableAction",
+              "apiUrl": "assets/charts-config/super-table-action-save.json",
+              "method": "get",
+              "responsePath": "data",
+              "requestParams": {
+                "action": "$action.value",
+                "region": "$controls.regionSelector",
+                "status": "$controls.statusSelector"
+              }
+            }
+          ],
+          "columns": [
+            {
+              "key": "__serial",
+              "label": "Serial N",
+              "type": "serial",
+              "width": 92,
+              "sticky": "left",
+              "selectionKey": "_selected",
+              "cascadeSelection": true
+            },
+            {
+              "key": "accountImage",
+              "label": "Logo",
+              "width": 140,
+              "type": "image",
+              "editable": false,
+              "sortable": false,
+              "sticky": "left"
+            },
+            {
+              "key": "account",
+              "label": "Account",
+              "width": 260,
+              "sticky": "left",
+              "drillDownToggle": true,
+              "editable": false,
+              "sortable": true,
+              "tooltip": {
+                "path": "details.summary"
+              },
+              "popup": {
+                "type": "table",
+                "title": "Recent Changes",
+                "sourcePath": "details.recentChanges"
+              }
+            },
+            {
+              "key": "region",
+              "label": "Region",
+              "width": 180,
+         
+              "editable": false,
+              "sortable": true
+            },
+            {
+              "key": "segment",
+              "label": "Segment",
+              "width": 170,
+             
+              "editable": false,
+              "sortable": true
+            },
+            {
+              "key": "owner",
+              "label": "Owner",
+              "width": 170,
+              "type": "text",
+              "sortable": true
+            },
+            {
+              "key": "status",
+              "label": "Status",
+              "width": 140,
+              "type": "select",
+              "sortable": true,
+              "options": [
+                "Draft",
+                "Review",
+                "Approved",
+                "Blocked"
+              ]
+            },
+            {
+              "key": "priority",
+              "label": "Priority",
+              "width": 130,
+              "type": "select",
+              "sortable": true,
+              "options": [
+                "Low",
+                "Medium",
+                "High",
+                "Critical"
+              ]
+            },
+            {
+              "key": "forecast",
+              "label": "Forecast",
+              "width": 150,
+              "type": "number",
+              "align": "right",
+              "inputType": "number",
+              "sortable": true,
+              "popup": {
+                "type": "chart",
+                "title": "Forecast Trend",
+                "sourcePath": "trendChart"
+              }
+            },
+            {
+              "key": "winRate",
+              "label": "Win %",
+              "width": 110,
+              "type": "number",
+              "align": "right",
+              "inputType": "number",
+              "sortable": true
+            },
+            {
+              "key": "q1Revenue",
+              "label": "Q1",
+              "width": 120,
+              "type": "number",
+              "align": "right",
+              "sortable": true,
+              "editable": false
+            },
+            {
+              "key": "q2Revenue",
+              "label": "Q2",
+              "width": 120,
+              "type": "number",
+              "align": "right",
+              "sortable": true,
+              "editable": false
+            },
+            {
+              "key": "q3Revenue",
+              "label": "Q3",
+              "width": 120,
+              "type": "number",
+              "align": "right",
+              "sortable": true,
+              "editable": false
+            },
+            {
+              "key": "q4Revenue",
+              "label": "Q4",
+              "width": 120,
+              "type": "number",
+              "align": "right",
+              "sortable": true,
+              "editable": false
+            },
+            {
+              "key": "scoreChart",
+              "label": "Score",
+              "width": 290,
+              "type": "chart",
+              "editable": false,
+              "sortable": false,
+              "chart": {
+                "dataPath": "scoreChart",
+                "defaultType": "waterfall-chart",
+                "typeConfigMap": {
+                  "waterfall-chart": {
+                    "height": "140px"
+                  }
+                }
+              }
+            },
+            {
+              "key": "healthChart",
+              "label": "Health",
+              "width": 990,
+              "type": "chart",
+              "editable": false,
+              "sortable": false,
+              "chart": {
+                "typeSourcePath": "id",
+                "dataPath": "healthChart",
+                "typeMap": {
+                  "root-na": "donut-chart",
+                  "root-emea": "donut-chart",
+                  "root-apac": "bar-chart",
+                  "root-latam": "line-chart",
+                  "root-mea": "stack-bar-chart",
+                  "root-anz": "bar-chart",
+                  "root-japan": "line-chart",
+                  "root-canada": "progress",
+                  "root-donut-dynamic": "donut-chart",
+                  "root-pie-dynamic": "pie-chart",
+                  "root-stackbar-dynamic": "stack-bar-chart",
+                  "root-supertable-dynamic": "config-driven-super-table"
+                },
+                "typeConfigMap": {
+                  "donut-chart": {
+                    "categoryKey": "abo_group_name_c",
+                    "valueKey": "net_sales",
+                    "height": "150px"
+                  },
+                  "pie-chart": {
+                    "categoryKey": "name",
+                    "valueKey": "value",
+                    "height": "150px"
+                  },
+                  "stack-bar-chart": {
+                    "dataKey": "engineModels",
+                    "seriesKey": "engineModel",
+                    "height": "150px",
+                    "dataZoom": {
+                      "enabled": true,
+                      "threshold": 8,
+                      "visibleCount": 8
+                    }
+                  },
+                  "bar-chart": {
+                    "height": "150px",
+                    "dataZoom": {
+                      "enabled": true,
+                      "threshold": 8,
+                      "visibleCount": 8
+                    }
+                  },
+                  "line-chart": {
+                    "height": "150px",
+                    "dataZoom": {
+                      "enabled": true,
+                      "threshold": 10,
+                      "visibleCount": 10
+                    }
+                  },
+                  "config-driven-super-table": {
+                    "height": "180px",
+                    "tableHeight": "180px",
+                    "rowHeight": 44,
+                    "editable": false,
+                    "freezePane": {
+                      "topRows": 1,
+                      "leftColumns": 1
+                    },
+                    "columns": [
+                      {
+                        "key": "metric",
+                        "label": "Metric",
+                        "width": 110,
+                        "sticky": "left",
+                        "editable": false
+                      },
+                      {
+                        "key": "current",
+                        "label": "Current",
+                        "width": 90,
+                        "type": "number",
+                        "align": "right",
+                        "editable": false
+                      },
+                      {
+                        "key": "target",
+                        "label": "Target",
+                        "width": 90,
+                        "type": "number",
+                        "align": "right",
+                        "editable": false
+                      }
+                    ]
+                  }
+                },
+                "defaultType": "line-chart"
+              }
+            },
+            {
+              "key": "lastUpdated",
+              "label": "Last Updated",
+              "width": 140,
+              "type": "text",
+              "sortable": true
+            },
+            {
+              "key": "recordLink",
+              "label": "Navigate",
+              "width": 150,
+              "type": "link",
+              "editable": false,
+              "navigation": {
+                "path": "/customer-overview",
+                "openInNewTab": true,
+                "queryParams": {
+                  "account": "account",
+                  "region": "region",
+                  "segment": "segment"
+                }
+              }
+            },
+            {
+              "key": "comments",
+              "label": "Comments",
+              "width": 320,
+              "type": "textarea",
+              "sortable": false
+            },
+            {
+              "key": "rowActions",
+              "label": "Actions",
+              "width": 220,
+              "type": "action",
+              "editable": false,
+              "actions": [
+                {
+                  "label": "Drill",
+                  "value": "drill",
+                  "eventName": "superTableRowAction"
+                },
+                {
+                  "label": "Escalate",
+                  "value": "escalate",
+                  "eventName": "superTableRowAction"
+                },
+                {
+                  "label": "Flag",
+                  "value": "flag",
+                  "eventName": "superTableRowAction"
+                }
+              ]
+            }
+          ],
+          "columnGroups": [
+            {
+              "label": "Hierarchy",
+              "columns": [
+                "accountImage",
+                "account",
+                "region",
+                "segment"
+              ]
+            },
+            {
+              "label": "Ownership",
+              "columns": [
+                "owner",
+                "status",
+                "priority"
+              ]
+            },
+            {
+              "label": "FY 2026",
+              "columns": [
+                "q1Revenue",
+                "q2Revenue",
+                "q3Revenue",
+                "q4Revenue"
+              ]
+            },
+            {
+              "label": "Performance",
+              "columns": [
+                "forecast",
+                "winRate",
+                "scoreChart",
+                "healthChart"
+              ]
+            },
+            {
+              "label": "Meta",
+              "columns": [
+                "lastUpdated",
+                "recordLink",
+                "comments",
+                "rowActions"
+              ]
+            }
+          ],
+          "rowGrouping": {
+            "enabled": true,
+            "groupBy": [
+              {
+                "key": "fiscalYear",
+                "label": "Fiscal Year",
+                "labelTemplate": "{label}: {value}",
+                "sort": "asc"
+              },
+              {
+                "key": "fiscalQuarter",
+                "label": "Quarter",
+                "labelTemplate": "{label}: {value}",
+                "sort": "asc"
+              }
+            ],
+            "labelColumnKey": "account",
+            "idPrefix": "grp",
+            "groupRowConfig": {
+              "editable": false,
+              "className": "row-group"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

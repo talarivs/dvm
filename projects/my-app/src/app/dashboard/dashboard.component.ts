@@ -22,6 +22,7 @@ import { PlatformService } from '@shared-lib/shared-services/platform.service.se
 import { ResponsiveLayoutService } from '@shared-lib/shared-services/responsive-layout.service';
 import * as echarts from 'echarts';
 import { ThemeService } from '@shared-lib/shared-services/theme.service';
+import { LayoutService } from '@shared-lib/shared-services/layout.service';
 import { CapitalCasePipe } from '@shared-lib/pipes/capital-case.pipe';
 
 interface GridItem {
@@ -90,6 +91,7 @@ const NON_FOCUS_WIDGET_TYPES = new Set<string>([
   'table-generic',
   'number-stats',
   'numberstatscomponent',
+  'range-bidirectional-slider',
   'entity-table',
   'entity-form',
 ]);
@@ -159,6 +161,13 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
   };
 
   private subs = new Subscription();
+  /** Untouched response from the most recent loadCharts/loadDashboardFromApi.
+   *  Held so the LayoutService can reshape its pageContent on layout switches
+   *  without re-fetching the dashboard. */
+  private originalDashboardConfig: any = null;
+  /** JSON snapshot of the last applied pageContent — lets the layout
+   *  subscription skip re-renders when the resolved layout is unchanged. */
+  private appliedLayoutSignature: string | null = null;
   private interaction?: Interaction;
   private interactionTarget?: HTMLElement;
   private queued: { x: number; y: number } | null = null;
@@ -194,7 +203,9 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
     return {
       'grid-template-columns': `repeat(${this.cols}, minmax(0, 1fr))`,
       'grid-auto-rows': `${this.grid.rowHeight}px`,
-      gap: `${this.grid.gap}px`,
+      // Custom Theme tab's "Widget spacing" choice writes --dvm-widget-gap;
+      // when unset, fall back to the dashboard JSON's own gap value.
+      gap: `var(--dvm-widget-gap, ${this.grid.gap}px)`,
     };
   }
 
@@ -215,7 +226,8 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
     private globalFilterService: GlobalFilterService,
     private platformService: PlatformService,
     private responsiveLayoutService: ResponsiveLayoutService,
-    private themeService: ThemeService
+    private themeService: ThemeService,
+    private layoutService: LayoutService,
   ) { }
 
   ngOnInit(): void {
@@ -228,6 +240,21 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
         }
         this.queueCompactFitMeasurement();
       })
+    );
+
+    // Load the layout manifest in parallel with the dashboard config — once
+    // it arrives, re-resolve the active layout so a saved selection (from
+    // localStorage) is honored on first paint, not just after the user picks.
+    this.subs.add(
+      this.layoutService.loadManifest().subscribe(() => this.maybeReapplyLayout())
+    );
+
+    // React to layout switches from the Theme Options dialog: when the user
+    // hits "Apply & Preview" or "Clear Layout", reshape the current dashboard
+    // and re-run the grid pipeline. The first emission (BehaviorSubject seed)
+    // is a no-op because originalDashboardConfig isn't loaded yet.
+    this.subs.add(
+      this.layoutService.activeLayoutId$.subscribe(() => this.maybeReapplyLayout())
     );
 
     const data = this.route.snapshot.data;
@@ -293,8 +320,16 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
           if (!response?.length) return of(null);
 
           const config = response[0].dvm_workflow_map;
-          // User toolbar toggle wins over dashboard config / env default.
+          // Priority: user's saved active theme (Save Theme button) > current
+          // in-memory theme (covers a still-pending preview not yet saved) >
+          // light/dark toggle > dashboard config > env default > 'default'.
+          // Without the saved-name check, navigating away and back would
+          // revert a saved theme to the dashboard JSON's `theme` field —
+          // because `getUserPreference()` reads `dvm.theme` (light/dark
+          // toggle), not `dvm.theme.activeName` (Save Theme target).
           const themeName =
+            this.themeService.getSavedThemeName() ||
+            this.themeService.currentThemeName ||
             this.themeService.getUserPreference() ||
             config?.theme || (environment as any).THEME_NAME || 'default';
 
@@ -313,20 +348,8 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
       .subscribe({
         next: (config: any) => {
           if (!config) return;
-
-          // ✅ HEIGHT SYSTEM
-          this.configurations = this.applyWidgetHeights(config);
-
-          // ✅ SCREEN FLOATING
-          this.applyScreenFloating(this.configurations);
-
-          // ✅ GRID ENGINE (CRITICAL)
-          this.applyConfig();
-
-          // ✅ RESPONSIVE SERVICE
-          this.responsiveLayoutService.setRowCount(
-            this.configurations?.pageContent?.length || 0
-          );
+          this.originalDashboardConfig = config;
+          this.applyDashboardWithLayout(config);
         },
         error: (err) =>
           console.error('Error loading dashboard config:', err),
@@ -340,8 +363,12 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
       .getDashboardConfig(this.configFileName)
       .pipe(
         switchMap((response: any) => {
-          // User toolbar toggle wins over dashboard config / env default.
+          // Priority: user's saved active theme (Save Theme button) > current
+          // in-memory theme (covers a still-pending preview not yet saved) >
+          // light/dark toggle > dashboard config > env default > 'default'.
           const themeName =
+            this.themeService.getSavedThemeName() ||
+            this.themeService.currentThemeName ||
             this.themeService.getUserPreference() ||
             response?.theme || (environment as any).THEME_NAME || 'default';
 
@@ -360,23 +387,60 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
         })
       )
       .subscribe((response) => {
-        // ✅ HEIGHT SYSTEM
-        this.configurations = this.applyWidgetHeights(response);
-
-        // ✅ SCREEN FLOATING
-        this.applyScreenFloating(this.configurations);
-
-        // ✅ GRID ENGINE (CRITICAL)
-        this.applyConfig();
-
-        // ✅ RESPONSIVE SERVICE
-        this.responsiveLayoutService.setRowCount(
-          this.configurations?.pageContent?.length || 0
-        );
+        this.originalDashboardConfig = response;
+        this.applyDashboardWithLayout(response);
       });
 
-    this.subs.add(configSub); // ✅ fixed
+    this.subs.add(configSub); //  fixed
   }
+
+  /**
+   * Resolve the effective dashboard config (reshape via active Custom Layout
+   * if one is selected, else use the dashboard's own pageContent), then run
+   * the height + screen-floating + grid + responsive pipeline.
+   *
+   * Skips the work if the resolved layout signature matches what's already
+   * applied — avoids unnecessary chart re-renders on benign emissions
+   * (BehaviorSubject seed, manifest-loaded callback firing identical state).
+   */
+  private applyDashboardWithLayout(config: any): void {
+    const activeLayoutId = this.layoutService.getActiveLayoutId();
+    const reshaped = this.layoutService.reshapePageContent(
+      config?.pageContent,
+      activeLayoutId,
+    );
+    const effective = { ...config, pageContent: reshaped };
+    const signature = JSON.stringify(reshaped ?? null);
+    if (signature === this.appliedLayoutSignature) return;
+    this.appliedLayoutSignature = signature;
+
+    //  HEIGHT SYSTEM
+    this.configurations = this.applyWidgetHeights(effective);
+
+    //  SCREEN FLOATING
+    this.applyScreenFloating(this.configurations);
+
+    //  GRID ENGINE (CRITICAL)
+    this.applyConfig();
+
+    //  RESPONSIVE SERVICE
+    this.responsiveLayoutService.setRowCount(
+      this.configurations?.pageContent?.length || 0,
+    );
+
+    // ECharts doesn't observe its container — without an explicit resize()
+    // signal after a layout/reshape, charts keep stale dimensions and
+    // visibly misbehave. RAF lets the new grid styles flush before reflow.
+    requestAnimationFrame(() => this.responsiveLayoutService.triggerReflow());
+  }
+
+  /** Re-apply the active layout against the cached original config.
+   *  No-op until the dashboard config has loaded. */
+  private maybeReapplyLayout(): void {
+    if (!this.originalDashboardConfig) return;
+    this.applyDashboardWithLayout(this.originalDashboardConfig);
+  }
+
   private applyScreenFloating(config: any): void {
     // Default to true (scrolling enabled) if key is not present
     this.screenFloating = config?.screenFloating !== false;
@@ -1052,6 +1116,10 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
 
   private readPersisted(): Record<string, GridItem[]> | null {
     if (!this.grid.persist) return null;
+    // When a custom layout is active, the layout's row pattern is the source
+    // of truth. Drag positions saved against a previous layout (or no layout)
+    // would override the new column widths and leave cycled rows misaligned.
+    if (this.layoutService.getActiveLayoutId()) return null;
     try {
       const raw = localStorage.getItem(this.persistKey());
       if (!raw) return null;

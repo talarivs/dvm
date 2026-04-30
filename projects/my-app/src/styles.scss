@@ -198,6 +198,12 @@ body {
   .card-body {
     --bs-card-bg: var(--dvm-card-body-bg, #fff);
     background-color: var(--dvm-card-body-bg, #fff) !important;
+    // Horizontal padding driven by the Custom Theme tab "Card padding"
+    // density (compact / comfortable / spacious). Vertical padding is left to
+    // the tighter `.chart-row .card .card-body` rule below so charts keep
+    // hugging the header.
+    padding-left: var(--dvm-card-body-padding, 0.75rem);
+    padding-right: var(--dvm-card-body-padding, 0.75rem);
   }
 }
 

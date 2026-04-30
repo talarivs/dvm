@@ -1,17 +1,22 @@
 [
   
   {
-    "name": "All Charts",
+    "name": "Components Library 1",
     "icon": "insights",
-    "path": "/all-charts",
-    "config_path": "assets/dashboard-config/all-charts.json"
+    "path": "/all-chart-1",
+    "config_path": "assets/dashboard-config/all-chart-1.json"
   },
   {
-    "name": "All Charts Dark theme",
+    "name": "Components Library 2",
     "icon": "insights",
-    "path": "/all-charts-dark-theme",
-    "config_path": "assets/dashboard-config/all-charts-theme.json"
-    
+    "path": "/all-chart-2",
+    "config_path": "assets/dashboard-config/all-chart-2.json"
+  },
+  {
+    "name": "Components Library 3",
+    "icon": "table_chart",
+    "path": "/all-chart-3",
+    "config_path": "assets/dashboard-config/all-chart-3.json"
   },
     {
 
@@ -19,12 +24,6 @@
     "icon": "dashboard",
     "path": "/dvm-charts",
     "config_path": "assets/dashboard-config/detailed_view-light-theme.json"
-  },
-  {
-    "name": "DVM Charts Dark theme",
-    "icon": "dashboard",
-    "path": "/dvm-charts_dark-theme",
-    "config_path": "assets/dashboard-config/detailed_view-dark-theme.json"
   },
     
   
