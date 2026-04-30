@@ -52,7 +52,7 @@ import { HorizontalBarChartSegmentComponent } from '@shared-lib/chart-components
 import { ConfigurableMultiSeriesScatterChartComponent } from '@shared-lib/chart-components/configurable-multi-series-scatter-chart/configurable-multi-series-scatter-chart.component';
 import { RangeBidirectionalSliderComponent } from '@shared-lib/chart-components/range-bidirectional-slider/range-bidirectional-slider.component';
 import { StackBarChartComponent } from '../chart-components/stack-bar-chart/stack-bar-chart.component';
-import { ConfigDrivenSuperTableComponent } from '@shared-lib/chart-components/config-driven-super-table/config-driven-super-table.component';
+import { ConfigDrivenSuperTableComponent } from '../chart-components/config-driven-super-table/config-driven-super-table.component';
 @Injectable({
   providedIn: 'root'
 })

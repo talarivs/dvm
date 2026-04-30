@@ -16,11 +16,13 @@
           "apiUrl": "assets/charts-config/config-driven-super-table-config.json",
           "method": "get",
           "rowsPath": "data",
-          "height": "70vh",
-          "tableHeight": "100vh",
+          "height": "50vh",
+          "tableHeight": "55vh",
           "rowHeight": 52,
           "headerRowHeight": 52,
           "editable": true,
+          "hideColumnTitleRow": true,
+         
           "columns": [
             {
               "key": "oem",
@@ -32,32 +34,56 @@
             },
             {
               "key": "contractualShareOfWallet",
-              "label": "Contractual Share of Wallet",
-              "width": 220,
+              "label": "",
+              "width": 70,
               "type": "text"
             },
             {
+              "key": "contractualShareScore",
+              "label": "",
+              "width": 70,
+              "type": "number"
+            },
+            {
               "key": "avgIMRevenue",
-              "label": "Avg IM Revenue (2023-25)",
-              "width": 180,
+              "label": "",
+              "width": 80,
               "type": "currency"
+            },
+            {
+              "key": "avgIMRevenueScore",
+              "label": "",
+              "width": 70,
+              "type": "number"
             },
             {
               "key": "avgCMRevenue",
-              "label": "Avg CM (IM+EBU) Revenue (2023-25)",
-              "width": 220,
+              "label": "",
+              "width": 90,
               "type": "currency"
             },
             {
+              "key": "avgCMRevenueScore",
+              "label": "",
+              "width": 90,
+              "type": "number"
+            },
+            {
               "key": "applicableIMShare",
-              "label": "Applicable IM Share (%)",
-              "width": 180,
+              "label": "",
+              "width": 150,
               "type": "percentage"
             },
             {
+              "key": "applicableIMShareScore",
+              "label": "",
+              "width": 90,
+              "type": "number"
+            },
+            {
               "key": "futurePotential",
-              "label": "IM Future Potential",
-              "width": 160,
+              "label": "",
+              "width": 140,
               "type": "badge",
               "badgeConfig": {
                 "High": "green",
@@ -66,10 +92,22 @@
               }
             },
             {
+              "key": "futurePotentialScore",
+              "label": "",
+              "width": 90,
+              "type": "number"
+            },
+            {
               "key": "imMargin",
-              "label": "IM Margin % (Last FY)",
-              "width": 180,
+              "label": "",
+              "width": 140,
               "type": "percentage"
+            },
+            {
+              "key": "imMarginScore",
+              "label": "",
+              "width": 90,
+              "type": "number"
             },
             {
               "key": "wlScore",
@@ -87,6 +125,153 @@
               "label": "OEM Positioning",
               "width": 220,
               "type": "text"
+            }
+          ],
+          "columnGroups": [
+            {
+              "key": "oem",
+              "label": "OEM",
+              "columns": ["oem"]
+            },
+            {
+              "key": "contractualShare",
+              "label": "Contractual Share of Wallet (9)",
+              "columns": ["contractualShareOfWallet", "contractualShareScore"]
+            },
+            {
+              "key": "avgIMRevenue",
+              "label": "Avg IM Revenue (2023-25) (6)",
+              "columns": ["avgIMRevenue", "avgIMRevenueScore"]
+            },
+            {
+              "key": "avgCMRevenue",
+              "label": "Avg CM (IM+EBU) Revenue (2023-25) (3)",
+              "columns": ["avgCMRevenue", "avgCMRevenueScore"]
+            },
+            {
+              "key": "applicableIMShare",
+              "label": "Applicable IM Share of Wallet (2)",
+              "columns": ["applicableIMShare", "applicableIMShareScore"]
+            },
+            {
+              "key": "futurePotential",
+              "label": "IM Future Potential (6)",
+              "columns": ["futurePotential", "futurePotentialScore"]
+            },
+            {
+              "key": "imMargin",
+              "label": "IM Margin% (Last FY) (6)",
+              "columns": ["imMargin", "imMarginScore"]
+            },
+            {
+            
+              "label": "WL Score",
+              "columns": ["wlScore"]
+            },
+            {
+              
+              "label": "OEM Positioning",
+              "columns": ["positioning"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "row2",
+      "columns": [
+        {
+          "widgetId": "widget-oem-criteria-table",
+          "type": "config-driven-super-table",
+          "title": "",
+          "class": "col-12",
+          "apiUrl": "assets/charts-config/oem-positioning/oem-criteria-table-config.json",
+          "method": "get",
+          "rowsPath": "data",
+          "tableHeight": "25vh",
+          "height": "32vh",
+          "rowHeight": 42,
+          "headerRowHeight": 52,
+          "editable": false,
+          "columns": [
+            {
+              "key": "criteria",
+              "label": "",
+              "width": 180,
+              "type": "text",
+              "sticky": "left"
+            },
+            {
+              "key": "contractualShare",
+              "label": "Contractual Share of wallet",
+              "width": 170,
+              "type": "text"
+            },
+            {
+              "key": "contractualScore",
+              "label": "Score",
+              "width": 90,
+              "type": "number"
+            },
+            {
+              "key": "imRevenue",
+              "label": "IM Revenue",
+              "width": 170,
+              "type": "text"
+            },
+            {
+              "key": "imRevenueScore",
+              "label": "Score",
+              "width": 90,
+              "type": "number"
+            },
+            {
+              "key": "cmiRevenue",
+              "label": "CMI Revenue",
+              "width": 190,
+              "type": "text"
+            },
+            {
+              "key": "cmiRevenueScore",
+              "label": "Score",
+              "width": 90,
+              "type": "number"
+            },
+            {
+              "key": "applicableIMShare",
+              "label": "Applicable IM share of wallet",
+              "width": 170,
+              "type": "text"
+            },
+            {
+              "key": "applicableIMShareScore",
+              "label": "Score",
+              "width": 90,
+              "type": "number"
+            },
+            {
+              "key": "futurePotential",
+              "label": "Future Potential",
+              "width": 140,
+              "type": "text"
+            },
+            {
+              "key": "futurePotentialScore",
+              "label": "Score",
+              "width": 90,
+              "type": "number"
+            },
+            {
+              "key": "margin",
+              "label": "Margin%",
+              "width": 140,
+              "type": "text"
+            },
+            {
+              "key": "marginScore",
+              "label": "Score",
+              "width": 90,
+              "type": "number"
             }
           ]
         }

@@ -1,0 +1,1064 @@
+/**
+ * Custom ConfigDrivenSuperTableComponent - Override Component
+ * Auto generated overrides from shared library
+ */
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { ConfigDrivenSuperTableComponent as ParentConfigDrivenSuperTableComponent, SuperDynamicChartHostComponent as SharedSuperDynamicChartHostComponent } from '@shared-lib/chart-components/config-driven-super-table/config-driven-super-table.component';
+
+@Component({
+  selector: 'app-config-driven-super-table',
+  standalone: true,
+  imports: [CommonModule, MatProgressSpinnerModule, SharedSuperDynamicChartHostComponent],
+  templateUrl: './config-driven-super-table.component.html',
+  styleUrls: ['./config-driven-super-table.component.scss']
+})
+export class ConfigDrivenSuperTableComponent extends ParentConfigDrivenSuperTableComponent {
+  private apiWeightageConfig: any = null;
+
+  get hasWeightageRow(): boolean {
+    return this.weightageCells.length > 0;
+  }
+
+  get headerRowOffset(): number {
+    return this.hasWeightageRow ? 1 : 0;
+  }
+
+  get weightageCells(): Array<any> {
+    const groups = this.getConfiguredColumnGroups();
+    const visibleColumns = Array.isArray(this.visibleColumns) ? this.visibleColumns : [];
+    if (!Array.isArray(groups) || groups.length === 0 || visibleColumns.length === 0) {
+      return [];
+    }
+
+    const weightageSource = this.getWeightageSource();
+    const byKey = weightageSource?.byKey && typeof weightageSource.byKey === 'object'
+      ? weightageSource.byKey
+      : {};
+
+    const cells: Array<any> = [];
+    groups.forEach((group: any, groupIndex: number) => {
+      const groupColumns = Array.isArray(group?.columns)
+        ? group.columns.map((key: any) => String(key)).filter((key: string) => key)
+        : [];
+
+      const leaves = visibleColumns.filter((column: any) => groupColumns.includes(column.key));
+      if (leaves.length === 0) return;
+
+      const key = String(group?.key || '').trim();
+      const label = String(group?.label || '').trim();
+      const candidateValues = [
+        key ? byKey[key] : undefined,
+        label ? byKey[label] : undefined,
+      ];
+      const value = candidateValues.find((item: any) => item !== undefined && item !== null);
+      const displayValue = value === undefined || value === null ? '' : String(value);
+      const numericValue = Number(displayValue);
+      const editable = key !== 'oem' && displayValue.trim() !== '' && Number.isFinite(numericValue);
+
+      cells.push({
+        id: `weightage-${groupIndex}-${key || groupColumns[0] || 'group'}`,
+        key,
+        value: displayValue,
+        editable,
+        colspan: leaves.length,
+        widthPx: leaves.reduce((sum: number, column: any) => sum + Number(column.widthPx || 0), 0),
+        minWidthPx: leaves.reduce((sum: number, column: any) => {
+          const minWidth = Number(String(column.minWidthCss || '').replace('px', ''));
+          return sum + (Number.isFinite(minWidth) ? minWidth : Number(column.widthPx || 0));
+        }, 0),
+        leftOffset: Number(leaves[0]?.leftOffset || 0),
+        frozen: leaves.every((column: any) => this.visibleColumns.indexOf(column) < this.freezeLeftColumns || column.sticky === 'left'),
+      });
+    });
+
+    return cells;
+  }
+
+  trackByWeightageCell = (_: number, cell: any): string => cell.id;
+
+  isWeightageEditable(cell: any): boolean {
+    return !!cell?.editable;
+  }
+
+  onWeightageValueChange(cell: any, event: Event): void {
+    const inputElement = event.target as HTMLInputElement;
+    const raw = String(inputElement?.value ?? '').trim();
+    const nextValue = raw === '' ? '' : String(Number(raw));
+    if (raw !== '' && !Number.isFinite(Number(raw))) return;
+
+    if (cell) {
+      cell.value = nextValue;
+    }
+
+    const source = this.getOrCreateWeightageSource();
+    if (cell?.key) {
+      source.byKey[cell.key] = nextValue;
+    }
+
+    const tableConfig = this.data as any;
+    if (tableConfig?.weightage?.byKey && cell?.key) {
+      tableConfig.weightage.byKey[cell.key] = nextValue;
+    }
+
+    this.cdr.markForCheck();
+  }
+
+  getWeightageCellStyle(cell: any): any {
+    const style: any = {
+      width: `${cell.widthPx}px`,
+      'min-width': `${cell.minWidthPx || cell.widthPx}px`,
+      height: `${this.headerRowHeight}px`,
+      top: '0px',
+      position: 'sticky',
+      'z-index': cell.frozen ? 700 : 660,
+      'text-align': 'center',
+    };
+
+    if (cell.frozen) {
+      style.left = `${cell.leftOffset}px`;
+    }
+
+    return style;
+  }
+
+  private getWeightageSource(): any {
+    const tableConfig = this.data as any;
+    return this.apiWeightageConfig || tableConfig?.weightage || tableConfig?.weightages || null;
+  }
+
+  private getOrCreateWeightageSource(): any {
+    if (!this.apiWeightageConfig || typeof this.apiWeightageConfig !== 'object') {
+      this.apiWeightageConfig = null;
+    }
+
+    if (this.apiWeightageConfig) {
+      if (!this.apiWeightageConfig.byKey || typeof this.apiWeightageConfig.byKey !== 'object') {
+        this.apiWeightageConfig.byKey = {};
+      }
+      return this.apiWeightageConfig;
+    }
+
+    const tableConfig = this.data as any;
+    if (!tableConfig.weightage || typeof tableConfig.weightage !== 'object') {
+      tableConfig.weightage = { byKey: {} };
+    }
+    if (!tableConfig.weightage.byKey || typeof tableConfig.weightage.byKey !== 'object') {
+      tableConfig.weightage.byKey = {};
+    }
+    return tableConfig.weightage;
+  }
+
+  private extractWeightageFromResponse(response: any): any {
+    if (!response || typeof response !== 'object') return null;
+
+    const direct = (response as any).weightage || (response as any).weightages;
+    if (direct && typeof direct === 'object') return direct;
+
+    const responseList = (response as any).responseList;
+    if (Array.isArray(responseList) && responseList.length > 0) {
+      const firstEntry = responseList[0];
+      const nestedDirect = firstEntry?.weightage || firstEntry?.weightages;
+      if (nestedDirect && typeof nestedDirect === 'object') return nestedDirect;
+
+      const nestedData = Array.isArray(firstEntry?.data) ? firstEntry.data[0] : null;
+      const nestedPayloadWeightage = nestedData?.weightage || nestedData?.weightages;
+      if (nestedPayloadWeightage && typeof nestedPayloadWeightage === 'object') return nestedPayloadWeightage;
+    }
+
+    return null;
+  }
+
+  // Constructor is inherited from parent to avoid dependency injection issues
+
+  override initializeComponent(): any {
+    // TODO: Add your custom logic here
+    return super.initializeComponent();
+  }
+
+  override subscribeToFilters(): any {
+    // TODO: Add your custom logic here
+    return super.subscribeToFilters();
+  }
+
+  override shouldReloadForFilters(filters: any): any {
+    // TODO: Add your custom logic here
+    return super.shouldReloadForFilters(filters);
+  }
+
+  override loadRows(filters?: any): any {
+    // TODO: Add your custom logic here
+    return super.loadRows(filters);
+  }
+
+  override rebuildTableModel(): any {
+    // TODO: Add your custom logic here
+    return super.rebuildTableModel();
+  }
+
+  override initializeControlValues(): any {
+    // TODO: Add your custom logic here
+    return super.initializeControlValues();
+  }
+
+  override resolveControlOptions(control: any): any {
+    // TODO: Add your custom logic here
+    return super.resolveControlOptions(control);
+  }
+
+  override loadControlOptions(filters: any, initialLoad: any): any {
+    // TODO: Add your custom logic here
+    return super.loadControlOptions(filters, initialLoad);
+  }
+
+  override loadControlOptionsForControl(control: any, filters: any): any {
+    // TODO: Add your custom logic here
+    return super.loadControlOptionsForControl(control, filters);
+  }
+
+  override buildControlOptionsRequestConfig(control: any): any {
+    // TODO: Add your custom logic here
+    return super.buildControlOptionsRequestConfig(control);
+  }
+
+  override extractControlOptionsFromResponse(response: any, control: any): any {
+    // TODO: Add your custom logic here
+    return super.extractControlOptionsFromResponse(response, control);
+  }
+
+  override syncControlValueWithOptions(control: any): any {
+    // TODO: Add your custom logic here
+    return super.syncControlValueWithOptions(control);
+  }
+
+  override extractInlineRows(): any {
+    // TODO: Add your custom logic here
+    return super.extractInlineRows();
+  }
+
+  override extractRows(response: any): any {
+    this.apiWeightageConfig = this.extractWeightageFromResponse(response);
+    return super.extractRows(response);
+  }
+
+  override applyRowGrouping(rows: any): any {
+    // TODO: Add your custom logic here
+    return super.applyRowGrouping(rows);
+  }
+
+  override getRowGroupingLevels(): any {
+    // TODO: Add your custom logic here
+    return super.getRowGroupingLevels();
+  }
+
+  override groupRowsByLevels(rows: any, levels: any, depth: any, parentPath: any): any {
+    // TODO: Add your custom logic here
+    return super.groupRowsByLevels(rows, levels, depth, parentPath);
+  }
+
+  override resolveRowGroupLabelColumnKey(): any {
+    // TODO: Add your custom logic here
+    return super.resolveRowGroupLabelColumnKey();
+  }
+
+  override buildRowGroupLabel(level: any, value: any): any {
+    // TODO: Add your custom logic here
+    return super.buildRowGroupLabel(level, value);
+  }
+
+  override buildGroupRowCellValues(sourceRows: any, labelColumnKey: any, currentLevelKey: any): any {
+    // TODO: Add your custom logic here
+    return super.buildGroupRowCellValues(sourceRows, labelColumnKey, currentLevelKey);
+  }
+
+  override resolveGroupCellValue(column: any, sourceRows: any): any {
+    // TODO: Add your custom logic here
+    return super.resolveGroupCellValue(column, sourceRows);
+  }
+
+  override normalizeColumns(sourceRows: any): any {
+    // TODO: Add your custom logic here
+    return super.normalizeColumns(sourceRows);
+  }
+
+  override normalizeColumn(column: any, index: any): any {
+    // TODO: Add your custom logic here
+    return super.normalizeColumn(column, index);
+  }
+
+  override buildVisibleColumns(columns: any): any {
+    // TODO: Add your custom logic here
+    return super.buildVisibleColumns(columns);
+  }
+
+  override computeMinTableWidth(): any {
+    // TODO: Add your custom logic here
+    return super.computeMinTableWidth();
+  }
+
+  override getConfiguredColumnGroups(): any {
+    // TODO: Add your custom logic here
+    return super.getConfiguredColumnGroups();
+  }
+
+  override buildHeaderRows(visibleColumns: any): any {
+    const rows = super.buildHeaderRows(visibleColumns);
+    const hideLeafHeaderRow = (this.data as any)?.hideColumnTitleRow === true;
+    if (!hideLeafHeaderRow || !Array.isArray(rows) || rows.length <= 1) {
+      return rows;
+    }
+    return [rows[0]];
+  }
+
+  override buildHeaderNodeFromGroup(group: any, nodeId: any, columnsByKey: any, consumed: any): any {
+    // TODO: Add your custom logic here
+    return super.buildHeaderNodeFromGroup(group, nodeId, columnsByKey, consumed);
+  }
+
+  override createHeaderLeafNode(column: any, nodeId: any): any {
+    // TODO: Add your custom logic here
+    return super.createHeaderLeafNode(column, nodeId);
+  }
+
+  override getHeaderDepth(node: any): any {
+    // TODO: Add your custom logic here
+    return super.getHeaderDepth(node);
+  }
+
+  override collectHeaderLeafColumns(node: any): any {
+    // TODO: Add your custom logic here
+    return super.collectHeaderLeafColumns(node);
+  }
+
+  override appendHeaderCells(node: any, depth: any, maxDepth: any, rows: any, frozenByKey: any, path: any): any {
+    // TODO: Add your custom logic here
+    return super.appendHeaderCells(node, depth, maxDepth, rows, frozenByKey, path);
+  }
+
+  override getHeaderStackHeight(): any {
+    const baseHeight = super.getHeaderStackHeight();
+    if (!this.hasWeightageRow) return baseHeight;
+    return baseHeight + this.headerRowHeight;
+  }
+
+  override getHeaderCellSortIndicator(cell: any): any {
+    // TODO: Add your custom logic here
+    return super.getHeaderCellSortIndicator(cell);
+  }
+
+  override onHeaderCellClick(cell: any, event?: any): any {
+    // TODO: Add your custom logic here
+    return super.onHeaderCellClick(cell, event);
+  }
+
+  override isSortEnabled(): any {
+    // TODO: Add your custom logic here
+    return super.isSortEnabled();
+  }
+
+  override isColumnSortable(column: any): any {
+    // TODO: Add your custom logic here
+    return super.isColumnSortable(column);
+  }
+
+  override onHeaderClick(column: any): any {
+    // TODO: Add your custom logic here
+    return super.onHeaderClick(column);
+  }
+
+  override getSortIndicator(column: any): any {
+    // TODO: Add your custom logic here
+    return super.getSortIndicator(column);
+  }
+
+  override sortRows(rows: any): any {
+    // TODO: Add your custom logic here
+    return super.sortRows(rows);
+  }
+
+  override sortChildren(row: any): any {
+    // TODO: Add your custom logic here
+    return super.sortChildren(row);
+  }
+
+  override compareByColumn(a: any, b: any, col?: any): any {
+    // TODO: Add your custom logic here
+    return super.compareByColumn(a, b, col);
+  }
+
+  override flattenRows(rows: any): any {
+    // TODO: Add your custom logic here
+    return super.flattenRows(rows);
+  }
+
+  override buildRowId(row: any, depth: any, index: any, parentId: any): any {
+    // TODO: Add your custom logic here
+    return super.buildRowId(row, depth, index, parentId);
+  }
+
+  override isRowExpanded(row: any, rowId: any, depth: any): any {
+    // TODO: Add your custom logic here
+    return super.isRowExpanded(row, rowId, depth);
+  }
+
+  override isDrillDownEnabled(): any {
+    // TODO: Add your custom logic here
+    return super.isDrillDownEnabled();
+  }
+
+  override showToggleInColumn(column: any, columnIndex: any): any {
+    // TODO: Add your custom logic here
+    return super.showToggleInColumn(column, columnIndex);
+  }
+
+  override toggleRow(row: any, event?: any): any {
+    // TODO: Add your custom logic here
+    return super.toggleRow(row, event);
+  }
+
+  override getRowSerial(rowIndex: any): any {
+    // TODO: Add your custom logic here
+    return super.getRowSerial(rowIndex);
+  }
+
+  override getSelectionKeyForSerialColumn(column: any): any {
+    // TODO: Add your custom logic here
+    return super.getSelectionKeyForSerialColumn(column);
+  }
+
+  override isRowSelected(row: any, column: any): any {
+    // TODO: Add your custom logic here
+    return super.isRowSelected(row, column);
+  }
+
+  override onSerialSelectionChange(row: any, column: any, event: any): any {
+    // TODO: Add your custom logic here
+    return super.onSerialSelectionChange(row, column, event);
+  }
+
+  override isAllRowsSelected(column: any): any {
+    // TODO: Add your custom logic here
+    return super.isAllRowsSelected(column);
+  }
+
+  override isSomeRowsSelected(column: any): any {
+    // TODO: Add your custom logic here
+    return super.isSomeRowsSelected(column);
+  }
+
+  override onSelectAllRowsChange(column: any, event: any): any {
+    // TODO: Add your custom logic here
+    return super.onSelectAllRowsChange(column, event);
+  }
+
+  override setRowSelected(row: any, column: any, selected: any): any {
+    // TODO: Add your custom logic here
+    return super.setRowSelected(row, column, selected);
+  }
+
+  override applySelectionToDescendants(nodes: any, depth: any, parentId: any, selected: any): any {
+    // TODO: Add your custom logic here
+    return super.applySelectionToDescendants(nodes, depth, parentId, selected);
+  }
+
+  override getSelectedRowIds(): any {
+    // TODO: Add your custom logic here
+    return super.getSelectedRowIds();
+  }
+
+  override isFrozenColumn(index: any, column: any): any {
+    // TODO: Add your custom logic here
+    return super.isFrozenColumn(index, column);
+  }
+
+  override isLastFrozenColumn(index: any, column: any): any {
+    // TODO: Add your custom logic here
+    return super.isLastFrozenColumn(index, column);
+  }
+
+  override isLastFrozenRenderColumn(column?: any): any {
+    // TODO: Add your custom logic here
+    return super.isLastFrozenRenderColumn(column);
+  }
+
+  override isFrozenRow(rowIndex: any): any {
+    // TODO: Add your custom logic here
+    return super.isFrozenRow(rowIndex);
+  }
+
+  override getHeaderCellStyle(cell: any, rowIndex: any): any {
+    // TODO: Add your custom logic here
+    return super.getHeaderCellStyle(cell, rowIndex + this.headerRowOffset);
+  }
+
+  override getBodyCellStyle(row: any, rowIndex: any, column: any, colIndex: any): any {
+    // TODO: Add your custom logic here
+    return super.getBodyCellStyle(row, rowIndex, column, colIndex);
+  }
+
+  override getRowHeightForIndex(rowIndex: any): any {
+    // TODO: Add your custom logic here
+    return super.getRowHeightForIndex(rowIndex);
+  }
+
+  override getFrozenBodyRowsHeight(rowIndex: any): any {
+    // TODO: Add your custom logic here
+    return super.getFrozenBodyRowsHeight(rowIndex);
+  }
+
+  override getRowClass(row: any, rowIndex: any): any {
+    // TODO: Add your custom logic here
+    return super.getRowClass(row, rowIndex);
+  }
+
+  override getCellClass(row: any, rowIndex: any, column: any, colIndex: any): any {
+    // TODO: Add your custom logic here
+    return super.getCellClass(row, rowIndex, column, colIndex);
+  }
+
+  override getIndentPadding(depth: any): any {
+    // TODO: Add your custom logic here
+    return super.getIndentPadding(depth);
+  }
+
+  override resolveCellType(row: any, column: any): any {
+    // TODO: Add your custom logic here
+    return super.resolveCellType(row, column);
+  }
+
+  override isCellEditable(row: any, column: any): any {
+    // TODO: Add your custom logic here
+    return super.isCellEditable(row, column);
+  }
+
+  override isRowEditable(row: any): any {
+    // TODO: Add your custom logic here
+    return super.isRowEditable(row);
+  }
+
+  override getResolvedCellConfig(row: any, column: any): any {
+    // TODO: Add your custom logic here
+    return super.getResolvedCellConfig(row, column);
+  }
+
+  override getCellValue(row: any, column: any): any {
+    // TODO: Add your custom logic here
+    return super.getCellValue(row, column);
+  }
+
+  override getDisplayValue(row: any, column: any): any {
+    // TODO: Add your custom logic here
+    return super.getDisplayValue(row, column);
+  }
+
+  override resolveImageSource(value: any): any {
+    // TODO: Add your custom logic here
+    return super.resolveImageSource(value);
+  }
+
+  override resolveImageValue(value: any): any {
+    // TODO: Add your custom logic here
+    return super.resolveImageValue(value);
+  }
+
+  override getInputType(row: any, column: any): any {
+    // TODO: Add your custom logic here
+    return super.getInputType(row, column);
+  }
+
+  override getPlaceholder(row: any, column: any): any {
+    // TODO: Add your custom logic here
+    return super.getPlaceholder(row, column);
+  }
+
+  override resolveOptions(row: any, column: any): any {
+    // TODO: Add your custom logic here
+    return super.resolveOptions(row, column);
+  }
+
+  override normalizeOptions(options: any): any {
+    // TODO: Add your custom logic here
+    return super.normalizeOptions(options);
+  }
+
+  override onTextInput(row: any, column: any, event: any): any {
+    // TODO: Add your custom logic here
+    return super.onTextInput(row, column, event);
+  }
+
+  override onSelectChange(row: any, column: any, event: any): any {
+    // TODO: Add your custom logic here
+    return super.onSelectChange(row, column, event);
+  }
+
+  override onCheckboxChange(row: any, column: any, event: any): any {
+    // TODO: Add your custom logic here
+    return super.onCheckboxChange(row, column, event);
+  }
+
+  override applyCellValue(row: any, column: any, value: any): any {
+    // TODO: Add your custom logic here
+    return super.applyCellValue(row, column, value);
+  }
+
+  override getTooltipText(row: any, column: any): any {
+    // TODO: Add your custom logic here
+    return super.getTooltipText(row, column);
+  }
+
+  override hasPopup(row: any, column: any): any {
+    // TODO: Add your custom logic here
+    return super.hasPopup(row, column);
+  }
+
+  override resolvePopupConfig(row: any, column: any): any {
+    // TODO: Add your custom logic here
+    return super.resolvePopupConfig(row, column);
+  }
+
+  override togglePopup(row: any, column: any, event: any): any {
+    // TODO: Add your custom logic here
+    return super.togglePopup(row, column, event);
+  }
+
+  override loadPopupFromApi(row: any, column: any, rect: any, popup: any, apiUrl: any, requestId: any): any {
+    // TODO: Add your custom logic here
+    return super.loadPopupFromApi(row, column, rect, popup, apiUrl, requestId);
+  }
+
+  override isPopupRequestActive(rowId: any, columnKey: any, requestId: any): any {
+    // TODO: Add your custom logic here
+    return super.isPopupRequestActive(rowId, columnKey, requestId);
+  }
+
+  override buildPopupRequestConfig(row: any, column: any, popup: any): any {
+    // TODO: Add your custom logic here
+    return super.buildPopupRequestConfig(row, column, popup);
+  }
+
+  override buildPopupFilters(rowData: any, popup: any): any {
+    // TODO: Add your custom logic here
+    return super.buildPopupFilters(rowData, popup);
+  }
+
+  override resolvePopupParamMap(map: any, rowData: any): any {
+    // TODO: Add your custom logic here
+    return super.resolvePopupParamMap(map, rowData);
+  }
+
+  override resolvePopupBindingValue(binding: any, rowData: any): any {
+    // TODO: Add your custom logic here
+    return super.resolvePopupBindingValue(binding, rowData);
+  }
+
+  override buildExternalContext(action?: any): any {
+    // TODO: Add your custom logic here
+    return super.buildExternalContext(action);
+  }
+
+  override resolveFilterTemplate(value: any, context: any): any {
+    // TODO: Add your custom logic here
+    return super.resolveFilterTemplate(value, context);
+  }
+
+  override buildExternalFilters(queryParamsMap: any, requestParamsMap: any, baseFilters: any, useQueryParams: any, action?: any): any {
+    // TODO: Add your custom logic here
+    return super.buildExternalFilters(queryParamsMap, requestParamsMap, baseFilters, useQueryParams, action);
+  }
+
+  override resolveExternalParamMap(map: any, context: any): any {
+    // TODO: Add your custom logic here
+    return super.resolveExternalParamMap(map, context);
+  }
+
+  override resolveExternalBindingValue(binding: any, context: any): any {
+    // TODO: Add your custom logic here
+    return super.resolveExternalBindingValue(binding, context);
+  }
+
+  override resolveContextPath(path: any, context: any): any {
+    // TODO: Add your custom logic here
+    return super.resolveContextPath(path, context);
+  }
+
+  override resolveRowTemplate(value: any, rowData: any): any {
+    // TODO: Add your custom logic here
+    return super.resolveRowTemplate(value, rowData);
+  }
+
+  override resolvePopupSource(popup: any, rowSource: any, apiResponse?: any): any {
+    // TODO: Add your custom logic here
+    return super.resolvePopupSource(popup, rowSource, apiResponse);
+  }
+
+  override resolvePopupApiUrl(popup: any, rowSource: any): any {
+    // TODO: Add your custom logic here
+    return super.resolvePopupApiUrl(popup, rowSource);
+  }
+
+  override resolvePopupType(popup: any, source: any): any {
+    // TODO: Add your custom logic here
+    return super.resolvePopupType(popup, source);
+  }
+
+  override buildPopupState(row: any, column: any, rect: any, popupOverride?: any, apiResponse?: any, loading: any = false, error: any = '', requestId: any = 0): any {
+    // TODO: Add your custom logic here
+    return super.buildPopupState(row, column, rect, popupOverride, apiResponse, loading, error, requestId);
+  }
+
+  override closePopup(): any {
+    // TODO: Add your custom logic here
+    return super.closePopup();
+  }
+
+  override onPopupPanelClick(event: any): any {
+    // TODO: Add your custom logic here
+    return super.onPopupPanelClick(event);
+  }
+
+  override onDocumentClick(event: any): any {
+    // TODO: Add your custom logic here
+    return super.onDocumentClick(event);
+  }
+
+  override onEscapePress(): any {
+    // TODO: Add your custom logic here
+    return super.onEscapePress();
+  }
+
+  override onWindowResize(): any {
+    // TODO: Add your custom logic here
+    return super.onWindowResize();
+  }
+
+  override getPopupStyle(): any {
+    // TODO: Add your custom logic here
+    return super.getPopupStyle();
+  }
+
+  override onControlValueChange(control: any, event: any): any {
+    // TODO: Add your custom logic here
+    return super.onControlValueChange(control, event);
+  }
+
+  override onControlClick(control: any, event?: any): any {
+    // TODO: Add your custom logic here
+    return super.onControlClick(control, event);
+  }
+
+  override handleControlAction(control: any, value: any): any {
+    // TODO: Add your custom logic here
+    return super.handleControlAction(control, value);
+  }
+
+  override onTableAction(action: any, event: any): any {
+    // TODO: Add your custom logic here
+    return super.onTableAction(action, event);
+  }
+
+  override isTableActionBusy(action: any): any {
+    // TODO: Add your custom logic here
+    return super.isTableActionBusy(action);
+  }
+
+  override getTableActionLoadingKey(action: any): any {
+    // TODO: Add your custom logic here
+    return super.getTableActionLoadingKey(action);
+  }
+
+  override emitTableActionEvent(action: any, response?: any, error?: any): any {
+    // TODO: Add your custom logic here
+    return super.emitTableActionEvent(action, response, error);
+  }
+
+  override executeTableActionApi(action: any): any {
+    // TODO: Add your custom logic here
+    return super.executeTableActionApi(action);
+  }
+
+  override buildTableActionRequestConfig(action: any): any {
+    // TODO: Add your custom logic here
+    return super.buildTableActionRequestConfig(action);
+  }
+
+  override resolveTableActionResponse(action: any, response: any): any {
+    // TODO: Add your custom logic here
+    return super.resolveTableActionResponse(action, response);
+  }
+
+  override getCellActions(row: any, column: any): any {
+    // TODO: Add your custom logic here
+    return super.getCellActions(row, column);
+  }
+
+  override isActionVisible(action: any, row: any): any {
+    // TODO: Add your custom logic here
+    return super.isActionVisible(action, row);
+  }
+
+  override isActionDisabled(action: any, row: any): any {
+    // TODO: Add your custom logic here
+    return super.isActionDisabled(action, row);
+  }
+
+  override onCellAction(action: any, row: any, column: any, event: any): any {
+    // TODO: Add your custom logic here
+    return super.onCellAction(action, row, column, event);
+  }
+
+  override onCellNavigate(row: any, column: any, event: any): any {
+    // TODO: Add your custom logic here
+    return super.onCellNavigate(row, column, event);
+  }
+
+  override navigate(navigation: any, row: any): any {
+    // TODO: Add your custom logic here
+    return super.navigate(navigation, row);
+  }
+
+  override hasChartPayload(value: any): any {
+    // TODO: Add your custom logic here
+    return super.hasChartPayload(value);
+  }
+
+  override getConfiguredRowIdKey(): any {
+    // TODO: Add your custom logic here
+    return super.getConfiguredRowIdKey();
+  }
+
+  override getConfiguredRowLabelKey(): any {
+    // TODO: Add your custom logic here
+    return super.getConfiguredRowLabelKey();
+  }
+
+  override getRowIdentifier(row: any): any {
+    // TODO: Add your custom logic here
+    return super.getRowIdentifier(row);
+  }
+
+  override resolveChartConfig(row: any, column: any): any {
+    // TODO: Add your custom logic here
+    return super.resolveChartConfig(row, column);
+  }
+
+  override resolveTypeConfig(row: any, chartConfig: any, resolvedType: any): any {
+    // TODO: Add your custom logic here
+    return super.resolveTypeConfig(row, chartConfig, resolvedType);
+  }
+
+  override resolveChartType(row: any, chartConfig: any, rawValue: any): any {
+    // TODO: Add your custom logic here
+    return super.resolveChartType(row, chartConfig, rawValue);
+  }
+
+  override inferSingleTypeFromConfigMap(chartConfig: any): any {
+    // TODO: Add your custom logic here
+    return super.inferSingleTypeFromConfigMap(chartConfig);
+  }
+
+  override normalizeDynamicType(type: any): any {
+    // TODO: Add your custom logic here
+    return super.normalizeDynamicType(type);
+  }
+
+  override buildDynamicWidgetConfig(base: any, typeConfig: any, payload: any, rawValue: any): any {
+    // TODO: Add your custom logic here
+    return super.buildDynamicWidgetConfig(base, typeConfig, payload, rawValue);
+  }
+
+  override resolveChartPayload(row: any, chartConfig: any, rawValue: any): any {
+    // TODO: Add your custom logic here
+    return super.resolveChartPayload(row, chartConfig, rawValue);
+  }
+
+  override stripChartMetaConfig(chartConfig: any): any {
+    // TODO: Add your custom logic here
+    return super.stripChartMetaConfig(chartConfig);
+  }
+
+  override isInlineMiniChart(chart: any): any {
+    // TODO: Add your custom logic here
+    return super.isInlineMiniChart(chart);
+  }
+
+  override isInlineMiniChartType(type: any): any {
+    // TODO: Add your custom logic here
+    return super.isInlineMiniChartType(type);
+  }
+
+  override getCellDynamicChartTarget(row: any, column: any, chart: any): any {
+    // TODO: Add your custom logic here
+    return super.getCellDynamicChartTarget(row, column, chart);
+  }
+
+  override getPopupDynamicChartTarget(chart: any): any {
+    // TODO: Add your custom logic here
+    return super.getPopupDynamicChartTarget(chart);
+  }
+
+  override queueStickyOffsetCalibration(): any {
+    // TODO: Add your custom logic here
+    return super.queueStickyOffsetCalibration();
+  }
+
+  override calibrateStickyOffsetsFromDom(): any {
+    // TODO: Add your custom logic here
+    return super.calibrateStickyOffsetsFromDom();
+  }
+
+  override resolveReferenceCellsForStickyCalibration(table: any): any {
+    // TODO: Add your custom logic here
+    return super.resolveReferenceCellsForStickyCalibration(table);
+  }
+
+  override getMeasuredElementWidth(cell: any, fallback: any): any {
+    // TODO: Add your custom logic here
+    return super.getMeasuredElementWidth(cell, fallback);
+  }
+
+  override snapStickyCoordinate(value: any): any {
+    // TODO: Add your custom logic here
+    return super.snapStickyCoordinate(value);
+  }
+
+  override buildDynamicChartTarget(chart: any, row: any, column: any, isPopup: any): any {
+    // TODO: Add your custom logic here
+    return super.buildDynamicChartTarget(chart, row, column, isPopup);
+  }
+
+  override normalizeChartConfig(raw: any): any {
+    // TODO: Add your custom logic here
+    return super.normalizeChartConfig(raw);
+  }
+
+  override getChartType(chart: any): any {
+    // TODO: Add your custom logic here
+    return super.getChartType(chart);
+  }
+
+  override getProgressColor(chart: any): any {
+    // TODO: Add your custom logic here
+    return super.getProgressColor(chart);
+  }
+
+  override getChartHeight(chart: any, fallback: any): any {
+    // TODO: Add your custom logic here
+    return super.getChartHeight(chart, fallback);
+  }
+
+  override getProgressPercent(chart: any): any {
+    // TODO: Add your custom logic here
+    return super.getProgressPercent(chart);
+  }
+
+  override getRowConfig(row: any): any {
+    // TODO: Add your custom logic here
+    return super.getRowConfig(row);
+  }
+
+  override getCellConfig(row: any, columnKey: any): any {
+    // TODO: Add your custom logic here
+    return super.getCellConfig(row, columnKey);
+  }
+
+  override getRowConfigKey(): any {
+    // TODO: Add your custom logic here
+    return super.getRowConfigKey();
+  }
+
+  override getCellConfigKey(): any {
+    // TODO: Add your custom logic here
+    return super.getCellConfigKey();
+  }
+
+  override getReservedKeys(): any {
+    // TODO: Add your custom logic here
+    return super.getReservedKeys();
+  }
+
+  override handleCellClick(row: any, column: any): any {
+    // TODO: Add your custom logic here
+    return super.handleCellClick(row, column);
+  }
+
+  override emitCustomEvent(eventName: any, payload: any): any {
+    // TODO: Add your custom logic here
+    return super.emitCustomEvent(eventName, payload);
+  }
+
+  override usesRemoteData(): any {
+    // TODO: Add your custom logic here
+    return super.usesRemoteData();
+  }
+
+  override resolveMethod(url: any): any {
+    // TODO: Add your custom logic here
+    return super.resolveMethod(url);
+  }
+
+  override buildTableColumnsFromRows(rows: any): any {
+    // TODO: Add your custom logic here
+    return super.buildTableColumnsFromRows(rows);
+  }
+
+  override getPopupChart(): any {
+    // TODO: Add your custom logic here
+    return super.getPopupChart();
+  }
+
+  override normalizeCssSize(value: any): any {
+    // TODO: Add your custom logic here
+    return super.normalizeCssSize(value);
+  }
+
+  override toPixels(value: any, fallback: any): any {
+    // TODO: Add your custom logic here
+    return super.toPixels(value, fallback);
+  }
+
+  override isNumeric(value: any): any {
+    // TODO: Add your custom logic here
+    return super.isNumeric(value);
+  }
+
+  override isDateLike(value: any): any {
+    // TODO: Add your custom logic here
+    return super.isDateLike(value);
+  }
+
+  override areValuesEqual(a: any, b: any): any {
+    // TODO: Add your custom logic here
+    return super.areValuesEqual(a, b);
+  }
+
+  override getValueByPath(source: any, path: any): any {
+    // TODO: Add your custom logic here
+    return super.getValueByPath(source, path);
+  }
+
+  override humanizeKey(value: any): any {
+    // TODO: Add your custom logic here
+    return super.humanizeKey(value);
+  }
+
+  override cloneRows(rows: any): any {
+    // TODO: Add your custom logic here
+    return super.cloneRows(rows);
+  }
+
+  override cloneObject(value: any): any {
+    // TODO: Add your custom logic here
+    return super.cloneObject(value);
+  }
+
+  override getColumnLeftOffset(index: any): any {
+    // TODO: Add your custom logic here
+    return super.getColumnLeftOffset(index);
+  }
+
+  override getFrozenRowTopOffset(rowIndex: any): any {
+    // TODO: Add your custom logic here
+    return super.getFrozenRowTopOffset(rowIndex);
+  }
+}
