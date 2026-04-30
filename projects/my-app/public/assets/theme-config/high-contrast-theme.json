@@ -83,7 +83,9 @@
     "bg": "#000000",
     "borderColor": "#ffffff",
     "text": "#ffffff",
-    "iconColor": "#ffff00"
+    "iconColor": "#ffff00",
+    "optionHoverBg": "#ffff00",
+    "optionHoverText": "#000000"
   },
   "statCard": {
     "bg": "#000000",

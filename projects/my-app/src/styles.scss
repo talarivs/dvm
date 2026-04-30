@@ -335,6 +335,44 @@ body {
 
 .mat-mdc-option {
   font-size: calc(14px * var(--dvm-font-scale, 1)) !important;
+
+  // Redirect Material's state-layer + label tokens through our theme vars so
+  // hover/selected/active backgrounds and the text on top of them follow the
+  // active theme. Falls back to Material-style subtle hover when no theme
+  // override is set, so non-high-contrast themes look unchanged. Without
+  // this, Material's ::before state-layer paints on top of plain background
+  // overrides and the high-contrast yellow gets covered by Material default.
+  --mat-option-hover-state-layer-color: var(--dvm-filter-option-hover-bg, rgba(0, 0, 0, 0.04));
+  --mat-option-focus-state-layer-color: var(--dvm-filter-option-hover-bg, rgba(0, 0, 0, 0.04));
+  --mat-option-selected-state-layer-color: var(--dvm-filter-option-hover-bg, rgba(0, 0, 0, 0.08));
+}
+
+// Belt-and-suspenders: directly set bg + text on the highlighted states so
+// !important wins over any leftover state-layer or Material-internal styling
+// that the design-token redirect doesn't fully cover. `unset` fallbacks keep
+// non-overriding themes on Material defaults.
+.mat-mdc-option:hover:not(.mdc-list-item--disabled),
+.mat-mdc-option.mdc-list-item--selected:not(.mdc-list-item--disabled),
+.mat-mdc-option.mat-mdc-option-active:not(.mdc-list-item--disabled) {
+  background-color: var(--dvm-filter-option-hover-bg, unset) !important;
+
+  .mdc-list-item__primary-text,
+  .mat-mdc-option-text,
+  .mdc-list-item__content {
+    color: var(--dvm-filter-option-hover-text, unset) !important;
+  }
+}
+
+// ng-select dropdown options — apply the same theme-driven highlight so
+// global filters that use ng-select instead of mat-select stay readable
+// on high-contrast (yellow row + black text) and untouched on others.
+.ng-dropdown-panel .ng-dropdown-panel-items .ng-option {
+  &:hover,
+  &.ng-option-marked,
+  &.ng-option-selected {
+    background-color: var(--dvm-filter-option-hover-bg, unset) !important;
+    color: var(--dvm-filter-option-hover-text, unset) !important;
+  }
 }
 
 // ── NGX-Datatable (drill-down) font scaling ──
