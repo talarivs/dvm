@@ -10,6 +10,7 @@ import {
 } from '@angular/core';
 import { HttpClientModule } from '@angular/common/http';
 import { CommonModule } from '@angular/common';
+import { MatTooltipModule } from '@angular/material/tooltip';
 import { ActivatedRoute } from '@angular/router';
 import { Subscription, of } from 'rxjs';
 import { switchMap, tap } from 'rxjs/operators';
@@ -103,6 +104,7 @@ const NON_FOCUS_WIDGET_TYPES = new Set<string>([
     CommonModule,
     GlobalFilterComponent,
     CapitalCasePipe,
+    MatTooltipModule,
   ],
   standalone: true,
   templateUrl: './dashboard.component.html',

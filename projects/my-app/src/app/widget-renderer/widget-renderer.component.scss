@@ -76,20 +76,25 @@
   align-items: center;
   justify-content: center;
   min-height: 100%;
-  background-color: #f8f9fa;
-  border: 1px dashed #dee2e6;
+  // Empty-state card sits *inside* the widget card, so use the card body bg
+  // and border tokens — dark themes get a dark slate panel instead of a
+  // bright white tile flashing on top of the dark dashboard.
+  background-color: var(--dvm-card-body-bg, #f8f9fa);
+  border: 1px dashed var(--dvm-card-border-color, #dee2e6);
   border-radius: 8px;
   margin: 0;
 
   .placeholder-content {
     text-align: center;
-    color: #6c757d;
+    color: var(--dvm-content-text, #6c757d);
 
     .placeholder-icon {
       font-size: calc(2rem * var(--dvm-font-scale, 1));
       margin-bottom: 0.75rem;
       display: block;
-      color: #adb5bd;
+      // Icon stays a half-step quieter than the body text — lean on the
+      // filter-icon-color token which themes already calibrate for muted glyphs.
+      color: var(--dvm-filter-icon-color, #adb5bd);
     }
 
     .placeholder-message {
@@ -97,7 +102,9 @@
       margin: 0;
 
       strong {
-        color: #495057;
+        // The bolded "Region" / "Customer" label — use the heading text token
+        // so it stays the strongest text in the placeholder on every theme.
+        color: var(--dvm-content-heading-text, #495057);
       }
     }
   }

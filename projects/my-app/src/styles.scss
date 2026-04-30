@@ -586,3 +586,21 @@ body.dashboard-focus-active {
     border-radius: 6px;
   }
 }
+
+// Per-widget focus-toggle tooltip ("Open focus for <chart>") — replaces the
+// native browser title attribute, which OS-renders as light bg + dark text
+// even in dark dashboards. Borrow the card-header tokens so the tooltip
+// matches the chart card it's anchored to (dark on dark themes, light on
+// light themes). Lives in styles.scss because mat tooltips render in a CDK
+// overlay outside Angular's component encapsulation.
+.mat-mdc-tooltip.dvm-focus-toggle-tooltip {
+  .mdc-tooltip__surface {
+    background-color: var(--dvm-card-header-bg, #1f2937);
+    color: var(--dvm-card-header-text, #f9fafb);
+    border: 1px solid var(--dvm-card-border-color, #374151);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 6px 10px;
+    border-radius: 6px;
+  }
+}

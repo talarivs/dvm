@@ -1,6 +1,7 @@
 {
   "name": "executive-dark",
   "fontFamily": "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif",
+  "overlayBg": "rgba(11, 18, 32, 0.7)",
   "layout": {
     "sidebar": {
       "bg": "#020617",
@@ -67,7 +68,16 @@
     "commonBg": "#1F3A5F",
     "nonCommonBg": "#0F172A",
     "frozenBg": "#1E293B",
-    "frozenBorderColor": "#475569"
+    "frozenBorderColor": "#475569",
+    "selectedBg": "#3F6593",
+    "selectedText": "#F8FAFC",
+    "selectedHoverBg": "rgba(96, 165, 250, 0.22)",
+    "cellHoverBg": "rgba(96, 165, 250, 0.12)",
+    "resizeHandleBg": "rgba(255, 255, 255, 0.14)",
+    "resizeHandleLine": "rgba(255, 255, 255, 0.35)",
+    "resizeHandleLineHover": "rgba(255, 255, 255, 0.85)",
+    "collapsedBg": "#0F172A",
+    "collapsedHoverBg": "#1E293B"
   },
 
   "filter": {
