@@ -427,6 +427,23 @@
           },
           "class": "col-12 col-md-6 col-sm-12 col-lg-4",
           "requiredFilterKey": "",
+          "navigateTo": "/all-chart-2",
+          "navigateAction": {
+            "queryParams": {
+              "sourceWidgetId": "$data.widgetId",
+              "month": "$event.name"
+            },
+            "stateKey": "crossNavPayload",
+            "payload": {
+              "requestData": {
+                "sourceWidgetId": "$data.widgetId",
+                "month": "$event.name",
+                "value": "$event.value",
+                "seriesName": "$event.seriesName",
+                "dataIndex": "$event.dataIndex"
+              }
+            }
+          },
           "apiUrl": "assets/charts-config/line-chart-config.json",
           "method": "post",
           "dataKey": "line",
@@ -505,13 +522,7 @@
           "enableDoubleYAxis": true,
           "enableYAxis2Click": true,
           "isMultiSelect": true
-        }
-       
-      ]
-    },
-    {
-      "id": "row3",
-      "columns": [
+        },
         {
           "widgetId": "widget-stacked-area",
           "type": "stacked-area-chart",
@@ -602,9 +613,9 @@
           "isMultiSelect": true
         }
        
-       
       ]
     },
+
     {
       "id": "row4",
       "columns": [
@@ -1521,6 +1532,33 @@
           "isMultiSelect": true
         }
       ]
+    },
+    {
+      "id":"row13",
+      "columns":[
+        {
+    "type": "button",
+    "widgetId": "nav-btn-1",
+    "label": "Go to Chart 2",
+    "buttonText": "Go to Chart 2",
+    "onClickAction": {
+      "type": "navigate",
+      "route": "/all-chart-2",
+      "openIn": "same_tab",
+      "queryParams": {
+        "fromWidget": "$data.widgetId",
+        "selected": "$event.value"
+      },
+      "stateKey": "crossNavPayload",
+      "payload": {
+        "requestData": {
+          "sourceWidgetId": "$data.widgetId",
+          "selectedValue": "$event.value"
+        }
+      }
     }
+  }
+      ]
+        }
   ]
 }
