@@ -319,8 +319,16 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
           if (!response?.length) return of(null);
 
           const config = response[0].dvm_workflow_map;
-          // User toolbar toggle wins over dashboard config / env default.
+          // Priority: user's saved active theme (Save Theme button) > current
+          // in-memory theme (covers a still-pending preview not yet saved) >
+          // light/dark toggle > dashboard config > env default > 'default'.
+          // Without the saved-name check, navigating away and back would
+          // revert a saved theme to the dashboard JSON's `theme` field —
+          // because `getUserPreference()` reads `dvm.theme` (light/dark
+          // toggle), not `dvm.theme.activeName` (Save Theme target).
           const themeName =
+            this.themeService.getSavedThemeName() ||
+            this.themeService.currentThemeName ||
             this.themeService.getUserPreference() ||
             config?.theme || (environment as any).THEME_NAME || 'default';
 
@@ -354,8 +362,12 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
       .getDashboardConfig(this.configFileName)
       .pipe(
         switchMap((response: any) => {
-          // User toolbar toggle wins over dashboard config / env default.
+          // Priority: user's saved active theme (Save Theme button) > current
+          // in-memory theme (covers a still-pending preview not yet saved) >
+          // light/dark toggle > dashboard config > env default > 'default'.
           const themeName =
+            this.themeService.getSavedThemeName() ||
+            this.themeService.currentThemeName ||
             this.themeService.getUserPreference() ||
             response?.theme || (environment as any).THEME_NAME || 'default';
 
