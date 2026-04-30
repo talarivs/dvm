@@ -193,6 +193,14 @@
     </div>
   </div>
 
+  <div class="table-footer-actions"
+    *ngIf="footerActions.length > 0 && !loading && !errorMessage && flatRows.length > 0">
+    <button *ngFor="let action of footerActions" type="button" class="table-action footer-action"
+      [ngClass]="action.className" [disabled]="isTableActionBusy(action)" (click)="onTableAction(action, $event)">
+      {{ action.label }}
+    </button>
+  </div>
+
   <div class="super-table-popup" *ngIf="activePopup" [ngStyle]="getPopupStyle()" (click)="onPopupPanelClick($event)">
     <div class="popup-header">
       <strong>{{ activePopup.title }}</strong>

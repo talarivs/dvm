@@ -18,11 +18,19 @@ export class ConfigDrivenSuperTableComponent extends ParentConfigDrivenSuperTabl
   private apiWeightageConfig: any = null;
 
   get hasWeightageRow(): boolean {
+    if ((this.data as any)?.hideWeightageRow === true) {
+      return false;
+    }
     return this.weightageCells.length > 0;
   }
 
   get headerRowOffset(): number {
     return this.hasWeightageRow ? 1 : 0;
+  }
+
+  get footerActions(): Array<any> {
+    const actions = (this.data as any)?.footerActions;
+    return Array.isArray(actions) ? actions : [];
   }
 
   get weightageCells(): Array<any> {
@@ -530,8 +538,42 @@ export class ConfigDrivenSuperTableComponent extends ParentConfigDrivenSuperTabl
   }
 
   override getBodyCellStyle(row: any, rowIndex: any, column: any, colIndex: any): any {
-    // TODO: Add your custom logic here
-    return super.getBodyCellStyle(row, rowIndex, column, colIndex);
+    const style = super.getBodyCellStyle(row, rowIndex, column, colIndex);
+    try {
+      const resolved = this.getResolvedCellConfig(row?.source || row, column);
+      if (resolved?.type === 'heatmap') {
+        const rawValue = this.getCellValue(row?.source || row, column);
+        const numericValue = Number(rawValue);
+        if (Number.isFinite(numericValue)) {
+          style['background'] = this.resolveHeatmapColor(numericValue, resolved?.heatmapConfig);
+          style['font-weight'] = '700';
+          style['color'] = '#0b0f14';
+        }
+      }
+    } catch (e) {
+      // fall back to base style
+    }
+    return style;
+  }
+
+  private resolveHeatmapColor(value: number, heatmapConfig: any): string {
+    const min = Number(heatmapConfig?.min);
+    const max = Number(heatmapConfig?.max);
+    const colors = Array.isArray(heatmapConfig?.colors) && heatmapConfig.colors.length > 0
+      ? heatmapConfig.colors
+      : ['#ef4444', '#f59e0b', '#facc15', '#a3d977', '#65c07a'];
+
+    const safeMin = Number.isFinite(min) ? min : 0;
+    const safeMax = Number.isFinite(max) ? max : 10;
+    const range = safeMax - safeMin;
+    if (range <= 0) return colors[colors.length - 1];
+
+    const clamped = Math.min(Math.max(value, safeMin), safeMax);
+    const bucketSize = range / colors.length;
+    if (bucketSize <= 0) return colors[colors.length - 1];
+
+    const idx = Math.min(colors.length - 1, Math.floor((clamped - safeMin) / bucketSize));
+    return String(colors[idx] || colors[colors.length - 1]);
   }
 
   override getRowHeightForIndex(rowIndex: any): any {
@@ -565,7 +607,29 @@ export class ConfigDrivenSuperTableComponent extends ParentConfigDrivenSuperTabl
   }
 
   override isCellEditable(row: any, column: any): any {
-    // TODO: Add your custom logic here
+    const type = this.resolveCellType(row, column);
+    if (['action', 'chart', 'link', 'image', 'serial'].includes(type)) return false;
+
+    const resolved = this.getResolvedCellConfig(row, column);
+    if (resolved?.disabled) return false;
+
+    // Allow explicit per-column editable=true even if table-level editable is false.
+    if (resolved?.editable === true) {
+      const rowCfg = this.getRowConfig(row);
+      if (rowCfg?.disabled || rowCfg?.editable === false) return false;
+
+      const rowEditableKey = (this.data as any)?.rowEditableKey;
+      if (!rowEditableKey) return true;
+
+      const value = this.getValueByPath(row, rowEditableKey);
+      const rowEditableWhen = (this.data as any)?.rowEditableWhen;
+      if (Array.isArray(rowEditableWhen) && rowEditableWhen.length > 0) {
+        return rowEditableWhen.includes(value);
+      }
+
+      return Boolean(value);
+    }
+
     return super.isCellEditable(row, column);
   }
 

@@ -66,6 +66,18 @@
   overflow: hidden;
 }
 
+.table-footer-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.footer-action {
+  min-width: 120px;
+}
+
 .table-state {
   min-height: 70px;
   padding: 24px;
