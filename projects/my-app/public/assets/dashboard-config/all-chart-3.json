@@ -13,7 +13,7 @@
     }
   },
   "screenFloating": true,
-  "dashboard-name": "All Charts 3",
+  "dashboard-name": "Components Library 3",
   "filters": {
     "entity": "quote_details",
     "workflowId": "QUOTE_DETAILS_SUMMARY_001",
@@ -269,14 +269,14 @@
           "widgetId": "widget-config-driven-super-table",
           "type": "config-driven-super-table",
           "title": "Config-Driven Super Table (Dynamic Data Grid)",
-          "class": "col-12",
+          "class": "col-12 col-md-12 col-sm-12 col-lg-12",
           "apiUrl": "assets/charts-config/config-driven-super-table-config.json",
           "method": "get",
           "rowsPath": "data",
-          "height": "70vh",
-          "tableHeight": "100vh",
-          "rowHeight": 180,
-          "headerRowHeight": 52,
+          "heightLg": "80vh",
+    
+          "rowHeight": 120,
+          "headerRowHeight": 22,
           "editable": true,
           "defaultSort": {
             "key": "forecast",
@@ -290,8 +290,8 @@
             "defaultExpandedLevel": 3
           },
           "freezePane": {
-            "topRows": 1,
-            "leftColumns": 3,
+            "topRows": 0,
+            "leftColumns": 1,
             "topRowHeight": 100
           },
           "rowEditableKey": "isEditable",
@@ -448,7 +448,7 @@
               "key": "region",
               "label": "Region",
               "width": 180,
-              "sticky": "left",
+         
               "editable": false,
               "sortable": true
             },
@@ -456,7 +456,7 @@
               "key": "segment",
               "label": "Segment",
               "width": 170,
-              "sticky": "left",
+             
               "editable": false,
               "sortable": true
             },

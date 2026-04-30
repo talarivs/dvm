@@ -13,7 +13,7 @@
     }
   },
   "screenFloating": true,
-  "dashboard-name": "All Charts 1",
+  "dashboard-name": "Components Library 1",
   "filters": {
     "entity": "quote_details",
     "workflowId": "QUOTE_DETAILS_SUMMARY_001",

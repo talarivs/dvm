@@ -13,7 +13,7 @@
     }
   },
   "screenFloating": true,
-  "dashboard-name": "All Charts 2",
+  "dashboard-name": "Components Library 2",
   "filters": {
     "entity": "quote_details",
     "workflowId": "QUOTE_DETAILS_SUMMARY_001",
@@ -102,7 +102,8 @@
           "filterKey": "ss",
           "triggerApiOnRelease": false
         }
-    ]},
+      ]
+    },
     {
       "id": "row2",
       "columns": [
@@ -191,7 +192,7 @@
           "enableYAxis2Click": true,
           "isMultiSelect": true
         },
-         {
+        {
           "widgetId": "widget-waterfall-stack",
           "type": "waterfall-stack",
           "title": "Waterfall Stack Chart",
@@ -323,10 +324,10 @@
         }
       ]
     },
-     {
+    {
       "id": "row2",
       "columns": [
-         {
+        {
           "widgetId": "widget-bubble",
           "type": "bubble-chart",
           "title": "Bubble Chart (Listens To Bar Chart)",
@@ -417,7 +418,7 @@
           "enableYAxis2Click": true,
           "isMultiSelect": true
         },
-          {
+        {
           "widgetId": "widget-donut",
           "type": "donut-chart",
           "title": "Donut Chart",
@@ -524,7 +525,7 @@
           "enableYAxis2Click": true,
           "isMultiSelect": true
         },
-         {
+        {
           "widgetId": "widget-treemap",
           "type": "treemap-chart",
           "title": "Treemap Chart (Listens To Pie Chart)",
@@ -614,7 +615,6 @@
         {
           "widgetId": "widget-data1-gantt",
           "type": "gantt-chart",
-         
           "title": "Product Roadmap Gantt Chart",
           "class": "col-12 col-md-12 col-sm-12 col-lg-12",
           "heightLg": "50vh",
@@ -661,17 +661,15 @@
         }
       ]
     },
-  
-  
     {
       "id": "row4",
       "columns": [
-     
         {
           "widgetId": "widget-configurable-multi-series-scatter-chart",
           "type": "configurable-multi-series-scatter-chart",
           "title": "Configurable Multi-Series Scatter Chart",
-          "class": "col-12 col-md-12 col-sm-12 col-lg-8",
+          "class": "col-12 col-md-12 col-sm-12 col-lg-12",
+          "heightLg": "60vh",
           "apiUrl": "assets/charts-config/configurable-multi-series-scatter-chart-config.json",
           "method": "get",
           "filterKey": "category",

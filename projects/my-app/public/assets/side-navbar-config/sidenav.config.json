@@ -1,19 +1,19 @@
 [
   
   {
-    "name": "All Charts 1",
+    "name": "Components Library 1",
     "icon": "insights",
     "path": "/all-chart-1",
     "config_path": "assets/dashboard-config/all-chart-1.json"
   },
   {
-    "name": "All Charts 2",
+    "name": "Components Library 2",
     "icon": "insights",
     "path": "/all-chart-2",
     "config_path": "assets/dashboard-config/all-chart-2.json"
   },
   {
-    "name": "All Charts 3",
+    "name": "Components Library 3",
     "icon": "table_chart",
     "path": "/all-chart-3",
     "config_path": "assets/dashboard-config/all-chart-3.json"
