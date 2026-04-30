@@ -426,6 +426,11 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
     this.responsiveLayoutService.setRowCount(
       this.configurations?.pageContent?.length || 0,
     );
+
+    // ECharts doesn't observe its container — without an explicit resize()
+    // signal after a layout/reshape, charts keep stale dimensions and
+    // visibly misbehave. RAF lets the new grid styles flush before reflow.
+    requestAnimationFrame(() => this.responsiveLayoutService.triggerReflow());
   }
 
   /** Re-apply the active layout against the cached original config.
@@ -1105,6 +1110,10 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
 
   private readPersisted(): Record<string, GridItem[]> | null {
     if (!this.grid.persist) return null;
+    // When a custom layout is active, the layout's row pattern is the source
+    // of truth. Drag positions saved against a previous layout (or no layout)
+    // would override the new column widths and leave cycled rows misaligned.
+    if (this.layoutService.getActiveLayoutId()) return null;
     try {
       const raw = localStorage.getItem(this.persistKey());
       if (!raw) return null;
