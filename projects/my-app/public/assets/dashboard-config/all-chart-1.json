@@ -1532,33 +1532,6 @@
           "isMultiSelect": true
         }
       ]
-    },
-    {
-      "id":"row13",
-      "columns":[
-        {
-    "type": "button",
-    "widgetId": "nav-btn-1",
-    "label": "Go to Chart 2",
-    "buttonText": "Go to Chart 2",
-    "onClickAction": {
-      "type": "navigate",
-      "route": "/all-chart-2",
-      "openIn": "same_tab",
-      "queryParams": {
-        "fromWidget": "$data.widgetId",
-        "selected": "$event.value"
-      },
-      "stateKey": "crossNavPayload",
-      "payload": {
-        "requestData": {
-          "sourceWidgetId": "$data.widgetId",
-          "selectedValue": "$event.value"
-        }
-      }
     }
-  }
-      ]
-        }
   ]
 }
