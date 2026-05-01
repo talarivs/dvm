@@ -21,7 +21,7 @@ export class ConfigDrivenSuperTableComponent extends ParentConfigDrivenSuperTabl
     if ((this.data as any)?.hideWeightageRow === true) {
       return false;
     }
-    return this.weightageCells.length > 0;
+    return false;
   }
 
   get headerRowOffset(): number {
@@ -145,16 +145,16 @@ export class ConfigDrivenSuperTableComponent extends ParentConfigDrivenSuperTabl
   private formatMillions(num: number): string {
     const millions = num / 1e6;
     if (!Number.isFinite(millions)) return '';
-    if (Math.abs(millions) >= 10) return `${Math.round(millions)}M`;
-    if (Math.abs(millions) >= 1) return `${millions.toFixed(1)}M`;
-    return `${millions.toFixed(2)}M`;
+    if (Math.abs(millions) >= 10) return `$${Math.round(millions)}M`;
+    if (Math.abs(millions) >= 1) return `$${millions.toFixed(1)}M`;
+    return `$${millions.toFixed(2)}M`;
   }
 
   private parseMillionsInput(input: string): number | null {
     if (input === undefined || input === null) return null;
     let raw = String(input).trim();
     if (raw === '') return null;
-    raw = raw.replace(/,/g, '');
+    raw = raw.replace(/,/g, '').replace(/\$/g, '');
     const last = raw.slice(-1).toLowerCase();
     if (last === 'm') {
       const v = parseFloat(raw.slice(0, -1));
@@ -166,6 +166,29 @@ export class ConfigDrivenSuperTableComponent extends ParentConfigDrivenSuperTabl
     }
     const asNum = Number(raw);
     return Number.isFinite(asNum) ? asNum : null;
+  }
+
+  private formatWithPercentage(rawValue: any): any {
+    if (rawValue === undefined || rawValue === null) return rawValue;
+    const rawText = String(rawValue).trim();
+    if (rawText === '') return rawValue;
+    if (rawText.endsWith('%')) return rawText;
+    const asNum = Number(rawText.replace(/,/g, ''));
+    if (!Number.isFinite(asNum)) return rawValue;
+    return `${rawText}%`;
+  }
+
+  private shouldShowPercentage(row: any, column: any, resolved: any): boolean {
+    if (resolved?.showPercentage === true || column?.showPercentage === true) {
+      return true;
+    }
+
+    const key = String(column?.key || resolved?.key || '').trim();
+    if (!key) return false;
+
+    const sourceColumns = Array.isArray((this.data as any)?.columns) ? (this.data as any).columns : [];
+    const sourceConfig = sourceColumns.find((c: any) => String(c?.key || '') === key);
+    return sourceConfig?.showPercentage === true;
   }
 
   private getWeightageSource(): any {
@@ -540,12 +563,23 @@ export class ConfigDrivenSuperTableComponent extends ParentConfigDrivenSuperTabl
   override getBodyCellStyle(row: any, rowIndex: any, column: any, colIndex: any): any {
     const style = super.getBodyCellStyle(row, rowIndex, column, colIndex);
     try {
-      const resolved = this.getResolvedCellConfig(row?.source || row, column);
+      const rowData = row?.source || row;
+      const resolved = this.getResolvedCellConfig(rowData, column);
       if (resolved?.type === 'heatmap') {
-        const rawValue = this.getCellValue(row?.source || row, column);
+        const rawValue = this.getCellValue(rowData, column);
         const numericValue = Number(rawValue);
         if (Number.isFinite(numericValue)) {
-          style['background'] = this.resolveHeatmapColor(numericValue, resolved?.heatmapConfig);
+          style['background-color'] = this.resolveHeatmapColor(numericValue, resolved?.heatmapConfig);
+          style['font-weight'] = '700';
+          style['color'] = '#0b0f14';
+        }
+      }
+
+      const columnKey = String(column?.key || '');
+      if (columnKey === 'avgIMRevenue' || columnKey === 'avgCMRevenue') {
+        const wlColor = this.getWlScoreRowColor(rowData);
+        if (wlColor) {
+          style['background-color'] = wlColor;
           style['font-weight'] = '700';
           style['color'] = '#0b0f14';
         }
@@ -554,6 +588,20 @@ export class ConfigDrivenSuperTableComponent extends ParentConfigDrivenSuperTabl
       // fall back to base style
     }
     return style;
+  }
+
+  private getWlScoreRowColor(rowData: any): string | null {
+    if (!rowData || typeof rowData !== 'object') return null;
+
+    const wlValue = Number(rowData.wlScore);
+    if (!Number.isFinite(wlValue)) return null;
+
+    const wlColumn = (this.visibleColumns || []).find((col: any) => String(col?.key || '') === 'wlScore');
+    if (!wlColumn) return null;
+
+    // Use the same resolved config path as WL score cell styling for exact color parity.
+    const resolvedWl = this.getResolvedCellConfig(rowData, wlColumn);
+    return this.resolveHeatmapColor(wlValue, resolvedWl?.heatmapConfig);
   }
 
   private resolveHeatmapColor(value: number, heatmapConfig: any): string {
@@ -651,6 +699,10 @@ export class ConfigDrivenSuperTableComponent extends ParentConfigDrivenSuperTabl
         const num = Number(raw);
         if (Number.isFinite(num)) return this.formatMillions(num);
       }
+
+      if (this.shouldShowPercentage(row, column, resolved)) {
+        return this.formatWithPercentage(raw);
+      }
     } catch (e) {
       // ignore and fall back
     }
@@ -668,6 +720,11 @@ export class ConfigDrivenSuperTableComponent extends ParentConfigDrivenSuperTabl
         // if underlying value is a string already formatted, try parsing it
         const parsed = this.parseMillionsInput(String(rawDisplay));
         if (parsed !== null) return this.formatMillions(parsed);
+      }
+
+      // Reusable key: set "showPercentage": true on any column to append % in display.
+      if (this.shouldShowPercentage(row, column, resolved)) {
+        return this.formatWithPercentage(rawDisplay);
       }
     } catch (e) {
       // fall back to default

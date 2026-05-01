@@ -1,9 +1,6 @@
-
-
-
 {
-            "dashboard-name": "CMI Revenue & Margin Trend",
-            "filters": {
+ "dashboard-name": "CMI Revenue & Margin Trend",
+    "  filters": {
                 "apiUrl": "",
                 "content": []
             },

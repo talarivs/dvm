@@ -1,5 +1,5 @@
 ﻿<div class="super-table">
-  <div class="table-toolbar" *ngIf="controls.length > 0 || tableActions.length > 0">
+  <div class="table-toolbar" *ngIf="controls.length > 0 || tableActions.length > 0 || footerActions.length > 0">
     <div class="toolbar-controls" *ngIf="controls.length > 0">
       <ng-container *ngFor="let control of controls">
         <label class="control-item" *ngIf="(control.type || 'select') === 'select'">
@@ -19,9 +19,14 @@
       </ng-container>
     </div>
 
-    <div class="toolbar-actions" *ngIf="tableActions.length > 0">
+    <div class="toolbar-actions" *ngIf="tableActions.length > 0 || footerActions.length > 0">
       <button *ngFor="let action of tableActions" type="button" class="table-action" [ngClass]="action.className"
         [disabled]="isTableActionBusy(action)" (click)="onTableAction(action, $event)">
+        {{ action.label }}
+      </button>
+
+      <button *ngFor="let action of footerActions" type="button" class="table-action footer-action"
+        [ngClass]="action.className" [disabled]="isTableActionBusy(action)" (click)="onTableAction(action, $event)">
         {{ action.label }}
       </button>
     </div>
@@ -47,18 +52,6 @@
             [style.min-width]="column.minWidthCss" />
         </colgroup>
         <thead>
-          <tr class="weightage-row" *ngIf="hasWeightageRow">
-            <th *ngFor="let cell of weightageCells; trackBy: trackByWeightageCell" class="weightage-cell"
-              [attr.colspan]="cell.colspan" [ngStyle]="getWeightageCellStyle(cell)" [class.frozen-column]="cell.frozen">
-              <ng-container *ngIf="isWeightageEditable(cell); else weightageLabel">
-                <input class="weightage-input" type="number" step="0.01" [value]="cell.value"
-                  (click)="$event.stopPropagation()" (change)="onWeightageValueChange(cell, $event)" />
-              </ng-container>
-              <ng-template #weightageLabel>
-                {{ cell.value }}
-              </ng-template>
-            </th>
-          </tr>
           <tr *ngFor="let headerRow of headerRows; let headerRowIndex = index">
             <th *ngFor="let cell of headerRow; trackBy: trackByHeaderCell" [attr.colspan]="cell.colspan"
               [attr.rowspan]="cell.rowspan" [ngStyle]="getHeaderCellStyle(cell, headerRowIndex)"
@@ -97,7 +90,9 @@
               [ngClass]="getCellClass(row, rowIndex, column, columnIndex)"
               [attr.title]="getTooltipText(row.source, column) || null" (click)="handleCellClick(row, column)">
               <div class="cell-content"
-                [style.padding-left]="showToggleInColumn(column, columnIndex) ? getIndentPadding(row.depth) : ''">
+                [style.padding-left]="showToggleInColumn(column, columnIndex) ? getIndentPadding(row.depth) : ''"
+                [style.justify-content]="column.align === 'center' ? 'center' : (column.align === 'right' ? 'flex-end' : 'flex-start')"
+                [style.text-align]="column.align || 'left'">
                 <button *ngIf="showToggleInColumn(column, columnIndex) && row.hasChildren" class="toggle-btn"
                   type="button" (click)="toggleRow(row, $event)">
                   {{ row.expanded ? '-' : '+' }}
@@ -112,10 +107,12 @@
 
                   <textarea *ngSwitchCase="'textarea'" class="cell-input cell-textarea"
                     [value]="getCellValue(row.source, column) ?? ''" [placeholder]="getPlaceholder(row.source, column)"
+                    [style.text-align]="column.align || 'left'"
                     [disabled]="!isCellEditable(row.source, column)" (click)="$event.stopPropagation()"
                     (input)="onTextInput(row, column, $event)"></textarea>
 
                   <select *ngSwitchCase="'select'" class="cell-input" [value]="getCellValue(row.source, column)"
+                    [style.text-align]="column.align || 'left'"
                     [disabled]="!isCellEditable(row.source, column)" (click)="$event.stopPropagation()"
                     (change)="onSelectChange(row, column, $event)">
                     <option *ngFor="let option of resolveOptions(row.source, column)" [value]="option.value">
@@ -172,7 +169,8 @@
                   <ng-container *ngSwitchDefault>
                     <input *ngIf="isCellEditable(row.source, column)" class="cell-input"
                       [type]="getInputType(row.source, column)" [value]="getCellValue(row.source, column) ?? ''"
-                      [placeholder]="getPlaceholder(row.source, column)" (click)="$event.stopPropagation()"
+                      [placeholder]="getPlaceholder(row.source, column)" [style.text-align]="column.align || 'left'"
+                      (click)="$event.stopPropagation()"
                       (input)="onTextInput(row, column, $event)" />
 
                     <span *ngIf="!isCellEditable(row.source, column)" class="cell-value">
@@ -191,14 +189,6 @@
         </tbody>
       </table>
     </div>
-  </div>
-
-  <div class="table-footer-actions"
-    *ngIf="footerActions.length > 0 && !loading && !errorMessage && flatRows.length > 0">
-    <button *ngFor="let action of footerActions" type="button" class="table-action footer-action"
-      [ngClass]="action.className" [disabled]="isTableActionBusy(action)" (click)="onTableAction(action, $event)">
-      {{ action.label }}
-    </button>
   </div>
 
   <div class="super-table-popup" *ngIf="activePopup" [ngStyle]="getPopupStyle()" (click)="onPopupPanelClick($event)">

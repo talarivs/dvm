@@ -1,13 +1,14 @@
 ﻿.super-table {
   width: 100%;
   position: relative;
+  margin-top: 0;
 }
 
 .table-toolbar {
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 10px;
+  margin-bottom: 5px;
   flex-wrap: wrap;
 }
 
@@ -17,6 +18,10 @@
   gap: 8px;
   align-items: center;
   flex-wrap: wrap;
+}
+
+.toolbar-actions {
+  margin-left: auto;
 }
 
 .control-item {
@@ -58,12 +63,24 @@
   padding: 0 12px;
 }
 
+/* Match table action buttons with the dark-blue table header */
+.table-action,
+.footer-action {
+  background: #0f172a;
+  border-color: #0f172a;
+  color: #f8fafc;
+}
+
 .table-shell {
-  border: 1px solid #d7dee7;
-  border-radius: 14px;
+  border: 2px solid #000000;
+  border-radius: 0;
   background: #ffffff;
-  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+  box-shadow: none;
   overflow: hidden;
+  height: auto;
+  min-height: 0;
+  width: 100%;
+  margin: 0;
 }
 
 .table-footer-actions {
@@ -94,12 +111,15 @@
 
 .table-scroll {
   width: 100%;
-  overflow: auto;
+  overflow: visible;
   background: #ffffff;
+  max-height: none !important;
+  height: auto !important;
 }
 
 .unified-table {
-  width: max-content;
+  width: 100% !important;
+  min-width: 100% !important;
   border-collapse: separate;
   border-spacing: 0;
   table-layout: fixed;
@@ -107,8 +127,8 @@
 
 .unified-table th,
 .unified-table td {
-  border-right: 1px solid #e2e8f0;
-  border-bottom: 1px solid #e2e8f0;
+  border-right: 1px solid #000000;
+  border-bottom: 1px solid #000000;
   padding: 0;
   background: #ffffff;
   vertical-align: middle;
@@ -118,6 +138,15 @@
 .unified-table th:last-child,
 .unified-table td:last-child {
   border-right: none;
+}
+
+/* hide native inner scrollbars if any remain */
+.table-scroll::-webkit-scrollbar {
+  display: none;
+}
+.table-scroll {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 .unified-table th {
@@ -158,18 +187,30 @@
   letter-spacing: 0.01em;
   text-transform: none;
   /* make vertical separators visually continuous into the weightage row */
-  border-right: 1px solid #ffffff;
+  border-right: 1px solid #000000;
+  border-bottom: 2px solid #000000;
 }
 
-/* Make header separators white so they visually align with weightage separators */
+/* Use light separators in dark header so title/column boundaries are clearly visible */
 .unified-table thead th {
-  border-right: 1px solid #ffffff;
+  border-right: 2px solid rgba(198, 194, 194, 0.7);
+  border-bottom: 3px solid rgba(203, 213, 225, 0.9);
 }
 
-/* Ensure frozen edge separators match the white look */
-.unified-table th.frozen-column-edge::after,
+/* Ensure body rows have solid black horizontal separators */
+.unified-table tbody td {
+  border-bottom: 1px solid #000000;
+}
+
+/* Header frozen edge should stay light for visibility on dark background */
+.unified-table th.frozen-column-edge::after {
+  width: 2px;
+  background: rgba(255, 255, 255, 0.45);
+}
+
+/* Body frozen edge remains dark to match body grid lines */
 .unified-table td.frozen-column-edge::after {
-  background: #ffffff;
+  background: #000000;
 }
 
 .weightage-input {
@@ -428,7 +469,7 @@
   right: -1px;
   width: 1px;
   height: 100%;
-  background: #cbd5e1;
+  background: #000000;
   pointer-events: none;
 }
 
