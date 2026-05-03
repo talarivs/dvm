@@ -74,6 +74,16 @@
         "type": "dropdown",
         "isMultiSelect": true
       },
+
+{
+        "name": "Financial year",
+        "key": "pivot_filter",
+        "options": "pivot_filter",
+        "type": "dropdown",
+        "isMultiSelect": true
+      
+      },
+
       {
         "key": "ComparisonView",
         "label": "Comparison View",
@@ -170,14 +180,14 @@
               "expandabile": true,
               "showTotal": false,
               "prop": "name",
-              "width": 220
+              "width": 320
             },
             {
               "name": "Engine Model",
               "expandabile": true,
               "showTotal": true,
               "prop": "name",
-              "width": 85
+              "width": 120
             },
             {
               "name": "Customer Spec",
@@ -190,14 +200,14 @@
               "name": "Total Impact",
               "expandabile": false,
               "prop": "totalImpact",
-              "width": 85,
+              "width": 200,
               "type": "number"
             },
             {
               "name": "Price Change",
               "expandabile": false,
               "prop": "priceChange",
-              "width": 85 ,
+              "width": 200 ,
               "type": "percentage"
             }
           ],

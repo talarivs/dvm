@@ -66,7 +66,7 @@
         "options": "customer_spec",
         "type": "dropdown",
         "isMultiSelect": false,
-        "isfirstOptionDefault": true
+        "isfirstOptionDefault": false
       },
       {
         "name": "AEX",
@@ -74,7 +74,17 @@
         "options": "aex_24_23",
         "type": "dropdown",
         "isMultiSelect": true
+      },
+       {
+        "name": "Financial year",
+        "key": "pivot_filter",
+        "options": "pivot_filter",
+        "type": "dropdown",
+        "isMultiSelect": false,
+        "isfirstOptionDefault": false
       }
+
+
     ]
   },
   "pageContent": [
@@ -101,7 +111,9 @@
             "DBU Imp",
             "DBU Out"
           ],
-          "tooltip": "custom"
+          "tooltip": "custom",
+          "callApiInDefault":false,
+          "mandatoryFilters": ["customer_spec"]
         },
 
         {
@@ -121,7 +133,9 @@
             { "key": "proposed_markup", "label": "Proposed\nMarkup" }
 
           ],
-          "isPagination": true
+          "isPagination": true,
+          "callApiInDefault":false,
+          "mandatoryFilters": ["customer_spec"]
            
         }
       ]

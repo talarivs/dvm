@@ -13,9 +13,26 @@
     "config_path": "assets/dashboard-config/all-charts-theme.json"
     
   },
+<<<<<<< HEAD
     {
 
     "name": "DVM Charts",
+=======
+   {
+    "name": "Europe Impact Report",
+    "icon": "report",
+    "path": "/europe-impact-report",
+    "config_path": "assets/dashboard-config/europe-Impact-report.json"
+  },
+  {
+    "name": "Opportunity Simulator",
+    "icon": "analytics",
+    "path": "/opportunity-simulator",
+    "config_path": "assets/dashboard-config/opportunity-simulator-config.json"
+  },
+  {
+    "name": "CSpec Bridge",
+>>>>>>> 8882e1bb037541304f097b13f43af38afeaf2e15
     "icon": "dashboard",
     "path": "/dvm-charts",
     "config_path": "assets/dashboard-config/detailed_view-light-theme.json"
