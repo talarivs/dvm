@@ -8,7 +8,7 @@ import { ChatComponent } from '@shared-lib/global-components/chat/chat.component
 export const routes: Routes = [
   {
     path: '',
-    redirectTo: 'all-charts',
+    redirectTo: 'all-chart-1',
     pathMatch: 'full',
   },
 
@@ -20,9 +20,26 @@ export const routes: Routes = [
   },
   {
     path: 'all-charts',
+    redirectTo: 'all-chart-1',
+    pathMatch: 'full',
+  },
+  {
+    path: 'all-chart-1',
     component: DashboardComponent,
     canActivate: [AuthGuard],
-    data: { configFile: 'all-charts.json' },
+    data: { configFile: 'all-chart-1.json' },
+  },
+  {
+    path: 'all-chart-2',
+    component: DashboardComponent,
+    canActivate: [AuthGuard],
+    data: { configFile: 'all-chart-2.json' },
+  },
+  {
+    path: 'all-chart-3',
+    component: DashboardComponent,
+    canActivate: [AuthGuard],
+    data: { configFile: 'all-chart-3.json' },
   },
 
    {
@@ -72,6 +89,6 @@ export const routes: Routes = [
   },
   {
     path: '**',
-    redirectTo: 'dashboard',
+    redirectTo: 'all-chart-1',
   },
 ];

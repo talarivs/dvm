@@ -1,3 +1,8 @@
+.number-stats {
+  height: 100%;
+  min-height: 0;
+}
+
 // .card.stat-card combines the Bootstrap .card class + .stat-card class.
 // Need !important to win against .card { background-color: ... !important }
 // in global styles.scss, otherwise stat-card bg defaults to dark on dark themes.
@@ -12,6 +17,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  min-height: 0;
   transition: transform 0.25s ease, box-shadow 0.3s ease;
 
   &:hover {
@@ -28,13 +34,13 @@
   }
 
   .card-title {
-    font-size: calc(0.95rem * var(--dvm-font-scale, 1));
+    font-size: calc(0.88rem * var(--dvm-font-scale, 1));
     font-weight: 500;
     color: var(--dvm-stat-card-title-color, #333);
   }
 
   .card-value {
-    font-size: calc(1.85rem * var(--dvm-font-scale, 1));
+    font-size: calc(1.5rem * var(--dvm-font-scale, 1));
     font-weight: 600;
     color: var(--dvm-stat-card-value-color, #000);
   }
