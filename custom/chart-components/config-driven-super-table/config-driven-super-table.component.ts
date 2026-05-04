@@ -16,6 +16,8 @@ import { ConfigDrivenSuperTableComponent as ParentConfigDrivenSuperTableComponen
 })
 export class ConfigDrivenSuperTableComponent extends ParentConfigDrivenSuperTableComponent {
   private apiWeightageConfig: any = null;
+  private editedRowsByIdentity: Record<string, Record<string, any>> = {};
+  private lastEditedIdentity = '';
 
   get hasWeightageRow(): boolean {
     if ((this.data as any)?.hideWeightageRow === true) {
@@ -769,7 +771,7 @@ export class ConfigDrivenSuperTableComponent extends ParentConfigDrivenSuperTabl
       if (resolved && resolved.type === 'currency') {
         const parsed = this.parseMillionsInput(rawValue);
         if (parsed !== null) {
-          return super.applyCellValue(row, column, parsed);
+          return this.applyCellValue(row, column, parsed);
         }
         return; // ignore invalid input
       }
@@ -791,8 +793,9 @@ export class ConfigDrivenSuperTableComponent extends ParentConfigDrivenSuperTabl
   }
 
   override applyCellValue(row: any, column: any, value: any): any {
-    // TODO: Add your custom logic here
-    return super.applyCellValue(row, column, value);
+    const result = super.applyCellValue(row, column, value);
+    this.trackEditedCell(row, column, value);
+    return result;
   }
 
   override getTooltipText(row: any, column: any): any {
@@ -961,7 +964,15 @@ export class ConfigDrivenSuperTableComponent extends ParentConfigDrivenSuperTabl
   }
 
   override emitTableActionEvent(action: any, response?: any, error?: any): any {
-    // TODO: Add your custom logic here
+    this.applyActionResponseToRows(action, response, error);
+
+    if (!error && action?.refreshTableAfterSuccess === true) {
+      const delayMs = Math.max(0, Number(action?.refreshDelayMs ?? 0));
+      setTimeout(() => {
+        this.loadRows(this.currentFilters);
+      }, delayMs);
+    }
+
     return super.emitTableActionEvent(action, response, error);
   }
 
@@ -971,13 +982,181 @@ export class ConfigDrivenSuperTableComponent extends ParentConfigDrivenSuperTabl
   }
 
   override buildTableActionRequestConfig(action: any): any {
-    // TODO: Add your custom logic here
-    return super.buildTableActionRequestConfig(action);
+    const base = super.buildTableActionRequestConfig(action);
+    const payloadCfg = action?.editedPayload;
+    if (!payloadCfg || payloadCfg.enabled !== true) {
+      return base;
+    }
+
+    const editedRequestData = this.buildEditedRequestData(payloadCfg);
+
+    return {
+      ...base,
+      skipDefaultPayload: true,
+      headers: action?.headers || (this.data as any)?.headers || {},
+      method: action?.method || 'post',
+      customPayload: {
+        requestData: editedRequestData,
+        responseList: [],
+        entity: action?.entity || 'default_entity',
+        workflowId: action?.workflowId || 'default_workflow',
+        endpoints: [
+          {
+            functionName: action?.functionName || 'DefaultService',
+            version: action?.version || '1.0',
+          },
+        ],
+        communicationType: 'rest',
+        version: action?.version || '1.0',
+      },
+    };
+  }
+
+  private trackEditedCell(row: any, column: any, value: any): void {
+    const payloadCfg = this.getEditedPayloadConfig();
+    if (!payloadCfg?.enabled) return;
+
+    const sourceRow = row?.source && typeof row.source === 'object' ? row.source : row;
+    const identityKey = String(payloadCfg.identityKey || 'oem_name');
+    const identityValue = this.getValueByPath(sourceRow, identityKey);
+    if (identityValue === undefined || identityValue === null || identityValue === '') return;
+
+    const identity = String(identityValue);
+    if (!this.editedRowsByIdentity[identity]) {
+      this.editedRowsByIdentity[identity] = {};
+    }
+
+    this.editedRowsByIdentity[identity][String(column?.key || '')] = value;
+    this.editedRowsByIdentity[identity][identityKey] = identityValue;
+    this.lastEditedIdentity = identity;
+  }
+
+  private getEditedPayloadConfig(): any {
+    return (this.data as any)?.editedPayload || null;
+  }
+
+  private buildEditedRequestData(payloadCfg: any): any {
+    const identityKey = String(payloadCfg?.identityKey || 'oem_name');
+    const renameMap = payloadCfg?.rename && typeof payloadCfg.rename === 'object' ? payloadCfg.rename : {};
+    const forceInclude = Array.isArray(payloadCfg?.forceInclude)
+      ? payloadCfg.forceInclude.map((k: any) => String(k))
+      : [identityKey];
+    const includeEditedOnly = payloadCfg?.includeEditedOnly !== false;
+    const mode = String(payloadCfg?.mode || 'single').toLowerCase();
+
+    const identities = Object.keys(this.editedRowsByIdentity);
+    if (identities.length === 0) {
+      return {};
+    }
+
+    const sourceRows = Array.isArray(this.rawRows) ? this.rawRows : [];
+    const sourceByIdentity: Record<string, any> = {};
+    sourceRows.forEach((r: any) => {
+      const idVal = this.getValueByPath(r, identityKey);
+      if (idVal !== undefined && idVal !== null && String(idVal) !== '') {
+        sourceByIdentity[String(idVal)] = r;
+      }
+    });
+
+    const buildOne = (identity: string): any => {
+      const edited = this.editedRowsByIdentity[identity] || {};
+      const source = sourceByIdentity[identity] || {};
+      const payload: any = {};
+
+      Object.keys(edited).forEach((key: string) => {
+        if (!key) return;
+        const outKey = String(renameMap[key] || key);
+        payload[outKey] = edited[key];
+      });
+
+      forceInclude.forEach((key: string) => {
+        const outKey = String(renameMap[key] || key);
+        if (payload[outKey] !== undefined) return;
+        const value = edited[key] !== undefined ? edited[key] : this.getValueByPath(source, key);
+        if (value !== undefined) payload[outKey] = value;
+      });
+
+      if (!includeEditedOnly && Array.isArray(payloadCfg?.include)) {
+        payloadCfg.include.forEach((key: any) => {
+          const srcKey = String(key);
+          const outKey = String(renameMap[srcKey] || srcKey);
+          if (payload[outKey] !== undefined) return;
+          const value = this.getValueByPath(source, srcKey);
+          if (value !== undefined) payload[outKey] = value;
+        });
+      }
+
+      return payload;
+    };
+
+    if (mode === 'rows' || mode === 'array') {
+      return identities.map((identity) => buildOne(identity));
+    }
+
+    const identity = this.lastEditedIdentity && this.editedRowsByIdentity[this.lastEditedIdentity]
+      ? this.lastEditedIdentity
+      : identities[identities.length - 1];
+    return buildOne(identity);
   }
 
   override resolveTableActionResponse(action: any, response: any): any {
     // TODO: Add your custom logic here
     return super.resolveTableActionResponse(action, response);
+  }
+
+  private applyActionResponseToRows(action: any, response?: any, error?: any): void {
+    if (error) return;
+    const shouldApply = action?.applyResponseToTable === true;
+    if (!shouldApply) return;
+
+    const wrappedRows = this.getValueByPath(response, 'responseList.0.data');
+    const responseRows = Array.isArray(response)
+      ? response
+      : Array.isArray(wrappedRows)
+        ? wrappedRows
+        : response && typeof response === 'object'
+          ? [response]
+          : [];
+    if (responseRows.length === 0) return;
+
+    const payloadCfg = action?.editedPayload || this.getEditedPayloadConfig() || {};
+    const identityKey = String(payloadCfg?.identityKey || 'oem_name');
+
+    const byIdentity: Record<string, any> = {};
+    responseRows.forEach((r: any) => {
+      const id = this.getValueByPath(r, identityKey);
+      if (id !== undefined && id !== null && String(id) !== '') {
+        byIdentity[String(id)] = r;
+      }
+    });
+
+    const hasIdentityRows = Object.keys(byIdentity).length > 0;
+    const fallbackIdentity = this.lastEditedIdentity;
+
+    const rawRows = Array.isArray(this.rawRows) ? this.rawRows : [];
+    this.rawRows = rawRows.map((row: any) => {
+      const id = this.getValueByPath(row, identityKey);
+      let incoming: any = null;
+
+      if (id !== undefined && id !== null && String(id) !== '' && hasIdentityRows) {
+        incoming = byIdentity[String(id)] || null;
+      }
+
+      // Fallback: when API returns only recalculated fields (e.g., weighted_score)
+      // without identity key, apply response to the last edited row for single mode.
+      if (!incoming && !hasIdentityRows && fallbackIdentity && String(id) === String(fallbackIdentity)) {
+        incoming = responseRows[0];
+      }
+
+      if (!incoming) return row;
+      return {
+        ...row,
+        ...incoming,
+      };
+    });
+
+    this.rebuildTableModel();
+    this.cdr.markForCheck();
   }
 
   override getCellActions(row: any, column: any): any {
