@@ -96,6 +96,8 @@ const NON_FOCUS_WIDGET_TYPES = new Set<string>([
   'range-bidirectional-slider',
   'entity-table',
   'entity-form',
+  'button',
+  'landing-module-card',
 ]);
 
 @Component({
