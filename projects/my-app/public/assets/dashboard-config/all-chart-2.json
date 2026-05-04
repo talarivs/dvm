@@ -51,6 +51,8 @@
     ]
   },
   "pageContent": [
+    
+    
     {
       "id": "row1",
       "columns": [
@@ -744,6 +746,30 @@
           "isMultiSelect": true
         }
       ]
+    },
+    {
+      "id": "row0",
+    "columns": [
+      {
+        "widgetId": "module-ebu",
+        "type": "landing-module-card",
+        "label": "EBU",
+        "icon": "assets/icons/ibu.png",
+        "navigateTo": "/all-chart-1",
+        "class": "col-12 col-md-6 col-lg-2",
+        "heightLg": "2vh"
+      },
+      {
+        "widgetId": "module-power",
+        "type": "landing-module-card",
+        "label": "Power Systems",
+        "icon": "assets/icons/power_systems.png",
+        "navigateTo": "/all-chart-3",
+        "class": "col-12 col-md-6 col-lg-2",
+        "heightLg": "1vh"
+      }
+    ]
+  
     }
   ]
 }
