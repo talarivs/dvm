@@ -417,6 +417,7 @@
             "functionName": "QuoteDetailsSummaryService",
             "version": "1",
             "apiUrl": "assets/dropdown-filtering-configs/filters.json",
+            "method": "get",
             "content": [
               {
                 "key": "region",
@@ -1342,6 +1343,7 @@
           "class": "col-12 col-md-12 col-sm-12 col-lg-12",
           "height": "50vh",
           "apiUrl": "assets/charts-config/multi-series-bar-line-combo-chart-config.json",
+          "method":"get",
           "chartConfig": {
             "enableFlatArrayResponse": true,
             "enableQuarterYearAxis": true,
