@@ -42,13 +42,14 @@
 .action-btn,
 .popup-close,
 .toggle-btn,
-.popup-trigger {
+.popup-trigger,
+.footer-action {
   border: 1px solid #cbd5e1;
   border-radius: 8px;
   background: #fff;
   color: #0f172a;
   cursor: pointer;
-  font-size: calc(12px * var(--dvm-font-scale, 1));
+  font-size: calc(20px * var(--dvm-font-scale, 1));
 }
 
 .control-select {
@@ -93,6 +94,10 @@
 
 .footer-action {
   min-width: 120px;
+}
+
+.footer-action {
+  font-size: calc(20px * var(--dvm-font-scale, 1));
 }
 
 .table-state {
@@ -221,15 +226,20 @@
   background: #a1a3a9;
   color: #ffffff;
   font-weight: 900;
+  font-size: calc(20px * var(--dvm-font-scale, 1));
+  padding: 12px 16px;
 }
 
 .unified-table .score-row .score-label-cell {
   background: #555863;
-  
+  font-size: calc(25px * var(--dvm-font-scale, 1));
+  padding: 12px 16px;
 }
 
 .unified-table .score-row .cell-value {
   color: #ffffff;
+  font-size: inherit;
+  font-weight: 900;
 }
 
 /* Header frozen edge should stay light for visibility on dark background */
