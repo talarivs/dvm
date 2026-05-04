@@ -291,9 +291,42 @@
             "defaultExpandedLevel": 3
           },
           "freezePane": {
-            "topRows": 0,
+            "topRows": -1,
             "leftColumns": 1,
             "topRowHeight": 100
+          },
+          "mergeCells": {
+            "enabled": true,
+            "ranges": [
+              {
+                "rowIndex": 0,
+                "columnKey": "account",
+                "colSpan": 3,
+                "className": "merge-demo-cell"
+              },
+              {
+                "rowKey": "id",
+                "rowValue": "root-na",
+                "columnKey": "q1Revenue",
+                "colSpan": 4,
+                "className": "merge-demo-cell"
+              }
+            ],
+            "rules": [
+              {
+                "columns": [
+                  "region"
+                ],
+                "direction": "vertical",
+                "matchBy": [
+                  "region"
+                ],
+                "includeGroupRows": false,
+                "matchDepth": false,
+                "minSpan": 2,
+                "className": "merge-demo-cell"
+              }
+            ]
           },
           "rowEditableKey": "isEditable",
           "selectionEventName": "superTableSelection",
