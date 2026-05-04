@@ -98,10 +98,17 @@
   z-index: 40;
   width: 30px;
   height: 30px;
-  border: 1px solid #cbd5e1;
+  // Pull from card + content tokens so the button blends with the card it
+  // sits on. Light themes keep the original white-on-slate-border look via
+  // fallbacks; dark themes get a dark button with a light icon. Icon color
+  // uses --dvm-content-text (the dashboard body-text token) instead of
+  // --dvm-card-header-text — the latter is white on light themes (because
+  // card headers are dark blue), which made the icon invisible on the
+  // white button bg.
+  border: 1px solid var(--dvm-card-border-color, #cbd5e1);
   border-radius: 6px;
-  background: #ffffff;
-  color: #1f2937;
+  background: var(--dvm-card-bg, #ffffff);
+  color: var(--dvm-content-text, #1f2937);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -110,14 +117,19 @@
 }
 
 .focus-mode-toggle:hover {
-  border-color: #2563eb;
-  color: #2563eb;
+  // Keep the brand-blue accent on hover; both light and dark themes share
+  // this affordance so the icon "lights up" on intent.
+  border-color: var(--dvm-btn-primary-bg, #2563eb);
+  color: var(--dvm-btn-primary-bg, #2563eb);
 }
 
 .focus-mode-toggle.active {
-  border-color: #2563eb;
-  background: #eff6ff;
-  color: #1d4ed8;
+  border-color: var(--dvm-btn-primary-bg, #2563eb);
+  // Active bg leans on the legend-active token (a translucent accent that
+  // every theme already calibrates) so the button reads as "engaged"
+  // without hardcoding a bright `#eff6ff` panel for dark themes.
+  background: var(--dvm-legend-active-bg, #eff6ff);
+  color: var(--dvm-btn-primary-bg, #1d4ed8);
 }
 
 .focus-mode-toggle .material-icons {
@@ -140,7 +152,9 @@
   height: 100vh;
   margin: 0;
   padding: 12px;
-  background: #ffffff;
+  // Fullscreen background follows the dashboard content bg so entering focus
+  // mode on a dark theme doesn't flash the whole viewport white.
+  background: var(--dvm-content-bg, #ffffff);
   overflow: auto;
 }
 
