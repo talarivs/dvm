@@ -149,6 +149,7 @@
           "functionName": "SalesByRegionDonut",
           "version": "1.0",
           "apiUrl": "assets/charts-config/donut.json",
+          "method":"get",
           "categoryKey": "abo_group_name_c",
           "valueKey": "net_sales",
           "filterKey": "region",
