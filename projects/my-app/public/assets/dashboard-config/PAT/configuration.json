@@ -81,7 +81,7 @@
             {
               
               "key": "saveOemPositioning",
-              "label": "Refresh WL Score",
+              "label": "Save Weightage",
               "eventName": "oemPositioningFooterAction",
               "apiUrl": "/spriced/platform",
               "functionName": "ScoringconfigurationupdateService",
