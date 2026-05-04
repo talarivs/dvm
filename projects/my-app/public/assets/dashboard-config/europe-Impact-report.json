@@ -1,5 +1,8 @@
 {
+<<<<<<< HEAD
     "screenFloating": true,
+=======
+>>>>>>> 8882e1bb037541304f097b13f43af38afeaf2e15
     "dashboard-name": "Europe Impact Report",
     "filters": {
         "apiUrl": "/off_highway/dashboard/drop-down/europe",
@@ -75,6 +78,16 @@
                 "isMultiSelect": true
             },
             {
+<<<<<<< HEAD
+=======
+                "name": "Financial year",
+                "key": "impact_slection",
+                "options": "impact_slection",
+                "type": "dropdown",
+                "isMultiSelect": true
+            },
+            {
+>>>>>>> 8882e1bb037541304f097b13f43af38afeaf2e15
                 "key": "download",
                 "label": "downlaod",
                 "type": "icon",
@@ -92,11 +105,27 @@
                     "type": "drill-down",
                     "title": "Opprtunity by Segment and Customer",
                     "class": "col-12 col-md-10 col-sm-12 col-lg-12",
+<<<<<<< HEAD
                     "freezeColumn": true,
                     "freezeRow": true,
                     "apiUrl": "/off_highway/dashboard/EuropeImpactReport",
                     "headers": [
                         {
+=======
+                    "apiUrl": "/off_highway/dashboard/EuropeImpactReport",
+                    "headers": [
+                        {
+                            "name": "Bill-to-Code-Name",
+                            "expandabile": true,
+                            "showTotal": false,
+                            "prop": "name",
+                            "width": 220,
+                            "fixed": true,
+                            "alignment": "start",
+                            "frozenLeft":true
+                        },
+                        {
+>>>>>>> 8882e1bb037541304f097b13f43af38afeaf2e15
                             "name": "Customer Name",
                             "expandabile": true,
                             "showTotal": false,
@@ -140,12 +169,23 @@
                             "alignment": "center"
                         },
                         {
+<<<<<<< HEAD
                             "name": "2026 EBU Discount %",
                             "expandabile": false,
                             "prop": "2026_EBU_DiscountPct",
                             "width": 200,
                             "type": "percentage",
                             "alignment": "center"
+=======
+                            "name": "2026 Max. EBU Discount %",
+                            "expandabile": false,
+                            "prop": "2026_EBU_DiscountPct",
+                            "width": 240,
+                            "type": "percentage",
+                            "alignment": "center",
+                            "infoIcon": true,
+                            "infoText": "Maximum applicable Discount for 2026."
+>>>>>>> 8882e1bb037541304f097b13f43af38afeaf2e15
                         },
                         {
                             "name": "EBU Net Change %",
@@ -216,17 +256,45 @@
                             "infoText": "All numbers are weighted average per unit numbers"
                         },
                         {
+<<<<<<< HEAD
                             "name": "2024 and 2025 Qty",
                             "expandabile": false,
                             "prop": "2024_2025_Qty",
+=======
+                            "name": "2024 Qty",
+                            "expandabile": false,
+                            "prop": "2024_Qty",
+>>>>>>> 8882e1bb037541304f097b13f43af38afeaf2e15
                             "width": 200,
                             "type": "number",
                             "alignment": "center"
                         },
                         {
+<<<<<<< HEAD
                             "name": "2024 and 2025 Sales",
                             "expandabile": false,
                             "prop": "sales_cs_so_2024",
+=======
+                            "name": "2024 Sales",
+                            "expandabile": false,
+                            "prop": "2024_Sales",
+                            "width": 200,
+                            "type": "number",
+                            "alignment": "center"
+                        },
+                        {
+                            "name": "2025 Qty",
+                            "expandabile": false,
+                            "prop": "2025_Qty",
+                            "width": 200,
+                            "type": "number",
+                            "alignment": "center"
+                        },
+                        {
+                            "name": "2025 Sales",
+                            "expandabile": false,
+                            "prop": "2025_Sales",
+>>>>>>> 8882e1bb037541304f097b13f43af38afeaf2e15
                             "width": 200,
                             "type": "number",
                             "alignment": "center"

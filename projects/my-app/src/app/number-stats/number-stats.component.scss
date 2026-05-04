@@ -44,4 +44,16 @@
     font-weight: 600;
     color: var(--dvm-stat-card-value-color, #000);
   }
+
+  .card-value-or-error {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3rem; // Ensures stable height
+  }
+
+  .stat-error-icon {
+    font-size: 1.5rem;
+    color: #fb7d75;
+  }
 }

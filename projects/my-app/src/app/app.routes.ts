@@ -61,6 +61,12 @@ export const routes: Routes = [
     canActivate: [AuthGuard],
     data: { configFile: 'psbu_sales_overview.json' },
   },
+   {
+    path: 'europe-impact-report',
+    component: DashboardComponent,
+    canActivate: [AuthGuard],
+    data: { configFile: 'europe-Impact-report.json' },
+  },
   {
     path: 'dvm-charts_dark-theme',
     component: DashboardComponent,

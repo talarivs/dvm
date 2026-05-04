@@ -18,9 +18,14 @@
     "path": "/all-chart-3",
     "config_path": "assets/dashboard-config/all-chart-3.json"
   },
-    {
-
-    "name": "DVM Charts",
+  {
+    "name": "Opportunity Simulator",
+    "icon": "analytics",
+    "path": "/opportunity-simulator",
+    "config_path": "assets/dashboard-config/opportunity-simulator-config.json"
+  },
+  {
+    "name": "CSpec Bridge",
     "icon": "dashboard",
     "path": "/dvm-charts",
     "config_path": "assets/dashboard-config/detailed_view-light-theme.json"

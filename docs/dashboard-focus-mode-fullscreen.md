@@ -138,19 +138,72 @@ After focus enter/exit, component calls:
 
 This integrates with existing dashboard/chart resize observers so ECharts recalculates size for fullscreen and restore transitions.
 
-## 10) Safety and edge handling
+## 10) How fullscreen visual scaling works
+Originally, focus mode only resized the chart container. That made the widget fill the screen, but line thickness, axis text, legend text, symbol size, and similar ECharts visuals still looked like a normal dashboard card.
+
+The fullscreen improvement keeps the same reflow trigger, but extends the responsive service so it also scales chart visuals.
+
+Main logic in `ResponsiveLayoutService`:
+- Base scale still comes from the existing responsive logic:
+  - tablet shrink
+  - Windows/browser zoom compensation
+  - large / TV screen font scaling
+- Fullscreen adds one more scale factor when a chart is inside `document.fullscreenElement`
+
+Formula used:
+```ts
+focusScale = sqrt(fullscreenArea / baselineArea)
+```
+
+Where:
+- `fullscreenArea = width * height` of the fullscreen widget
+- `baselineArea = 1280 * 720`
+- result is clamped to a safe range (`1.15` to `1.9`)
+
+Why `sqrt(areaRatio)` was chosen:
+- Fullscreen is a 2D size increase, not just a width increase
+- if area becomes 4x larger, visual weight should feel about 2x larger, not 4x larger
+- this gives a more natural “use the space” effect
+
+Final effective scale:
+```ts
+effectiveScale = baseScale * focusScale
+```
+
+What gets scaled for ECharts:
+- title text
+- legend text, item width, item height, and gap
+- tooltip text and padding
+- axis label text and axis name gap
+- line widths
+- bar widths
+- symbol sizes
+- label lines
+- markPoint / markLine / markArea labels
+- common emphasis and itemStyle stroke/shadow values
+
+What gets scaled for CSS-based UI:
+- the fullscreen widget gets its own local `--dvm-font-scale`
+- this lets card headers and other CSS-driven text grow too, not only ECharts internals
+
+Important design decision:
+- scaling is handled centrally in `ResponsiveLayoutService`
+- chart components still only react to reflow
+- this keeps the behavior shared across line, bar, pie, treemap, waterfall, and other ECharts-based widgets
+
+## 11) Safety and edge handling
 - If focus config is turned off at runtime, active fullscreen is closed.
 - If focused widget disappears after config reload, fullscreen is closed.
 - If browser blocks fullscreen request, error is caught and state is reset.
 - Drag/resize interaction is ended before entering fullscreen.
 
-## 11) Usage checklist
+## 12) Usage checklist
 1. Enable in dashboard JSON (`focusMode`).
 2. Open dashboard.
 3. Click expand icon on supported chart.
 4. Exit using same icon or `Esc`.
 
-## 12) Quick troubleshooting
+## 13) Quick troubleshooting
 - Icon not visible:
   - Check `focusMode.enabled`.
   - Check `includeTypes`/`excludeTypes`.
@@ -160,7 +213,7 @@ This integrates with existing dashboard/chart resize observers so ECharts recalc
 - Does not close with `Esc`:
   - Verify `fullscreenchange` and `keydown.escape` listeners are present.
 
-## 13) Generic Fix Guide: Tooltip Not Working In Fullscreen
+## 14) Generic Fix Guide: Tooltip Not Working In Fullscreen
 Use this checklist for any chart type when tooltip works in normal mode but fails in Focus Mode.
 
 ### A) Check tooltip target behavior

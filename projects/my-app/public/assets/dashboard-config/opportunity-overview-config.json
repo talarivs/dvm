@@ -75,6 +75,17 @@
         "isMultiSelect": false
 
       },
+
+    {
+        "name": "Financial Year",
+        "key": "pivot_filter",
+        "options": "pivot_filter",
+        "type": "dropdown",
+        "isMultiSelect": true
+
+      },
+
+
       {
         "apiUrl": "assets/dropdown-filtering-configs/pricing-strategy-config.json",
         "name": "Pricing Strategy",
