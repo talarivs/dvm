@@ -699,8 +699,30 @@ export class ConfigDrivenSuperTableComponent extends ParentConfigDrivenSuperTabl
   }
 
   override getHeaderCellStyle(cell: any, rowIndex: any): any {
-    // TODO: Add your custom logic here
-    return super.getHeaderCellStyle(cell, rowIndex + this.headerRowOffset);
+    const style = super.getHeaderCellStyle(cell, rowIndex + this.headerRowOffset);
+    style['text-align'] = 'center';
+
+    const parseFontSize = (value: any): number => {
+      const direct = Number(value);
+      if (Number.isFinite(direct)) return direct;
+      if (typeof value === 'string') {
+        const parsed = parseFloat(value);
+        if (Number.isFinite(parsed)) return parsed;
+      }
+      return NaN;
+    };
+
+    const perColumnHeaderFontSize = parseFontSize(cell?.column?.headerFontSize);
+    const widgetHeaderFontSize = parseFontSize((this.data as any)?.headerFontSize);
+    const headerFontSize = Number.isFinite(perColumnHeaderFontSize)
+      ? perColumnHeaderFontSize
+      : widgetHeaderFontSize;
+
+    if (Number.isFinite(headerFontSize) && headerFontSize > 0) {
+      style['font-size'] = `${headerFontSize}px`;
+    }
+
+    return style;
   }
 
   override getBodyCellStyle(row: any, rowIndex: any, column: any, colIndex: any): any {
@@ -864,9 +886,9 @@ export class ConfigDrivenSuperTableComponent extends ParentConfigDrivenSuperTabl
     const rawDisplay = super.getDisplayValue(row, column);
     try {
       const resolved = (this as any).getResolvedCellConfig?.(row, column) || column;
+      const rawValue = super.getCellValue(row, column);
       if (resolved && resolved.type === 'currency') {
-        const raw = super.getCellValue(row, column);
-        const num = Number(raw);
+        const num = Number(rawValue);
         if (Number.isFinite(num)) return this.formatMillions(num);
         // if underlying value is a string already formatted, try parsing it
         const parsed = this.parseMillionsInput(String(rawDisplay));
@@ -874,8 +896,31 @@ export class ConfigDrivenSuperTableComponent extends ParentConfigDrivenSuperTabl
       }
 
       // Reusable key: set "showPercentage": true on any column to append % in display.
-      if (this.shouldShowPercentage(row, column, resolved)) {
+      const showPercentage = this.shouldShowPercentage(row, column, resolved);
+      if (showPercentage) {
         return this.formatWithPercentage(rawDisplay);
+      }
+
+      const configuredColumn = Array.isArray((this.data as any)?.columns)
+        ? (this.data as any).columns.find((col: any) => String(col?.key || '') === String(column?.key || ''))
+        : null;
+      const configuredPlaces = (resolved as any)?.decimalPlaces
+        ?? (configuredColumn as any)?.decimalPlaces
+        ?? (this.data as any)?.decimalPlaces;
+      const parsedPlaces = Number(configuredPlaces);
+      const hasDecimalConfig = Number.isFinite(parsedPlaces) && parsedPlaces >= 0;
+      if (
+        hasDecimalConfig
+        && rawValue !== undefined
+        && rawValue !== null
+        && rawValue !== ''
+        && this.isNumeric(rawValue)
+        && resolved?.type !== 'checkbox'
+        && resolved?.type !== 'select'
+        && resolved?.type !== 'image'
+        && resolved?.type !== 'chart'
+      ) {
+        return Number(rawValue).toFixed(Math.floor(parsedPlaces));
       }
     } catch (e) {
       // fall back to default

@@ -182,6 +182,7 @@
               "width": 80,
               "align": "center",
               "type": "heatmap",
+              "decimalPlaces": 2,
               "heatmapConfig": {
                 "min": 0,
                 "max": 8,

@@ -218,13 +218,18 @@
 }
 
 .unified-table .score-row td {
-  background: #7d7f83;
-  color: #f8fafc;
-  font-weight: 700;
+  background: #a1a3a9;
+  color: #ffffff;
+  font-weight: 900;
 }
 
 .unified-table .score-row .score-label-cell {
-  background: #3f4044;
+  background: #555863;
+  
+}
+
+.unified-table .score-row .cell-value {
+  color: #ffffff;
 }
 
 /* Header frozen edge should stay light for visibility on dark background */
@@ -342,11 +347,18 @@
 .cell-input {
   width: 100%;
   min-height: 32px;
-  border: 1px solid #cbd5e1;
+  border: 1px solid rgba(15, 23, 42, 0.2);
   border-radius: 8px;
-  background: #fff;
+  background: transparent;
   padding: 4px 8px;
   box-sizing: border-box;
+}
+
+/* Editable inputs should blend with cell background (including heatmap cells) */
+.editable-cell .cell-input,
+.editable-cell .cell-textarea,
+.editable-cell select.cell-input {
+  background: transparent;
 }
 
 .cell-textarea {

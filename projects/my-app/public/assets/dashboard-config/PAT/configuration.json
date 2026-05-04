@@ -62,6 +62,7 @@
           "tableHeight": "400vh",
           "rowHeight": 52,
           "headerRowHeight": 52,
+          "headerFontSize": 16,
           "editable": false,
           "hideColumnTitleRow": true,
           "hideWeightageRow": true,
@@ -91,6 +92,7 @@
               "method": "post",
               "applyResponseToTable": true,
               "refreshTableAfterSuccess": true,
+              "align": "center",
               "refreshDelayMs": 4000,
               "editedPayload": {
                 "enabled": true,
@@ -112,16 +114,17 @@
               "label": "",
               "width": 20,
               "type": "text",
-              "align": "center",
-              "sticky": "left"
+              "align": "center"
+              
             },
             {
               "key": "weightage",
               "editable": true,
               "label": "",
               "width": 10,
-              "type": "number",
+               "type": "number",
               "align": "center"
+             
             },
             {
               "key": "value_9",
@@ -193,7 +196,8 @@
           "method": "post",
           "rowsPath": "responseList.0.data",
           "disableAutoChartFromText": true,
-          "editable": false,
+
+          "editable": true,
           "columns": [
             {
               "key": "OEM Positioning",

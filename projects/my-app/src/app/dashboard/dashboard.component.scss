@@ -19,6 +19,11 @@
   margin-bottom: 14px;
 }
 
+/* Add vertical gap between dashboard rows in normal mode */
+.dashboard-content:not(.no-scroll-content) .chart-row + .chart-row {
+  margin-top: 16px;
+}
+
 // Ensure card bodies have responsive padding
 :host ::ng-deep .card-body {
   padding: clamp(0.5rem, 1vw, 1rem);
@@ -44,6 +49,10 @@
   :host ::ng-deep .card-body {
     padding: 4px 6px;
   }
+
+  .dashboard-content:not(.no-scroll-content) .chart-row + .chart-row {
+    margin-top: 10px;
+  }
 }
 
 // ── Tablet: moderate spacing ──
@@ -61,6 +70,10 @@
     font-size: 1rem;
     margin-bottom: 6px;
     margin-top: 6px;
+  }
+
+  .dashboard-content:not(.no-scroll-content) .chart-row + .chart-row {
+    margin-top: 12px;
   }
 }
 
