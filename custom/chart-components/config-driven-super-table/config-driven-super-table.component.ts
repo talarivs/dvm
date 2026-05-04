@@ -35,6 +35,58 @@ export class ConfigDrivenSuperTableComponent extends ParentConfigDrivenSuperTabl
     return Array.isArray(actions) ? actions : [];
   }
 
+  private get tableDecorations(): any {
+    const cfg = (this.data as any)?.tableDecorations;
+    return cfg && typeof cfg === 'object' ? cfg : {};
+  }
+
+  get showCriteriaBand(): boolean {
+    return this.tableDecorations?.criteriaBand?.enabled === true;
+  }
+
+  get criteriaBandLabel(): string {
+    return String(this.tableDecorations?.criteriaBand?.label || 'Criteria');
+  }
+
+  get criteriaBandWidthPx(): number {
+    const value = Number(this.tableDecorations?.criteriaBand?.width || 180);
+    return Number.isFinite(value) && value > 0 ? value : 180;
+  }
+
+  get criteriaBandHeightPx(): number {
+    const rows = Array.isArray(this.flatRows) ? this.flatRows.length : 0;
+    const footerRows = this.showBottomScoreRow ? 1 : 0;
+    return (rows + footerRows) * Number(this.rowHeight || 52);
+  }
+
+  get showBottomScoreRow(): boolean {
+    return this.tableDecorations?.bottomScoreRow?.enabled === true;
+  }
+
+  get bottomScoreLabel(): string {
+    return String(this.tableDecorations?.bottomScoreRow?.label || 'Score');
+  }
+
+  get bottomScoreLabelColspan(): number {
+    const configured = Number(this.tableDecorations?.bottomScoreRow?.labelColspan || 1);
+    const visibleCount = Array.isArray(this.visibleColumns) ? this.visibleColumns.length : 0;
+    if (!Number.isFinite(configured) || configured < 1) return 1;
+    return Math.min(Math.floor(configured), Math.max(1, visibleCount - 1));
+  }
+
+  get bottomScoreValues(): string[] {
+    const configured = this.tableDecorations?.bottomScoreRow?.values;
+    const values = Array.isArray(configured) ? configured.map((item: any) => String(item)) : [];
+
+    const visibleCount = Array.isArray(this.visibleColumns) ? this.visibleColumns.length : 0;
+    const slots = Math.max(0, visibleCount - this.bottomScoreLabelColspan);
+    if (slots === 0) return [];
+
+    const output = values.slice(0, slots);
+    while (output.length < slots) output.push('');
+    return output;
+  }
+
   get weightageCells(): Array<any> {
     const groups = this.getConfiguredColumnGroups();
     const visibleColumns = Array.isArray(this.visibleColumns) ? this.visibleColumns : [];
@@ -309,7 +361,96 @@ export class ConfigDrivenSuperTableComponent extends ParentConfigDrivenSuperTabl
 
   override extractRows(response: any): any {
     this.apiWeightageConfig = this.extractWeightageFromResponse(response);
-    return super.extractRows(response);
+    const rows = super.extractRows(response);
+    return this.normalizeScoringConfigurationRows(rows);
+  }
+
+  private getScoringMappingConfig(): any {
+    const cfg = (this.data as any)?.scoringMapping;
+    return cfg && typeof cfg === 'object' ? cfg : null;
+  }
+
+  private normalizeScoringConfigurationRows(rows: any): any {
+    if (!Array.isArray(rows) || rows.length === 0) return rows;
+
+    const mapping = this.getScoringMappingConfig();
+    if (!mapping?.enabled) return rows;
+
+    const factorKey = String(mapping.factorKey || 'Factor');
+    const metricNameKey = String(mapping.metricNameKey || 'Metric_Name');
+    const weightageKey = String(mapping.weightageKey || 'Weightage');
+    const valuesKey = String(mapping.valuesKey || 'Values');
+    const scoreKey = String(mapping.scoreKey || 'score');
+    const labelKey = String(mapping.labelKey || 'category_label');
+
+    const outputKeys = mapping.outputKeys && typeof mapping.outputKeys === 'object' ? mapping.outputKeys : {};
+    const factorOutputKey = String(outputKeys.factor || 'factor');
+    const weightageOutputKey = String(outputKeys.weightage || 'weightage');
+
+    const scoreColumnMap = mapping.scoreColumnMap && typeof mapping.scoreColumnMap === 'object'
+      ? mapping.scoreColumnMap
+      : {
+          '9': String(outputKeys.value9 || 'value_9'),
+          '3': String(outputKeys.value3 || 'value_3'),
+          '1': String(outputKeys.value1 || 'value_1'),
+          '0': String(outputKeys.value0 || 'value_0'),
+        };
+
+    const hasValuesArray = rows.some((row: any) => Array.isArray(this.getValueByPath(row, valuesKey)));
+    if (!hasValuesArray) return rows;
+
+    const mappedRows = rows.map((row: any) => {
+      const values = this.getValueByPath(row, valuesKey);
+      const valueItems = Array.isArray(values) ? values : [];
+      const scoreToLabel: Record<string, any> = {};
+
+      valueItems.forEach((item: any) => {
+        const rawScore = this.getValueByPath(item, scoreKey);
+        if (rawScore === undefined || rawScore === null || rawScore === '') return;
+
+        const numericScore = Number(rawScore);
+        const normalizedScore = Number.isFinite(numericScore) ? String(numericScore) : String(rawScore);
+        scoreToLabel[normalizedScore] = this.getValueByPath(item, labelKey) ?? '';
+      });
+
+      const mapped: any = {
+        ...row,
+        [factorOutputKey]: this.getValueByPath(row, factorKey) ?? this.getValueByPath(row, metricNameKey) ?? '',
+        [weightageOutputKey]: this.getValueByPath(row, weightageKey) ?? '',
+      };
+
+      Object.keys(scoreColumnMap).forEach((score: string) => {
+        const outKey = String(scoreColumnMap[score] || '').trim();
+        if (!outKey) return;
+        mapped[outKey] = scoreToLabel[score] ?? '';
+      });
+
+      return mapped;
+    });
+
+    const factorOrder = Array.isArray(mapping.factorOrder)
+      ? mapping.factorOrder.map((item: any) => String(item).toLowerCase())
+      : [];
+    if (factorOrder.length === 0) return mappedRows;
+
+    const rankByFactor: Record<string, number> = {};
+    factorOrder.forEach((name: string, index: number) => {
+      rankByFactor[name] = index;
+    });
+
+    return mappedRows.sort((left: any, right: any) => {
+      const leftFactor = String(left?.[factorOutputKey] ?? '').toLowerCase();
+      const rightFactor = String(right?.[factorOutputKey] ?? '').toLowerCase();
+      const leftRank = rankByFactor[leftFactor];
+      const rightRank = rankByFactor[rightFactor];
+
+      const hasLeftRank = Number.isFinite(leftRank);
+      const hasRightRank = Number.isFinite(rightRank);
+      if (hasLeftRank && hasRightRank) return leftRank - rightRank;
+      if (hasLeftRank) return -1;
+      if (hasRightRank) return 1;
+      return 0;
+    });
   }
 
   override applyRowGrouping(rows: any): any {
@@ -652,7 +793,15 @@ export class ConfigDrivenSuperTableComponent extends ParentConfigDrivenSuperTabl
   }
 
   override resolveCellType(row: any, column: any): any {
-    // TODO: Add your custom logic here
+    const resolved = this.getResolvedCellConfig(row, column);
+    if (resolved?.type === 'serial') return 'serial';
+
+    const disableAutoChartFromText = (this.data as any)?.disableAutoChartFromText === true
+      || resolved?.forceText === true;
+    if (disableAutoChartFromText) {
+      return resolved?.type || 'text';
+    }
+
     return super.resolveCellType(row, column);
   }
 

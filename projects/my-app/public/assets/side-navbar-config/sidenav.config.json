@@ -21,11 +21,11 @@
       "path": "/oem_positioning",
       "config_path": "assets/dashboard-config/PAT/oem_positioning.json"
     },
-       {
-      "name": "All Charts",
+     {
+      "name": "Configuration",
       "icon": "dashboard",
-      "path": "/all-charts",
-      "config_path": "assets/dashboard-config/all-charts.json"
+      "path": "/configuration",
+      "config_path": "assets/dashboard-config/PAT/configuration.json"
     }
     ]
   },

@@ -45,7 +45,14 @@
       {{ emptyStateMessage }}
     </div>
 
-    <div class="table-scroll" *ngIf="!loading && !errorMessage && flatRows.length > 0" [style.max-height]="tableHeight">
+    <div class="table-scroll" *ngIf="!loading && !errorMessage && flatRows.length > 0" [style.max-height]="tableHeight"
+      [style.margin-left.px]="showCriteriaBand ? criteriaBandWidthPx : 0">
+      <div class="criteria-band" *ngIf="showCriteriaBand" [style.width.px]="criteriaBandWidthPx"
+        [style.height.px]="criteriaBandHeightPx" [style.left.px]="-criteriaBandWidthPx"
+        [style.top.px]="getHeaderStackHeight()">
+        <span>{{ criteriaBandLabel }}</span>
+      </div>
+
       <table class="unified-table" [style.width]="tableMinWidth" [style.min-width]="tableMinWidth" #tableRoot>
         <colgroup>
           <col *ngFor="let column of visibleColumns; trackBy: trackByColumn" [style.width]="column.widthCss"
@@ -183,6 +190,20 @@
                   (click)="togglePopup(row, column, $event)">
                   i
                 </button>
+              </div>
+            </td>
+          </tr>
+
+          <tr *ngIf="showBottomScoreRow" class="score-row">
+            <td class="score-label-cell" [attr.colspan]="bottomScoreLabelColspan">
+              <div class="cell-content" style="justify-content: center; text-align: center;">
+                <span class="cell-value">{{ bottomScoreLabel }}</span>
+              </div>
+            </td>
+
+            <td *ngFor="let value of bottomScoreValues" class="score-value-cell">
+              <div class="cell-content" style="justify-content: center; text-align: center;">
+                <span class="cell-value">{{ value }}</span>
               </div>
             </td>
           </tr>
