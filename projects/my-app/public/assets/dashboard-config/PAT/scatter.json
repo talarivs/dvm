@@ -1,0 +1,97 @@
+{
+            "dashboard-name": "OEM Price Comparison",
+            "filters": {
+                "apiUrl": "",
+                "content": []
+            },
+            "pageContent": [
+                {
+                    "id": "row1",
+                    "columns": [
+                        {
+                            "widgetId": "widget-configurable-multi-series-scatter-chart",
+                            "type": "multi-series-scatter-chart",
+                            "title": "OEM Price Positioning",
+                            "class": "col-12 col-md-12 col-sm-12 col-lg-12",
+                            "height": "60vh",
+                            "apiUrl": "/spriced/platform",
+                            "method": "post",
+                           "defaultRequestData": {
+                                         "uuid": null
+                             },
+                            "filterKey": "category",
+                            "xAxis": "category",
+                            "chartConfig": {
+                                "categoryKey": "category",
+                                "valueKey": "value",
+                                "seriesKey": "series",
+                                "customerKey": "customer",
+                                "oemKey": "oem",
+                                "labelKey": "label",
+                                "showPointLabels": false,
+                                "symbolSize": 12,
+                                "symbols": [
+                                    "circle",
+                                    "rect",
+                                    "triangle",
+                                    "diamond",
+                                    "pin",
+                                    "arrow",
+                                    "roundRect"
+                                ],
+                                "yAxis": {
+                                    "name": "Y1 %",
+                                    "min": -30,
+                                    "max": 30,
+                                    "suffix": "%"
+                                },
+                                "yAxis2": {},
+                                "xAxis": {
+                                    "showVerticalLines": true,
+                                    "verticalLineColor": "#d8dee4",
+                                    "verticalLineType": "solid"
+                                },
+                                "tooltip": {
+                                    "autoCapitalizeKeys": true,
+                                    "fields": [
+                                        {
+                                            "key": "_category",
+                                            "label": "Category"
+                                        },
+                                        {
+                                            "key": "_series",
+                                            "label": "Customer/OEM"
+                                        },
+                                        {
+                                            "key": "_value",
+                                            "label": "Y1",
+                                            "suffix": "%"
+                                        },
+                                        {
+                                            "key": "_customer",
+                                            "label": "Customer"
+                                        },
+                                        {
+                                            "key": "_oem",
+                                            "label": "OEM"
+                                        }
+                                    ]
+                                },
+                                "colorSyncEnabled": true
+                            },
+                            "filterListener": [],
+                            "enableColorConsistency": true,
+                            "enableLegendClick": true,
+                            "legendKey": "series",
+                            "legendListener": [],
+                            "enableLabelClick": true,
+                            "labelKey": "category",
+                            "labelListener": [],
+                            "isMultiSelect": true,
+                            "functionName": "OempricepositioningcomparisonService",
+                            "version": "1.0"
+                        }
+                    ]
+                }
+            ]
+        }

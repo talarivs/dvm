@@ -9,12 +9,7 @@
       "path": "/login",
       "config_path": "assets/dashboard-config/PAT/login_page.json"
     },
-      {
-        "name": "Revenue Overview",
-        "icon": "dashboard",
-        "path": "/revenue",
-        "config_path": "assets/dashboard-config/PAT/revenue.json"
-      },
+     
       {
       "name": "OEM Positioning",
       "icon": "dashboard",
@@ -26,7 +21,19 @@
       "icon": "dashboard",
       "path": "/configuration",
       "config_path": "assets/dashboard-config/PAT/configuration.json"
-    }
+    },  
+    {
+        "name": "Revenue Overview",
+        "icon": "dashboard",
+        "path": "/revenue",
+        "config_path": "assets/dashboard-config/PAT/revenue.json"
+      },
+       {
+        "name": "Scatter Chart",
+        "icon": "dashboard",
+        "path": "/scatter",
+        "config_path": "assets/dashboard-config/PAT/scatter.json"
+      }
     ]
   },
     

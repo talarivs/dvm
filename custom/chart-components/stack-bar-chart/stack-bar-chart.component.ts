@@ -66,6 +66,21 @@ export class StackBarChartComponent extends ParentStackBarChartComponent {
   protected override initChart(chartData: any): void {
     if (!chartData) return;
 
+    // If a specific height is provided in widget config, apply it with `!important`
+    // to override global stylesheet rules that use `!important` variables.
+    try {
+      const id = this.data?.widgetId;
+      const h = this.data?.height;
+      if (id && h) {
+        const el = document.getElementById(id);
+        if (el && el.style) {
+          el.style.setProperty('height', String(h), 'important');
+        }
+      }
+    } catch (e) {
+      // ignore
+    }
+
     const config = this.data?.chartConfig || {};
     let categories: string[] = [];
     let seriesData: any[] = [];
@@ -236,6 +251,18 @@ export class StackBarChartComponent extends ParentStackBarChartComponent {
       // Set gaps between bars
       option.barCategoryGap = '10%';
       option.barGap = '20%';
+      const configuredMinInsideLabelPercent = Number(
+        this.data?.chartConfig?.insideLabelMinPercent ?? this.data?.insideLabelMinPercent ?? 7
+      );
+      const minInsideLabelPercent = Number.isFinite(configuredMinInsideLabelPercent)
+        ? Math.max(0, configuredMinInsideLabelPercent)
+        : 7;
+      const configuredMinInsideBarRatio = Number(
+        this.data?.chartConfig?.insideLabelMinBarRatio ?? this.data?.insideLabelMinBarRatio ?? 0
+      );
+      const minInsideBarRatio = Number.isFinite(configuredMinInsideBarRatio)
+        ? Math.max(0, configuredMinInsideBarRatio)
+        : 0;
       const seriesList: any[] = option.series || [];
       const pointsCount = seriesList[0]?.data?.length || 0;
       const totals: number[] = [];
@@ -249,6 +276,7 @@ export class StackBarChartComponent extends ParentStackBarChartComponent {
         }
         totals.push(sum);
       }
+      const maxTotal = totals.length ? Math.max(...totals, 0) : 0;
 
       // Add percentage labels inside each bar (per data point) based on totals
       try {
@@ -257,11 +285,15 @@ export class StackBarChartComponent extends ParentStackBarChartComponent {
             const raw = (typeof d === 'object') ? (Number(d.value ?? d.val ?? 0) || 0) : (Number(d) || 0);
             const total = totals[idx] || 0;
             const pct = total > 0 ? Math.round((raw / total) * 100) : 0;
+            const barRatio = maxTotal > 0 ? (raw / maxTotal) : 0;
             // keep existing object properties if present
             const base = (typeof d === 'object') ? { ...d, value: raw } : { value: raw };
             // add label per point
             base.label = {
-              show: raw > 0 && total > 0,
+              show: raw > 0
+                && total > 0
+                && pct >= minInsideLabelPercent
+                && barRatio >= minInsideBarRatio,
               position: 'inside',
               formatter: pct + '%',
               color: '#ffffff',

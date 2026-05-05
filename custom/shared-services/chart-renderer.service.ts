@@ -101,7 +101,7 @@ export class ChartRendererService {
       case 'waterfall-chart':
         component = WaterfallChartComponent;
         break;
-      case 'Multi-series-scatter-chart':
+      case 'multi-series-scatter-chart':
         component = ConfigurableMultiSeriesScatterChartComponent;
             break;
       case 'multi-series-bar-line-combo-chart':
