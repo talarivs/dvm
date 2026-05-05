@@ -1,4 +1,4 @@
-﻿<div class="super-table">
+<div class="super-table">
   <div class="table-toolbar" *ngIf="controls.length > 0 || tableActions.length > 0 || footerActions.length > 0">
     <div class="toolbar-controls" *ngIf="controls.length > 0">
       <ng-container *ngFor="let control of controls">
@@ -45,14 +45,18 @@
       {{ emptyStateMessage }}
     </div>
 
-    <div class="table-scroll" *ngIf="!loading && !errorMessage && flatRows.length > 0" [style.max-height]="tableHeight"
-      [style.margin-left.px]="showCriteriaBand ? criteriaBandWidthPx : 0">
-      <div class="criteria-band" *ngIf="showCriteriaBand" [style.width.px]="criteriaBandWidthPx"
-        [style.height.px]="criteriaBandHeightPx" [style.left.px]="-criteriaBandWidthPx"
-        [style.top.px]="getHeaderStackHeight()">
-        <span>{{ criteriaBandLabel }}</span>
-      </div>
+    <div class="criteria-band" *ngIf="!loading && !errorMessage && flatRows.length > 0 && showCriteriaBand" 
+      [style.width.px]="criteriaBandWidthPx"
+      [style.height.px]="criteriaBandHeightPx" 
+      [style.left.px]="0"
+      [style.top.px]="getHeaderStackHeight()">
+      <span>{{ criteriaBandLabel }}</span>
+    </div>
 
+    <div class="table-scroll" *ngIf="!loading && !errorMessage && flatRows.length > 0" [style.max-height]="tableHeight"
+      [style.margin-left.px]="showCriteriaBand ? criteriaBandWidthPx : 0"
+      [style.width]="showCriteriaBand ? 'calc(100% - ' + criteriaBandWidthPx + 'px)' : '100%'">
+      
       <table class="unified-table" [style.width]="tableMinWidth" [style.min-width]="tableMinWidth" #tableRoot>
         <colgroup>
           <col *ngFor="let column of visibleColumns; trackBy: trackByColumn" [style.width]="column.widthCss"

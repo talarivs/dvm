@@ -1,4 +1,4 @@
-﻿.super-table {
+.super-table {
   width: 100%;
   position: relative;
   margin-top: 0;
@@ -73,6 +73,7 @@
 }
 
 .table-shell {
+  position: relative;
   border: 2px solid #000000;
   border-radius: 0;
   background: #1b2841;
@@ -111,12 +112,25 @@
 }
 
 .table-state.error {
-  color: #b91c1c;
+  color: #ef4444;
+}
+
+.criteria-band {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: calc(20px * var(--dvm-font-scale, 1));
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  z-index: 100;
+  text-transform: uppercase;
 }
 
 .table-scroll {
   width: 100%;
-  overflow: visible;
+  overflow-x: auto;
   background: #1b2841;
   max-height: none !important;
   height: auto !important;

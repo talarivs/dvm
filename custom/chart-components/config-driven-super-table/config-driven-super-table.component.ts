@@ -499,8 +499,29 @@ export class ConfigDrivenSuperTableComponent extends ParentConfigDrivenSuperTabl
   }
 
   override buildVisibleColumns(columns: any): any {
-    // TODO: Add your custom logic here
-    return super.buildVisibleColumns(columns);
+    const parentColumns = super.buildVisibleColumns(columns);
+    return parentColumns.map((col: any) => {
+      const original = columns.find((c: any) => c.key === col.key);
+      if (!original) return col;
+      
+      const widthVal = original.width || original.minWidth;
+      const minWidthVal = original.minWidth || original.width;
+      
+      const isCustomCss = (val: any) => typeof val === 'string' && (val.includes('%') || val.includes('vw') || val === 'auto');
+      
+      if (isCustomCss(widthVal)) {
+        col.widthCss = widthVal;
+      }
+      if (isCustomCss(minWidthVal)) {
+        col.minWidthCss = minWidthVal;
+      }
+      
+      // Also allow overriding pixel min-widths if responsiveness is desired
+      if (original.responsive) {
+         col.minWidthCss = '0px';
+      }
+      return col;
+    });
   }
 
   override computeMinTableWidth(): any {
