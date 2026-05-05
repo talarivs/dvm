@@ -49,7 +49,14 @@
                                 "xAxis": {
                                     "showVerticalLines": true,
                                     "verticalLineColor": "#d8dee4",
-                                    "verticalLineType": "solid"
+                                    "verticalLineType": "solid",
+                                    "axisLabel": {
+                                        "width": 92,
+                                        "overflow": "breakAll",
+                                        "hideOverlap": false,
+                                        "lineHeight": 14,
+                                        "margin": 12
+                                    }
                                 },
                                 "tooltip": {
                                     "autoCapitalizeKeys": true,
