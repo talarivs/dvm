@@ -40,9 +40,9 @@
                                     "roundRect"
                                 ],
                                 "yAxis": {
-                                    "name": "Y1 %",
-                                    "min": -30,
-                                    "max": 30,
+                                    "name": "%Premium vs Komasatsu Price",
+                                    "min": -100,
+                                    "max": 100,
                                     "suffix": "%"
                                 },
                                 "yAxis2": {},
