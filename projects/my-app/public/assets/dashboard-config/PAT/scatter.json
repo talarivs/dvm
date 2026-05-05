@@ -13,7 +13,7 @@
                             "type": "multi-series-scatter-chart",
                             "title": "OEM Price Positioning",
                             "class": "col-12 col-md-12 col-sm-12 col-lg-12",
-                            "height": "60vh",
+                            "height": "68vh",
                             "apiUrl": "/spriced/platform",
                             "method": "post",
                            "defaultRequestData": {
@@ -41,8 +41,8 @@
                                 ],
                                 "yAxis": {
                                     "name": "%Premium vs Komasatsu Price",
-                                    "min": -100,
-                                    "max": 100,
+                                    "min": -25,
+                                    "max": 80,
                                     "suffix": "%"
                                 },
                                 "yAxis2": {},
