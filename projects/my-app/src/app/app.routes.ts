@@ -67,6 +67,12 @@ export const routes: Routes = [
     canActivate: [AuthGuard],
     data: { configFile: 'PAT/configuration.json' },
   },
+   {
+    path: 'scatter',
+    component: DashboardComponent,
+    canActivate: [AuthGuard],
+    data: { configFile: 'PAT/scatter.json' },
+  },
    
 
   {

@@ -86,7 +86,7 @@
             {
               "key": "Contractual Share of Wallet",
               "label": "",
-              "width": 60,
+              "width": 170,
               "type": "text",
               "align": "center",
               "editable": true
@@ -108,7 +108,7 @@
             {
               "key": "im_revenue_score",
               "label": "",
-              "width": 70,
+              "width": 40,
               "type": "number",
               "align": "center"
             },
@@ -145,7 +145,7 @@
             {
               "key": "Future Potential",
               "label": "",
-              "width": 100,
+              "width": 80,
               "align": "center",
               "type": "badge",
               "editable": true,
