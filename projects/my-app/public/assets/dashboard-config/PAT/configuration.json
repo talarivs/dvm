@@ -196,6 +196,7 @@
           "method": "post",
           "rowsPath": "responseList.0.data",
           "disableAutoChartFromText": true,
+          "defaultSort": { "key": "Wt.Score", "direction": "asc" },
 
           "editable": true,
           "columns": [

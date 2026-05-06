@@ -24,6 +24,7 @@
           "version": "1.0",
           "method": "post",
           "rowsPath": "responseList.0.data",
+          "defaultSort": { "key": "weighted_score", "direction": "desc" },
           "height": "20vh",
           "tableHeight": "100vh",
           "rowHeight": 52,
@@ -47,7 +48,7 @@
             {
               
               "key": "saveOemPositioning",
-              "label": "Refresh WL Score",
+              "label": "Refresh WT Score",
               "eventName": "oemPositioningFooterAction",
               "apiUrl": "/spriced/platform",
               "functionName": "OempositioningmatrixupdationService",
@@ -178,7 +179,7 @@
             },
             {
               "key": "weighted_score",
-              "label": "WL Score",
+              "label": "WT Score",
               "width": 80,
               "align": "center",
               "type": "heatmap",
@@ -215,7 +216,7 @@
             },
             {
               "key": "avgCMRevenue",
-              "label": "Avg CM (IM+EBU) Revenue (2023-25)",
+              "label": "Avg CMI (IM+EBU) Revenue (2023-25)",
               "columns": ["Avg CMI Revenue", "cmi_revenue_score"]
             },
             {
@@ -234,7 +235,7 @@
               "columns": ["Margin %", "margin_score"]
             },
             {
-              "label": "WL Score",
+              "label": "WT Score",
               "columns": ["weighted_score"]
             },
             {

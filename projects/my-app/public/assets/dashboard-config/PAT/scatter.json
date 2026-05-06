@@ -40,7 +40,7 @@
                                     "roundRect"
                                 ],
                                 "yAxis": {
-                                    "name": "%Premium vs Komasatsu Price",
+                                    "name": "%Premium vs Komastsu Price",
                                     "min": -25,
                                     "max": 80,
                                     "suffix": "%"
@@ -71,16 +71,8 @@
                                         },
                                         {
                                             "key": "_value",
-                                            "label": "Y1",
+                                            "label": "%premium",
                                             "suffix": "%"
-                                        },
-                                        {
-                                            "key": "_customer",
-                                            "label": "Customer"
-                                        },
-                                        {
-                                            "key": "_oem",
-                                            "label": "OEM"
                                         }
                                     ]
                                 },
