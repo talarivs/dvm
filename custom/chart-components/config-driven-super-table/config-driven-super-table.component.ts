@@ -200,7 +200,13 @@ export class ConfigDrivenSuperTableComponent extends ParentConfigDrivenSuperTabl
     const millions = num / 1e6;
     if (!Number.isFinite(millions)) return '';
     if (Math.abs(millions) >= 10) return `$${Math.round(millions)}M`;
-    if (Math.abs(millions) >= 1) return `$${millions.toFixed(1)}M`;
+    if (Math.abs(millions) >= 1) {
+      if (millions % 1 === 0) {
+        return `$${Math.round(millions)}M`;
+      } else {
+        return `$${millions.toFixed(1)}M`;
+      }
+    }
     return `$${millions.toFixed(2)}M`;
   }
 
@@ -751,6 +757,13 @@ export class ConfigDrivenSuperTableComponent extends ParentConfigDrivenSuperTabl
     try {
       const rowData = row?.source || row;
       const resolved = this.getResolvedCellConfig(rowData, column);
+
+      if (this.shouldWrap(rowData, column)) {
+        style['height'] = 'auto';
+        style['min-height'] = `${this.rowHeight}px`;
+        style['vertical-align'] = 'top';
+      }
+
       if (resolved?.type === 'heatmap') {
         const rawValue = this.getCellValue(rowData, column);
         const numericValue = Number(rawValue);
@@ -774,6 +787,11 @@ export class ConfigDrivenSuperTableComponent extends ParentConfigDrivenSuperTabl
       // fall back to base style
     }
     return style;
+  }
+
+  shouldWrap(row: any, column: any): boolean {
+    const resolved = this.getResolvedCellConfig(row, column);
+    return resolved?.wrap === true || column?.wrap === true;
   }
 
   private getWlScoreRowColor(rowData: any): string | null {
@@ -905,9 +923,11 @@ export class ConfigDrivenSuperTableComponent extends ParentConfigDrivenSuperTabl
 
   override getDisplayValue(row: any, column: any): any {
     const rawDisplay = super.getDisplayValue(row, column);
+    let resolved: any;
+    let rawValue: any;
     try {
-      const resolved = (this as any).getResolvedCellConfig?.(row, column) || column;
-      const rawValue = super.getCellValue(row, column);
+      resolved = (this as any).getResolvedCellConfig?.(row, column) || column;
+      rawValue = super.getCellValue(row, column);
       if (resolved && resolved.type === 'currency') {
         const num = Number(rawValue);
         if (Number.isFinite(num)) return this.formatMillions(num);
@@ -946,6 +966,15 @@ export class ConfigDrivenSuperTableComponent extends ParentConfigDrivenSuperTabl
     } catch (e) {
       // fall back to default
     }
+
+    // Round decimal values to 2 places by default for numeric values
+    if (this.isNumeric(rawValue) && resolved?.type !== 'currency' && resolved?.type !== 'checkbox' && resolved?.type !== 'select') {
+      const num = Number(rawValue);
+      if (Number.isFinite(num) && num % 1 !== 0) { // has decimals
+        return num.toFixed(2);
+      }
+    }
+
     return rawDisplay;
   }
 

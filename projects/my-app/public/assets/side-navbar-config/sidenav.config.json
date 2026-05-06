@@ -29,7 +29,7 @@
         "config_path": "assets/dashboard-config/PAT/revenue.json"
       },
        {
-        "name": "Scatter Chart",
+        "name": "OEM Price Positioning",
         "icon": "dashboard",
         "path": "/scatter",
         "config_path": "assets/dashboard-config/PAT/scatter.json"
