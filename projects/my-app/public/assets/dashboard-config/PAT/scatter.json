@@ -29,7 +29,7 @@
                                 "oemKey": "oem",
                                 "labelKey": "label",
                                 "showPointLabels": false,
-                                "symbolSize": 12,
+                                "symbolSize": 14,
                                 "symbols": [
                                     "circle",
                                     "rect",
@@ -40,7 +40,7 @@
                                     "roundRect"
                                 ],
                                 "yAxis": {
-                                    "name": "%Premium vs Komastsu Price",
+                                    "name": "%Premium vs Komatsu Price",
                                     "min": -25,
                                     "max": 80,
                                     "suffix": "%"
