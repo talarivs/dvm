@@ -394,6 +394,31 @@
   text-overflow: ellipsis;
 }
 
+.wrap-text .cell-content {
+  align-items: flex-start;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  white-space: normal;
+}
+
+.wrap-text .cell-value,
+.wrap-text .cell-link,
+.wrap-text .checkbox-editor {
+  display: block;
+  flex: 1 1 0;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  line-break: anywhere;
+}
+
 .cell-input {
   width: 100%;
   min-height: 32px;

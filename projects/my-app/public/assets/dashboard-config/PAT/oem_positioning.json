@@ -193,9 +193,11 @@
             {
               "key": "oem_positioning",
               "label": "OEM Positioning",
-              "width": 220,
+              "width": 180,
               "type": "text",
-              "align": "left"
+              "align": "left",
+              "wrapText": true
+
             }
           ],
           "columnGroups": [

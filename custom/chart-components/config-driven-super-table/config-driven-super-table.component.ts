@@ -7,6 +7,8 @@ import { CommonModule } from '@angular/common';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { ConfigDrivenSuperTableComponent as ParentConfigDrivenSuperTableComponent, SuperDynamicChartHostComponent as SharedSuperDynamicChartHostComponent } from '@shared-lib/chart-components/config-driven-super-table/config-driven-super-table.component';
 
+const WRAP_DEBUG_KEY = 'PAT_WRAP_DEBUG_OEM_POSITIONING';
+
 @Component({
   selector: 'app-config-driven-super-table',
   standalone: true,
@@ -18,6 +20,7 @@ export class ConfigDrivenSuperTableComponent extends ParentConfigDrivenSuperTabl
   private apiWeightageConfig: any = null;
   private editedRowsByIdentity: Record<string, Record<string, any>> = {};
   private lastEditedIdentity = '';
+  private wrapDebugSequence = 0;
 
   get hasWeightageRow(): boolean {
     if ((this.data as any)?.hideWeightageRow === true) {
@@ -321,8 +324,10 @@ export class ConfigDrivenSuperTableComponent extends ParentConfigDrivenSuperTabl
   }
 
   override rebuildTableModel(): any {
-    // TODO: Add your custom logic here
-    return super.rebuildTableModel();
+    const result = super.rebuildTableModel();
+    this.logWrapDebug('model');
+    setTimeout(() => this.logWrapDebug('dom'), 0);
+    return result;
   }
 
   override initializeControlValues(): any {
@@ -500,8 +505,14 @@ export class ConfigDrivenSuperTableComponent extends ParentConfigDrivenSuperTabl
   }
 
   override normalizeColumn(column: any, index: any): any {
-    // TODO: Add your custom logic here
-    return super.normalizeColumn(column, index);
+    const normalized: any = super.normalizeColumn(column, index);
+    const source: any = column || {};
+    return {
+      ...normalized,
+      wrapText: source.wrapText ?? source.textWrap ?? source.wrap ?? normalized.wrapText ?? false,
+      textWrap: source.textWrap ?? normalized.textWrap,
+      wrap: source.wrap ?? normalized.wrap,
+    };
   }
 
   override buildVisibleColumns(columns: any): any {
@@ -791,7 +802,73 @@ export class ConfigDrivenSuperTableComponent extends ParentConfigDrivenSuperTabl
 
   shouldWrap(row: any, column: any): boolean {
     const resolved = this.getResolvedCellConfig(row, column);
-    return resolved?.wrap === true || column?.wrap === true;
+    return resolved?.wrapText === true
+      || resolved?.textWrap === true
+      || resolved?.wrap === true
+      || column?.wrapText === true
+      || column?.textWrap === true
+      || column?.wrap === true;
+  }
+
+  private logWrapDebug(stage: 'model' | 'dom'): void {
+    try {
+      const oemColumnIndex = (this.visibleColumns || []).findIndex((column: any) => String(column?.key || '') === 'oem_positioning');
+      if (oemColumnIndex < 0) return;
+
+      const configColumn = Array.isArray((this.data as any)?.columns)
+        ? (this.data as any).columns.find((column: any) => String(column?.key || '') === 'oem_positioning')
+        : null;
+      const renderColumn = this.visibleColumns[oemColumnIndex] as any;
+      const firstRow = Array.isArray(this.flatRows) && this.flatRows.length > 0 ? this.flatRows[0] : null;
+      const firstValue = firstRow ? this.getDisplayValue(firstRow.source, renderColumn) : '';
+      const classFromModel = firstRow ? this.getCellClass(firstRow, 0, renderColumn, oemColumnIndex) : '';
+
+      const payload: any = {
+        sequence: ++this.wrapDebugSequence,
+        stage,
+        component: 'custom/config-driven-super-table',
+        widgetId: (this.data as any)?.widgetId,
+        columnIndex: oemColumnIndex,
+        configWrapText: configColumn?.wrapText,
+        configTextWrap: configColumn?.textWrap,
+        configWrap: configColumn?.wrap,
+        renderWrapText: renderColumn?.wrapText,
+        renderTextWrap: renderColumn?.textWrap,
+        renderWrap: renderColumn?.wrap,
+        classFromModel,
+        firstValue,
+      };
+
+      if (stage === 'dom') {
+        const firstBodyRow = this.tableRef?.nativeElement?.querySelector('tbody tr:not(.score-row)') as HTMLTableRowElement | null;
+        const cell = firstBodyRow?.children?.[oemColumnIndex] as HTMLElement | undefined;
+        const valueElement = cell?.querySelector('.cell-value') as HTMLElement | null;
+        const valueStyle = valueElement ? window.getComputedStyle(valueElement) : null;
+        payload.dom = {
+          tdClass: cell?.className || '',
+          tdWidth: cell?.getBoundingClientRect().width || 0,
+          hasWrapClass: cell?.classList.contains('wrap-text') || false,
+          valueText: valueElement?.textContent?.trim() || '',
+          valueClientWidth: valueElement?.clientWidth || 0,
+          valueScrollWidth: valueElement?.scrollWidth || 0,
+          overflowsX: valueElement ? valueElement.scrollWidth > valueElement.clientWidth + 1 : false,
+          valueClientHeight: valueElement?.clientHeight || 0,
+          valueScrollHeight: valueElement?.scrollHeight || 0,
+          overflowsY: valueElement ? valueElement.scrollHeight > valueElement.clientHeight + 1 : false,
+          whiteSpace: valueStyle?.whiteSpace || '',
+          overflowWrap: valueStyle?.overflowWrap || '',
+          wordBreak: valueStyle?.wordBreak || '',
+          lineBreak: valueStyle?.lineBreak || '',
+          overflow: valueStyle?.overflow || '',
+          textOverflow: valueStyle?.textOverflow || '',
+          display: valueStyle?.display || '',
+        };
+      }
+
+      console.info(`[${WRAP_DEBUG_KEY}]`, payload);
+    } catch (error) {
+      console.warn(`[${WRAP_DEBUG_KEY}] debug logger failed`, error);
+    }
   }
 
   private getWlScoreRowColor(rowData: any): string | null {
@@ -844,8 +921,13 @@ export class ConfigDrivenSuperTableComponent extends ParentConfigDrivenSuperTabl
   }
 
   override getCellClass(row: any, rowIndex: any, column: any, colIndex: any): any {
-    // TODO: Add your custom logic here
-    return super.getCellClass(row, rowIndex, column, colIndex);
+    const baseClass = String(super.getCellClass(row, rowIndex, column, colIndex) || '');
+    const rowData = row?.source || row;
+    const classNames = [
+      ...baseClass.split(/\s+/),
+      this.shouldWrap(rowData, column) ? 'wrap-text' : '',
+    ].filter(Boolean);
+    return Array.from(new Set(classNames)).join(' ');
   }
 
   override getIndentPadding(depth: any): any {
