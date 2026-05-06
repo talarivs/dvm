@@ -292,6 +292,25 @@ git push
 | `npm run create-new-app <name>` | Create new app from template |
 
 
+## Sync Shared to Custom Override
+
+Use the commands below to sync methods (including method argument changes) from DVM shared components to custom overrides.
+
+```bash
+# 1. Check override safety before writing
+npm run override-safety:check
+
+# 2. Write/update safe override files
+npm run override-safety:write
+
+# 3A. Sync one specific override component
+npm run sync-override-component -- <component-name>
+
+# 3B. Sync all override components
+npm run sync-override-components
+```
+
+
 
 ## Project Structure
 

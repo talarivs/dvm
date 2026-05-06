@@ -4,12 +4,14 @@ import {
   ElementRef,
   HostBinding,
   HostListener,
+  inject,
   OnDestroy,
   OnInit,
   ViewChild,
 } from '@angular/core';
 import { HttpClientModule } from '@angular/common/http';
 import { CommonModule } from '@angular/common';
+import { MatTooltipModule } from '@angular/material/tooltip';
 import { ActivatedRoute } from '@angular/router';
 import { Subscription, of } from 'rxjs';
 import { switchMap, tap } from 'rxjs/operators';
@@ -94,6 +96,8 @@ const NON_FOCUS_WIDGET_TYPES = new Set<string>([
   'range-bidirectional-slider',
   'entity-table',
   'entity-form',
+  'button',
+  'landing-module-card',
 ]);
 
 @Component({
@@ -104,6 +108,7 @@ const NON_FOCUS_WIDGET_TYPES = new Set<string>([
     CommonModule,
     GlobalFilterComponent,
     CapitalCasePipe,
+    MatTooltipModule,
   ],
   standalone: true,
   templateUrl: './dashboard.component.html',
@@ -161,6 +166,7 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
   };
 
   private subs = new Subscription();
+  private layoutService = inject(LayoutService);
   /** Untouched response from the most recent loadCharts/loadDashboardFromApi.
    *  Held so the LayoutService can reshape its pageContent on layout switches
    *  without re-fetching the dashboard. */
@@ -227,7 +233,6 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
     private platformService: PlatformService,
     private responsiveLayoutService: ResponsiveLayoutService,
     private themeService: ThemeService,
-    private layoutService: LayoutService,
   ) { }
 
   ngOnInit(): void {
@@ -349,6 +354,17 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
         next: (config: any) => {
           if (!config) return;
           this.originalDashboardConfig = config;
+          // Per-dashboard layout: tell the service which dashboard is active
+          // (sourceKey = appId here) and what its JSON-declared default is,
+          // so the resolved layout reflects this dashboard's saved pick or
+          // its `layoutId` field. Must precede applyDashboardWithLayout —
+          // the resulting activeLayoutId$ emission also fires the layout
+          // subscription, but the signature check makes the second pass a
+          // no-op.
+          this.layoutService.setActiveDashboardKey(
+            this.sourceKey,
+            config?.layoutId ?? null,
+          );
           this.applyDashboardWithLayout(config);
         },
         error: (err) =>
@@ -388,6 +404,11 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
       )
       .subscribe((response) => {
         this.originalDashboardConfig = response;
+        // Per-dashboard layout — see loadDashboardFromApi for the rationale.
+        this.layoutService.setActiveDashboardKey(
+          this.sourceKey,
+          response?.layoutId ?? null,
+        );
         this.applyDashboardWithLayout(response);
       });
 

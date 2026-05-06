@@ -1,5 +1,6 @@
 {
   "name": "high-contrast",
+  "overlayBg": "rgba(0, 0, 0, 0.78)",
   "layout": {
     "sidebar": {
       "bg": "#000000",
@@ -77,13 +78,24 @@
     "commonBg": "#000000",
     "nonCommonBg": "#1a1a1a",
     "frozenBg": "#000000",
-    "frozenBorderColor": "#ffffff"
+    "frozenBorderColor": "#ffffff",
+    "selectedBg": "#ffff00",
+    "selectedText": "#000000",
+    "selectedHoverBg": "rgba(255, 255, 0, 0.4)",
+    "cellHoverBg": "rgba(255, 255, 0, 0.25)",
+    "resizeHandleBg": "rgba(255, 255, 0, 0.4)",
+    "resizeHandleLine": "#ffff00",
+    "resizeHandleLineHover": "#ffffff",
+    "collapsedBg": "#1a1a1a",
+    "collapsedHoverBg": "#333333"
   },
   "filter": {
     "bg": "#000000",
     "borderColor": "#ffffff",
     "text": "#ffffff",
-    "iconColor": "#ffff00"
+    "iconColor": "#ffff00",
+    "optionHoverBg": "#ffff00",
+    "optionHoverText": "#000000"
   },
   "statCard": {
     "bg": "#000000",

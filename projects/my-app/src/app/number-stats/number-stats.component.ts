@@ -1,14 +1,17 @@
-import { CommonModule, NgStyle } from '@angular/common';
+import { CommonModule } from '@angular/common';
 import { AfterViewInit, Component, Input, OnDestroy } from '@angular/core';
-import { Subject, Subscription, switchMap, takeUntil } from 'rxjs';
+import { Subject, Subscription, switchMap, takeUntil, of } from 'rxjs';
+
 import { CustomPayloadService } from '../shared/dashboard-payload-services/custom-payload.service';
 import { GlobalFilterService } from '@shared-lib/shared-services/global-filter-service';
-import { formatStat } from '@shared-lib/utils/format.utils';
+import { formatStat, snakeCaseToTitleCase } from '@shared-lib/utils/format.utils';
+
+import { MatIconModule } from '@angular/material/icon';
 
 @Component({
   selector: 'app-number-stats',
   standalone: true,
-  imports: [NgStyle, CommonModule],
+  imports: [CommonModule, MatIconModule],
   templateUrl: './number-stats.component.html',
   styleUrl: './number-stats.component.scss'
 })
@@ -17,6 +20,8 @@ export class NumberStatsComponent implements AfterViewInit, OnDestroy {
   stat!: string;
   private filterSub!: Subscription;
   private unSubscribe$: Subject<void> = new Subject();
+  public hasError = false;
+  public errorMessage = '';
 
   constructor(
     private configService: CustomPayloadService,
@@ -36,14 +41,55 @@ export class NumberStatsComponent implements AfterViewInit, OnDestroy {
     this.globalFilterService.filter$
       .pipe(
         takeUntil(this.unSubscribe$),
-        switchMap((filters) => this.loadStat(filters))
+        switchMap((filters) => {
+          if (this.data.callApiInDefault === false) {
+            let mandatoryFiltersSelected = true;
+            let missingMandatoryFilterNames: string[] = [];
+
+            if (this.data.mandatoryFilters && this.data.mandatoryFilters.length > 0) {
+              for (const mandatoryFilterKey of this.data.mandatoryFilters) {
+                const filterValue = filters.queryParams[mandatoryFilterKey] || filters.requestParams[mandatoryFilterKey];
+                if (!filterValue || filterValue.length === 0) {
+                  mandatoryFiltersSelected = false;
+                  missingMandatoryFilterNames.push(snakeCaseToTitleCase(mandatoryFilterKey));
+                }
+              }
+            }
+
+            if (!mandatoryFiltersSelected) {
+              this.hasError = true;
+              this.errorMessage = `Please select ${missingMandatoryFilterNames.join(' and ')} to see the data.`;
+              return of(null);
+            }
+          }
+          this.hasError = false;
+          return this.loadStat(filters);
+        })
       )
-      .subscribe({
-        next: (res: any) => this.updateStat(res),
-        error: (err: any) => {
-          console.error('Error loading stat:', err);
-        },
-      });
+    .subscribe({
+  next: (res: any) => {
+    if (res === null) return;
+
+    try {
+      this.updateStat(res);
+
+      if (!this.stat) {
+        this.hasError = true;
+        this.errorMessage = 'No data found for the selected filters.';
+      } else {
+        this.hasError = false;
+      }
+    } catch {
+      this.hasError = true;
+      this.errorMessage = 'Error processing data.';
+    }
+  },
+  error: (err: any) => {
+    this.hasError = true;
+    this.errorMessage = 'Error loading stat.';
+    console.error('Error loading stat:', err);
+  },
+});
   }
   get formattedTitle(): string {
     return this.data?.title?.replace(/\n/g, '<br>') || '';

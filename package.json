@@ -12,7 +12,11 @@
     "build:schematics": "npx tsc -p tools/tsconfig.schematics.json && cp tools/schematics/collection.json dist/tools/",
     "create-new-app": "node tools/run-schematic.js",
     "create-override-component": "node scripts/create-override-component.js",
+     "sync-override-component": "node scripts/sync-override-component.js",
+    "sync-override-components": "node scripts/sync-override-component.js --all",
     "create-global-component": "node scripts/create-global-component.js",
+    "override-safety:check": "node scripts/ensure-chart-component-override-safety.js --check",
+    "override-safety:write": "node scripts/ensure-chart-component-override-safety.js --write",
     "watch": "ng build --watch --configuration development",
     "test": "ng test"
   },

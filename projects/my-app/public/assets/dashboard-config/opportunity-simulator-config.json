@@ -61,7 +61,7 @@
         "options": "customer_name",
         "type": "dropdown",
         "isMultiSelect": true,
-        "isfirstOptionDefault": true
+        "isfirstOptionDefault": false
       },
       {
         "name": "Customer Spec",
@@ -76,6 +76,15 @@
         "options": "aex_24_23",
         "type": "dropdown",
         "isMultiSelect": true
+      },
+
+      {
+        "name": "Financial year",
+        "key": "pivot_filter",
+        "options": "pivot_filter",
+        "type": "dropdown",
+        "isMultiSelect": false,
+        "isfirstOptionDefault": false
       },
       {
         "apiUrl": "assets/dropdown-filtering-configs/starting-year-config.json",
@@ -125,7 +134,9 @@
                   "apiUrl": "/off_highway/dashboard/salesOpportunity",
               "prefix": "$",
               "useFormatStat": true,
-              "titleClass": "text-center"
+              "titleClass": "text-center",
+              "callApiInDefault": false,
+              "mandatoryFilters": ["customer_name"]
             }
           ]
         },
@@ -144,7 +155,9 @@
                   "description": "Current Sale ",
                   "apiUrl": "/off_highway/dashboard/salesOpportunity",
               "prefix": "$",
-                  "useFormatStat": true
+                  "useFormatStat": true,
+              "callApiInDefault": false,
+              "mandatoryFilters": ["customer_name"]
             }
           ]
         },
@@ -163,7 +176,9 @@
                   "apiUrl": "/off_highway/dashboard/salesOpportunity",
               "prefix": "$",
               "useFormatStat": true,
-              "titleClass": "text-center"
+              "titleClass": "text-center",
+              "callApiInDefault": false,
+              "mandatoryFilters": ["customer_name"]
             }
           ]
         },
@@ -181,7 +196,9 @@
               "bgColor": "rgb(240, 240, 240)",
               "apiUrl": "/off_highway/dashboard/salesOpportunity",
               "useFormatStat": true,
-              "titleClass": "text-center"
+              "titleClass": "text-center",
+              "callApiInDefault": false,
+              "mandatoryFilters": ["customer_name"]
             }
           ]
         }
@@ -215,7 +232,9 @@
                 "Yearly Price Change Percent"
               ],
               "useQueryParams": true,
-              "triggerFilterEvent": true
+              "triggerFilterEvent": true,
+              "callApiInDefault": false,
+              "mandatoryFilters": ["customer_name"]
             }
           ]
         },
@@ -232,6 +251,8 @@
               "apiUrl": "/off_highway/dashboard/totalOpportunity/validate",
               "submitApiUrl": "/off_highway/dashboard/totalOpportunity/cagr",
               "useQueryParams": true,
+              "callApiInDefault": false,
+              "mandatoryFilters": ["customer_name"],
               "filterListner": ["widget5"],
               "fields": [
                     {

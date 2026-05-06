@@ -1,0 +1,25 @@
+.error-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 300px;
+  width: 100%;
+  color: #999;
+  text-align: center;
+  border: 1px dashed #ccc;
+  border-radius: 8px;
+  background-color: #fafafa;
+}
+
+.error-icon {
+  font-size: 30px;
+  color: #F44336 !important; // Red color for error icon
+  margin-bottom: 8px;
+}
+
+.error-message {
+  font-size: 18px;
+  font-weight: 500;
+  color: #F44336 !important; // Red color for error text
+}
