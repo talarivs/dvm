@@ -156,7 +156,9 @@ export class StackBarChartComponent extends ParentStackBarChartComponent {
     const coloredSeries = seriesData.map((s, index) => {
       let seriesColor = getSeriesColor(index, s.name, colorConfig);
       seriesColor = this.wrapper.applyColorConsistency(s.name, seriesColor) || seriesColor;
-      return { ...s, ...(seriesColor ? { itemStyle: { color: seriesColor } } : {}) };
+      // Only apply border to the bottom series to avoid internal borders
+      const borderStyle = index === 0 ? { borderColor: '#000000', borderWidth: 0.5 } : {};
+      return { ...s, ...(seriesColor ? { itemStyle: { color: seriesColor, ...borderStyle } } : {}) };
     });
 
     const tooltipCfg = this.data?.chartConfig?.tooltip;
@@ -248,9 +250,9 @@ export class StackBarChartComponent extends ParentStackBarChartComponent {
 
     // Add totals labels above stacked bars
     try {
-      // Set gaps between bars
-      option.barCategoryGap = '10%';
-      option.barGap = '20%';
+      // Set gaps between bars (configurable via chartConfig)
+      option.barCategoryGap = config.barCategoryGap ?? '10%';
+      option.barGap = config.barGap ?? '20%';
       const configuredMinInsideLabelPercent = Number(
         this.data?.chartConfig?.insideLabelMinPercent ?? this.data?.insideLabelMinPercent ?? 7
       );

@@ -61,9 +61,11 @@
                             "chartConfig": {
                                 "legend": true,
                                 "xAxis2GroupRegex": "^.+(?=\\s\\d{4})",
+                                "barGap": "0%",
+                                "barCategoryGap": "0%",
                                 "colorMap": {
                                     "PSBU": "#FF0000",
-                                    "EBU": "#000000"
+                                    "EBU": "#808080"
                                 },
                                 "tooltip": {
                                     "trigger": "item",
@@ -165,9 +167,11 @@
                             "chartConfig": {
                                 "legend": false,
                                 "xAxis2GroupRegex": "^.+(?=\\s\\d{4})",
+                                "barGap": "0%",
+                                "barCategoryGap": "0%",
                                 "colorMap": {
                                     "PSBU": "#FF0000",
-                                    "EBU": "#000000"
+                                    "EBU": "#808080"
                                 },
                                 "tooltip": {
                                     "trigger": "item",
