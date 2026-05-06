@@ -415,6 +415,9 @@
             "workflowId": "QUOTE_DETAILS_SUMMARY_001",
             "functionName": "QuoteDetailsSummaryService",
             "version": "1",
+             "navigateTo": "/all-chart-2",
+       
+            
             "apiUrl": "assets/dropdown-filtering-configs/filters.json",
             "content": [
               {
@@ -529,6 +532,12 @@
           "title": "Stacked Area Chart (Listens To Bar Chart)",
           "class": "col-12 col-md-6 col-sm-12 col-lg-4",
           "requiredFilterKey": "",
+           "navigateTo": "/all-chart-2",
+          "navigateAction": {
+            "queryParams": {
+              "sourceWidgetId": "$data.widgetId",
+              "month": "$event.name"
+            }},
           "apiUrl": "assets/charts-config/stacked-area-chart-config.json",
           "method": "post",
           "dataKey": "stackedArea",
