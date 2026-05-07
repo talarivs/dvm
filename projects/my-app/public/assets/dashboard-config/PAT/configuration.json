@@ -112,7 +112,7 @@
             {
               "key": "factor",
               "label": "",
-              "width": 20,
+              "width": 40,
               "type": "text",
               "align": "center"
               
@@ -184,6 +184,7 @@
           "type": "config-driven-super-table",
           "title": "fixed criteria",
           "class": "col-12 col-md-5 col-sm-12 col-lg-12",
+          "headerFontSize": 16,
          "apiUrl": "/spriced/platform",
          "functionName": "FixedtableService",
           "defaultRequestData": {
@@ -196,28 +197,31 @@
           "method": "post",
           "rowsPath": "responseList.0.data",
           "disableAutoChartFromText": true,
-          "defaultSort": { "key": "Wt.Score", "direction": "asc" },
+          
 
           "editable": true,
           "columns": [
-            {
-              "key": "OEM Positioning",
-              "label": "OEM Positioning",
-              "width": "38%",
-              "type": "text",
-              "align": "center",
-              "enableTextWrap": true
-            },
-            {
+             {
               "key": "Price Index w.r.t Komatsu",
               "label": "Price Index w.r.t Komatsu",
+              "headerClassName": "header-group-cell",
               "width": "38%",
               "type": "text",
               "align": "center"
             },
             {
+              "key": "OEM Positioning",
+              "label": "OEM Positioning",
+              "headerClassName": "header-group-cell",
+              "width": "38%",
+              "type": "text",
+              "align": "left"
+            },
+           
+            {
               "key": "Wt.Score",
               "label": "Wt.Score",
+              "headerClassName": "header-group-cell",
               "width": "24%",
               "type": "text",
               "align": "center"
