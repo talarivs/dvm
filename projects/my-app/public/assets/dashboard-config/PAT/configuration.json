@@ -205,7 +205,8 @@
               "label": "OEM Positioning",
               "width": "38%",
               "type": "text",
-              "align": "left"
+              "align": "center",
+              "enableTextWrap": true
             },
             {
               "key": "Price Index w.r.t Komatsu",
@@ -223,6 +224,19 @@
             }
           ]
          
+        }
+      ]
+    },
+    {
+      "id": "row3",
+      "columns": [
+        {
+          "widgetId": "widget-notes",
+          "type": "notes",
+          "title": "Notes",
+          "class": "col-12",
+          "notesApiUrl": "assets/notes/notes-config.json",
+          "method": "get"
         }
       ]
     }

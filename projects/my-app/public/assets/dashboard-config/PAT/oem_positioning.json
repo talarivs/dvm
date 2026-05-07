@@ -195,7 +195,9 @@
               "label": "OEM Positioning",
               "width": 220,
               "type": "text",
-              "align": "left"
+              "align": "center",
+              "sticky": "right",
+              "enableTextWrap": true
             }
           ],
           "columnGroups": [
@@ -243,6 +245,19 @@
               "columns": ["oem_positioning"]
             }
           ]
+        }
+      ]
+    },
+    {
+      "id": "row2",
+      "columns": [
+        {
+          "widgetId": "widget-notes",
+          "type": "notes",
+          "title": "Notes",
+          "class": "col-12",
+          "notesApiUrl": "assets/notes/notes-config.json",
+          "method": "get"
         }
       ]
     }
