@@ -26,9 +26,33 @@ export const routes: Routes = [
   },
   {
     path: 'all-charts',
+    redirectTo: 'all-chart-1',
+    pathMatch: 'full',
+  },
+  {
+    path: 'all-chart-1',
     component: DashboardComponent,
     canActivate: [AuthGuard],
-    data: { configFile: 'all-charts.json' },
+    data: { configFile: 'all-chart-1.json' },
+  },
+  {
+    path: 'all-chart-2',
+    component: DashboardComponent,
+    canActivate: [AuthGuard],
+    data: { configFile: 'all-chart-2.json' },
+  },
+  {
+    path: 'all-chart-3',
+    component: DashboardComponent,
+    canActivate: [AuthGuard],
+    data: { configFile: 'all-chart-3.json' },
+  },
+
+   {
+    path: 'all-charts-dark-theme',
+    component: DashboardComponent,
+    canActivate: [AuthGuard],
+    data: { configFile: 'all-charts-theme.json' },
   },
   
   {
@@ -43,6 +67,26 @@ export const routes: Routes = [
     canActivate: [AuthGuard],
     data: { configFile: 'psbu_sales_overview.json' },
   },
+   {
+    path: 'europe-impact-report',
+    component: DashboardComponent,
+    canActivate: [AuthGuard],
+    data: { configFile: 'europe-Impact-report.json' },
+  },
+  {
+    path: 'dvm-charts_dark-theme',
+    component: DashboardComponent,
+    canActivate: [AuthGuard],
+    data: { configFile: 'detailed_view-dark-theme.json' },
+  },
+
+  {
+    path: 'dvm-charts',
+    component: DashboardComponent,
+    canActivate: [AuthGuard],
+    data: { configFile: 'detailed_view-light-theme.json' },
+  },
+
   {
     path: 'chat',
     component: ChatComponent,
@@ -77,6 +121,6 @@ export const routes: Routes = [
 
   {
     path: '**',
-    redirectTo: 'dashboard',
+    redirectTo: 'all-chart-1',
   },
 ];

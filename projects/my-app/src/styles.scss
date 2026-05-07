@@ -10,18 +10,242 @@
   ));
 
 @import "@ng-select/ng-select/themes/default.theme.css";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
-// ── screenFloating: true — override fixed inline heights with responsive CSS variable ──
-// Many chart configs set data.height ("250px", "300px") which the template uses as
-// inline style, bypassing the responsive CSS variable. This rule forces all chart
-// containers to use the CSS variable instead, making them responsive to viewport.
-// The html.dvm-no-scroll rule below has higher specificity and overrides this for no-scroll mode.
-.chart-row .card .card-body > div[id] {
-  height: var(--dvm-chart-height, 300px) !important;
+// ══════════════════════════════════════════════════════════════════════════════
+// TYPOGRAPHY — Design Spec (Inter font family)
+//
+// From design spec:
+//   Heading 1: Inter Medium,  24px / 32px — page heading, dashboard heading
+//   Heading 2: Inter Medium,  20px / 28px — sub section titles
+//   Heading 3: Inter Medium,  16px / 18px — card headings
+//   Subtitle:  Inter Regular, 14px / 20px — descriptions, subtitles
+//   Input/Label: Inter Regular, 14px / 20px — form labels, placeholders
+//   Tab/Button:  Inter Medium,  14px / 20px — buttons, tabs
+//
+// Colors from spec:
+//   Primary:     #043D63
+//   Body text:   #0A0A0A
+//   Subtitle:    #505050
+//   Placeholder: #505050
+//   Border:      #030000, 20%
+//   Btn text:    #FFFFFF
+// ══════════════════════════════════════════════════════════════════════════════
+
+body {
+  font-family: var(--dvm-font-family, 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif);
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0;
+  color: var(--dvm-content-text, #0A0A0A);
 }
-// Charts that need more vertical space (complex layouts with dual axes, comparison lines, etc.)
-.chart-row .card .card-body > div[id].dvm-chart-tall {
-  height: var(--dvm-chart-height-lg, 455px) !important;
+
+// ── Heading 1: page heading, dashboard heading ──
+h1, .h1, .dashboard-title {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: calc(24px * var(--dvm-font-scale, 1));
+  line-height: calc(32px * var(--dvm-font-scale, 1));
+  letter-spacing: 0;
+  color: var(--dvm-content-heading-text, #0A0A0A);
+}
+
+// ── Heading 2: sub section titles ──
+h2, .h2 {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: calc(20px * var(--dvm-font-scale, 1));
+  line-height: calc(28px * var(--dvm-font-scale, 1));
+  letter-spacing: 0;
+  color: var(--dvm-content-heading-text, #0A0A0A);
+}
+
+// ── Heading 3: card headings ──
+h3, .h3 {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: calc(16px * var(--dvm-font-scale, 1));
+  line-height: calc(18px * var(--dvm-font-scale, 1));
+  letter-spacing: 0;
+  color: var(--dvm-card-header-text, #0A0A0A);
+}
+
+// ── Heading 4-6: subtitles, labels ──
+h4, .h4, h5, .h5, h6, .h6 {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: calc(14px * var(--dvm-font-scale, 1));
+  line-height: calc(20px * var(--dvm-font-scale, 1));
+  letter-spacing: 0;
+  color: var(--dvm-card-header-text, #0A0A0A);
+}
+
+// ── Subtitle: descriptions, subtitles ──
+.subtitle, .card-subtitle {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: calc(14px * var(--dvm-font-scale, 1));
+  line-height: calc(20px * var(--dvm-font-scale, 1));
+  letter-spacing: 0;
+  color: #505050;
+}
+
+// ── Input / Label: form fields ──
+input, select, textarea, .mat-mdc-input-element {
+  font-family: 'Inter', sans-serif !important;
+  font-weight: 400;
+  font-size: calc(14px * var(--dvm-font-scale, 1)) !important;
+  line-height: calc(20px * var(--dvm-font-scale, 1));
+  letter-spacing: 0;
+  color: var(--dvm-form-input-text, #0A0A0A);
+}
+
+input::placeholder, textarea::placeholder {
+  color: var(--dvm-form-placeholder-color, #505050) !important;
+}
+
+label, .mat-mdc-form-field-label {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: calc(14px * var(--dvm-font-scale, 1));
+  line-height: calc(20px * var(--dvm-font-scale, 1));
+  color: var(--dvm-form-label-color, #0A0A0A);
+}
+
+// ── Tab / Button text ──
+button, .btn, .mat-mdc-button, .mat-mdc-raised-button, .mat-mdc-tab {
+  font-family: 'Inter', sans-serif !important;
+  font-weight: 500;
+  font-size: calc(14px * var(--dvm-font-scale, 1));
+  line-height: calc(20px * var(--dvm-font-scale, 1));
+  letter-spacing: 0;
+}
+
+// ── Sidebar / Toolbar text ──
+.mat-sidenav, mat-sidenav {
+  font-family: 'Inter', sans-serif;
+
+  .mat-mdc-list-item, .mdc-list-item {
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    color: var(--dvm-sidebar-text, #ffffff);
+  }
+}
+
+.mat-toolbar, mat-toolbar {
+  font-family: 'Inter', sans-serif !important;
+  font-weight: 500;
+}
+
+// ══════════════════════════════════════════════════════════════════════════════
+// THEME CSS VARIABLES — applied by ThemeService at runtime
+// All --dvm-* variables are set on <html> by ThemeService.applyCssVariables()
+// Fallback values match the original hardcoded look (zero visual change).
+// ══════════════════════════════════════════════════════════════════════════════
+
+// Content area background
+.mat-sidenav-content,
+mat-sidenav-content {
+  background-color: var(--dvm-content-bg, #f5f5f5) !important;
+  // Optional dashboard background image set via Custom Theme tab.
+  // ThemeService writes `none` when no image is configured.
+  background-image: var(--dvm-content-bg-image, none);
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  color: var(--dvm-content-text, #222);
+}
+
+// Sidenav and toolbar respect their own theme tokens so that user-level
+// custom overrides (Custom Theme tab) can change them independently of the
+// card header. If a theme wants them to match card-header-bg, set the same
+// value in sidebar.bg / toolbar.bg inside the theme JSON.
+// !important overrides the inline style="" on side-navbar.
+.mat-sidenav,
+mat-sidenav {
+  background-color: var(--dvm-sidebar-bg, #97c6f9) !important;
+}
+
+.mat-toolbar,
+mat-toolbar {
+  background-color: var(--dvm-toolbar-bg, #9ccafb) !important;
+}
+
+// Override Bootstrap's body background for theme support
+body {
+  --bs-body-bg: var(--dvm-content-bg, #f5f5f5);
+}
+
+// Card theme — applies to all chart/widget cards across the app
+.card {
+  --bs-card-bg: var(--dvm-card-bg, #fff);
+  --bs-card-border-color: var(--dvm-card-border-color, transparent);
+  background-color: var(--dvm-card-bg, #fff) !important;
+  border-color: var(--dvm-card-border-color, transparent) !important;
+  box-shadow: var(--dvm-card-shadow, none);
+  // Configurable card corner radius via Custom Theme tab.
+  border-radius: var(--dvm-card-border-radius, 8px);
+  overflow: hidden;
+
+  .card-header {
+    background-color: var(--dvm-card-header-bg, transparent) !important;
+    // Visible separator between header and chart body. Theme-aware via
+    // --dvm-card-border-color; fallback is a translucent neutral that reads
+    // on both light and dark backgrounds.
+    border-bottom: 1px solid var(--dvm-card-border-color, rgba(127, 127, 127, 0.35)) !important;
+  }
+  .card-body {
+    --bs-card-bg: var(--dvm-card-body-bg, #fff);
+    background-color: var(--dvm-card-body-bg, #fff) !important;
+    // Horizontal padding driven by the Custom Theme tab "Card padding"
+    // density (compact / comfortable / spacious). Vertical padding is left to
+    // the tighter `.chart-row .card .card-body` rule below so charts keep
+    // hugging the header.
+    padding-left: var(--dvm-card-body-padding, 0.75rem);
+    padding-right: var(--dvm-card-body-padding, 0.75rem);
+  }
+}
+
+// ── screenFloating: true — respect per-widget height from dashboard JSON ──
+// Height is resolved in component templates as:
+//   data.height (if provided) -> fallback CSS variable
+// This keeps widget-level control while still allowing responsive defaults.
+.chart-row .card {
+  margin-bottom: 0.95rem !important;
+}
+
+// Reduce vertical whitespace between card title/header and chart content
+// across all dashboard chart cards (overrides inline paddings in components).
+.chart-row .card {
+  .card-header {
+    padding-top: 4px !important;
+    padding-bottom: 4px !important;
+    // Visible separator between header and chart body. Uses
+    // --dvm-card-header-text at low alpha so the line always reads against
+    // the header bg (works for light + dark themes alike).
+    border-bottom: 10px solid var(--dvm-card-border-color, rgba(255, 255, 255, 0.15)) !important;
+
+    h4, h5, h6,
+    .card-title h4, .card-title h5, .card-title h6 {
+      margin-bottom: 0 !important;
+    }
+  }
+
+  .card-body {
+    padding-top: 0px !important;
+    padding-bottom: 1px !important;
+  }
+}
+
+// ── Theme toggle tooltip — match sidenav/toolbar blue bg ──
+// Mat tooltip renders in a CDK overlay outside component encapsulation,
+// so the matTooltipClass styles must live in global styles.
+.mat-mdc-tooltip.theme-toggle-tooltip {
+  .mdc-tooltip__surface {
+    background-color: var(--dvm-sidebar-bg, #043D63) !important;
+    color: var(--dvm-sidebar-text, #ffffff) !important;
+  }
 }
 
 // ══════════════════════════════════════════════════════════════════════════════
@@ -31,6 +255,7 @@
 .card .card-header {
   h4, .card-title h4 {
     font-size: calc(0.95rem * var(--dvm-font-scale, 1)) !important;
+    color: var(--dvm-card-header-text, #222);
   }
 }
 
@@ -68,6 +293,38 @@
   }
 }
 
+// ── ng-select dropdown chevron — rotates on open ──
+// Hide default triangle and draw a fresh chevron via pseudo-element so the
+// default theme's open-state border overrides can't fight the rotation.
+.ng-select .ng-arrow-wrapper {
+  width: calc(24px * var(--dvm-font-scale, 1)) !important;
+  padding-right: calc(8px * var(--dvm-font-scale, 1)) !important;
+  position: relative;
+
+  .ng-arrow {
+    display: none !important;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: calc(8px * var(--dvm-font-scale, 1));
+    height: calc(8px * var(--dvm-font-scale, 1));
+    border-right: 2px solid var(--dvm-content-text, #555);
+    border-bottom: 2px solid var(--dvm-content-text, #555);
+    transform: translate(-50%, -75%) rotate(45deg);
+    transform-origin: center;
+    transition: transform 0.25s ease-in-out;
+    pointer-events: none;
+  }
+}
+
+.ng-select.ng-select-opened .ng-arrow-wrapper::after {
+  transform: translate(-50%, -25%) rotate(-135deg);
+}
+
 .mat-mdc-form-field {
   font-size: calc(14px * var(--dvm-font-scale, 1)) !important;
 }
@@ -78,6 +335,44 @@
 
 .mat-mdc-option {
   font-size: calc(14px * var(--dvm-font-scale, 1)) !important;
+
+  // Redirect Material's state-layer + label tokens through our theme vars so
+  // hover/selected/active backgrounds and the text on top of them follow the
+  // active theme. Falls back to Material-style subtle hover when no theme
+  // override is set, so non-high-contrast themes look unchanged. Without
+  // this, Material's ::before state-layer paints on top of plain background
+  // overrides and the high-contrast yellow gets covered by Material default.
+  --mat-option-hover-state-layer-color: var(--dvm-filter-option-hover-bg, rgba(0, 0, 0, 0.04));
+  --mat-option-focus-state-layer-color: var(--dvm-filter-option-hover-bg, rgba(0, 0, 0, 0.04));
+  --mat-option-selected-state-layer-color: var(--dvm-filter-option-hover-bg, rgba(0, 0, 0, 0.08));
+}
+
+// Belt-and-suspenders: directly set bg + text on the highlighted states so
+// !important wins over any leftover state-layer or Material-internal styling
+// that the design-token redirect doesn't fully cover. `unset` fallbacks keep
+// non-overriding themes on Material defaults.
+.mat-mdc-option:hover:not(.mdc-list-item--disabled),
+.mat-mdc-option.mdc-list-item--selected:not(.mdc-list-item--disabled),
+.mat-mdc-option.mat-mdc-option-active:not(.mdc-list-item--disabled) {
+  background-color: var(--dvm-filter-option-hover-bg, unset) !important;
+
+  .mdc-list-item__primary-text,
+  .mat-mdc-option-text,
+  .mdc-list-item__content {
+    color: var(--dvm-filter-option-hover-text, unset) !important;
+  }
+}
+
+// ng-select dropdown options — apply the same theme-driven highlight so
+// global filters that use ng-select instead of mat-select stay readable
+// on high-contrast (yellow row + black text) and untouched on others.
+.ng-dropdown-panel .ng-dropdown-panel-items .ng-option {
+  &:hover,
+  &.ng-option-marked,
+  &.ng-option-selected {
+    background-color: var(--dvm-filter-option-hover-bg, unset) !important;
+    color: var(--dvm-filter-option-hover-text, unset) !important;
+  }
 }
 
 // ── NGX-Datatable (drill-down) font scaling ──
@@ -273,5 +568,39 @@ html.dvm-no-scroll {
   .stat-card {
     margin-bottom: 4px !important;
     padding: 4px !important;
+  }
+}
+
+body.dashboard-focus-active {
+  overflow: hidden !important;
+}
+
+// Theme Options icon tooltip — larger text, sidenav-navy background
+.mat-mdc-tooltip.dvm-theme-tooltip {
+  .mdc-tooltip__surface {
+    background-color: var(--dvm-sidebar-bg, #043D63);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 12px 12px;
+    border-radius: 6px;
+  }
+}
+
+// Per-widget focus-toggle tooltip ("Open focus for <chart>") — replaces the
+// native browser title attribute, which OS-renders as light bg + dark text
+// even in dark dashboards. Borrow the card-header tokens so the tooltip
+// matches the chart card it's anchored to (dark on dark themes, light on
+// light themes). Lives in styles.scss because mat tooltips render in a CDK
+// overlay outside Angular's component encapsulation.
+.mat-mdc-tooltip.dvm-focus-toggle-tooltip {
+  .mdc-tooltip__surface {
+    background-color: var(--dvm-card-header-bg, #1f2937);
+    color: var(--dvm-card-header-text, #f9fafb);
+    border: 1px solid var(--dvm-card-border-color, #374151);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 6px 10px;
+    border-radius: 6px;
   }
 }

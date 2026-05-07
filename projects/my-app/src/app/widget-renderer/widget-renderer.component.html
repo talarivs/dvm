@@ -1,9 +1,23 @@
-@if (!requiredFilterMet) {
-  <div class="required-filter-placeholder">
-    <div class="placeholder-content">
-      <i class="fa fa-filter placeholder-icon"></i>
-      <p class="placeholder-message">Select <strong>{{ requiredFilterLabel }}</strong> filter to see data</p>
+<div class="widget-renderer">
+  @if (hasLocalFilters) {
+    <div
+      #localFilterDock
+      class="local-filter-dock"
+      [class.inside-card-dock]="localFilterPlacement === 'inside-card'">
+      <div #localFilterHost class="local-filter-host">
+        <app-global-filter [config]="localFilterConfig"></app-global-filter>
+      </div>
     </div>
-  </div>
-}
-<div #chartContainer [hidden]="!requiredFilterMet"></div>
+  }
+
+  @if (!requiredFilterMet) {
+    <div class="required-filter-placeholder">
+      <div class="placeholder-content">
+        <i class="fa fa-filter placeholder-icon"></i>
+        <p class="placeholder-message">Select <strong>{{ requiredFilterLabel }}</strong> filter to see data</p>
+      </div>
+    </div>
+  }
+
+  <div #chartContainer [hidden]="!requiredFilterMet"></div>
+</div>

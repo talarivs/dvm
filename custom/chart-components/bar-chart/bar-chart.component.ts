@@ -26,6 +26,9 @@ export class BarChartComponent extends ParentBarChartComponent {
     return super.renderChart(chartData);
   }
 
+      
+  
+  
   protected override addResizeListener(): any {
     // TODO: Add your custom logic here
     return super.addResizeListener();

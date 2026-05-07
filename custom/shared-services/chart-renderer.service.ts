@@ -51,8 +51,12 @@ import { StackedLineChartComponent } from '@shared-lib/chart-components/stacked-
 import { HorizontalBarChartSegmentComponent } from '@shared-lib/chart-components/horizontal-bar-chart-segment/horizontal-bar-chart-segment.component';
 import { ConfigurableMultiSeriesScatterChartComponent } from '@shared-lib/chart-components/configurable-multi-series-scatter-chart/configurable-multi-series-scatter-chart.component';
 import { RangeBidirectionalSliderComponent } from '@shared-lib/chart-components/range-bidirectional-slider/range-bidirectional-slider.component';
-import { StackBarChartComponent } from '../chart-components/stack-bar-chart/stack-bar-chart.component';
+import { MultiSeriesBarLineComboChartComponent } from '@shared-lib/chart-components/multi-series-bar-line-combo-chart/multi-series-bar-line-combo-chart.component';
 import { ConfigDrivenSuperTableComponent } from '../chart-components/config-driven-super-table/config-driven-super-table.component';
+import { MineAssessmentDrilldownDashboardComponent } from '@shared-lib/chart-components/mine-assessment-drilldown-dashboard/mine-assessment-drilldown-dashboard.component';
+import { LandingModuleCardComponent } from '@shared-lib/global-components/landing-module-card/landing-module-card.component';
+import { StackBarChartComponent } from '../chart-components/stack-bar-chart/stack-bar-chart.component';
+
 @Injectable({
   providedIn: 'root'
 })
@@ -74,9 +78,7 @@ export class ChartRendererService {
       case 'line-chart':
         component = LineChartComponent;
         break;
-       case 'image-show':
-        component = ImageShow;
-        break;
+       
         case 'config-driven-super-table':
         component = ConfigDrivenSuperTableComponent;
         break;
@@ -87,6 +89,11 @@ export class ChartRendererService {
       case 'pie-chart':
         // CUSTOM: Uses custom PieChartComponent with 70% radius
         component = PieChartComponent;
+        break;
+      case 'mine-assessment-drilldown-dashboard':
+      case 'mine-assessment-dashboard':
+      case 'tree-driven-donut-analysis-chart':
+        component = MineAssessmentDrilldownDashboardComponent;
         break;
       case 'number-stats':
         component = NumberStatsComponent;
@@ -101,7 +108,10 @@ export class ChartRendererService {
       case 'waterfall-chart':
         component = WaterfallChartComponent;
         break;
+      case 'configurable-multi-series-scatter-chart':
       case 'multi-series-scatter-chart':
+      case 'multi-series-scatter':
+      case 'Multi-series-scatter-chart':
         component = ConfigurableMultiSeriesScatterChartComponent;
             break;
       case 'multi-series-bar-line-combo-chart':
@@ -114,6 +124,12 @@ export class ChartRendererService {
         break;
       case 'stacked-line-chart':
         component = StackedLineChartComponent;
+        break;
+       case 'stack-bar-chart':
+        component = StackBarChartComponent;
+        break;
+        case 'image-show':
+        component = ImageShow;
         break;
       case 'range-bidirectional-slider':
         component = RangeBidirectionalSliderComponent;
@@ -151,9 +167,7 @@ export class ChartRendererService {
       case 'table':
         component = TableComponent;
         break;
-      case 'stack-bar-chart':
-        component = StackBarChartComponent;
-        break;
+     
       case 'dynamic-edit-table':
         component = DynamicEditTableComponent;
         break;
@@ -207,10 +221,17 @@ export class ChartRendererService {
       case 'entity-form':
         component = SideEntityFormComponent;
         break;
+      
 
       case 'horizontal-bar-chart-segment':
         component = HorizontalBarChartSegmentComponent;
         break;
+      case 'landing-module-card':
+        component = LandingModuleCardComponent;
+        break;  
+      case 'static-screen':
+                      component = ImageShow;
+                      break;  
 
       default:
 

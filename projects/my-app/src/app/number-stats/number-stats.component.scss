@@ -1,13 +1,23 @@
+.number-stats {
+  height: 100%;
+  min-height: 0;
+}
+
+// .card.stat-card combines the Bootstrap .card class + .stat-card class.
+// Need !important to win against .card { background-color: ... !important }
+// in global styles.scss, otherwise stat-card bg defaults to dark on dark themes.
+.card.stat-card,
 .stat-card {
-  background-color: #fdfdfb;
-  border: calc(1.5px * var(--dvm-font-scale, 1)) solid #626060;
+  background-color: var(--dvm-stat-card-bg, #fdfdfb) !important;
+  border: calc(1.5px * var(--dvm-font-scale, 1)) solid var(--dvm-stat-card-border-color, #626060);
   border-radius: calc(10px * var(--dvm-font-scale, 1));
-  box-shadow: 0 calc(2px * var(--dvm-font-scale, 1)) calc(6px * var(--dvm-font-scale, 1)) rgba(0, 0, 0, 0.04);
+  box-shadow: var(--dvm-stat-card-shadow, 0 calc(2px * var(--dvm-font-scale, 1)) calc(6px * var(--dvm-font-scale, 1)) rgba(0, 0, 0, 0.04));
   padding: calc(0.5rem * var(--dvm-font-scale, 1));
   height: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
+  min-height: 0;
   transition: transform 0.25s ease, box-shadow 0.3s ease;
 
   &:hover {
@@ -24,14 +34,26 @@
   }
 
   .card-title {
-    font-size: calc(0.95rem * var(--dvm-font-scale, 1));
+    font-size: calc(0.88rem * var(--dvm-font-scale, 1));
     font-weight: 500;
-    color: #333;
+    color: var(--dvm-stat-card-title-color, #333);
   }
 
   .card-value {
-    font-size: calc(1.85rem * var(--dvm-font-scale, 1));
+    font-size: calc(1.5rem * var(--dvm-font-scale, 1));
     font-weight: 600;
-    color: #000;
+    color: var(--dvm-stat-card-value-color, #000);
+  }
+
+  .card-value-or-error {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3rem; // Ensures stable height
+  }
+
+  .stat-error-icon {
+    font-size: 1.5rem;
+    color: #fb7d75;
   }
 }

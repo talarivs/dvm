@@ -1,0 +1,245 @@
+{
+  "requestData": {
+    "mine": [
+      "North Pit"
+    ],
+    "assessmentYear": [
+      "2025"
+    ]
+  },
+  "responseList": [
+    {
+      "data": [
+        {
+          "mineAssessment": {
+            "summary": [
+              {
+                "parameter": "Mine Assessment Score",
+                "score": 3.9
+              },
+              {
+                "parameter": "Revenue",
+                "score": 9
+              },
+              {
+                "parameter": "EBITDA",
+                "score": 9
+              },
+              {
+                "parameter": "Liquidity runway",
+                "score": 1
+              },
+              {
+                "parameter": "Mine Outlook",
+                "score": 1
+              },
+              {
+                "parameter": "Commodity Volatility",
+                "score": 4
+              },
+              {
+                "parameter": "Remaining Mine Life",
+                "score": 1
+              }
+            ],
+            "parameters": [
+              {
+                "parameter": "Revenue",
+                "weightage": 15,
+                "score": 9,
+                "status": "Declining",
+                "revenue2025": 3854,
+                "yearOverYearChange": -10,
+                "children": [
+                  {
+                    "parameter": "2025 Revenue",
+                    "weightage": 45,
+                    "score": 9,
+                    "status": "Declining"
+                  },
+                  {
+                    "parameter": "YoY Change",
+                    "weightage": 35,
+                    "score": 8,
+                    "status": "Declining"
+                  },
+                  {
+                    "parameter": "Revenue Projection",
+                    "weightage": 20,
+                    "score": 7,
+                    "status": "At Risk"
+                  }
+                ]
+              },
+              {
+                "parameter": "EBITDA",
+                "weightage": 15,
+                "score": 9,
+                "status": "Declining",
+                "ebitda2025": 1809,
+                "yearOverYearChange": -22.1,
+                "margin": 47,
+                "children": [
+                  {
+                    "parameter": "Margin",
+                    "weightage": 40,
+                    "score": 8,
+                    "status": "Pressure"
+                  },
+                  {
+                    "parameter": "Operating Cost",
+                    "weightage": 35,
+                    "score": 9,
+                    "status": "Rising"
+                  },
+                  {
+                    "parameter": "Cash Conversion",
+                    "weightage": 25,
+                    "score": 6,
+                    "status": "Neutral"
+                  }
+                ]
+              },
+              {
+                "parameter": "Liquidity runway",
+                "weightage": 15,
+                "score": 1,
+                "status": "Positive",
+                "cashFlow2025": 15960,
+                "runwayMonths": 50,
+                "operatingExpense2025": 13059,
+                "children": [
+                  {
+                    "parameter": "Cash Flow",
+                    "weightage": 42,
+                    "score": 1,
+                    "status": "Positive"
+                  },
+                  {
+                    "parameter": "Operating Expense",
+                    "weightage": 33,
+                    "score": 2,
+                    "status": "Stable"
+                  },
+                  {
+                    "parameter": "Runway Months",
+                    "weightage": 25,
+                    "score": 1,
+                    "status": "Positive"
+                  }
+                ]
+              },
+              {
+                "parameter": "Mine Outlook",
+                "weightage": 15,
+                "score": 1,
+                "status": "Positive",
+                "outlookDetails": "Operating, selling, and general-expense savings program and productivity gains improve 2028 outlook.",
+                "children": [
+                  {
+                    "parameter": "Opex Savings Program",
+                    "weightage": 30,
+                    "score": 1,
+                    "status": "Positive"
+                  },
+                  {
+                    "parameter": "Energy Headwinds",
+                    "weightage": 25,
+                    "score": 4,
+                    "status": "Watch"
+                  },
+                  {
+                    "parameter": "North-Pit Expansion",
+                    "weightage": 25,
+                    "score": 1,
+                    "status": "Positive"
+                  },
+                  {
+                    "parameter": "Upgrader Replacement",
+                    "weightage": 20,
+                    "score": 2,
+                    "status": "Positive"
+                  }
+                ]
+              },
+              {
+                "parameter": "Commodity Volatility",
+                "weightage": 20,
+                "score": 4,
+                "status": "Neutral",
+                "mineralExtracted": "Crude",
+                "volatility": 28,
+                "children": [
+                  {
+                    "parameter": "Price Swing",
+                    "weightage": 40,
+                    "score": 4,
+                    "status": "Neutral"
+                  },
+                  {
+                    "parameter": "Hedging Coverage",
+                    "weightage": 30,
+                    "score": 3,
+                    "status": "Covered"
+                  },
+                  {
+                    "parameter": "Demand Exposure",
+                    "weightage": 30,
+                    "score": 5,
+                    "status": "Watch"
+                  }
+                ]
+              },
+              {
+                "parameter": "Remaining Mine Life",
+                "weightage": 20,
+                "score": 1,
+                "status": "Positive",
+                "endYear": 2063,
+                "yearsRemaining": 38,
+                "children": [
+                  {
+                    "parameter": "End Year",
+                    "weightage": 45,
+                    "score": 1,
+                    "status": "Positive"
+                  },
+                  {
+                    "parameter": "Reserve Confidence",
+                    "weightage": 35,
+                    "score": 2,
+                    "status": "Positive"
+                  },
+                  {
+                    "parameter": "Permit Continuity",
+                    "weightage": 20,
+                    "score": 2,
+                    "status": "Stable"
+                  }
+                ]
+              }
+            ]
+          },
+          "totalRecords": 1,
+          "totalPages": 1,
+          "currentPage": 0,
+          "pageSize": 1000
+        }
+      ]
+    }
+  ],
+  "entity": "mine_assessment_data",
+  "batchId": "test",
+  "workflowId": "MINE_ASSESSMENT_001",
+  "endpoints": [
+    {
+      "functionName": "MineAssessmentDrillDownDashboard",
+      "version": "1.0"
+    }
+  ],
+  "version": "1.0",
+  "businessId": "MINE_ASSESSMENT_DATA-2025-NORTH-PIT",
+  "commitOffset": 32640,
+  "error": null,
+  "commitStatus": "COMMIT_ROLLBACK"
+}

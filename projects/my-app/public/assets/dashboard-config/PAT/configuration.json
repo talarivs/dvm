@@ -6,6 +6,7 @@
     "apiUrl": "",
     "content": []
   },
+ 
   "pageContent": [
     {
       "id": "row1",
@@ -58,8 +59,8 @@
               "values": ["9", "3", "1", "0"]
             }
           },
-          "height": "20vh",
-          "tableHeight": "400vh",
+          "height": "350px",
+          "tableHeight": "100%",
           "rowHeight": 52,
           "headerRowHeight": 52,
           "headerFontSize": 16,
@@ -185,6 +186,8 @@
           "title": "fixed criteria",
           "class": "col-12 col-md-5 col-sm-12 col-lg-12",
           "headerFontSize": 16,
+          "height": "160px",
+          "tableHeight": "100%",
          "apiUrl": "/spriced/platform",
          "functionName": "FixedtableService",
           "defaultRequestData": {
