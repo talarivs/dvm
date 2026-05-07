@@ -48,7 +48,21 @@ export class ConfigDrivenSuperTableComponent extends ParentConfigDrivenSuperTabl
   }
 
   get criteriaBandLabel(): string {
-    return String(this.tableDecorations?.criteriaBand?.label || 'Criteria');
+    const raw = this.tableDecorations?.criteriaBand?.label ?? 'Criteria';
+    const text = String(raw).trim();
+    if (text === '') return '';
+    return text.charAt(0).toUpperCase() + text.slice(1).toLowerCase();
+  }
+
+  private toLowerCamelCase(input: any): string {
+    if (input === undefined || input === null) return '';
+    const text = String(input).trim();
+    if (text === '') return '';
+    const parts = text.split(/[\s_\-]+/).filter(p => p.length > 0);
+    if (parts.length === 0) return '';
+    const first = parts[0].toLowerCase();
+    const rest = parts.slice(1).map(p => p.charAt(0).toUpperCase() + p.slice(1).toLowerCase());
+    return [first, ...rest].join('');
   }
 
   get criteriaBandWidthPx(): number {
