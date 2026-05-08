@@ -767,6 +767,20 @@
         "navigateTo": "/all-chart-3",
         "class": "col-12 col-md-6 col-lg-2",
         "heightLg": "1vh"
+      },
+      {
+        "widgetId": "widget-text-intro",
+        "type": "text-widget",
+        "text": "This is configurable text widget from JSON",
+        "class": "col-12 col-md-4 col-lg-2",
+        "color": "#1f2937",
+        "align": "left",
+        "wrap": true,
+        "font": {
+          "size": 28,
+          "weight": 900,
+          "style": "normal"
+        }
       }
     ]
   
