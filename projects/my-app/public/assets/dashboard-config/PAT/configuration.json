@@ -72,6 +72,7 @@
             "enabled": true,
             "identityKey": "factor",
             "mode": "combined",
+            "aggregateAsArray": true,
             "includeEditedOnly": true,
             "forceInclude": ["factor"],
             "rename": {
@@ -100,6 +101,7 @@
                 "enabled": true,
                 "identityKey": "factor",
                 "mode": "combined",
+                "aggregateAsArray": true,
                 "includeEditedOnly": true,
                 "forceInclude": ["factor"],
                 "rename": {
