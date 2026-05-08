@@ -1433,6 +1433,37 @@ export class ConfigDrivenSuperTableComponent extends ParentConfigDrivenSuperTabl
       return identities.map((identity) => buildOne(identity));
     }
 
+    if (mode === 'combined' || mode === 'merge' || mode === 'merged' || mode === 'columns') {
+      const separator = String(payloadCfg?.separator || ',');
+      const aggregateAsArray = payloadCfg?.aggregateAsArray === true;
+      const combined: Record<string, any[]> = {};
+
+      identities.forEach((identity) => {
+        const rowPayload = buildOne(identity);
+        if (!rowPayload || typeof rowPayload !== 'object') return;
+
+        Object.keys(rowPayload).forEach((key: string) => {
+          const value = rowPayload[key];
+          if (value === undefined || value === null || value === '') return;
+
+          if (!combined[key]) {
+            combined[key] = [];
+          }
+          combined[key].push(value);
+        });
+      });
+
+      if (aggregateAsArray) {
+        return combined;
+      }
+
+      const flattened: Record<string, string> = {};
+      Object.keys(combined).forEach((key: string) => {
+        flattened[key] = combined[key].map((v: any) => String(v)).join(separator);
+      });
+      return flattened;
+    }
+
     const identity = this.lastEditedIdentity && this.editedRowsByIdentity[this.lastEditedIdentity]
       ? this.lastEditedIdentity
       : identities[identities.length - 1];

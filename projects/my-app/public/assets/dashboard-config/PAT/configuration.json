@@ -70,7 +70,7 @@
           "editedPayload": {
             "enabled": true,
             "identityKey": "factor",
-            "mode": "single",
+            "mode": "combined",
             "includeEditedOnly": true,
             "forceInclude": ["factor"],
             "rename": {
@@ -98,7 +98,7 @@
               "editedPayload": {
                 "enabled": true,
                 "identityKey": "factor",
-                "mode": "single",
+                "mode": "combined",
                 "includeEditedOnly": true,
                 "forceInclude": ["factor"],
                 "rename": {
