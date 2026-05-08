@@ -184,6 +184,7 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
   private compactFitRafId: number | null = null;
   private compactScrollLock = false;
   private compactScrollLockSnapshot: CompactViewportSnapshot | null = null;
+  private navFiltersApplied = false;
 
   get effectiveScreenFloating(): boolean {
     return this.responsiveLayoutService.effectiveScreenFloating;
@@ -262,6 +263,11 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
       this.layoutService.activeLayoutId$.subscribe(() => this.maybeReapplyLayout())
     );
 
+    // Seed filters from navigation before any widget API call starts.
+    this.globalFilterService.updateAllFilters(this.buildInitialFiltersFromNavigation());
+    this.globalFilterService.activeFilter = null;
+    this.globalFilterService.resetFilterSelection('customer_spec');
+
     const data = this.route.snapshot.data;
     if (data['configFile']) {
       this.configFileName = data['configFile'];
@@ -274,9 +280,6 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
         this.loadDashboardFromApi(environment.PROJECT_ID, appId);
       }
     }
-    this.globalFilterService.updateAllFilters({ queryParams: {}, requestParams: {}, widgetId: null });
-    this.globalFilterService.activeFilter = null;
-    this.globalFilterService.resetFilterSelection('customer_spec');
   }
 
   ngAfterViewInit(): void {
@@ -316,6 +319,146 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
 
     this.globalFilterService.clearAllFilters();
     this.globalFilterService.activeFilter = null;
+  }
+
+  /**
+   * Seed GlobalFilterService from navigation query params + router state payload.
+   * This enables cross-page payload handoff (e.g. navigateAction.stateKey payload)
+   * without requiring each destination widget/component to read Router state.
+   */
+  private buildInitialFiltersFromNavigation(): {
+    queryParams: Record<string, any>;
+    requestParams: Record<string, any>;
+    widgetId: string | null;
+    filterListener?: string[];
+    sourceWidgetId?: string | null;
+  } {
+    const queryParams = { ...(this.route?.snapshot?.queryParams || {}) } as Record<string, any>;
+    const requestParams: Record<string, any> = {};
+    const navState: any = (window.history?.state || {}) as any;
+    let filterListener: string[] | undefined;
+    let sourceWidgetId: string | null = null;
+
+    // Common pattern used in dashboard configs:
+    // navigateAction: { stateKey: "crossNavPayload", payload: { requestData: {...} } }
+    const crossNavPayload = navState?.crossNavPayload;
+    if (crossNavPayload && typeof crossNavPayload === 'object') {
+      if (crossNavPayload.requestData && typeof crossNavPayload.requestData === 'object') {
+        Object.assign(requestParams, crossNavPayload.requestData);
+      }
+      if (crossNavPayload.queryParams && typeof crossNavPayload.queryParams === 'object') {
+        Object.assign(queryParams, crossNavPayload.queryParams);
+      }
+      if (crossNavPayload.requestParams && typeof crossNavPayload.requestParams === 'object') {
+        Object.assign(requestParams, crossNavPayload.requestParams);
+      }
+      Object.assign(requestParams, this.extractLooseRequestParams(crossNavPayload));
+      filterListener = this.normalizeNavigationListener(
+        crossNavPayload.filterListener ??
+        crossNavPayload.listenerWidget ??
+        crossNavPayload.listenerWidgets ??
+        crossNavPayload.ListenerWidget ??
+        crossNavPayload.ListenerWidgets ??
+        crossNavPayload.listnerWidget ??
+        crossNavPayload.listnerWidgets ??
+        crossNavPayload.ListnerWidget ??
+        crossNavPayload.ListnerWidgets ??
+        crossNavPayload.Listnerwidget,
+      );
+      sourceWidgetId = this.firstString(crossNavPayload.sourceWidgetId, queryParams['sourceWidgetId']);
+    }
+
+    // Also support direct state usage for flexibility.
+    if (navState?.requestParams && typeof navState.requestParams === 'object') {
+      Object.assign(requestParams, navState.requestParams);
+    }
+    if (navState?.queryParams && typeof navState.queryParams === 'object') {
+      Object.assign(queryParams, navState.queryParams);
+    }
+    const directListener = this.normalizeNavigationListener(
+      navState?.filterListener ??
+      navState?.listenerWidget ??
+      navState?.listenerWidgets ??
+      navState?.ListenerWidget ??
+      navState?.ListenerWidgets ??
+      navState?.listnerWidget ??
+      navState?.listnerWidgets ??
+      navState?.ListnerWidget ??
+      navState?.ListnerWidgets ??
+      navState?.Listnerwidget,
+    );
+    if (directListener?.length) {
+      filterListener = directListener;
+    }
+    sourceWidgetId = this.firstString(sourceWidgetId, navState?.sourceWidgetId, queryParams['sourceWidgetId']);
+
+    return {
+      queryParams,
+      requestParams,
+      widgetId: null,
+      ...(filterListener?.length ? { filterListener } : {}),
+      ...(sourceWidgetId ? { sourceWidgetId } : {}),
+    };
+  }
+
+  private normalizeNavigationListener(rawValue: unknown): string[] | undefined {
+    const rawList = Array.isArray(rawValue)
+      ? rawValue
+      : typeof rawValue === 'string'
+        ? rawValue.split(',')
+        : [];
+
+    const listeners = rawList
+      .map((item) => String(item || '').trim())
+      .filter((item) => !!item);
+
+    return listeners.length ? listeners : undefined;
+  }
+
+  private extractLooseRequestParams(payload: any): Record<string, any> {
+    if (!payload || typeof payload !== 'object') return {};
+
+    const hasStructuredRequestParams =
+      (payload.requestData && typeof payload.requestData === 'object') ||
+      (payload.requestParams && typeof payload.requestParams === 'object');
+
+    if (hasStructuredRequestParams) return {};
+
+    const reservedKeys = new Set([
+      'queryParams',
+      'requestParams',
+      'requestData',
+      'filterListener',
+      'listenerWidget',
+      'listenerWidgets',
+      'ListenerWidget',
+      'ListenerWidgets',
+      'listnerWidget',
+      'listnerWidgets',
+      'ListnerWidget',
+      'ListnerWidgets',
+      'Listnerwidget',
+      'sourceWidgetId',
+    ]);
+    const looseParams: Record<string, any> = {};
+
+    for (const [key, value] of Object.entries(payload)) {
+      if (reservedKeys.has(key) || value === undefined || value === null || value === '') {
+        continue;
+      }
+      looseParams[key] = value;
+    }
+
+    return looseParams;
+  }
+
+  private firstString(...values: unknown[]): string | null {
+    for (const value of values) {
+      if (typeof value === 'string' && value.trim()) {
+        return value.trim();
+      }
+    }
+    return null;
   }
   loadDashboardFromApi(projectId: string, appId: string) {
     const configSub = this.platformService
@@ -437,6 +580,7 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
 
     //  HEIGHT SYSTEM
     this.configurations = this.applyWidgetHeights(effective);
+    this.applyNavigationFiltersToGlobalService(this.configurations);
 
     //  SCREEN FLOATING
     this.applyScreenFloating(this.configurations);
@@ -453,6 +597,65 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
     // signal after a layout/reshape, charts keep stale dimensions and
     // visibly misbehave. RAF lets the new grid styles flush before reflow.
     requestAnimationFrame(() => this.responsiveLayoutService.triggerReflow());
+  }
+
+  /**
+   * Push navigation-carried values into GlobalFilterService using dashboard
+   * filter metadata so charts receive them as request/query params on first load.
+   */
+  private applyNavigationFiltersToGlobalService(config: any): void {
+    if (this.navFiltersApplied) return;
+
+    const fromNav = this.buildInitialFiltersFromNavigation();
+    const dashboardFilters = config?.filters?.content || [];
+    console.log('[DVM NAV DEBUG] fromNav:', fromNav);
+    console.log('[DVM NAV DEBUG] dashboard filter keys:', (dashboardFilters || []).map((f: any) => f?.key));
+
+    const queryParams = { ...(fromNav.queryParams || {}) } as Record<string, any>;
+    const hasNavigationListeners = !!fromNav.filterListener?.length;
+    const navigationRequestParams = hasNavigationListeners
+      ? { ...(fromNav.requestParams || {}) }
+      : {};
+    const requestParams = hasNavigationListeners
+      ? {}
+      : ({ ...(fromNav.requestParams || {}) } as Record<string, any>);
+
+    if (dashboardFilters?.length) {
+      for (const filter of dashboardFilters) {
+        const key = String(filter?.key || '').trim();
+        if (!key) continue;
+        const raw = queryParams[key] ?? requestParams[key];
+        if (raw === undefined || raw === null || raw === '') continue;
+
+        const normalized = Array.isArray(raw)
+          ? raw
+          : (filter?.isMultiSelect ? [raw] : raw);
+
+        if (filter?.isQueryParam) {
+          queryParams[key] = normalized;
+        } else {
+          requestParams[key] = normalized;
+        }
+      }
+    }
+
+    const nextFilters = {
+      queryParams,
+      requestParams,
+      widgetId: null,
+      ...(hasNavigationListeners ? { navigationRequestParams } : {}),
+      ...(hasNavigationListeners ? { navigationFilterListener: fromNav.filterListener } : {}),
+      ...(fromNav.sourceWidgetId ? { navigationSourceWidgetId: fromNav.sourceWidgetId } : {}),
+    };
+
+    this.globalFilterService.updateAllFilters(nextFilters);
+    console.log('[DVM NAV DEBUG] applied global filters:', {
+      queryParams,
+      requestParams,
+      navigationRequestParams,
+      filterListener: fromNav.filterListener,
+    });
+    this.navFiltersApplied = true;
   }
 
   /** Re-apply the active layout against the cached original config.
@@ -1040,9 +1243,13 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
     const cols = this.grid.columns[bp] ?? 12;
     const raw = this.widgets.map((rec) => {
       const w = this.clamp(this.spanToCols(this.span(rec.widget?.class, bp), cols), 1, cols);
-      const h = this.clamp(this.heightToRows(this.resolveWidgetHeightForBreakpoint(rec.widget, bp)), this.grid.defaultMinH, this.grid.defaultMaxH);
       const minW = this.clamp(this.num(rec.widget?.minW, this.grid.defaultMinW), 1, cols);
       const minH = this.clamp(this.num(rec.widget?.minH, this.grid.defaultMinH), 1, this.grid.defaultMaxH);
+      const h = this.clamp(
+        this.heightToRows(this.resolveWidgetHeightForBreakpoint(rec.widget, bp)),
+        minH,
+        this.grid.defaultMaxH
+      );
       return { id: rec.id, x: 0, y: 0, w: this.clamp(w, minW, cols), h, minW, maxW: this.clamp(this.num(rec.widget?.maxW, cols), minW, cols), minH, maxH: this.clamp(this.num(rec.widget?.maxH, this.grid.defaultMaxH), minH, this.grid.defaultMaxH), locked: !!rec.widget?.locked };
     });
     let cursorX = 0, cursorY = 0, rowH = 0;

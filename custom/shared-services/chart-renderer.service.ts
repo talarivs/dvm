@@ -56,7 +56,10 @@ import { ConfigDrivenSuperTableComponent } from '@shared-lib/chart-components/co
 import { MineAssessmentDrilldownDashboardComponent } from '@shared-lib/chart-components/mine-assessment-drilldown-dashboard/mine-assessment-drilldown-dashboard.component';
 import { LandingModuleCardComponent } from '@shared-lib/global-components/landing-module-card/landing-module-card.component';
 import { ImageShow } from '@shared-lib/global-components/image-show/image-show';
+
+import { ButtonComponent } from '@shared-lib/global-components/button/button.component';
 import { TextWidgetComponent } from '@shared-lib/global-components/text-widget/text-widget.component';
+
 
 @Injectable({
   providedIn: 'root'
@@ -225,6 +228,9 @@ export class ChartRendererService {
       case 'landing-module-card':
         component = LandingModuleCardComponent;
         break;  
+      case 'button':
+        component = ButtonComponent;
+        break;
       case 'text':
       case 'text-widget':
       case 'label':
