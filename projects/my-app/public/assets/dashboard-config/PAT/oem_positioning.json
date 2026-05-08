@@ -88,7 +88,7 @@
               "key": "Contractual Share of Wallet",
               "label": "",
               "width": 170,
-              "type": "text",
+              "type": "select",
               "align": "center",
               "editable": true
             },
@@ -129,7 +129,7 @@
               "align": "center"
             },
             {
-              "key": "Applicable IM Share",
+              "key": "Applicable IM Share of Wallet",
               "label": "",
               "width": 80,
               "type": "percentage",
@@ -144,7 +144,7 @@
               "align": "center"
             },
             {
-              "key": "Future Potential",
+              "key": "IM Future Potential",
               "label": "",
               "width": 80,
               "align": "center",
@@ -164,7 +164,7 @@
               "align": "center"
             },
             {
-              "key": "Margin %",
+              "key": "IM Margin %",
               "label": "",
               "width": 70,
               "type": "percentage",
@@ -224,17 +224,17 @@
             {
               "key": "applicableIMShare",
               "label": "Applicable IM share of Wallet",
-              "columns": ["Applicable IM Share", "applicable_im_share_score"]
+              "columns": ["Applicable IM Share of Wallet", "applicable_im_share_score"]
             },
             {
               "key": "futurePotential",
               "label": "IM Future Potential",
-              "columns": ["Future Potential", "future_potential_score"]
+              "columns": ["IM Future Potential", "future_potential_score"]
             },
             {
               "key": "imMargin",
               "label": "IM Margin% (Last FY)",
-              "columns": ["Margin %", "margin_score"]
+              "columns": ["IM Margin %", "margin_score"]
             },
             {
               "label": "WT Score",
