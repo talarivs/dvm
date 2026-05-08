@@ -194,7 +194,6 @@
               "label": "",
               "width": 70,
               "type": "percentage",
-              "editable": true,
               "align": "center"
             },
             {
