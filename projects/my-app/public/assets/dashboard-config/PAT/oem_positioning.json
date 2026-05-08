@@ -98,6 +98,10 @@
                 {
                   "label": "No",
                   "value": "No"
+                },
+                {
+                  "label": "Yes-Exclusive",
+                  "value": "Yes-Exclusive"
                 }
               ],
               "align": "center",
@@ -145,6 +149,7 @@
               "width": 80,
               "type": "percentage",
               "showPercentage": true,
+              "editable": true,
               "align": "center"
             },
             {
