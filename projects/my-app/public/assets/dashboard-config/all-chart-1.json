@@ -433,23 +433,16 @@
           "requiredFilterKey": "",
           "navigateTo": "/all-chart-2",
           "navigateAction": {
-            "queryParams": {
-              "sourceWidgetId": "$data.widgetId",
-              "region": "North"
-            },
+             "listenerWidget": [
+              "widget-pie"
+            ],
             "stateKey": "crossNavPayload",
             "payload": {
               "requestParams": {
-                "region": [
-                  "North"
-                ]
-              },
-              "queryParams": {
-                "sourceWidgetId": "$data.widgetId",
-                "region": "North",
-                "value": "$event.value",
-                "seriesName": "$event.seriesName",
-                "dataIndex": "$event.dataIndex"
+                "line-Value":"$event.name",
+                  "line-Category": "$event.value",
+                  "line-Series": "$event.seriesName",
+                  "line-dataIndex": "$event.dataIndex"
               }
             }
           },
@@ -1563,17 +1556,15 @@
           "maxH": 1,
      "navigateTo": "/all-chart-2",
           "navigateAction": {
-            "queryParams": {
-              "sourceWidgetId": "$data.widgetId"
-            },
+            "listenerWidget": [
+              "widget-pie"
+            ],
             "stateKey": "crossNavPayload",
             "payload": {
-              "requestData": {
-                "sourceWidgetId": "$data.widgetId",
-                "month": "$event.name",
-                "value": "$event.value",
-                "seriesName": "$event.seriesName",
-                "dataIndex": "$event.dataIndex"
+              "requestParams": {
+                 "month": "$event.name",
+                "value": "$event.value"
+          
               }
             }
           },

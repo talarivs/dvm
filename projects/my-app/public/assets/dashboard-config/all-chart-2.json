@@ -202,13 +202,10 @@
           "class": "col-12 col-md-6 col-sm-12 col-lg-4",
           "apiUrl": "assets/charts-config/waterfal-stack.json",
           "method": "get",
+           "filterKey": "category",
           "filterListner": [
             "widget-waterfall-stack",
-            "widget-quad-bubble"
-          ],
-          "filterListener": [
-            "widget-waterfall-stack",
-            "widget-quad-bubble"
+            "widget-pie"
           ]
         },
         {

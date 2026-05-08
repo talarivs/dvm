@@ -330,10 +330,14 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
     queryParams: Record<string, any>;
     requestParams: Record<string, any>;
     widgetId: string | null;
+    filterListener?: string[];
+    sourceWidgetId?: string | null;
   } {
     const queryParams = { ...(this.route?.snapshot?.queryParams || {}) } as Record<string, any>;
     const requestParams: Record<string, any> = {};
     const navState: any = (window.history?.state || {}) as any;
+    let filterListener: string[] | undefined;
+    let sourceWidgetId: string | null = null;
 
     // Common pattern used in dashboard configs:
     // navigateAction: { stateKey: "crossNavPayload", payload: { requestData: {...} } }
@@ -348,6 +352,20 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
       if (crossNavPayload.requestParams && typeof crossNavPayload.requestParams === 'object') {
         Object.assign(requestParams, crossNavPayload.requestParams);
       }
+      Object.assign(requestParams, this.extractLooseRequestParams(crossNavPayload));
+      filterListener = this.normalizeNavigationListener(
+        crossNavPayload.filterListener ??
+        crossNavPayload.listenerWidget ??
+        crossNavPayload.listenerWidgets ??
+        crossNavPayload.ListenerWidget ??
+        crossNavPayload.ListenerWidgets ??
+        crossNavPayload.listnerWidget ??
+        crossNavPayload.listnerWidgets ??
+        crossNavPayload.ListnerWidget ??
+        crossNavPayload.ListnerWidgets ??
+        crossNavPayload.Listnerwidget,
+      );
+      sourceWidgetId = this.firstString(crossNavPayload.sourceWidgetId, queryParams['sourceWidgetId']);
     }
 
     // Also support direct state usage for flexibility.
@@ -357,8 +375,90 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
     if (navState?.queryParams && typeof navState.queryParams === 'object') {
       Object.assign(queryParams, navState.queryParams);
     }
+    const directListener = this.normalizeNavigationListener(
+      navState?.filterListener ??
+      navState?.listenerWidget ??
+      navState?.listenerWidgets ??
+      navState?.ListenerWidget ??
+      navState?.ListenerWidgets ??
+      navState?.listnerWidget ??
+      navState?.listnerWidgets ??
+      navState?.ListnerWidget ??
+      navState?.ListnerWidgets ??
+      navState?.Listnerwidget,
+    );
+    if (directListener?.length) {
+      filterListener = directListener;
+    }
+    sourceWidgetId = this.firstString(sourceWidgetId, navState?.sourceWidgetId, queryParams['sourceWidgetId']);
 
-    return { queryParams, requestParams, widgetId: null };
+    return {
+      queryParams,
+      requestParams,
+      widgetId: null,
+      ...(filterListener?.length ? { filterListener } : {}),
+      ...(sourceWidgetId ? { sourceWidgetId } : {}),
+    };
+  }
+
+  private normalizeNavigationListener(rawValue: unknown): string[] | undefined {
+    const rawList = Array.isArray(rawValue)
+      ? rawValue
+      : typeof rawValue === 'string'
+        ? rawValue.split(',')
+        : [];
+
+    const listeners = rawList
+      .map((item) => String(item || '').trim())
+      .filter((item) => !!item);
+
+    return listeners.length ? listeners : undefined;
+  }
+
+  private extractLooseRequestParams(payload: any): Record<string, any> {
+    if (!payload || typeof payload !== 'object') return {};
+
+    const hasStructuredRequestParams =
+      (payload.requestData && typeof payload.requestData === 'object') ||
+      (payload.requestParams && typeof payload.requestParams === 'object');
+
+    if (hasStructuredRequestParams) return {};
+
+    const reservedKeys = new Set([
+      'queryParams',
+      'requestParams',
+      'requestData',
+      'filterListener',
+      'listenerWidget',
+      'listenerWidgets',
+      'ListenerWidget',
+      'ListenerWidgets',
+      'listnerWidget',
+      'listnerWidgets',
+      'ListnerWidget',
+      'ListnerWidgets',
+      'Listnerwidget',
+      'sourceWidgetId',
+    ]);
+    const looseParams: Record<string, any> = {};
+
+    for (const [key, value] of Object.entries(payload)) {
+      if (reservedKeys.has(key) || value === undefined || value === null || value === '') {
+        continue;
+      }
+      looseParams[key] = value;
+    }
+
+    return looseParams;
+  }
+
+  private firstString(...values: unknown[]): string | null {
+    for (const value of values) {
+      if (typeof value === 'string' && value.trim()) {
+        return value.trim();
+      }
+    }
+    return null;
   }
   loadDashboardFromApi(projectId: string, appId: string) {
     const configSub = this.platformService
@@ -510,39 +610,50 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
     const dashboardFilters = config?.filters?.content || [];
     console.log('[DVM NAV DEBUG] fromNav:', fromNav);
     console.log('[DVM NAV DEBUG] dashboard filter keys:', (dashboardFilters || []).map((f: any) => f?.key));
-    if (!dashboardFilters?.length) {
-      this.navFiltersApplied = true;
-      return;
-    }
 
     const queryParams = { ...(fromNav.queryParams || {}) } as Record<string, any>;
-    const requestParams = { ...(fromNav.requestParams || {}) } as Record<string, any>;
+    const hasNavigationListeners = !!fromNav.filterListener?.length;
+    const navigationRequestParams = hasNavigationListeners
+      ? { ...(fromNav.requestParams || {}) }
+      : {};
+    const requestParams = hasNavigationListeners
+      ? {}
+      : ({ ...(fromNav.requestParams || {}) } as Record<string, any>);
 
-    for (const filter of dashboardFilters) {
-      const key = String(filter?.key || '').trim();
-      if (!key) continue;
-      const raw = queryParams[key] ?? requestParams[key];
-      if (raw === undefined || raw === null || raw === '') continue;
+    if (dashboardFilters?.length) {
+      for (const filter of dashboardFilters) {
+        const key = String(filter?.key || '').trim();
+        if (!key) continue;
+        const raw = queryParams[key] ?? requestParams[key];
+        if (raw === undefined || raw === null || raw === '') continue;
 
-      const normalized = Array.isArray(raw)
-        ? raw
-        : (filter?.isMultiSelect ? [raw] : raw);
+        const normalized = Array.isArray(raw)
+          ? raw
+          : (filter?.isMultiSelect ? [raw] : raw);
 
-      if (filter?.isQueryParam) {
-        queryParams[key] = normalized;
-      } else {
-        requestParams[key] = normalized;
+        if (filter?.isQueryParam) {
+          queryParams[key] = normalized;
+        } else {
+          requestParams[key] = normalized;
+        }
       }
     }
 
-    this.globalFilterService.updateAllFilters({
+    const nextFilters = {
       queryParams,
       requestParams,
       widgetId: null,
-    });
+      ...(hasNavigationListeners ? { navigationRequestParams } : {}),
+      ...(hasNavigationListeners ? { navigationFilterListener: fromNav.filterListener } : {}),
+      ...(fromNav.sourceWidgetId ? { navigationSourceWidgetId: fromNav.sourceWidgetId } : {}),
+    };
+
+    this.globalFilterService.updateAllFilters(nextFilters);
     console.log('[DVM NAV DEBUG] applied global filters:', {
       queryParams,
       requestParams,
+      navigationRequestParams,
+      filterListener: fromNav.filterListener,
     });
     this.navFiltersApplied = true;
   }
