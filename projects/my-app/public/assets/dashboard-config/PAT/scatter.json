@@ -1,4 +1,5 @@
-{
+{            
+             "screenFloating":true,
             "dashboard-name": "OEM Price Comparison",
             "filters": {
                 "apiUrl": "",
@@ -13,7 +14,7 @@
                             "type": "multi-series-scatter-chart",
                             "title": "",
                             "class": "col-12 col-md-12 col-sm-12 col-lg-12",
-                            "height": "68vh",
+                            "height": "55vh",
                             "apiUrl": "/spriced/platform",
                             "method": "post",
                            "defaultRequestData": {

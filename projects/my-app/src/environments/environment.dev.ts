@@ -21,7 +21,7 @@ export const environment = {
   SECONDARY_COLOR: '#9ccafb',
   SECONDARY_COLOR_2: '#9ccafb',
   ICON_URL: "https://assets.alpha.simadvisory.com/logos/image.png",
-  TAB_NAME: "D",
+  TAB_NAME: "PAT",
   HELP_ENABLED: "true",
   FEEDBACK_URL: "https://docs.google.com/forms/u/0/",
   FEEDBACK_ENABLED: "true",

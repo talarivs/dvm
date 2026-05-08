@@ -1,4 +1,5 @@
 {
+  "screenFloating": true,
   "dashboard-name": "OEM Positioning Matrix",
   "filters": {
     "apiUrl": "",
@@ -26,9 +27,9 @@
           "rowsPath": "responseList.0.data",
           "defaultSort": { "key": "weighted_score", "direction": "desc" },
           "height": "20vh",
-          "tableHeight": "100vh",
-          "rowHeight": 52,
-          "headerRowHeight": 52,
+          "tableHeight": "10vh",
+          "rowHeight": 30,
+          "headerRowHeight": 30,
           "editable": false,
           "hideColumnTitleRow": true,
           "hideWeightageRow": true,
@@ -59,7 +60,7 @@
               "method": "post",
               "applyResponseToTable": true,
               "refreshTableAfterSuccess": true,
-              "refreshDelayMs": 1000,
+              "refreshDelayMs": 100,
               "editedPayload": {
                 "enabled": true,
                 "identityKey": "oem_name",
@@ -88,7 +89,8 @@
               "key": "Contractual Share of Wallet",
               "label": "",
               "width": 170,
-              "type": "text",
+              "type": "select",
+             
               "align": "center",
               "editable": true
             },

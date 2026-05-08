@@ -1,4 +1,5 @@
 {
+ "screenFloating": false,
  "dashboard-name": "CMI Revenue Trend",
     "  filters": {
                 "apiUrl": "",
