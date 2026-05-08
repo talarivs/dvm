@@ -21,6 +21,7 @@ export class ConfigDrivenSuperTableComponent extends ParentConfigDrivenSuperTabl
   private editedRowsByIdentity: Record<string, Record<string, any>> = {};
   private lastEditedIdentity = '';
   private wrapDebugSequence = 0;
+  private selectOptionsCache: Record<string, { signature: string; options: any[] }> = {};
 
   get hasWeightageRow(): boolean {
     if ((this.data as any)?.hideWeightageRow === true) {
@@ -1095,8 +1096,45 @@ export class ConfigDrivenSuperTableComponent extends ParentConfigDrivenSuperTabl
   }
 
   override resolveOptions(row: any, column: any): any {
-    // TODO: Add your custom logic here
-    return super.resolveOptions(row, column);
+    const resolved = (this as any).getResolvedCellConfig?.(row, column) || column;
+
+    // Preserve row-level dynamic options behavior.
+    const rowOptions = resolved?.optionsPath ? this.getValueByPath(row, resolved.optionsPath) : undefined;
+    if (Array.isArray(rowOptions)) {
+      return this.normalizeOptions(rowOptions);
+    }
+
+    const staticOptions = Array.isArray(resolved?.options)
+      ? resolved.options
+      : Array.isArray(column?.options)
+        ? column.options
+        : null;
+
+    if (!Array.isArray(staticOptions)) {
+      return super.resolveOptions(row, column);
+    }
+
+    const cacheKey = String(resolved?.key || column?.key || '__default_select__');
+    const signature = this.getOptionsSignature(staticOptions);
+    const cached = this.selectOptionsCache[cacheKey];
+    if (cached && cached.signature === signature) {
+      return cached.options;
+    }
+
+    const normalized = this.normalizeOptions(staticOptions);
+    this.selectOptionsCache[cacheKey] = { signature, options: normalized };
+    return normalized;
+  }
+
+  private getOptionsSignature(options: any[]): string {
+    return options
+      .map((item: any) => {
+        if (item && typeof item === 'object' && !Array.isArray(item)) {
+          return `${String(item.label ?? item.name ?? '')}:${String(item.value ?? item.id ?? item.key ?? '')}`;
+        }
+        return String(item);
+      })
+      .join('|');
   }
 
   override normalizeOptions(options: any): any {

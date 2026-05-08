@@ -90,7 +90,16 @@
               "label": "",
               "width": 170,
               "type": "select",
-             
+              "options": [
+                {
+                  "label": "Yes",
+                  "value": "Yes"
+                },
+                {
+                  "label": "No",
+                  "value": "No"
+                }
+              ],
               "align": "center",
               "editable": true
             },
@@ -150,14 +159,24 @@
               "label": "",
               "width": 80,
               "align": "center",
-              "type": "badge",
+              "type": "select",
               "editable": true,
-              "badgeConfig": {
-                "High": "green",
-                "Medium": "orange",
-                "Low": "red"
+              "options": [
+                {
+                  "label": "High",
+                  "value": "High"
+                },
+                {
+                  "label": "Med",
+                  "value": "Medium"
+                },
+                {
+                  "label": "Low",
+                  "value": "Low"
+                }
+              ]
               }
-            },
+            ,
             {
               "key": "future_potential_score",
               "label": "",
@@ -170,6 +189,7 @@
               "label": "",
               "width": 70,
               "type": "percentage",
+              "editable": true,
               "align": "center"
             },
             {

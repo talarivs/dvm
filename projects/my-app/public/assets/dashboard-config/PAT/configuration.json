@@ -1,6 +1,7 @@
 
- 	
-{
+ {
+ "screenfloating": true,
+
   "dashboard-name": "OEM Price Segment Band",
   "filters": {
     "apiUrl": "",
