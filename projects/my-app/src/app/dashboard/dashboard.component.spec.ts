@@ -20,4 +20,23 @@ describe('DashboardComponent', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('should default dashboard name position to below', () => {
+    component.configurations = { 'dashboard-name': 'Example Dashboard' };
+
+    expect(component.dashboardNamePosition).toBe('below');
+    expect(component.showDashboardNameOnScreen).toBeTrue();
+    expect(component.showDashboardNameInNavbar).toBeFalse();
+  });
+
+  it('should move the dashboard name to the navbar when configured top', () => {
+    component.configurations = {
+      'dashboard-name': 'Example Dashboard',
+      dashboardNamePosition: 'top',
+    };
+
+    expect(component.dashboardNamePosition).toBe('top');
+    expect(component.showDashboardNameOnScreen).toBeFalse();
+    expect(component.showDashboardNameInNavbar).toBeTrue();
+  });
 });

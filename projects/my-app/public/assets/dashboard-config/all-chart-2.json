@@ -14,6 +14,7 @@
   },
   "screenFloating": true,
   "dashboard-name": "Components Library 2",
+    "dashboardNamePosition": "top",
   "filters": {
     "entity": "quote_details",
     "workflowId": "QUOTE_DETAILS_SUMMARY_001",

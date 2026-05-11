@@ -20,6 +20,7 @@ import { WidgetRendererComponent } from '../widget-renderer/widget-renderer.comp
 import { GlobalFilterComponent } from '@shared-lib/global-components/global-filter/global-filter.component';
 import { ConfigService } from '@shared-lib/shared-services/config.service';
 import { GlobalFilterService } from '@shared-lib/shared-services/global-filter-service';
+import { DashboardTitleService } from '@shared-lib/shared-services/dashboard-title.service';
 import { PlatformService } from '@shared-lib/shared-services/platform.service.service';
 import { ResponsiveLayoutService } from '@shared-lib/shared-services/responsive-layout.service';
 import * as echarts from 'echarts';
@@ -78,6 +79,7 @@ interface CompactViewportSnapshot {
 
 const BPS: Record<string, number> = { xl: 1536, lg: 1200, md: 996, sm: 768, xs: 480, xxs: 0 };
 const COLS: Record<string, number> = { xl: 12, lg: 12, md: 10, sm: 6, xs: 4, xxs: 2 };
+type DashboardNamePosition = 'top' | 'below';
 const NON_FOCUS_WIDGET_TYPES = new Set<string>([
   'slider',
   'input-box',
@@ -216,6 +218,22 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
     };
   }
 
+  get dashboardNamePosition(): DashboardNamePosition {
+    return this.normalizeDashboardNamePosition(
+      this.configurations?.dashboardNamePosition ??
+      this.configurations?.['dashboardNamePosition'] ??
+      this.configurations?.['dashboard-name-position']
+    );
+  }
+
+  get showDashboardNameOnScreen(): boolean {
+    return this.dashboardNamePosition === 'below';
+  }
+
+  get showDashboardNameInNavbar(): boolean {
+    return this.dashboardNamePosition === 'top';
+  }
+
   get viewItems(): Array<{ item: GridItem; rec: WidgetRec }> {
     const l = this.layouts[this.currentBp] ?? [];
     return l
@@ -234,6 +252,7 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
     private platformService: PlatformService,
     private responsiveLayoutService: ResponsiveLayoutService,
     private themeService: ThemeService,
+    private dashboardTitleService: DashboardTitleService,
   ) { }
 
   ngOnInit(): void {
@@ -319,6 +338,7 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
 
     this.globalFilterService.clearAllFilters();
     this.globalFilterService.activeFilter = null;
+    this.dashboardTitleService.clearDashboardTitle();
   }
 
   /**
@@ -460,6 +480,33 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
     }
     return null;
   }
+
+  private normalizeDashboardNamePosition(value: unknown): DashboardNamePosition {
+    return typeof value === 'string' && value.trim().toLowerCase() === 'top'
+      ? 'top'
+      : 'below';
+  }
+
+  private resolveDashboardTitle(config: any): string {
+    return String(
+      config?.['dashboard-name'] ??
+      config?.dashboardName ??
+      config?.dashboard_name ??
+      ''
+    ).trim();
+  }
+
+  private setDashboardTitleContext(config: any): void {
+    this.dashboardTitleService.setDashboardTitle(
+      this.resolveDashboardTitle(config),
+      this.normalizeDashboardNamePosition(
+        config?.dashboardNamePosition ??
+        config?.['dashboardNamePosition'] ??
+        config?.['dashboard-name-position']
+      ),
+    );
+  }
+
   loadDashboardFromApi(projectId: string, appId: string) {
     const configSub = this.platformService
       .getDashboardConfigFromApi(projectId, appId)
@@ -575,6 +622,7 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
     );
     const effective = { ...config, pageContent: reshaped };
     const signature = JSON.stringify(reshaped ?? null);
+    this.setDashboardTitleContext(effective);
     if (signature === this.appliedLayoutSignature) return;
     this.appliedLayoutSignature = signature;
 
