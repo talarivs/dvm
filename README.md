@@ -144,6 +144,7 @@ Location: `projects/my-app/public/assets/dashboard-config/`
 ```json
 {
   "dashboard-name": "My Dashboard",
+  "dashboardNamePosition": "top",
   "filters": {
     "apiUrl": "/api/filters",
     "content": [
@@ -170,6 +171,19 @@ Location: `projects/my-app/public/assets/dashboard-config/`
   ]
 }
 ```
+
+`dashboardNamePosition` controls where the dashboard title is rendered:
+- `below` is the default and keeps the title in the dashboard screen, where it is rendered today.
+- `top` moves the title into the top navbar, beside the project branding.
+
+The dashboard shell reads this key from:
+- `projects/my-app/src/app/dashboard/dashboard.component.ts`
+- `projects/my-app/src/app/dashboard/dashboard.component.html`
+- `projects/my-app/src/app/dashboard/dashboard.component.scss`
+The navbar title slot is rendered in:
+- `libs/shared/libraries/generic-shared-library/src/lib/chart-components/side-navbar/side-navbar.component.ts`
+- `libs/shared/libraries/generic-shared-library/src/lib/chart-components/side-navbar/side-navbar.component.html`
+- `libs/shared/libraries/generic-shared-library/src/lib/chart-components/side-navbar/side-navbar.component.scss`
 
 **B. Configure Routes**
 

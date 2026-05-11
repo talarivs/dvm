@@ -3,6 +3,7 @@ import { AfterViewInit, Component, Input, OnDestroy } from '@angular/core';
 import { Subject, Subscription, switchMap, takeUntil, of } from 'rxjs';
 
 import { CustomPayloadService } from '../shared/dashboard-payload-services/custom-payload.service';
+import { ChartFilterHandlerService } from '@shared-lib/shared-services/chart-filter-handler.service';
 import { GlobalFilterService } from '@shared-lib/shared-services/global-filter-service';
 import { formatStat, snakeCaseToTitleCase } from '@shared-lib/utils/format.utils';
 
@@ -25,11 +26,12 @@ export class NumberStatsComponent implements AfterViewInit, OnDestroy {
 
   constructor(
     private configService: CustomPayloadService,
-    private globalFilterService: GlobalFilterService
+    private globalFilterService: GlobalFilterService,
+    private chartFilterHandler: ChartFilterHandlerService,
   ) { }
 
   ngAfterViewInit(): void {
-    this.filterSub = this.loadStat()
+    this.filterSub = this.loadStat(this.getInitialFiltersForWidget())
       .pipe(takeUntil(this.unSubscribe$))
       .subscribe({
         next: (res: any) => this.updateStat(res),
@@ -42,6 +44,10 @@ export class NumberStatsComponent implements AfterViewInit, OnDestroy {
       .pipe(
         takeUntil(this.unSubscribe$),
         switchMap((filters) => {
+          if (!this.chartFilterHandler.shouldReload(filters, this.data?.widgetId)) {
+            return of(null);
+          }
+
           if (this.data.callApiInDefault === false) {
             let mandatoryFiltersSelected = true;
             let missingMandatoryFilterNames: string[] = [];
@@ -101,6 +107,28 @@ export class NumberStatsComponent implements AfterViewInit, OnDestroy {
       ...filters,
       useQueryParams: this.data?.useQueryParams || false
     }, this.data?.method || 'post')
+  }
+
+  private getInitialFiltersForWidget(): any | undefined {
+    const navigationFilters = this.globalFilterService.getNavigationFiltersForWidget(this.data?.widgetId);
+    if (navigationFilters) {
+      return navigationFilters;
+    }
+
+    const filters = this.globalFilterService.getCurrentFilters();
+    const hasFilters = !!(
+      Object.keys(filters?.queryParams || {}).length ||
+      Object.keys(filters?.requestParams || {}).length ||
+      filters?.filterListener
+    );
+
+    if (!hasFilters) {
+      return undefined;
+    }
+
+    return this.chartFilterHandler.shouldReload(filters, this.data?.widgetId)
+      ? filters
+      : undefined;
   }
 
   private updateStat(res: any): void {

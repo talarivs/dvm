@@ -14,6 +14,7 @@
   },
   "screenFloating": true,
   "dashboard-name": "Components Library 2",
+    "dashboardNamePosition": "top",
   "filters": {
     "entity": "quote_details",
     "workflowId": "QUOTE_DETAILS_SUMMARY_001",
@@ -117,7 +118,7 @@
           "class": "col-12 col-md-6 col-sm-12 col-lg-4",
           "requiredFilterKey": "",
           "apiUrl": "assets/charts-config/pie-chart-config.json",
-          "method": "get",
+          "method": "post",
           "dataKey": "pie",
           "categoryKey": "name",
           "valueKey": "value",
@@ -202,13 +203,10 @@
           "class": "col-12 col-md-6 col-sm-12 col-lg-4",
           "apiUrl": "assets/charts-config/waterfal-stack.json",
           "method": "get",
+           "filterKey": "category",
           "filterListner": [
             "widget-waterfall-stack",
-            "widget-quad-bubble"
-          ],
-          "filterListener": [
-            "widget-waterfall-stack",
-            "widget-quad-bubble"
+            "widget-pie"
           ]
         },
         {
@@ -767,6 +765,20 @@
         "navigateTo": "/all-chart-3",
         "class": "col-12 col-md-6 col-lg-2",
         "heightLg": "1vh"
+      },
+      {
+        "widgetId": "widget-text-intro",
+        "type": "text-widget",
+        "text": "This is configurable text widget from JSON",
+        "class": "col-12 col-md-4 col-lg-2",
+        "color": "#1f2937",
+        "align": "left",
+        "wrap": true,
+        "font": {
+          "size": 28,
+          "weight": 900,
+          "style": "normal"
+        }
       }
     ]
   

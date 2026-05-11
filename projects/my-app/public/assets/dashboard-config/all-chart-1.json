@@ -416,6 +416,8 @@
             "workflowId": "QUOTE_DETAILS_SUMMARY_001",
             "functionName": "QuoteDetailsSummaryService",
             "version": "1",
+       
+            
             "apiUrl": "assets/dropdown-filtering-configs/filters.json",
             "method": "get",
             "content": [
@@ -431,18 +433,16 @@
           "requiredFilterKey": "",
           "navigateTo": "/all-chart-2",
           "navigateAction": {
-            "queryParams": {
-              "sourceWidgetId": "$data.widgetId",
-              "month": "$event.name"
-            },
+             "listenerWidget": [
+              "widget-pie"
+            ],
             "stateKey": "crossNavPayload",
             "payload": {
-              "requestData": {
-                "sourceWidgetId": "$data.widgetId",
-                "month": "$event.name",
-                "value": "$event.value",
-                "seriesName": "$event.seriesName",
-                "dataIndex": "$event.dataIndex"
+              "requestParams": {
+                "line-Value":"$event.name",
+                  "line-Category": "$event.value",
+                  "line-Series": "$event.seriesName",
+                  "line-dataIndex": "$event.dataIndex"
               }
             }
           },
@@ -531,6 +531,12 @@
           "title": "Stacked Area Chart (Listens To Bar Chart)",
           "class": "col-12 col-md-6 col-sm-12 col-lg-4",
           "requiredFilterKey": "",
+           "navigateTo": "/all-chart-2",
+          "navigateAction": {
+            "queryParams": {
+              "sourceWidgetId": "$data.widgetId",
+              "month": "$event.name"
+            }},
           "apiUrl": "assets/charts-config/stacked-area-chart-config.json",
           "method": "get",
           "dataKey": "stackedArea",
@@ -1535,9 +1541,41 @@
           "isMultiSelect": true
         }
       ]
+    },
+    {
+      "id": "row-button-widget",
+      "columns": [
+        {
+          "widgetId": "widget-action-button",
+          "type": "button",
+          "title": "Action Button Widget",
+          "class": "col-12 col-md-4 col-sm-6 col-lg-6",
+          "minW": 1,
+          "maxW": 3,
+          "minH": 1,
+          "maxH": 1,
+     "navigateTo": "/all-chart-2",
+          "navigateAction": {
+            "listenerWidget": [
+              "widget-pie"
+            ],
+            "stateKey": "crossNavPayload",
+            "payload": {
+              "requestParams": {
+                 "month": "$event.name",
+                "value": "$event.value"
+          
+              }
+            }
+          },
+          "label": "Apply Selection",
+          "key": "apply_selection",
+          "filterKey": "action",
+          "isQueryParam": false,
+          "showReset": false,
+          "iconHeight": "3"
+        }
+      ]
     }
-
-
-    
   ]
 }

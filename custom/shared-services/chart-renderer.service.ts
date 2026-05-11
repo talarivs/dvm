@@ -57,6 +57,10 @@ import { MineAssessmentDrilldownDashboardComponent } from '@shared-lib/chart-com
 import { LandingModuleCardComponent } from '@shared-lib/global-components/landing-module-card/landing-module-card.component';
 import { StackBarChartComponent } from '../chart-components/stack-bar-chart/stack-bar-chart.component';
 
+import { ButtonComponent } from '@shared-lib/global-components/button/button.component';
+import { TextWidgetComponent } from '@shared-lib/global-components/text-widget/text-widget.component';
+
+
 @Injectable({
   providedIn: 'root'
 })
@@ -229,6 +233,14 @@ export class ChartRendererService {
       case 'landing-module-card':
         component = LandingModuleCardComponent;
         break;  
+      case 'button':
+        component = ButtonComponent;
+        break;
+      case 'text':
+      case 'text-widget':
+      case 'label':
+        component = TextWidgetComponent;
+        break;
       case 'static-screen':
                       component = ImageShow;
                       break;  
