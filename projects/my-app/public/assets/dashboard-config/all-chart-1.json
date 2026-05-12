@@ -1347,7 +1347,7 @@
           "type": "multi-series-bar-line-combo-chart",
           "title": "Grouped Bar and Multi-Line Trend Chart",
           "class": "col-12 col-md-12 col-sm-12 col-lg-12",
-          "height": "50vh",
+          "height": "80vh",
           "apiUrl": "assets/charts-config/multi-series-bar-line-combo-chart-config.json",
           "method":"get",
           "chartConfig": {

@@ -62,6 +62,11 @@
           "heightSm": "20vh",
           "heightMd": "30vh",
           "heightLg": "40vh",
+          
+    "freezeColumnBg": "#475569",
+       
+    "freezeColumnTextColor": "#f1f5f9",
+  
           "dividerColumns": [
             "id",
             "name",
@@ -73,33 +78,17 @@
           ],
           "freezeRow": true,
           "freezeBodyRows": [
-            "last"
+ 
+
           ],
           "freezeHeaderHeight": 48,
           "freezeBodyRowHeight": 28,
           "apiUrl": "assets/charts-config/table-data.json",
           "method": "get",
           "dataKey": "tableRows",
-          "headerColumns": [
-            {
-              "key": "id",
-              "label": "ID"
-            },
-            {
-              "key": "name",
-              "label": "Name"
-            },
-            {
-              "key": "offset",
-              "label": "Offset"
-            },
-            {
-              "key": "business_id",
-              "label": "Business ID"
-            }
-          ],
+          
           "filterKey": "name",
-          "filterListener": [],
+          "filterListener": ["widget-super-table-dynamic"],
           "enableDoubleXAxis": true,
           "enableXAxis2Click": true,
           "doublexAxisKey": "Year",
