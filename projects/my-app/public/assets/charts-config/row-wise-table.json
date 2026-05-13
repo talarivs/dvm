@@ -1,0 +1,305 @@
+{
+    "requestData": {
+        "application": "Marine"
+    },
+    "responseList": [
+        {
+            "data": [
+                {
+                    "application": "Marine",
+                    "engineModels": [
+                        {
+                            "engine_model": "K19",
+                            "certifications": [
+                                {
+                                    "certification": "Non-Certified",
+                                    "turbo_stage": "SS",
+                                    "total_selling_qty": 0,
+                                    "impact_doller": null
+                                },
+                                {
+                                    "certification": "IMO 1",
+                                    "turbo_stage": "SS",
+                                    "total_selling_qty": 74,
+                                    "impact_doller": 262062.0
+                                },
+                                {
+                                    "certification": "IMO 2",
+                                    "turbo_stage": "SS",
+                                    "total_selling_qty": 30,
+                                    "impact_doller": 121477.0
+                                },
+                                {
+                                    "certification": "IMO 1",
+                                    "turbo_stage": "SS",
+                                    "total_selling_qty": 5,
+                                    "impact_doller": 22394.0
+                                },
+                                {
+                                    "certification": "IMO 2",
+                                    "turbo_stage": "SS",
+                                    "total_selling_qty": 29,
+                                    "impact_doller": 90862.0
+                                }
+                            ]
+                        },
+                        {
+                            "engine_model": "K38",
+                            "certifications": [
+                                {
+                                    "certification": "IMO 1",
+                                    "turbo_stage": "SS",
+                                    "total_selling_qty": 56,
+                                    "impact_doller": 505009.0
+                                },
+                                {
+                                    "certification": "IMO 2",
+                                    "turbo_stage": "SS",
+                                    "total_selling_qty": 119,
+                                    "impact_doller": 634938.0
+                                },
+                                {
+                                    "certification": "Non",
+                                    "turbo_stage": "SS",
+                                    "total_selling_qty": 106,
+                                    "impact_doller": 405026.0
+                                },
+                                {
+                                    "certification": "IMO 1",
+                                    "turbo_stage": "SS",
+                                    "total_selling_qty": 1,
+                                    "impact_doller": 10075.0
+                                },
+                                {
+                                    "certification": "IMO 2",
+                                    "turbo_stage": "SS",
+                                    "total_selling_qty": 16,
+                                    "impact_doller": 83699.0
+                                }
+                            ]
+                        },
+                        {
+                            "engine_model": "K50",
+                            "certifications": [
+                                {
+                                    "certification": "IMO 1",
+                                    "turbo_stage": "SS",
+                                    "total_selling_qty": 23,
+                                    "impact_doller": 174208.0
+                                },
+                                {
+                                    "certification": "IMO 2",
+                                    "turbo_stage": "SS",
+                                    "total_selling_qty": 73,
+                                    "impact_doller": 343437.0
+                                },
+                                {
+                                    "certification": "Non-Certified",
+                                    "turbo_stage": "SS",
+                                    "total_selling_qty": 2,
+                                    "impact_doller": 8228.0
+                                },
+                                {
+                                    "certification": "IMO 1",
+                                    "turbo_stage": "SS",
+                                    "total_selling_qty": 0,
+                                    "impact_doller": 9495.0
+                                },
+                                {
+                                    "certification": "IMO 2",
+                                    "turbo_stage": "SS",
+                                    "total_selling_qty": 11,
+                                    "impact_doller": 88401.0
+                                }
+                            ]
+                        },
+                        {
+                            "engine_model": "QSK19",
+                            "certifications": [
+                                {
+                                    "certification": "IMO 2",
+                                    "turbo_stage": "SS",
+                                    "total_selling_qty": 57,
+                                    "impact_doller": 45620.0
+                                },
+                                {
+                                    "certification": "IMO 2 (Tier 3)",
+                                    "turbo_stage": "SS",
+                                    "total_selling_qty": 62,
+                                    "impact_doller": 218228.0
+                                },
+                                {
+                                    "certification": "IMO 3",
+                                    "turbo_stage": "SS",
+                                    "total_selling_qty": 6,
+                                    "impact_doller": 44023.0
+                                },
+                                {
+                                    "certification": "IMO 2",
+                                    "turbo_stage": "SS",
+                                    "total_selling_qty": 23,
+                                    "impact_doller": 73861.0
+                                },
+                                {
+                                    "certification": "IMO 2 (Tier 3)",
+                                    "turbo_stage": "SS",
+                                    "total_selling_qty": 42,
+                                    "impact_doller": 41057.0
+                                },
+                                {
+                                    "certification": "IMO 3",
+                                    "turbo_stage": "SS",
+                                    "total_selling_qty": 5,
+                                    "impact_doller": 22634.0
+                                }
+                            ]
+                        },
+                        {
+                            "engine_model": "QSK38",
+                            "certifications": [
+                                {
+                                    "certification": "IMO 2",
+                                    "turbo_stage": "SS",
+                                    "total_selling_qty": 78,
+                                    "impact_doller": 123051.0
+                                },
+                                {
+                                    "certification": "IMO 3",
+                                    "turbo_stage": "SS",
+                                    "total_selling_qty": 2,
+                                    "impact_doller": 16770.0
+                                },
+                                {
+                                    "certification": "IMO 3 (Tier 4)",
+                                    "turbo_stage": "SS",
+                                    "total_selling_qty": 10,
+                                    "impact_doller": 31386.0
+                                },
+                                {
+                                    "certification": "IMO 2",
+                                    "turbo_stage": "SS",
+                                    "total_selling_qty": 15,
+                                    "impact_doller": 198748.0
+                                },
+                                {
+                                    "certification": "IMO 3",
+                                    "turbo_stage": "SS",
+                                    "total_selling_qty": 1,
+                                    "impact_doller": 23920.0
+                                },
+                                {
+                                    "certification": "IMO 3 (Tier 4)",
+                                    "turbo_stage": "SS",
+                                    "total_selling_qty": 1,
+                                    "impact_doller": 7378.0
+                                }
+                            ]
+                        },
+                        {
+                            "engine_model": "QSK50",
+                            "certifications": [
+                                {
+                                    "certification": "IMO 2",
+                                    "turbo_stage": "SS",
+                                    "total_selling_qty": 29,
+                                    "impact_doller": 683208.0
+                                },
+                                {
+                                    "certification": "IMO 2",
+                                    "turbo_stage": "SS",
+                                    "total_selling_qty": 4,
+                                    "impact_doller": 98208.0
+                                },
+                                {
+                                    "certification": "IMO 3",
+                                    "turbo_stage": "SS",
+                                    "total_selling_qty": 1,
+                                    "impact_doller": 8609.0
+                                }
+                            ]
+                        },
+                        {
+                            "engine_model": "QSK60",
+                            "certifications": [
+                                {
+                                    "certification": "IMO 2",
+                                    "turbo_stage": "SS",
+                                    "total_selling_qty": 16,
+                                    "impact_doller": 1067274.0
+                                },
+                                {
+                                    "certification": "IMO 3",
+                                    "turbo_stage": "SS",
+                                    "total_selling_qty": 2,
+                                    "impact_doller": 69859.0
+                                },
+                                {
+                                    "certification": "IMO 3 (Tier 4)",
+                                    "turbo_stage": "SS",
+                                    "total_selling_qty": 0,
+                                    "impact_doller": null
+                                },
+                                {
+                                    "certification": "Non-Certified",
+                                    "turbo_stage": "SS",
+                                    "total_selling_qty": 3,
+                                    "impact_doller": 28538.0
+                                },
+                                {
+                                    "certification": "IMO 2",
+                                    "turbo_stage": "SS",
+                                    "total_selling_qty": 46,
+                                    "impact_doller": 789981.0
+                                },
+                                {
+                                    "certification": "IMO 3",
+                                    "turbo_stage": "SS",
+                                    "total_selling_qty": 13,
+                                    "impact_doller": 104210.0
+                                },
+                                {
+                                    "certification": "IMO 3 (Tier 4)",
+                                    "turbo_stage": "SS",
+                                    "total_selling_qty": 0,
+                                    "impact_doller": null
+                                }
+                            ]
+                        },
+                        {
+                            "engine_model": "QSK95",
+                            "certifications": [
+                                {
+                                    "certification": "IMO 2",
+                                    "turbo_stage": "SS",
+                                    "total_selling_qty": 4,
+                                    "impact_doller": 243306.0
+                                },
+                                {
+                                    "certification": "IMO 2",
+                                    "turbo_stage": "SS",
+                                    "total_selling_qty": 5,
+                                    "impact_doller": 115317.0
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "operation": null,
+    "entity": "default_entity",
+    "batchId": null,
+    "workflowId": "default_workflow",
+    "endpoints": [
+        {
+            "functionName": "SpricedImTable",
+            "version": "1.0"
+        }
+    ],
+    "version": "1.0",
+    "businessId": "C53225F454DF4C5CB2835CC8B99DEE6C-default_entity-1778578566124",
+    "error": null,
+    "commitStatus": "NO_COMMIT",
+    "commitOffset": 31136
+}

@@ -52,7 +52,7 @@
   },
   "pageContent": [
     {
-      "id": "row6",
+      "id": "row1",
       "columns": [
         {
           "widgetId": "widget-generic-table",
@@ -62,11 +62,6 @@
           "heightSm": "20vh",
           "heightMd": "30vh",
           "heightLg": "40vh",
-          
-    "freezeColumnBg": "#475569",
-       
-    "freezeColumnTextColor": "#f1f5f9",
-  
           "dividerColumns": [
             "id",
             "name",
@@ -78,17 +73,33 @@
           ],
           "freezeRow": true,
           "freezeBodyRows": [
- 
-
+            "last"
           ],
           "freezeHeaderHeight": 48,
           "freezeBodyRowHeight": 28,
           "apiUrl": "assets/charts-config/table-data.json",
           "method": "get",
           "dataKey": "tableRows",
-          
+          "headerColumns": [
+            {
+              "key": "id",
+              "label": "ID"
+            },
+            {
+              "key": "name",
+              "label": "Name"
+            },
+            {
+              "key": "offset",
+              "label": "Offset"
+            },
+            {
+              "key": "business_id",
+              "label": "Business ID"
+            }
+          ],
           "filterKey": "name",
-          "filterListener": ["widget-super-table-dynamic"],
+          "filterListener": [],
           "enableDoubleXAxis": true,
           "enableXAxis2Click": true,
           "doublexAxisKey": "Year",
@@ -98,8 +109,9 @@
         }
       ]
     },
+    
     {
-      "id": "row6",
+      "id": "row2",
       "columns": [
         {
           "widgetId": "widget-entity-table",
@@ -233,8 +245,9 @@
         }
       ]
     },
+    
     {
-      "id": "row10",
+      "id": "row3",
       "title": "Notes",
       "columns": [
         {
@@ -253,7 +266,7 @@
       ]
     },
     {
-      "id": "row-super-table",
+      "id": "row4",
       "columns": [
         {
           "widgetId": "widget-config-driven-super-table",
@@ -817,6 +830,84 @@
             }
           }
         }
+      ]
+    },
+     {
+      "id": "row5",
+      "columns": [
+         {
+          "widgetId": "widget-table",
+          "type": "table",
+          "title": "MARI",
+          "class": "col-12",
+          "apiUrl": "assets/charts-config/row-wise-table.json",
+          "method": "get",
+          "functionName": "SpricedImTable",
+          "version": "1.0",
+          "treeTableConfig": {
+            "enabled": true,
+            "rootPath": "",
+            "topValuePath": "application",
+            "topLeftLabel": "Application",
+            "groupRowLabel": "Engine Model",
+            "itemRowLabel": "Certification",
+            "subItemRowLabel": "Turbo Stage",
+            "groupPath": "engineModels",
+            "groupLabelKey": "engine_model",
+            "itemPath": "certifications",
+            "itemLabelKey": "certification",
+            "itemSubLabelKey": "turbo_stage",
+            "clickContextMap": {
+              "application": "application"
+            },
+            "rowHeaderKey": "rowTitle",
+            "rowHeaderLabel": "application",
+            "staticRows": [
+              { "label": "Application", "valuePath": "application" }
+            ],
+            "metricRows": [
+              { "label": "Qty", "valueKey": "total_selling_qty", "format": "integer" },
+              { "label": "Impact", "valueKey": "impact_doller", "format": "compact-k" }
+            ]
+          },
+          
+          "rowsPath": "data",
+          "heightSm": "35vh",
+          "heightMd": "40vh",
+          "heightLg": "45vh",
+          "legendListener": [],
+          "labelListener": [],
+          "filterKey": ["engine_model", "certification", "turbo_stage"],
+          "filterListener": ["widget-multi-series-bar-line-combo-demo"],
+          "isMultiSelect": false,
+          "freezeColumn": true,
+          "freezeRow": true,
+          "headerColumns": [
+            { "key": "__serial", "label": "Serial N" },
+            { "key": "accountImage", "label": "Logo" },
+            { "key": "account", "label": "Account" },
+            { "key": "region", "label": "Region" },
+            { "key": "segment", "label": "Segment" },
+            { "key": "owner", "label": "Owner" },
+            { "key": "status", "label": "Status" },
+            { "key": "priority", "label": "Priority" },
+            { "key": "forecast", "label": "Forecast" },
+            { "key": "winRate", "label": "Win %" },
+            { "key": "q1Revenue", "label": "Q1" },
+            { "key": "q2Revenue", "label": "Q2" },
+            { "key": "q3Revenue", "label": "Q3" },
+            { "key": "q4Revenue", "label": "Q4" },
+            { "key": "scoreChart", "label": "Score" },
+            { "key": "healthChart", "label": "Health" },
+            { "key": "lastUpdated", "label": "Last Updated" },
+            { "key": "recordLink", "label": "Navigate" },
+            { "key": "comments", "label": "Comments" },
+            { "key": "rowActions", "label": "Actions" }
+          ],
+          "isPagination": true,
+          "callApiInDefault": true
+        }
+
       ]
     }
   ]
