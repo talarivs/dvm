@@ -83,9 +83,9 @@ export const routes: Routes = [
 
   {
     path: 'chat',
-    component: ChatComponent,
+    component: DashboardComponent,
     canActivate: [AuthGuard],
-    data: { configFile: 'chat-config/chat-config.json' },
+    data: { configFile: 'chat-config.json' },
   },
   {
     path: '**',

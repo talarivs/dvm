@@ -1,36 +1,8 @@
 [
-  
-  {
-    "name": "Components Library 1",
-    "icon": "insights",
-    "path": "/all-chart-1",
-    "config_path": "assets/dashboard-config/all-chart-1.json"
-  },
-  {
-    "name": "Components Library 2",
-    "icon": "insights",
-    "path": "/all-chart-2",
-    "config_path": "assets/dashboard-config/all-chart-2.json"
-  },
-  {
-    "name": "Components Library 3",
-    "icon": "table_chart",
-    "path": "/all-chart-3",
-    "config_path": "assets/dashboard-config/all-chart-3.json"
-  },
-  {
-    "name":"dvm charts",
-    "icon":"insights",
-    "path":"/dvm-charts",
-    "config_path":"assets/dashboard-config/dvm-charts.json"
-  },
-  
-    
-  
-   
   {
     "name": "Chat",
     "icon": "chat",
-    "path": "chat"
+    "path": "/chat",
+    "config_path": "assets/dashboard-config/chat-config.json"
   }
 ]

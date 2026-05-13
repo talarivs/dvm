@@ -1,0 +1,28 @@
+{
+  
+  "themeOverrides": {
+    "chart": {
+      "palette": [
+        "#5470C6",
+        "#91CC75",
+        "#FAC858",
+        "#EE6666",
+        "#73C0DE"
+      ]
+    }
+  },
+  "screenFloating": true,
+  "pageContent": [
+    {
+    "type": "chat",
+    "widgetId": "chat-widget-1",
+    "title": "Assistant",
+    "class": "col-lg-12",
+
+
+
+ 
+    "config_path": "chat-config/chat-config.json"
+  }
+  ]
+}

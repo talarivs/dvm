@@ -59,6 +59,7 @@ import { ImageShow } from '@shared-lib/global-components/image-show/image-show';
 
 import { ButtonComponent } from '@shared-lib/global-components/button/button.component';
 import { TextWidgetComponent } from '@shared-lib/global-components/text-widget/text-widget.component';
+import { ChatComponent } from '@shared-lib/global-components/chat/chat.component';
 
 
 @Injectable({
@@ -239,6 +240,9 @@ export class ChartRendererService {
       case 'static-screen':
                       component = ImageShow;
                       break;  
+      case 'chat':
+                      component = ChatComponent;
+                      break;                
 
       default:
 
