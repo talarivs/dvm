@@ -1,0 +1,122 @@
+{
+  "name": "palette-5",
+  "fontFamily": "'Roboto', 'Helvetica Neue', Arial, sans-serif",
+  "layout": {
+    "sidebar": {
+      "bg": "#E3E7AF",
+      "text": "#2E321B",
+      "hoverBg": "rgba(46, 50, 27, 0.08)",
+      "activeBg": "rgba(46, 50, 27, 0.15)",
+      "borderColor": "transparent"
+    },
+    "toolbar": {
+      "bg": "#E3E7AF",
+      "text": "#2E321B",
+      "shadow": "0 2px 8px rgba(57, 64, 32, 0.16)"
+    },
+    "content": {
+      "bg": "#FDFEEA",
+      "text": "#2E321B",
+      "headingText": "#232712"
+    }
+  },
+  "card": {
+    "bg": "#ffffff",
+    "headerBg": "#EFF1C5",
+    "headerText": "#2E321B",
+    "bodyBg": "#ffffff",
+    "borderColor": "#D9DDAD",
+    "borderRadius": "8px",
+    "shadow": "0 5px 16px rgba(99, 110, 57, 0.12)",
+    "hoverShadow": "0 10px 26px rgba(99, 110, 57, 0.2)"
+  },
+  "chart": {
+    "palette": [
+      "#E3E7AF", "#EFF1C5", "#A2A77F", "#DADDA6", "#BFC58F",
+      "#CED49A", "#9EA86E", "#808A52", "#676F43", "#F3F4D3",
+      "#E8EBBB", "#DDE1A7", "#C9CE90", "#B2B978", "#969F62",
+      "#7A824D", "#636A3E", "#4F5533", "#3B4027", "#2D321D"
+    ],
+    "bg": "transparent",
+    "textColor": "#2E321B",
+    "axisLineColor": "rgba(99, 110, 57, 0.2)",
+    "axisLabelColor": "#5E6441",
+    "splitLineColor": "#F1F3D7",
+    "legendTextColor": "#2E321B",
+    "emphasisShadowColor": "rgba(99, 110, 57, 0.2)",
+    "dataLabelInside": "#ffffff",
+    "dataLabelOutside": "#2E321B"
+  },
+  "tooltip": {
+    "bg": "#ffffff",
+    "borderColor": "#D9DDAD",
+    "textColor": "#2E321B",
+    "fontSize": 14
+  },
+  "table": {
+    "headerBg": "#E3E7AF",
+    "headerText": "#2E321B",
+    "rowBg": "#ffffff",
+    "altRowBg": "#FBFCEB",
+    "hoverBg": "#F3F5D7",
+    "borderColor": "#E3E6C0",
+    "commonBg": "#F3F5DC",
+    "nonCommonBg": "#FDFEEF",
+    "frozenBg": "#ffffff",
+    "frozenBorderColor": "#D9DDAD"
+  },
+  "filter": {
+    "bg": "#ffffff",
+    "borderColor": "#E3E6C0",
+    "text": "#2E321B",
+    "iconColor": "#5E6441"
+  },
+  "statCard": {
+    "bg": "#ffffff",
+    "titleColor": "#5E6441",
+    "valueColor": "#636E39",
+    "borderColor": "#E3E6C0",
+    "shadow": "0 2px 8px rgba(99, 110, 57, 0.08)"
+  },
+  "legend": {
+    "textColor": "#2E321B",
+    "borderColor": "#E3E6C0",
+    "hoverBg": "#F3F5D7",
+    "activeBg": "rgba(99, 110, 57, 0.1)",
+    "arrowColor": "#636E39"
+  },
+  "dialog": {
+    "bg": "#ffffff",
+    "headerBg": "#F5F7DE",
+    "headerText": "#2E321B",
+    "bodyText": "#5E6441",
+    "borderColor": "#E3E6C0",
+    "confirmBtnBg": "#A2A77F",
+    "confirmBtnText": "#ffffff",
+    "cancelBtnBg": "#ffffff",
+    "cancelBtnText": "#2E321B"
+  },
+  "form": {
+    "bg": "#ffffff",
+    "labelColor": "#2E321B",
+    "inputBg": "#ffffff",
+    "inputBorder": "#E3E6C0",
+    "inputText": "#2E321B",
+    "focusBorder": "#A2A77F",
+    "errorColor": "#dc2626",
+    "placeholderColor": "#7A805E"
+  },
+  "button": {
+    "primaryBg": "#A2A77F",
+    "primaryText": "#ffffff",
+    "primaryHoverBg": "#8D936C",
+    "secondaryBg": "#ffffff",
+    "secondaryText": "#2E321B",
+    "disabledBg": "#e5e7eb"
+  },
+  "scrollbar": {
+    "trackBg": "#FBFCEB",
+    "thumbBg": "rgba(99, 110, 57, 0.3)",
+    "borderColor": "#E3E6C0"
+  }
+}

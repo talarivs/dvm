@@ -14,12 +14,6 @@
       "preview": { "primary": "#3a6fb6", "surface": "#ffffff", "accent": "#DC2626" }
     },
     {
-      "id": "executive-dark",
-      "name": "Executive Dark",
-      "type": "dark",
-      "preview": { "primary": "#0F172A", "surface": "#1E293B", "accent": "#60A5FA" }
-    },
-    {
       "id": "soft-blue",
       "name": "Soft Blue",
       "type": "light",
@@ -32,16 +26,28 @@
       "preview": { "primary": "#1F4E79", "surface": "#ffffff", "accent": "#5B9BD5" }
     },
     {
-      "id": "premium-gold",
-      "name": "Premium Gold",
-      "type": "light",
-      "preview": { "primary": "#8B6914", "surface": "#FFFBEB", "accent": "#D4A017" }
-    },
-    {
       "id": "high-contrast",
       "name": "High Contrast (A11y)",
       "type": "dark",
       "preview": { "primary": "#000000", "surface": "#000000", "accent": "#ffff00" }
+    },
+    {
+      "id": "palette-1",
+      "name": "Palette Theme 1",
+      "type": "light",
+      "preview": { "primary": "#091E05", "surface": "#D5E1D3", "accent": "#004F2D" }
+    },
+    {
+      "id": "palette-2",
+      "name": "Palette Theme 2",
+      "type": "light",
+      "preview": { "primary": "#8D99AE", "surface": "#E1E6E8", "accent": "#D80032" }
+    },
+    {
+      "id": "palette-3",
+      "name": "Palette Theme 3",
+      "type": "light",
+      "preview": { "primary": "#49306B", "surface": "#F1F0F4", "accent": "#732DD2" }
     }
   ]
 }
