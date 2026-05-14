@@ -17,12 +17,7 @@
     "type": "chat",
     "widgetId": "chat-widget-1",
     "title": "Assistant",
-    "class": "col-lg-12",
-
-
-
- 
-    "config_path": "chat-config/chat-config.json"
+    "apiUrl": "/test"
   }
   ]
 }
