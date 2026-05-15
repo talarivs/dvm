@@ -666,6 +666,128 @@
       "id": "row4",
       "columns": [
         {
+          "widgetId": "widget-named-bar-chart-with-division",
+          "type": "named-bar-chart-with-division",
+          "title": "Customer View (USD)",
+          "subtitle": "Transaction price by month and equipment",
+          "class": "col-12 col-md-12 col-sm-12 col-lg-12",
+          "heightLg": "82vh",
+          "apiUrl": "assets/charts-config/named-bar-chart-with-division-config.json",
+          "method": "get",
+          "dataKey": "namedBarDivision",
+          "categoryKey": "chartCategory",
+          "valueKey": "priceUsd",
+          "seriesKey": "engine_model",
+          "chartConfig": {
+            "categoryKey": "chartCategory",
+            "valueKey": "priceUsd",
+            "seriesKey": "engine_model",
+            "stackSeries": true,
+            "stackName": "engineModel",
+            "tooltipTrigger": "item",
+            "colors": [
+              "#B38A2A",
+              "#00618A",
+              "#008577",
+              "#7F9C2F",
+              "#8E5EA2",
+              "#C4512C",
+              "#4F4F4F"
+            ],
+            "colorMap": {
+              "QSK50": "#B38A2A",
+              "QSK60": "#00618A",
+              "QSK80": "#008577",
+              "QSK95": "#7F9C2F",
+              "QSK38": "#8E5EA2",
+              "QSK19": "#C4512C",
+              "QSK78": "#4F4F4F"
+            },
+            "barWidth": 16,
+            "barMaxWidth": 22,
+            "showLegend": true,
+            "legendTop": 0,
+            "legendLeft": "center",
+            "legendFontSize": 12,
+            "gridTop": 54,
+            "gridLeft": 96,
+            "gridRight": 28,
+            "gridBottom": 2,
+            "divisionLabelWidth": 96,
+            "categorySlotWidth": 44,
+            "disableHorizontalScroll": true,
+            "showXAxisLabels": false,
+            "xAxisFontSize": 12,
+            "xAxisFontWeight": 700,
+            "labelRotate": 90,
+            "labelFontSize": 10,
+            "yAxes": [
+
+              {
+                "name": "Trans.\nPrice\n(USD)",
+                "min": 350,
+                "max": 950,
+                "splitLine": false,
+                "position": "left"
+              }
+            ],
+            "divisionRows": [
+              {
+                "label": "Month",
+                "valueKey": "month"
+              },
+              {
+                "label": "Equip.",
+                "valueKey": "equipment"
+              },
+              {
+                "label": "Brand",
+                "valueKey": "brand"
+              },
+              {
+                "label": "Config",
+                "valueKey": "config"
+              },
+              {
+                "label": "Engine",
+                "valueKey": "engine"
+              }
+            ],
+            "views": [
+              {
+                "id": "usd",
+                "label": "USD",
+                "title": "Customer View (USD)",
+                "chartConfig": {
+                  "valueKey": "priceUsd"
+                }
+              },
+              {
+                "id": "usd-local",
+                "label": "USD / Local",
+                "title": "Customer View (USD / Local)",
+                "chartConfig": {
+                  "valueKey": "priceLocal"
+                }
+              }
+            ]
+          },
+          "enableColorConsistency": false,
+          "enableLegendClick": true,
+          "filterKey": "engine_model",
+          "filterListener": ["widget-bar"],
+          "legendKey": "engine_model",
+          "legendListener": [],
+          "enableLabelClick": true,
+          "labelListener": [],
+          "isMultiSelect": true
+        }
+      ]
+    },
+    {
+      "id": "row5",
+      "columns": [
+        {
           "widgetId": "widget-configurable-multi-series-scatter-chart",
           "type": "configurable-multi-series-scatter-chart",
           "title": "Configurable Multi-Series Scatter Chart",
@@ -746,7 +868,7 @@
       ]
     },
     {
-      "id": "row0",
+      "id": "row6",
     "columns": [
       {
         "widgetId": "module-ebu",
