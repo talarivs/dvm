@@ -56,7 +56,7 @@ import { ConfigDrivenSuperTableComponent } from '@shared-lib/chart-components/co
 import { MineAssessmentDrilldownDashboardComponent } from '@shared-lib/chart-components/mine-assessment-drilldown-dashboard/mine-assessment-drilldown-dashboard.component';
 import { LandingModuleCardComponent } from '@shared-lib/global-components/landing-module-card/landing-module-card.component';
 import { ImageShow } from '@shared-lib/global-components/image-show/image-show';
-
+import { ConfigurableFormComponent } from '@shared-lib/global-components/configurable-form/configurable-form.component';
 import { ButtonComponent } from '@shared-lib/global-components/button/button.component';
 import { TextWidgetComponent } from '@shared-lib/global-components/text-widget/text-widget.component';
 import { ChatComponent } from '@shared-lib/global-components/chat/chat.component';
@@ -246,7 +246,10 @@ export class ChartRendererService {
         break;
       case 'named-bar-chart-with-division':
                       component = NamedBarChartWithDivisionComponent;
-                      break;     
+                      break;   
+      case 'configurable-form':
+        component = ConfigurableFormComponent;
+        break;                  
 
       default:
 

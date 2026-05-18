@@ -1,0 +1,38 @@
+{
+  "responseList": [
+    {
+      "data": [
+        {
+          "dropdowns": {
+            "model": [
+              {
+                "label": "NRP",
+                "value": "NRP"
+              },
+              {
+                "label": "PLUGIN",
+                "value": "PLUGIN"
+              }
+            ],
+            "entity": [
+              {
+                "label": "010 - Part",
+                "value": "010 - Part"
+              },
+              {
+                "label": "xYes No Flag",
+                "value": "xYes No Flag"
+              },
+              {
+                "label": "030 - DN Pricing",
+                "value": "030 - DN Pricing"
+              }
+            ]
+          }
+        }
+      ],
+      "message": "Configurable form dropdown options fetched successfully",
+      "status": "success"
+    }
+  ]
+}

@@ -909,6 +909,140 @@
         }
 
       ]
+    },
+    {
+      "id": "row6",
+      "columns": [
+        {
+          "widgetId": "widget-configurable-form",
+          "type": "configurable-form",
+          "title": "Configurable Form",
+          "description": "Demo form configured from dashboard JSON",
+          "class": "col-12 col-md-12 col-sm-12 col-lg-12",
+          "height": "auto",
+          "heightSm": "70vh",
+          "heightMd": "55vh",
+          "heightLg": "75vh",
+          "alignment": "left",
+          "submitLabel": "Submit Request",
+          "method": "get",
+          "apiUrl": "assets/charts-config/configurable-form-options.json",
+          "submitApiUrl": "/api/v1/configurable-form/submit",
+          "submitMethod": "post",
+          "entity": "configurable_form",
+          "workflowId": "CONFIGURABLE_FORM_SUBMIT_001",
+          "functionName": "ConfigurableFormSubmitService",
+          "version": "1.0",
+          "submitSuccessMessage": "Request submitted successfully.",
+          "submitErrorMessage": "Request submission failed.",
+          "skipDefaultPayloadForSubmit": false,
+          "layout": {
+            "columns": 2,
+            "gap": "24px"
+          },
+          "steps": [
+            {
+              "number": 1,
+              "label": "Basic Details",
+              "active": true
+            },
+            {
+              "number": 2,
+              "label": "Review",
+              "active": false
+            }
+          ],
+          "fields": [
+            {
+              "key": "fullName",
+              "label": "Full Name",
+              "type": "text",
+              "placeholder": "Enter full name",
+              "required": true,
+              "defaultValue": "",
+              "colSpan": 1
+            },
+            {
+              "key": "email",
+              "label": "Email",
+              "type": "email",
+              "placeholder": "name@example.com",
+              "required": true,
+              "defaultValue": "",
+              "colSpan": 1
+            },
+            {
+              "key": "phone",
+              "label": "Phone",
+              "type": "tel",
+              "placeholder": "Enter phone number",
+              "required": false,
+              "defaultValue": "",
+              "colSpan": 1
+            },
+            {
+              "key": "quantity",
+              "label": "Quantity",
+              "type": "number",
+              "placeholder": "Enter quantity",
+              "required": true,
+              "defaultValue": 1,
+              "colSpan": 1
+            },
+            {
+              "key": "model",
+              "label": "Model",
+              "type": "select",
+              "placeholder": "Select model",
+              "required": true,
+              "defaultValue": "NRP",
+              "colSpan": 1,
+              "optionsMethod": "get",
+              "optionsPayload": {},
+              "optionsResponsePath": "dropdowns.model",
+              "optionsLabelKey": "label",
+              "optionsValueKey": "value"
+            },
+            {
+              "key": "entity",
+              "label": "Entity",
+              "type": "select",
+              "placeholder": "Select entity",
+              "required": false,
+              "defaultValue": "010 - Part",
+              "colSpan": 1,
+              "optionsMethod": "get",
+              "optionsPayload": {},
+              "optionsResponsePath": "dropdowns.entity",
+              "optionsLabelKey": "label",
+              "optionsValueKey": "value"
+            },
+            {
+              "key": "selectedEntities",
+              "label": "Entity Checkbox List",
+              "type": "select-checkbox",
+              "placeholder": "Select entities",
+              "required": false,
+              "defaultValue": [],
+              "colSpan": 2,
+              "optionsMethod": "get",
+              "optionsPayload": {},
+              "optionsResponsePath": "dropdowns.entity",
+              "optionsLabelKey": "label",
+              "optionsValueKey": "value"
+            },
+            {
+              "key": "comments",
+              "label": "Comments",
+              "type": "textarea",
+              "placeholder": "Add comments",
+              "required": false,
+              "defaultValue": "",
+              "colSpan": 2
+            }
+          ]
+        }
+      ]
     }
   ]
 }
