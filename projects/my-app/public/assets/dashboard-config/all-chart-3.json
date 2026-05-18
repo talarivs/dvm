@@ -924,7 +924,7 @@
           "heightMd": "55vh",
           "heightLg": "75vh",
           "alignment": "left",
-          "submitLabel": "Submit Request",
+          "submitLabel": "Save",
           "method": "get",
           "apiUrl": "assets/charts-config/configurable-form-options.json",
           "submitApiUrl": "/api/v1/configurable-form/submit",
@@ -936,6 +936,25 @@
           "submitSuccessMessage": "Request submitted successfully.",
           "submitErrorMessage": "Request submission failed.",
           "skipDefaultPayloadForSubmit": false,
+          "submitConfirmation": {
+            "enabled": true,
+            "title": "Confirm Submit",
+            "message": "Provide a filter name to save this configuration for future use.",
+            "showActions": true,
+            "isError": false,
+            "confirmLabel": "Save",
+            "cancelLabel": "Cancel",
+            "inputs": [
+              {
+                "key": "filterName",
+                "label": "Filter Name",
+                "type": "text",
+                "placeholder": "Enter filter name",
+                "required": true,
+                "defaultValue": ""
+              }
+            ]
+          },
           "layout": {
             "columns": 2,
             "gap": "24px"
@@ -953,24 +972,7 @@
             }
           ],
           "fields": [
-            {
-              "key": "fullName",
-              "label": "Full Name",
-              "type": "text",
-              "placeholder": "Enter full name",
-              "required": true,
-              "defaultValue": "",
-              "colSpan": 1
-            },
-            {
-              "key": "email",
-              "label": "Email",
-              "type": "email",
-              "placeholder": "name@example.com",
-              "required": true,
-              "defaultValue": "",
-              "colSpan": 1
-            },
+        
             {
               "key": "phone",
               "label": "Phone",
