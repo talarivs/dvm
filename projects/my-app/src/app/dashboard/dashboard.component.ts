@@ -4,6 +4,7 @@ import {
   ElementRef,
   HostBinding,
   HostListener,
+  Input,
   inject,
   OnDestroy,
   OnInit,
@@ -115,6 +116,7 @@ const NON_FOCUS_WIDGET_TYPES = new Set<string>([
   standalone: true,
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.scss',
+  providers: [GlobalFilterService, ResponsiveLayoutService],
 })
 export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
   private static readonly COMPACT_BASELINE_BROWSER_ZOOM_MAX = 1.02;
@@ -123,6 +125,8 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
 
   @ViewChild('dashboardContent') dashboardContentRef?: ElementRef<HTMLElement>;
   @ViewChild('gridContainer') gridContainerRef?: ElementRef<HTMLElement>;
+  @Input() configFile?: string;
+  @Input() dashboardSourceKey?: string;
   @HostBinding('class.no-scroll') get noScrollClass() {
     return !this.responsiveLayoutService.effectiveScreenFloating;
   }
@@ -288,9 +292,10 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
     this.globalFilterService.resetFilterSelection('customer_spec');
 
     const data = this.route.snapshot.data;
-    if (data['configFile']) {
-      this.configFileName = data['configFile'];
-      this.sourceKey = this.configFileName;
+    const inputConfigFile = (this.configFile || '').trim();
+    if (inputConfigFile || data['configFile']) {
+      this.configFileName = inputConfigFile || data['configFile'];
+      this.sourceKey = this.dashboardSourceKey || this.configFileName;
       this.loadCharts();
     } else {
       const appId = this.route.snapshot.data['dvmWorkflowAppId'];

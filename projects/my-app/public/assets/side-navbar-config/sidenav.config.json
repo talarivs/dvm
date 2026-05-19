@@ -19,6 +19,15 @@
     "config_path": "assets/dashboard-config/all-chart-3.json"
   },
   {
+  "name": "Compare Dashboards",
+  "icon": "compare_arrows",
+  "path": "/test",
+  "compare": {
+    "left": "detailed_view-light-theme.json",
+    "right": "detailed_view-light-theme.json"
+  }
+},
+  {
     "name":"dvm charts",
     "icon":"insights",
     "path":"/dvm-charts",
