@@ -807,6 +807,7 @@
           "method": "get",
           "dataKey": "responseData",
           "value": "responseData",
+          "editableBox":"true",
           "filterKey": "name",
           "filterListener": [
             "widget-bar",
