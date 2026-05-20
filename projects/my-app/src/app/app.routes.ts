@@ -37,6 +37,21 @@ export const routes: Routes = [
     data: { configFile: 'all-chart-1.json' },
   },
   {
+    path: 'customer_view',
+    component: DashboardComponent,
+    canActivate: [AuthGuard],
+    data: { configFile: 'PAT/customer_view.json' },
+  },
+   {
+    path: 'customer_view_2',
+    component: DashboardComponent,
+    canActivate: [AuthGuard],
+    data: { configFile: 'PAT/customer_view_2.json' },
+  },
+
+  
+
+  {
     path: 'all-chart-2',
     component: DashboardComponent,
     canActivate: [AuthGuard],

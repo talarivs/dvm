@@ -34,6 +34,24 @@
         "icon": "dashboard",
         "path": "/scatter",
         "config_path": "assets/dashboard-config/PAT/scatter.json"
+      },
+       {
+        "name": "Customer View",
+        "icon": "dashboard",
+        "path": "/customer_view",
+        "config_path": "assets/dashboard-config/PAT/customer_view.json"
+      },
+      {
+        "name": "Customer View 2",
+        "icon": "dashboard",
+        "path": "/customer_view_2",
+        "config_path": "assets/dashboard-config/PAT/customer_view_2.json"
+      },
+      {
+        "name": "All Charts",
+        "icon": "dashboard",
+        "path": "/all-chart-2",
+        "config_path": "assets/dashboard-config/all-chart-2.json"
       }
     ]
   },
