@@ -273,6 +273,8 @@
             "xAxisFontWeight": 700,
             "labelRotate": 90,
             "labelFontSize": 10,
+            "barLabelPosition": "top",
+            "labelDistance": 15,
             "yAxes": [
               {
                 "name": "Trans.\nPrice\n(USD)",
