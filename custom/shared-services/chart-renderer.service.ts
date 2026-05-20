@@ -55,10 +55,14 @@ import { MultiSeriesBarLineComboChartComponent } from '@shared-lib/chart-compone
 import { ConfigDrivenSuperTableComponent } from '../chart-components/config-driven-super-table/config-driven-super-table.component';
 import { MineAssessmentDrilldownDashboardComponent } from '@shared-lib/chart-components/mine-assessment-drilldown-dashboard/mine-assessment-drilldown-dashboard.component';
 import { LandingModuleCardComponent } from '@shared-lib/global-components/landing-module-card/landing-module-card.component';
+
+import { ConfigurableFormComponent } from '@shared-lib/global-components/configurable-form/configurable-form.component';
 import { StackBarChartComponent } from '../chart-components/stack-bar-chart/stack-bar-chart.component';
 
 import { ButtonComponent } from '@shared-lib/global-components/button/button.component';
 import { TextWidgetComponent } from '@shared-lib/global-components/text-widget/text-widget.component';
+import { ChatComponent } from '@shared-lib/global-components/chat/chat.component';
+import { NamedBarChartWithDivisionComponent } from '@shared-lib/chart-components/named-bar-chart-with-division/named-bar-chart-with-division.component';
 
 
 @Injectable({
@@ -117,9 +121,13 @@ export class ChartRendererService {
       case 'multi-series-scatter':
       case 'Multi-series-scatter-chart':
         component = ConfigurableMultiSeriesScatterChartComponent;
-            break;
+        break;
       case 'multi-series-bar-line-combo-chart':
-      
+        component = MultiSeriesBarLineComboChartComponent;
+        break;
+      case 'config-driven-super-table':
+        component = ConfigDrivenSuperTableComponent;
+        break;
       case 'quad-bubble-chart':
         component = QuadBubbleChartComponent;
         break;
@@ -232,7 +240,7 @@ export class ChartRendererService {
         break;
       case 'landing-module-card':
         component = LandingModuleCardComponent;
-        break;  
+        break;
       case 'button':
         component = ButtonComponent;
         break;
@@ -242,8 +250,17 @@ export class ChartRendererService {
         component = TextWidgetComponent;
         break;
       case 'static-screen':
-                      component = ImageShow;
-                      break;  
+        component = ImageShow;
+        break;
+      case 'chat':
+        component = ChatComponent;
+        break;
+      case 'named-bar-chart-with-division':
+                      component = NamedBarChartWithDivisionComponent;
+                      break;   
+      case 'configurable-form':
+        component = ConfigurableFormComponent;
+        break;                  
 
       default:
 

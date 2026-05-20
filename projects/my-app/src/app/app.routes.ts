@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { DashboardComponent } from './dashboard/dashboard.component';
+import { DashboardComparisonComponent } from './dashboard-comparison/dashboard-comparison.component';
 import { AuthGuard } from './shared/guards/auth.guard';
 // Using custom override - bar chart with pink/red color
 // import { BarChartComponent } from '@custom';
@@ -47,6 +48,11 @@ export const routes: Routes = [
     canActivate: [AuthGuard],
     data: { configFile: 'all-chart-3.json' },
   },
+  {
+    path: 'test',
+    component: DashboardComparisonComponent,
+    canActivate: [AuthGuard],
+  },
 
    {
     path: 'all-charts-dark-theme',
@@ -89,9 +95,9 @@ export const routes: Routes = [
 
   {
     path: 'chat',
-    component: ChatComponent,
+    component: DashboardComponent,
     canActivate: [AuthGuard],
-    data: { configFile: 'chat-config/chat-config.json' },
+    data: { configFile: 'chat-config.json' },
   },
   {
     path: 'login',

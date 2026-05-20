@@ -52,7 +52,7 @@
   },
   "pageContent": [
     {
-      "id": "row6",
+      "id": "row1",
       "columns": [
         {
           "widgetId": "widget-generic-table",
@@ -109,8 +109,9 @@
         }
       ]
     },
+    
     {
-      "id": "row6",
+      "id": "row2",
       "columns": [
         {
           "widgetId": "widget-entity-table",
@@ -244,8 +245,9 @@
         }
       ]
     },
+    
     {
-      "id": "row10",
+      "id": "row3",
       "title": "Notes",
       "columns": [
         {
@@ -264,7 +266,7 @@
       ]
     },
     {
-      "id": "row-super-table",
+      "id": "row4",
       "columns": [
         {
           "widgetId": "widget-config-driven-super-table",
@@ -827,6 +829,220 @@
               "className": "row-group"
             }
           }
+        }
+      ]
+    },
+     {
+      "id": "row5",
+      "columns": [
+         {
+          "widgetId": "widget-table",
+          "type": "table",
+          "title": "MARI",
+          "class": "col-12",
+          "apiUrl": "assets/charts-config/row-wise-table.json",
+          "method": "get",
+          "functionName": "SpricedImTable",
+          "version": "1.0",
+          "treeTableConfig": {
+            "enabled": true,
+            "rootPath": "",
+            "topValuePath": "application",
+            "topLeftLabel": "Application",
+            "groupRowLabel": "Engine Model",
+            "itemRowLabel": "Certification",
+            "subItemRowLabel": "Turbo Stage",
+            "groupPath": "engineModels",
+            "groupLabelKey": "engine_model",
+            "itemPath": "certifications",
+            "itemLabelKey": "certification",
+            "itemSubLabelKey": "turbo_stage",
+            "clickContextMap": {
+              "application": "application"
+            },
+            "rowHeaderKey": "rowTitle",
+            "rowHeaderLabel": "application",
+            "staticRows": [
+              { "label": "Application", "valuePath": "application" }
+            ],
+            "metricRows": [
+              { "label": "Qty", "valueKey": "total_selling_qty", "format": "integer" },
+              { "label": "Impact", "valueKey": "impact_doller", "format": "compact-k" }
+            ]
+          },
+          
+          "rowsPath": "data",
+          "heightSm": "35vh",
+          "heightMd": "40vh",
+          "heightLg": "45vh",
+          "legendListener": [],
+          "labelListener": [],
+          "filterKey": ["engine_model", "certification", "turbo_stage"],
+          "filterListener": ["widget-multi-series-bar-line-combo-demo"],
+          "isMultiSelect": false,
+          "freezeColumn": true,
+          "freezeRow": true,
+          "headerColumns": [
+            { "key": "__serial", "label": "Serial N" },
+            { "key": "accountImage", "label": "Logo" },
+            { "key": "account", "label": "Account" },
+            { "key": "region", "label": "Region" },
+            { "key": "segment", "label": "Segment" },
+            { "key": "owner", "label": "Owner" },
+            { "key": "status", "label": "Status" },
+            { "key": "priority", "label": "Priority" },
+            { "key": "forecast", "label": "Forecast" },
+            { "key": "winRate", "label": "Win %" },
+            { "key": "q1Revenue", "label": "Q1" },
+            { "key": "q2Revenue", "label": "Q2" },
+            { "key": "q3Revenue", "label": "Q3" },
+            { "key": "q4Revenue", "label": "Q4" },
+            { "key": "scoreChart", "label": "Score" },
+            { "key": "healthChart", "label": "Health" },
+            { "key": "lastUpdated", "label": "Last Updated" },
+            { "key": "recordLink", "label": "Navigate" },
+            { "key": "comments", "label": "Comments" },
+            { "key": "rowActions", "label": "Actions" }
+          ],
+          "isPagination": true,
+          "callApiInDefault": true
+        }
+
+      ]
+    },
+    {
+      "id": "row6",
+      "columns": [
+        {
+          "widgetId": "widget-configurable-form",
+          "type": "configurable-form",
+          "title": "Configurable Form",
+          "description": "Demo form configured from dashboard JSON",
+          "class": "col-12 col-md-12 col-sm-12 col-lg-12",
+          "height": "auto",
+          "heightSm": "70vh",
+          "heightMd": "55vh",
+          "heightLg": "75vh",
+          "alignment": "left",
+          "submitLabel": "Save",
+          "method": "get",
+          "apiUrl": "assets/charts-config/configurable-form-options.json",
+          "submitApiUrl": "/api/v1/configurable-form/submit",
+          "submitMethod": "post",
+          "entity": "configurable_form",
+          "workflowId": "CONFIGURABLE_FORM_SUBMIT_001",
+          "functionName": "ConfigurableFormSubmitService",
+          "version": "1.0",
+          "submitSuccessMessage": "Request submitted successfully.",
+          "submitErrorMessage": "Request submission failed.",
+          "skipDefaultPayloadForSubmit": false,
+          "submitConfirmation": {
+            "enabled": true,
+            "title": "Confirm Submit",
+            "message": "Provide a filter name to save this configuration for future use.",
+            "showActions": true,
+            "isError": false,
+            "confirmLabel": "Save",
+            "cancelLabel": "Cancel",
+            "inputs": [
+              {
+                "key": "filterName",
+                "label": "Filter Name",
+                "type": "text",
+                "placeholder": "Enter filter name",
+                "required": true,
+                "defaultValue": ""
+              }
+            ]
+          },
+          "layout": {
+            "columns": 2,
+            "gap": "24px"
+          },
+          "steps": [
+            {
+              "number": 1,
+              "label": "Basic Details",
+              "active": true
+            },
+            {
+              "number": 2,
+              "label": "Review",
+              "active": false
+            }
+          ],
+          "fields": [
+        
+            {
+              "key": "phone",
+              "label": "Phone",
+              "type": "tel",
+              "placeholder": "Enter phone number",
+              "required": false,
+              "defaultValue": "",
+              "colSpan": 1
+            },
+            {
+              "key": "quantity",
+              "label": "Quantity",
+              "type": "number",
+              "placeholder": "Enter quantity",
+              "required": true,
+              "defaultValue": 1,
+              "colSpan": 1
+            },
+            {
+              "key": "model",
+              "label": "Model",
+              "type": "select",
+              "placeholder": "Select model",
+              "required": true,
+              "defaultValue": "NRP",
+              "colSpan": 1,
+              "optionsMethod": "get",
+              "optionsPayload": {},
+              "optionsResponsePath": "dropdowns.model",
+              "optionsLabelKey": "label",
+              "optionsValueKey": "value"
+            },
+            {
+              "key": "entity",
+              "label": "Entity",
+              "type": "select",
+              "placeholder": "Select entity",
+              "required": false,
+              "defaultValue": "010 - Part",
+              "colSpan": 1,
+              "optionsMethod": "get",
+              "optionsPayload": {},
+              "optionsResponsePath": "dropdowns.entity",
+              "optionsLabelKey": "label",
+              "optionsValueKey": "value"
+            },
+            {
+              "key": "selectedEntities",
+              "label": "Entity Checkbox List",
+              "type": "select-checkbox",
+              "placeholder": "Select entities",
+              "required": false,
+              "defaultValue": [],
+              "colSpan": 2,
+              "optionsMethod": "get",
+              "optionsPayload": {},
+              "optionsResponsePath": "dropdowns.entity",
+              "optionsLabelKey": "label",
+              "optionsValueKey": "value"
+            },
+            {
+              "key": "comments",
+              "label": "Comments",
+              "type": "textarea",
+              "placeholder": "Add comments",
+              "required": false,
+              "defaultValue": "",
+              "colSpan": 2
+            }
+          ]
         }
       ]
     }
