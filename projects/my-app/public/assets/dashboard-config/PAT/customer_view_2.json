@@ -271,7 +271,7 @@
             "showXAxisLabels": false,
             "xAxisFontSize": 12,
             "xAxisFontWeight": 700,
-            "labelRotate": 90,
+            "labelRotate": 0,
             "labelFontSize": 10,
             "barLabelPosition": "top",
             "labelDistance": 15,
@@ -309,8 +309,9 @@
             "divisionRows": [
               
                {
-                "label": "Total units",
-                "valueKey": "units"
+                "label": " Units",
+                "valueKey": "units",
+                "mergeSameValues": false
                },
                {
                 "label": "Total units",
@@ -336,7 +337,7 @@
             "views": [
               {
                 "id": "usd",
-                "label": "Mode",
+                "label": "Avg",
                 "title": "Customer View (USD)",
                 "chartConfig": {
                   "valueKey": "price_usd"
@@ -344,7 +345,7 @@
               },
               {
                 "id": "usd-local",
-                "label": "Avg",
+                "label": "Mode",
                 "title": "Customer View (USD / Local)",
                 "chartConfig": {
                   "valueKey": "mode_price"

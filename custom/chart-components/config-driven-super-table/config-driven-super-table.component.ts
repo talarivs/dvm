@@ -391,7 +391,78 @@ export class ConfigDrivenSuperTableComponent extends ParentConfigDrivenSuperTabl
   override extractRows(response: any): any {
     this.apiWeightageConfig = this.extractWeightageFromResponse(response);
     const rows = super.extractRows(response);
-    return this.normalizeScoringConfigurationRows(rows);
+    const pivoted = (this.data as any)?.bomPivotEnabled ? this.pivotBomData(rows) : rows;
+    return this.normalizeScoringConfigurationRows(pivoted);
+  }
+
+  private pivotBomData(bomList: any[]): any[] {
+    if (!Array.isArray(bomList) || bomList.length === 0) return bomList;
+
+    const MONTH_ABBR = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+
+    // Group by ecc_code, then by mrc_name
+    const eccMap = new Map<string, { designConfig: string; childMap: Map<string, any[]> }>();
+
+    for (const item of bomList) {
+      const eccKey = String(item.ecc_code ?? '');
+      const mrcKey = String(item.mrc_name ?? '');
+
+      if (!eccMap.has(eccKey)) {
+        eccMap.set(eccKey, { designConfig: String(item.design_config ?? ''), childMap: new Map() });
+      }
+      const eccEntry = eccMap.get(eccKey)!;
+      if (String(item.design_config ?? '')) eccEntry.designConfig = String(item.design_config);
+
+      if (!eccEntry.childMap.has(mrcKey)) eccEntry.childMap.set(mrcKey, []);
+      eccEntry.childMap.get(mrcKey)!.push(item);
+    }
+
+    const rows: any[] = [];
+    let idx = 0;
+
+    eccMap.forEach((eccEntry, eccCode) => {
+      const eccAgg: Record<string, number> = {};
+      const children: any[] = [];
+
+      eccEntry.childMap.forEach((items, mrcName) => {
+        const childRow: any = {
+          id: `bom-child-${idx++}`,
+          design_config: eccEntry.designConfig,
+          ecc_code: eccCode,
+          current_part_number: mrcName,
+        };
+
+        for (const item of items) {
+          const m = Number(item.month);
+          const monthAbbr = m >= 1 && m <= 12 ? MONTH_ABBR[m - 1] : null;
+          const woRaw = String(item.bom_esn_wo ?? '');
+          const woSuffix = woRaw.includes('|') ? woRaw.split('|')[1] : woRaw;
+
+          if (!monthAbbr || !woSuffix) continue;
+
+          const qtyKey = `${monthAbbr}_${woSuffix}_qty`;
+          const priceKey = `${monthAbbr}_${woSuffix}_price`;
+
+          childRow[qtyKey] = (childRow[qtyKey] ?? 0) + Number(item.sum_quantity ?? 0);
+          childRow[priceKey] = (childRow[priceKey] ?? 0) + Number(item.extended_price ?? 0);
+          eccAgg[qtyKey] = (eccAgg[qtyKey] ?? 0) + Number(item.sum_quantity ?? 0);
+          eccAgg[priceKey] = (eccAgg[priceKey] ?? 0) + Number(item.extended_price ?? 0);
+        }
+
+        children.push(childRow);
+      });
+
+      rows.push({
+        id: `bom-ecc-${idx++}`,
+        design_config: eccEntry.designConfig,
+        ecc_code: eccCode,
+        current_part_number: '',
+        children,
+        ...eccAgg,
+      });
+    });
+
+    return rows;
   }
 
   private getScoringMappingConfig(): any {

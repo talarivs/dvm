@@ -59,6 +59,12 @@
         "icon": "dashboard",
         "path": "/customer_view_2",
         "config_path": "assets/dashboard-config/PAT/customer_view_2.json"
+      },
+      {
+        "name": " Table",
+        "icon": "dashboard",
+        "path": "/table",
+        "config_path": "assets/dashboard-config/PAT/table.json"
       }
        
     ]
