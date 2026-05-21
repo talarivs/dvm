@@ -22,10 +22,12 @@ import {
   ChartRendererService,
   CustomGlobalFilterService,
   CustomChartFilterHandlerService,
+  CustomConfigService,
 } from '@custom';
 import { ChartRendererService as SharedChartRendererService } from '@shared-lib/shared-services/chart-renderer.service';
 import { GlobalFilterService as SharedGlobalFilterService } from '@shared-lib/shared-services/global-filter-service';
 import { ChartFilterHandlerService as SharedChartFilterHandlerService } from '@shared-lib/shared-services/chart-filter-handler.service';
+import { ConfigService as SharedConfigService } from '@shared-lib/shared-services/config.service';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -64,6 +66,9 @@ export const appConfig: ApplicationConfig = {
       provide: SharedChartFilterHandlerService,
       useClass: CustomChartFilterHandlerService,
     },
+
+    // Use CustomConfigService app-wide so all shared-lib components get the multi-row unwrapResponse fix
+    { provide: SharedConfigService, useExisting: CustomConfigService },
 
     // Environment config for shared library components
     {

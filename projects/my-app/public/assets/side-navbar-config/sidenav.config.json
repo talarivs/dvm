@@ -34,13 +34,6 @@
         "icon": "dashboard",
         "path": "/scatter",
         "config_path": "assets/dashboard-config/PAT/scatter.json"
-      },
-      
-      {
-        "name": "All Charts",
-        "icon": "dashboard",
-        "path": "/all-chart-2",
-        "config_path": "assets/dashboard-config/all-chart-2.json"
       }
     ]
   },
@@ -49,22 +42,28 @@
     "icon": "dashboard",
     "children": [
       {
-        "name": "Customer View",
+        "name": "Customer Analysis",
         "icon": "dashboard",
         "path": "/customer_view",
         "config_path": "assets/dashboard-config/PAT/customer_view.json"
       },
       {
-        "name": "Equipment Table",
+        "name": "Equipment Analysis",
         "icon": "dashboard",
         "path": "/customer_view_2",
         "config_path": "assets/dashboard-config/PAT/customer_view_2.json"
       },
       {
-        "name": " Table",
+        "name": " Comparing BOMs at ESN Level",
         "icon": "dashboard",
         "path": "/table",
         "config_path": "assets/dashboard-config/PAT/table.json"
+      },
+      {
+        "name": " ESNs at ECC Major Level",
+        "icon": "dashboard",
+        "path": "/stack-bar",
+        "config_path": "assets/dashboard-config/PAT/stack-bar.json"
       }
        
     ]

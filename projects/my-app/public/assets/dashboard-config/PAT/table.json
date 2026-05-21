@@ -1,8 +1,77 @@
 ﻿{
-  "dashboard-name": "BOM Pivot Table",
+  "dashboard-name": "Pricing Analytics Home page",
   "filters": {
-    "apiUrl": "",
-    "content": []
+    "apiUrl": "spriced/platform",
+    "functionName": "BomFilterService",
+    "version": "1.0",
+    "defaultRequestData": {
+      "uuid": null
+    },
+    "content": [
+      {
+        "name": "MACHINE MODEL",
+        "key": "machine_model",
+        "options": "machine_model",
+        "type": "dropdown",
+        "isMultiSelect": true,
+        "isfirstOptionDefault": false,
+        "isQueryParam": false
+      },
+      {
+        "name": "DESIGN CONFIG, CPL",
+        "key": "config",
+        "options": "config",
+        "type": "dropdown",
+        "isMultiSelect": false,
+        "isfirstOptionDefault": true,
+        "isQueryParam": false
+      },
+      {
+        "name": "Country of Operation",
+        "key": "country",
+        "options": "country_of_operation",
+            "type": "dropdown",
+            "isMultiSelect": false,
+            "isfirstOptionDefault": false,
+        "isQueryParam": false
+      },
+      {
+        "name": "Engine build",
+        "key": "engine_build",
+        "options": "engine_build",
+        "type": "dropdown",
+        "isMultiSelect": false,
+        "isfirstOptionDefault": false,
+        "isQueryParam": false
+      },
+      {
+        "name": "Transaction Date",
+        "key": "serial_external_year",
+        "options": "transaction_date",
+        "type": "dropdown",
+        "isMultiSelect": false,
+        "isfirstOptionDefault": false,
+        "isQueryParam": false
+      },
+      {
+        "name": "Customer Name",
+        "key": "customer_name",
+        "options": "customer_name",
+        "type": "dropdown",
+        "isMultiSelect": false,
+        "isfirstOptionDefault": false,
+        "isQueryParam": false
+      },
+      {
+        "name": "ESN",
+        "key": "esn",
+        "options": "esn",
+        "type": "dropdown",
+        "isMultiSelect": false,
+        "isfirstOptionDefault": false,
+        "isQueryParam": false
+      }
+    ]
   },
   "pageContent": [
     {
@@ -20,8 +89,8 @@
           "apiUrl": "spriced/platform",
            "functionName": "BomPivotService",
            "defaultRequestData": {
-               "config":"D593006CX03",
-        "serial_number":"00800541"
+               "config":"D593006CX03"
+        
               
             },
              "version": "1.0",
@@ -115,13 +184,7 @@
               "sticky": "left",
               "drillDownToggle": true
             },
-            {
-              "key": "current_part_number",
-              "label": "Current Part Number",
-              "width": 220,
-              "type": "text",
-              "sticky": "left"
-            },
+           
             {
               "key": "feb_32244_qty",
               "label": "Sum of [SumQuantity]",

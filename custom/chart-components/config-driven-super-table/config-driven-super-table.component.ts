@@ -391,14 +391,47 @@ export class ConfigDrivenSuperTableComponent extends ParentConfigDrivenSuperTabl
   override extractRows(response: any): any {
     this.apiWeightageConfig = this.extractWeightageFromResponse(response);
     const rows = super.extractRows(response);
-    const pivoted = (this.data as any)?.bomPivotEnabled ? this.pivotBomData(rows) : rows;
-    return this.normalizeScoringConfigurationRows(pivoted);
+    if ((this.data as any)?.bomPivotEnabled) {
+      const pivoted = this.pivotBomData(rows);
+      // Reset cached columns so rebuildTableModel re-normalizes from the updated this.data.columns
+      this.columns = [];
+      return this.normalizeScoringConfigurationRows(pivoted);
+    }
+    return this.normalizeScoringConfigurationRows(rows);
   }
+
+  private readonly BOM_MONTH_ABBR = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+  private readonly BOM_MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
   private pivotBomData(bomList: any[]): any[] {
     if (!Array.isArray(bomList) || bomList.length === 0) return bomList;
 
-    const MONTH_ABBR = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+    // Collect unique pivot combinations (year, month, bom_esn_wo) to build dynamic columns
+    const pivotComboMap = new Map<string, { year: number; month: number; woRaw: string; monthAbbr: string; woSuffix: string }>();
+
+    for (const item of bomList) {
+      const m = Number(item.month);
+      const y = Number(item.year);
+      const woRaw = String(item.bom_esn_wo ?? '');
+      const woSuffix = woRaw.includes('|') ? woRaw.split('|')[1] : woRaw;
+      const monthAbbr = m >= 1 && m <= 12 ? this.BOM_MONTH_ABBR[m - 1] : null;
+      if (!monthAbbr || !woSuffix || !y) continue;
+
+      const comboKey = `${y}_${m}_${woRaw}`;
+      if (!pivotComboMap.has(comboKey)) {
+        pivotComboMap.set(comboKey, { year: y, month: m, woRaw, monthAbbr, woSuffix });
+      }
+    }
+
+    // Sort combos by year → month → wo
+    const sortedCombos = Array.from(pivotComboMap.values()).sort((a, b) => {
+      if (a.year !== b.year) return a.year - b.year;
+      if (a.month !== b.month) return a.month - b.month;
+      return a.woRaw.localeCompare(b.woRaw);
+    });
+
+    // Dynamically update this.data.columns and this.data.columnGroups
+    this.applyBomDynamicColumns(sortedCombos);
 
     // Group by ecc_code, then by mrc_name
     const eccMap = new Map<string, { designConfig: string; childMap: Map<string, any[]> }>();
@@ -411,7 +444,7 @@ export class ConfigDrivenSuperTableComponent extends ParentConfigDrivenSuperTabl
         eccMap.set(eccKey, { designConfig: String(item.design_config ?? ''), childMap: new Map() });
       }
       const eccEntry = eccMap.get(eccKey)!;
-      if (String(item.design_config ?? '')) eccEntry.designConfig = String(item.design_config);
+      if (item.design_config) eccEntry.designConfig = String(item.design_config);
 
       if (!eccEntry.childMap.has(mrcKey)) eccEntry.childMap.set(mrcKey, []);
       eccEntry.childMap.get(mrcKey)!.push(item);
@@ -434,7 +467,7 @@ export class ConfigDrivenSuperTableComponent extends ParentConfigDrivenSuperTabl
 
         for (const item of items) {
           const m = Number(item.month);
-          const monthAbbr = m >= 1 && m <= 12 ? MONTH_ABBR[m - 1] : null;
+          const monthAbbr = m >= 1 && m <= 12 ? this.BOM_MONTH_ABBR[m - 1] : null;
           const woRaw = String(item.bom_esn_wo ?? '');
           const woSuffix = woRaw.includes('|') ? woRaw.split('|')[1] : woRaw;
 
@@ -463,6 +496,45 @@ export class ConfigDrivenSuperTableComponent extends ParentConfigDrivenSuperTabl
     });
 
     return rows;
+  }
+
+  private applyBomDynamicColumns(combos: Array<{ year: number; month: number; woRaw: string; monthAbbr: string; woSuffix: string }>): void {
+    const tableConfig = this.data as any;
+    if (!tableConfig) return;
+
+    // Preserve the sticky left columns (design_config, ecc_code, current_part_number)
+    const originalColumns: any[] = Array.isArray(tableConfig.columns) ? tableConfig.columns : [];
+    const staticColumns = originalColumns.filter((c: any) => c.sticky === 'left');
+
+    // Build a dynamic column per pivot combo (qty + price pair)
+    const dynamicColumns: any[] = [];
+    for (const combo of combos) {
+      dynamicColumns.push(
+        { key: `${combo.monthAbbr}_${combo.woSuffix}_qty`, label: 'Sum of [SumQuantity]', width: 155, type: 'number', align: 'right' },
+        { key: `${combo.monthAbbr}_${combo.woSuffix}_price`, label: 'Extended Price by PN', width: 165, type: 'number', align: 'right' },
+      );
+    }
+    tableConfig.columns = [...staticColumns, ...dynamicColumns];
+
+    // Build columnGroups: Date[Calendar Month] → {Month Year} → {bom_esn_wo}
+    const monthGroupMap = new Map<string, { year: number; month: number; woCombos: typeof combos }>();
+    for (const combo of combos) {
+      const key = `${combo.year}_${combo.month}`;
+      if (!monthGroupMap.has(key)) {
+        monthGroupMap.set(key, { year: combo.year, month: combo.month, woCombos: [] });
+      }
+      monthGroupMap.get(key)!.woCombos.push(combo);
+    }
+
+    const monthChildren = Array.from(monthGroupMap.values()).map(mg => ({
+      label: `${this.BOM_MONTH_NAMES[mg.month - 1]} ${mg.year}`,
+      children: mg.woCombos.map(combo => ({
+        label: combo.woRaw,
+        columns: [`${combo.monthAbbr}_${combo.woSuffix}_qty`, `${combo.monthAbbr}_${combo.woSuffix}_price`],
+      })),
+    }));
+
+    tableConfig.columnGroups = [{ label: 'Date[Calendar Month]', children: monthChildren }];
   }
 
   private getScoringMappingConfig(): any {
@@ -736,7 +808,13 @@ export class ConfigDrivenSuperTableComponent extends ParentConfigDrivenSuperTabl
   }
 
   override isRowExpanded(row: any, rowId: any, depth: any): any {
-    // TODO: Add your custom logic here
+    if ((this.data as any)?.bomPivotEnabled) {
+      if (this.expandedState[rowId] !== undefined) {
+        return this.expandedState[rowId];
+      }
+      const level = Number(depth);
+      return level < 1;
+    }
     return super.isRowExpanded(row, rowId, depth);
   }
 
