@@ -1,0 +1,236 @@
+{
+  "responseList": [
+    {
+      "functionName": "NamedBarChartWithDivisionService",
+      "version": "1.0",
+      "data": [
+        {
+          "namedBarDivision": [
+            {
+              "month": "1",
+              "equipment": "830E",
+              "brand": "SMS Equipment",
+              "config": "E",
+              "engine": "Mixed",
+              "engine_model": "QSK60",
+              "priceUsd": 420,
+              "priceLocal": 430,
+              "transactionCount": 3,
+              "chartCategory": "M1-830E"
+            },
+            {
+              "month": "1",
+              "equipment": "830E",
+              "brand": "SMS Equipment",
+              "config": "E",
+              "engine": "Mixed",
+              "engine_model": "QSK80",
+              "priceUsd": 260,
+              "priceLocal": 268,
+              "transactionCount": 2,
+              "chartCategory": "M1-830E"
+            },
+            {
+              "month": "1",
+              "equipment": "830E",
+              "brand": "SMS Equipment",
+              "config": "E",
+              "engine": "Mixed",
+              "engine_model": "QSK95",
+              "priceUsd": 180,
+              "priceLocal": 186,
+              "transactionCount": 1,
+              "chartCategory": "M1-830E"
+            },
+            {
+              "month": "2",
+              "equipment": "930E",
+              "brand": "Komatsu",
+              "config": "G",
+              "engine": "Mixed",
+              "engine_model": "QSK38",
+              "priceUsd": 360,
+              "priceLocal": 371,
+              "transactionCount": 4,
+              "chartCategory": "M2-930E"
+            },
+            {
+              "month": "2",
+              "equipment": "930E",
+              "brand": "Komatsu",
+              "config": "G",
+              "engine": "Mixed",
+              "engine_model": "QSK60",
+              "priceUsd": 310,
+              "priceLocal": 319,
+              "transactionCount": 3,
+              "chartCategory": "M2-930E"
+            },
+            {
+              "month": "2",
+              "equipment": "930E",
+              "brand": "Komatsu",
+              "config": "G",
+              "engine": "Mixed",
+              "engine_model": "QSK80",
+              "priceUsd": 190,
+              "priceLocal": 196,
+              "transactionCount": 2,
+              "chartCategory": "M2-930E"
+            },
+            {
+              "month": "3",
+              "equipment": "PC4",
+              "brand": "Komatsu",
+              "config": "C",
+              "engine": "Mixed",
+              "engine_model": "QSK50",
+              "priceUsd": 280,
+              "priceLocal": 287,
+              "transactionCount": 2,
+              "chartCategory": "M3-PC4"
+            },
+            {
+              "month": "3",
+              "equipment": "PC4",
+              "brand": "Komatsu",
+              "config": "C",
+              "engine": "Mixed",
+              "engine_model": "QSK60",
+              "priceUsd": 340,
+              "priceLocal": 349,
+              "transactionCount": 4,
+              "chartCategory": "M3-PC4"
+            },
+            {
+              "month": "3",
+              "equipment": "PC4",
+              "brand": "Komatsu",
+              "config": "C",
+              "engine": "Mixed",
+              "engine_model": "QSK95",
+              "priceUsd": 210,
+              "priceLocal": 216,
+              "transactionCount": 2,
+              "chartCategory": "M3-PC4"
+            },
+            {
+              "month": "4",
+              "equipment": "WA2",
+              "brand": "Hitachi",
+              "config": "D",
+              "engine": "Mixed",
+              "engine_model": "QSK19",
+              "priceUsd": 240,
+              "priceLocal": 247,
+              "transactionCount": 1,
+              "chartCategory": "M4-WA2"
+            },
+            {
+              "month": "4",
+              "equipment": "WA2",
+              "brand": "Hitachi",
+              "config": "D",
+              "engine": "Mixed",
+              "engine_model": "QSK60",
+              "priceUsd": 410,
+              "priceLocal": 421,
+              "transactionCount": 5,
+              "chartCategory": "M4-WA2"
+            },
+            {
+              "month": "4",
+              "equipment": "WA2",
+              "brand": "Hitachi",
+              "config": "D",
+              "engine": "Mixed",
+              "engine_model": "QSK78",
+              "priceUsd": 230,
+              "priceLocal": 236,
+              "transactionCount": 2,
+              "chartCategory": "M4-WA2"
+            },
+            {
+              "month": "5",
+              "equipment": "930E",
+              "brand": "SMS Equipment",
+              "config": "F",
+              "engine": "Mixed",
+              "engine_model": "QSK60",
+              "priceUsd": 390,
+              "priceLocal": 401,
+              "transactionCount": 4,
+              "chartCategory": "M5-930E"
+            },
+            {
+              "month": "5",
+              "equipment": "930E",
+              "brand": "SMS Equipment",
+              "config": "F",
+              "engine": "Mixed",
+              "engine_model": "QSK80",
+              "priceUsd": 270,
+              "priceLocal": 278,
+              "transactionCount": 3,
+              "chartCategory": "M5-930E"
+            },
+            {
+              "month": "5",
+              "equipment": "930E",
+              "brand": "SMS Equipment",
+              "config": "F",
+              "engine": "Mixed",
+              "engine_model": "QSK95",
+              "priceUsd": 250,
+              "priceLocal": 257,
+              "transactionCount": 2,
+              "chartCategory": "M5-930E"
+            },
+            {
+              "month": "6",
+              "equipment": "980E",
+              "brand": "Komatsu",
+              "config": "H",
+              "engine": "Mixed",
+              "engine_model": "QSK38",
+              "priceUsd": 300,
+              "priceLocal": 309,
+              "transactionCount": 3,
+              "chartCategory": "M6-980E"
+            },
+            {
+              "month": "6",
+              "equipment": "980E",
+              "brand": "Komatsu",
+              "config": "H",
+              "engine": "Mixed",
+              "engine_model": "QSK60",
+              "priceUsd": 350,
+              "priceLocal": 361,
+              "transactionCount": 4,
+              "chartCategory": "M6-980E"
+            },
+            {
+              "month": "6",
+              "equipment": "980E",
+              "brand": "Komatsu",
+              "config": "H",
+              "engine": "Mixed",
+              "engine_model": "QSK78",
+              "priceUsd": 290,
+              "priceLocal": 299,
+              "transactionCount": 3,
+              "chartCategory": "M6-980E"
+            }
+          ],
+          "totalRecords": 18,
+          "totalPages": 1,
+          "currentPage": 1,
+          "pageSize": 18
+        }
+      ]
+    }
+  ],
+  "workflowId": "NAMED_BAR_CHART_WITH_DIVISION_001",
+  "version": "1.0"
+}

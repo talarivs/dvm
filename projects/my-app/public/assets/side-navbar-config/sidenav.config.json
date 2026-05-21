@@ -24,7 +24,7 @@
   "path": "/test",
   "compare": {
     "left": "detailed_view-light-theme.json",
-    "right": "detailed_view-light-theme.json"
+    "right": "all-chart-1.json"
   }
 },
   {
