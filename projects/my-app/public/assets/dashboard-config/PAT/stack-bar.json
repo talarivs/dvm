@@ -1,5 +1,5 @@
 {
-  "dashboard-name": "Customer View: Rebuilt engine prices are defined at Config \u2013 Equipment level",
+  "dashboard-name": "BOM comparison",
   "filters": {
     "apiUrl": "spriced/platform",
     "functionName": "BomFilterService",
@@ -151,7 +151,7 @@
             "barLabelPosition": "top",
             "labelDistance": 15,
             "showDataLabels": false,
-            "showStackTotalLabels": false,
+            "showStackTotalLabels": true,
             "lineLabelPosition": "top",
             "lineLabelDistance": 12,
             "lineLabelColor": "#111111",
