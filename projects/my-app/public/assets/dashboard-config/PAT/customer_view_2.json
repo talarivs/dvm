@@ -279,15 +279,37 @@
               {
                 "name": "Trans.\nPrice\n(USD)",
                 "min": 0,
-                "max": 1000000,
+                "max": 2000000,
                 "splitLine": false,
                 "position": "left"
+              },
+              {
+                "name": "Avg Margin (%)",
+                "min": 0,
+                "max": 60,
+                "splitLine": false,
+                "position": "right",
+                "labelColor": "#111111"
+              }
+            ],
+            "lineSeries": [
+              {
+                "name": "Avg Margin",
+                "valueField": "average_margin",
+                "color": "#111111",
+                "lineWidth": 2,
+                "symbol": "triangle",
+                "symbolSize": 12,
+                "yAxisIndex": 1,
+                "showLabel": true,
+                "valueDecimals": 0,
+                "connectNulls": true
               }
             ],
             "divisionRows": [
               
                {
-                "label": "units",
+                "label": "Total units",
                 "valueKey": "units"
                },
                {
@@ -295,7 +317,7 @@
                 "valueKey": "total_units"
               },
                 {
-                "label": "Equip.",
+                "label": "Equipment",
                 "valueKey": "machine_model"
               },
               {

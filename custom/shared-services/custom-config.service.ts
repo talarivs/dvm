@@ -18,6 +18,25 @@ export class CustomConfigService extends ConfigService {
   }
 
   /**
+   * Override unwrapResponse so that list/table responses (responseList[0].data with
+   * multiple items) are returned as-is, letting extractRows navigate via rowsPath.
+   * Single-item responses keep the original behaviour (returning data[0]).
+   */
+  protected override unwrapResponse(response: any): any {
+    if (response?.responseList?.length > 0) {
+      const firstItem = response.responseList[0];
+      if (firstItem?.data?.length > 0) {
+        if (firstItem.data.length > 1) {
+          // Multi-row response: return full response so rowsPath can navigate correctly
+          return response;
+        }
+        return firstItem.data[0];
+      }
+    }
+    return response;
+  }
+
+  /**
    * Pass-through for getApi if needed, or override similarly
    */
   override getApi(

@@ -6,6 +6,8 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { ConfigDrivenSuperTableComponent as ParentConfigDrivenSuperTableComponent, SuperDynamicChartHostComponent as SharedSuperDynamicChartHostComponent } from '@shared-lib/chart-components/config-driven-super-table/config-driven-super-table.component';
+import { ConfigService } from '@shared-lib/shared-services/config.service';
+import { CustomConfigService } from '../../shared-services/custom-config.service';
 
 const WRAP_DEBUG_KEY = 'PAT_WRAP_DEBUG_OEM_POSITIONING';
 
@@ -14,7 +16,8 @@ const WRAP_DEBUG_KEY = 'PAT_WRAP_DEBUG_OEM_POSITIONING';
   standalone: true,
   imports: [CommonModule, MatProgressSpinnerModule, SharedSuperDynamicChartHostComponent],
   templateUrl: './config-driven-super-table.component.html',
-  styleUrls: ['./config-driven-super-table.component.scss']
+  styleUrls: ['./config-driven-super-table.component.scss'],
+  providers: [{ provide: ConfigService, useExisting: CustomConfigService }],
 })
 export class ConfigDrivenSuperTableComponent extends ParentConfigDrivenSuperTableComponent {
   private apiWeightageConfig: any = null;
