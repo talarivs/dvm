@@ -1,7 +1,7 @@
 {
   "requestData": {
-    "scenario": [
-      "pricing"
+    "screen": [
+      "customer-planning"
     ]
   },
   "responseList": [
@@ -11,11 +11,13 @@
           "tableRows": [
             {
               "id": "initiative-01",
-              "initiative": "Aftermarket bundle pricing",
-              "owner": "R. Menon",
-              "priceLift": 8.5,
-              "confidence": 72,
+              "initiative": "TLD",
+              "owner": 9764025,
+              "priceLift": 17,
+              "confidence": 72.4,
               "risk": 21,
+              "planningStatus": "Planned",
+              "accountType": "Star",
               "resourceLoad": 43,
               "healthScore": 76,
               "healthColor": "#2563eb",
@@ -28,11 +30,13 @@
             },
             {
               "id": "initiative-02",
-              "initiative": "OEM quote realignment",
-              "owner": "S. Verma",
-              "priceLift": 5,
-              "confidence": 64,
+              "initiative": "TAYLOR MACHINE WORKS",
+              "owner": 8365922,
+              "priceLift": 24,
+              "confidence": 68.2,
               "risk": 29,
+              "planningStatus": "Not Planned",
+              "accountType": "Hold",
               "resourceLoad": 52,
               "healthScore": 64,
               "healthColor": "#d97706",
@@ -45,11 +49,13 @@
             },
             {
               "id": "initiative-03",
-              "initiative": "Fleet discount rework",
-              "owner": "A. Kapoor",
-              "priceLift": 11.5,
-              "confidence": 81,
+              "initiative": "MARINE SYSTEMS, INC(MAIN)",
+              "owner": 6777609,
+              "priceLift": 27,
+              "confidence": 81.6,
               "risk": 16,
+              "planningStatus": "Planned",
+              "accountType": "Strategic",
               "resourceLoad": 37,
               "healthScore": 84,
               "healthColor": "#0f766e",
@@ -62,11 +68,13 @@
             },
             {
               "id": "initiative-04",
-              "initiative": "Dealer incentive cleanup",
-              "owner": "P. Singh",
-              "priceLift": 3.5,
-              "confidence": 58,
+              "initiative": "DOOSAN BOBCAT NORTH AMERICA INC",
+              "owner": 6338075,
+              "priceLift": 19,
+              "confidence": 58.3,
               "risk": 34,
+              "planningStatus": "Needs Review",
+              "accountType": "Strategic",
               "resourceLoad": 61,
               "healthScore": 54,
               "healthColor": "#dc2626",
@@ -82,12 +90,12 @@
       ]
     }
   ],
-  "entity": "scenario_planner",
+  "entity": "customer_planning_table",
   "batchId": "demo",
   "workflowId": "JSON-SMART-TABLE-001",
   "endpoints": [
     {
-      "functionName": "ScenarioPlannerTableService",
+      "functionName": "CustomerPlanningTableService",
       "version": "1.0"
     }
   ],

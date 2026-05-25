@@ -1,0 +1,37 @@
+{
+  "rules": {
+    "weights": {
+      "confidence": 0.42,
+      "priceLift": 1.35,
+      "riskPenalty": 0.78,
+      "resourceLoadPenalty": 0.28,
+      "editedCellBonus": 1.4
+    },
+    "projectionConfidenceBonus": 0.006,
+    "projectionRiskPenalty": 0.018,
+    "projectionLoadPenalty": 0.012,
+    "syncMessage": "Derived columns refreshed from recalculation rules.",
+    "statusBands": [
+      {
+        "min": 80,
+        "label": "Ready",
+        "color": "#0f766e"
+      },
+      {
+        "min": 60,
+        "label": "In Review",
+        "color": "#2563eb"
+      },
+      {
+        "min": 40,
+        "label": "Monitor",
+        "color": "#d97706"
+      },
+      {
+        "min": 0,
+        "label": "Needs Action",
+        "color": "#dc2626"
+      }
+    ]
+  }
+}

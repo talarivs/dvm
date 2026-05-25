@@ -1,0 +1,20 @@
+{
+  "options": [
+    {
+      "label": "Planned",
+      "value": "Planned"
+    },
+    {
+      "label": "Not Planned",
+      "value": "Not Planned"
+    },
+    {
+      "label": "Needs Review",
+      "value": "Needs Review"
+    },
+    {
+      "label": "Submitted",
+      "value": "Submitted"
+    }
+  ]
+}

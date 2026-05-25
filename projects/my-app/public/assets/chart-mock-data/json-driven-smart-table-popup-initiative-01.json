@@ -1,0 +1,61 @@
+{
+  "requestData": {
+    "customerId": [
+      "initiative-01"
+    ]
+  },
+  "responseList": [
+    {
+      "data": [
+        {
+          "tableRows": [
+            {
+              "engineModel": "B4.5",
+              "segment": "AGRI",
+              "certification": "Certified",
+              "sales": 421640,
+              "margin": 27,
+              "productPriceType": "Strategic",
+              "planningState": "Planned",
+              "planningStateColor": "#0f766e"
+            },
+            {
+              "engineModel": "B6.7",
+              "segment": "CONS",
+              "certification": "Pending",
+              "sales": 897440,
+              "margin": 21,
+              "productPriceType": "Hold",
+              "planningState": "Review",
+              "planningStateColor": "#2563eb"
+            },
+            {
+              "engineModel": "C8.3",
+              "segment": "MARI",
+              "certification": "Certified",
+              "sales": 88683,
+              "margin": 32,
+              "productPriceType": "Strategic",
+              "planningState": "Ready",
+              "planningStateColor": "#0f766e"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "entity": "customer_planning_popup",
+  "batchId": "demo",
+  "workflowId": "JSON-SMART-TABLE-POPUP-001",
+  "endpoints": [
+    {
+      "functionName": "CustomerPlanningPopupService",
+      "version": "1.0"
+    }
+  ],
+  "version": "1.0",
+  "businessId": "json-driven-smart-table-popup-initiative-01",
+  "commitOffset": 0,
+  "error": null,
+  "commitStatus": "COMMIT_SUCCESS"
+}
