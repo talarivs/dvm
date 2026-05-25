@@ -1554,7 +1554,7 @@
           "heightLg": "34rem",
           "tableHeight": "30rem",
           "emptyStateMessage": "No initiatives available for the scenario planner.",
-          "mockDataUrl": "assets/chart-mock-data/json-driven-smart-table-data.json",
+          "apiUrl": "assets/chart-mock-data/json-driven-smart-table-data.json",
           "columns": [
             {
               "key": "initiative",
