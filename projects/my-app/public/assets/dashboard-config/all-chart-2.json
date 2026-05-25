@@ -57,7 +57,7 @@
     {
       "id": "row1",
       "columns": [
-        {
+      {
           "widgetId": "widget-number-stats-1",
           "type": "number-stats",
           "title": "Average Margin % (2025)",
@@ -71,7 +71,8 @@
           "apiUrl": "assets/charts-config/number-stats.json",
           "method": "get",
           "suffix": "%",
-          "useFormatStat": true
+          "useFormatStat": true,
+          "alignment": "centre"
         },
         {
           "widgetId": "widget-number-stats-2",
@@ -79,15 +80,17 @@
           "title": "Average Margin % (2023)",
           "key": "Average Margin % (2023)",
           "customPayload": true,
-          "skipDefaultPayload": true,
-          "minH": 1,
-          "maxH": 1,
+          "skipDefaultPayload": false,
           "class": "col-12 col-md-6 col-sm-12 col-lg-4",
           "bgColor": "rgb(240, 240, 240)",
           "apiUrl": "assets/charts-config/number-stats.json",
-          "method": "get",
+          "minH": 1,
+          "maxH": 1,
+          "method": "post",
           "suffix": "%",
-          "useFormatStat": true
+          "useFormatStat": true,
+          "alignment": "centre",
+          "inputNumberStat": true
         },
         {
           "widgetId": "widget-range-bidirectional-slider",

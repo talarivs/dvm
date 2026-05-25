@@ -1,0 +1,44 @@
+{
+  "requestData": {
+    "year": ["2026"]
+  },
+  "responseList": [
+    {
+      "data": [
+        {
+          "axisDrivers": [
+            {
+              "label": "Cummins market share",
+              "status": "Weak"
+            },
+            {
+              "label": "Customer market share",
+              "status": "Good"
+            },
+            {
+              "label": "Price",
+              "status": "Fair"
+            },
+            {
+              "label": "Value offering",
+              "status": "Good"
+            },
+            {
+              "label": "Salesforce win ratio",
+              "status": "Weak"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "entity": "axis_drivers",
+  "workflowId": "AXIS_DRIVERS_001",
+  "endpoints": [
+    {
+      "functionName": "AxisDriversService",
+      "version": "1.0"
+    }
+  ],
+  "version": "1.0"
+}
