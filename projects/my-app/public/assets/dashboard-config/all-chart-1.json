@@ -1544,6 +1544,182 @@
       ]
     },
     {
+      "id": "row-json-driven-smart-table",
+      "columns": [
+        {
+          "widgetId": "widget-json-driven-smart-table",
+          "type": "json-driven-smart-table",
+          "title": "JSON-Driven Scenario Planner Table",
+          "class": "col-12 col-md-12 col-sm-12 col-lg-12",
+          "heightLg": "34rem",
+          "tableHeight": "30rem",
+          "emptyStateMessage": "No initiatives available for the scenario planner.",
+          "mockDataUrl": "assets/chart-mock-data/json-driven-smart-table-data.json",
+          "columns": [
+            {
+              "key": "initiative",
+              "bindingKey": "initiative",
+              "header": "Initiative",
+              "width": "220px"
+            },
+            {
+              "key": "owner",
+              "bindingKey": "owner",
+              "header": "Owner",
+              "width": "140px"
+            },
+            {
+              "key": "priceLift",
+              "bindingKey": "priceLift",
+              "header": "Price Lift %",
+              "width": "130px"
+            },
+            {
+              "key": "confidence",
+              "bindingKey": "confidence",
+              "header": "Confidence Slider",
+              "width": "230px"
+            },
+            {
+              "key": "risk",
+              "bindingKey": "risk",
+              "header": "Risk %",
+              "width": "120px"
+            },
+            {
+              "key": "resourceLoad",
+              "bindingKey": "resourceLoad",
+              "header": "Resource Load %",
+              "width": "150px"
+            },
+            {
+              "key": "healthScore",
+              "bindingKey": "healthScore",
+              "header": "Health Score",
+              "width": "180px"
+            },
+            {
+              "key": "projectedRevenue",
+              "bindingKey": "projectedRevenue",
+              "header": "Projected Revenue",
+              "width": "170px"
+            },
+            {
+              "key": "autoStatus",
+              "bindingKey": "autoStatus",
+              "header": "Auto Status",
+              "width": "150px",
+              "align": "center"
+            },
+            {
+              "key": "syncState",
+              "bindingKey": "syncState",
+              "header": "Sync State",
+              "width": "190px",
+              "align": "center"
+            }
+          ],
+          "columnBindings": {
+            "initiative": {
+              "key": "initiative",
+              "type": "text"
+            },
+            "owner": {
+              "key": "owner",
+              "type": "text"
+            },
+            "priceLift": {
+              "key": "priceLift",
+              "type": "number",
+              "editable": true,
+              "decimals": 1,
+              "suffix": "%",
+              "placeholder": "Enter lift"
+            },
+            "confidence": {
+              "key": "confidence",
+              "type": "slider",
+              "editable": true,
+              "decimals": 2,
+              "min": 0,
+              "max": 100,
+              "step": 0.1,
+              "suffix": "%"
+            },
+            "risk": {
+              "key": "risk",
+              "type": "number",
+              "editable": true,
+              "decimals": 0,
+              "suffix": "%",
+              "placeholder": "Risk"
+            },
+            "resourceLoad": {
+              "key": "resourceLoad",
+              "type": "number",
+              "editable": true,
+              "decimals": 0,
+              "suffix": "%",
+              "placeholder": "Load"
+            },
+            "healthScore": {
+              "key": "healthScore",
+              "type": "progress",
+              "progressMax": 100,
+              "progressColorKey": "healthColor"
+            },
+            "projectedRevenue": {
+              "key": "projectedRevenue",
+              "type": "currency",
+              "prefix": "$",
+              "suffix": "M",
+              "decimals": 2
+            },
+            "autoStatus": {
+              "key": "autoStatus",
+              "type": "status",
+              "statusColorKey": "autoStatusColor"
+            },
+            "syncState": {
+              "key": "syncState",
+              "type": "status",
+              "statusColorKey": "syncColor"
+            }
+          },
+"recalculation": {
+  "watchColumns": ["priceLift", "confidence", "risk"],
+  "inputKeys": {
+    "confidence": "confidence",
+    "priceLift": "priceLift",
+    "risk": "risk",
+    "resourceLoad": "resourceLoad",
+    "baseRevenue": "baseRevenue"
+  },
+  "outputKeys": {
+    "score": "healthScore",
+    "scoreColor": "healthColor",
+    "projection": "projectedRevenue",
+    "status": "autoStatus",
+    "statusColor": "autoStatusColor",
+    "syncState": "syncState",
+    "syncColor": "syncColor"
+  }
+},
+          "themeOverrides": {
+            "card": {
+              "headerBg": "#0f172a",
+              "headerText": "#f8fafc"
+            },
+            "button": {
+              "primaryBg": "#2563eb",
+              "primaryText": "#ffffff",
+              "primaryHoverBg": "#1d4ed8"
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "row-button-widget",
       "columns": [
         {

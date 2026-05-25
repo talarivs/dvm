@@ -1,0 +1,72 @@
+{
+  "rows": [
+    {
+      "id": "initiative-01",
+      "initiative": "Aftermarket bundle pricing",
+      "owner": "R. Menon",
+      "priceLift": 8.5,
+      "confidence": 72,
+      "risk": 21,
+      "resourceLoad": 43,
+      "healthScore": 76,
+      "healthColor": "#2563eb",
+      "projectedRevenue": 6.18,
+      "autoStatus": "In Review",
+      "autoStatusColor": "#2563eb",
+      "syncState": "Waiting",
+      "syncColor": "#64748b",
+      "baseRevenue": 5.10
+    },
+    {
+      "id": "initiative-02",
+      "initiative": "OEM quote realignment",
+      "owner": "S. Verma",
+      "priceLift": 5.0,
+      "confidence": 64,
+      "risk": 29,
+      "resourceLoad": 52,
+      "healthScore": 64,
+      "healthColor": "#d97706",
+      "projectedRevenue": 5.42,
+      "autoStatus": "Monitor",
+      "autoStatusColor": "#d97706",
+      "syncState": "Waiting",
+      "syncColor": "#64748b",
+      "baseRevenue": 4.75
+    },
+    {
+      "id": "initiative-03",
+      "initiative": "Fleet discount rework",
+      "owner": "A. Kapoor",
+      "priceLift": 11.5,
+      "confidence": 81,
+      "risk": 16,
+      "resourceLoad": 37,
+      "healthScore": 84,
+      "healthColor": "#0f766e",
+      "projectedRevenue": 7.04,
+      "autoStatus": "Ready",
+      "autoStatusColor": "#0f766e",
+      "syncState": "Waiting",
+      "syncColor": "#64748b",
+      "baseRevenue": 5.95
+    },
+    {
+      "id": "initiative-04",
+      "initiative": "Dealer incentive cleanup",
+      "owner": "P. Singh",
+      "priceLift": 3.5,
+      "confidence": 58,
+      "risk": 34,
+      "resourceLoad": 61,
+      "healthScore": 54,
+      "healthColor": "#dc2626",
+      "projectedRevenue": 4.68,
+      "autoStatus": "Needs Action",
+      "autoStatusColor": "#dc2626",
+      "syncState": "Waiting",
+      "syncColor": "#64748b",
+      "baseRevenue": 4.36
+    }
+  ]
+}

@@ -61,6 +61,7 @@ import { ButtonComponent } from '@shared-lib/global-components/button/button.com
 import { TextWidgetComponent } from '@shared-lib/global-components/text-widget/text-widget.component';
 import { ChatComponent } from '@shared-lib/global-components/chat/chat.component';
 import { NamedBarChartWithDivisionComponent } from '@shared-lib/chart-components/named-bar-chart-with-division/named-bar-chart-with-division.component';
+import { JsonDrivenSmartTableComponent } from '@shared-lib/chart-components/json-driven-smart-table/json-driven-smart-table.component';
 
 
 @Injectable({
@@ -121,6 +122,10 @@ export class ChartRendererService {
         break;
       case 'config-driven-super-table':
         component = ConfigDrivenSuperTableComponent;
+        break;
+      case 'json-driven-smart-table':
+      case 'scenario-planner-table':
+        component = JsonDrivenSmartTableComponent;
         break;
       case 'quad-bubble-chart':
         component = QuadBubbleChartComponent;
