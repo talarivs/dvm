@@ -51,6 +51,39 @@
     ]
   },
   "pageContent": [
+     {
+      "id": "row-0",
+      "columns": [
+         {
+          "widgetId": "widget-axis-drivers",
+          "type": "axis-drivers",
+          "class": "col-12 col-md-6 col-sm-12 col-lg-4",
+          "heading": "X AXIS DRIVERS",
+          "subheading": "Competitiveness factors",
+          "apiUrl": "assets/charts-config/axis-drivers-config.json",
+          "method": "post",
+          "height": "30vh",
+          "dataPath": "axisDrivers",
+          "labelKey": "label",
+          "statusKey": "status"
+        },
+        {
+          "widgetId": "widget-pricing-lever-slider",
+          "type": "pricing-lever-slider",
+          "class": "col-12 col-md-8 col-sm-12 col-lg-8",
+          "height": "30vh",
+          "title": "Pricing lever - Finalized Pricing Action",
+          "inputLabel": "Input",
+          "min": 0,
+          "max": 5,
+          "step": 0.2,
+          "value": 2.75,
+          "filterKey": "price",
+          "filterListener": ["widget-generic-table","widget-axis-drivers"],
+          "isQueryParam": false
+        }
+      ]
+    },
     {
       "id": "row1",
       "columns": [
@@ -1046,5 +1079,6 @@
         }
       ]
     }
+     
   ]
 }

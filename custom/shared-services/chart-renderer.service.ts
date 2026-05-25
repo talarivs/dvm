@@ -61,6 +61,8 @@ import { ButtonComponent } from '@shared-lib/global-components/button/button.com
 import { TextWidgetComponent } from '@shared-lib/global-components/text-widget/text-widget.component';
 import { ChatComponent } from '@shared-lib/global-components/chat/chat.component';
 import { NamedBarChartWithDivisionComponent } from '@shared-lib/chart-components/named-bar-chart-with-division/named-bar-chart-with-division.component';
+import { AxisDriversComponent } from '@shared-lib/global-components/axis-drivers/axis-drivers.component';
+import { PricingLeverSliderComponent } from '@shared-lib/global-components/pricing-lever-slider/pricing-lever-slider.component';
 
 
 @Injectable({
@@ -245,11 +247,17 @@ export class ChartRendererService {
         component = ChatComponent;
         break;
       case 'named-bar-chart-with-division':
-                      component = NamedBarChartWithDivisionComponent;
-                      break;   
+        component = NamedBarChartWithDivisionComponent;
+        break;
       case 'configurable-form':
         component = ConfigurableFormComponent;
-        break;                  
+        break;
+      case 'axis-drivers':
+        component = AxisDriversComponent;
+        break;
+      case 'pricing-lever-slider':
+        component = PricingLeverSliderComponent;
+        break;
 
       default:
 

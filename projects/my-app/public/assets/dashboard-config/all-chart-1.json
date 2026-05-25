@@ -411,7 +411,7 @@
           "type": "line-chart",
           "title": "Line Chart (Listens To Bar Chart)",
           "filters": {
-            "placement": "inside-card",
+            "placement": "outside-card",
             "entity": "quote_details",
             "workflowId": "QUOTE_DETAILS_SUMMARY_001",
             "functionName": "QuoteDetailsSummaryService",
