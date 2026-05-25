@@ -101,6 +101,8 @@ const NON_FOCUS_WIDGET_TYPES = new Set<string>([
   'entity-form',
   'button',
   'landing-module-card',
+  'json-driven-smart-table',
+  'scenario-planner-table',
 ]);
 
 @Component({
