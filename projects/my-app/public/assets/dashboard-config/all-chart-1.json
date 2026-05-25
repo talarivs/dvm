@@ -1544,39 +1544,362 @@
       ]
     },
     {
-      "id": "row-button-widget",
+      "id": "row-json-driven-smart-table",
       "columns": [
         {
-          "widgetId": "widget-action-button",
-          "type": "button",
-          "title": "Action Button Widget",
-          "class": "col-12 col-md-4 col-sm-6 col-lg-6",
-          "minW": 1,
-          "maxW": 3,
-          "minH": 1,
-          "maxH": 1,
-     "navigateTo": "/all-chart-2",
-          "navigateAction": {
-            "listenerWidget": [
-              "widget-pie"
+          "widgetId": "widget-json-driven-smart-table",
+          "type": "json-driven-smart-table",
+          "title": "JSON-Driven Customer Planning Table",
+          "class": "col-12 col-md-12 col-sm-12 col-lg-12",
+          "heightLg": "4rem",
+          "tableHeight": "29rem",
+          "emptyStateMessage": "No customer planning rows available.",
+          "apiUrl": "assets/chart-mock-data/json-driven-smart-table-data.json",
+          "method": "get",
+          "columns": [
+            {
+              "key": "initiative",
+              "bindingKey": "initiative",
+              "header": "Customer Name",
+              "width": "230px"
+            },
+            {
+              "key": "owner",
+              "bindingKey": "owner",
+              "header": "DBU - Net Sales",
+              "width": "140px"
+            },
+            {
+              "key": "priceLift",
+              "bindingKey": "priceLift",
+              "header": "Margin %",
+              "width": "130px"
+            },
+            {
+              "key": "confidence",
+              "bindingKey": "confidence",
+              "header": "Confidence Slider",
+              "width": "240px"
+            },
+            {
+              "key": "risk",
+              "bindingKey": "risk",
+              "header": "Risk %",
+              "width": "120px"
+            },
+            {
+              "key": "planningStatus",
+              "bindingKey": "planningStatus",
+              "header": "Planning Status",
+              "width": "190px"
+            },
+            {
+              "key": "accountType",
+              "bindingKey": "accountType",
+              "header": "Account Type",
+              "width": "170px"
+            },
+            {
+              "key": "healthScore",
+              "bindingKey": "healthScore",
+              "header": "Health Score",
+              "width": "180px"
+            },
+            {
+              "key": "autoStatus",
+              "bindingKey": "autoStatus",
+              "header": "Auto Status",
+              "width": "150px",
+              "align": "center"
+            },
+            {
+              "key": "syncState",
+              "bindingKey": "syncState",
+              "header": "Sync State",
+              "width": "190px",
+              "align": "center"
+            }
+          ],
+          "columnBindings": {
+            "initiative": {
+              "key": "initiative",
+              "type": "text"
+            },
+            "owner": {
+              "key": "owner",
+              "type": "currency",
+              "prefix": "$",
+              "decimals": 0
+            },
+            "priceLift": {
+              "key": "priceLift",
+              "type": "number",
+              "editable": true,
+              "decimals": 0,
+              "suffix": "%",
+              "placeholder": "Margin"
+            },
+            "confidence": {
+              "key": "confidence",
+              "type": "slider",
+              "editable": true,
+              "decimals": 2,
+              "min": 0,
+              "max": 100,
+              "step": 0.1,
+              "suffix": "%"
+            },
+            "risk": {
+              "key": "risk",
+              "type": "number",
+              "editable": true,
+              "decimals": 0,
+              "suffix": "%",
+              "placeholder": "Risk"
+            },
+            "planningStatus": {
+              "key": "planningStatus",
+              "type": "dropdown",
+              "editable": true,
+              "dropdownApiUrl": "assets/chart-mock-data/json-driven-smart-table-planning-status-options.json",
+              "dropdownMethod": "get",
+              "dropdownResponsePath": "options",
+              "dropdownLabelKey": "label",
+              "dropdownValueKey": "value",
+              "dropdownPlaceholder": "Select status"
+            },
+            "accountType": {
+              "key": "accountType",
+              "type": "dropdown",
+              "editable": true,
+              "dropdownPlaceholder": "Select type",
+              "options": [
+                {
+                  "label": "Star",
+                  "value": "Star"
+                },
+                {
+                  "label": "Strategic",
+                  "value": "Strategic"
+                },
+                {
+                  "label": "Hold",
+                  "value": "Hold"
+                },
+                {
+                  "label": "Key Account",
+                  "value": "Key Account"
+                }
+              ]
+            },
+            "healthScore": {
+              "key": "healthScore",
+              "type": "progress",
+              "progressMax": 100,
+              "progressColorKey": "healthColor"
+            },
+            "projectedRevenue": {
+              "key": "projectedRevenue",
+              "type": "currency",
+              "prefix": "$",
+              "suffix": "M",
+              "decimals": 2
+            },
+            "autoStatus": {
+              "key": "autoStatus",
+              "type": "status",
+              "statusColorKey": "autoStatusColor"
+            },
+            "syncState": {
+              "key": "syncState",
+              "type": "status",
+              "statusColorKey": "syncColor"
+            }
+          },
+          "rowPopup": {
+            "rowIndexes": [
+              0,
+              "n"
             ],
-            "stateKey": "crossNavPayload",
-            "payload": {
-              "requestParams": {
-                 "month": "$event.name",
-                "value": "$event.value"
-          
+            "title": "{{row.initiative}} Details",
+            "apiUrl": "assets/chart-mock-data/json-driven-smart-table-popup-{{row.id}}.json",
+            "method": "get",
+            "requestPayloadMode": "custom",
+            "requestPayload": {
+              "customerId": "{{row.id}}",
+              "customerName": "{{row.initiative}}",
+              "accountType": "{{row.accountType}}"
+            },
+            "tableHeight": "18rem",
+            "emptyStateMessage": "No detail rows available for this customer.",
+            "columns": [
+              {
+                "key": "engineModel",
+                "bindingKey": "engineModel",
+                "header": "Engine Model",
+                "width": "170px"
+              },
+              {
+                "key": "segment",
+                "bindingKey": "segment",
+                "header": "Segment",
+                "width": "120px"
+              },
+              {
+                "key": "certification",
+                "bindingKey": "certification",
+                "header": "Certification",
+                "width": "140px"
+              },
+              {
+                "key": "sales",
+                "bindingKey": "sales",
+                "header": "Sales",
+                "width": "140px"
+              },
+              {
+                "key": "margin",
+                "bindingKey": "margin",
+                "header": "Margin %",
+                "width": "120px"
+              },
+              {
+                "key": "productPriceType",
+                "bindingKey": "productPriceType",
+                "header": "Product Price Type",
+                "width": "180px"
+              },
+              {
+                "key": "planningState",
+                "bindingKey": "planningState",
+                "header": "Planning State",
+                "width": "160px"
+              }
+            ],
+            "columnBindings": {
+              "engineModel": {
+                "key": "engineModel",
+                "type": "text"
+              },
+              "segment": {
+                "key": "segment",
+                "type": "text"
+              },
+              "certification": {
+                "key": "certification",
+                "type": "dropdown",
+                "dropdownPlaceholder": "Certification",
+                "options": [
+                  {
+                    "label": "Certified",
+                    "value": "Certified"
+                  },
+                  {
+                    "label": "Pending",
+                    "value": "Pending"
+                  },
+                  {
+                    "label": "Not Required",
+                    "value": "Not Required"
+                  }
+                ]
+              },
+              "sales": {
+                "key": "sales",
+                "type": "currency",
+                "prefix": "$",
+                "decimals": 0
+              },
+              "margin": {
+                "key": "margin",
+                "type": "number",
+                "decimals": 0,
+                "suffix": "%"
+              },
+              "productPriceType": {
+                "key": "productPriceType",
+                "type": "dropdown",
+                "dropdownPlaceholder": "Select type",
+                "options": [
+                  {
+                    "label": "Strategic",
+                    "value": "Strategic"
+                  },
+                  {
+                    "label": "Hold",
+                    "value": "Hold"
+                  },
+                  {
+                    "label": "Key Account",
+                    "value": "Key Account"
+                  }
+                ]
+              },
+              "planningState": {
+                "key": "planningState",
+                "type": "status",
+                "statusColorKey": "planningStateColor"
               }
             }
           },
-          "label": "Apply Selection",
-          "key": "apply_selection",
-          "filterKey": "action",
-          "isQueryParam": false,
-          "showReset": false,
-          "iconHeight": "3"
+          "recalculation": {
+            "enabled": true,
+            "watchColumns": [
+              "priceLift",
+              "confidence",
+              "risk"
+            ],
+            "apiUrl": "assets/chart-mock-data/json-driven-smart-table-recalc.json",
+            "method": "get",
+            "responsePath": "rules",
+            "inputKeys": {
+              "confidence": "confidence",
+              "priceLift": "priceLift",
+              "risk": "risk",
+              "resourceLoad": "resourceLoad",
+              "baseRevenue": "baseRevenue"
+            },
+            "outputKeys": {
+              "score": "healthScore",
+              "scoreColor": "healthColor",
+              "projection": "projectedRevenue",
+              "status": "autoStatus",
+              "statusColor": "autoStatusColor",
+              "syncState": "syncState",
+              "syncColor": "syncColor"
+            },
+            "syncStateColors": {
+              "pending": "#2563eb",
+              "success": "#0f766e",
+              "error": "#dc2626"
+            }
+          },
+          "submitAction": {
+            "label": "Submit",
+            "align": "end",
+            "apiUrl": "assets/chart-mock-data/json-driven-smart-table-submit.json",
+            "method": "get",
+            "requestPayload": {
+              "editedCellCount": "{{editedCellCount}}",
+              "rows": "{{rows}}"
+            },
+            "responseMessagePath": "message",
+            "successMessage": "Scenario plan submitted."
+          },
+          "themeOverrides": {
+            "card": {
+              "headerBg": "#0f172a",
+              "headerText": "#f8fafc"
+            },
+            "button": {
+              "primaryBg": "#2563eb",
+              "primaryText": "#ffffff",
+              "primaryHoverBg": "#1d4ed8"
+            }
+          }
         }
       ]
     }
+
   ]
 }
