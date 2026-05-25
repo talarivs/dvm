@@ -1,92 +1,177 @@
 {
-  "data": {
-    "q1": [
-      [
-        -5.3,
-        1.8
-      ],
-      [
-        2.4,
-        -2.2
-      ],
-      [
-        -2.4,
-        1.6
-      ],
-      [
-        2.4,
-        -2.3
-      ],
-      [
-        2.4,
-        -2.5
-      ],
-      [
-        2.6,
-        2.5
-      ],
-      [
-        -1.4,
-        2.6
+  "requestData": {
+    "year": ["2016"]
+  },
+  "responseList": [
+    {
+      "data": [
+        {
+          "data": {
+            "q1": [
+              {
+                "key": "q1-alpha",
+                "label": "Q1 Alpha",
+                "x": -5.3,
+                "y": 1.8,
+                "size": 18
+              },
+              {
+                "key": "q1-beta",
+                "label": "Q1 Beta",
+                "x": 2.4,
+                "y": -2.2,
+                "size": 20
+              },
+              {
+                "key": "q1-gamma",
+                "label": "Q1 Gamma",
+                "x": -2.4,
+                "y": 1.6,
+                "size": 16
+              },
+              {
+                "key": "q1-delta",
+                "label": "Q1 Delta",
+                "x": 2.4,
+                "y": -2.3,
+                "size": 14
+              },
+              {
+                "key": "q1-epsilon",
+                "label": "Q1 Epsilon",
+                "x": 2.4,
+                "y": -2.5,
+                "size": 15
+              },
+              {
+                "key": "q1-zeta",
+                "label": "Q1 Zeta",
+                "x": 2.6,
+                "y": 2.5,
+                "size": 19
+              },
+              {
+                "key": "q1-eta",
+                "label": "Q1 Eta",
+                "x": -1.4,
+                "y": 2.6,
+                "size": 17
+              }
+            ],
+            "q2": [
+              {
+                "key": "q2-alpha",
+                "label": "Q2 Alpha",
+                "x": 1.4,
+                "y": 2.3,
+                "size": 18
+              },
+              {
+                "key": "q2-beta",
+                "label": "Q2 Beta",
+                "x": -1.3,
+                "y": -2.2,
+                "size": 20
+              },
+              {
+                "key": "q2-gamma",
+                "label": "Q2 Gamma",
+                "x": -2.4,
+                "y": 2.5,
+                "size": 16
+              }
+            ],
+            "q3": [
+              {
+                "key": "q3-alpha",
+                "label": "Q3 Alpha",
+                "x": 1.6,
+                "y": -2.4,
+                "size": 18
+              },
+              {
+                "key": "q3-beta",
+                "label": "Q3 Beta",
+                "x": 1.6,
+                "y": -2.7,
+                "size": 20
+              },
+              {
+                "key": "q3-gamma",
+                "label": "Q3 Gamma",
+                "x": 2.2,
+                "y": -2.0,
+                "size": 16
+              }
+            ],
+            "q4": [
+              {
+                "key": "q4-alpha",
+                "label": "Q4 Alpha",
+                "x": 2.3,
+                "y": -1.8,
+                "size": 18
+              },
+              {
+                "key": "q4-beta",
+                "label": "Q4 Beta",
+                "x": 2.4,
+                "y": -2.2,
+                "size": 20
+              },
+              {
+                "key": "q4-gamma",
+                "label": "Q4 Gamma",
+                "x": 2.4,
+                "y": 1.6,
+                "size": 16
+              },
+              {
+                "key": "q4-delta",
+                "label": "Q4 Delta",
+                "x": -2.4,
+                "y": -2.3,
+                "size": 14
+              },
+              {
+                "key": "q4-epsilon",
+                "label": "Q4 Epsilon",
+                "x": 2.4,
+                "y": -2.5,
+                "size": 15
+              },
+              {
+                "key": "q4-zeta",
+                "label": "Q4 Zeta",
+                "x": 2.6,
+                "y": -2.5,
+                "size": 19
+              },
+              {
+                "key": "q4-eta",
+                "label": "Q4 Eta",
+                "x": -1.4,
+                "y": -2.6,
+                "size": 17
+              }
+            ]
+          }
+        }
       ]
-    ],
-    "q2": [
-      [
-        1.4,
-        2.3
-      ],
-      [
-        -1.3,
-        -2.2
-      ],
-      [
-        -2.4,
-        2.5
-      ]
-    ],
-    "q3": [
-      [
-        1.6,
-        -2.4
-      ],
-      [
-        1.6,
-        -2.7
-      ],
-      [
-        2.2,
-        -2.0
-      ]
-    ],
-    "q4": [
-      [
-        2.3,
-        -1.8
-      ],
-      [
-        2.4,
-        -2.2
-      ],
-      [
-        2.4,
-        1.6
-      ],
-      [
-        -2.4,
-        -2.3
-      ],
-      [
-        2.4,
-        -2.5
-      ],
-      [
-        2.6,
-        -2.5
-      ],
-      [
-        -1.4,
-        -2.6
-      ]
-    ]
-  }
+    }
+  ],
+  "entity": "engine_sales_data_latest",
+  "batchId": "test",
+  "workflowId": "ABC-123",
+  "endpoints": [
+    {
+      "functionName": "SalesByRegionBubble",
+      "version": "1.0"
+    }
+  ],
+  "version": "1.0",
+  "businessId": "F24B074326854457A0A506C242E83C1D-engine_sales_data_latest-1770837578220",
+  "commitOffset": 32640,
+  "error": null,
+  "commitStatus": "COMMIT_ROLLBACK"
 }

@@ -1,0 +1,96 @@
+{
+  "chartData": {
+    "q1": [
+      {
+        "key": "q1-alpha",
+        "label": "Q1 Alpha",
+        "x": 2,
+        "y": 2,
+        "size": 18
+      },
+      {
+        "key": "q1-beta",
+        "label": "Q1 Beta",
+        "x": 1,
+        "y": 3,
+        "size": 20
+      },
+      {
+        "key": "q1-gamma",
+        "label": "Q1 Gamma",
+        "x": 3,
+        "y": 1,
+        "size": 16
+      }
+    ],
+    "q2": [
+      {
+        "key": "q2-alpha",
+        "label": "Q2 Alpha",
+        "x": -1,
+        "y": 3,
+        "size": 18
+      },
+      {
+        "key": "q2-beta",
+        "label": "Q2 Beta",
+        "x": -3,
+        "y": 2,
+        "size": 20
+      },
+      {
+        "key": "q2-gamma",
+        "label": "Q2 Gamma",
+        "x": -2,
+        "y": 1,
+        "size": 16
+      }
+    ],
+    "q3": [
+      {
+        "key": "q3-alpha",
+        "label": "Q3 Alpha",
+        "x": -2,
+        "y": -2,
+        "size": 18
+      },
+      {
+        "key": "q3-beta",
+        "label": "Q3 Beta",
+        "x": -3,
+        "y": -1,
+        "size": 20
+      },
+      {
+        "key": "q3-gamma",
+        "label": "Q3 Gamma",
+        "x": -1,
+        "y": -3,
+        "size": 16
+      }
+    ],
+    "q4": [
+      {
+        "key": "q4-alpha",
+        "label": "Q4 Alpha",
+        "x": 2,
+        "y": -2,
+        "size": 18
+      },
+      {
+        "key": "q4-beta",
+        "label": "Q4 Beta",
+        "x": 3,
+        "y": -1,
+        "size": 20
+      },
+      {
+        "key": "q4-gamma",
+        "label": "Q4 Gamma",
+        "x": 1,
+        "y": -3,
+        "size": 16
+      }
+    ]
+  }
+}
