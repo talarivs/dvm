@@ -14,6 +14,15 @@
   },
   "screenFloating": true,
   "dashboard-name": "Components Library 1",
+  "layoutPersistence": {
+    "apiUrl": "http://localhost:4200/spriced/platform",
+    "method": "post",
+    "requestData": {
+      "dashboardId": "all-chart-1"
+    },
+    "layoutKey": "layout",
+    "responsePath": "responseList.0.data.0.savedState"
+  },
   "filters": {
     "entity": "quote_details",
     "workflowId": "QUOTE_DETAILS_SUMMARY_001",

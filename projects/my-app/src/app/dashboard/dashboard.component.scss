@@ -3,6 +3,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  flex-wrap: wrap;
 }
 
 .charts {
@@ -50,6 +51,14 @@
   border-color: var(--dvm-btn-primary-hover-bg, #1d4ed8);
 }
 
+.layout-toolbar-actions,
+.layout-save-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
 // "Save" state (editing) — pin to the dialog confirm tokens so it reads as a
 // commit affordance (typically green-ish in the framework defaults but
 // overridable per-theme via dialog.confirmBtnBg / confirmBtnText).
@@ -61,6 +70,41 @@
 
 .layout-mode-toggle.editing:hover {
   filter: brightness(0.92);
+}
+
+.layout-cancel-action,
+.layout-default-action {
+  border-radius: var(--dvm-card-border-radius, 8px);
+  padding: 7px 14px;
+  font-weight: 600;
+  font-size: 12px;
+  cursor: pointer;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease,
+    box-shadow 140ms ease;
+}
+
+.layout-cancel-action {
+  border: 1px solid var(--dvm-card-border-color, #cbd5e1);
+  background: var(--dvm-card-bg, #ffffff);
+  color: var(--dvm-content-text, #1f2937);
+}
+
+.layout-cancel-action:hover {
+  border-color: var(--dvm-btn-primary-bg, #2563eb);
+  color: var(--dvm-btn-primary-bg, #2563eb);
+}
+
+.layout-default-action {
+  border: 1px solid var(--dvm-btn-primary-bg, #2563eb);
+  background: transparent;
+  color: var(--dvm-btn-primary-bg, #2563eb);
+}
+
+.layout-default-action:hover {
+  background: color-mix(in srgb, var(--dvm-btn-primary-bg, #2563eb) 10%, transparent);
 }
 
 .dashboard-content {
@@ -346,6 +390,12 @@
   }
 
   .layout-mode-toggle {
+    padding: 6px 10px;
+    font-size: 11px;
+  }
+
+  .layout-cancel-action,
+  .layout-default-action {
     padding: 6px 10px;
     font-size: 11px;
   }
