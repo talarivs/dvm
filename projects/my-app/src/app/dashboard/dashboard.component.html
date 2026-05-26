@@ -1,5 +1,7 @@
 <div class="dashboard-toolbar">
-  <h2 class="dashboard-title" *ngIf="showDashboardNameOnScreen && configurations?.['dashboard-name']">
+  <h2 class="dashboard-title"
+      *ngIf="showDashboardNameOnScreen && configurations?.['dashboard-name']"
+      [style.font-size]="dashboardNameFontSize || null">
     {{ configurations['dashboard-name'] | capitalCase }}
   </h2>
 

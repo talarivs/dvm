@@ -39,4 +39,20 @@ describe('DashboardComponent', () => {
     expect(component.showDashboardNameOnScreen).toBeFalse();
     expect(component.showDashboardNameInNavbar).toBeTrue();
   });
+
+  it('should read dashboard name font size from config without pixels', () => {
+    component.configurations = {
+      'dashboard-name': 'Example Dashboard',
+      dashboardNameFontSize: '1.25rem',
+    };
+
+    expect(component.dashboardNameFontSize).toBe('1.25rem');
+
+    component.configurations = {
+      'dashboard-name': 'Example Dashboard',
+      dashboardNameFontSize: '20px',
+    };
+
+    expect(component.dashboardNameFontSize).toBe('');
+  });
 });

@@ -240,6 +240,15 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
     return this.dashboardNamePosition === 'top';
   }
 
+  get dashboardNameFontSize(): string {
+    return this.normalizeDashboardNameFontSize(
+      this.configurations?.dashboardNameFontSize ??
+      this.configurations?.['dashboard-name-font-size'] ??
+      this.configurations?.['dashboardNamefontsize'] ??
+      this.configurations?.['dashboardNAmefontsize']
+    );
+  }
+
   get viewItems(): Array<{ item: GridItem; rec: WidgetRec }> {
     const l = this.layouts[this.currentBp] ?? [];
     return l
@@ -511,7 +520,26 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
         config?.['dashboardNamePosition'] ??
         config?.['dashboard-name-position']
       ),
+      this.normalizeDashboardNameFontSize(
+        config?.dashboardNameFontSize ??
+        config?.['dashboard-name-font-size'] ??
+        config?.['dashboardNamefontsize'] ??
+        config?.['dashboardNAmefontsize']
+      ),
     );
+  }
+
+  private normalizeDashboardNameFontSize(value: unknown): string {
+    if (typeof value === 'number' && Number.isFinite(value) && value > 0) {
+      return `${value}rem`;
+    }
+
+    if (typeof value !== 'string') return '';
+
+    const fontSize = value.trim();
+    if (!fontSize || /\bpx\b/i.test(fontSize)) return '';
+
+    return fontSize;
   }
 
   loadDashboardFromApi(projectId: string, appId: string) {
