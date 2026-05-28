@@ -1852,27 +1852,7 @@
             "apiUrl": "assets/chart-mock-data/json-driven-smart-table-recalc.json",
             "method": "get",
             "responsePath": "rules",
-            "inputKeys": {
-              "confidence": "confidence",
-              "priceLift": "priceLift",
-              "risk": "risk",
-              "resourceLoad": "resourceLoad",
-              "baseRevenue": "baseRevenue"
-            },
-            "outputKeys": {
-              "score": "healthScore",
-              "scoreColor": "healthColor",
-              "projection": "projectedRevenue",
-              "status": "autoStatus",
-              "statusColor": "autoStatusColor",
-              "syncState": "syncState",
-              "syncColor": "syncColor"
-            },
-            "syncStateColors": {
-              "pending": "#2563eb",
-              "success": "#0f766e",
-              "error": "#dc2626"
-            }
+            "syncMessage": "Recalculation request completed."
           },
           "submitAction": {
             "label": "Submit",
