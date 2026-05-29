@@ -764,8 +764,8 @@
               },
               {
                 "id": "usd-local",
-                "label": "USD / Local",
-                "title": "Customer View (USD / Local)",
+                "label": "USD",
+                "title": "Customer View ()",
                 "chartConfig": {
                   "valueKey": "priceLocal"
                 }

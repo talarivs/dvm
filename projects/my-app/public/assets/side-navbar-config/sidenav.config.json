@@ -41,18 +41,19 @@
     "name": "Price Analysis ",
     "icon": "dashboard",
     "children": [
-      {
+            {
         "name": "Customer Analysis",
-        "icon": "dashboard",
-        "path": "/customer_view",
-        "config_path": "assets/dashboard-config/PAT/customer_view.json"
-      },
-      {
-        "name": "Equipment Analysis",
         "icon": "dashboard",
         "path": "/customer_view_2",
         "config_path": "assets/dashboard-config/PAT/customer_view_2.json"
       },
+      {
+        "name": "Customer Analysis - Month Level",
+        "icon": "dashboard",
+        "path": "/customer_view",
+        "config_path": "assets/dashboard-config/PAT/customer_view.json"
+      },
+
       {
         "name": " Comparing BOMs at ESN Level",
         "icon": "dashboard",

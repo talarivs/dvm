@@ -17,7 +17,7 @@
         "key": "brand",
         "options": "brand",
         "type": "dropdown",
-        "isMultiSelect": false,
+        "isMultiSelect": true,
         "isfirstOptionDefault": false,
         "defaultRequestData": {
           "uuid": null
@@ -27,27 +27,13 @@
         },
         "isQueryParam": false
       },
-      {
-        "name": "Month",
-        "key": "month",
-        "options": "month",
-        "type": "dropdown",
-        "isMultiSelect": false,
-        "isfirstOptionDefault": false,
-        "defaultRequestData": {
-          "uuid": null
-        },
-        "headers": {
-          "X-TENANT-ID": "tenantA"
-        },
-        "isQueryParam": false
-      },
+      
       {
         "name": "Machine Model",
         "key": "machine_model",
         "options": "machine_model",
         "type": "dropdown",
-        "isMultiSelect": false,
+        "isMultiSelect": true,
         "isfirstOptionDefault": false,
         "defaultRequestData": {
           "uuid": null
@@ -62,7 +48,7 @@
         "key": "region",
         "options": "region",
         "type": "dropdown",
-        "isMultiSelect": false,
+        "isMultiSelect": true,
         "isfirstOptionDefault": false,
         "defaultRequestData": {
           "uuid": null
@@ -77,7 +63,7 @@
         "key": "hp",
         "options": "hp",
         "type": "dropdown",
-        "isMultiSelect": false,
+        "isMultiSelect": true,
         "isfirstOptionDefault": false,
         "defaultRequestData": {
           "uuid": null
@@ -92,7 +78,8 @@
         "key": "country",
         "options": "country",
         "type": "dropdown",
-        "isMultiSelect": false,
+        "isMultiSelect": true,
+        "defaultValue": "Canada",
         "isfirstOptionDefault": true,
         "defaultRequestData": {
           "uuid": null
@@ -107,7 +94,7 @@
         "key": "certification",
         "options": "certification",
         "type": "dropdown",
-        "isMultiSelect": false,
+        "isMultiSelect": true,
         "isfirstOptionDefault": false,
         "defaultRequestData": {
           "uuid": null
@@ -122,7 +109,8 @@
         "key": "customer_name",
         "options": "customer_name",
         "type": "dropdown",
-        "isMultiSelect": false,
+        "isMultiSelect": true,
+        "defaultValue": "SMS EQUIPMENT INC.",
         "isfirstOptionDefault": true,
         "defaultRequestData": {
           "uuid": null
@@ -137,7 +125,7 @@
         "key": "serial8",
         "options": "serial8",
         "type": "dropdown",
-        "isMultiSelect": false,
+        "isMultiSelect": true,
         "isfirstOptionDefault": false,
         "defaultRequestData": {
           "uuid": null
@@ -152,7 +140,7 @@
         "key": "engine_model",
         "options": "engine_model",
         "type": "dropdown",
-        "isMultiSelect": false,
+        "isMultiSelect": true,
         "isfirstOptionDefault": false,
         "defaultRequestData": {
           "uuid": null
@@ -167,7 +155,7 @@
         "key": "sales_order",
         "options": "sales_order",
         "type": "dropdown",
-        "isMultiSelect": false,
+        "isMultiSelect": true,
         "isfirstOptionDefault": false,
         "defaultRequestData": {
           "uuid": null
@@ -182,7 +170,7 @@
         "key": "engine_specification",
         "options": "engine_specification",
         "type": "dropdown",
-        "isMultiSelect": false,
+        "isMultiSelect": true,
         "isfirstOptionDefault": false,
         "defaultRequestData": {
           "uuid": null
@@ -197,7 +185,7 @@
         "key": "cpl",
         "options": "cpl",
         "type": "dropdown",
-        "isMultiSelect": false,
+        "isMultiSelect": true,
         "isfirstOptionDefault": false,
         "defaultRequestData": {
           "uuid": null
@@ -255,8 +243,8 @@
               "QSK19": "#C4512C",
               "QSK78": "#4F4F4F"
             },
-            "barWidth": 16,
-            "barMaxWidth": 22,
+            "barWidth": 56,
+            "barMaxWidth": 96,
             "showLegend": true,
             "legendTop": 0,
             "legendLeft": "center",
@@ -284,7 +272,7 @@
                 "position": "left"
               },
               {
-                "name": "Avg Margin (%)",
+                "name": "Avg DBU Margin (%)",
                 "min": 0,
                 "max": 60,
                 "splitLine": false,
@@ -294,7 +282,7 @@
             ],
             "lineSeries": [
               {
-                "name": "Avg Margin",
+                "name": "Avg DBU Margin",
                 "valueField": "average_margin",
                 "color": "#111111",
                 "lineWidth": 2,
@@ -309,7 +297,7 @@
             "divisionRows": [
               
                {
-                "label": " Units",
+                "label": " Units @(Mode Price)",
                 "valueKey": "units",
                 "mergeSameValues": false
                },
@@ -346,7 +334,7 @@
               {
                 "id": "usd-local",
                 "label": "Mode",
-                "title": "Customer View (USD / Local)",
+                "title": "Customer View (USD)",
                 "chartConfig": {
                   "valueKey": "mode_price"
                 }
@@ -354,6 +342,18 @@
             ]
           },
           "enableColorConsistency": false,
+          "navigateTo": "/customer_view",
+          "navigateAction": {
+            "stateKey": "crossNavPayload",
+            "payload": {
+              "requestParams": {
+                "engine_model": "$event.seriesName",
+                "price_usd_rounded": "$event.formattedValue",
+                "country": "$filters.requestParams.country",
+                "customer_name": "$filters.requestParams.customer_name"
+              }
+            }
+          },
           "enableLegendClick": true,
           "filterKey": "engine_model",
           "filterListener": [
