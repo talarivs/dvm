@@ -1,5 +1,5 @@
 {
-  "dashboard-name": "Equipment table",
+  "dashboard-name": "Customer Table",
   "filters": {
     "functionName": "customer_view_filter_service",
     "version": "1.0",
