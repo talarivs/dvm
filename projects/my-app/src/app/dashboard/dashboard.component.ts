@@ -28,6 +28,7 @@ import * as echarts from 'echarts';
 import { ThemeService } from '@shared-lib/shared-services/theme.service';
 import { LayoutService } from '@shared-lib/shared-services/layout.service';
 import { CapitalCasePipe } from '@shared-lib/pipes/capital-case.pipe';
+import { RoleVisibilityService } from '../shared/role-visibility/role-visibility.service';
 
 interface GridItem {
   id: string;
@@ -268,6 +269,7 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
     private responsiveLayoutService: ResponsiveLayoutService,
     private themeService: ThemeService,
     private dashboardTitleService: DashboardTitleService,
+    private roleVisibilityService: RoleVisibilityService,
   ) { }
 
   ngOnInit(): void {
@@ -571,7 +573,9 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
                 this.themeService.setDashboardOverrides(config.themeOverrides);
               }
             }),
-            switchMap(() => of(config))
+            switchMap(() => this.roleVisibilityService.loadMapping().pipe(
+              switchMap(() => of(config))
+            ))
           );
         })
       )
@@ -623,7 +627,9 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
                 );
               }
             }),
-            switchMap(() => of(response))
+            switchMap(() => this.roleVisibilityService.loadMapping().pipe(
+              switchMap(() => of(response))
+            ))
           );
         })
       )
@@ -655,7 +661,7 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
       config?.pageContent,
       activeLayoutId,
     );
-    const effective = { ...config, pageContent: reshaped };
+    const effective = this.roleVisibilityService.applyToDashboardConfig({ ...config, pageContent: reshaped });
     const signature = JSON.stringify(reshaped ?? null);
     this.setDashboardTitleContext(effective);
     if (signature === this.appliedLayoutSignature) return;

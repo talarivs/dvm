@@ -410,8 +410,9 @@
           "widgetId": "widget-line",
           "type": "line-chart",
           "title": "Line Chart (Listens To Bar Chart)",
+          "visibilityPolicyId": "line-chart-sensitive-fields",
           "filters": {
-            "placement": "outside-card",
+            "placement": "inside-card",
             "entity": "quote_details",
             "workflowId": "QUOTE_DETAILS_SUMMARY_001",
             "functionName": "QuoteDetailsSummaryService",

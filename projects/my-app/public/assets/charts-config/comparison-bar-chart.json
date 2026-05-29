@@ -1,0 +1,21 @@
+{
+  "labels": [
+    "Q1",
+    "Q2",
+    "Q3",
+    "Q4"
+  ],
+  "values": [
+    120,
+    156,
+    142,
+    188
+  ],
+  "comparisons": [
+    null,
+    30,
+    18,
+    57
+  ],
+  "overallChange": 57
+}

@@ -64,6 +64,7 @@ import { NamedBarChartWithDivisionComponent } from '@shared-lib/chart-components
 import { JsonDrivenSmartTableComponent } from '@shared-lib/chart-components/json-driven-smart-table/json-driven-smart-table.component';
 import { AxisDriversComponent } from '@shared-lib/global-components/axis-drivers/axis-drivers.component';
 import { PricingLeverSliderComponent } from '@shared-lib/global-components/pricing-lever-slider/pricing-lever-slider.component';
+import { ComparisonBarChartComponent } from '@shared-lib/chart-components/comparison-bar-chart/comparison-bar-chart.component';
 
 
 @Injectable({
@@ -87,6 +88,9 @@ export class ChartRendererService {
       case 'line-chart':
         component = LineChartComponent;
         break;
+      case 'comparison-bar-chart':
+                      component = ComparisonBarChartComponent;
+                      break;  
       case 'bar-chart':
         // CUSTOM: Uses custom BarChartComponent with pink/red color
         component = BarChartComponent;

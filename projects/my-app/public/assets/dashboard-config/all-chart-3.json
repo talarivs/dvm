@@ -113,24 +113,6 @@
           "apiUrl": "assets/charts-config/table-data.json",
           "method": "get",
           "dataKey": "tableRows",
-          "headerColumns": [
-            {
-              "key": "id",
-              "label": "ID"
-            },
-            {
-              "key": "name",
-              "label": "Name"
-            },
-            {
-              "key": "offset",
-              "label": "Offset"
-            },
-            {
-              "key": "business_id",
-              "label": "Business ID"
-            }
-          ],
           "filterKey": "name",
           "filterListener": [],
           "enableDoubleXAxis": true,
@@ -154,7 +136,7 @@
           "heightMd": "40vh",
           "heightLg": "40vh",
           "apiUrl": "assets/charts-config/entity-table.json",
-          "method": "get",
+          "method": "post",
           "headers": {
             "X-Session-ID": "manual-track-001"
           },
@@ -170,7 +152,7 @@
             "entity"
           ],
           "useQueryParams": true,
-          "skipDefaultPayload": true,
+          "skipDefaultPayload": false,
           "customPayload": {
             "filters": [],
             "sorters": [
@@ -190,7 +172,8 @@
                 "label": "Model",
                 "key": "model",
                 "options": {
-                  "apiUrl": "assets/mock-data/model-options.json"
+                  "apiUrl": "assets/mock-data/model-options.json",
+                  "method":"post"
                 },
                 "defaultValue": "NRP"
               },
