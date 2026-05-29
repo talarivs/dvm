@@ -296,18 +296,14 @@
             ],
             "divisionRows": [
               
-               {
-                "label": " Units @(Mode Price)",
-                "valueKey": "units",
-                "mergeSameValues": false
-               },
+              
                {
                 "label": "Total units",
                 "valueKey": "total_units"
               },
                 {
                 "label": "Equipment",
-                "valueKey": "machine_model"
+                "valueKey": "machine_l"
               },
               {
                 "label": "Brand",
@@ -330,15 +326,8 @@
                 "chartConfig": {
                   "valueKey": "price_usd"
                 }
-              },
-              {
-                "id": "usd-local",
-                "label": "Mode",
-                "title": "Customer View (USD)",
-                "chartConfig": {
-                  "valueKey": "mode_price"
-                }
               }
+              
             ]
           },
           "enableColorConsistency": false,
