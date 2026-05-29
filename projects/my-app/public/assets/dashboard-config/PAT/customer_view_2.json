@@ -337,9 +337,12 @@
             "payload": {
               "requestParams": {
                 "engine_model": "$event.seriesName",
-                "price_usd_rounded": "$event.formattedValue",
-                "country": "$filters.requestParams.country",
-                "customer_name": "$filters.requestParams.customer_name"
+                "engine_specification": "$event.raw.engine_specification",
+                "brand": "$event.raw.brand",
+                "machine_model": "$event.raw.machine_model",
+                "country": "$event.raw.country",
+                "customer_name": "$event.raw.customer_name",
+                "drilldown_mode": "total_units"
               }
             }
           },
