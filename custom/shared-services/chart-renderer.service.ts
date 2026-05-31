@@ -86,10 +86,6 @@ export class ChartRendererService {
       case 'line-chart':
         component = LineChartComponent;
         break;
-       
-        case 'config-driven-super-table':
-        component = ConfigDrivenSuperTableComponent;
-        break;
       case 'bar-chart':
         // CUSTOM: Uses custom BarChartComponent with pink/red color
         component = BarChartComponent;
