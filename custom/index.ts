@@ -28,3 +28,4 @@ export { StackBarChartComponent } from './chart-components/stack-bar-chart/stack
 export { BarChartComponent } from './chart-components/bar-chart/bar-chart.component';
 export { ImageShow } from './global-components/image-show/image-show';
 export { ConfigDrivenSuperTableComponent } from './chart-components/config-driven-super-table/config-driven-super-table.component';
+export { PatHaulTruckScreenComponent } from './chart-components/pat-haul-truck-screen/pat-haul-truck-screen.component';

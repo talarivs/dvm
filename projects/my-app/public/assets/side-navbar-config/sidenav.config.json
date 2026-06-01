@@ -34,6 +34,12 @@
         "icon": "dashboard",
         "path": "/scatter",
         "config_path": "assets/dashboard-config/PAT/scatter.json"
+      },
+       {
+        "name": "TCO calculator",
+        "icon": "dashboard",
+        "path": "/screen-1",
+        "config_path": "assets/dashboard-config/PAT/screen-1.json"
       }
     ]
   },

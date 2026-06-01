@@ -3,6 +3,10 @@
   min-height: 0;
 }
 
+.number-stats.inline-badges {
+  height: auto;
+}
+
 // .card.stat-card combines the Bootstrap .card class + .stat-card class.
 // Need !important to win against .card { background-color: ... !important }
 // in global styles.scss, otherwise stat-card bg defaults to dark on dark themes.
@@ -30,13 +34,19 @@
     flex-direction: column;
     align-items: center;
     text-align: center;
-    gap: calc(0.1rem * var(--dvm-font-scale, 1));
+    gap: calc(0.18rem * var(--dvm-font-scale, 1));
+    width: 100%;
   }
 
   .card-title {
     font-size: calc(0.88rem * var(--dvm-font-scale, 1));
     font-weight: 500;
     color: var(--dvm-stat-card-title-color, #333);
+  }
+
+  .card-subtitle {
+    color: #71717a;
+    font-size: calc(0.74rem * var(--dvm-font-scale, 1));
   }
 
   .card-value {
@@ -55,5 +65,111 @@
   .stat-error-icon {
     font-size: 1.5rem;
     color: #fb7d75;
+  }
+
+  .card-note {
+    color: #7c7b84;
+    font-size: calc(0.74rem * var(--dvm-font-scale, 1));
+    font-style: italic;
+  }
+
+  .badge-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .stat-badge {
+    align-items: center;
+    display: inline-flex;
+    gap: 0.45rem;
+  }
+
+  .badge-label {
+    color: #3f3f46;
+    font-size: calc(0.8rem * var(--dvm-font-scale, 1));
+  }
+
+  .badge-value {
+    background: #ffe4e6;
+    border-radius: 999px;
+    color: #dc2626;
+    font-size: calc(0.8rem * var(--dvm-font-scale, 1));
+    font-weight: 700;
+    padding: 0.14rem 0.6rem;
+  }
+}
+
+.card.stat-card.compact-stat,
+.stat-card.compact-stat {
+  align-items: flex-start;
+  justify-content: flex-start;
+  min-height: 4.4rem;
+  padding: calc(0.34rem * var(--dvm-font-scale, 1)) calc(0.45rem * var(--dvm-font-scale, 1));
+
+  .card-content {
+    align-items: flex-start;
+    text-align: left;
+    gap: calc(0.08rem * var(--dvm-font-scale, 1));
+  }
+
+  .card-value-or-error {
+    justify-content: flex-start;
+    min-height: 0;
+  }
+
+  .card-title {
+    font-size: calc(0.78rem * var(--dvm-font-scale, 1));
+    line-height: 1.15;
+  }
+
+  .card-subtitle {
+    font-size: calc(0.68rem * var(--dvm-font-scale, 1));
+    line-height: 1.1;
+  }
+
+  .card-value {
+    font-size: calc(1.45rem * var(--dvm-font-scale, 1));
+    line-height: 1.05;
+  }
+}
+
+.card.stat-card.inline-badges,
+.stat-card.inline-badges {
+  align-items: flex-start;
+  justify-content: flex-start;
+  height: auto;
+  min-height: 0;
+  padding: calc(0.28rem * var(--dvm-font-scale, 1)) calc(0.45rem * var(--dvm-font-scale, 1));
+
+  .card-content {
+    align-items: flex-start;
+    text-align: left;
+    gap: calc(0.08rem * var(--dvm-font-scale, 1));
+  }
+
+  .card-value-or-error {
+    display: none;
+  }
+
+  .card-title {
+    font-size: calc(0.8rem * var(--dvm-font-scale, 1));
+    line-height: 1.1;
+  }
+
+  .badge-strip {
+    justify-content: flex-start;
+    gap: 0.4rem;
+  }
+
+  .badge-label {
+    font-size: calc(0.74rem * var(--dvm-font-scale, 1));
+  }
+
+  .badge-value {
+    font-size: calc(0.74rem * var(--dvm-font-scale, 1));
+    padding: 0.08rem 0.45rem;
   }
 }

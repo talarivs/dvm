@@ -63,6 +63,7 @@ import { ButtonComponent } from '@shared-lib/global-components/button/button.com
 import { TextWidgetComponent } from '@shared-lib/global-components/text-widget/text-widget.component';
 import { ChatComponent } from '@shared-lib/global-components/chat/chat.component';
 import { NamedBarChartWithDivisionComponent } from '@shared-lib/chart-components/named-bar-chart-with-division/named-bar-chart-with-division.component';
+import { PatHaulTruckScreenComponent } from '../chart-components/pat-haul-truck-screen/pat-haul-truck-screen.component';
 
 
 @Injectable({
@@ -253,7 +254,10 @@ export class ChartRendererService {
         break;
       case 'named-bar-chart-with-division':
                       component = NamedBarChartWithDivisionComponent;
-                      break;   
+                      break;
+      case 'pat-haul-truck-screen':
+        component = PatHaulTruckScreenComponent;
+        break;
       case 'configurable-form':
         component = ConfigurableFormComponent;
         break;                  

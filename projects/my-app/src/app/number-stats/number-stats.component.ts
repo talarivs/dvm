@@ -79,7 +79,12 @@ export class NumberStatsComponent implements AfterViewInit, OnDestroy {
     try {
       this.updateStat(res);
 
-      if (!this.stat) {
+      if (
+        !this.stat &&
+        this.data?.displayValue === undefined &&
+        this.data?.staticValue === undefined &&
+        this.badges.length === 0
+      ) {
         this.hasError = true;
         this.errorMessage = 'No data found for the selected filters.';
       } else {
@@ -101,8 +106,27 @@ export class NumberStatsComponent implements AfterViewInit, OnDestroy {
     return this.data?.title?.replace(/\n/g, '<br>') || '';
   }
 
+  get note(): string {
+    return this.data?.note || '';
+  }
+
+  get subtitle(): string {
+    return this.data?.subtitle || '';
+  }
+
+  get badges(): Array<{ label: string; value: string | number }> {
+    return Array.isArray(this.data?.badges) ? this.data.badges : [];
+  }
+
+  get cardClass(): string {
+    return this.data?.cardClass || '';
+  }
+
 
   loadStat(filters?: any): any {
+    if (this.data?.staticValue !== undefined || this.data?.displayValue !== undefined) {
+      return of({ [this.data.key || 'value']: this.data.staticValue });
+    }
     return this.configService.getConfig(this.data?.apiUrl, {
       ...filters,
       useQueryParams: this.data?.useQueryParams || false
@@ -132,6 +156,11 @@ export class NumberStatsComponent implements AfterViewInit, OnDestroy {
   }
 
   private updateStat(res: any): void {
+    if (this.data?.displayValue !== undefined) {
+      this.stat = this.data.displayValue;
+      return;
+    }
+
     const normalized =
       res?.responseList?.[0]?.data?.[0] ??
       res?.data?.[0] ??

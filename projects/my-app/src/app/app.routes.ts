@@ -25,6 +25,12 @@ export const routes: Routes = [
     canActivate: [AuthGuard],
     data: { configFile: 'PAT/revenue.json' },
   },
+   {
+    path: 'screen-1',
+    component: DashboardComponent,
+    canActivate: [AuthGuard],
+    data: { configFile: 'PAT/screen-1.json' },
+  },
   {
     path: 'all-charts',
     redirectTo: 'all-chart-1',
