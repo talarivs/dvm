@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { DashboardComponent } from './dashboard/dashboard.component';
 import { DashboardComparisonComponent } from './dashboard-comparison/dashboard-comparison.component';
+import { SelfServiceVisualizationComponent } from './self-service-visualization/self-service-visualization.component';
 import { AuthGuard } from './shared/guards/auth.guard';
 // Using custom override - bar chart with pink/red color
 // import { BarChartComponent } from '@custom';
@@ -45,6 +46,11 @@ export const routes: Routes = [
   {
     path: 'test',
     component: DashboardComparisonComponent,
+    canActivate: [AuthGuard],
+  },
+  {
+    path: 'self-service-visualization',
+    component: SelfServiceVisualizationComponent,
     canActivate: [AuthGuard],
   },
 

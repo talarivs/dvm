@@ -19,6 +19,11 @@
     "config_path": "assets/dashboard-config/all-chart-3.json"
   },
   {
+    "name": "Self Service Visualization",
+    "icon": "add_chart",
+    "path": "/self-service-visualization"
+  },
+  {
   "name": "Compare Dashboards",
   "icon": "compare_arrows",
   "path": "/test",

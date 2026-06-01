@@ -1,0 +1,331 @@
+<main class="self-service-page">
+  <section class="page-header">
+    <div>
+      <p class="eyebrow">Self-service visualization POC</p>
+      <h1>Create a visualization from uploaded data</h1>
+    </div>
+  </section>
+
+  <section class="workspace">
+    <aside class="builder-panel">
+      <div class="control-group">
+        <label for="chartType">Chart type</label>
+        <select
+          id="chartType"
+          [(ngModel)]="selectedChartType"
+          (ngModelChange)="onChartTypeChange()"
+        >
+          <option *ngFor="let chartType of chartTypes" [ngValue]="chartType.value">
+            {{ chartType.label }}
+          </option>
+        </select>
+      </div>
+
+      <button
+        type="button"
+        class="secondary-action"
+        (click)="startNewChart()"
+      >
+        New Chart
+      </button>
+
+      <div class="control-group">
+        <label for="dataFile">Upload data file</label>
+        <input
+          id="dataFile"
+          type="file"
+          accept=".csv,.xlsx,.xls,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel"
+          (change)="onFileSelected($event)"
+        />
+      </div>
+
+      <div *ngIf="errorMessage" class="message error-message">
+        {{ errorMessage }}
+      </div>
+
+      <div *ngIf="validationMessage" class="message warning-message">
+        {{ validationMessage }}
+      </div>
+
+      <div *ngIf="saveMessage" class="message success-message">
+        {{ saveMessage }}
+      </div>
+
+      <div *ngIf="dataset" class="dataset-summary">
+        <div>
+          <span>File</span>
+          <strong>{{ dataset.fileName }}</strong>
+        </div>
+        <div>
+          <span>Rows</span>
+          <strong>{{ dataset.rows.length }}</strong>
+        </div>
+        <div>
+          <span>Columns</span>
+          <strong>{{ dataset.columns.length }}</strong>
+        </div>
+      </div>
+
+      <div *ngIf="dataset" class="mapping-panel">
+        <h2>Map columns</h2>
+        <div
+          class="control-group"
+          *ngFor="let key of selectedChart.requiredMappings"
+        >
+          <label [for]="key">{{ mappingLabel(key) }}</label>
+          <select
+            [id]="key"
+            [(ngModel)]="mapping[key]"
+            (ngModelChange)="onMappingChange()"
+          >
+            <option value="">Select column</option>
+            <option
+              *ngFor="let column of columnsForMapping(key)"
+              [ngValue]="column.name"
+            >
+              {{ column.name }} ({{ column.type }})
+            </option>
+          </select>
+        </div>
+
+        <div class="control-group" *ngIf="showAggregationControl">
+          <label for="aggregation">Aggregation</label>
+          <select
+            id="aggregation"
+            [(ngModel)]="selectedAggregation"
+            (ngModelChange)="onAggregationChange()"
+          >
+            <option
+              *ngFor="let aggregation of aggregations"
+              [ngValue]="aggregation.value"
+            >
+              {{ aggregation.label }}
+            </option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="chartName">Chart name</label>
+          <input
+            id="chartName"
+            type="text"
+            [(ngModel)]="chartName"
+            placeholder="Name this chart"
+          />
+        </div>
+
+        <button
+          type="button"
+          class="primary-action"
+          [disabled]="!canSaveChart"
+          (click)="saveChart()"
+        >
+          {{ activeSavedChartId ? 'Update Chart' : 'Save Chart' }}
+        </button>
+
+        <button
+          type="button"
+          class="secondary-action add-dashboard-action"
+          [disabled]="!activeSavedChartId"
+          (click)="addActiveChartToDashboard()"
+        >
+          Add to Dashboard
+        </button>
+      </div>
+
+      <div class="saved-panel">
+        <h2>Saved charts</h2>
+        <div *ngIf="!savedCharts.length" class="saved-empty">
+          No saved charts yet.
+        </div>
+        <button
+          type="button"
+          class="saved-chart"
+          *ngFor="let chart of savedCharts"
+          [class.active]="chart.id === activeSavedChartId"
+          (click)="loadSavedChart(chart)"
+        >
+          <span>
+            <strong>{{ chart.name }}</strong>
+            <small>{{ chart.chartType }} · {{ chart.dataset.rows.length }} rows</small>
+          </span>
+          <span
+            class="delete-chart"
+            role="button"
+            tabindex="0"
+            aria-label="Delete saved chart"
+            (click)="deleteSavedChart(chart, $event)"
+          >
+            Delete
+          </span>
+        </button>
+      </div>
+    </aside>
+
+    <section class="preview-panel">
+      <div class="preview-header">
+        <div>
+          <h2>{{ selectedChart.label }} preview</h2>
+          <p *ngIf="dataset">Generated from {{ dataset.fileName }}</p>
+        </div>
+      </div>
+
+      <div *ngIf="!dataset" class="empty-state">
+        Upload a CSV or Excel file to detect columns and begin mapping.
+      </div>
+
+      <div *ngIf="dataset && !isMappingComplete" class="empty-state">
+        Select the required columns to preview the chart.
+      </div>
+
+      <div *ngIf="dataset && isMappingComplete && validationMessage" class="empty-state">
+        {{ validationMessage }}
+      </div>
+
+      <div
+        #chartPreview
+        class="chart-preview"
+        [class.is-hidden]="!canRenderPreview"
+      ></div>
+    </section>
+  </section>
+
+  <section *ngIf="dataset" class="details-grid">
+    <div class="details-panel">
+      <h2>Detected columns</h2>
+      <div class="column-list">
+        <span *ngFor="let column of dataset.columns" class="column-chip">
+          {{ column.name }}
+          <small>{{ column.type }}</small>
+        </span>
+      </div>
+    </div>
+
+    <div class="details-panel">
+      <h2>Data preview</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th *ngFor="let column of dataset.columns">{{ column.name }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let row of previewRows">
+              <td *ngFor="let column of dataset.columns">{{ row[column.name] }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="details-panel config-panel">
+      <h2>Generated config</h2>
+      <pre>{{ generatedConfig || 'Complete the mapping to generate config.' }}</pre>
+    </div>
+  </section>
+
+  <section class="dashboard-draft">
+    <div class="dashboard-draft-header">
+      <div>
+        <h2>Dashboard draft</h2>
+        <p>Saved charts added here stay in this browser for the POC.</p>
+      </div>
+      <div class="dashboard-actions">
+        <button
+          type="button"
+          class="secondary-action"
+          (click)="startNewDashboard()"
+        >
+          New Dashboard
+        </button>
+        <button
+          type="button"
+          class="secondary-action"
+          [disabled]="!dashboardItems.length"
+          (click)="clearDashboardDraft()"
+        >
+          Clear Dashboard
+        </button>
+      </div>
+    </div>
+
+    <div class="dashboard-controls">
+      <div class="control-group">
+        <label for="dashboardName">Dashboard name</label>
+        <input
+          id="dashboardName"
+          type="text"
+          [(ngModel)]="dashboardName"
+          (ngModelChange)="onDashboardNameChange()"
+          placeholder="Name this dashboard"
+        />
+      </div>
+
+      <button
+        type="button"
+        class="primary-action save-dashboard-action"
+        [disabled]="!canSaveDashboard"
+        (click)="saveDashboard()"
+      >
+        {{ activeSavedDashboardId ? 'Update Dashboard' : 'Save Dashboard' }}
+      </button>
+    </div>
+
+    <div *ngIf="!dashboardCards.length" class="empty-state dashboard-empty">
+      Add a saved chart to start building a dashboard draft.
+    </div>
+
+    <div *ngIf="dashboardCards.length" class="dashboard-grid">
+      <article class="dashboard-card" *ngFor="let card of dashboardCards; trackBy: trackDashboardCard">
+        <header>
+          <div>
+            <h3>{{ card.chart.name }}</h3>
+            <p>{{ card.chart.chartType }} · {{ card.chart.aggregation || 'raw' }}</p>
+          </div>
+          <button
+            type="button"
+            class="remove-dashboard-item"
+            (click)="removeDashboardItem(card.item)"
+          >
+            Remove
+          </button>
+        </header>
+        <div #dashboardChart class="dashboard-chart"></div>
+      </article>
+    </div>
+
+    <div class="saved-dashboards-panel">
+      <h3>Saved dashboards</h3>
+      <div *ngIf="!savedDashboards.length" class="saved-empty">
+        No saved dashboards yet.
+      </div>
+      <button
+        type="button"
+        class="saved-dashboard"
+        *ngFor="let dashboard of savedDashboards"
+        [class.active]="dashboard.id === activeSavedDashboardId"
+        (click)="loadSavedDashboard(dashboard)"
+      >
+        <span>
+          <strong>{{ dashboard.name }}</strong>
+          <small>{{ dashboard.items.length }} charts</small>
+        </span>
+        <span
+          class="delete-chart"
+          role="button"
+          tabindex="0"
+          aria-label="Delete saved dashboard"
+          (click)="deleteSavedDashboard(dashboard, $event)"
+        >
+          Delete
+        </span>
+      </button>
+    </div>
+
+    <div class="dashboard-config-panel">
+      <h3>Generated dashboard config</h3>
+      <pre>{{ generatedDashboardConfig || 'Add charts to generate dashboard config.' }}</pre>
+    </div>
+  </section>
+</main>
