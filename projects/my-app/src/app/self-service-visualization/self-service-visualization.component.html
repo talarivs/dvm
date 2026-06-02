@@ -114,6 +114,43 @@
           />
         </div>
 
+        <div class="control-group">
+          <label for="filterKey">Filter key</label>
+          <select id="filterKey" [(ngModel)]="filterKey" (ngModelChange)="onFilterMetadataChange()">
+            <option value="">None</option>
+            <option *ngFor="let column of dataset.columns" [ngValue]="column.name">
+              {{ column.name }}
+            </option>
+          </select>
+          <small class="control-hint">Column this chart publishes when a bar/slice is clicked.</small>
+          <small class="control-warning" *ngIf="filterKeyMismatchWarning">{{ filterKeyMismatchWarning }}</small>
+        </div>
+
+        <div class="control-group">
+          <label for="filterListener">Filter listeners</label>
+          <select
+            id="filterListener"
+            multiple
+            size="4"
+            [(ngModel)]="filterListener"
+            (ngModelChange)="onFilterMetadataChange()"
+          >
+            <option
+              *ngFor="let chart of availableListenerCharts"
+              [ngValue]="chart.id"
+            >
+              {{ chart.name }}
+            </option>
+          </select>
+          <small class="control-hint" *ngIf="availableListenerCharts.length">
+            Other charts that should react to this chart's clicks. Hold Ctrl/Cmd to multi-select.
+          </small>
+          <small class="control-hint" *ngIf="!availableListenerCharts.length">
+            Save another chart first to make it available as a listener.
+          </small>
+          <small class="control-warning" *ngFor="let warning of listenerColumnWarnings">{{ warning }}</small>
+        </div>
+
         <button
           type="button"
           class="primary-action"

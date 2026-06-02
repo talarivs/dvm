@@ -1,0 +1,36 @@
+{
+  "id": "customer_acquisition",
+  "name": "Customer Acquisition",
+  "columns": [
+    { "name": "Channel", "type": "string" },
+    { "name": "Month", "type": "string" },
+    { "name": "NewCustomers", "type": "number" },
+    { "name": "CostPerAcq", "type": "number" }
+  ],
+  "rows": [
+    { "Channel": "Organic Search", "Month": "Jan", "NewCustomers": "1240", "CostPerAcq": "12" },
+    { "Channel": "Organic Search", "Month": "Feb", "NewCustomers": "1380", "CostPerAcq": "11" },
+    { "Channel": "Organic Search", "Month": "Mar", "NewCustomers": "1510", "CostPerAcq": "10" },
+    { "Channel": "Organic Search", "Month": "Apr", "NewCustomers": "1620", "CostPerAcq": "10" },
+    { "Channel": "Organic Search", "Month": "May", "NewCustomers": "1740", "CostPerAcq": "9" },
+    { "Channel": "Organic Search", "Month": "Jun", "NewCustomers": "1890", "CostPerAcq": "9" },
+    { "Channel": "Paid Ads", "Month": "Jan", "NewCustomers": "820", "CostPerAcq": "48" },
+    { "Channel": "Paid Ads", "Month": "Feb", "NewCustomers": "910", "CostPerAcq": "46" },
+    { "Channel": "Paid Ads", "Month": "Mar", "NewCustomers": "1050", "CostPerAcq": "44" },
+    { "Channel": "Paid Ads", "Month": "Apr", "NewCustomers": "1180", "CostPerAcq": "43" },
+    { "Channel": "Paid Ads", "Month": "May", "NewCustomers": "1290", "CostPerAcq": "41" },
+    { "Channel": "Paid Ads", "Month": "Jun", "NewCustomers": "1420", "CostPerAcq": "40" },
+    { "Channel": "Referral", "Month": "Jan", "NewCustomers": "560", "CostPerAcq": "18" },
+    { "Channel": "Referral", "Month": "Feb", "NewCustomers": "620", "CostPerAcq": "17" },
+    { "Channel": "Referral", "Month": "Mar", "NewCustomers": "690", "CostPerAcq": "16" },
+    { "Channel": "Referral", "Month": "Apr", "NewCustomers": "740", "CostPerAcq": "16" },
+    { "Channel": "Referral", "Month": "May", "NewCustomers": "810", "CostPerAcq": "15" },
+    { "Channel": "Referral", "Month": "Jun", "NewCustomers": "880", "CostPerAcq": "14" },
+    { "Channel": "Social", "Month": "Jan", "NewCustomers": "430", "CostPerAcq": "32" },
+    { "Channel": "Social", "Month": "Feb", "NewCustomers": "490", "CostPerAcq": "31" },
+    { "Channel": "Social", "Month": "Mar", "NewCustomers": "570", "CostPerAcq": "29" },
+    { "Channel": "Social", "Month": "Apr", "NewCustomers": "640", "CostPerAcq": "28" },
+    { "Channel": "Social", "Month": "May", "NewCustomers": "720", "CostPerAcq": "26" },
+    { "Channel": "Social", "Month": "Jun", "NewCustomers": "810", "CostPerAcq": "25" }
+  ]
+}

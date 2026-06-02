@@ -63,13 +63,32 @@
 }
 
 .control-group select,
-.control-group input {
+.control-group input,
+.control-group textarea {
   min-height: 38px;
   width: 100%;
   border: 1px solid rgba(3, 0, 0, 0.22);
   border-radius: 6px;
   background: #fff;
   padding: 8px 10px;
+  font-family: inherit;
+  font-size: 14px;
+  resize: vertical;
+}
+
+.control-hint {
+  color: #5f6b7a;
+  font-size: 12px;
+}
+
+.control-warning {
+  color: #7a4d00;
+  font-size: 12px;
+  background: #fff9e8;
+  border-left: 3px solid #f0d48a;
+  padding: 6px 8px;
+  border-radius: 4px;
+  margin-top: 4px;
 }
 
 .message {

@@ -44,6 +44,9 @@ interface SavedSelfServiceChart {
   chartType: SupportedChartType;
   aggregation: AggregationType;
   mapping: Partial<Record<MappingKey, string>>;
+  filterKey: string;
+  filterListener: string[];
+  filterListenerCustom?: string[];
   dataset: UploadedDataset;
   config: Record<string, unknown>;
 }
@@ -113,6 +116,10 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
   dataset?: UploadedDataset;
   mapping: Partial<Record<MappingKey, string>> = {};
   chartName = '';
+  filterKey = '';
+  filterListener: string[] = [];
+  filterListenerCustom: string[] = [];
+  filterListenerCustomText = '';
   dashboardName = 'Untitled dashboard';
   savedCharts: SavedSelfServiceChart[] = [];
   savedDashboards: SavedSelfServiceDashboard[] = [];
@@ -128,6 +135,7 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
   private chart?: echarts.ECharts;
   private dashboardCharts = new Map<string, echarts.ECharts>();
   private dashboardRenderTimer?: ReturnType<typeof setTimeout>;
+  private activeFilter: { sourceChartId: string; filterKey: string; filterValue: string } | null = null;
 
   get selectedChart(): ChartTypeOption {
     return this.chartTypes.find((item) => item.value === this.selectedChartType) || this.chartTypes[0];
@@ -187,6 +195,45 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
     return (this.dataset?.columns || []).filter((column) => column.type !== 'empty');
   }
 
+  get availableListenerCharts(): SavedSelfServiceChart[] {
+    return this.savedCharts;
+  }
+
+  get sourceCategoryColumn(): string {
+    if (this.selectedChartType === 'pie-chart' || this.selectedChartType === 'donut-chart') {
+      return this.mapping.category || '';
+    }
+    return this.mapping.xAxis || '';
+  }
+
+  get filterKeyMismatchWarning(): string {
+    if (!this.filterKey || !this.sourceCategoryColumn) {
+      return '';
+    }
+    if (this.filterKey === this.sourceCategoryColumn) {
+      return '';
+    }
+    return `"${this.filterKey}" isn't this chart's category column ("${this.sourceCategoryColumn}"). Clicks publish the category value, so listeners may not match.`;
+  }
+
+  get listenerColumnWarnings(): string[] {
+    if (!this.filterKey || !this.filterListener.length) {
+      return [];
+    }
+    const warnings: string[] = [];
+    for (const listenerId of this.filterListener) {
+      const listener = this.savedCharts.find((chart) => chart.id === listenerId);
+      if (!listener) {
+        continue;
+      }
+      const hasColumn = listener.dataset.columns.some((column) => column.name === this.filterKey);
+      if (!hasColumn) {
+        warnings.push(`"${listener.name}" has no "${this.filterKey}" column — filter will no-op.`);
+      }
+    }
+    return warnings;
+  }
+
   ngOnInit(): void {
     this.loadSavedCharts();
     this.loadSavedDashboards();
@@ -228,6 +275,10 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
     this.validationMessage = '';
     this.saveMessage = '';
     this.generatedConfig = '';
+    this.filterKey = '';
+    this.filterListener = [];
+    this.filterListenerCustom = [];
+    this.filterListenerCustomText = '';
     this.chart?.clear();
 
     if (!file) {
@@ -256,6 +307,7 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
         this.mapping = this.createDefaultMapping();
         this.activeSavedChartId = '';
         this.chartName = this.createDefaultChartName(file.name);
+        this.autoDefaultFilterKey();
         this.renderPreview();
       } catch (error) {
         this.dataset = undefined;
@@ -280,13 +332,58 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
   onMappingChange(): void {
     this.errorMessage = '';
     this.saveMessage = '';
+    this.autoDefaultFilterKey();
     this.renderPreview();
+  }
+
+  private autoDefaultFilterKey(): void {
+    if (!this.filterKey && this.sourceCategoryColumn) {
+      this.filterKey = this.sourceCategoryColumn;
+    }
   }
 
   onAggregationChange(): void {
     this.errorMessage = '';
     this.saveMessage = '';
     this.renderPreview();
+  }
+
+  onFilterMetadataChange(): void {
+    this.saveMessage = '';
+    this.renderPreview();
+  }
+
+  onFilterListenerCustomChange(): void {
+    this.filterListenerCustom = this.parseFilterListenerCustomText(this.filterListenerCustomText);
+    this.onFilterMetadataChange();
+  }
+
+  private parseFilterListenerCustomText(text: string): string[] {
+    return text
+      .split(/[,\n]/)
+      .map((token) => token.trim())
+      .filter((token) => token.length > 0)
+      .map((token) => this.buildWidgetId(token))
+      .filter((id, index, arr) => arr.indexOf(id) === index);
+  }
+
+  private mergeListenerWidgetIds(
+    dropdownChartIds: string[],
+    customWidgetIds: string[] | undefined,
+    selfWidgetId: string,
+  ): string[] {
+    const dropdownIds = dropdownChartIds.map((id) => this.buildWidgetId(id));
+    const customIds = customWidgetIds || [];
+    const merged: string[] = [];
+    for (const id of [...dropdownIds, ...customIds]) {
+      if (id === selfWidgetId) {
+        continue;
+      }
+      if (!merged.includes(id)) {
+        merged.push(id);
+      }
+    }
+    return merged;
   }
 
   saveChart(): void {
@@ -310,6 +407,9 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
       chartType: this.selectedChartType,
       aggregation: this.selectedAggregation,
       mapping: { ...this.mapping },
+      filterKey: this.filterKey,
+      filterListener: [...this.filterListener],
+      filterListenerCustom: [...this.filterListenerCustom],
       dataset: this.cloneDataset(this.dataset),
       config,
     };
@@ -336,6 +436,10 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
     this.selectedChartType = chart.chartType;
     this.selectedAggregation = chart.aggregation || 'sum';
     this.mapping = { ...chart.mapping };
+    this.filterKey = chart.filterKey || '';
+    this.filterListener = Array.isArray(chart.filterListener) ? [...chart.filterListener] : [];
+    this.filterListenerCustom = Array.isArray(chart.filterListenerCustom) ? [...chart.filterListenerCustom] : [];
+    this.filterListenerCustomText = this.filterListenerCustom.join(', ');
     this.dataset = this.cloneDataset(chart.dataset);
 
     queueMicrotask(() => this.renderPreview());
@@ -364,6 +468,10 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
     this.dataset = undefined;
     this.mapping = {};
     this.chartName = '';
+    this.filterKey = '';
+    this.filterListener = [];
+    this.filterListenerCustom = [];
+    this.filterListenerCustomText = '';
     this.activeSavedChartId = '';
     this.errorMessage = '';
     this.validationMessage = '';
@@ -739,7 +847,9 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
   }
 
   private buildGeneratedConfig(): Record<string, unknown> {
+    const widgetId = this.buildWidgetId(this.activeSavedChartId || this.createId());
     return {
+      widgetId,
       type: this.selectedChartType,
       title: `${this.selectedChart.label} from ${this.dataset?.fileName || 'uploaded data'}`,
       dataSource: 'uploaded-file',
@@ -748,6 +858,58 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
       mapping: this.mapping,
       aggregation: this.selectedChartType === 'scatter-plot' ? undefined : this.selectedAggregation,
       transform: this.selectedChartType === 'scatter-plot' ? 'raw-points' : `${this.selectedAggregation}-by-category`,
+      filterKey: this.filterKey,
+      filterListener: this.mergeListenerWidgetIds(this.filterListener, this.filterListenerCustom, widgetId),
+    };
+  }
+
+  private buildWidgetId(chartId: string): string {
+    return chartId.startsWith('widget-') ? chartId : `widget-${chartId}`;
+  }
+
+  private buildWidgetEntry(chart: SavedSelfServiceChart): Record<string, unknown> {
+    const widgetId = this.buildWidgetId(chart.id);
+    const filterListener = this.mergeListenerWidgetIds(
+      chart.filterListener || [],
+      chart.filterListenerCustom,
+      widgetId,
+    );
+
+    const base: Record<string, unknown> = {
+      widgetId,
+      type: chart.chartType,
+      title: chart.name,
+      class: 'col-12 col-md-6 col-sm-12 col-lg-4',
+      filterKey: chart.filterKey || '',
+      filterListener,
+      isMultiSelect: true,
+      chartConfig: { colorSyncEnabled: true },
+      inlineData: chart.dataset.rows,
+    };
+
+    if (chart.chartType === 'bar-chart' || chart.chartType === 'line-chart') {
+      return {
+        ...base,
+        categoryKey: chart.mapping.xAxis,
+        valueKey: chart.mapping.yAxis,
+        xAxis: chart.mapping.xAxis,
+        aggregation: chart.aggregation,
+      };
+    }
+
+    if (chart.chartType === 'pie-chart' || chart.chartType === 'donut-chart') {
+      return {
+        ...base,
+        categoryKey: chart.mapping.category,
+        valueKey: chart.mapping.value,
+        aggregation: chart.aggregation,
+      };
+    }
+
+    return {
+      ...base,
+      xAxis: chart.mapping.xAxis,
+      yAxis: chart.mapping.yAxis,
     };
   }
 
@@ -759,37 +921,29 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
     dashboardName: string,
     items: DashboardDraftItem[],
   ): Record<string, unknown> {
-    const charts: Record<string, unknown>[] = [];
+    const widgets: Record<string, unknown>[] = [];
 
-    items.forEach((item, index) => {
+    items.forEach((item) => {
       const chart = this.resolveDashboardChart(item);
       if (!chart) {
         return;
       }
-
-      charts.push({
-        id: item.id,
-        chartId: chart.id,
-        title: chart.name,
-        type: chart.chartType,
-        sourceType: chart.dataset.sourceType,
-        rowCount: chart.dataset.rows.length,
-        mapping: chart.mapping,
-        aggregation: chart.chartType === 'scatter-plot' ? undefined : chart.aggregation,
-        chartConfig: chart.config,
-        layout: {
-          order: index + 1,
-          columns: 6,
-        },
-      });
+      widgets.push(this.buildWidgetEntry(chart));
     });
 
+    const pageContent: Record<string, unknown>[] = [];
+    for (let i = 0; i < widgets.length; i += 3) {
+      pageContent.push({
+        id: `row${pageContent.length + 1}`,
+        columns: widgets.slice(i, i + 3),
+      });
+    }
+
     return {
-      type: 'self-service-dashboard',
-      name: dashboardName.trim() || 'Untitled dashboard',
-      dataSource: 'uploaded-file-saved-charts',
-      chartCount: charts.length,
-      charts,
+      'dashboard-name': dashboardName.trim() || 'Untitled dashboard',
+      screenFloating: true,
+      enableEdit: true,
+      pageContent,
     };
   }
 
@@ -1182,17 +1336,88 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
 
       chart = chart || echarts.init(ref.nativeElement);
       this.dashboardCharts.set(card.item.id, chart);
+
+      const dataset = this.getFilteredDatasetForCard(card);
+
       chart.setOption(
         this.buildChartOption(
           card.chart.chartType,
           card.chart.mapping,
           card.chart.aggregation || 'sum',
-          card.chart.dataset,
+          dataset,
         ),
         true,
       );
       chart.resize();
+
+      chart.off('click');
+      chart.on('click', (params: unknown) => this.onDashboardChartClick(card.chart, params as { name?: string }));
     });
+  }
+
+  private onDashboardChartClick(sourceChart: SavedSelfServiceChart, params: { name?: string }): void {
+    if (!sourceChart.filterKey) {
+      return;
+    }
+
+    const filterValue = String(params?.name ?? '').trim();
+    if (!filterValue) {
+      return;
+    }
+
+    if (
+      this.activeFilter
+      && this.activeFilter.sourceChartId === sourceChart.id
+      && this.activeFilter.filterKey === sourceChart.filterKey
+      && this.activeFilter.filterValue === filterValue
+    ) {
+      this.activeFilter = null;
+    } else {
+      this.activeFilter = {
+        sourceChartId: sourceChart.id,
+        filterKey: sourceChart.filterKey,
+        filterValue,
+      };
+    }
+
+    this.renderDashboardDraft();
+  }
+
+  private getFilteredDatasetForCard(card: DashboardCard): UploadedDataset {
+    if (!this.activeFilter) {
+      return card.chart.dataset;
+    }
+
+    if (this.activeFilter.sourceChartId === card.chart.id) {
+      return card.chart.dataset;
+    }
+
+    const sourceChart = this.savedCharts.find((chart) => chart.id === this.activeFilter?.sourceChartId);
+    if (!sourceChart) {
+      return card.chart.dataset;
+    }
+
+    const sourceWidgetId = this.buildWidgetId(sourceChart.id);
+    const effectiveListeners = this.mergeListenerWidgetIds(
+      sourceChart.filterListener || [],
+      sourceChart.filterListenerCustom,
+      sourceWidgetId,
+    );
+    const cardWidgetId = this.buildWidgetId(card.chart.id);
+    if (!effectiveListeners.includes(cardWidgetId)) {
+      return card.chart.dataset;
+    }
+
+    const filterKey = this.activeFilter.filterKey;
+    const filterValue = this.activeFilter.filterValue;
+    if (!card.chart.dataset.columns.some((column) => column.name === filterKey)) {
+      return card.chart.dataset;
+    }
+
+    return {
+      ...card.chart.dataset,
+      rows: card.chart.dataset.rows.filter((row) => row[filterKey] === filterValue),
+    };
   }
 
   private scheduleDashboardRender(): void {
