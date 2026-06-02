@@ -18,10 +18,15 @@
           "heightLg": "80vh",
           "title": "QSK60 2S - MCRS - Tier2 - Haul truck@35%LF",
           "resetLabel": "Reset Filter",
+          "headerFilterApiUrl": "http://localhost:8085/spriced/platform/tco_master/dynamic_filter",
+          "headerFilterMethod": "post",
+          "headerFilterPayload": {
+            "is_active": ["true"]
+          },
           "headerFilters": [
             {
               "name": "Engine Model",
-              "key": "engine_model",
+              "key": "engine_platform",
               "options": ["QSK60"],
               "defaultValue": "QSK60",
               "clearable": false,
@@ -37,7 +42,7 @@
             },
             {
               "name": "Certification",
-              "key": "certification",
+              "key": "engine_specification",
               "options": ["2S - MCRS - Tier2"],
               "defaultValue": "2S - MCRS - Tier2",
               "clearable": false,
@@ -45,7 +50,7 @@
             },
             {
               "name": "HP",
-              "key": "hp",
+              "key": "rated_power_hp",
               "options": ["2700"],
               "defaultValue": "2700",
               "clearable": false,
@@ -61,7 +66,7 @@
             },
             {
               "name": "Load Factor",
-              "key": "load_factor",
+              "key": "if_percent",
               "options": ["35%", "40%", "45%"],
               "defaultValue": "35%",
               "clearable": false,
