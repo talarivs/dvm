@@ -17,6 +17,12 @@
       "path": "/oem_positioning",
       "config_path": "assets/dashboard-config/PAT/oem_positioning.json"
     },
+    {
+        "name": "Confer",
+        "icon": "dashboard",
+        "path": "/confer",
+        "config_path": "assets/dashboard-config/PAT/confer.json"
+      },
      {
       "name": "Configuration",
       "icon": "dashboard",

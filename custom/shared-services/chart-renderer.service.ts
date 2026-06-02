@@ -19,7 +19,7 @@ import { StackedAreaChartComponent } from '@shared-lib/chart-components/stacked-
 import { WaterfallChartComponent } from '@shared-lib/chart-components/waterfall-chart/waterfall-chart.component';
 import { QuadBubbleChartComponent } from '@shared-lib/chart-components/quad-bubble-chart/quad-bubble-chart.component';
 import { DrillDownComponent } from '@shared-lib/chart-components/drill-down/drill-down.component';
-import { HorizontalBarChartComponent } from '@shared-lib/chart-components/horizontal-bar-chart/horizontal-bar-chart.component';
+import { HorizontalBarChartComponent } from '../chart-components/horizontal-bar-chart/horizontal-bar-chart.component';
 import { TreemapChartComponent } from '@shared-lib/chart-components/treemap-chart/treemap-chart.component';
 import { LineColumnChartComponent } from '@shared-lib/chart-components/line-column-chart/line-column-chart.component';
 import { CombinedChartComponent } from '@shared-lib/chart-components/combined-chart/combined-chart.component';
@@ -62,7 +62,6 @@ import { StackBarChartComponent } from '../chart-components/stack-bar-chart/stac
 import { ButtonComponent } from '@shared-lib/global-components/button/button.component';
 import { TextWidgetComponent } from '@shared-lib/global-components/text-widget/text-widget.component';
 import { ChatComponent } from '@shared-lib/global-components/chat/chat.component';
-import { NamedBarChartWithDivisionComponent } from '@shared-lib/chart-components/named-bar-chart-with-division/named-bar-chart-with-division.component';
 import { PatHaulTruckScreenComponent } from '../chart-components/pat-haul-truck-screen/pat-haul-truck-screen.component';
 
 
@@ -252,9 +251,6 @@ export class ChartRendererService {
       case 'chat':
         component = ChatComponent;
         break;
-      case 'named-bar-chart-with-division':
-                      component = NamedBarChartWithDivisionComponent;
-                      break;
       case 'pat-haul-truck-screen':
         component = PatHaulTruckScreenComponent;
         break;

@@ -27,5 +27,6 @@ export { CustomConfigService } from './shared-services/custom-config.service';
 export { StackBarChartComponent } from './chart-components/stack-bar-chart/stack-bar-chart.component';
 export { BarChartComponent } from './chart-components/bar-chart/bar-chart.component';
 export { ImageShow } from './global-components/image-show/image-show';
+export {HorizontalBarChartComponent} from './chart-components/horizontal-bar-chart/horizontal-bar-chart.component';
 export { ConfigDrivenSuperTableComponent } from './chart-components/config-driven-super-table/config-driven-super-table.component';
 export { PatHaulTruckScreenComponent } from './chart-components/pat-haul-truck-screen/pat-haul-truck-screen.component';
