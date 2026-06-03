@@ -826,6 +826,94 @@
 
 
   <section class="dashboard-draft" *ngIf="viewMode === 'dashboards'">
+    <ng-template #globalFiltersBar let-orientation="orientation">
+      <div
+        class="global-filters-bar ng-select-bar"
+        *ngIf="dashboardGlobalFilters.length && dashboardCards.length"
+        [class.global-filters-vertical]="orientation === 'vertical'"
+      >
+        <h3 class="global-filters-title">Global filters</h3>
+        <div
+          class="global-filter"
+          *ngFor="let filter of sortedDashboardGlobalFilters"
+          [class.filter-cascaded]="filter.parentKey"
+          [class.filter-disabled]="!isFilterEnabled(filter)"
+          [style.margin-left.px]="orientation === 'vertical' ? 0 : 16 * getFilterDepth(filter)"
+        >
+          <label>
+            <span class="cascade-prefix" *ngIf="filter.parentKey">└─</span>
+            {{ filter.label }}
+            <span class="filter-type-badge" [class.badge-cascading]="filter.parentKey">
+              {{ filter.parentKey ? 'Cascading' : (filter.isMultiSelect ? 'Multi' : 'Single') }}
+            </span>
+          </label>
+
+          <ng-select
+            *ngIf="filter.isMultiSelect"
+            #gfMultiSel
+            class="global-filter-ngselect ss-select"
+            [class.is-open]="!!gfMultiSel.isOpen?.()"
+            appendTo="body"
+            ngClass="ss-dropdown-panel"
+            [items]="getGlobalFilterOptions(filter)"
+            [multiple]="true"
+            [closeOnSelect]="false"
+            [searchable]="true"
+            [clearable]="true"
+            [hideSelected]="false"
+            [disabled]="!isFilterEnabled(filter)"
+            [placeholder]="getFilterPlaceholder(filter)"
+            [ngModel]="getActiveFilterValue(filter)"
+            (ngModelChange)="onGlobalFilterChange(filter, $event)"
+          >
+            <ng-template ng-header-tmp>
+              <div class="ng-select-header">
+                <label class="select-all-checkbox">
+                  <input
+                    type="checkbox"
+                    [checked]="isAllSelectedForFilter(filter)"
+                    (change)="toggleSelectAll(filter)"
+                  />
+                  Select all
+                </label>
+              </div>
+            </ng-template>
+            <ng-template ng-option-tmp let-item="item" let-item$="item$">
+              <span class="ng-option-row">
+                <input type="checkbox" [checked]="item$.selected" class="ng-option-check" />
+                {{ item }}
+              </span>
+            </ng-template>
+          </ng-select>
+
+          <ng-select
+            *ngIf="!filter.isMultiSelect"
+            #gfSingleSel
+            class="global-filter-ngselect ss-select"
+            [class.is-open]="!!gfSingleSel.isOpen?.()"
+            appendTo="body"
+            ngClass="ss-dropdown-panel"
+            [items]="getGlobalFilterOptions(filter)"
+            [multiple]="false"
+            [searchable]="true"
+            [clearable]="true"
+            [disabled]="!isFilterEnabled(filter)"
+            [placeholder]="getFilterPlaceholder(filter)"
+            [ngModel]="getActiveFilterValue(filter)[0] || null"
+            (ngModelChange)="onGlobalFilterChange(filter, $event)"
+          ></ng-select>
+        </div>
+        <button
+          type="button"
+          class="secondary-action clear-global-filters-btn"
+          [disabled]="!hasActiveGlobalFilters"
+          (click)="clearAllGlobalFilters()"
+        >
+          Clear all
+        </button>
+      </div>
+    </ng-template>
+
     <div class="dashboard-draft-header">
       <div>
         <h2>
@@ -953,15 +1041,96 @@
       <div *ngIf="!savedCharts.length" class="saved-empty">
         No saved components yet. Switch to Chart Builder to create one.
       </div>
-      <div class="components-grid" *ngIf="savedCharts.length">
-        <div class="component-tile" *ngFor="let chart of savedCharts">
-          <div class="component-tile-body">
-            <strong>{{ chart.name }}</strong>
-            <small>{{ chart.chartType }} · {{ chart.dataset.rows.length }} rows</small>
+      <div class="components-grid gallery" *ngIf="savedCharts.length">
+        <div
+          class="component-tile gallery-card"
+          *ngFor="let chart of savedCharts"
+          [attr.data-kind]="getChartIconKind(chart)"
+        >
+          <div class="gallery-icon" [ngSwitch]="getChartIconKind(chart)" aria-hidden="true">
+            <svg *ngSwitchCase="'axis-bar'" viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="0" stroke-linejoin="round">
+              <rect x="6"  y="22" width="9" height="22" rx="1.5" fill="currentColor"/>
+              <rect x="20" y="12" width="9" height="32" rx="1.5" fill="currentColor" opacity="0.85"/>
+              <rect x="34" y="28" width="9" height="16" rx="1.5" fill="currentColor" opacity="0.65"/>
+              <rect x="48" y="18" width="9" height="26" rx="1.5" fill="currentColor" opacity="0.45"/>
+              <line x1="3" y1="44" x2="61" y2="44" stroke="currentColor" stroke-width="1.5" opacity="0.5"/>
+            </svg>
+            <svg *ngSwitchCase="'horizontal-bar'" viewBox="0 0 64 48" fill="none">
+              <rect x="6" y="6"  width="40" height="7" rx="1.5" fill="currentColor"/>
+              <rect x="6" y="16" width="52" height="7" rx="1.5" fill="currentColor" opacity="0.85"/>
+              <rect x="6" y="26" width="28" height="7" rx="1.5" fill="currentColor" opacity="0.65"/>
+              <rect x="6" y="36" width="46" height="7" rx="1.5" fill="currentColor" opacity="0.45"/>
+            </svg>
+            <svg *ngSwitchCase="'axis-line'" viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="4,38 16,24 28,30 40,14 52,20 60,10"/>
+              <circle cx="16" cy="24" r="2.5" fill="currentColor"/>
+              <circle cx="28" cy="30" r="2.5" fill="currentColor"/>
+              <circle cx="40" cy="14" r="2.5" fill="currentColor"/>
+              <circle cx="52" cy="20" r="2.5" fill="currentColor"/>
+              <line x1="3" y1="44" x2="61" y2="44" stroke="currentColor" stroke-width="1.5" opacity="0.5"/>
+            </svg>
+            <svg *ngSwitchCase="'area'" viewBox="0 0 64 48" fill="none">
+              <path d="M4 38 L16 22 L28 28 L40 12 L52 18 L60 8 L60 44 L4 44 Z" fill="currentColor" opacity="0.35"/>
+              <polyline points="4,38 16,22 28,28 40,12 52,18 60,8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <line x1="3" y1="44" x2="61" y2="44" stroke="currentColor" stroke-width="1.5" opacity="0.5"/>
+            </svg>
+            <svg *ngSwitchCase="'pie'" viewBox="0 0 64 48" fill="none">
+              <circle cx="32" cy="24" r="18" fill="currentColor" opacity="0.35"/>
+              <path d="M32 24 L32 6 A18 18 0 0 1 49.1 30.4 Z" fill="currentColor"/>
+              <path d="M32 24 L49.1 30.4 A18 18 0 0 1 27 41.4 Z" fill="currentColor" opacity="0.65"/>
+            </svg>
+            <svg *ngSwitchCase="'donut'" viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="7">
+              <circle cx="32" cy="24" r="14" opacity="0.3"/>
+              <path d="M32 10 A14 14 0 0 1 45.6 28.8" stroke="currentColor"/>
+              <path d="M45.6 28.8 A14 14 0 0 1 28 37.4" stroke="currentColor" opacity="0.7"/>
+            </svg>
+            <svg *ngSwitchCase="'scatter'" viewBox="0 0 64 48" fill="none">
+              <line x1="3" y1="44" x2="61" y2="44" stroke="currentColor" stroke-width="1.5" opacity="0.5"/>
+              <line x1="6" y1="4" x2="6" y2="44" stroke="currentColor" stroke-width="1.5" opacity="0.5"/>
+              <circle cx="14" cy="34" r="3" fill="currentColor"/>
+              <circle cx="22" cy="22" r="4" fill="currentColor" opacity="0.85"/>
+              <circle cx="32" cy="28" r="3" fill="currentColor" opacity="0.75"/>
+              <circle cx="40" cy="14" r="4" fill="currentColor"/>
+              <circle cx="48" cy="22" r="3" fill="currentColor" opacity="0.65"/>
+              <circle cx="55" cy="30" r="2.5" fill="currentColor" opacity="0.5"/>
+            </svg>
+            <svg *ngSwitchCase="'treemap'" viewBox="0 0 64 48" fill="none">
+              <rect x="4"  y="4"  width="30" height="26" rx="1.5" fill="currentColor"/>
+              <rect x="36" y="4"  width="24" height="14" rx="1.5" fill="currentColor" opacity="0.75"/>
+              <rect x="36" y="20" width="24" height="10" rx="1.5" fill="currentColor" opacity="0.6"/>
+              <rect x="4"  y="32" width="18" height="12" rx="1.5" fill="currentColor" opacity="0.85"/>
+              <rect x="24" y="32" width="14" height="12" rx="1.5" fill="currentColor" opacity="0.5"/>
+              <rect x="40" y="32" width="20" height="12" rx="1.5" fill="currentColor" opacity="0.4"/>
+            </svg>
+            <svg *ngSwitchCase="'kpi'" viewBox="0 0 64 48" fill="none">
+              <rect x="6" y="6" width="52" height="36" rx="4" fill="currentColor" opacity="0.15"/>
+              <text x="32" y="29" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="18" font-weight="700" fill="currentColor">42K</text>
+              <text x="32" y="40" text-anchor="middle" font-family="ui-sans-serif, system-ui" font-size="7" fill="currentColor" opacity="0.7">▲ 12%</text>
+            </svg>
+            <svg *ngSwitchCase="'table'" viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="5" y="6" width="54" height="36" rx="2" fill="currentColor" opacity="0.1"/>
+              <line x1="5" y1="16" x2="59" y2="16" stroke="currentColor" stroke-width="2"/>
+              <line x1="5" y1="26" x2="59" y2="26" opacity="0.5"/>
+              <line x1="5" y1="34" x2="59" y2="34" opacity="0.5"/>
+              <line x1="23" y1="6" x2="23" y2="42" opacity="0.5"/>
+              <line x1="41" y1="6" x2="41" y2="42" opacity="0.5"/>
+            </svg>
+            <svg *ngSwitchDefault viewBox="0 0 64 48" fill="none">
+              <rect x="6"  y="22" width="9" height="22" rx="1.5" fill="currentColor"/>
+              <rect x="20" y="12" width="9" height="32" rx="1.5" fill="currentColor" opacity="0.85"/>
+              <rect x="34" y="28" width="9" height="16" rx="1.5" fill="currentColor" opacity="0.65"/>
+              <rect x="48" y="18" width="9" height="26" rx="1.5" fill="currentColor" opacity="0.45"/>
+            </svg>
           </div>
+
+          <div class="gallery-meta">
+            <strong [title]="chart.name">{{ chart.name }}</strong>
+            <small>{{ getChartTypeLabel(chart) }} · {{ chart.dataset.rows.length }} rows</small>
+          </div>
+
           <button
             type="button"
-            class="secondary-action component-add-btn"
+            class="secondary-action component-add-btn gallery-add-btn"
             (click)="addChartToDashboard(chart)"
           >
             + Add
@@ -1036,86 +1205,7 @@
       <small class="control-warning" *ngIf="newGlobalFilterError">{{ newGlobalFilterError }}</small>
     </div>
 
-    <div class="global-filters-bar ng-select-bar" *ngIf="dashboardGlobalFilters.length && dashboardCards.length">
-      <div
-        class="global-filter"
-        *ngFor="let filter of sortedDashboardGlobalFilters"
-        [class.filter-cascaded]="filter.parentKey"
-        [class.filter-disabled]="!isFilterEnabled(filter)"
-        [style.margin-left.px]="16 * getFilterDepth(filter)"
-      >
-        <label>
-          <span class="cascade-prefix" *ngIf="filter.parentKey">└─</span>
-          {{ filter.label }}
-          <span class="filter-type-badge" [class.badge-cascading]="filter.parentKey">
-            {{ filter.parentKey ? 'Cascading' : (filter.isMultiSelect ? 'Multi' : 'Single') }}
-          </span>
-        </label>
-
-        <ng-select
-          *ngIf="filter.isMultiSelect"
-          #gfMultiSel
-          class="global-filter-ngselect ss-select"
-          [class.is-open]="!!gfMultiSel.isOpen?.()"
-          appendTo="body"
-          ngClass="ss-dropdown-panel"
-          [items]="getGlobalFilterOptions(filter)"
-          [multiple]="true"
-          [closeOnSelect]="false"
-          [searchable]="true"
-          [clearable]="true"
-          [hideSelected]="false"
-          [disabled]="!isFilterEnabled(filter)"
-          [placeholder]="getFilterPlaceholder(filter)"
-          [ngModel]="activeGlobalFilters[filter.key] || []"
-          (ngModelChange)="onGlobalFilterChange(filter, $event)"
-        >
-          <ng-template ng-header-tmp>
-            <div class="ng-select-header">
-              <label class="select-all-checkbox">
-                <input
-                  type="checkbox"
-                  [checked]="isAllSelectedForFilter(filter)"
-                  (change)="toggleSelectAll(filter)"
-                />
-                Select all
-              </label>
-            </div>
-          </ng-template>
-          <ng-template ng-option-tmp let-item="item" let-item$="item$">
-            <span class="ng-option-row">
-              <input type="checkbox" [checked]="item$.selected" class="ng-option-check" />
-              {{ item }}
-            </span>
-          </ng-template>
-        </ng-select>
-
-        <ng-select
-          *ngIf="!filter.isMultiSelect"
-          #gfSingleSel
-          class="global-filter-ngselect ss-select"
-          [class.is-open]="!!gfSingleSel.isOpen?.()"
-          appendTo="body"
-          ngClass="ss-dropdown-panel"
-          [items]="getGlobalFilterOptions(filter)"
-          [multiple]="false"
-          [searchable]="true"
-          [clearable]="true"
-          [disabled]="!isFilterEnabled(filter)"
-          [placeholder]="getFilterPlaceholder(filter)"
-          [ngModel]="(activeGlobalFilters[filter.key] || [])[0] || null"
-          (ngModelChange)="onGlobalFilterChange(filter, $event)"
-        ></ng-select>
-      </div>
-      <button
-        type="button"
-        class="secondary-action clear-global-filters-btn"
-        [disabled]="!hasActiveGlobalFilters"
-        (click)="clearAllGlobalFilters()"
-      >
-        Clear all
-      </button>
-    </div>
+    <ng-container *ngTemplateOutlet="globalFiltersBar; context: { orientation: 'horizontal' }"></ng-container>
           <div class="step-nav">
             <button mat-stroked-button matStepperPrevious>← Back</button>
             <button mat-flat-button color="primary" matStepperNext>Next: Arrange →</button>
@@ -1138,15 +1228,45 @@
       </button>
     </div>
 
+    <div
+      class="global-filters-position-control"
+      *ngIf="dashboardGlobalFilters.length && dashboardCards.length"
+    >
+      <span class="position-control-label">Global filters position:</span>
+      <div class="position-control-options" role="group" aria-label="Global filters position">
+        <button
+          type="button"
+          *ngFor="let opt of globalFiltersPositionOptions"
+          class="position-option"
+          [class.active]="dashboardGlobalFiltersPosition === opt.value"
+          (click)="setGlobalFiltersPosition(opt.value)"
+        >
+          {{ opt.label }}
+        </button>
+      </div>
+    </div>
+
     <div *ngIf="!dashboardCards.length" class="empty-state dashboard-empty">
       Add a saved chart to start building a dashboard draft.
     </div>
 
     <div
       *ngIf="dashboardCards.length"
-      class="dashboard-grid"
-      [style.grid-template-columns]="'repeat(' + dashboardColumns + ', minmax(0, 1fr))'"
+      class="arrange-with-filters"
+      [attr.data-filter-pos]="dashboardGlobalFiltersPosition"
     >
+      <ng-container
+        *ngIf="dashboardGlobalFilters.length && (dashboardGlobalFiltersPosition === 'top' || dashboardGlobalFiltersPosition === 'left')"
+      >
+        <ng-container
+          *ngTemplateOutlet="globalFiltersBar; context: { orientation: dashboardGlobalFiltersPosition === 'top' ? 'horizontal' : 'vertical' }"
+        ></ng-container>
+      </ng-container>
+
+      <div
+        class="dashboard-grid"
+        [style.grid-template-columns]="'repeat(' + dashboardColumns + ', minmax(0, 1fr))'"
+      >
       <article
         class="dashboard-card"
         *ngFor="let card of dashboardCards; let i = index; trackBy: trackDashboardCard"
@@ -1326,6 +1446,15 @@
           </ng-template>
         </ng-template>
       </article>
+    </div>
+
+      <ng-container
+        *ngIf="dashboardGlobalFilters.length && (dashboardGlobalFiltersPosition === 'bottom' || dashboardGlobalFiltersPosition === 'right')"
+      >
+        <ng-container
+          *ngTemplateOutlet="globalFiltersBar; context: { orientation: dashboardGlobalFiltersPosition === 'bottom' ? 'horizontal' : 'vertical' }"
+        ></ng-container>
+      </ng-container>
     </div>
           <div class="step-nav">
             <button mat-stroked-button matStepperPrevious>← Back</button>

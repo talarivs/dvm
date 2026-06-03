@@ -127,11 +127,13 @@ interface DashboardLayout {
 }
 
 type DashboardStatus = 'draft' | 'published';
+type GlobalFiltersPosition = 'top' | 'bottom' | 'left' | 'right';
 
 interface DashboardDraftState {
   name: string;
   items: DashboardDraftItem[];
   globalFilters?: GlobalFilter[];
+  globalFiltersPosition?: GlobalFiltersPosition;
   layout?: DashboardLayout;
 }
 
@@ -142,6 +144,7 @@ interface SavedSelfServiceDashboard {
   updatedAt: string;
   items: DashboardDraftItem[];
   globalFilters?: GlobalFilter[];
+  globalFiltersPosition?: GlobalFiltersPosition;
   layout?: DashboardLayout;
   status?: DashboardStatus;
   publishedAt?: string;
@@ -332,6 +335,13 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
   dashboardItems: DashboardDraftItem[] = [];
   dashboardGlobalFilters: GlobalFilter[] = [];
   dashboardColumns = 3;
+  dashboardGlobalFiltersPosition: GlobalFiltersPosition = 'top';
+  readonly globalFiltersPositionOptions: Array<{ label: string; value: GlobalFiltersPosition }> = [
+    { label: 'Top', value: 'top' },
+    { label: 'Bottom', value: 'bottom' },
+    { label: 'Left', value: 'left' },
+    { label: 'Right', value: 'right' },
+  ];
   dashboardStatus: DashboardStatus = 'draft';
   dashboardPublishedAt: string | null = null;
   activeGlobalFilters: Record<string, string[]> = {};
@@ -1271,7 +1281,34 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
     this.scheduleDashboardRender();
   }
 
+  private filterOptionsCache = new Map<string, string[]>();
+  private filterValueCache = new Map<string, string[]>();
+  private static readonly EMPTY_STRING_ARRAY: string[] = [];
+
   getGlobalFilterOptions(filter: GlobalFilter): string[] {
+    const computed = this.computeGlobalFilterOptions(filter);
+    const cached = this.filterOptionsCache.get(filter.key);
+    if (cached && cached.length === computed.length && cached.every((v, i) => v === computed[i])) {
+      return cached;
+    }
+    this.filterOptionsCache.set(filter.key, computed);
+    return computed;
+  }
+
+  getActiveFilterValue(filter: GlobalFilter): string[] {
+    const current = this.activeGlobalFilters[filter.key];
+    if (!current || current.length === 0) {
+      return SelfServiceVisualizationComponent.EMPTY_STRING_ARRAY;
+    }
+    const cached = this.filterValueCache.get(filter.key);
+    if (cached && cached.length === current.length && cached.every((v, i) => v === current[i])) {
+      return cached;
+    }
+    this.filterValueCache.set(filter.key, current);
+    return current;
+  }
+
+  private computeGlobalFilterOptions(filter: GlobalFilter): string[] {
     const values = new Set<string>();
     const ancestorChain = this.getAncestorChain(filter);
     this.dashboardCards.forEach((card) => {
@@ -1617,6 +1654,17 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
     this.scheduleDashboardRender();
   }
 
+  setGlobalFiltersPosition(position: GlobalFiltersPosition): void {
+    if (this.dashboardGlobalFiltersPosition === position) {
+      return;
+    }
+    this.dashboardGlobalFiltersPosition = position;
+    this.markDraft();
+    this.persistDashboardDraft(this.dashboardItems);
+    this.updateDashboardConfig();
+    this.scheduleDashboardRender();
+  }
+
   setDashboardColumns(columns: number): void {
     this.dashboardColumns = this.clampColumns(columns);
     this.dashboardItems = this.dashboardItems.map((item) => ({
@@ -1701,6 +1749,7 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
     this.dashboardGlobalFilters = [];
     this.activeGlobalFilters = {};
     this.dashboardColumns = 3;
+    this.dashboardGlobalFiltersPosition = 'top';
     this.dashboardStatus = 'draft';
     this.dashboardPublishedAt = null;
     this.persistDashboardDraft(this.dashboardItems);
@@ -1762,6 +1811,7 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
       updatedAt: now,
       items: itemsToSave,
       globalFilters: this.dashboardGlobalFilters.map((filter) => ({ ...filter })),
+      globalFiltersPosition: this.dashboardGlobalFiltersPosition,
       layout: { columns: this.dashboardColumns },
       status: this.dashboardStatus,
       publishedAt: this.dashboardPublishedAt || undefined,
@@ -1799,6 +1849,7 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
     this.dashboardGlobalFilters = Array.isArray(dashboard.globalFilters)
       ? dashboard.globalFilters.map((filter) => ({ ...filter }))
       : [];
+    this.dashboardGlobalFiltersPosition = this.normalizeFiltersPosition(dashboard.globalFiltersPosition);
     this.dashboardColumns = this.clampColumns(dashboard.layout?.columns ?? this.dashboardColumns);
     this.dashboardStatus = dashboard.status === 'published' ? 'published' : 'draft';
     this.dashboardPublishedAt = dashboard.publishedAt || null;
@@ -1828,6 +1879,14 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
 
   trackDashboardCard(_index: number, card: DashboardCard): string {
     return card.item.id;
+  }
+
+  getChartIconKind(chart: SavedSelfServiceChart): ChartPreviewKind {
+    return this.chartTypes.find((t) => t.value === chart.chartType)?.previewKind || 'axis-bar';
+  }
+
+  getChartTypeLabel(chart: SavedSelfServiceChart): string {
+    return this.chartTypes.find((t) => t.value === chart.chartType)?.label || chart.chartType;
   }
 
   mappingLabel(key: MappingKey): string {
@@ -2209,6 +2268,7 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
 
     if (this.dashboardGlobalFilters.length) {
       payload['filters'] = {
+        position: this.dashboardGlobalFiltersPosition,
         content: this.dashboardGlobalFilters.map((filter) => ({
           name: filter.label,
           key: filter.key,
@@ -2265,6 +2325,7 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
       this.dashboardName = state?.name || this.dashboardName;
       this.dashboardItems = Array.isArray(state?.items) ? state.items : [];
       this.dashboardGlobalFilters = Array.isArray(state?.globalFilters) ? state.globalFilters : [];
+      this.dashboardGlobalFiltersPosition = this.normalizeFiltersPosition(state?.globalFiltersPosition);
       this.dashboardColumns = this.clampColumns(state?.layout?.columns ?? this.dashboardColumns);
       this.activeGlobalFilters = {};
     } catch {
@@ -2295,6 +2356,7 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
         name: this.dashboardName.trim() || 'Untitled dashboard',
         items,
         globalFilters: this.dashboardGlobalFilters,
+        globalFiltersPosition: this.dashboardGlobalFiltersPosition,
         layout: { columns: this.dashboardColumns },
       };
       window.localStorage.setItem(
@@ -2312,6 +2374,10 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
     const value = Number(n);
     if (!Number.isFinite(value)) return 3;
     return Math.max(1, Math.min(4, Math.round(value)));
+  }
+
+  private normalizeFiltersPosition(value: GlobalFiltersPosition | string | undefined): GlobalFiltersPosition {
+    return value === 'bottom' || value === 'left' || value === 'right' ? value : 'top';
   }
 
   private clampSpan(n: number | undefined): number {
