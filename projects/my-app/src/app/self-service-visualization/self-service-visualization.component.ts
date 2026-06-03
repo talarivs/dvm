@@ -18,7 +18,10 @@ import * as echarts from 'echarts';
 
 type SupportedChartType = string;
 type ColumnType = 'string' | 'number' | 'date' | 'boolean' | 'empty';
-type MappingKey = 'xAxis' | 'yAxis' | 'category' | 'value';
+type MappingKey = 'xAxis' | 'yAxis' | 'category' | 'value' | 'xAxis2' | 'yAxis2' | 'size' | 'colorBy';
+type SortDirection = 'asc' | 'desc';
+type TopNDirection = 'top' | 'bottom';
+type DateGranularity = 'none' | 'day' | 'week' | 'month' | 'quarter' | 'year';
 type SupportedFileType = 'csv' | 'excel';
 type ChartPreviewKind =
   | 'axis-bar'
@@ -56,8 +59,15 @@ interface ChartTypeOption {
   label: string;
   value: SupportedChartType;
   requiredMappings: MappingKey[];
+  optionalMappings?: MappingKey[];
   previewKind: ChartPreviewKind;
   supportsAggregation: boolean;
+  supportsSort?: boolean;
+  supportsTopN?: boolean;
+  supportsDateGranularity?: boolean;
+  supportsTooltipColumns?: boolean;
+  supportsComparison?: boolean;
+  supportsReferenceLine?: boolean;
 }
 
 interface UploadedDataset {
@@ -66,6 +76,19 @@ interface UploadedDataset {
   columns: DatasetColumn[];
   rows: Record<string, string>[];
 }
+
+interface ChartShapeOptions {
+  sortBy?: string;
+  sortDir?: SortDirection;
+  topN?: number | null;
+  topNDirection?: TopNDirection;
+  dateGranularity?: DateGranularity;
+  tooltipColumns?: string[];
+  referenceValue?: number | null;
+}
+
+type TooltipTrigger = 'auto' | 'axis' | 'item';
+type TooltipAxisPointer = 'none' | 'line' | 'cross' | 'shadow';
 
 interface ChartStyle {
   titleOverride: string;
@@ -80,6 +103,14 @@ interface ChartStyle {
   decimals: number;
   comparisonValue: number | null;
   tableRowLimit: number;
+  tooltipEnabled: boolean;
+  tooltipTrigger: TooltipTrigger;
+  tooltipBackground: string;
+  tooltipTextColor: string;
+  tooltipBorderColor: string;
+  tooltipBorderRadius: number;
+  tooltipFontSize: number;
+  tooltipAxisPointer: TooltipAxisPointer;
 }
 
 interface SavedSelfServiceChart {
@@ -91,6 +122,14 @@ interface SavedSelfServiceChart {
   aggregation: AggregationType;
   mapping: Partial<Record<MappingKey, string>>;
   seriesField?: string;
+  sortBy?: string;
+  sortDir?: SortDirection;
+  topN?: number | null;
+  topNDirection?: TopNDirection;
+  dateGranularity?: DateGranularity;
+  tooltipColumns?: string[];
+  comparisonColumn?: string;
+  referenceValue?: number | null;
   style?: ChartStyle;
   filterKey: string;
   filterListener: string[];
@@ -259,6 +298,30 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
   dataset?: UploadedDataset;
   mapping: Partial<Record<MappingKey, string>> = {};
   seriesField = '';
+  sortBy = '';
+  sortDir: SortDirection = 'asc';
+  topN: number | null = null;
+  topNDirection: TopNDirection = 'top';
+  dateGranularity: DateGranularity = 'none';
+  tooltipColumns: string[] = [];
+  comparisonColumn = '';
+  referenceValue: number | null = null;
+  readonly sortDirectionOptions: Array<{ label: string; value: SortDirection }> = [
+    { label: 'Ascending', value: 'asc' },
+    { label: 'Descending', value: 'desc' },
+  ];
+  readonly topNDirectionOptions: Array<{ label: string; value: TopNDirection }> = [
+    { label: 'Top', value: 'top' },
+    { label: 'Bottom', value: 'bottom' },
+  ];
+  readonly dateGranularityOptions: Array<{ label: string; value: DateGranularity }> = [
+    { label: 'None', value: 'none' },
+    { label: 'Day', value: 'day' },
+    { label: 'Week', value: 'week' },
+    { label: 'Month', value: 'month' },
+    { label: 'Quarter', value: 'quarter' },
+    { label: 'Year', value: 'year' },
+  ];
   chartStyle: ChartStyle = this.createDefaultStyle();
   chartName = '';
   filterKey = '';
@@ -290,6 +353,24 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
     { value: 'percent', label: 'Percent' },
     { value: 'name-value', label: 'Name + Value' },
     { value: 'name-percent', label: 'Name + Percent' },
+  ];
+  readonly tooltipTriggers: Array<{ value: TooltipTrigger; label: string }> = [
+    { value: 'auto', label: 'Auto (per chart type)' },
+    { value: 'axis', label: 'Axis (whole category)' },
+    { value: 'item', label: 'Item (single point/slice)' },
+  ];
+  readonly axisPointerStyles: Array<{ value: TooltipAxisPointer; label: string }> = [
+    { value: 'none', label: 'None' },
+    { value: 'line', label: 'Vertical line' },
+    { value: 'cross', label: 'Crosshair' },
+    { value: 'shadow', label: 'Shadow band' },
+  ];
+  readonly tooltipPresets: Array<{ key: string; label: string; background: string; textColor: string; borderColor: string }> = [
+    { key: 'dark',    label: 'Dark',    background: '#1e293b', textColor: '#f8fafc', borderColor: '#334155' },
+    { key: 'light',   label: 'Light',   background: '#ffffff', textColor: '#0f172a', borderColor: '#cbd5e1' },
+    { key: 'navy',    label: 'Navy',    background: '#0f172a', textColor: '#e0f2fe', borderColor: '#1e3a8a' },
+    { key: 'amber',   label: 'Amber',   background: '#fff7ed', textColor: '#7c2d12', borderColor: '#fdba74' },
+    { key: 'emerald', label: 'Emerald', background: '#064e3b', textColor: '#ecfdf5', borderColor: '#10b981' },
   ];
   computedColumns: ComputedColumn[] = [];
   rowFilter = '';
@@ -380,6 +461,87 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
   generatedDashboardConfig = '';
 
   private chart?: echarts.ECharts;
+  private currentShapeOptions: ChartShapeOptions | null = null;
+
+  private getShapeOptionsFromState(): ChartShapeOptions {
+    return {
+      sortBy: this.sortBy || undefined,
+      sortDir: this.sortBy ? this.sortDir : undefined,
+      topN: this.topN ?? undefined,
+      topNDirection: this.topN ? this.topNDirection : undefined,
+      dateGranularity: this.dateGranularity !== 'none' ? this.dateGranularity : undefined,
+      tooltipColumns: this.tooltipColumns.length ? [...this.tooltipColumns] : undefined,
+      referenceValue: this.referenceValue ?? undefined,
+    };
+  }
+
+  private getShapeOptionsFromChart(chart: SavedSelfServiceChart): ChartShapeOptions {
+    return {
+      sortBy: chart.sortBy || undefined,
+      sortDir: chart.sortBy ? (chart.sortDir || 'asc') : undefined,
+      topN: chart.topN ?? undefined,
+      topNDirection: chart.topN ? (chart.topNDirection || 'top') : undefined,
+      dateGranularity: chart.dateGranularity && chart.dateGranularity !== 'none' ? chart.dateGranularity : undefined,
+      tooltipColumns: chart.tooltipColumns?.length ? [...chart.tooltipColumns] : undefined,
+      referenceValue: chart.referenceValue ?? undefined,
+    };
+  }
+
+  private applyDateGranularityToDataset(dataset: UploadedDataset, xKey: string): UploadedDataset {
+    const granularity = this.currentShapeOptions?.dateGranularity;
+    if (!granularity || granularity === 'none' || !xKey) return dataset;
+    const xColumn = dataset.columns.find((c) => c.name === xKey);
+    if (!xColumn || xColumn.type !== 'date') return dataset;
+    const bucket = (raw: string): string => {
+      const d = new Date(raw);
+      if (Number.isNaN(d.getTime())) return raw;
+      const y = d.getFullYear();
+      const m = d.getMonth() + 1;
+      const day = d.getDate();
+      switch (granularity) {
+        case 'year': return String(y);
+        case 'quarter': return `${y}-Q${Math.floor((m - 1) / 3) + 1}`;
+        case 'month': return `${y}-${String(m).padStart(2, '0')}`;
+        case 'week': {
+          const start = new Date(d);
+          start.setDate(d.getDate() - d.getDay());
+          return `${start.getFullYear()}-${String(start.getMonth() + 1).padStart(2, '0')}-${String(start.getDate()).padStart(2, '0')}`;
+        }
+        case 'day':
+        default: return `${y}-${String(m).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+      }
+    };
+    return {
+      ...dataset,
+      rows: dataset.rows.map((row) => ({ ...row, [xKey]: bucket(row[xKey] || '') })),
+    };
+  }
+
+  private applyShapeToAggregated(
+    items: Array<{ name: string; value: number }>,
+  ): Array<{ name: string; value: number }> {
+    const opts = this.currentShapeOptions;
+    if (!opts) return items;
+    let result = items;
+    if (opts.sortBy) {
+      const dir = opts.sortDir === 'desc' ? -1 : 1;
+      result = [...result].sort((a, b) => {
+        // sortBy === valueKey → sort by value, else by name
+        const useValue = opts.sortBy !== 'name' && (a.value !== undefined);
+        if (useValue) return (a.value - b.value) * dir;
+        return a.name.localeCompare(b.name) * dir;
+      });
+    }
+    if (opts.topN && opts.topN > 0) {
+      const sortedForLimit = opts.sortBy
+        ? result
+        : [...result].sort((a, b) => b.value - a.value);
+      result = opts.topNDirection === 'bottom'
+        ? sortedForLimit.slice(-opts.topN)
+        : sortedForLimit.slice(0, opts.topN);
+    }
+    return result;
+  }
   private dashboardCharts = new Map<string, echarts.ECharts>();
   private dashboardRenderTimer?: ReturnType<typeof setTimeout>;
   private activeCrossFilters = new Map<string, ActiveCrossFilter>();
@@ -472,6 +634,44 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
   get supportsSeriesField(): boolean {
     const kind = this.currentPreviewKind;
     return kind === 'axis-bar' || kind === 'axis-line' || kind === 'area' || kind === 'horizontal-bar' || kind === 'scatter';
+  }
+
+  get optionalMappings(): MappingKey[] {
+    return this.selectedChart?.optionalMappings || [];
+  }
+
+  get supportsSort(): boolean { return !!this.selectedChart?.supportsSort; }
+  get supportsTopN(): boolean { return !!this.selectedChart?.supportsTopN; }
+  get supportsTooltipColumns(): boolean { return !!this.selectedChart?.supportsTooltipColumns; }
+  get supportsReferenceLine(): boolean { return !!this.selectedChart?.supportsReferenceLine; }
+  get supportsComparison(): boolean { return !!this.selectedChart?.supportsComparison; }
+
+  get supportsDateGranularity(): boolean {
+    if (!this.selectedChart?.supportsDateGranularity) return false;
+    const xCol = this.mapping.xAxis;
+    if (!xCol) return false;
+    return this.dataset?.columns.find((c) => c.name === xCol)?.type === 'date';
+  }
+
+  get tooltipColumnOptions(): DatasetColumn[] {
+    return this.dataset?.columns || [];
+  }
+
+  onChartOptionsChange(): void {
+    this.errorMessage = '';
+    this.saveMessage = '';
+    this.renderPreview();
+  }
+
+  private resetExtendedMappingOptions(): void {
+    this.sortBy = '';
+    this.sortDir = 'asc';
+    this.topN = null;
+    this.topNDirection = 'top';
+    this.dateGranularity = 'none';
+    this.tooltipColumns = [];
+    this.comparisonColumn = '';
+    this.referenceValue = null;
   }
 
   get supportsStylingPanel(): boolean {
@@ -589,38 +789,50 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
 
   private loadChartTypes(): void {
     // Future: replace with HTTP call to backend chart-type registry.
+    const axisDefaults = {
+      supportsSort: true,
+      supportsTopN: true,
+      supportsDateGranularity: true,
+      supportsTooltipColumns: true,
+      supportsReferenceLine: true,
+    } as const;
+    const comboExtras = { optionalMappings: ['yAxis2'] as MappingKey[] };
+    const scatterDefaults = { supportsTooltipColumns: true } as const;
+    const scatterExtras = { optionalMappings: ['size', 'colorBy'] as MappingKey[] };
+    const pieDefaults = { supportsSort: true, supportsTopN: true, supportsTooltipColumns: true } as const;
+
     this.chartTypes = [
-      { label: 'Bar Chart', value: 'bar-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true },
-      { label: 'Horizontal Bar Chart', value: 'horizontal-bar-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'horizontal-bar', supportsAggregation: true },
-      { label: 'Stack Bar Chart', value: 'stack-bar-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true },
-      { label: 'Generic Stack Bar Chart', value: 'generic-stack-bar-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true },
-      { label: 'Mixed Stack Bar Chart', value: 'mixed-stackbar-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true },
-      { label: 'Stacked Horizontal Bar Chart', value: 'stacked-horizontal-bar-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'horizontal-bar', supportsAggregation: true },
-      { label: 'Horizontal Bar Chart Segment', value: 'horizontal-bar-chart-segment', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'horizontal-bar', supportsAggregation: true },
-      { label: 'Clustered Bar Chart', value: 'clustered-bar-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true },
-      { label: 'Comparison Bar Chart', value: 'comparison-bar-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true },
-      { label: 'Named Bar Chart with Division', value: 'named-bar-chart-with-division', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true },
-      { label: 'Waterfall Chart', value: 'waterfall-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true },
-      { label: 'Waterfall Stack Chart', value: 'waterfall-stack', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true },
-      { label: 'Line Chart', value: 'line-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-line', supportsAggregation: true },
-      { label: 'Stacked Line Chart', value: 'stacked-line-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-line', supportsAggregation: true },
-      { label: 'Stacked Area Chart', value: 'stacked-area-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'area', supportsAggregation: true },
-      { label: 'Line Column Chart', value: 'line-column-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true },
-      { label: 'Combined Chart', value: 'combined-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true },
-      { label: 'Multi-Level Comparison Chart', value: 'multi-level-comparison-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true },
-      { label: 'Multi-Series Bar-Line Combo Chart', value: 'multi-series-bar-line-combo-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true },
-      { label: 'Bar-Line Chart', value: 'bar-line', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true },
-      { label: 'Multi-Bar Multi-Line Chart', value: 'mbar-mline', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true },
-      { label: 'Gantt Chart', value: 'gantt-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true },
-      { label: 'Pie Chart', value: 'pie-chart', requiredMappings: ['category', 'value'], previewKind: 'pie', supportsAggregation: true },
-      { label: 'Donut Chart', value: 'donut-chart', requiredMappings: ['category', 'value'], previewKind: 'donut', supportsAggregation: true },
-      { label: 'Treemap Chart', value: 'treemap-chart', requiredMappings: ['category', 'value'], previewKind: 'treemap', supportsAggregation: true },
-      { label: 'Scatter Plot', value: 'scatter-plot', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'scatter', supportsAggregation: false },
-      { label: 'Bubble Chart', value: 'bubble-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'scatter', supportsAggregation: false },
-      { label: 'Quadrant Bubble Chart', value: 'quad-bubble-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'scatter', supportsAggregation: false },
-      { label: 'Configurable Multi-Series Scatter Chart', value: 'configurable-multi-series-scatter-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'scatter', supportsAggregation: false },
-      { label: 'KPI Card', value: 'kpi-card', requiredMappings: ['value'], previewKind: 'kpi', supportsAggregation: true },
-      { label: 'Data Table', value: 'data-table', requiredMappings: [], previewKind: 'table', supportsAggregation: false },
+      { label: 'Bar Chart', value: 'bar-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true, ...axisDefaults },
+      { label: 'Horizontal Bar Chart', value: 'horizontal-bar-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'horizontal-bar', supportsAggregation: true, ...axisDefaults },
+      { label: 'Stack Bar Chart', value: 'stack-bar-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true, ...axisDefaults },
+      { label: 'Generic Stack Bar Chart', value: 'generic-stack-bar-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true, ...axisDefaults },
+      { label: 'Mixed Stack Bar Chart', value: 'mixed-stackbar-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true, ...axisDefaults },
+      { label: 'Stacked Horizontal Bar Chart', value: 'stacked-horizontal-bar-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'horizontal-bar', supportsAggregation: true, ...axisDefaults },
+      { label: 'Horizontal Bar Chart Segment', value: 'horizontal-bar-chart-segment', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'horizontal-bar', supportsAggregation: true, ...axisDefaults },
+      { label: 'Clustered Bar Chart', value: 'clustered-bar-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true, ...axisDefaults },
+      { label: 'Comparison Bar Chart', value: 'comparison-bar-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true, ...axisDefaults },
+      { label: 'Named Bar Chart with Division', value: 'named-bar-chart-with-division', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true, ...axisDefaults },
+      { label: 'Waterfall Chart', value: 'waterfall-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true, ...axisDefaults },
+      { label: 'Waterfall Stack Chart', value: 'waterfall-stack', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true, ...axisDefaults },
+      { label: 'Line Chart', value: 'line-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-line', supportsAggregation: true, ...axisDefaults },
+      { label: 'Stacked Line Chart', value: 'stacked-line-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-line', supportsAggregation: true, ...axisDefaults },
+      { label: 'Stacked Area Chart', value: 'stacked-area-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'area', supportsAggregation: true, ...axisDefaults },
+      { label: 'Line Column Chart', value: 'line-column-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true, ...axisDefaults, ...comboExtras },
+      { label: 'Combined Chart', value: 'combined-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true, ...axisDefaults, ...comboExtras },
+      { label: 'Multi-Level Comparison Chart', value: 'multi-level-comparison-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true, ...axisDefaults },
+      { label: 'Multi-Series Bar-Line Combo Chart', value: 'multi-series-bar-line-combo-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true, ...axisDefaults, ...comboExtras },
+      { label: 'Bar-Line Chart', value: 'bar-line', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true, ...axisDefaults, ...comboExtras },
+      { label: 'Multi-Bar Multi-Line Chart', value: 'mbar-mline', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true, ...axisDefaults, ...comboExtras },
+      { label: 'Gantt Chart', value: 'gantt-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true, ...axisDefaults },
+      { label: 'Pie Chart', value: 'pie-chart', requiredMappings: ['category', 'value'], previewKind: 'pie', supportsAggregation: true, ...pieDefaults },
+      { label: 'Donut Chart', value: 'donut-chart', requiredMappings: ['category', 'value'], previewKind: 'donut', supportsAggregation: true, ...pieDefaults },
+      { label: 'Treemap Chart', value: 'treemap-chart', requiredMappings: ['category', 'value'], previewKind: 'treemap', supportsAggregation: true, ...pieDefaults },
+      { label: 'Scatter Plot', value: 'scatter-plot', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'scatter', supportsAggregation: false, ...scatterDefaults, ...scatterExtras },
+      { label: 'Bubble Chart', value: 'bubble-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'scatter', supportsAggregation: false, ...scatterDefaults, ...scatterExtras },
+      { label: 'Quadrant Bubble Chart', value: 'quad-bubble-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'scatter', supportsAggregation: false, ...scatterDefaults, ...scatterExtras },
+      { label: 'Configurable Multi-Series Scatter Chart', value: 'configurable-multi-series-scatter-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'scatter', supportsAggregation: false, ...scatterDefaults, optionalMappings: ['xAxis2', 'size', 'colorBy'] },
+      { label: 'KPI Card', value: 'kpi-card', requiredMappings: ['value'], previewKind: 'kpi', supportsAggregation: true, supportsComparison: true, supportsTooltipColumns: true },
+      { label: 'Data Table', value: 'data-table', requiredMappings: [], previewKind: 'table', supportsAggregation: false, supportsSort: true, supportsTopN: true, supportsTooltipColumns: true },
     ];
   }
 
@@ -652,6 +864,7 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
   onChartTypeChange(): void {
     this.mapping = {};
     this.seriesField = '';
+    this.resetExtendedMappingOptions();
     this.errorMessage = '';
     this.validationMessage = '';
     this.saveMessage = '';
@@ -1494,6 +1707,14 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
       aggregation: this.selectedAggregation,
       mapping: { ...this.mapping },
       seriesField: this.seriesField || undefined,
+      sortBy: this.sortBy || undefined,
+      sortDir: this.sortBy ? this.sortDir : undefined,
+      topN: this.topN ?? undefined,
+      topNDirection: this.topN ? this.topNDirection : undefined,
+      dateGranularity: this.dateGranularity !== 'none' ? this.dateGranularity : undefined,
+      tooltipColumns: this.tooltipColumns.length ? [...this.tooltipColumns] : undefined,
+      comparisonColumn: this.comparisonColumn || undefined,
+      referenceValue: this.referenceValue ?? undefined,
       style: { ...this.chartStyle },
       filterKey: this.filterKey,
       filterListener: [...this.filterListener],
@@ -1525,6 +1746,14 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
     this.selectedAggregation = chart.aggregation || 'sum';
     this.mapping = { ...chart.mapping };
     this.seriesField = chart.seriesField || '';
+    this.sortBy = chart.sortBy || '';
+    this.sortDir = chart.sortDir || 'asc';
+    this.topN = chart.topN ?? null;
+    this.topNDirection = chart.topNDirection || 'top';
+    this.dateGranularity = chart.dateGranularity || 'none';
+    this.tooltipColumns = Array.isArray(chart.tooltipColumns) ? [...chart.tooltipColumns] : [];
+    this.comparisonColumn = chart.comparisonColumn || '';
+    this.referenceValue = chart.referenceValue ?? null;
     this.chartStyle = this.normalizeStyle(chart.style);
     this.filterKey = chart.filterKey || '';
     this.filterListener = Array.isArray(chart.filterListener) ? [...chart.filterListener] : [];
@@ -1558,6 +1787,7 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
     this.dataset = undefined;
     this.mapping = {};
     this.seriesField = '';
+    this.resetExtendedMappingOptions();
     this.chartStyle = this.createDefaultStyle();
     this.chartName = '';
     this.filterKey = '';
@@ -1895,6 +2125,10 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
       yAxis: 'Y-axis / value',
       category: 'Category',
       value: 'Value',
+      xAxis2: 'Secondary X-axis',
+      yAxis2: 'Secondary Y-axis',
+      size: 'Size',
+      colorBy: 'Color by',
     };
 
     return labels[key];
@@ -2107,6 +2341,7 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
       this.chart = echarts.init(host);
     }
     const titleText = this.chartStyle.titleOverride || this.chartName || this.selectedChart.label;
+    this.currentShapeOptions = this.getShapeOptionsFromState();
     const option = this.buildChartOption(
       this.selectedChartType || '',
       this.mapping,
@@ -2116,6 +2351,7 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
       this.seriesField,
       titleText,
     );
+    this.currentShapeOptions = null;
     this.chart.setOption(option, true);
     this.chart.resize();
   }
@@ -2133,6 +2369,14 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
       seriesField: this.seriesField || undefined,
       aggregation: this.selectedChart?.supportsAggregation ? this.selectedAggregation : undefined,
       transform: this.selectedChart?.supportsAggregation ? `${this.selectedAggregation}-by-category` : 'raw-points',
+      sortBy: this.sortBy || undefined,
+      sortDir: this.sortBy ? this.sortDir : undefined,
+      topN: this.topN ?? undefined,
+      topNDirection: this.topN ? this.topNDirection : undefined,
+      dateGranularity: this.dateGranularity !== 'none' ? this.dateGranularity : undefined,
+      tooltipColumns: this.tooltipColumns.length ? [...this.tooltipColumns] : undefined,
+      comparisonColumn: this.comparisonColumn || undefined,
+      referenceValue: this.referenceValue ?? undefined,
       filterKey: this.filterKey,
       filterListener: this.mergeListenerWidgetIds(this.filterListener, this.filterListenerCustom, widgetId),
       style: { ...this.chartStyle },
@@ -2163,6 +2407,14 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
       chartConfig: { colorSyncEnabled: true, palette: style.palette, showLegend: style.showLegend, legendPosition: style.legendPosition, showLabels: style.showLabels, labelMode: style.labelMode, numberFormat: style.numberFormat, decimals: style.decimals, xAxisLabel: style.xAxisLabel, yAxisLabel: style.yAxisLabel },
       inlineData: chart.dataset.rows,
       seriesField: chart.seriesField || undefined,
+      sortBy: chart.sortBy || undefined,
+      sortDir: chart.sortBy ? (chart.sortDir || 'asc') : undefined,
+      topN: chart.topN ?? undefined,
+      topNDirection: chart.topN ? (chart.topNDirection || 'top') : undefined,
+      dateGranularity: chart.dateGranularity && chart.dateGranularity !== 'none' ? chart.dateGranularity : undefined,
+      tooltipColumns: chart.tooltipColumns?.length ? [...chart.tooltipColumns] : undefined,
+      comparisonColumn: chart.comparisonColumn || undefined,
+      referenceValue: chart.referenceValue ?? undefined,
       style,
     };
 
@@ -2509,6 +2761,14 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
       decimals: 0,
       comparisonValue: null,
       tableRowLimit: 50,
+      tooltipEnabled: true,
+      tooltipTrigger: 'auto',
+      tooltipBackground: '#1e293b',
+      tooltipTextColor: '#f8fafc',
+      tooltipBorderColor: '#334155',
+      tooltipBorderRadius: 6,
+      tooltipFontSize: 12,
+      tooltipAxisPointer: 'line',
     };
   }
 
@@ -2709,6 +2969,36 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
         label: labelConfig as unknown as Record<string, unknown>,
         ...(options.area ? { areaStyle: {} } : {}),
       } as echarts.SeriesOption];
+
+      const y2Key = mapping.yAxis2 || '';
+      if (y2Key && dataset.columns.some((c) => c.name === y2Key)) {
+        const y2Aggregated = this.aggregateByCategory(dataset, xKey, y2Key, aggregation);
+        const y2Values = categories.map((cat) => {
+          const match = y2Aggregated.find((item) => item.name === cat);
+          return match ? match.value : 0;
+        });
+        const secondaryType: 'line' | 'bar' = seriesType === 'bar' ? 'line' : 'bar';
+        series.push({
+          name: y2Key,
+          type: secondaryType,
+          yAxisIndex: 1,
+          data: y2Values,
+          smooth: secondaryType === 'line',
+          itemStyle: { color: palette[1 % palette.length] },
+          label: labelConfig as unknown as Record<string, unknown>,
+        } as echarts.SeriesOption);
+      }
+    }
+
+    const refValue = this.currentShapeOptions?.referenceValue;
+    if (refValue !== undefined && refValue !== null && !options.horizontal && series.length > 0) {
+      const firstSeries = series[0] as echarts.SeriesOption & { markLine?: Record<string, unknown> };
+      firstSeries.markLine = {
+        symbol: 'none',
+        data: [{ yAxis: refValue, name: 'Target' }],
+        lineStyle: { color: '#ef4444', type: 'dashed', width: 2 },
+        label: { formatter: 'Target: {c}' },
+      };
     }
 
     const valueAxis = {
@@ -2722,16 +3012,112 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
       name: style.xAxisLabel || (options.horizontal ? yKey : xKey) || '',
     };
 
+    const y2Key = mapping.yAxis2 || '';
+    const hasY2 = !options.horizontal && !!y2Key && dataset.columns.some((c) => c.name === y2Key);
+    const yAxisConfig: unknown = hasY2
+      ? [valueAxis, { type: 'value' as const, name: y2Key, position: 'right', axisLabel: { formatter: this.buildAxisLabelFormatter(style) } }]
+      : valueAxis;
+
     return {
       color: palette,
       title: this.buildTitleConfig(style, titleText),
-      tooltip: { trigger: 'axis' },
+      tooltip: this.buildAxisTooltip(style, dataset, xKey, options.area ? 'area' : (options.horizontal ? 'horizontal-bar' : (seriesType === 'line' ? 'axis-line' : 'axis-bar'))),
       legend: this.buildLegendConfig(style),
       grid: this.buildGridConfig(style, !!options.horizontal),
       xAxis: options.horizontal ? valueAxis : categoryAxis,
-      yAxis: options.horizontal ? categoryAxis : valueAxis,
+      yAxis: options.horizontal ? categoryAxis : (yAxisConfig as echarts.EChartsOption['yAxis']),
       series,
     };
+  }
+
+  private resolveTooltipTrigger(style: ChartStyle, previewKind: ChartPreviewKind): 'axis' | 'item' {
+    if (style.tooltipTrigger !== 'auto') {
+      return style.tooltipTrigger;
+    }
+    const axisKinds: ChartPreviewKind[] = ['axis-bar', 'axis-line', 'horizontal-bar', 'area'];
+    return axisKinds.includes(previewKind) ? 'axis' : 'item';
+  }
+
+  private buildTooltipConfig(
+    style: ChartStyle,
+    previewKind: ChartPreviewKind,
+    formatter?: (params: unknown) => string,
+  ): Record<string, unknown> {
+    if (!style.tooltipEnabled) {
+      return { show: false };
+    }
+    const trigger = this.resolveTooltipTrigger(style, previewKind);
+    const config: Record<string, unknown> = {
+      trigger,
+      show: true,
+      backgroundColor: style.tooltipBackground,
+      borderColor: style.tooltipBorderColor,
+      borderWidth: 1,
+      borderRadius: style.tooltipBorderRadius,
+      padding: [8, 12],
+      textStyle: { color: style.tooltipTextColor, fontSize: style.tooltipFontSize },
+      extraCssText: `box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);`,
+    };
+    if (trigger === 'axis') {
+      config['axisPointer'] = style.tooltipAxisPointer === 'none'
+        ? { show: false }
+        : { type: style.tooltipAxisPointer };
+    }
+    if (formatter) {
+      config['formatter'] = formatter;
+    }
+    return config;
+  }
+
+  private buildAxisTooltip(
+    style: ChartStyle,
+    dataset: UploadedDataset,
+    xKey: string,
+    previewKind: ChartPreviewKind,
+  ): Record<string, unknown> {
+    const tooltipCols = this.currentShapeOptions?.tooltipColumns;
+    if (!tooltipCols?.length || !xKey) {
+      return this.buildTooltipConfig(style, previewKind);
+    }
+    const rowsByCategory = new Map<string, Record<string, string>>();
+    dataset.rows.forEach((row) => {
+      const cat = String(row[xKey] || '(blank)');
+      if (!rowsByCategory.has(cat)) {
+        rowsByCategory.set(cat, row);
+      }
+    });
+    const formatter = (params: unknown): string => {
+      const arr = Array.isArray(params) ? params : [params];
+      const first = arr[0] as { name?: string };
+      const name = String(first?.name ?? '');
+      const lines = arr.map((p) => {
+        const item = p as { marker?: string; seriesName?: string; value?: number };
+        return `${item.marker || ''} ${item.seriesName || ''}: ${this.formatNumber(Number(item.value ?? 0), style)}`;
+      });
+      const row = rowsByCategory.get(name);
+      if (row) {
+        tooltipCols.forEach((col) => {
+          if (row[col] !== undefined && col !== xKey) {
+            lines.push(`<span style="color:#94a3b8">${col}:</span> ${row[col]}`);
+          }
+        });
+      }
+      return `<strong>${name}</strong><br/>${lines.join('<br/>')}`;
+    };
+    return this.buildTooltipConfig(style, previewKind, formatter);
+  }
+
+  resolveCurrentTooltipTrigger(): 'axis' | 'item' {
+    return this.resolveTooltipTrigger(this.chartStyle, this.currentPreviewKind);
+  }
+
+  applyTooltipPreset(presetKey: string): void {
+    const preset = this.tooltipPresets.find((p) => p.key === presetKey);
+    if (!preset) return;
+    this.chartStyle.tooltipBackground = preset.background;
+    this.chartStyle.tooltipTextColor = preset.textColor;
+    this.chartStyle.tooltipBorderColor = preset.borderColor;
+    this.onStyleChange();
   }
 
   private buildTreemapOption(
@@ -2755,12 +3141,10 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
     return {
       color: palette,
       title: this.buildTitleConfig(style, titleText),
-      tooltip: {
-        trigger: 'item',
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        formatter: (params: any): string =>
-          `${String(params?.name ?? '')}: ${this.formatNumber(Number(params?.value), style)}`,
-      },
+      tooltip: this.buildTooltipConfig(style, 'treemap', (params: unknown) => {
+        const p = params as { name?: string; value?: number };
+        return `${String(p?.name ?? '')}: ${this.formatNumber(Number(p?.value), style)}`;
+      }),
       series: [{
         type: 'treemap',
         roam: false,
@@ -2805,12 +3189,10 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
     return {
       color: palette,
       title: this.buildTitleConfig(style, titleText),
-      tooltip: {
-        trigger: 'item',
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        formatter: (params: any): string =>
-          `${String(params?.name ?? '')}: ${this.formatNumber(Number(params?.value), style)} (${params?.percent ?? 0}%)`,
-      },
+      tooltip: this.buildTooltipConfig(style, isDonut ? 'donut' : 'pie', (params: unknown) => {
+        const p = params as { name?: string; value?: number; percent?: number };
+        return `${String(p?.name ?? '')}: ${this.formatNumber(Number(p?.value), style)} (${p?.percent ?? 0}%)`;
+      }),
       legend: this.buildLegendConfig(style),
       series: [{
         type: 'pie',
@@ -2831,46 +3213,114 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
   ): echarts.EChartsOption {
     const xKey = mapping.xAxis || '';
     const yKey = mapping.yAxis || '';
+    const sizeKey = mapping.size || '';
+    const colorByKey = mapping.colorBy || '';
     const palette = this.getPaletteColors(style.palette);
-    const useMultiSeries = !!seriesField && dataset.columns.some((c) => c.name === seriesField);
+    const groupingKey = colorByKey || seriesField;
+    const useMultiSeries = !!groupingKey && dataset.columns.some((c) => c.name === groupingKey);
+    const hasSize = !!sizeKey && dataset.columns.some((c) => c.name === sizeKey);
+
+    let sizeMin = Infinity;
+    let sizeMax = -Infinity;
+    if (hasSize) {
+      dataset.rows.forEach((row) => {
+        const v = this.toNumber(row[sizeKey]);
+        if (v < sizeMin) sizeMin = v;
+        if (v > sizeMax) sizeMax = v;
+      });
+      if (sizeMin === Infinity) { sizeMin = 0; sizeMax = 1; }
+      if (sizeMin === sizeMax) sizeMax = sizeMin + 1;
+    }
+    const scaleSize = (v: number): number => {
+      if (!hasSize) return 10;
+      const ratio = (v - sizeMin) / (sizeMax - sizeMin);
+      return 8 + ratio * 32;
+    };
 
     let series: echarts.SeriesOption[];
     if (useMultiSeries) {
       const grouped = new Map<string, number[][]>();
       dataset.rows.forEach((row) => {
-        const key = row[seriesField] || '(blank)';
+        const key = row[groupingKey] || '(blank)';
         const points = grouped.get(key) || [];
-        points.push([this.toNumber(row[xKey]), this.toNumber(row[yKey])]);
+        const pt: number[] = [this.toNumber(row[xKey]), this.toNumber(row[yKey])];
+        if (hasSize) pt.push(this.toNumber(row[sizeKey]));
+        points.push(pt);
         grouped.set(key, points);
       });
       series = Array.from(grouped.entries()).map(([name, points], idx) => ({
         name,
         type: 'scatter',
         data: points,
-        symbolSize: 10,
+        symbolSize: hasSize
+          ? ((val: unknown) => scaleSize((val as number[])[2] ?? 0))
+          : 10,
         itemStyle: { color: palette[idx % palette.length] },
       } as echarts.SeriesOption));
     } else {
-      const points = dataset.rows.map((row) => [
-        this.toNumber(row[xKey]),
-        this.toNumber(row[yKey]),
-      ]);
+      const points = dataset.rows.map((row) => {
+        const pt: number[] = [this.toNumber(row[xKey]), this.toNumber(row[yKey])];
+        if (hasSize) pt.push(this.toNumber(row[sizeKey]));
+        return pt;
+      });
       series = [{
         name: yKey || 'Value',
         type: 'scatter',
         data: points,
-        symbolSize: 10,
+        symbolSize: hasSize
+          ? ((val: unknown) => scaleSize((val as number[])[2] ?? 0))
+          : 10,
         itemStyle: { color: palette[0] },
       } as echarts.SeriesOption];
+    }
+
+    const x2Key = mapping.xAxis2 || '';
+    const hasX2 = !!x2Key && dataset.columns.some((c) => c.name === x2Key);
+    const primaryXAxis = {
+      type: 'value' as const,
+      name: style.xAxisLabel || xKey,
+      axisLabel: { formatter: this.buildAxisLabelFormatter(style) },
+    };
+    let x2Min = Infinity;
+    let x2Max = -Infinity;
+    if (hasX2) {
+      dataset.rows.forEach((row) => {
+        const v = this.toNumber(row[x2Key]);
+        if (Number.isFinite(v)) {
+          if (v < x2Min) x2Min = v;
+          if (v > x2Max) x2Max = v;
+        }
+      });
+      if (x2Min === Infinity) { x2Min = 0; x2Max = 1; }
+      if (x2Min === x2Max) x2Max = x2Min + 1;
+    }
+    const xAxisConfig: unknown = hasX2
+      ? [
+          primaryXAxis,
+          {
+            type: 'value' as const,
+            name: x2Key,
+            position: 'top' as const,
+            min: x2Min,
+            max: x2Max,
+            axisLabel: { formatter: this.buildAxisLabelFormatter(style) },
+            splitLine: { show: false },
+          },
+        ]
+      : primaryXAxis;
+
+    const gridConfig = this.buildGridConfig(style, false) as Record<string, unknown>;
+    if (hasX2) {
+      gridConfig['top'] = Math.max(56, Number(gridConfig['top'] || 32) + 24);
     }
 
     return {
       color: palette,
       title: this.buildTitleConfig(style, titleText),
-      tooltip: { trigger: 'item' },
+      tooltip: this.buildTooltipConfig(style, 'scatter'),
       legend: this.buildLegendConfig(style),
-      grid: this.buildGridConfig(style, false),
-      xAxis: { type: 'value', name: style.xAxisLabel || xKey, axisLabel: { formatter: this.buildAxisLabelFormatter(style) } },
+      grid: gridConfig,
+      xAxis: xAxisConfig as echarts.EChartsOption['xAxis'],
       yAxis: { type: 'value', name: style.yAxisLabel || yKey, axisLabel: { formatter: this.buildAxisLabelFormatter(style) } },
       series,
     };
@@ -2935,6 +3385,7 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
     valueKey: string,
     aggregation: AggregationType,
   ): Array<{ name: string; value: number }> {
+    dataset = this.applyDateGranularityToDataset(dataset, categoryKey);
     const custom = this.isCustomAggregation(aggregation) ? this.getCustomAggregation(aggregation) : undefined;
 
     if (custom) {
@@ -2947,12 +3398,16 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
       });
       try {
         const evaluator = this.buildAggregationEvaluator(custom.expression, dataset.columns.map((c) => c.name));
-        return Array.from(groupedRows.entries()).map(([name, rows]) => {
-          const result = Number(evaluator(rows));
-          return { name, value: Number.isFinite(result) ? result : 0 };
-        });
+        return this.applyShapeToAggregated(
+          Array.from(groupedRows.entries()).map(([name, rows]) => {
+            const result = Number(evaluator(rows));
+            return { name, value: Number.isFinite(result) ? result : 0 };
+          }),
+        );
       } catch {
-        return Array.from(groupedRows.entries()).map(([name]) => ({ name, value: 0 }));
+        return this.applyShapeToAggregated(
+          Array.from(groupedRows.entries()).map(([name]) => ({ name, value: 0 })),
+        );
       }
     }
 
@@ -2964,10 +3419,12 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
       grouped.set(category, values);
     });
 
-    return Array.from(grouped.entries()).map(([name, values]) => ({
-      name,
-      value: this.aggregateValues(values, aggregation),
-    }));
+    return this.applyShapeToAggregated(
+      Array.from(grouped.entries()).map(([name, values]) => ({
+        name,
+        value: this.aggregateValues(values, aggregation),
+      })),
+    );
   }
 
   private aggregateValues(values: number[], aggregation: AggregationType): number {
@@ -3324,16 +3781,20 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
       const style = this.normalizeStyle(card.chart.style);
       const titleText = style.titleOverride || card.chart.name || '';
 
+      this.currentShapeOptions = this.getShapeOptionsFromChart(card.chart);
+      const option = this.buildChartOption(
+        card.chart.chartType,
+        card.chart.mapping,
+        card.chart.aggregation || 'sum',
+        dataset,
+        style,
+        card.chart.seriesField || '',
+        titleText,
+      );
+      this.currentShapeOptions = null;
+
       chart.setOption(
-        this.buildChartOption(
-          card.chart.chartType,
-          card.chart.mapping,
-          card.chart.aggregation || 'sum',
-          dataset,
-          style,
-          card.chart.seriesField || '',
-          titleText,
-        ),
+        option,
         true,
       );
       chart.resize();

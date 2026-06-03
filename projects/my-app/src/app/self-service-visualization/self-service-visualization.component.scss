@@ -814,6 +814,122 @@ pre {
   }
 }
 
+.tooltip-section {
+  border-top: 1px solid rgba(3, 0, 0, 0.12);
+  margin-top: 14px;
+  padding-top: 14px;
+
+  .tooltip-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+
+    h3 {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #44546a;
+    }
+
+    .tooltip-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #44546a;
+    }
+  }
+
+  .tooltip-presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  .tooltip-preset {
+    border: 1px solid;
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+
+    &:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
+    }
+
+    &.active {
+      box-shadow: 0 0 0 2px rgba(31, 111, 235, 0.4);
+    }
+  }
+
+  .tooltip-colors-row {
+    .control-group {
+      min-width: 0;
+    }
+  }
+
+  .color-input-wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    max-width: 280px;
+
+    input[type='color'] {
+      width: 36px;
+      height: 34px;
+      min-height: 0;
+      padding: 2px;
+      border: 1px solid rgba(3, 0, 0, 0.22);
+      border-radius: 6px;
+      background: #fff;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .color-hex {
+      flex: 1;
+      min-width: 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+  }
+
+  .tooltip-preview-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 4px;
+  }
+
+  .tooltip-preview-bubble {
+    display: inline-block;
+    border: 1px solid;
+    padding: 8px 12px;
+    line-height: 1.55;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+    pointer-events: none;
+  }
+
+  .tooltip-marker {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #1f6feb;
+    margin-right: 4px;
+    vertical-align: middle;
+  }
+}
+
 .kpi-preview,
 .dashboard-kpi {
   display: flex;
@@ -2409,6 +2525,35 @@ pre {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+}
+
+.optional-tag {
+  color: #94a3b8;
+  font-weight: 500;
+  font-size: 11px;
+  margin-left: 4px;
+}
+
+.advanced-options-row {
+  border-top: 1px dashed rgba(3, 0, 0, 0.08);
+  padding-top: 12px;
+  margin-top: 4px;
+}
+
+.topn-controls {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+
+  .topn-dir {
+    flex: 0 0 110px;
+    min-width: 110px;
+  }
+
+  input[type='number'] {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
 }
 
 .ng-option-check {

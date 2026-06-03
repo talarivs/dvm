@@ -424,6 +424,36 @@
               </div>
             </div>
 
+            <div class="control-row" *ngIf="optionalMappings.length">
+              <div class="control-group" *ngFor="let key of optionalMappings">
+                <label [for]="key + '-opt'">{{ mappingLabel(key) }} <small class="optional-tag">(optional)</small></label>
+                <ng-select
+                  [labelForId]="key + '-opt'"
+                  #ssSel
+                  class="ss-select"
+                  [class.is-open]="!!ssSel.isOpen?.()"
+                  appendTo="body"
+                  ngClass="ss-dropdown-panel"
+                  [items]="columnsForMapping(key)"
+                  bindLabel="name"
+                  bindValue="name"
+                  [clearable]="true"
+                  [searchable]="true"
+                  placeholder="None"
+                  [ngModel]="mapping[key] || null"
+                  (ngModelChange)="mapping[key] = $event || ''; onMappingChange()"
+                  (clear)="mapping[key] = ''; onMappingChange()"
+                >
+                  <ng-template ng-label-tmp let-item="item">
+                    {{ item.name }}<span class="ss-option-type">({{ item.type }})</span>
+                  </ng-template>
+                  <ng-template ng-option-tmp let-item="item">
+                    {{ item.name }}<span class="ss-option-type">({{ item.type }})</span>
+                  </ng-template>
+                </ng-select>
+              </div>
+            </div>
+
             <div class="control-row">
               <div class="control-group" *ngIf="supportsSeriesField">
                 <label for="seriesField">Series / split by</label>
@@ -469,6 +499,162 @@
               <div class="control-group">
                 <label for="chartName">Chart name</label>
                 <input id="chartName" type="text" [(ngModel)]="chartName" placeholder="Name this chart" />
+              </div>
+            </div>
+
+            <div
+              class="control-row advanced-options-row"
+              *ngIf="supportsSort || supportsTopN || supportsDateGranularity"
+            >
+              <div class="control-group" *ngIf="supportsSort">
+                <label for="sortBy">Sort by</label>
+                <ng-select
+                  labelForId="sortBy"
+                  #ssSel
+                  class="ss-select"
+                  [class.is-open]="!!ssSel.isOpen?.()"
+                  appendTo="body"
+                  ngClass="ss-dropdown-panel"
+                  [items]="dataset?.columns || []"
+                  bindLabel="name"
+                  bindValue="name"
+                  [clearable]="true"
+                  [searchable]="true"
+                  placeholder="Default order"
+                  [ngModel]="sortBy || null"
+                  (ngModelChange)="sortBy = $event || ''; onChartOptionsChange()"
+                  (clear)="sortBy = ''; onChartOptionsChange()"
+                ></ng-select>
+              </div>
+
+              <div class="control-group" *ngIf="supportsSort && sortBy">
+                <label for="sortDir">Sort direction</label>
+                <ng-select
+                  labelForId="sortDir"
+                  #ssSel
+                  class="ss-select"
+                  [class.is-open]="!!ssSel.isOpen?.()"
+                  appendTo="body"
+                  ngClass="ss-dropdown-panel"
+                  [items]="sortDirectionOptions"
+                  bindLabel="label"
+                  bindValue="value"
+                  [clearable]="false"
+                  [searchable]="false"
+                  [(ngModel)]="sortDir"
+                  (ngModelChange)="onChartOptionsChange()"
+                ></ng-select>
+              </div>
+
+              <div class="control-group" *ngIf="supportsTopN">
+                <label for="topN">Limit (Top/Bottom N)</label>
+                <div class="topn-controls">
+                  <ng-select
+                    #ssSel
+                    class="ss-select topn-dir"
+                    [class.is-open]="!!ssSel.isOpen?.()"
+                    appendTo="body"
+                    ngClass="ss-dropdown-panel"
+                    [items]="topNDirectionOptions"
+                    bindLabel="label"
+                    bindValue="value"
+                    [clearable]="false"
+                    [searchable]="false"
+                    [(ngModel)]="topNDirection"
+                    (ngModelChange)="onChartOptionsChange()"
+                  ></ng-select>
+                  <input
+                    id="topN"
+                    type="number"
+                    min="1"
+                    [(ngModel)]="topN"
+                    (ngModelChange)="onChartOptionsChange()"
+                    placeholder="All"
+                  />
+                </div>
+                <small class="control-hint">Leave blank for no limit.</small>
+              </div>
+
+              <div class="control-group" *ngIf="supportsDateGranularity">
+                <label for="dateGranularity">Date granularity</label>
+                <ng-select
+                  labelForId="dateGranularity"
+                  #ssSel
+                  class="ss-select"
+                  [class.is-open]="!!ssSel.isOpen?.()"
+                  appendTo="body"
+                  ngClass="ss-dropdown-panel"
+                  [items]="dateGranularityOptions"
+                  bindLabel="label"
+                  bindValue="value"
+                  [clearable]="false"
+                  [searchable]="false"
+                  [(ngModel)]="dateGranularity"
+                  (ngModelChange)="onChartOptionsChange()"
+                ></ng-select>
+                <small class="control-hint">Buckets the X-axis dates before aggregating.</small>
+              </div>
+            </div>
+
+            <div
+              class="control-row advanced-options-row"
+              *ngIf="supportsTooltipColumns || supportsReferenceLine || supportsComparison"
+            >
+              <div class="control-group" *ngIf="supportsTooltipColumns">
+                <label for="tooltipColumns">Tooltip columns</label>
+                <ng-select
+                  labelForId="tooltipColumns"
+                  #ssSel
+                  class="ss-select"
+                  [class.is-open]="!!ssSel.isOpen?.()"
+                  appendTo="body"
+                  ngClass="ss-dropdown-panel"
+                  [items]="tooltipColumnOptions"
+                  bindLabel="name"
+                  bindValue="name"
+                  [multiple]="true"
+                  [closeOnSelect]="false"
+                  [clearable]="true"
+                  [searchable]="true"
+                  placeholder="None"
+                  [(ngModel)]="tooltipColumns"
+                  (ngModelChange)="onChartOptionsChange()"
+                ></ng-select>
+                <small class="control-hint">Extra columns shown on hover.</small>
+              </div>
+
+              <div class="control-group" *ngIf="supportsReferenceLine">
+                <label for="referenceValue">Reference value</label>
+                <input
+                  id="referenceValue"
+                  type="number"
+                  [(ngModel)]="referenceValue"
+                  (ngModelChange)="onChartOptionsChange()"
+                  placeholder="No reference line"
+                />
+                <small class="control-hint">Draws a horizontal target line at this value.</small>
+              </div>
+
+              <div class="control-group" *ngIf="supportsComparison">
+                <label for="comparisonColumn">Comparison column</label>
+                <ng-select
+                  labelForId="comparisonColumn"
+                  #ssSel
+                  class="ss-select"
+                  [class.is-open]="!!ssSel.isOpen?.()"
+                  appendTo="body"
+                  ngClass="ss-dropdown-panel"
+                  [items]="numericColumns"
+                  bindLabel="name"
+                  bindValue="name"
+                  [clearable]="true"
+                  [searchable]="true"
+                  placeholder="None"
+                  [ngModel]="comparisonColumn || null"
+                  (ngModelChange)="comparisonColumn = $event || ''; onChartOptionsChange()"
+                  (clear)="comparisonColumn = ''; onChartOptionsChange()"
+                ></ng-select>
+                <small class="control-hint">Previous-period column for KPI deltas.</small>
               </div>
             </div>
 
@@ -630,6 +816,140 @@
                 (ngModelChange)="onStyleChange()"
               />
             </div>
+          </div>
+
+          <div class="tooltip-section" *ngIf="isEChartsPreview">
+            <div class="tooltip-section-header">
+              <h3>Tooltip</h3>
+              <label class="tooltip-toggle">
+                <input type="checkbox" [(ngModel)]="chartStyle.tooltipEnabled" (ngModelChange)="onStyleChange()" />
+                Enabled
+              </label>
+            </div>
+
+            <ng-container *ngIf="chartStyle.tooltipEnabled">
+              <div class="tooltip-presets">
+                <button
+                  type="button"
+                  *ngFor="let preset of tooltipPresets"
+                  class="tooltip-preset"
+                  [class.active]="chartStyle.tooltipBackground === preset.background"
+                  [style.background-color]="preset.background"
+                  [style.color]="preset.textColor"
+                  [style.border-color]="preset.borderColor"
+                  (click)="applyTooltipPreset(preset.key)"
+                  [title]="preset.label"
+                >
+                  {{ preset.label }}
+                </button>
+              </div>
+
+              <div class="styling-row">
+                <div class="control-group">
+                  <label for="tooltipTrigger">Trigger</label>
+                  <ng-select
+                    labelForId="tooltipTrigger"
+                    #ssSel
+                    class="ss-select"
+                    [class.is-open]="!!ssSel.isOpen?.()"
+                    appendTo="body"
+                    ngClass="ss-dropdown-panel"
+                    [items]="tooltipTriggers"
+                    bindLabel="label"
+                    bindValue="value"
+                    [clearable]="false"
+                    [searchable]="false"
+                    [(ngModel)]="chartStyle.tooltipTrigger"
+                    (ngModelChange)="onStyleChange()"
+                  ></ng-select>
+                </div>
+
+                <div class="control-group" *ngIf="resolveCurrentTooltipTrigger() === 'axis'">
+                  <label for="axisPointer">Axis pointer</label>
+                  <ng-select
+                    labelForId="axisPointer"
+                    #ssSel
+                    class="ss-select"
+                    [class.is-open]="!!ssSel.isOpen?.()"
+                    appendTo="body"
+                    ngClass="ss-dropdown-panel"
+                    [items]="axisPointerStyles"
+                    bindLabel="label"
+                    bindValue="value"
+                    [clearable]="false"
+                    [searchable]="false"
+                    [(ngModel)]="chartStyle.tooltipAxisPointer"
+                    (ngModelChange)="onStyleChange()"
+                  ></ng-select>
+                </div>
+              </div>
+
+              <div class="styling-row tooltip-colors-row">
+                <div class="control-group">
+                  <label for="tooltipBg">Background</label>
+                  <div class="color-input-wrap">
+                    <input type="color" id="tooltipBg" [(ngModel)]="chartStyle.tooltipBackground" (ngModelChange)="onStyleChange()" />
+                    <input type="text" class="color-hex" [(ngModel)]="chartStyle.tooltipBackground" (ngModelChange)="onStyleChange()" />
+                  </div>
+                </div>
+                <div class="control-group">
+                  <label for="tooltipText">Text color</label>
+                  <div class="color-input-wrap">
+                    <input type="color" id="tooltipText" [(ngModel)]="chartStyle.tooltipTextColor" (ngModelChange)="onStyleChange()" />
+                    <input type="text" class="color-hex" [(ngModel)]="chartStyle.tooltipTextColor" (ngModelChange)="onStyleChange()" />
+                  </div>
+                </div>
+                <div class="control-group">
+                  <label for="tooltipBorder">Border</label>
+                  <div class="color-input-wrap">
+                    <input type="color" id="tooltipBorder" [(ngModel)]="chartStyle.tooltipBorderColor" (ngModelChange)="onStyleChange()" />
+                    <input type="text" class="color-hex" [(ngModel)]="chartStyle.tooltipBorderColor" (ngModelChange)="onStyleChange()" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="styling-row">
+                <div class="control-group">
+                  <label for="tooltipRadius">Corner radius (px)</label>
+                  <input
+                    id="tooltipRadius"
+                    type="number"
+                    min="0"
+                    max="24"
+                    step="1"
+                    [(ngModel)]="chartStyle.tooltipBorderRadius"
+                    (ngModelChange)="onStyleChange()"
+                  />
+                </div>
+                <div class="control-group">
+                  <label for="tooltipFontSize">Font size (px)</label>
+                  <input
+                    id="tooltipFontSize"
+                    type="number"
+                    min="9"
+                    max="20"
+                    step="1"
+                    [(ngModel)]="chartStyle.tooltipFontSize"
+                    (ngModelChange)="onStyleChange()"
+                  />
+                </div>
+              </div>
+
+              <div class="tooltip-preview-wrap">
+                <small class="control-hint">Preview:</small>
+                <div
+                  class="tooltip-preview-bubble"
+                  [style.background-color]="chartStyle.tooltipBackground"
+                  [style.color]="chartStyle.tooltipTextColor"
+                  [style.border-color]="chartStyle.tooltipBorderColor"
+                  [style.border-radius.px]="chartStyle.tooltipBorderRadius"
+                  [style.font-size.px]="chartStyle.tooltipFontSize"
+                >
+                  <strong>Sample Category</strong><br/>
+                  <span class="tooltip-marker"></span> Series A: 12,450
+                </div>
+              </div>
+            </ng-container>
           </div>
 
           <div class="control-group" *ngIf="isKpiPreview">
