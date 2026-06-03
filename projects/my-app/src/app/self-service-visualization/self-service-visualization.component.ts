@@ -10,13 +10,42 @@ import {
   ViewChildren,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { MatStepperModule } from '@angular/material/stepper';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { NgSelectModule } from '@ng-select/ng-select';
 import * as echarts from 'echarts';
 
-type SupportedChartType = 'bar-chart' | 'line-chart' | 'pie-chart' | 'donut-chart' | 'scatter-plot';
+type SupportedChartType = string;
 type ColumnType = 'string' | 'number' | 'date' | 'boolean' | 'empty';
 type MappingKey = 'xAxis' | 'yAxis' | 'category' | 'value';
 type SupportedFileType = 'csv' | 'excel';
-type AggregationType = 'sum' | 'avg' | 'count' | 'min' | 'max';
+type ChartPreviewKind =
+  | 'axis-bar'
+  | 'axis-line'
+  | 'horizontal-bar'
+  | 'area'
+  | 'pie'
+  | 'donut'
+  | 'treemap'
+  | 'scatter'
+  | 'kpi'
+  | 'table';
+type NumberFormat = 'plain' | 'thousands' | 'percent' | 'currency';
+type LegendPosition = 'top' | 'bottom' | 'left' | 'right';
+type LabelMode = 'value' | 'percent' | 'name-value' | 'name-percent';
+type AggregationType =
+  | 'sum'
+  | 'avg'
+  | 'count'
+  | 'distinctCount'
+  | 'min'
+  | 'max'
+  | 'median'
+  | 'range'
+  | 'first'
+  | 'last'
+  | string;
 
 interface DatasetColumn {
   name: string;
@@ -27,6 +56,8 @@ interface ChartTypeOption {
   label: string;
   value: SupportedChartType;
   requiredMappings: MappingKey[];
+  previewKind: ChartPreviewKind;
+  supportsAggregation: boolean;
 }
 
 interface UploadedDataset {
@@ -34,6 +65,21 @@ interface UploadedDataset {
   sourceType: SupportedFileType;
   columns: DatasetColumn[];
   rows: Record<string, string>[];
+}
+
+interface ChartStyle {
+  titleOverride: string;
+  showLegend: boolean;
+  legendPosition: LegendPosition;
+  showLabels: boolean;
+  labelMode: LabelMode;
+  palette: string;
+  xAxisLabel: string;
+  yAxisLabel: string;
+  numberFormat: NumberFormat;
+  decimals: number;
+  comparisonValue: number | null;
+  tableRowLimit: number;
 }
 
 interface SavedSelfServiceChart {
@@ -44,6 +90,8 @@ interface SavedSelfServiceChart {
   chartType: SupportedChartType;
   aggregation: AggregationType;
   mapping: Partial<Record<MappingKey, string>>;
+  seriesField?: string;
+  style?: ChartStyle;
   filterKey: string;
   filterListener: string[];
   filterListenerCustom?: string[];
@@ -55,11 +103,36 @@ interface DashboardDraftItem {
   id: string;
   chartId: string;
   addedAt: string;
+  colSpan?: number;
+  filterKeyOverride?: string;
+  listenerItemIds?: string[];
 }
+
+interface ActiveCrossFilter {
+  sourceChartId: string;
+  sourceItemId: string;
+  filterKey: string;
+  filterValues: string[];
+}
+
+interface GlobalFilter {
+  key: string;
+  label: string;
+  isMultiSelect: boolean;
+  parentKey?: string;
+}
+
+interface DashboardLayout {
+  columns: number;
+}
+
+type DashboardStatus = 'draft' | 'published';
 
 interface DashboardDraftState {
   name: string;
   items: DashboardDraftItem[];
+  globalFilters?: GlobalFilter[];
+  layout?: DashboardLayout;
 }
 
 interface SavedSelfServiceDashboard {
@@ -68,6 +141,10 @@ interface SavedSelfServiceDashboard {
   createdAt: string;
   updatedAt: string;
   items: DashboardDraftItem[];
+  globalFilters?: GlobalFilter[];
+  layout?: DashboardLayout;
+  status?: DashboardStatus;
+  publishedAt?: string;
   config: Record<string, unknown>;
 }
 
@@ -76,10 +153,55 @@ interface DashboardCard {
   chart: SavedSelfServiceChart;
 }
 
+interface ComputedColumn {
+  name: string;
+  expression: string;
+}
+
+interface CustomAggregation {
+  key: string;
+  label: string;
+  expression: string;
+}
+
+interface ComputationVersion {
+  expression: string;
+  label?: string;
+  savedAt: string;
+}
+
+interface LibraryComputation {
+  id: string;
+  kind: 'column' | 'aggregation';
+  name: string;
+  label?: string;
+  expression: string;
+  description?: string;
+  createdAt: string;
+  updatedAt: string;
+  versions: ComputationVersion[];
+}
+
+interface FormulaTemplate {
+  id: string;
+  label: string;
+  kind: 'column' | 'aggregation';
+  category: 'Sum' | 'Average' | 'Count' | 'Percentage' | 'Ratio' | 'Derived';
+  description: string;
+  defaultName: string;
+  expressionTemplate: string;
+}
+
+interface DatasetFormulas {
+  computedColumns: ComputedColumn[];
+  rowFilter: string;
+  customAggregations: CustomAggregation[];
+}
+
 @Component({
   selector: 'app-self-service-visualization',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, MatStepperModule, MatButtonModule, MatIconModule, NgSelectModule],
   templateUrl: './self-service-visualization.component.html',
   styleUrl: './self-service-visualization.component.scss',
 })
@@ -92,40 +214,155 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
   private static readonly SAVED_CHARTS_STORAGE_KEY = 'dvm.selfService.savedCharts';
   private static readonly DASHBOARD_DRAFT_STORAGE_KEY = 'dvm.selfService.dashboardDraft';
   private static readonly SAVED_DASHBOARDS_STORAGE_KEY = 'dvm.selfService.savedDashboards';
+  private static readonly DATASET_FORMULAS_STORAGE_KEY = 'dvm.selfService.datasetFormulas';
+  private static readonly COMPUTATION_LIBRARY_STORAGE_KEY = 'dvm.selfService.computationLibrary';
 
-  readonly chartTypes: ChartTypeOption[] = [
-    { label: 'Bar Chart', value: 'bar-chart', requiredMappings: ['xAxis', 'yAxis'] },
-    { label: 'Line Chart', value: 'line-chart', requiredMappings: ['xAxis', 'yAxis'] },
-    { label: 'Pie Chart', value: 'pie-chart', requiredMappings: ['category', 'value'] },
-    { label: 'Donut Chart', value: 'donut-chart', requiredMappings: ['category', 'value'] },
-    { label: 'Scatter Plot', value: 'scatter-plot', requiredMappings: ['xAxis', 'yAxis'] },
-  ];
+  chartTypes: ChartTypeOption[] = [];
 
   readonly maxPreviewRows = 5;
   readonly maxRowsForPoc = 10000;
-  readonly aggregations: Array<{ label: string; value: AggregationType }> = [
+  readonly builtinAggregations: Array<{ label: string; value: AggregationType }> = [
     { label: 'Sum', value: 'sum' },
     { label: 'Average', value: 'avg' },
     { label: 'Count', value: 'count' },
+    { label: 'Distinct Count', value: 'distinctCount' },
     { label: 'Minimum', value: 'min' },
     { label: 'Maximum', value: 'max' },
+    { label: 'Median', value: 'median' },
+    { label: 'Range (max - min)', value: 'range' },
+    { label: 'First', value: 'first' },
+    { label: 'Last', value: 'last' }
   ];
 
-  selectedChartType: SupportedChartType = 'bar-chart';
+  // Nullable on purpose: ng-select v15 expects null (not '') when nothing is
+  // selected, otherwise the clear (X) button gets stuck in a CD round-trip
+  // where Angular pushes '' back to ng-select, which re-coerces to null, and
+  // the displayed value never actually clears.
+  selectedChartType: SupportedChartType | null = null;
+
+  // Object-form mirror of selectedChartType for ng-select binding. ng-select
+  // v15 has a bug where bindValue + ngModel doesn't always sync null on clear
+  // (the inner value-container keeps displaying the old label). Binding the
+  // full ChartTypeOption object via [(ngModel)] sidesteps the lookup, and we
+  // keep selectedChartType in sync from this setter.
+  private _selectedChartTypeOption: ChartTypeOption | null = null;
+  get selectedChartTypeOption(): ChartTypeOption | null { return this._selectedChartTypeOption; }
+  set selectedChartTypeOption(option: ChartTypeOption | null) {
+    this._selectedChartTypeOption = option;
+    this.selectedChartType = option?.value ?? null;
+  }
+
   selectedAggregation: AggregationType = 'sum';
   dataset?: UploadedDataset;
   mapping: Partial<Record<MappingKey, string>> = {};
+  seriesField = '';
+  chartStyle: ChartStyle = this.createDefaultStyle();
   chartName = '';
   filterKey = '';
   filterListener: string[] = [];
   filterListenerCustom: string[] = [];
   filterListenerCustomText = '';
+
+  readonly palettes: Array<{ key: string; label: string; colors: string[] }> = [
+    { key: 'default', label: 'Default', colors: ['#1f6feb', '#0f9f8f', '#8657d6', '#f59e0b', '#ef4444', '#10b981', '#3b82f6', '#ec4899'] },
+    { key: 'warm', label: 'Warm', colors: ['#ef4444', '#f97316', '#f59e0b', '#eab308', '#dc2626', '#b45309', '#9333ea', '#c026d3'] },
+    { key: 'cool', label: 'Cool', colors: ['#0ea5e9', '#06b6d4', '#0891b2', '#0284c7', '#2563eb', '#1d4ed8', '#4f46e5', '#7c3aed'] },
+    { key: 'vibrant', label: 'Vibrant', colors: ['#ec4899', '#06b6d4', '#10b981', '#f59e0b', '#8b5cf6', '#ef4444', '#0ea5e9', '#84cc16'] },
+    { key: 'monochrome', label: 'Monochrome', colors: ['#1e293b', '#334155', '#475569', '#64748b', '#94a3b8', '#cbd5e1', '#0f172a', '#020617'] },
+  ];
+  readonly numberFormats: Array<{ value: NumberFormat; label: string }> = [
+    { value: 'plain', label: 'Plain (1234)' },
+    { value: 'thousands', label: 'Thousands (1,234)' },
+    { value: 'percent', label: 'Percent (12%)' },
+    { value: 'currency', label: 'Currency ($1,234)' },
+  ];
+  readonly legendPositions: Array<{ value: LegendPosition; label: string }> = [
+    { value: 'top', label: 'Top' },
+    { value: 'bottom', label: 'Bottom' },
+    { value: 'left', label: 'Left' },
+    { value: 'right', label: 'Right' },
+  ];
+  readonly labelModes: Array<{ value: LabelMode; label: string }> = [
+    { value: 'value', label: 'Value' },
+    { value: 'percent', label: 'Percent' },
+    { value: 'name-value', label: 'Name + Value' },
+    { value: 'name-percent', label: 'Name + Percent' },
+  ];
+  computedColumns: ComputedColumn[] = [];
+  rowFilter = '';
+  customAggregations: CustomAggregation[] = [];
+  newColumnName = '';
+  newColumnExpression = '';
+  newColumnError = '';
+  rowFilterError = '';
+  newAggregationLabel = '';
+  newAggregationExpression = '';
+  newAggregationError = '';
+  computationLibrary: LibraryComputation[] = [];
+  showLibraryPanel = false;
+  editingComputedColumn: string | null = null;
+  editingComputedColumnName = '';
+  editingComputedColumnExpression = '';
+  editingComputedColumnError = '';
+  editingAggregation: string | null = null;
+  editingAggregationLabel = '';
+  editingAggregationExpression = '';
+  editingAggregationError = '';
+  viewingVersionsId: string | null = null;
+  deamSyncMessage = '';
+
+  readonly formulaTemplates: FormulaTemplate[] = [
+    { id: 'sum', label: 'Sum', kind: 'aggregation', category: 'Sum', description: 'Sum of a column within each group', defaultName: 'Total', expressionTemplate: 'sum([Column])' },
+    { id: 'avg', label: 'Average', kind: 'aggregation', category: 'Average', description: 'Average of a column within each group', defaultName: 'Average', expressionTemplate: 'avg([Column])' },
+    { id: 'count', label: 'Count', kind: 'aggregation', category: 'Count', description: 'Row count within each group', defaultName: 'Count', expressionTemplate: 'count([Column])' },
+    { id: 'distinct-count', label: 'Distinct Count', kind: 'aggregation', category: 'Count', description: 'Distinct row count within each group', defaultName: 'Distinct count', expressionTemplate: 'distinctCount([Column])' },
+    { id: 'pct-of-total', label: 'Percentage', kind: 'aggregation', category: 'Percentage', description: 'Group share as percent', defaultName: 'Share %', expressionTemplate: '(sum([Column]) / sum([TotalColumn])) * 100' },
+    { id: 'ratio', label: 'Ratio', kind: 'aggregation', category: 'Ratio', description: 'Ratio of two sums', defaultName: 'Ratio', expressionTemplate: 'sum([Numerator]) / sum([Denominator])' },
+    { id: 'derived-margin', label: 'Margin', kind: 'column', category: 'Derived', description: 'Row-level margin %', defaultName: 'Margin', expressionTemplate: '([Profit] / [Revenue]) * 100' },
+    { id: 'derived-diff', label: 'Diff', kind: 'column', category: 'Derived', description: 'Row-level difference', defaultName: 'Diff', expressionTemplate: '[ColumnA] - [ColumnB]' },
+    { id: 'derived-pct', label: 'Percent of', kind: 'column', category: 'Percentage', description: 'Row-level percentage of two columns', defaultName: 'Percent', expressionTemplate: '([Part] / [Whole]) * 100' },
+    { id: 'derived-concat', label: 'Concat', kind: 'column', category: 'Derived', description: 'Concatenate two text columns', defaultName: 'Concat', expressionTemplate: 'concat([First], " - ", [Second])' },
+  ];
+
+  private rawDataset?: UploadedDataset;
+  private currentFileName = '';
   dashboardName = 'Untitled dashboard';
   savedCharts: SavedSelfServiceChart[] = [];
   savedDashboards: SavedSelfServiceDashboard[] = [];
   dashboardItems: DashboardDraftItem[] = [];
+  dashboardGlobalFilters: GlobalFilter[] = [];
+  dashboardColumns = 3;
+  dashboardStatus: DashboardStatus = 'draft';
+  dashboardPublishedAt: string | null = null;
+  activeGlobalFilters: Record<string, string[]> = {};
+  newGlobalFilterLabel = '';
+  newGlobalFilterKey = '';
+  newGlobalFilterMultiSelect = true;
+  newGlobalFilterParentKey = '';
+  newGlobalFilterError = '';
   activeSavedChartId = '';
   activeSavedDashboardId = '';
+  viewMode: 'data' | 'charts' | 'dashboards' = 'data';
+  readonly columnSpanOptions: Array<{ value: number; label: string }> = [
+    { value: 1, label: '1 col' },
+    { value: 2, label: '2 cols' },
+    { value: 3, label: '3 cols' },
+    { value: 4, label: 'Full width' },
+  ];
+  readonly dashboardColumnOptions: number[] = [1, 2, 3, 4];
+
+  // ng-select v15 disables options via a `disabled` field on the item itself
+  // (the older [isOptionDisabled] callback was removed). Cached per dashboardColumns
+  // value so we don't allocate a new array on every change-detection cycle.
+  private spanOptionsCache?: { columns: number; options: Array<{ value: number; label: string; disabled: boolean }> };
+  get spanOptionsForCurrentGrid(): Array<{ value: number; label: string; disabled: boolean }> {
+    if (this.spanOptionsCache && this.spanOptionsCache.columns === this.dashboardColumns) {
+      return this.spanOptionsCache.options;
+    }
+    const options = this.columnSpanOptions.map((o) => ({ ...o, disabled: o.value > this.dashboardColumns }));
+    this.spanOptionsCache = { columns: this.dashboardColumns, options };
+    return options;
+  }
   errorMessage = '';
   validationMessage = '';
   saveMessage = '';
@@ -135,7 +372,8 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
   private chart?: echarts.ECharts;
   private dashboardCharts = new Map<string, echarts.ECharts>();
   private dashboardRenderTimer?: ReturnType<typeof setTimeout>;
-  private activeFilter: { sourceChartId: string; filterKey: string; filterValue: string } | null = null;
+  private activeCrossFilters = new Map<string, ActiveCrossFilter>();
+  expandedListenerEditor: string | null = null;
 
   get selectedChart(): ChartTypeOption {
     return this.chartTypes.find((item) => item.value === this.selectedChartType) || this.chartTypes[0];
@@ -162,7 +400,7 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
   }
 
   get showAggregationControl(): boolean {
-    return this.selectedChartType !== 'scatter-plot';
+    return !!this.selectedChart?.supportsAggregation;
   }
 
   get canSaveChart(): boolean {
@@ -187,20 +425,116 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
     return this.savedCharts.find((chart) => chart.id === this.activeSavedChartId);
   }
 
+  // ng-select v15 uses signal-based inputs and resets internal state when the
+  // [items] reference changes. The previous implementation returned a new array
+  // from .filter() on every change-detection tick, which made the dropdown reset
+  // mid-click and swallow option selection. Cache by source-array identity so we
+  // return the same reference until dataset.columns is rebuilt.
+  private _numericColumnsCache?: { source: DatasetColumn[]; result: DatasetColumn[] };
+  private _categoryColumnsCache?: { source: DatasetColumn[]; result: DatasetColumn[] };
+
   get numericColumns(): DatasetColumn[] {
-    return (this.dataset?.columns || []).filter((column) => column.type === 'number');
+    const source = this.dataset?.columns;
+    if (!source) return [];
+    if (this._numericColumnsCache?.source === source) return this._numericColumnsCache.result;
+    const result = source.filter((column) => column.type === 'number');
+    this._numericColumnsCache = { source, result };
+    return result;
   }
 
   get categoryColumns(): DatasetColumn[] {
-    return (this.dataset?.columns || []).filter((column) => column.type !== 'empty');
+    const source = this.dataset?.columns;
+    if (!source) return [];
+    if (this._categoryColumnsCache?.source === source) return this._categoryColumnsCache.result;
+    const result = source.filter((column) => column.type !== 'empty');
+    this._categoryColumnsCache = { source, result };
+    return result;
+  }
+
+  get currentPreviewKind(): ChartPreviewKind {
+    return this.selectedChart?.previewKind || 'axis-bar';
+  }
+
+  get isKpiPreview(): boolean { return this.currentPreviewKind === 'kpi'; }
+  get isTablePreview(): boolean { return this.currentPreviewKind === 'table'; }
+  get isEChartsPreview(): boolean { return !this.isKpiPreview && !this.isTablePreview; }
+
+  get supportsSeriesField(): boolean {
+    const kind = this.currentPreviewKind;
+    return kind === 'axis-bar' || kind === 'axis-line' || kind === 'area' || kind === 'horizontal-bar' || kind === 'scatter';
+  }
+
+  get supportsStylingPanel(): boolean {
+    return !!this.dataset;
+  }
+
+  get kpiBuilderDisplay(): { value: string; label: string; comparisonText: string; comparisonDirection: 'up' | 'down' | 'flat' } {
+    const style = this.chartStyle;
+    if (!this.dataset || !this.mapping.value) {
+      return { value: '—', label: this.chartName || 'KPI', comparisonText: '', comparisonDirection: 'flat' };
+    }
+    const numbers = this.dataset.rows.map((row) => this.toNumber(row[this.mapping.value!]));
+    const raw = this.aggregateValues(numbers, this.selectedAggregation);
+    const value = this.formatNumber(raw, style);
+    let comparisonText = '';
+    let comparisonDirection: 'up' | 'down' | 'flat' = 'flat';
+    if (style.comparisonValue != null && Number.isFinite(style.comparisonValue)) {
+      const target = Number(style.comparisonValue);
+      const delta = raw - target;
+      const pct = target !== 0 ? (delta / target) * 100 : 0;
+      comparisonDirection = delta > 0 ? 'up' : delta < 0 ? 'down' : 'flat';
+      const sign = delta > 0 ? '+' : '';
+      comparisonText = `${sign}${pct.toFixed(1)}% vs ${this.formatNumber(target, style)}`;
+    }
+    return {
+      value,
+      label: style.titleOverride || this.chartName || this.mapping.value,
+      comparisonText,
+      comparisonDirection,
+    };
+  }
+
+  get tableBuilderDisplay(): { columns: DatasetColumn[]; rows: Record<string, string>[] } {
+    if (!this.dataset) {
+      return { columns: [], rows: [] };
+    }
+    const limit = Math.max(1, Math.floor(this.chartStyle.tableRowLimit || 50));
+    return { columns: this.dataset.columns, rows: this.dataset.rows.slice(0, limit) };
+  }
+
+  get currentPaletteColors(): string[] {
+    return this.getPaletteColors(this.chartStyle.palette);
   }
 
   get availableListenerCharts(): SavedSelfServiceChart[] {
     return this.savedCharts;
   }
 
+  // Cached so ng-select [items] doesn't get a new reference every change-detection tick.
+  // Rebuilt only when builtinAggregations or customAggregations changes identity.
+  private _aggregationsCache?: {
+    builtin: Array<{ label: string; value: AggregationType }>;
+    custom: CustomAggregation[];
+    result: Array<{ label: string; value: AggregationType; custom?: boolean }>;
+  };
+
+  get aggregations(): Array<{ label: string; value: AggregationType; custom?: boolean }> {
+    if (
+      this._aggregationsCache?.builtin === this.builtinAggregations &&
+      this._aggregationsCache?.custom === this.customAggregations
+    ) {
+      return this._aggregationsCache.result;
+    }
+    const result = [
+      ...this.builtinAggregations,
+      ...this.customAggregations.map((agg) => ({ label: `${agg.label} (custom)`, value: agg.key, custom: true })),
+    ];
+    this._aggregationsCache = { builtin: this.builtinAggregations, custom: this.customAggregations, result };
+    return result;
+  }
+
   get sourceCategoryColumn(): string {
-    if (this.selectedChartType === 'pie-chart' || this.selectedChartType === 'donut-chart') {
+    if (this.selectedChart?.requiredMappings.includes('category')) {
       return this.mapping.category || '';
     }
     return this.mapping.xAxis || '';
@@ -235,10 +569,49 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
   }
 
   ngOnInit(): void {
+    this.loadChartTypes();
     this.loadSavedCharts();
     this.loadSavedDashboards();
     this.loadDashboardDraft();
+    this.loadComputationLibrary();
     this.updateDashboardConfig();
+  }
+
+  private loadChartTypes(): void {
+    // Future: replace with HTTP call to backend chart-type registry.
+    this.chartTypes = [
+      { label: 'Bar Chart', value: 'bar-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true },
+      { label: 'Horizontal Bar Chart', value: 'horizontal-bar-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'horizontal-bar', supportsAggregation: true },
+      { label: 'Stack Bar Chart', value: 'stack-bar-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true },
+      { label: 'Generic Stack Bar Chart', value: 'generic-stack-bar-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true },
+      { label: 'Mixed Stack Bar Chart', value: 'mixed-stackbar-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true },
+      { label: 'Stacked Horizontal Bar Chart', value: 'stacked-horizontal-bar-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'horizontal-bar', supportsAggregation: true },
+      { label: 'Horizontal Bar Chart Segment', value: 'horizontal-bar-chart-segment', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'horizontal-bar', supportsAggregation: true },
+      { label: 'Clustered Bar Chart', value: 'clustered-bar-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true },
+      { label: 'Comparison Bar Chart', value: 'comparison-bar-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true },
+      { label: 'Named Bar Chart with Division', value: 'named-bar-chart-with-division', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true },
+      { label: 'Waterfall Chart', value: 'waterfall-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true },
+      { label: 'Waterfall Stack Chart', value: 'waterfall-stack', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true },
+      { label: 'Line Chart', value: 'line-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-line', supportsAggregation: true },
+      { label: 'Stacked Line Chart', value: 'stacked-line-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-line', supportsAggregation: true },
+      { label: 'Stacked Area Chart', value: 'stacked-area-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'area', supportsAggregation: true },
+      { label: 'Line Column Chart', value: 'line-column-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true },
+      { label: 'Combined Chart', value: 'combined-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true },
+      { label: 'Multi-Level Comparison Chart', value: 'multi-level-comparison-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true },
+      { label: 'Multi-Series Bar-Line Combo Chart', value: 'multi-series-bar-line-combo-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true },
+      { label: 'Bar-Line Chart', value: 'bar-line', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true },
+      { label: 'Multi-Bar Multi-Line Chart', value: 'mbar-mline', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true },
+      { label: 'Gantt Chart', value: 'gantt-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true },
+      { label: 'Pie Chart', value: 'pie-chart', requiredMappings: ['category', 'value'], previewKind: 'pie', supportsAggregation: true },
+      { label: 'Donut Chart', value: 'donut-chart', requiredMappings: ['category', 'value'], previewKind: 'donut', supportsAggregation: true },
+      { label: 'Treemap Chart', value: 'treemap-chart', requiredMappings: ['category', 'value'], previewKind: 'treemap', supportsAggregation: true },
+      { label: 'Scatter Plot', value: 'scatter-plot', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'scatter', supportsAggregation: false },
+      { label: 'Bubble Chart', value: 'bubble-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'scatter', supportsAggregation: false },
+      { label: 'Quadrant Bubble Chart', value: 'quad-bubble-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'scatter', supportsAggregation: false },
+      { label: 'Configurable Multi-Series Scatter Chart', value: 'configurable-multi-series-scatter-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'scatter', supportsAggregation: false },
+      { label: 'KPI Card', value: 'kpi-card', requiredMappings: ['value'], previewKind: 'kpi', supportsAggregation: true },
+      { label: 'Data Table', value: 'data-table', requiredMappings: [], previewKind: 'table', supportsAggregation: false },
+    ];
   }
 
   ngAfterViewInit(): void {
@@ -259,13 +632,26 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
     this.dashboardCharts.clear();
   }
 
+  // Force-null the chart type on (clear). Going through the option setter
+  // keeps both selectedChartTypeOption and selectedChartType in sync.
+  clearChartType(): void {
+    this.selectedChartTypeOption = null;
+    this.onChartTypeChange();
+  }
+
   onChartTypeChange(): void {
     this.mapping = {};
+    this.seriesField = '';
     this.errorMessage = '';
     this.validationMessage = '';
     this.saveMessage = '';
     this.generatedConfig = '';
-    this.chart?.clear();
+    this.chart?.dispose();
+    this.chart = undefined;
+    if (this.dataset) {
+      this.mapping = this.createDefaultMapping();
+      this.renderPreview();
+    }
   }
 
   onFileSelected(event: Event): void {
@@ -279,7 +665,20 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
     this.filterListener = [];
     this.filterListenerCustom = [];
     this.filterListenerCustomText = '';
-    this.chart?.clear();
+    this.computedColumns = [];
+    this.rowFilter = '';
+    this.customAggregations = [];
+    this.newColumnName = '';
+    this.newColumnExpression = '';
+    this.newColumnError = '';
+    this.rowFilterError = '';
+    this.newAggregationLabel = '';
+    this.newAggregationExpression = '';
+    this.newAggregationError = '';
+    this.rawDataset = undefined;
+    this.currentFileName = '';
+    this.chart?.dispose();
+    this.chart = undefined;
 
     if (!file) {
       return;
@@ -297,19 +696,28 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
     const reader = new FileReader();
     reader.onload = async () => {
       try {
+        let parsedDataset: UploadedDataset;
         if (fileType === 'csv') {
           const text = String(reader.result || '');
-          this.dataset = this.createDatasetFromRows(this.parseCsvRows(text), file.name, 'csv');
+          parsedDataset = this.createDatasetFromRows(this.parseCsvRows(text), file.name, 'csv');
         } else {
           const XLSX = await import('xlsx');
-          this.dataset = this.parseExcelDataset(XLSX, reader.result as ArrayBuffer, file.name);
+          parsedDataset = this.parseExcelDataset(XLSX, reader.result as ArrayBuffer, file.name);
         }
+        this.rawDataset = parsedDataset;
+        this.currentFileName = file.name;
+        const savedFormulas = this.loadDatasetFormulas(file.name);
+        this.computedColumns = savedFormulas.computedColumns.map((c) => ({ ...c }));
+        this.rowFilter = savedFormulas.rowFilter;
+        this.customAggregations = savedFormulas.customAggregations.map((a) => ({ ...a }));
+        this.applyDatasetFormulas();
         this.mapping = this.createDefaultMapping();
         this.activeSavedChartId = '';
         this.chartName = this.createDefaultChartName(file.name);
         this.autoDefaultFilterKey();
         this.renderPreview();
       } catch (error) {
+        this.rawDataset = undefined;
         this.dataset = undefined;
         this.errorMessage = error instanceof Error ? error.message : 'Unable to parse the uploaded file.';
       } finally {
@@ -358,6 +766,647 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
     this.onFilterMetadataChange();
   }
 
+  addComputedColumn(): void {
+    const name = this.newColumnName.trim();
+    const expression = this.newColumnExpression.trim();
+    this.newColumnError = '';
+
+    if (!name) { this.newColumnError = 'Column name is required.'; return; }
+    if (!expression) { this.newColumnError = 'Expression is required.'; return; }
+    if (!/^[A-Za-z_][A-Za-z0-9_ ]*$/.test(name)) {
+      this.newColumnError = 'Name must start with a letter or underscore (letters, digits, spaces, underscores only).';
+      return;
+    }
+    const existingColumnNames = (this.rawDataset?.columns || []).map((c) => c.name);
+    if (existingColumnNames.includes(name) || this.computedColumns.some((c) => c.name === name)) {
+      this.newColumnError = `A column named "${name}" already exists.`;
+      return;
+    }
+
+    this.computedColumns = [...this.computedColumns, { name, expression }];
+    this.newColumnName = '';
+    this.newColumnExpression = '';
+    this.applyDatasetFormulas();
+    this.persistDatasetFormulas();
+    this.renderPreview();
+  }
+
+  removeComputedColumn(name: string): void {
+    this.computedColumns = this.computedColumns.filter((c) => c.name !== name);
+    if (this.mapping.xAxis === name) this.mapping.xAxis = '';
+    if (this.mapping.yAxis === name) this.mapping.yAxis = '';
+    if (this.mapping.category === name) this.mapping.category = '';
+    if (this.mapping.value === name) this.mapping.value = '';
+    if (this.filterKey === name) this.filterKey = '';
+    this.applyDatasetFormulas();
+    this.persistDatasetFormulas();
+    this.renderPreview();
+  }
+
+  onRowFilterChange(): void {
+    this.applyDatasetFormulas();
+    this.persistDatasetFormulas();
+    this.renderPreview();
+  }
+
+  addCustomAggregation(): void {
+    const label = this.newAggregationLabel.trim();
+    const expression = this.newAggregationExpression.trim();
+    this.newAggregationError = '';
+
+    if (!label) { this.newAggregationError = 'Label is required.'; return; }
+    if (!expression) { this.newAggregationError = 'Expression is required.'; return; }
+    const key = `custom:${label.replace(/[^A-Za-z0-9_]/g, '_')}`;
+    if (this.customAggregations.some((a) => a.key === key)) {
+      this.newAggregationError = `An aggregation called "${label}" already exists.`;
+      return;
+    }
+    try {
+      this.buildAggregationEvaluator(expression, (this.dataset?.columns || []).map((c) => c.name));
+    } catch (error) {
+      this.newAggregationError = `Invalid expression: ${error instanceof Error ? error.message : 'unknown error'}`;
+      return;
+    }
+
+    this.customAggregations = [...this.customAggregations, { key, label, expression }];
+    this.newAggregationLabel = '';
+    this.newAggregationExpression = '';
+    this.persistDatasetFormulas();
+    this.renderPreview();
+  }
+
+  removeCustomAggregation(key: string): void {
+    this.customAggregations = this.customAggregations.filter((a) => a.key !== key);
+    if (this.selectedAggregation === key) {
+      this.selectedAggregation = 'sum';
+    }
+    this.persistDatasetFormulas();
+    this.renderPreview();
+  }
+
+  beginEditComputedColumn(column: ComputedColumn): void {
+    this.editingComputedColumn = column.name;
+    this.editingComputedColumnName = column.name;
+    this.editingComputedColumnExpression = column.expression;
+    this.editingComputedColumnError = '';
+  }
+
+  cancelEditComputedColumn(): void {
+    this.editingComputedColumn = null;
+    this.editingComputedColumnError = '';
+  }
+
+  saveEditComputedColumn(originalName: string): void {
+    const name = this.editingComputedColumnName.trim();
+    const expression = this.editingComputedColumnExpression.trim();
+    this.editingComputedColumnError = '';
+
+    if (!name) { this.editingComputedColumnError = 'Column name is required.'; return; }
+    if (!expression) { this.editingComputedColumnError = 'Expression is required.'; return; }
+    if (!/^[A-Za-z_][A-Za-z0-9_ ]*$/.test(name)) {
+      this.editingComputedColumnError = 'Name must start with a letter or underscore.';
+      return;
+    }
+    const baseColumnNames = (this.rawDataset?.columns || []).map((c) => c.name);
+    if (name !== originalName) {
+      if (baseColumnNames.includes(name)
+        || this.computedColumns.some((c) => c.name === name)) {
+        this.editingComputedColumnError = `A column named "${name}" already exists.`;
+        return;
+      }
+    }
+
+    this.computedColumns = this.computedColumns.map((c) =>
+      c.name === originalName ? { name, expression } : c,
+    );
+
+    if (name !== originalName) {
+      if (this.mapping.xAxis === originalName) this.mapping.xAxis = name;
+      if (this.mapping.yAxis === originalName) this.mapping.yAxis = name;
+      if (this.mapping.category === originalName) this.mapping.category = name;
+      if (this.mapping.value === originalName) this.mapping.value = name;
+      if (this.filterKey === originalName) this.filterKey = name;
+    }
+
+    this.editingComputedColumn = null;
+    this.applyDatasetFormulas();
+    this.persistDatasetFormulas();
+    this.syncLibraryEntryIfLinked('column', originalName, { name, expression });
+    this.renderPreview();
+  }
+
+  beginEditAggregation(agg: CustomAggregation): void {
+    this.editingAggregation = agg.key;
+    this.editingAggregationLabel = agg.label;
+    this.editingAggregationExpression = agg.expression;
+    this.editingAggregationError = '';
+  }
+
+  cancelEditAggregation(): void {
+    this.editingAggregation = null;
+    this.editingAggregationError = '';
+  }
+
+  saveEditAggregation(originalKey: string): void {
+    const label = this.editingAggregationLabel.trim();
+    const expression = this.editingAggregationExpression.trim();
+    this.editingAggregationError = '';
+
+    if (!label) { this.editingAggregationError = 'Label is required.'; return; }
+    if (!expression) { this.editingAggregationError = 'Expression is required.'; return; }
+
+    try {
+      this.buildAggregationEvaluator(expression, (this.dataset?.columns || []).map((c) => c.name));
+    } catch (error) {
+      this.editingAggregationError = `Invalid expression: ${error instanceof Error ? error.message : 'unknown error'}`;
+      return;
+    }
+
+    this.customAggregations = this.customAggregations.map((a) =>
+      a.key === originalKey ? { ...a, label, expression } : a,
+    );
+
+    this.editingAggregation = null;
+    this.persistDatasetFormulas();
+    this.syncLibraryEntryIfLinked('aggregation', originalKey, { label, expression });
+    this.renderPreview();
+  }
+
+  applyTemplate(template: FormulaTemplate): void {
+    if (template.kind === 'column') {
+      this.newColumnName = template.defaultName;
+      this.newColumnExpression = template.expressionTemplate;
+      this.newColumnError = '';
+    } else {
+      this.newAggregationLabel = template.defaultName;
+      this.newAggregationExpression = template.expressionTemplate;
+      this.newAggregationError = '';
+    }
+  }
+
+  toggleLibraryPanel(): void {
+    this.showLibraryPanel = !this.showLibraryPanel;
+    if (this.showLibraryPanel && this.computationLibrary.length === 0) {
+      this.loadComputationLibrary();
+    }
+  }
+
+  saveColumnToLibrary(column: ComputedColumn): void {
+    const existing = this.computationLibrary.find(
+      (entry) => entry.kind === 'column' && entry.name === column.name,
+    );
+    const now = new Date().toISOString();
+    if (existing) {
+      if (existing.expression === column.expression) {
+        this.saveMessage = `"${column.name}" is already in the library and unchanged.`;
+        return;
+      }
+      existing.versions = [
+        ...(existing.versions || []),
+        { expression: existing.expression, savedAt: existing.updatedAt },
+      ];
+      existing.expression = column.expression;
+      existing.updatedAt = now;
+      this.persistComputationLibrary();
+      this.propagateLibraryColumnUpdate(existing);
+      this.saveMessage = `Library updated: "${column.name}" → v${existing.versions.length + 1}.`;
+    } else {
+      const entry: LibraryComputation = {
+        id: this.createId(),
+        kind: 'column',
+        name: column.name,
+        expression: column.expression,
+        createdAt: now,
+        updatedAt: now,
+        versions: [],
+      };
+      this.computationLibrary = [entry, ...this.computationLibrary];
+      this.persistComputationLibrary();
+      this.saveMessage = `Saved "${column.name}" to library.`;
+    }
+  }
+
+  saveAggregationToLibrary(agg: CustomAggregation): void {
+    const existing = this.computationLibrary.find(
+      (entry) => entry.kind === 'aggregation' && entry.name === agg.key,
+    );
+    const now = new Date().toISOString();
+    if (existing) {
+      if (existing.expression === agg.expression && existing.label === agg.label) {
+        this.saveMessage = `"${agg.label}" is already in the library and unchanged.`;
+        return;
+      }
+      existing.versions = [
+        ...(existing.versions || []),
+        { expression: existing.expression, label: existing.label, savedAt: existing.updatedAt },
+      ];
+      existing.expression = agg.expression;
+      existing.label = agg.label;
+      existing.updatedAt = now;
+      this.persistComputationLibrary();
+      this.saveMessage = `Library updated: "${agg.label}" → v${existing.versions.length + 1}.`;
+    } else {
+      const entry: LibraryComputation = {
+        id: this.createId(),
+        kind: 'aggregation',
+        name: agg.key,
+        label: agg.label,
+        expression: agg.expression,
+        createdAt: now,
+        updatedAt: now,
+        versions: [],
+      };
+      this.computationLibrary = [entry, ...this.computationLibrary];
+      this.persistComputationLibrary();
+      this.saveMessage = `Saved "${agg.label}" to library.`;
+    }
+  }
+
+  applyLibraryEntry(entry: LibraryComputation): void {
+    if (!this.dataset && entry.kind === 'column') {
+      this.saveMessage = 'Upload a dataset before applying library computations.';
+      return;
+    }
+    if (entry.kind === 'column') {
+      const existing = this.computedColumns.find((c) => c.name === entry.name);
+      if (existing) {
+        this.computedColumns = this.computedColumns.map((c) =>
+          c.name === entry.name ? { name: entry.name, expression: entry.expression } : c,
+        );
+        this.saveMessage = `Re-applied "${entry.name}" from library.`;
+      } else {
+        const baseColumnNames = (this.rawDataset?.columns || []).map((c) => c.name);
+        if (baseColumnNames.includes(entry.name)) {
+          this.saveMessage = `Column "${entry.name}" already exists in the dataset.`;
+          return;
+        }
+        this.computedColumns = [...this.computedColumns, { name: entry.name, expression: entry.expression }];
+        this.saveMessage = `Applied "${entry.name}" from library.`;
+      }
+      this.applyDatasetFormulas();
+      this.persistDatasetFormulas();
+      this.renderPreview();
+    } else {
+      const existing = this.customAggregations.find((a) => a.key === entry.name);
+      if (existing) {
+        this.customAggregations = this.customAggregations.map((a) =>
+          a.key === entry.name ? { ...a, label: entry.label || a.label, expression: entry.expression } : a,
+        );
+      } else {
+        this.customAggregations = [
+          ...this.customAggregations,
+          { key: entry.name, label: entry.label || entry.name, expression: entry.expression },
+        ];
+      }
+      this.persistDatasetFormulas();
+      this.saveMessage = `Applied aggregation "${entry.label || entry.name}" from library.`;
+      this.renderPreview();
+    }
+  }
+
+  removeLibraryEntry(entry: LibraryComputation, event?: Event): void {
+    event?.stopPropagation();
+    if (!window.confirm(`Remove "${entry.label || entry.name}" from the computation library?`)) {
+      return;
+    }
+    this.computationLibrary = this.computationLibrary.filter((e) => e.id !== entry.id);
+    if (this.viewingVersionsId === entry.id) {
+      this.viewingVersionsId = null;
+    }
+    this.persistComputationLibrary();
+    this.saveMessage = `Removed "${entry.label || entry.name}" from library.`;
+  }
+
+  toggleVersions(id: string): void {
+    this.viewingVersionsId = this.viewingVersionsId === id ? null : id;
+  }
+
+  restoreLibraryVersion(entry: LibraryComputation, index: number): void {
+    const version = entry.versions[index];
+    if (!version) return;
+    const now = new Date().toISOString();
+    entry.versions = [
+      ...entry.versions.slice(0, index),
+      ...entry.versions.slice(index + 1),
+      { expression: entry.expression, label: entry.label, savedAt: entry.updatedAt },
+    ];
+    entry.expression = version.expression;
+    if (version.label !== undefined) entry.label = version.label;
+    entry.updatedAt = now;
+    this.persistComputationLibrary();
+    if (entry.kind === 'column') {
+      this.propagateLibraryColumnUpdate(entry);
+    }
+    this.saveMessage = `Restored "${entry.label || entry.name}" from history.`;
+  }
+
+  syncToDeam(): void {
+    this.deamSyncMessage = '';
+    if (!this.dataset) {
+      this.deamSyncMessage = 'Upload a dataset before syncing to DEAM.';
+      return;
+    }
+    const payload = {
+      fileName: this.dataset.fileName,
+      columns: this.dataset.columns,
+      rowCount: this.dataset.rows.length,
+      computedColumns: this.computedColumns,
+      customAggregations: this.customAggregations,
+      rowFilter: this.rowFilter,
+      timestamp: new Date().toISOString(),
+    };
+    // Backend integration (DEAM Upload API) belongs to Task 5.
+    // For now, surface the payload so engineers can wire it up later.
+    // eslint-disable-next-line no-console
+    console.info('[DEAM stub] would POST to /api/deam/upload', payload);
+    this.deamSyncMessage = `Prepared ${this.dataset.rows.length} rows + ${this.computedColumns.length} computed columns for DEAM. (Backend wiring pending — see Task 5.)`;
+  }
+
+  private syncLibraryEntryIfLinked(
+    kind: 'column' | 'aggregation',
+    originalIdentifier: string,
+    next: { name?: string; label?: string; expression: string },
+  ): void {
+    const entry = this.computationLibrary.find(
+      (e) => e.kind === kind && e.name === originalIdentifier,
+    );
+    if (!entry) return;
+    const newName = kind === 'column' ? (next.name || entry.name) : entry.name;
+    const sameExpression = entry.expression === next.expression;
+    const sameName = entry.name === newName;
+    const sameLabel = kind === 'aggregation' ? entry.label === next.label : true;
+    if (sameExpression && sameName && sameLabel) {
+      return;
+    }
+    entry.versions = [
+      ...(entry.versions || []),
+      { expression: entry.expression, label: entry.label, savedAt: entry.updatedAt },
+    ];
+    entry.expression = next.expression;
+    if (kind === 'column' && next.name) entry.name = next.name;
+    if (kind === 'aggregation' && next.label) entry.label = next.label;
+    entry.updatedAt = new Date().toISOString();
+    this.persistComputationLibrary();
+    if (entry.kind === 'column') {
+      this.propagateLibraryColumnUpdate(entry);
+    }
+  }
+
+  private propagateLibraryColumnUpdate(entry: LibraryComputation): void {
+    if (entry.kind !== 'column') return;
+    let touched = 0;
+    const next = this.savedCharts.map((chart) => {
+      if (!chart.dataset.columns.some((c) => c.name === entry.name)) return chart;
+      const columnNames = chart.dataset.columns.map((c) => c.name);
+      try {
+        const evaluator = this.buildRowEvaluator(entry.expression, columnNames);
+        const updatedRows = chart.dataset.rows.map((row) => {
+          const value = evaluator(row);
+          let stringified = '';
+          if (typeof value === 'number') {
+            stringified = Number.isFinite(value) ? String(value) : '';
+          } else if (value === null || value === undefined) {
+            stringified = '';
+          } else {
+            stringified = String(value);
+          }
+          return { ...row, [entry.name]: stringified };
+        });
+        touched += 1;
+        return {
+          ...chart,
+          dataset: { ...chart.dataset, rows: updatedRows },
+          updatedAt: new Date().toISOString(),
+        };
+      } catch {
+        return chart;
+      }
+    });
+    if (touched > 0) {
+      this.savedCharts = next;
+      this.persistSavedCharts(next);
+      this.scheduleDashboardRender();
+    }
+  }
+
+  private loadComputationLibrary(): void {
+    try {
+      const raw = window.localStorage.getItem(SelfServiceVisualizationComponent.COMPUTATION_LIBRARY_STORAGE_KEY);
+      this.computationLibrary = raw ? JSON.parse(raw) : [];
+    } catch {
+      this.computationLibrary = [];
+    }
+  }
+
+  private persistComputationLibrary(): void {
+    try {
+      window.localStorage.setItem(
+        SelfServiceVisualizationComponent.COMPUTATION_LIBRARY_STORAGE_KEY,
+        JSON.stringify(this.computationLibrary),
+      );
+    } catch {
+      this.errorMessage = 'Unable to save computation library locally.';
+    }
+  }
+
+  addGlobalFilter(): void {
+    const label = this.newGlobalFilterLabel.trim();
+    const key = this.newGlobalFilterKey.trim();
+    const parentKey = (this.newGlobalFilterParentKey || '').trim();
+    this.newGlobalFilterError = '';
+
+    if (!label) { this.newGlobalFilterError = 'Label is required.'; return; }
+    if (!key) { this.newGlobalFilterError = 'Column key is required.'; return; }
+    if (this.dashboardGlobalFilters.some((f) => f.key === key)) {
+      this.newGlobalFilterError = `A global filter for "${key}" already exists.`;
+      return;
+    }
+    if (parentKey && parentKey === key) {
+      this.newGlobalFilterError = `A filter cannot be its own parent.`;
+      return;
+    }
+    if (parentKey && !this.dashboardGlobalFilters.some((f) => f.key === parentKey)) {
+      this.newGlobalFilterError = `Parent filter "${parentKey}" does not exist.`;
+      return;
+    }
+
+    this.dashboardGlobalFilters = [
+      ...this.dashboardGlobalFilters,
+      {
+        label,
+        key,
+        isMultiSelect: this.newGlobalFilterMultiSelect,
+        parentKey: parentKey || undefined,
+      },
+    ];
+    this.newGlobalFilterLabel = '';
+    this.newGlobalFilterKey = '';
+    this.newGlobalFilterParentKey = '';
+    this.markDraft();
+    this.persistDashboardDraft(this.dashboardItems);
+    this.updateDashboardConfig();
+    this.scheduleDashboardRender();
+  }
+
+  removeGlobalFilter(key: string): void {
+    this.dashboardGlobalFilters = this.dashboardGlobalFilters
+      .filter((f) => f.key !== key)
+      .map((f) => (f.parentKey === key ? { ...f, parentKey: undefined } : f));
+    delete this.activeGlobalFilters[key];
+    this.markDraft();
+    this.persistDashboardDraft(this.dashboardItems);
+    this.updateDashboardConfig();
+    this.scheduleDashboardRender();
+  }
+
+  onGlobalFilterChange(filter: GlobalFilter, value: string | string[]): void {
+    const next = Array.isArray(value) ? value : (value ? [value] : []);
+    this.activeGlobalFilters = { ...this.activeGlobalFilters, [filter.key]: next };
+    this.invalidateChildFilterSelections(filter.key);
+    this.scheduleDashboardRender();
+  }
+
+  clearAllGlobalFilters(): void {
+    this.activeGlobalFilters = {};
+    this.scheduleDashboardRender();
+  }
+
+  getGlobalFilterOptions(filter: GlobalFilter): string[] {
+    const values = new Set<string>();
+    const ancestorChain = this.getAncestorChain(filter);
+    this.dashboardCards.forEach((card) => {
+      if (!card.chart.dataset.columns.some((column) => column.name === filter.key)) {
+        return;
+      }
+      let rows = card.chart.dataset.rows;
+      for (const ancestor of ancestorChain) {
+        const selected = this.activeGlobalFilters[ancestor.key];
+        if (!selected || selected.length === 0) continue;
+        if (!card.chart.dataset.columns.some((column) => column.name === ancestor.key)) continue;
+        rows = rows.filter((row) => selected.includes(row[ancestor.key]));
+      }
+      rows.forEach((row) => {
+        const value = row[filter.key];
+        if (value !== undefined && value !== null && String(value).trim() !== '') {
+          values.add(String(value));
+        }
+      });
+    });
+    return Array.from(values).sort();
+  }
+
+  get hasActiveGlobalFilters(): boolean {
+    return Object.values(this.activeGlobalFilters).some((arr) => arr && arr.length > 0);
+  }
+
+  // Whether the cascade parent (if any) has at least one active value.
+  // Top-level filters (no parent) are always considered enabled.
+  isFilterEnabled(filter: GlobalFilter): boolean {
+    if (!filter.parentKey) return true;
+    const parentValues = this.activeGlobalFilters[filter.parentKey];
+    return !!parentValues && parentValues.length > 0;
+  }
+
+  // Placeholder text for the dropdown:
+  //  - top-level filter: "All"
+  //  - cascading filter with parent not selected: "Select <parent> first"
+  //  - cascading filter with parent selected: "All"
+  getFilterPlaceholder(filter: GlobalFilter): string {
+    if (!filter.parentKey) return 'All';
+    if (this.isFilterEnabled(filter)) return 'All';
+    const parent = this.dashboardGlobalFilters.find((f) => f.key === filter.parentKey);
+    return `Select ${parent?.label || filter.parentKey} first`;
+  }
+
+  // Toggle every option in a filter (used by Select All buttons in the dropdown footer).
+  toggleSelectAll(filter: GlobalFilter): void {
+    const currentSelection = this.activeGlobalFilters[filter.key] || [];
+    const options = this.getGlobalFilterOptions(filter);
+    if (currentSelection.length === options.length) {
+      this.onGlobalFilterChange(filter, []);
+    } else {
+      this.onGlobalFilterChange(filter, [...options]);
+    }
+  }
+
+  isAllSelectedForFilter(filter: GlobalFilter): boolean {
+    const selected = this.activeGlobalFilters[filter.key] || [];
+    const options = this.getGlobalFilterOptions(filter);
+    return options.length > 0 && selected.length === options.length;
+  }
+
+  get sortedDashboardGlobalFilters(): GlobalFilter[] {
+    const sorted: GlobalFilter[] = [];
+    const added = new Set<string>();
+    const remaining = [...this.dashboardGlobalFilters];
+    let safety = remaining.length + 1;
+    while (remaining.length && safety-- > 0) {
+      const i = remaining.findIndex((f) => !f.parentKey || added.has(f.parentKey));
+      if (i === -1) break;
+      const [picked] = remaining.splice(i, 1);
+      sorted.push(picked);
+      added.add(picked.key);
+    }
+    return [...sorted, ...remaining];
+  }
+
+  getFilterDepth(filter: GlobalFilter): number {
+    let depth = 0;
+    let current: GlobalFilter | undefined = filter;
+    const visited = new Set<string>();
+    while (current?.parentKey && !visited.has(current.parentKey)) {
+      visited.add(current.parentKey);
+      const parent = this.dashboardGlobalFilters.find((f) => f.key === current!.parentKey);
+      if (!parent) break;
+      depth += 1;
+      current = parent;
+    }
+    return depth;
+  }
+
+  getParentFilterLabel(filter: GlobalFilter): string {
+    if (!filter.parentKey) return '';
+    const parent = this.dashboardGlobalFilters.find((f) => f.key === filter.parentKey);
+    return parent ? parent.label : filter.parentKey;
+  }
+
+  getCandidateParentFilters(): GlobalFilter[] {
+    return this.dashboardGlobalFilters;
+  }
+
+  private getAncestorChain(filter: GlobalFilter): GlobalFilter[] {
+    const chain: GlobalFilter[] = [];
+    const visited = new Set<string>([filter.key]);
+    let current: GlobalFilter | undefined = filter;
+    while (current?.parentKey && !visited.has(current.parentKey)) {
+      visited.add(current.parentKey);
+      const parent = this.dashboardGlobalFilters.find((f) => f.key === current!.parentKey);
+      if (!parent) break;
+      chain.push(parent);
+      current = parent;
+    }
+    return chain;
+  }
+
+  private invalidateChildFilterSelections(parentKey: string): void {
+    const children = this.dashboardGlobalFilters.filter((f) => f.parentKey === parentKey);
+    let mutated = false;
+    for (const child of children) {
+      const selected = this.activeGlobalFilters[child.key];
+      if (!selected || !selected.length) continue;
+      const validOptions = new Set(this.getGlobalFilterOptions(child));
+      const filtered = selected.filter((v) => validOptions.has(v));
+      if (filtered.length !== selected.length) {
+        this.activeGlobalFilters = { ...this.activeGlobalFilters, [child.key]: filtered };
+        mutated = true;
+      }
+      this.invalidateChildFilterSelections(child.key);
+    }
+    if (mutated) {
+      this.scheduleDashboardRender();
+    }
+  }
+
   private parseFilterListenerCustomText(text: string): string[] {
     return text
       .split(/[,\n]/)
@@ -404,9 +1453,11 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
       name: this.chartName.trim(),
       createdAt: existing?.createdAt || now,
       updatedAt: now,
-      chartType: this.selectedChartType,
+      chartType: this.selectedChartType || '',
       aggregation: this.selectedAggregation,
       mapping: { ...this.mapping },
+      seriesField: this.seriesField || undefined,
+      style: { ...this.chartStyle },
       filterKey: this.filterKey,
       filterListener: [...this.filterListener],
       filterListenerCustom: [...this.filterListenerCustom],
@@ -433,9 +1484,11 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
     this.saveMessage = '';
     this.activeSavedChartId = chart.id;
     this.chartName = chart.name;
-    this.selectedChartType = chart.chartType;
+    this.selectedChartTypeOption = this.chartTypes.find((t) => t.value === chart.chartType) ?? null;
     this.selectedAggregation = chart.aggregation || 'sum';
     this.mapping = { ...chart.mapping };
+    this.seriesField = chart.seriesField || '';
+    this.chartStyle = this.normalizeStyle(chart.style);
     this.filterKey = chart.filterKey || '';
     this.filterListener = Array.isArray(chart.filterListener) ? [...chart.filterListener] : [];
     this.filterListenerCustom = Array.isArray(chart.filterListenerCustom) ? [...chart.filterListenerCustom] : [];
@@ -463,21 +1516,36 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
   }
 
   startNewChart(): void {
-    this.selectedChartType = 'bar-chart';
+    this.selectedChartTypeOption = null;
     this.selectedAggregation = 'sum';
     this.dataset = undefined;
     this.mapping = {};
+    this.seriesField = '';
+    this.chartStyle = this.createDefaultStyle();
     this.chartName = '';
     this.filterKey = '';
     this.filterListener = [];
     this.filterListenerCustom = [];
     this.filterListenerCustomText = '';
+    this.computedColumns = [];
+    this.rowFilter = '';
+    this.customAggregations = [];
+    this.newColumnName = '';
+    this.newColumnExpression = '';
+    this.newColumnError = '';
+    this.rowFilterError = '';
+    this.newAggregationLabel = '';
+    this.newAggregationExpression = '';
+    this.newAggregationError = '';
+    this.rawDataset = undefined;
+    this.currentFileName = '';
     this.activeSavedChartId = '';
     this.errorMessage = '';
     this.validationMessage = '';
     this.saveMessage = '';
     this.generatedConfig = '';
-    this.chart?.clear();
+    this.chart?.dispose();
+    this.chart = undefined;
   }
 
   addActiveChartToDashboard(): void {
@@ -487,21 +1555,8 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
       return;
     }
 
-    this.dashboardItems = [
-      ...this.dashboardItems,
-      {
-        id: this.createId(),
-        chartId: chart.id,
-        addedAt: new Date().toISOString(),
-      },
-    ];
-
-    if (this.persistDashboardDraft(this.dashboardItems)) {
-      this.activeSavedDashboardId = '';
-      this.updateDashboardConfig();
-      this.saveMessage = 'Chart added to dashboard draft.';
-      this.scheduleDashboardRender();
-    }
+    this.addChartToDashboard(chart);
+    this.setViewMode('dashboards');
   }
 
   removeDashboardItem(item: DashboardDraftItem): void {
@@ -510,12 +1565,127 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
     this.dashboardCharts.get(item.id)?.dispose();
     this.dashboardCharts.delete(item.id);
     this.activeSavedDashboardId = '';
+    this.markDraft();
     this.updateDashboardConfig();
     this.scheduleDashboardRender();
   }
 
+  addChartToDashboard(chart: SavedSelfServiceChart): void {
+    this.dashboardItems = [
+      ...this.dashboardItems,
+      {
+        id: this.createId(),
+        chartId: chart.id,
+        addedAt: new Date().toISOString(),
+        colSpan: this.defaultSpanForChart(chart),
+      },
+    ];
+
+    if (this.persistDashboardDraft(this.dashboardItems)) {
+      this.activeSavedDashboardId = '';
+      this.markDraft();
+      this.updateDashboardConfig();
+      this.saveMessage = `Added "${chart.name}" to the dashboard.`;
+      this.scheduleDashboardRender();
+    }
+  }
+
+  moveDashboardItem(item: DashboardDraftItem, direction: 'up' | 'down'): void {
+    const index = this.dashboardItems.findIndex((current) => current.id === item.id);
+    if (index === -1) return;
+    const targetIndex = direction === 'up' ? index - 1 : index + 1;
+    if (targetIndex < 0 || targetIndex >= this.dashboardItems.length) return;
+    const next = [...this.dashboardItems];
+    [next[index], next[targetIndex]] = [next[targetIndex], next[index]];
+    this.dashboardItems = next;
+    this.persistDashboardDraft(this.dashboardItems);
+    this.activeSavedDashboardId = '';
+    this.markDraft();
+    this.updateDashboardConfig();
+    this.scheduleDashboardRender();
+  }
+
+  setCardSpan(item: DashboardDraftItem, span: number): void {
+    const clamped = Math.min(this.clampSpan(span), this.dashboardColumns);
+    this.dashboardItems = this.dashboardItems.map((current) =>
+      current.id === item.id ? { ...current, colSpan: clamped } : current,
+    );
+    this.persistDashboardDraft(this.dashboardItems);
+    this.activeSavedDashboardId = '';
+    this.markDraft();
+    this.updateDashboardConfig();
+    this.scheduleDashboardRender();
+  }
+
+  setDashboardColumns(columns: number): void {
+    this.dashboardColumns = this.clampColumns(columns);
+    this.dashboardItems = this.dashboardItems.map((item) => ({
+      ...item,
+      colSpan: item.colSpan ? Math.min(item.colSpan, this.dashboardColumns) : item.colSpan,
+    }));
+    this.persistDashboardDraft(this.dashboardItems);
+    this.activeSavedDashboardId = '';
+    this.markDraft();
+    this.updateDashboardConfig();
+    this.scheduleDashboardRender();
+  }
+
+  publishDashboard(): void {
+    this.errorMessage = '';
+    this.saveMessage = '';
+
+    if (!this.canSaveDashboard) {
+      this.saveMessage = 'Add at least one chart and enter a dashboard name before publishing.';
+      return;
+    }
+
+    this.dashboardStatus = 'published';
+    this.dashboardPublishedAt = new Date().toISOString();
+    this.saveDashboard();
+    if (!this.errorMessage) {
+      this.saveMessage = `Dashboard published.`;
+    }
+  }
+
+  unpublishDashboard(): void {
+    this.dashboardStatus = 'draft';
+    this.dashboardPublishedAt = null;
+    this.saveDashboard();
+    if (!this.errorMessage) {
+      this.saveMessage = `Dashboard reverted to draft.`;
+    }
+  }
+
+  setViewMode(mode: 'data' | 'charts' | 'dashboards'): void {
+    this.viewMode = mode;
+    if (mode === 'dashboards') {
+      this.scheduleDashboardRender();
+    } else {
+      // Returning to charts: the chart-preview *ngIf re-mounts a fresh DOM node, so
+      // the existing ECharts instance is orphaned. Force dispose + re-init on the new node.
+      this.chart?.dispose();
+      this.chart = undefined;
+      if (this.dataset) {
+        queueMicrotask(() => this.renderPreview());
+      }
+    }
+  }
+
+  isPublished(dashboard: SavedSelfServiceDashboard): boolean {
+    return dashboard.status === 'published';
+  }
+
+  private markDraft(): void {
+    if (this.dashboardStatus === 'published') {
+      this.dashboardStatus = 'draft';
+      this.dashboardPublishedAt = null;
+    }
+  }
+
   clearDashboardDraft(): void {
     this.dashboardItems = [];
+    this.dashboardGlobalFilters = [];
+    this.activeGlobalFilters = {};
     this.persistDashboardDraft(this.dashboardItems);
     this.dashboardCharts.forEach((chart) => chart.dispose());
     this.dashboardCharts.clear();
@@ -528,6 +1698,11 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
     this.dashboardName = 'Untitled dashboard';
     this.activeSavedDashboardId = '';
     this.dashboardItems = [];
+    this.dashboardGlobalFilters = [];
+    this.activeGlobalFilters = {};
+    this.dashboardColumns = 3;
+    this.dashboardStatus = 'draft';
+    this.dashboardPublishedAt = null;
     this.persistDashboardDraft(this.dashboardItems);
     this.dashboardCharts.forEach((chart) => chart.dispose());
     this.dashboardCharts.clear();
@@ -537,6 +1712,7 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
 
   onDashboardNameChange(): void {
     this.activeSavedDashboardId = '';
+    this.markDraft();
     this.persistDashboardDraft(this.dashboardItems);
     this.updateDashboardConfig();
   }
@@ -585,6 +1761,10 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
       createdAt: existing?.createdAt || now,
       updatedAt: now,
       items: itemsToSave,
+      globalFilters: this.dashboardGlobalFilters.map((filter) => ({ ...filter })),
+      layout: { columns: this.dashboardColumns },
+      status: this.dashboardStatus,
+      publishedAt: this.dashboardPublishedAt || undefined,
       config: this.buildDashboardConfigFromItems(dashboardName, itemsToSave),
     };
 
@@ -616,6 +1796,14 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
     this.activeSavedDashboardId = dashboard.id;
     this.dashboardName = dashboard.name;
     this.dashboardItems = dashboard.items.map((item) => ({ ...item }));
+    this.dashboardGlobalFilters = Array.isArray(dashboard.globalFilters)
+      ? dashboard.globalFilters.map((filter) => ({ ...filter }))
+      : [];
+    this.dashboardColumns = this.clampColumns(dashboard.layout?.columns ?? this.dashboardColumns);
+    this.dashboardStatus = dashboard.status === 'published' ? 'published' : 'draft';
+    this.dashboardPublishedAt = dashboard.publishedAt || null;
+    this.activeGlobalFilters = {};
+    this.viewMode = 'dashboards';
     this.persistDashboardDraft(this.dashboardItems);
     this.updateDashboardConfig();
     this.scheduleDashboardRender();
@@ -819,7 +2007,7 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
   }
 
   private renderPreview(): void {
-    if (!this.chartPreview?.nativeElement || !this.dataset) {
+    if (!this.dataset) {
       return;
     }
 
@@ -831,19 +2019,46 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
       return;
     }
 
-    if (!this.chart) {
-      this.chart = echarts.init(this.chartPreview.nativeElement);
+    const config = this.buildGeneratedConfig();
+    this.generatedConfig = JSON.stringify(config, null, 2);
+
+    const kind = this.selectedChart.previewKind;
+    if (kind === 'kpi' || kind === 'table') {
+      this.chart?.dispose();
+      this.chart = undefined;
+      return;
     }
 
-    const config = this.buildGeneratedConfig();
+    queueMicrotask(() => this.attachAndRenderEChartsPreview());
+  }
+
+  private attachAndRenderEChartsPreview(): void {
+    if (!this.dataset || !this.isMappingComplete || this.validationMessage) {
+      return;
+    }
+    const host = this.chartPreview?.nativeElement;
+    if (!host) {
+      return;
+    }
+    if (this.chart && this.chart.getDom() !== host) {
+      this.chart.dispose();
+      this.chart = undefined;
+    }
+    if (!this.chart) {
+      this.chart = echarts.init(host);
+    }
+    const titleText = this.chartStyle.titleOverride || this.chartName || this.selectedChart.label;
     const option = this.buildChartOption(
-      this.selectedChartType,
+      this.selectedChartType || '',
       this.mapping,
       this.selectedAggregation,
       this.dataset,
+      this.chartStyle,
+      this.seriesField,
+      titleText,
     );
-    this.generatedConfig = JSON.stringify(config, null, 2);
     this.chart.setOption(option, true);
+    this.chart.resize();
   }
 
   private buildGeneratedConfig(): Record<string, unknown> {
@@ -851,15 +2066,17 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
     return {
       widgetId,
       type: this.selectedChartType,
-      title: `${this.selectedChart.label} from ${this.dataset?.fileName || 'uploaded data'}`,
+      title: this.chartStyle.titleOverride || `${this.selectedChart.label} from ${this.dataset?.fileName || 'uploaded data'}`,
       dataSource: 'uploaded-file',
       sourceType: this.dataset?.sourceType,
       rowCount: this.dataset?.rows.length || 0,
       mapping: this.mapping,
-      aggregation: this.selectedChartType === 'scatter-plot' ? undefined : this.selectedAggregation,
-      transform: this.selectedChartType === 'scatter-plot' ? 'raw-points' : `${this.selectedAggregation}-by-category`,
+      seriesField: this.seriesField || undefined,
+      aggregation: this.selectedChart?.supportsAggregation ? this.selectedAggregation : undefined,
+      transform: this.selectedChart?.supportsAggregation ? `${this.selectedAggregation}-by-category` : 'raw-points',
       filterKey: this.filterKey,
       filterListener: this.mergeListenerWidgetIds(this.filterListener, this.filterListenerCustom, widgetId),
+      style: { ...this.chartStyle },
     };
   }
 
@@ -875,41 +2092,66 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
       widgetId,
     );
 
+    const style = this.normalizeStyle(chart.style);
     const base: Record<string, unknown> = {
       widgetId,
       type: chart.chartType,
-      title: chart.name,
+      title: style.titleOverride || chart.name,
       class: 'col-12 col-md-6 col-sm-12 col-lg-4',
       filterKey: chart.filterKey || '',
       filterListener,
       isMultiSelect: true,
-      chartConfig: { colorSyncEnabled: true },
+      chartConfig: { colorSyncEnabled: true, palette: style.palette, showLegend: style.showLegend, legendPosition: style.legendPosition, showLabels: style.showLabels, labelMode: style.labelMode, numberFormat: style.numberFormat, decimals: style.decimals, xAxisLabel: style.xAxisLabel, yAxisLabel: style.yAxisLabel },
       inlineData: chart.dataset.rows,
+      seriesField: chart.seriesField || undefined,
+      style,
     };
 
-    if (chart.chartType === 'bar-chart' || chart.chartType === 'line-chart') {
+    const chartTypeDef = this.chartTypes.find((item) => item.value === chart.chartType);
+    const previewKind = chartTypeDef?.previewKind;
+    const requiresCategory = chartTypeDef?.requiredMappings.includes('category');
+    const supportsAggregation = chartTypeDef?.supportsAggregation !== false;
+
+    if (previewKind === 'kpi') {
       return {
         ...base,
-        categoryKey: chart.mapping.xAxis,
-        valueKey: chart.mapping.yAxis,
-        xAxis: chart.mapping.xAxis,
+        valueKey: chart.mapping.value,
         aggregation: chart.aggregation,
+        comparisonValue: style.comparisonValue,
       };
     }
 
-    if (chart.chartType === 'pie-chart' || chart.chartType === 'donut-chart') {
+    if (previewKind === 'table') {
+      return {
+        ...base,
+        columns: chart.dataset.columns.map((c) => c.name),
+        rowLimit: style.tableRowLimit,
+      };
+    }
+
+    if (requiresCategory) {
       return {
         ...base,
         categoryKey: chart.mapping.category,
         valueKey: chart.mapping.value,
-        aggregation: chart.aggregation,
+        ...(supportsAggregation ? { aggregation: chart.aggregation } : {}),
+      };
+    }
+
+    if (previewKind === 'scatter') {
+      return {
+        ...base,
+        xAxis: chart.mapping.xAxis,
+        yAxis: chart.mapping.yAxis,
       };
     }
 
     return {
       ...base,
+      categoryKey: chart.mapping.xAxis,
+      valueKey: chart.mapping.yAxis,
       xAxis: chart.mapping.xAxis,
-      yAxis: chart.mapping.yAxis,
+      ...(supportsAggregation ? { aggregation: chart.aggregation } : {}),
     };
   }
 
@@ -921,30 +2163,69 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
     dashboardName: string,
     items: DashboardDraftItem[],
   ): Record<string, unknown> {
-    const widgets: Record<string, unknown>[] = [];
+    const columns = this.clampColumns(this.dashboardColumns);
+    const widgets: Array<{ widget: Record<string, unknown>; span: number }> = [];
 
     items.forEach((item) => {
       const chart = this.resolveDashboardChart(item);
       if (!chart) {
         return;
       }
-      widgets.push(this.buildWidgetEntry(chart));
+      const span = Math.min(
+        this.clampSpan(item.colSpan ?? this.defaultSpanForChart(chart)),
+        columns,
+      );
+      const widget = this.buildWidgetEntry(chart);
+      widget['layout'] = { colSpan: span };
+      widget['class'] = this.spanToBootstrapClass(span, columns);
+      widgets.push({ widget, span });
     });
 
     const pageContent: Record<string, unknown>[] = [];
-    for (let i = 0; i < widgets.length; i += 3) {
-      pageContent.push({
-        id: `row${pageContent.length + 1}`,
-        columns: widgets.slice(i, i + 3),
-      });
+    let buffer: Record<string, unknown>[] = [];
+    let bufferUsed = 0;
+    for (const { widget, span } of widgets) {
+      if (bufferUsed + span > columns && buffer.length) {
+        pageContent.push({ id: `row${pageContent.length + 1}`, columns: buffer });
+        buffer = [];
+        bufferUsed = 0;
+      }
+      buffer.push(widget);
+      bufferUsed += span;
+    }
+    if (buffer.length) {
+      pageContent.push({ id: `row${pageContent.length + 1}`, columns: buffer });
     }
 
-    return {
+    const payload: Record<string, unknown> = {
       'dashboard-name': dashboardName.trim() || 'Untitled dashboard',
       screenFloating: true,
       enableEdit: true,
+      layout: { columns },
+      status: this.dashboardStatus,
+      ...(this.dashboardPublishedAt ? { publishedAt: this.dashboardPublishedAt } : {}),
       pageContent,
     };
+
+    if (this.dashboardGlobalFilters.length) {
+      payload['filters'] = {
+        content: this.dashboardGlobalFilters.map((filter) => ({
+          name: filter.label,
+          key: filter.key,
+          options: filter.key,
+          type: filter.parentKey ? 'cascading-dropdown' : 'dropdown',
+          isMultiSelect: filter.isMultiSelect,
+          ...(filter.parentKey ? { parentKey: filter.parentKey } : {}),
+        })),
+      };
+    }
+
+    return payload;
+  }
+
+  private spanToBootstrapClass(span: number, columns: number): string {
+    const bsCols = Math.max(1, Math.min(12, Math.round((span / columns) * 12)));
+    return `col-12 col-md-${Math.min(12, bsCols * 2)} col-lg-${bsCols}`;
   }
 
   private loadSavedCharts(): void {
@@ -983,8 +2264,13 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
       const state = draft as Partial<DashboardDraftState> | null;
       this.dashboardName = state?.name || this.dashboardName;
       this.dashboardItems = Array.isArray(state?.items) ? state.items : [];
+      this.dashboardGlobalFilters = Array.isArray(state?.globalFilters) ? state.globalFilters : [];
+      this.dashboardColumns = this.clampColumns(state?.layout?.columns ?? this.dashboardColumns);
+      this.activeGlobalFilters = {};
     } catch {
       this.dashboardItems = [];
+      this.dashboardGlobalFilters = [];
+      this.activeGlobalFilters = {};
       this.errorMessage = 'Dashboard draft could not be loaded from this browser.';
     }
   }
@@ -1008,6 +2294,8 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
       const draft: DashboardDraftState = {
         name: this.dashboardName.trim() || 'Untitled dashboard',
         items,
+        globalFilters: this.dashboardGlobalFilters,
+        layout: { columns: this.dashboardColumns },
       };
       window.localStorage.setItem(
         SelfServiceVisualizationComponent.DASHBOARD_DRAFT_STORAGE_KEY,
@@ -1018,6 +2306,30 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
       this.errorMessage = 'Unable to save dashboard draft locally.';
       return false;
     }
+  }
+
+  private clampColumns(n: number | undefined): number {
+    const value = Number(n);
+    if (!Number.isFinite(value)) return 3;
+    return Math.max(1, Math.min(4, Math.round(value)));
+  }
+
+  private clampSpan(n: number | undefined): number {
+    const value = Number(n);
+    if (!Number.isFinite(value)) return 1;
+    return Math.max(1, Math.min(4, Math.round(value)));
+  }
+
+  private defaultSpanForChart(chart: SavedSelfServiceChart): number {
+    const kind = this.chartTypes.find((t) => t.value === chart.chartType)?.previewKind;
+    if (kind === 'kpi') return 1;
+    if (kind === 'table') return 2;
+    return 1;
+  }
+
+  getEffectiveCardSpan(card: DashboardCard): number {
+    const requested = card.item.colSpan ?? this.defaultSpanForChart(card.chart);
+    return Math.min(this.clampSpan(requested), this.dashboardColumns);
   }
 
   private persistSavedDashboards(dashboards: SavedSelfServiceDashboard[]): boolean {
@@ -1117,6 +2429,79 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
     return `chart-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
   }
 
+  private createDefaultStyle(): ChartStyle {
+    return {
+      titleOverride: '',
+      showLegend: true,
+      legendPosition: 'bottom',
+      showLabels: false,
+      labelMode: 'value',
+      palette: 'default',
+      xAxisLabel: '',
+      yAxisLabel: '',
+      numberFormat: 'plain',
+      decimals: 0,
+      comparisonValue: null,
+      tableRowLimit: 50,
+    };
+  }
+
+  private normalizeStyle(style?: Partial<ChartStyle> | null): ChartStyle {
+    return { ...this.createDefaultStyle(), ...(style || {}) };
+  }
+
+  private getPaletteColors(key: string): string[] {
+    return (this.palettes.find((p) => p.key === key) || this.palettes[0]).colors;
+  }
+
+  private formatNumber(value: number, style: ChartStyle): string {
+    if (!Number.isFinite(value)) {
+      return '—';
+    }
+    const decimals = Math.max(0, Math.min(6, Math.floor(style.decimals || 0)));
+    switch (style.numberFormat) {
+      case 'thousands':
+        return value.toLocaleString(undefined, {
+          minimumFractionDigits: decimals,
+          maximumFractionDigits: decimals,
+        });
+      case 'percent':
+        return `${(value * 100).toLocaleString(undefined, {
+          minimumFractionDigits: decimals,
+          maximumFractionDigits: decimals,
+        })}%`;
+      case 'currency':
+        return value.toLocaleString(undefined, {
+          style: 'currency',
+          currency: 'USD',
+          minimumFractionDigits: decimals,
+          maximumFractionDigits: decimals,
+        });
+      default:
+        return value.toFixed(decimals);
+    }
+  }
+
+  formatValueForDisplay(value: number, style?: ChartStyle | null): string {
+    return this.formatNumber(value, this.normalizeStyle(style));
+  }
+
+  onStyleChange(): void {
+    this.saveMessage = '';
+    this.renderPreview();
+    this.scheduleDashboardRender();
+  }
+
+  onSeriesFieldChange(): void {
+    this.saveMessage = '';
+    this.renderPreview();
+  }
+
+  resetStyle(): void {
+    this.chartStyle = this.createDefaultStyle();
+    this.onStyleChange();
+  }
+
   private cloneDataset(dataset: UploadedDataset): UploadedDataset {
     return {
       fileName: dataset.fileName,
@@ -1131,16 +2516,87 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
     mapping: Partial<Record<MappingKey, string>>,
     aggregation: AggregationType,
     dataset: UploadedDataset,
+    style: ChartStyle,
+    seriesField: string,
+    titleText: string,
   ): echarts.EChartsOption {
-    if (chartType === 'pie-chart' || chartType === 'donut-chart') {
-      return this.buildPieOption(chartType === 'donut-chart', mapping, aggregation, dataset);
-    }
+    const previewKind = this.chartTypes.find((item) => item.value === chartType)?.previewKind || 'axis-bar';
 
-    if (chartType === 'scatter-plot') {
-      return this.buildScatterOption(mapping, dataset);
+    switch (previewKind) {
+      case 'pie':
+        return this.buildPieOption(false, mapping, aggregation, dataset, style, titleText);
+      case 'donut':
+        return this.buildPieOption(true, mapping, aggregation, dataset, style, titleText);
+      case 'treemap':
+        return this.buildTreemapOption(mapping, aggregation, dataset, style, titleText);
+      case 'scatter':
+        return this.buildScatterOption(mapping, dataset, style, seriesField, titleText);
+      case 'horizontal-bar':
+        return this.buildAxisChartOption('bar', mapping, aggregation, dataset, style, seriesField, titleText, { horizontal: true });
+      case 'area':
+        return this.buildAxisChartOption('line', mapping, aggregation, dataset, style, seriesField, titleText, { area: true });
+      case 'axis-line':
+        return this.buildAxisChartOption('line', mapping, aggregation, dataset, style, seriesField, titleText);
+      case 'axis-bar':
+      default:
+        return this.buildAxisChartOption('bar', mapping, aggregation, dataset, style, seriesField, titleText);
     }
+  }
 
-    return this.buildAxisChartOption(chartType === 'line-chart' ? 'line' : 'bar', mapping, aggregation, dataset);
+  private buildLegendConfig(style: ChartStyle): Record<string, unknown> {
+    const base: Record<string, unknown> = { show: style.showLegend, type: 'scroll' };
+    switch (style.legendPosition) {
+      case 'top': return { ...base, top: 8, left: 'center' };
+      case 'left': return { ...base, left: 8, top: 'middle', orient: 'vertical' };
+      case 'right': return { ...base, right: 8, top: 'middle', orient: 'vertical' };
+      case 'bottom':
+      default: return { ...base, bottom: 8, left: 'center' };
+    }
+  }
+
+  private buildTitleConfig(style: ChartStyle, fallback: string): Record<string, unknown> {
+    const text = (style.titleOverride || fallback || '').trim();
+    if (!text) {
+      return { show: false };
+    }
+    return { text, left: 'center', top: 4, textStyle: { fontSize: 14, fontWeight: 600 } };
+  }
+
+  private buildGridConfig(style: ChartStyle, horizontal: boolean): Record<string, unknown> {
+    const top = (style.titleOverride || '').trim() ? 40 : 32;
+    const bottom = style.showLegend && (style.legendPosition === 'bottom' || style.legendPosition === 'top') ? 56 : 40;
+    return horizontal
+      ? { left: 96, right: 24, top, bottom }
+      : { left: 56, right: 24, top, bottom };
+  }
+
+  private buildAxisLabelFormatter(style: ChartStyle): (value: number) => string {
+    return (value: number) => this.formatNumber(Number(value), style);
+  }
+
+  private buildSeriesLabel(style: ChartStyle): Record<string, unknown> {
+    if (!style.showLabels) {
+      return { show: false };
+    }
+    return {
+      show: true,
+      position: 'top',
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      formatter: (params: any): string => {
+        const value = params?.value;
+        const raw = Array.isArray(value) ? Number(value[1]) : Number(value);
+        const formatted = this.formatNumber(raw, style);
+        const percent: number | undefined = params?.percent;
+        const name: string = String(params?.name ?? '');
+        switch (style.labelMode) {
+          case 'percent': return percent != null ? `${percent}%` : formatted;
+          case 'name-value': return `${name}: ${formatted}`.trim();
+          case 'name-percent': return percent != null ? `${name}: ${percent}%` : `${name}: ${formatted}`.trim();
+          case 'value':
+          default: return formatted;
+        }
+      },
+    };
   }
 
   private buildAxisChartOption(
@@ -1148,24 +2604,103 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
     mapping: Partial<Record<MappingKey, string>>,
     aggregation: AggregationType,
     dataset: UploadedDataset,
+    style: ChartStyle,
+    seriesField: string,
+    titleText: string,
+    options: { horizontal?: boolean; area?: boolean } = {},
   ): echarts.EChartsOption {
     const xKey = mapping.xAxis || '';
     const yKey = mapping.yAxis || '';
-    const aggregated = this.aggregateByCategory(dataset, xKey, yKey, aggregation);
-    const categories = aggregated.map((item) => item.name);
-    const values = aggregated.map((item) => item.value);
+    const palette = this.getPaletteColors(style.palette);
+    const labelConfig = this.buildSeriesLabel(style);
+    const useMultiSeries = !!seriesField && dataset.columns.some((c) => c.name === seriesField) && seriesField !== xKey;
 
-    return {
-      tooltip: { trigger: 'axis' },
-      grid: { left: 48, right: 24, top: 32, bottom: 48 },
-      xAxis: { type: 'category', data: categories },
-      yAxis: { type: 'value' },
-      series: [{
+    let categories: string[];
+    let series: echarts.SeriesOption[];
+
+    if (useMultiSeries) {
+      const grouped = this.aggregateByCategoryAndSeries(dataset, xKey, yKey, seriesField, aggregation);
+      categories = grouped.categories;
+      series = grouped.seriesNames.map((name, idx) => ({
+        name,
+        type: seriesType,
+        data: grouped.data.map((row) => row[idx]),
+        smooth: seriesType === 'line',
+        itemStyle: { color: palette[idx % palette.length] },
+        label: labelConfig as unknown as Record<string, unknown>,
+        ...(options.area ? { areaStyle: {} } : {}),
+      } as echarts.SeriesOption));
+    } else {
+      const aggregated = this.aggregateByCategory(dataset, xKey, yKey, aggregation);
+      categories = aggregated.map((item) => item.name);
+      const values = aggregated.map((item) => item.value);
+      series = [{
+        name: yKey || 'Value',
         type: seriesType,
         data: values,
         smooth: seriesType === 'line',
-        itemStyle: { color: seriesType === 'line' ? '#0f9f8f' : '#1f6feb' },
-      }],
+        itemStyle: { color: palette[0] },
+        label: labelConfig as unknown as Record<string, unknown>,
+        ...(options.area ? { areaStyle: {} } : {}),
+      } as echarts.SeriesOption];
+    }
+
+    const valueAxis = {
+      type: 'value' as const,
+      name: style.yAxisLabel || (options.horizontal ? xKey : yKey) || '',
+      axisLabel: { formatter: this.buildAxisLabelFormatter(style) },
+    };
+    const categoryAxis = {
+      type: 'category' as const,
+      data: categories,
+      name: style.xAxisLabel || (options.horizontal ? yKey : xKey) || '',
+    };
+
+    return {
+      color: palette,
+      title: this.buildTitleConfig(style, titleText),
+      tooltip: { trigger: 'axis' },
+      legend: this.buildLegendConfig(style),
+      grid: this.buildGridConfig(style, !!options.horizontal),
+      xAxis: options.horizontal ? valueAxis : categoryAxis,
+      yAxis: options.horizontal ? categoryAxis : valueAxis,
+      series,
+    };
+  }
+
+  private buildTreemapOption(
+    mapping: Partial<Record<MappingKey, string>>,
+    aggregation: AggregationType,
+    dataset: UploadedDataset,
+    style: ChartStyle,
+    titleText: string,
+  ): echarts.EChartsOption {
+    const categoryKey = mapping.category || '';
+    const valueKey = mapping.value || '';
+    const aggregated = this.aggregateByCategory(dataset, categoryKey, valueKey, aggregation);
+    const palette = this.getPaletteColors(style.palette);
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const labelFormatter = (params: any): string => {
+      const value = this.formatNumber(Number(params?.value), style);
+      const name = String(params?.name ?? '');
+      return style.showLabels ? `${name}\n${value}` : name;
+    };
+
+    return {
+      color: palette,
+      title: this.buildTitleConfig(style, titleText),
+      tooltip: {
+        trigger: 'item',
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        formatter: (params: any): string =>
+          `${String(params?.name ?? '')}: ${this.formatNumber(Number(params?.value), style)}`,
+      },
+      series: [{
+        type: 'treemap',
+        roam: false,
+        data: aggregated,
+        label: { show: true, formatter: labelFormatter },
+      }] as unknown as echarts.SeriesOption[],
     };
   }
 
@@ -1174,46 +2709,152 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
     mapping: Partial<Record<MappingKey, string>>,
     aggregation: AggregationType,
     dataset: UploadedDataset,
+    style: ChartStyle,
+    titleText: string,
   ): echarts.EChartsOption {
     const categoryKey = mapping.category || '';
     const valueKey = mapping.value || '';
     const aggregated = this.aggregateByCategory(dataset, categoryKey, valueKey, aggregation);
+    const palette = this.getPaletteColors(style.palette);
+
+    const labelConfig: Record<string, unknown> = style.showLabels
+      ? {
+          show: true,
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+          formatter: (params: any): string => {
+            const formatted = this.formatNumber(Number(params?.value), style);
+            const name = String(params?.name ?? '');
+            const percent = params?.percent ?? 0;
+            switch (style.labelMode) {
+              case 'percent': return `${percent}%`;
+              case 'name-value': return `${name}: ${formatted}`;
+              case 'name-percent': return `${name}: ${percent}%`;
+              case 'value':
+              default: return formatted;
+            }
+          },
+        }
+      : { show: false };
 
     return {
-      tooltip: { trigger: 'item' },
-      legend: { bottom: 0, type: 'scroll' },
+      color: palette,
+      title: this.buildTitleConfig(style, titleText),
+      tooltip: {
+        trigger: 'item',
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        formatter: (params: any): string =>
+          `${String(params?.name ?? '')}: ${this.formatNumber(Number(params?.value), style)} (${params?.percent ?? 0}%)`,
+      },
+      legend: this.buildLegendConfig(style),
       series: [{
         type: 'pie',
         radius: isDonut ? ['45%', '70%'] : '70%',
-        center: ['50%', '45%'],
+        center: ['50%', '50%'],
         data: aggregated,
-      }],
+        label: labelConfig,
+      }] as unknown as echarts.SeriesOption[],
     };
   }
 
   private buildScatterOption(
     mapping: Partial<Record<MappingKey, string>>,
     dataset: UploadedDataset,
+    style: ChartStyle,
+    seriesField: string,
+    titleText: string,
   ): echarts.EChartsOption {
     const xKey = mapping.xAxis || '';
     const yKey = mapping.yAxis || '';
-    const points = dataset.rows.map((row) => [
-      this.toNumber(row[xKey]),
-      this.toNumber(row[yKey]),
-    ]);
+    const palette = this.getPaletteColors(style.palette);
+    const useMultiSeries = !!seriesField && dataset.columns.some((c) => c.name === seriesField);
 
-    return {
-      tooltip: { trigger: 'item' },
-      grid: { left: 48, right: 24, top: 32, bottom: 48 },
-      xAxis: { type: 'value', name: xKey },
-      yAxis: { type: 'value', name: yKey },
-      series: [{
+    let series: echarts.SeriesOption[];
+    if (useMultiSeries) {
+      const grouped = new Map<string, number[][]>();
+      dataset.rows.forEach((row) => {
+        const key = row[seriesField] || '(blank)';
+        const points = grouped.get(key) || [];
+        points.push([this.toNumber(row[xKey]), this.toNumber(row[yKey])]);
+        grouped.set(key, points);
+      });
+      series = Array.from(grouped.entries()).map(([name, points], idx) => ({
+        name,
         type: 'scatter',
         data: points,
         symbolSize: 10,
-        itemStyle: { color: '#8657d6' },
-      }],
+        itemStyle: { color: palette[idx % palette.length] },
+      } as echarts.SeriesOption));
+    } else {
+      const points = dataset.rows.map((row) => [
+        this.toNumber(row[xKey]),
+        this.toNumber(row[yKey]),
+      ]);
+      series = [{
+        name: yKey || 'Value',
+        type: 'scatter',
+        data: points,
+        symbolSize: 10,
+        itemStyle: { color: palette[0] },
+      } as echarts.SeriesOption];
+    }
+
+    return {
+      color: palette,
+      title: this.buildTitleConfig(style, titleText),
+      tooltip: { trigger: 'item' },
+      legend: this.buildLegendConfig(style),
+      grid: this.buildGridConfig(style, false),
+      xAxis: { type: 'value', name: style.xAxisLabel || xKey, axisLabel: { formatter: this.buildAxisLabelFormatter(style) } },
+      yAxis: { type: 'value', name: style.yAxisLabel || yKey, axisLabel: { formatter: this.buildAxisLabelFormatter(style) } },
+      series,
     };
+  }
+
+  private aggregateByCategoryAndSeries(
+    dataset: UploadedDataset,
+    categoryKey: string,
+    valueKey: string,
+    seriesKey: string,
+    aggregation: AggregationType,
+  ): { categories: string[]; seriesNames: string[]; data: number[][] } {
+    const categories: string[] = [];
+    const seriesNames: string[] = [];
+    const categoryIndex = new Map<string, number>();
+    const seriesIndex = new Map<string, number>();
+    const buckets = new Map<string, Record<string, string>[]>();
+
+    for (const row of dataset.rows) {
+      const cat = row[categoryKey] || '(blank)';
+      const ser = row[seriesKey] || '(blank)';
+      if (!categoryIndex.has(cat)) {
+        categoryIndex.set(cat, categories.length);
+        categories.push(cat);
+      }
+      if (!seriesIndex.has(ser)) {
+        seriesIndex.set(ser, seriesNames.length);
+        seriesNames.push(ser);
+      }
+      const bucketKey = `${cat} ${ser}`;
+      const list = buckets.get(bucketKey) || [];
+      list.push(row);
+      buckets.set(bucketKey, list);
+    }
+
+    const data: number[][] = categories.map(() => new Array(seriesNames.length).fill(0));
+    for (const [bucketKey, rows] of buckets.entries()) {
+      const [cat, ser] = bucketKey.split(' ');
+      const ci = categoryIndex.get(cat) ?? 0;
+      const si = seriesIndex.get(ser) ?? 0;
+      const aggregated = this.aggregateByCategory(
+        { ...dataset, rows },
+        categoryKey,
+        valueKey,
+        aggregation,
+      );
+      data[ci][si] = aggregated[0]?.value ?? 0;
+    }
+
+    return { categories, seriesNames, data };
   }
 
   private toNumber(value: string | undefined): number {
@@ -1228,8 +2869,28 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
     valueKey: string,
     aggregation: AggregationType,
   ): Array<{ name: string; value: number }> {
-    const grouped = new Map<string, number[]>();
+    const custom = this.isCustomAggregation(aggregation) ? this.getCustomAggregation(aggregation) : undefined;
 
+    if (custom) {
+      const groupedRows = new Map<string, Record<string, string>[]>();
+      dataset.rows.forEach((row) => {
+        const category = row[categoryKey] || '(blank)';
+        const list = groupedRows.get(category) || [];
+        list.push(row);
+        groupedRows.set(category, list);
+      });
+      try {
+        const evaluator = this.buildAggregationEvaluator(custom.expression, dataset.columns.map((c) => c.name));
+        return Array.from(groupedRows.entries()).map(([name, rows]) => {
+          const result = Number(evaluator(rows));
+          return { name, value: Number.isFinite(result) ? result : 0 };
+        });
+      } catch {
+        return Array.from(groupedRows.entries()).map(([name]) => ({ name, value: 0 }));
+      }
+    }
+
+    const grouped = new Map<string, number[]>();
     dataset.rows.forEach((row) => {
       const category = row[categoryKey] || '(blank)';
       const values = grouped.get(category) || [];
@@ -1247,24 +2908,212 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
     if (aggregation === 'count') {
       return values.length;
     }
-
+    if (aggregation === 'distinctCount') {
+      return new Set(values).size;
+    }
     if (!values.length) {
       return 0;
     }
-
     if (aggregation === 'avg') {
-      return values.reduce((sum, value) => sum + value, 0) / values.length;
+      return values.reduce((acc, value) => acc + value, 0) / values.length;
     }
-
     if (aggregation === 'min') {
       return Math.min(...values);
     }
-
     if (aggregation === 'max') {
       return Math.max(...values);
     }
+    if (aggregation === 'range') {
+      return Math.max(...values) - Math.min(...values);
+    }
+    if (aggregation === 'first') {
+      return values[0];
+    }
+    if (aggregation === 'last') {
+      return values[values.length - 1];
+    }
+    if (aggregation === 'median' || aggregation === 'p25' || aggregation === 'p75' || aggregation === 'p90' || aggregation === 'p95') {
+      const percentile = aggregation === 'median' ? 50
+        : aggregation === 'p25' ? 25
+        : aggregation === 'p75' ? 75
+        : aggregation === 'p90' ? 90
+        : 95;
+      const sorted = [...values].sort((a, b) => a - b);
+      const rank = (percentile / 100) * (sorted.length - 1);
+      const lo = Math.floor(rank);
+      const hi = Math.ceil(rank);
+      return lo === hi ? sorted[lo] : sorted[lo] + (sorted[hi] - sorted[lo]) * (rank - lo);
+    }
+    return values.reduce((acc, value) => acc + value, 0);
+  }
 
-    return values.reduce((sum, value) => sum + value, 0);
+  private getCustomAggregation(key: string): CustomAggregation | undefined {
+    return this.customAggregations.find((agg) => agg.key === key);
+  }
+
+  private isCustomAggregation(value: AggregationType): boolean {
+    return !this.builtinAggregations.some((agg) => agg.value === value);
+  }
+
+  private substituteColumnRefs(expression: string, columnNames: string[], replacer: (name: string) => string): string {
+    let result = expression.replace(/\[([^\]]+)\]/g, (_, name) => replacer(name.trim()));
+    const sortedNames = [...columnNames].sort((a, b) => b.length - a.length);
+    for (const name of sortedNames) {
+      if (/[^A-Za-z0-9_]/.test(name)) continue;
+      const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const pattern = new RegExp(`(?<![\\w'"\\$])${escaped}(?![\\w'"(])`, 'g');
+      result = result.replace(pattern, replacer(name));
+    }
+    return result;
+  }
+
+  private normalizeLogicalOps(expression: string): string {
+    return expression.replace(/\bAND\b/gi, '&&').replace(/\bOR\b/gi, '||').replace(/\bNOT\b/gi, '!');
+  }
+
+  private buildRowEvaluator(expression: string, columnNames: string[]): (row: Record<string, string>) => unknown {
+    const substituted = this.substituteColumnRefs(expression, columnNames, (name) => `__num(__row[${JSON.stringify(name)}])`);
+    const normalized = this.normalizeLogicalOps(substituted);
+    const body = `
+      const __num = (v) => { const s = String(v ?? '').replace(/,/g, '').trim(); const n = Number(s); return Number.isFinite(n) ? n : (s === '' ? 0 : s); };
+      const IF = (c, t, e) => (c ? t : e);
+      const concat = (...a) => a.map((x) => String(x ?? '')).join('');
+      const upper = (s) => String(s ?? '').toUpperCase();
+      const lower = (s) => String(s ?? '').toLowerCase();
+      const trim = (s) => String(s ?? '').trim();
+      const length = (s) => String(s ?? '').length;
+      const substr = (s, start, end) => String(s ?? '').substring(start, end);
+      const replace = (s, find, repl) => String(s ?? '').split(String(find)).join(String(repl));
+      const contains = (s, sub) => String(s ?? '').includes(String(sub));
+      const startsWith = (s, p) => String(s ?? '').startsWith(String(p));
+      const endsWith = (s, p) => String(s ?? '').endsWith(String(p));
+      const year = (d) => { const x = new Date(d); return Number.isNaN(x.getTime()) ? 0 : x.getFullYear(); };
+      const month = (d) => { const x = new Date(d); return Number.isNaN(x.getTime()) ? 0 : x.getMonth() + 1; };
+      const day = (d) => { const x = new Date(d); return Number.isNaN(x.getTime()) ? 0 : x.getDate(); };
+      const dayOfWeek = (d) => { const x = new Date(d); return Number.isNaN(x.getTime()) ? 0 : x.getDay(); };
+      const abs = Math.abs, round = Math.round, ceil = Math.ceil, floor = Math.floor;
+      const sqrt = Math.sqrt, log = Math.log, exp = Math.exp, pow = Math.pow;
+      const min = (...a) => Math.min(...a), max = (...a) => Math.max(...a);
+      return (${normalized});
+    `;
+    // eslint-disable-next-line @typescript-eslint/no-implied-eval
+    return new Function('__row', body) as (row: Record<string, string>) => unknown;
+  }
+
+  private buildAggregationEvaluator(expression: string, columnNames: string[]): (rows: Record<string, string>[]) => number {
+    const substituted = this.substituteColumnRefs(expression, columnNames, (name) => `__col(${JSON.stringify(name)})`);
+    const normalized = this.normalizeLogicalOps(substituted);
+    const body = `
+      const __num = (v) => { const s = String(v ?? '').replace(/,/g, '').trim(); const n = Number(s); return Number.isFinite(n) ? n : 0; };
+      const __col = (name) => __rows.map((r) => __num(r[name]));
+      const sum = (a) => a.reduce((acc, v) => acc + (typeof v === 'number' ? v : 0), 0);
+      const avg = (a) => a.length ? sum(a) / a.length : 0;
+      const count = (a) => Array.isArray(a) ? a.length : __rows.length;
+      const distinctCount = (a) => new Set(a).size;
+      const min = (a) => a.length ? Math.min(...a) : 0;
+      const max = (a) => a.length ? Math.max(...a) : 0;
+      const median = (a) => percentile(a, 50);
+      const percentile = (a, p) => {
+        if (!a.length) return 0;
+        const s = [...a].sort((x, y) => x - y);
+        const rank = (p / 100) * (s.length - 1);
+        const lo = Math.floor(rank), hi = Math.ceil(rank);
+        return lo === hi ? s[lo] : s[lo] + (s[hi] - s[lo]) * (rank - lo);
+      };
+      const first = (a) => a[0];
+      const last = (a) => a[a.length - 1];
+      const range = (a) => max(a) - min(a);
+      const abs = Math.abs, round = Math.round, ceil = Math.ceil, floor = Math.floor;
+      const sqrt = Math.sqrt, log = Math.log, exp = Math.exp, pow = Math.pow;
+      const IF = (c, t, e) => (c ? t : e);
+      return Number(${normalized});
+    `;
+    // eslint-disable-next-line @typescript-eslint/no-implied-eval
+    return new Function('__rows', body) as (rows: Record<string, string>[]) => number;
+  }
+
+  private loadDatasetFormulas(fileName: string): DatasetFormulas {
+    try {
+      const raw = window.localStorage.getItem(SelfServiceVisualizationComponent.DATASET_FORMULAS_STORAGE_KEY);
+      const all = raw ? JSON.parse(raw) : {};
+      const entry = all?.[fileName];
+      return {
+        computedColumns: Array.isArray(entry?.computedColumns) ? entry.computedColumns : [],
+        rowFilter: typeof entry?.rowFilter === 'string' ? entry.rowFilter : '',
+        customAggregations: Array.isArray(entry?.customAggregations) ? entry.customAggregations : [],
+      };
+    } catch {
+      return { computedColumns: [], rowFilter: '', customAggregations: [] };
+    }
+  }
+
+  private persistDatasetFormulas(): void {
+    if (!this.currentFileName) return;
+    try {
+      const raw = window.localStorage.getItem(SelfServiceVisualizationComponent.DATASET_FORMULAS_STORAGE_KEY);
+      const all = raw ? JSON.parse(raw) : {};
+      all[this.currentFileName] = {
+        computedColumns: this.computedColumns,
+        rowFilter: this.rowFilter,
+        customAggregations: this.customAggregations,
+      };
+      window.localStorage.setItem(
+        SelfServiceVisualizationComponent.DATASET_FORMULAS_STORAGE_KEY,
+        JSON.stringify(all),
+      );
+    } catch {
+      this.errorMessage = 'Unable to save formulas locally.';
+    }
+  }
+
+  private applyDatasetFormulas(): void {
+    this.newColumnError = '';
+    this.rowFilterError = '';
+
+    if (!this.rawDataset) {
+      this.dataset = undefined;
+      return;
+    }
+
+    const baseColumns = this.rawDataset.columns.map((column) => ({ ...column }));
+    let workingRows: Record<string, string>[] = this.rawDataset.rows.map((row) => ({ ...row }));
+    const allColumns = [...baseColumns];
+
+    for (const computed of this.computedColumns) {
+      try {
+        const evaluator = this.buildRowEvaluator(computed.expression, allColumns.map((c) => c.name));
+        let inferredType: ColumnType = 'number';
+        workingRows = workingRows.map((row) => {
+          const value = evaluator(row);
+          if (typeof value === 'number' && !Number.isFinite(value)) {
+            return { ...row, [computed.name]: '' };
+          }
+          if (typeof value !== 'number') {
+            inferredType = 'string';
+          }
+          return { ...row, [computed.name]: value === null || value === undefined ? '' : String(value) };
+        });
+        allColumns.push({ name: computed.name, type: inferredType });
+      } catch (error) {
+        this.newColumnError = `Failed to evaluate "${computed.name}": ${error instanceof Error ? error.message : 'unknown error'}`;
+      }
+    }
+
+    if (this.rowFilter.trim()) {
+      try {
+        const filterFn = this.buildRowEvaluator(this.rowFilter, allColumns.map((c) => c.name));
+        workingRows = workingRows.filter((row) => !!filterFn(row));
+      } catch (error) {
+        this.rowFilterError = `Row filter error: ${error instanceof Error ? error.message : 'unknown error'}`;
+      }
+    }
+
+    this.dataset = {
+      fileName: this.rawDataset.fileName,
+      sourceType: this.rawDataset.sourceType,
+      columns: allColumns,
+      rows: workingRows,
+    };
   }
 
   private getValidationMessage(): string {
@@ -1286,14 +3135,16 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
   }
 
   private getRequiredNumericMappings(): MappingKey[] {
-    if (this.selectedChartType === 'scatter-plot') {
+    const previewKind = this.selectedChart?.previewKind;
+    if (previewKind === 'table') {
+      return [];
+    }
+    if (previewKind === 'scatter') {
       return ['xAxis', 'yAxis'];
     }
-
-    if (this.selectedChartType === 'pie-chart' || this.selectedChartType === 'donut-chart') {
+    if (this.selectedChart?.requiredMappings.includes('value')) {
       return ['value'];
     }
-
     return ['yAxis'];
   }
 
@@ -1309,9 +3160,75 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
     return ['true', 'false', 'yes', 'no', '0', '1'].includes(value.toLowerCase());
   }
 
+  isEChartsCard(card: DashboardCard): boolean {
+    const kind = this.chartTypes.find((t) => t.value === card.chart.chartType)?.previewKind;
+    return kind !== 'kpi' && kind !== 'table';
+  }
+
+  isKpiCard(card: DashboardCard): boolean {
+    return this.chartTypes.find((t) => t.value === card.chart.chartType)?.previewKind === 'kpi';
+  }
+
+  isTableCard(card: DashboardCard): boolean {
+    return this.chartTypes.find((t) => t.value === card.chart.chartType)?.previewKind === 'table';
+  }
+
+  get eChartsDashboardCards(): DashboardCard[] {
+    return this.dashboardCards.filter((card) => this.isEChartsCard(card));
+  }
+
+  getKpiDisplay(card: DashboardCard): {
+    label: string;
+    value: string;
+    aggregation: string;
+    comparisonText: string;
+    comparisonDirection: 'up' | 'down' | 'flat';
+  } {
+    const style = this.normalizeStyle(card.chart.style);
+    const dataset = this.getFilteredDatasetForCard(card);
+    const valueColumn = card.chart.mapping.value || '';
+    const aggregation = card.chart.aggregation || 'sum';
+    const numbers = dataset.rows.map((row) => this.toNumber(row[valueColumn]));
+    const raw = this.aggregateValues(numbers, aggregation);
+    const value = this.formatNumber(raw, style);
+
+    let comparisonText = '';
+    let comparisonDirection: 'up' | 'down' | 'flat' = 'flat';
+    if (style.comparisonValue != null && Number.isFinite(style.comparisonValue)) {
+      const target = Number(style.comparisonValue);
+      const delta = raw - target;
+      const pct = target !== 0 ? (delta / target) * 100 : 0;
+      comparisonDirection = delta > 0 ? 'up' : delta < 0 ? 'down' : 'flat';
+      const sign = delta > 0 ? '+' : '';
+      comparisonText = `${sign}${pct.toFixed(1)}% vs ${this.formatNumber(target, style)}`;
+    }
+
+    return {
+      label: style.titleOverride || valueColumn || 'KPI',
+      value,
+      aggregation: String(aggregation),
+      comparisonText,
+      comparisonDirection,
+    };
+  }
+
+  getTableDisplay(card: DashboardCard): {
+    columns: DatasetColumn[];
+    rows: Record<string, string>[];
+  } {
+    const style = this.normalizeStyle(card.chart.style);
+    const dataset = this.getFilteredDatasetForCard(card);
+    const limit = Math.max(1, Math.floor(style.tableRowLimit || 50));
+    return {
+      columns: dataset.columns,
+      rows: dataset.rows.slice(0, limit),
+    };
+  }
+
   private renderDashboardDraft(): void {
     const refs = this.dashboardChartRefs?.toArray() || [];
     const cards = this.dashboardCards;
+    const echartsCards = this.eChartsDashboardCards;
     const visibleItemIds = new Set(cards.map((card) => card.item.id));
 
     this.dashboardCharts.forEach((chart, itemId) => {
@@ -1322,7 +3239,7 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
     });
 
     refs.forEach((ref, index) => {
-      const card = cards[index];
+      const card = echartsCards[index];
       if (!card) {
         return;
       }
@@ -1338,6 +3255,8 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
       this.dashboardCharts.set(card.item.id, chart);
 
       const dataset = this.getFilteredDatasetForCard(card);
+      const style = this.normalizeStyle(card.chart.style);
+      const titleText = style.titleOverride || card.chart.name || '';
 
       chart.setOption(
         this.buildChartOption(
@@ -1345,79 +3264,237 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
           card.chart.mapping,
           card.chart.aggregation || 'sum',
           dataset,
+          style,
+          card.chart.seriesField || '',
+          titleText,
         ),
         true,
       );
       chart.resize();
 
       chart.off('click');
-      chart.on('click', (params: unknown) => this.onDashboardChartClick(card.chart, params as { name?: string }));
+      chart.on('click', (params: unknown) => this.onDashboardChartClick(card, params as { name?: string }));
     });
   }
 
-  private onDashboardChartClick(sourceChart: SavedSelfServiceChart, params: { name?: string }): void {
-    if (!sourceChart.filterKey) {
-      return;
-    }
-
+  private onDashboardChartClick(sourceCard: DashboardCard, params: { name?: string }): void {
+    const filterKey = this.getEffectiveFilterKey(sourceCard);
+    if (!filterKey) return;
     const filterValue = String(params?.name ?? '').trim();
-    if (!filterValue) {
-      return;
-    }
+    if (!filterValue) return;
+    this.toggleCrossFilterValue(sourceCard, filterKey, filterValue);
+  }
 
-    if (
-      this.activeFilter
-      && this.activeFilter.sourceChartId === sourceChart.id
-      && this.activeFilter.filterKey === sourceChart.filterKey
-      && this.activeFilter.filterValue === filterValue
-    ) {
-      this.activeFilter = null;
+  onTableRowClick(sourceCard: DashboardCard, row: Record<string, string>): void {
+    const filterKey = this.getEffectiveFilterKey(sourceCard);
+    if (!filterKey) return;
+    const raw = row[filterKey];
+    if (raw === undefined || raw === null || String(raw).trim() === '') return;
+    this.toggleCrossFilterValue(sourceCard, filterKey, String(raw));
+  }
+
+  private toggleCrossFilterValue(sourceCard: DashboardCard, filterKey: string, value: string): void {
+    const sourceChartId = sourceCard.chart.id;
+    const existing = this.activeCrossFilters.get(sourceChartId);
+    if (existing && existing.filterKey === filterKey) {
+      const idx = existing.filterValues.indexOf(value);
+      if (idx >= 0) {
+        existing.filterValues.splice(idx, 1);
+        if (existing.filterValues.length === 0) {
+          this.activeCrossFilters.delete(sourceChartId);
+        }
+      } else {
+        existing.filterValues.push(value);
+      }
     } else {
-      this.activeFilter = {
-        sourceChartId: sourceChart.id,
-        filterKey: sourceChart.filterKey,
-        filterValue,
-      };
+      this.activeCrossFilters.set(sourceChartId, {
+        sourceChartId,
+        sourceItemId: sourceCard.item.id,
+        filterKey,
+        filterValues: [value],
+      });
     }
+    this.scheduleDashboardRender();
+  }
 
-    this.renderDashboardDraft();
+  clearCrossFilterFromSource(sourceChartId: string): void {
+    this.activeCrossFilters.delete(sourceChartId);
+    this.scheduleDashboardRender();
+  }
+
+  clearCrossFilterValue(sourceChartId: string, value: string): void {
+    const filter = this.activeCrossFilters.get(sourceChartId);
+    if (!filter) return;
+    const idx = filter.filterValues.indexOf(value);
+    if (idx < 0) return;
+    filter.filterValues.splice(idx, 1);
+    if (filter.filterValues.length === 0) {
+      this.activeCrossFilters.delete(sourceChartId);
+    }
+    this.scheduleDashboardRender();
+  }
+
+  clearAllCrossFilters(): void {
+    this.activeCrossFilters.clear();
+    this.scheduleDashboardRender();
+  }
+
+  get hasActiveCrossFilters(): boolean {
+    return this.activeCrossFilters.size > 0;
+  }
+
+  getEffectiveFilterKey(card: DashboardCard): string {
+    return (card.item.filterKeyOverride && card.item.filterKeyOverride.trim())
+      || card.chart.filterKey
+      || '';
+  }
+
+  getListenerCardItemIds(sourceCard: DashboardCard): string[] {
+    if (Array.isArray(sourceCard.item.listenerItemIds)) {
+      return sourceCard.item.listenerItemIds;
+    }
+    const sourceListenerWidgetIds = new Set(
+      this.mergeListenerWidgetIds(
+        sourceCard.chart.filterListener || [],
+        sourceCard.chart.filterListenerCustom,
+        this.buildWidgetId(sourceCard.chart.id),
+      ),
+    );
+    return this.dashboardCards
+      .filter((c) => c.item.id !== sourceCard.item.id
+        && sourceListenerWidgetIds.has(this.buildWidgetId(c.chart.id)))
+      .map((c) => c.item.id);
+  }
+
+  getActiveFiltersForCard(card: DashboardCard): Array<{
+    sourceChartId: string;
+    sourceLabel: string;
+    filterKey: string;
+    values: string[];
+    isSelf: boolean;
+  }> {
+    const result: Array<{
+      sourceChartId: string;
+      sourceLabel: string;
+      filterKey: string;
+      values: string[];
+      isSelf: boolean;
+    }> = [];
+
+    for (const filter of this.activeCrossFilters.values()) {
+      const isSelf = filter.sourceChartId === card.chart.id && filter.sourceItemId === card.item.id;
+      if (isSelf) {
+        result.push({
+          sourceChartId: filter.sourceChartId,
+          sourceLabel: 'This component',
+          filterKey: filter.filterKey,
+          values: [...filter.filterValues],
+          isSelf: true,
+        });
+        continue;
+      }
+
+      const sourceCard = this.dashboardCards.find((c) => c.chart.id === filter.sourceChartId);
+      if (!sourceCard) continue;
+      const listeners = this.getListenerCardItemIds(sourceCard);
+      if (!listeners.includes(card.item.id)) continue;
+      if (!card.chart.dataset.columns.some((col) => col.name === filter.filterKey)) continue;
+
+      result.push({
+        sourceChartId: filter.sourceChartId,
+        sourceLabel: sourceCard.chart.name,
+        filterKey: filter.filterKey,
+        values: [...filter.filterValues],
+        isSelf: false,
+      });
+    }
+    return result;
+  }
+
+  toggleListenerEditor(itemId: string): void {
+    this.expandedListenerEditor = this.expandedListenerEditor === itemId ? null : itemId;
+  }
+
+  setItemFilterKey(item: DashboardDraftItem, value: string): void {
+    const trimmed = (value || '').trim();
+    this.dashboardItems = this.dashboardItems.map((current) =>
+      current.id === item.id ? { ...current, filterKeyOverride: trimmed || undefined } : current,
+    );
+    this.activeCrossFilters.delete(item.chartId);
+    this.persistDashboardDraft(this.dashboardItems);
+    this.markDraft();
+    this.updateDashboardConfig();
+    this.scheduleDashboardRender();
+  }
+
+  isItemListener(sourceItem: DashboardDraftItem, candidateItemId: string): boolean {
+    const sourceCard = this.dashboardCards.find((c) => c.item.id === sourceItem.id);
+    if (!sourceCard) return false;
+    return this.getListenerCardItemIds(sourceCard).includes(candidateItemId);
+  }
+
+  toggleItemListener(sourceItem: DashboardDraftItem, candidateItemId: string): void {
+    const sourceCard = this.dashboardCards.find((c) => c.item.id === sourceItem.id);
+    if (!sourceCard) return;
+    const currentListeners = this.getListenerCardItemIds(sourceCard);
+    const isListener = currentListeners.includes(candidateItemId);
+    const next = isListener
+      ? currentListeners.filter((id) => id !== candidateItemId)
+      : [...currentListeners, candidateItemId];
+    this.dashboardItems = this.dashboardItems.map((current) =>
+      current.id === sourceItem.id ? { ...current, listenerItemIds: next } : current,
+    );
+    this.persistDashboardDraft(this.dashboardItems);
+    this.markDraft();
+    this.updateDashboardConfig();
+    this.scheduleDashboardRender();
+  }
+
+  resetItemListeners(sourceItem: DashboardDraftItem): void {
+    this.dashboardItems = this.dashboardItems.map((current) =>
+      current.id === sourceItem.id
+        ? { ...current, listenerItemIds: undefined, filterKeyOverride: undefined }
+        : current,
+    );
+    this.activeCrossFilters.delete(sourceItem.chartId);
+    this.persistDashboardDraft(this.dashboardItems);
+    this.markDraft();
+    this.updateDashboardConfig();
+    this.scheduleDashboardRender();
   }
 
   private getFilteredDatasetForCard(card: DashboardCard): UploadedDataset {
-    if (!this.activeFilter) {
-      return card.chart.dataset;
+    let dataset = card.chart.dataset;
+
+    for (const filter of this.activeCrossFilters.values()) {
+      if (filter.sourceChartId === card.chart.id && filter.sourceItemId === card.item.id) {
+        continue;
+      }
+
+      const sourceCard = this.dashboardCards.find((c) => c.chart.id === filter.sourceChartId);
+      if (!sourceCard) continue;
+
+      const listeners = this.getListenerCardItemIds(sourceCard);
+      if (!listeners.includes(card.item.id)) continue;
+      if (!dataset.columns.some((col) => col.name === filter.filterKey)) continue;
+
+      dataset = {
+        ...dataset,
+        rows: dataset.rows.filter((row) => filter.filterValues.includes(row[filter.filterKey])),
+      };
     }
 
-    if (this.activeFilter.sourceChartId === card.chart.id) {
-      return card.chart.dataset;
+    for (const filter of this.dashboardGlobalFilters) {
+      const selected = this.activeGlobalFilters[filter.key];
+      if (!selected || selected.length === 0) continue;
+      if (!dataset.columns.some((column) => column.name === filter.key)) continue;
+      dataset = {
+        ...dataset,
+        rows: dataset.rows.filter((row) => selected.includes(row[filter.key])),
+      };
     }
 
-    const sourceChart = this.savedCharts.find((chart) => chart.id === this.activeFilter?.sourceChartId);
-    if (!sourceChart) {
-      return card.chart.dataset;
-    }
-
-    const sourceWidgetId = this.buildWidgetId(sourceChart.id);
-    const effectiveListeners = this.mergeListenerWidgetIds(
-      sourceChart.filterListener || [],
-      sourceChart.filterListenerCustom,
-      sourceWidgetId,
-    );
-    const cardWidgetId = this.buildWidgetId(card.chart.id);
-    if (!effectiveListeners.includes(cardWidgetId)) {
-      return card.chart.dataset;
-    }
-
-    const filterKey = this.activeFilter.filterKey;
-    const filterValue = this.activeFilter.filterValue;
-    if (!card.chart.dataset.columns.some((column) => column.name === filterKey)) {
-      return card.chart.dataset;
-    }
-
-    return {
-      ...card.chart.dataset,
-      rows: card.chart.dataset.rows.filter((row) => row[filterKey] === filterValue),
-    };
+    return dataset;
   }
 
   private scheduleDashboardRender(): void {

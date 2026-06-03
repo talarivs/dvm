@@ -2,271 +2,846 @@
   <section class="page-header">
     <div>
       <p class="eyebrow">Self-service visualization POC</p>
-      <h1>Create a visualization from uploaded data</h1>
+      <h1>
+        {{
+          viewMode === 'dashboards' ? 'Build a dashboard' :
+          viewMode === 'charts' ? 'Create a visualization from uploaded data' :
+          'Prepare your data'
+        }}
+      </h1>
+    </div>
+    <div class="view-mode-tabs">
+      <button
+        type="button"
+        class="view-mode-tab"
+        [class.active]="viewMode === 'data'"
+        (click)="setViewMode('data')"
+      >
+        Data Builder
+        <span class="tab-badge" *ngIf="dataset"></span>
+      </button>
+      <button
+        type="button"
+        class="view-mode-tab"
+        [class.active]="viewMode === 'charts'"
+        (click)="setViewMode('charts')"
+      >
+        Chart Builder
+      </button>
+      <button
+        type="button"
+        class="view-mode-tab"
+        [class.active]="viewMode === 'dashboards'"
+        (click)="setViewMode('dashboards')"
+      >
+        Dashboard Builder
+        <span class="tab-badge" *ngIf="dashboardItems.length">{{ dashboardItems.length }}</span>
+      </button>
     </div>
   </section>
 
-  <section class="workspace">
-    <aside class="builder-panel">
-      <div class="control-group">
-        <label for="chartType">Chart type</label>
-        <select
-          id="chartType"
-          [(ngModel)]="selectedChartType"
-          (ngModelChange)="onChartTypeChange()"
-        >
-          <option *ngFor="let chartType of chartTypes" [ngValue]="chartType.value">
-            {{ chartType.label }}
-          </option>
-        </select>
-      </div>
+  <!--  DATA BUILDER -->
+  <section class="workspace stepper-workspace" *ngIf="viewMode === 'data'">
+    <mat-stepper class="chart-stepper data-stepper" orientation="horizontal" [linear]="false" #dataStepper>
 
-      <button
-        type="button"
-        class="secondary-action"
-        (click)="startNewChart()"
-      >
-        New Chart
-      </button>
+      <!-- ============== Step 1 — Upload data ============== -->
+      <mat-step>
+        <ng-template matStepLabel>Upload data</ng-template>
+        <div class="step-content">
+          <div class="step-grid">
+            <div class="step-form">
+              <div class="control-group">
+                <label for="dataFile">Upload data file (CSV / Excel)</label>
+                <input
+                  id="dataFile"
+                  type="file"
+                  accept=".csv,.xlsx,.xls,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel"
+                  (change)="onFileSelected($event)"
+                />
+                <small class="control-hint">Pick a .csv or .xlsx file. The first row should be column headers.</small>
+              </div>
 
-      <div class="control-group">
-        <label for="dataFile">Upload data file</label>
-        <input
-          id="dataFile"
-          type="file"
-          accept=".csv,.xlsx,.xls,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel"
-          (change)="onFileSelected($event)"
-        />
-      </div>
+              <button
+                type="button"
+                class="secondary-action"
+                (click)="startNewChart()"
+              >
+                Reset (clear current dataset and chart)
+              </button>
 
-      <div *ngIf="errorMessage" class="message error-message">
-        {{ errorMessage }}
-      </div>
+              <div *ngIf="errorMessage" class="message error-message">{{ errorMessage }}</div>
+              <div *ngIf="validationMessage" class="message warning-message">{{ validationMessage }}</div>
+              <div *ngIf="saveMessage" class="message success-message">{{ saveMessage }}</div>
 
-      <div *ngIf="validationMessage" class="message warning-message">
-        {{ validationMessage }}
-      </div>
+              <div *ngIf="dataset" class="dataset-summary">
+                <div><span>File</span><strong>{{ dataset.fileName }}</strong></div>
+                <div><span>Rows</span><strong>{{ dataset.rows.length }}</strong></div>
+                <div><span>Columns</span><strong>{{ dataset.columns.length }}</strong></div>
+              </div>
+            </div>
 
-      <div *ngIf="saveMessage" class="message success-message">
-        {{ saveMessage }}
-      </div>
+          </div>
 
-      <div *ngIf="dataset" class="dataset-summary">
-        <div>
-          <span>File</span>
-          <strong>{{ dataset.fileName }}</strong>
+          <div *ngIf="dataset" class="data-preview-card">
+            <h3>Data preview (first {{ previewRows.length }} rows)</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th *ngFor="let column of dataset.columns">{{ column.name }}</th></tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let row of previewRows">
+                    <td *ngFor="let column of dataset.columns">{{ row[column.name] }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="step-nav">
+            <span></span>
+            <button mat-flat-button color="primary" matStepperNext [disabled]="!hasDataset">Next: Computations →</button>
+          </div>
         </div>
-        <div>
-          <span>Rows</span>
-          <strong>{{ dataset.rows.length }}</strong>
+      </mat-step>
+
+      <!-- ============== Step 2 — Computation builder ============== -->
+      <mat-step>
+        <ng-template matStepLabel>Computations</ng-template>
+        <div class="step-content" *ngIf="dataset; else computationNeedsData">
+
+          <div class="formula-panel">
+            <div class="formula-panel-header">
+              <h2>Computation builder</h2>
+              <div class="formula-panel-actions">
+                <button
+                  type="button"
+                  class="formula-remove library-toggle-btn"
+                  [class.active]="showLibraryPanel"
+                  (click)="toggleLibraryPanel()"
+                >
+                  {{ showLibraryPanel ? 'Hide' : 'Library' }}
+                  <span class="formula-badge" *ngIf="computationLibrary.length">{{ computationLibrary.length }}</span>
+                </button>
+                <button
+                  type="button"
+                  class="formula-remove deam-sync-btn"
+                  title="Send the current dataset, computed columns, and aggregations to the DEAM Upload API (backend wiring is Task 5)."
+                  (click)="syncToDeam()"
+                >
+                  Sync to DEAM
+                </button>
+              </div>
+            </div>
+            <p class="formula-hint-block">
+              Operators: + - * / and parentheses. Comparison: == != &lt; &lt;= &gt; &gt;=. Logical: AND, OR, NOT. Strings need quotes. Reference columns by name; for names with spaces use [Column Name]. Functions: IF(cond,then,else), concat, upper/lower/trim, year/month/day, abs/round/sqrt/min/max.
+            </p>
+            <small class="control-hint" *ngIf="deamSyncMessage">{{ deamSyncMessage }}</small>
+
+            <div class="formula-template-bar">
+              <small class="control-hint">Quick templates — click to fill the form below:</small>
+              <div class="formula-template-chips">
+                <button
+                  type="button"
+                  *ngFor="let tpl of formulaTemplates"
+                  class="formula-template-chip"
+                  [class.chip-column]="tpl.kind === 'column'"
+                  [class.chip-aggregation]="tpl.kind === 'aggregation'"
+                  [title]="tpl.description"
+                  (click)="applyTemplate(tpl)"
+                >
+                  <span class="chip-category">{{ tpl.category }}</span>
+                  {{ tpl.label }}
+                </button>
+              </div>
+            </div>
+
+            <div class="library-panel" *ngIf="showLibraryPanel">
+              <div class="library-panel-header">
+                <h3>Computation library</h3>
+                <small>Reuse across datasets. Updating a column entry re-derives matching columns in saved charts.</small>
+              </div>
+              <div *ngIf="!computationLibrary.length" class="library-empty">
+                No saved computations yet. Use the <strong>★</strong> button beside any column or aggregation to save it.
+              </div>
+              <div class="library-entries" *ngIf="computationLibrary.length">
+                <div class="library-entry" *ngFor="let entry of computationLibrary">
+                  <div class="library-entry-row">
+                    <div class="library-entry-info">
+                      <strong>
+                        {{ entry.label || entry.name }}
+                        <span class="library-kind-badge" [class.badge-column]="entry.kind === 'column'" [class.badge-aggregation]="entry.kind === 'aggregation'">
+                          {{ entry.kind === 'column' ? 'Column' : 'Aggregation' }}
+                        </span>
+                        <span class="library-version-badge" *ngIf="entry.versions.length">v{{ entry.versions.length + 1 }}</span>
+                      </strong>
+                      <small>= {{ entry.expression }}</small>
+                      <small class="library-meta">Updated {{ entry.updatedAt | date: 'short' }}</small>
+                    </div>
+                    <div class="library-entry-actions">
+                      <button type="button" class="library-apply-btn" (click)="applyLibraryEntry(entry)">Apply</button>
+                      <button type="button" class="library-versions-btn" *ngIf="entry.versions.length" (click)="toggleVersions(entry.id)">
+                        Versions ({{ entry.versions.length }})
+                      </button>
+                      <button type="button" class="formula-remove" (click)="removeLibraryEntry(entry, $event)">Remove</button>
+                    </div>
+                  </div>
+                  <div class="library-versions" *ngIf="viewingVersionsId === entry.id && entry.versions.length">
+                    <div class="library-version" *ngFor="let v of entry.versions; let i = index">
+                      <div class="library-version-info">
+                        <small><strong>v{{ entry.versions.length - i }}</strong> · {{ v.savedAt | date: 'short' }}</small>
+                        <small>= {{ v.expression }}</small>
+                      </div>
+                      <button type="button" class="library-restore-btn" (click)="restoreLibraryVersion(entry, i)">Restore</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <h3 class="formula-section">Computed columns</h3>
+            <div class="formula-existing" *ngIf="computedColumns.length">
+              <ng-container *ngFor="let column of computedColumns">
+                <div class="formula-item" *ngIf="editingComputedColumn !== column.name">
+                  <div class="formula-info">
+                    <strong>{{ column.name }}</strong>
+                    <small>= {{ column.expression }}</small>
+                  </div>
+                  <div class="formula-item-actions">
+                    <button
+                      type="button"
+                      class="library-save-btn"
+                      title="Save / update in computation library"
+                      (click)="saveColumnToLibrary(column)"
+                    >★ Library</button>
+                    <button type="button" class="formula-edit" (click)="beginEditComputedColumn(column)">Edit</button>
+                    <button type="button" class="formula-remove" (click)="removeComputedColumn(column.name)">Remove</button>
+                  </div>
+                </div>
+                <div class="formula-edit-form" *ngIf="editingComputedColumn === column.name">
+                  <input type="text" [(ngModel)]="editingComputedColumnName" placeholder="Column name" />
+                  <input type="text" [(ngModel)]="editingComputedColumnExpression" placeholder="Expression" />
+                  <div class="formula-edit-actions">
+                    <button type="button" class="secondary-action formula-save-btn" (click)="saveEditComputedColumn(column.name)">Save</button>
+                    <button type="button" class="formula-remove" (click)="cancelEditComputedColumn()">Cancel</button>
+                  </div>
+                  <small class="control-warning" *ngIf="editingComputedColumnError">{{ editingComputedColumnError }}</small>
+                </div>
+              </ng-container>
+            </div>
+            <div class="formula-add">
+              <input type="text" [(ngModel)]="newColumnName" placeholder="Column name (e.g., Margin)" />
+              <input type="text" [(ngModel)]="newColumnExpression" placeholder="Expression (e.g., (Profit / Revenue) * 100)" />
+              <button type="button" class="secondary-action formula-add-btn" (click)="addComputedColumn()">Add column</button>
+            </div>
+            <small class="control-warning" *ngIf="newColumnError">{{ newColumnError }}</small>
+
+            <h3 class="formula-section">Row filter</h3>
+            <input
+              id="rowFilterData"
+              type="text"
+              [(ngModel)]="rowFilter"
+              (ngModelChange)="onRowFilterChange()"
+              placeholder='e.g., Revenue > 50000 AND Region == "North"'
+            />
+            <small class="control-hint">Only rows where the expression is true are charted. Leave blank for no filter.</small>
+            <small class="control-warning" *ngIf="rowFilterError">{{ rowFilterError }}</small>
+
+            <h3 class="formula-section">Custom aggregations</h3>
+            <div class="formula-existing" *ngIf="customAggregations.length">
+              <ng-container *ngFor="let agg of customAggregations">
+                <div class="formula-item" *ngIf="editingAggregation !== agg.key">
+                  <div class="formula-info">
+                    <strong>{{ agg.label }}</strong>
+                    <small>= {{ agg.expression }}</small>
+                  </div>
+                  <div class="formula-item-actions">
+                    <button
+                      type="button"
+                      class="library-save-btn"
+                      title="Save / update in computation library"
+                      (click)="saveAggregationToLibrary(agg)"
+                    >★ Library</button>
+                    <button type="button" class="formula-edit" (click)="beginEditAggregation(agg)">Edit</button>
+                    <button type="button" class="formula-remove" (click)="removeCustomAggregation(agg.key)">Remove</button>
+                  </div>
+                </div>
+                <div class="formula-edit-form" *ngIf="editingAggregation === agg.key">
+                  <input type="text" [(ngModel)]="editingAggregationLabel" placeholder="Label" />
+                  <input type="text" [(ngModel)]="editingAggregationExpression" placeholder="Expression" />
+                  <div class="formula-edit-actions">
+                    <button type="button" class="secondary-action formula-save-btn" (click)="saveEditAggregation(agg.key)">Save</button>
+                    <button type="button" class="formula-remove" (click)="cancelEditAggregation()">Cancel</button>
+                  </div>
+                  <small class="control-warning" *ngIf="editingAggregationError">{{ editingAggregationError }}</small>
+                </div>
+              </ng-container>
+            </div>
+            <div class="formula-add">
+              <input type="text" [(ngModel)]="newAggregationLabel" placeholder="Label (e.g., RevPerUnit)" />
+              <input type="text" [(ngModel)]="newAggregationExpression" placeholder="Expression (e.g., sum(Revenue) / sum(Units))" />
+              <button type="button" class="secondary-action formula-add-btn" (click)="addCustomAggregation()">Add aggregation</button>
+            </div>
+            <small class="control-hint">
+              Inside aggregations use: sum, avg, count, distinctCount, min, max, median, percentile(col,p), first, last, range. Columns reference values within each group.
+            </small>
+            <small class="control-warning" *ngIf="newAggregationError">{{ newAggregationError }}</small>
+          </div>
+
+          <div class="step-nav">
+            <button mat-stroked-button matStepperPrevious>← Back to Upload</button>
+            <button mat-flat-button color="primary" (click)="setViewMode('charts')">Continue to Chart Builder →</button>
+          </div>
         </div>
-        <div>
-          <span>Columns</span>
-          <strong>{{ dataset.columns.length }}</strong>
+        <ng-template #computationNeedsData>
+          <div class="empty-state step-empty">Upload a file in the previous step to add computations.</div>
+        </ng-template>
+      </mat-step>
+
+    </mat-stepper>
+  </section>
+
+  <!-- ████████████████████████ CHART BUILDER ████████████████████████ -->
+  <section class="workspace stepper-workspace" *ngIf="viewMode === 'charts'">
+    <mat-stepper class="chart-stepper" orientation="horizontal" [linear]="false" #chartStepper>
+
+      <!-- ============== Step 1 — Chart type ============== -->
+      <mat-step>
+        <ng-template matStepLabel>Chart type</ng-template>
+        <div class="step-content">
+          <div *ngIf="!hasDataset" class="message warning-message">
+            No dataset loaded. Please go to <strong>Data Builder</strong> to upload data first.
+            <button type="button" class="link-btn" (click)="setViewMode('data')">Open Data Builder →</button>
+          </div>
+
+          <div class="step-grid">
+            <div class="step-form">
+              <div class="control-group">
+                <label for="chartType">Chart type</label>
+                <ng-select
+                  labelForId="chartType"
+                  #ssSel
+                  class="ss-select"
+                  [class.is-open]="!!ssSel.isOpen?.()"
+                  appendTo="body"
+                  ngClass="ss-dropdown-panel"
+                  [items]="chartTypes"
+                  bindLabel="label"
+                  [clearable]="true"
+                  [searchable]="true"
+                  placeholder="Select the chart"
+                  [(ngModel)]="selectedChartTypeOption"
+                  (change)="onChartTypeChange()"
+                ></ng-select>
+                <small class="control-hint">Pick the visualization style. You can change it any time.</small>
+              </div>
+
+              <button
+                type="button"
+                class="secondary-action"
+                (click)="startNewChart()"
+              >
+                New Chart (clear current chart)
+              </button>
+
+              <div *ngIf="errorMessage" class="message error-message">{{ errorMessage }}</div>
+              <div *ngIf="validationMessage" class="message warning-message">{{ validationMessage }}</div>
+              <div *ngIf="saveMessage" class="message success-message">{{ saveMessage }}</div>
+
+              <div *ngIf="dataset" class="dataset-summary">
+                <div><span>File</span><strong>{{ dataset.fileName }}</strong></div>
+                <div><span>Rows</span><strong>{{ dataset.rows.length }}</strong></div>
+                <div><span>Columns</span><strong>{{ dataset.columns.length }}</strong></div>
+              </div>
+            </div>
+
+            <div class="step-side">
+              <div class="saved-panel">
+                <h2>Or load a saved chart</h2>
+                <div *ngIf="!savedCharts.length" class="saved-empty">No saved charts yet.</div>
+                <button
+                  type="button"
+                  class="saved-chart"
+                  *ngFor="let chart of savedCharts"
+                  [class.active]="chart.id === activeSavedChartId"
+                  (click)="loadSavedChart(chart)"
+                >
+                  <span>
+                    <strong>{{ chart.name }}</strong>
+                    <small>{{ chart.chartType }} · {{ chart.dataset.rows.length }} rows</small>
+                  </span>
+                  <span
+                    class="delete-chart"
+                    role="button"
+                    tabindex="0"
+                    aria-label="Delete saved chart"
+                    (click)="deleteSavedChart(chart, $event)"
+                  >Delete</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-nav">
+            <span></span>
+            <button mat-flat-button color="primary" matStepperNext [disabled]="!hasDataset">Next: Map fields →</button>
+          </div>
         </div>
-      </div>
+      </mat-step>
 
-      <div *ngIf="dataset" class="mapping-panel">
-        <h2>Map columns</h2>
-        <div
-          class="control-group"
-          *ngFor="let key of selectedChart.requiredMappings"
-        >
-          <label [for]="key">{{ mappingLabel(key) }}</label>
-          <select
-            [id]="key"
-            [(ngModel)]="mapping[key]"
-            (ngModelChange)="onMappingChange()"
-          >
-            <option value="">Select column</option>
-            <option
-              *ngFor="let column of columnsForMapping(key)"
-              [ngValue]="column.name"
-            >
-              {{ column.name }} ({{ column.type }})
-            </option>
-          </select>
+      <!-- ============== Step 2 — Map fields ============== -->
+      <mat-step>
+        <ng-template matStepLabel>Map fields</ng-template>
+        <div class="step-content" *ngIf="dataset; else mapNeedsData">
+          <div class="step-form step-form-wide">
+            <div class="control-row">
+              <div class="control-group" *ngFor="let key of selectedChart.requiredMappings">
+                <label [for]="key">{{ mappingLabel(key) }}</label>
+                <ng-select
+                  [labelForId]="key"
+                  #ssSel
+                  class="ss-select"
+                  [class.is-open]="!!ssSel.isOpen?.()"
+                  appendTo="body"
+                  ngClass="ss-dropdown-panel"
+                  [items]="columnsForMapping(key)"
+                  bindLabel="name"
+                  bindValue="name"
+                  [clearable]="true"
+                  [searchable]="true"
+                  placeholder="Select column"
+                  [ngModel]="mapping[key] || null"
+                  (ngModelChange)="mapping[key] = $event || ''; onMappingChange()"
+                  (clear)="mapping[key] = ''; onMappingChange()"
+                >
+                  <ng-template ng-label-tmp let-item="item">
+                    {{ item.name }}<span class="ss-option-type">({{ item.type }})</span>
+                  </ng-template>
+                  <ng-template ng-option-tmp let-item="item">
+                    {{ item.name }}<span class="ss-option-type">({{ item.type }})</span>
+                  </ng-template>
+                </ng-select>
+              </div>
+            </div>
+
+            <div class="control-row">
+              <div class="control-group" *ngIf="supportsSeriesField">
+                <label for="seriesField">Series / split by</label>
+                <ng-select
+                  labelForId="seriesField"
+                  #ssSel
+                  class="ss-select"
+                  [class.is-open]="!!ssSel.isOpen?.()"
+                  appendTo="body"
+                  ngClass="ss-dropdown-panel"
+                  [items]="categoryColumns"
+                  bindLabel="name"
+                  bindValue="name"
+                  [clearable]="true"
+                  [searchable]="true"
+                  placeholder="None (single series)"
+                  [ngModel]="seriesField || null"
+                  (ngModelChange)="seriesField = $event || ''; onSeriesFieldChange()"
+                  (clear)="seriesField = ''; onSeriesFieldChange()"
+                ></ng-select>
+                <small class="control-hint">Optional — splits into one series per value.</small>
+              </div>
+
+              <div class="control-group" *ngIf="showAggregationControl">
+                <label for="aggregation">Aggregation</label>
+                <ng-select
+                  labelForId="aggregation"
+                  #ssSel
+                  class="ss-select"
+                  [class.is-open]="!!ssSel.isOpen?.()"
+                  appendTo="body"
+                  ngClass="ss-dropdown-panel"
+                  [items]="aggregations"
+                  bindLabel="label"
+                  bindValue="value"
+                  [clearable]="false"
+                  [searchable]="true"
+                  [(ngModel)]="selectedAggregation"
+                  (ngModelChange)="onAggregationChange()"
+                ></ng-select>
+              </div>
+
+              <div class="control-group">
+                <label for="chartName">Chart name</label>
+                <input id="chartName" type="text" [(ngModel)]="chartName" placeholder="Name this chart" />
+              </div>
+            </div>
+
+            <div *ngIf="errorMessage" class="message error-message">{{ errorMessage }}</div>
+            <div *ngIf="validationMessage" class="message warning-message">{{ validationMessage }}</div>
+          </div>
+          <div class="step-nav">
+            <button mat-stroked-button matStepperPrevious>← Back</button>
+            <button mat-flat-button color="primary" matStepperNext>Next: Customize →</button>
+          </div>
+        </div>
+        <ng-template #mapNeedsData>
+          <div class="empty-state step-empty">Upload data in the previous step to map columns.</div>
+        </ng-template>
+      </mat-step>
+
+      <!-- ============== Step 3 — Customize (formulas + style) ============== -->
+      <mat-step>
+        <ng-template matStepLabel>Formatting &amp; Styling</ng-template>
+        <div class="step-content" *ngIf="dataset; else customizeNeedsData">
+          <div class="styling-panel-wrapper">
+
+            <div class="styling-panel">
+          <div class="styling-panel-header">
+            <h2>Formatting &amp; styling</h2>
+            <button type="button" class="formula-remove" (click)="resetStyle()">Reset</button>
+          </div>
+
+          <div class="control-group">
+            <label for="titleOverride">Title</label>
+            <input
+              id="titleOverride"
+              type="text"
+              [(ngModel)]="chartStyle.titleOverride"
+              (ngModelChange)="onStyleChange()"
+              placeholder="Leave blank to use chart name"
+            />
+          </div>
+
+          <div class="control-group" *ngIf="isEChartsPreview">
+            <label for="palette">Color palette</label>
+            <ng-select
+              labelForId="palette"
+              #ssSel
+              class="ss-select"
+              [class.is-open]="!!ssSel.isOpen?.()"
+                  appendTo="body"
+                  ngClass="ss-dropdown-panel"
+              [items]="palettes"
+              bindLabel="label"
+              bindValue="key"
+              [clearable]="false"
+              [searchable]="false"
+              [(ngModel)]="chartStyle.palette"
+              (ngModelChange)="onStyleChange()"
+            ></ng-select>
+            <div class="palette-swatches">
+              <span
+                *ngFor="let color of currentPaletteColors"
+                class="palette-swatch"
+                [style.background-color]="color"
+              ></span>
+            </div>
+          </div>
+
+          <div class="styling-row" *ngIf="isEChartsPreview">
+            <div class="control-group">
+              <label>
+                <input type="checkbox" [(ngModel)]="chartStyle.showLegend" (ngModelChange)="onStyleChange()" />
+                Show legend
+              </label>
+            </div>
+            <div class="control-group" *ngIf="chartStyle.showLegend">
+              <label for="legendPosition">Legend position</label>
+              <ng-select
+                labelForId="legendPosition"
+                #ssSel
+                class="ss-select"
+                [class.is-open]="!!ssSel.isOpen?.()"
+                  appendTo="body"
+                  ngClass="ss-dropdown-panel"
+                [items]="legendPositions"
+                bindLabel="label"
+                bindValue="value"
+                [clearable]="false"
+                [searchable]="false"
+                [(ngModel)]="chartStyle.legendPosition"
+                (ngModelChange)="onStyleChange()"
+              ></ng-select>
+            </div>
+          </div>
+
+          <div class="styling-row" *ngIf="isEChartsPreview">
+            <div class="control-group">
+              <label>
+                <input type="checkbox" [(ngModel)]="chartStyle.showLabels" (ngModelChange)="onStyleChange()" />
+                Show data labels
+              </label>
+            </div>
+            <div class="control-group" *ngIf="chartStyle.showLabels">
+              <label for="labelMode">Label mode</label>
+              <ng-select
+                labelForId="labelMode"
+                #ssSel
+                class="ss-select"
+                [class.is-open]="!!ssSel.isOpen?.()"
+                  appendTo="body"
+                  ngClass="ss-dropdown-panel"
+                [items]="labelModes"
+                bindLabel="label"
+                bindValue="value"
+                [clearable]="false"
+                [searchable]="false"
+                [(ngModel)]="chartStyle.labelMode"
+                (ngModelChange)="onStyleChange()"
+              ></ng-select>
+            </div>
+          </div>
+
+          <div class="styling-row" *ngIf="isEChartsPreview">
+            <div class="control-group">
+              <label for="xAxisLabel">X-axis title</label>
+              <input id="xAxisLabel" type="text" [(ngModel)]="chartStyle.xAxisLabel" (ngModelChange)="onStyleChange()" placeholder="Auto" />
+            </div>
+            <div class="control-group">
+              <label for="yAxisLabel">Y-axis title</label>
+              <input id="yAxisLabel" type="text" [(ngModel)]="chartStyle.yAxisLabel" (ngModelChange)="onStyleChange()" placeholder="Auto" />
+            </div>
+          </div>
+
+          <div class="styling-row">
+            <div class="control-group">
+              <label for="numberFormat">Number format</label>
+              <ng-select
+                labelForId="numberFormat"
+                #ssSel
+                class="ss-select"
+                [class.is-open]="!!ssSel.isOpen?.()"
+                  appendTo="body"
+                  ngClass="ss-dropdown-panel"
+                [items]="numberFormats"
+                bindLabel="label"
+                bindValue="value"
+                [clearable]="false"
+                [searchable]="false"
+                [(ngModel)]="chartStyle.numberFormat"
+                (ngModelChange)="onStyleChange()"
+              ></ng-select>
+            </div>
+            <div class="control-group">
+              <label for="decimals">Decimals</label>
+              <input
+                id="decimals"
+                type="number"
+                min="0"
+                max="6"
+                step="1"
+                [(ngModel)]="chartStyle.decimals"
+                (ngModelChange)="onStyleChange()"
+              />
+            </div>
+          </div>
+
+          <div class="control-group" *ngIf="isKpiPreview">
+            <label for="comparisonValue">KPI comparison target (optional)</label>
+            <input
+              id="comparisonValue"
+              type="number"
+              [(ngModel)]="chartStyle.comparisonValue"
+              (ngModelChange)="onStyleChange()"
+              placeholder="e.g., 100000"
+            />
+            <small class="control-hint">Shown as % delta against the aggregated KPI value.</small>
+          </div>
+
+          <div class="control-group" *ngIf="isTablePreview">
+            <label for="tableRowLimit">Table row limit</label>
+            <input
+              id="tableRowLimit"
+              type="number"
+              min="1"
+              max="1000"
+              step="1"
+              [(ngModel)]="chartStyle.tableRowLimit"
+              (ngModelChange)="onStyleChange()"
+            />
+          </div>
         </div>
 
-        <div class="control-group" *ngIf="showAggregationControl">
-          <label for="aggregation">Aggregation</label>
-          <select
-            id="aggregation"
-            [(ngModel)]="selectedAggregation"
-            (ngModelChange)="onAggregationChange()"
-          >
-            <option
-              *ngFor="let aggregation of aggregations"
-              [ngValue]="aggregation.value"
-            >
-              {{ aggregation.label }}
-            </option>
-          </select>
+          </div>
+          <div class="step-nav">
+            <button mat-stroked-button matStepperPrevious>← Back</button>
+            <button mat-flat-button color="primary" matStepperNext>Next: Save →</button>
+          </div>
         </div>
+        <ng-template #customizeNeedsData>
+          <div class="empty-state step-empty">Upload data in the first step to customize.</div>
+        </ng-template>
+      </mat-step>
 
-        <div class="control-group">
-          <label for="chartName">Chart name</label>
-          <input
-            id="chartName"
-            type="text"
-            [(ngModel)]="chartName"
-            placeholder="Name this chart"
-          />
+      <!-- ============== Step 4 — Save & wire ============== -->
+      <mat-step>
+        <ng-template matStepLabel>Save</ng-template>
+        <div class="step-content" *ngIf="dataset; else saveNeedsData">
+          <div class="step-form step-form-wide">
+            <div class="control-row">
+              <div class="control-group">
+                <label for="filterKey">Publish filter key</label>
+                <ng-select
+                  labelForId="filterKey"
+                  #ssSel
+                  class="ss-select"
+                  [class.is-open]="!!ssSel.isOpen?.()"
+                  appendTo="body"
+                  ngClass="ss-dropdown-panel"
+                  [items]="dataset.columns"
+                  bindLabel="name"
+                  bindValue="name"
+                  [clearable]="true"
+                  [searchable]="true"
+                  placeholder="None"
+                  [ngModel]="filterKey || null"
+                  (ngModelChange)="filterKey = $event || ''; onFilterMetadataChange()"
+                  (clear)="filterKey = ''; onFilterMetadataChange()"
+                ></ng-select>
+                <small class="control-hint">Column this chart publishes when a bar/slice is clicked.</small>
+                <small class="control-warning" *ngIf="filterKeyMismatchWarning">{{ filterKeyMismatchWarning }}</small>
+              </div>
+
+              <div class="control-group">
+                <label for="filterListener">Listener charts (cross-filter)</label>
+                <ng-select
+                  labelForId="filterListener"
+                  #ssSel
+                  class="ss-select ss-select--multi"
+                  [class.is-open]="!!ssSel.isOpen?.()"
+                  appendTo="body"
+                  ngClass="ss-dropdown-panel"
+                  [items]="availableListenerCharts"
+                  bindLabel="name"
+                  bindValue="id"
+                  [multiple]="true"
+                  [closeOnSelect]="false"
+                  [hideSelected]="false"
+                  [clearable]="true"
+                  [searchable]="true"
+                  placeholder="Select listener charts"
+                  [(ngModel)]="filterListener"
+                  (ngModelChange)="onFilterMetadataChange()"
+                  (clear)="filterListener = []; onFilterMetadataChange()"
+                ></ng-select>
+                <small class="control-hint" *ngIf="!availableListenerCharts.length">Save another chart first to make it a listener.</small>
+                <small class="control-warning" *ngFor="let warning of listenerColumnWarnings">{{ warning }}</small>
+              </div>
+            </div>
+
+            <div *ngIf="errorMessage" class="message error-message">{{ errorMessage }}</div>
+            <div *ngIf="saveMessage" class="message success-message">{{ saveMessage }}</div>
+
+            <div class="save-actions">
+              <button
+                type="button"
+                class="primary-action"
+                [disabled]="!canSaveChart"
+                (click)="saveChart()"
+              >
+                {{ activeSavedChartId ? 'Update Chart' : 'Save Chart' }}
+              </button>
+
+              <button
+                type="button"
+                class="secondary-action add-dashboard-action"
+                [disabled]="!activeSavedChartId"
+                (click)="addActiveChartToDashboard()"
+              >
+                Add to Dashboard →
+              </button>
+            </div>
+
+            <!-- <div class="generated-preview" *ngIf="generatedConfig">
+              <h3>Generated config</h3>
+              <pre>{{ generatedConfig }}</pre>
+            </div> -->
+          </div>
+          <div class="step-nav">
+            <button mat-stroked-button matStepperPrevious>← Back</button>
+          </div>
         </div>
+        <ng-template #saveNeedsData>
+          <div class="empty-state step-empty">Upload data first.</div>
+        </ng-template>
+      </mat-step>
+    </mat-stepper>
 
-        <div class="control-group">
-          <label for="filterKey">Filter key</label>
-          <select id="filterKey" [(ngModel)]="filterKey" (ngModelChange)="onFilterMetadataChange()">
-            <option value="">None</option>
-            <option *ngFor="let column of dataset.columns" [ngValue]="column.name">
-              {{ column.name }}
-            </option>
-          </select>
-          <small class="control-hint">Column this chart publishes when a bar/slice is clicked.</small>
-          <small class="control-warning" *ngIf="filterKeyMismatchWarning">{{ filterKeyMismatchWarning }}</small>
-        </div>
-
-        <div class="control-group">
-          <label for="filterListener">Filter listeners</label>
-          <select
-            id="filterListener"
-            multiple
-            size="4"
-            [(ngModel)]="filterListener"
-            (ngModelChange)="onFilterMetadataChange()"
-          >
-            <option
-              *ngFor="let chart of availableListenerCharts"
-              [ngValue]="chart.id"
-            >
-              {{ chart.name }}
-            </option>
-          </select>
-          <small class="control-hint" *ngIf="availableListenerCharts.length">
-            Other charts that should react to this chart's clicks. Hold Ctrl/Cmd to multi-select.
-          </small>
-          <small class="control-hint" *ngIf="!availableListenerCharts.length">
-            Save another chart first to make it available as a listener.
-          </small>
-          <small class="control-warning" *ngFor="let warning of listenerColumnWarnings">{{ warning }}</small>
-        </div>
-
-        <button
-          type="button"
-          class="primary-action"
-          [disabled]="!canSaveChart"
-          (click)="saveChart()"
-        >
-          {{ activeSavedChartId ? 'Update Chart' : 'Save Chart' }}
-        </button>
-
-        <button
-          type="button"
-          class="secondary-action add-dashboard-action"
-          [disabled]="!activeSavedChartId"
-          (click)="addActiveChartToDashboard()"
-        >
-          Add to Dashboard
-        </button>
-      </div>
-
-      <div class="saved-panel">
-        <h2>Saved charts</h2>
-        <div *ngIf="!savedCharts.length" class="saved-empty">
-          No saved charts yet.
-        </div>
-        <button
-          type="button"
-          class="saved-chart"
-          *ngFor="let chart of savedCharts"
-          [class.active]="chart.id === activeSavedChartId"
-          (click)="loadSavedChart(chart)"
-        >
-          <span>
-            <strong>{{ chart.name }}</strong>
-            <small>{{ chart.chartType }} · {{ chart.dataset.rows.length }} rows</small>
-          </span>
-          <span
-            class="delete-chart"
-            role="button"
-            tabindex="0"
-            aria-label="Delete saved chart"
-            (click)="deleteSavedChart(chart, $event)"
-          >
-            Delete
-          </span>
-        </button>
-      </div>
-    </aside>
-
-    <section class="preview-panel">
+    <!-- Preview card (only appears when a dataset is loaded) -->
+    <section class="preview-panel preview-below-stepper" *ngIf="dataset">
       <div class="preview-header">
         <div>
           <h2>{{ selectedChart.label }} preview</h2>
-          <p *ngIf="dataset">Generated from {{ dataset.fileName }}</p>
+          <p>Generated from {{ dataset.fileName }}</p>
         </div>
       </div>
 
-      <div *ngIf="!dataset" class="empty-state">
-        Upload a CSV or Excel file to detect columns and begin mapping.
+      <div *ngIf="!isMappingComplete" class="empty-state">
+        Select the required columns in step 2 to preview the chart.
       </div>
 
-      <div *ngIf="dataset && !isMappingComplete" class="empty-state">
-        Select the required columns to preview the chart.
-      </div>
-
-      <div *ngIf="dataset && isMappingComplete && validationMessage" class="empty-state">
+      <div *ngIf="isMappingComplete && validationMessage" class="empty-state">
         {{ validationMessage }}
       </div>
 
       <div
+        *ngIf="isEChartsPreview"
         #chartPreview
         class="chart-preview"
         [class.is-hidden]="!canRenderPreview"
       ></div>
+
+      <div *ngIf="isKpiPreview && canRenderPreview" class="kpi-preview">
+        <div class="kpi-card builder-kpi">
+          <div class="kpi-label">{{ kpiBuilderDisplay.label }}</div>
+          <div class="kpi-value">{{ kpiBuilderDisplay.value }}</div>
+          <div
+            class="kpi-comparison"
+            *ngIf="kpiBuilderDisplay.comparisonText"
+            [class.kpi-up]="kpiBuilderDisplay.comparisonDirection === 'up'"
+            [class.kpi-down]="kpiBuilderDisplay.comparisonDirection === 'down'"
+            [class.kpi-flat]="kpiBuilderDisplay.comparisonDirection === 'flat'"
+          >
+            {{ kpiBuilderDisplay.comparisonText }}
+          </div>
+          <div class="kpi-meta">{{ selectedAggregation }} · {{ tableBuilderDisplay.rows.length }} rows</div>
+        </div>
+      </div>
+
+      <div *ngIf="isTablePreview && canRenderPreview" class="table-preview builder-table">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th *ngFor="let column of tableBuilderDisplay.columns">{{ column.name }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let row of tableBuilderDisplay.rows">
+                <td *ngFor="let column of tableBuilderDisplay.columns">{{ row[column.name] }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-meta">Showing {{ tableBuilderDisplay.rows.length }} of {{ dataset.rows.length }} rows</div>
+      </div>
     </section>
   </section>
 
-  <section *ngIf="dataset" class="details-grid">
-    <div class="details-panel">
-      <h2>Detected columns</h2>
-      <div class="column-list">
-        <span *ngFor="let column of dataset.columns" class="column-chip">
-          {{ column.name }}
-          <small>{{ column.type }}</small>
-        </span>
-      </div>
-    </div>
 
-    <div class="details-panel">
-      <h2>Data preview</h2>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th *ngFor="let column of dataset.columns">{{ column.name }}</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr *ngFor="let row of previewRows">
-              <td *ngFor="let column of dataset.columns">{{ row[column.name] }}</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-
-    <div class="details-panel config-panel">
-      <h2>Generated config</h2>
-      <pre>{{ generatedConfig || 'Complete the mapping to generate config.' }}</pre>
-    </div>
-  </section>
-
-  <section class="dashboard-draft">
+  <section class="dashboard-draft" *ngIf="viewMode === 'dashboards'">
     <div class="dashboard-draft-header">
       <div>
-        <h2>Dashboard draft</h2>
-        <p>Saved charts added here stay in this browser for the POC.</p>
+        <h2>
+          {{ dashboardName || 'Untitled dashboard' }}
+          <span
+            class="status-badge"
+            [class.status-published]="dashboardStatus === 'published'"
+            [class.status-draft]="dashboardStatus === 'draft'"
+          >
+            {{ dashboardStatus === 'published' ? 'Published' : 'Draft' }}
+          </span>
+        </h2>
+        <p *ngIf="dashboardStatus === 'published' && dashboardPublishedAt">
+          Published {{ dashboardPublishedAt | date: 'medium' }}
+        </p>
+        <p *ngIf="dashboardStatus !== 'published'">Drag, resize, and arrange components — then publish.</p>
       </div>
       <div class="dashboard-actions">
         <button
@@ -287,25 +862,271 @@
       </div>
     </div>
 
-    <div class="dashboard-controls">
-      <div class="control-group">
-        <label for="dashboardName">Dashboard name</label>
-        <input
-          id="dashboardName"
-          type="text"
-          [(ngModel)]="dashboardName"
-          (ngModelChange)="onDashboardNameChange()"
-          placeholder="Name this dashboard"
-        />
-      </div>
+    <div *ngIf="saveMessage" class="message success-message">{{ saveMessage }}</div>
+    <div *ngIf="errorMessage" class="message error-message">{{ errorMessage }}</div>
 
+    <mat-stepper class="dashboard-stepper" orientation="horizontal" [linear]="false" #dashboardStepper>
+
+      <!-- ============== Step 1 — Setup ============== -->
+      <mat-step>
+        <ng-template matStepLabel>Setup</ng-template>
+        <div class="step-content">
+          <div class="dashboard-controls">
+            <div class="control-group">
+              <label for="dashboardName">Dashboard name</label>
+              <input
+                id="dashboardName"
+                type="text"
+                [(ngModel)]="dashboardName"
+                (ngModelChange)="onDashboardNameChange()"
+                placeholder="Name this dashboard"
+              />
+            </div>
+
+            <div class="control-group">
+              <label for="dashboardColumns">Grid columns</label>
+              <ng-select
+                labelForId="dashboardColumns"
+                #ssSel
+                class="ss-select"
+                [class.is-open]="!!ssSel.isOpen?.()"
+                  appendTo="body"
+                  ngClass="ss-dropdown-panel"
+                [items]="dashboardColumnOptions"
+                [clearable]="false"
+                [searchable]="false"
+                [ngModel]="dashboardColumns"
+                (ngModelChange)="setDashboardColumns($event)"
+              >
+                <ng-template ng-label-tmp let-item="item">
+                  {{ item }} column{{ item > 1 ? 's' : '' }}
+                </ng-template>
+                <ng-template ng-option-tmp let-item="item">
+                  {{ item }} column{{ item > 1 ? 's' : '' }}
+                </ng-template>
+              </ng-select>
+            </div>
+
+            <button
+              type="button"
+              class="primary-action save-dashboard-action"
+              [disabled]="!canSaveDashboard"
+              (click)="saveDashboard()"
+            >
+              {{ activeSavedDashboardId ? 'Update Dashboard' : 'Save Dashboard' }}
+            </button>
+
+            <button
+              type="button"
+              class="primary-action publish-dashboard-action"
+              *ngIf="dashboardStatus !== 'published'"
+              [disabled]="!canSaveDashboard"
+              (click)="publishDashboard()"
+            >
+              Publish
+            </button>
+            <button
+              type="button"
+              class="secondary-action publish-dashboard-action"
+              *ngIf="dashboardStatus === 'published'"
+              (click)="unpublishDashboard()"
+            >
+              Unpublish
+            </button>
+          </div>
+          <div class="step-nav">
+            <span></span>
+            <button mat-flat-button color="primary" matStepperNext>Next: Components →</button>
+          </div>
+        </div>
+      </mat-step>
+
+      <!-- ============== Step 2 — Components ============== -->
+      <mat-step>
+        <ng-template matStepLabel>Components</ng-template>
+        <div class="step-content">
+          <div class="components-repo step-embedded">
+      <div class="components-repo-header">
+        <h3>Component Repository</h3>
+        <small>Click "Add" to drop a saved chart or component onto the dashboard.</small>
+      </div>
+      <div *ngIf="!savedCharts.length" class="saved-empty">
+        No saved components yet. Switch to Chart Builder to create one.
+      </div>
+      <div class="components-grid" *ngIf="savedCharts.length">
+        <div class="component-tile" *ngFor="let chart of savedCharts">
+          <div class="component-tile-body">
+            <strong>{{ chart.name }}</strong>
+            <small>{{ chart.chartType }} · {{ chart.dataset.rows.length }} rows</small>
+          </div>
+          <button
+            type="button"
+            class="secondary-action component-add-btn"
+            (click)="addChartToDashboard(chart)"
+          >
+            + Add
+          </button>
+        </div>
+      </div>
+          </div>
+          <div class="step-nav">
+            <button mat-stroked-button matStepperPrevious>← Back</button>
+            <button mat-flat-button color="primary" matStepperNext>Next: Filters →</button>
+          </div>
+        </div>
+      </mat-step>
+
+      <!-- ============== Step 3 — Filters ============== -->
+      <mat-step>
+        <ng-template matStepLabel>Filters</ng-template>
+        <div class="step-content">
+          <div class="global-filters-manage step-embedded">
+      <h3>Global filters (dashboard-wide)</h3>
+      <div class="formula-existing" *ngIf="dashboardGlobalFilters.length">
+        <div class="formula-item filter-item" *ngFor="let filter of sortedDashboardGlobalFilters" [style.padding-left.px]="12 + 16 * getFilterDepth(filter)">
+          <div class="formula-info">
+            <strong>
+              <span class="cascade-prefix" *ngIf="filter.parentKey">└─ </span>
+              {{ filter.label }}
+              <span class="filter-type-badge" [class.badge-cascading]="filter.parentKey">
+                {{ filter.parentKey ? 'Cascading' : (filter.isMultiSelect ? 'Multi' : 'Single') }}
+              </span>
+            </strong>
+            <small>
+              column: {{ filter.key }} · {{ filter.isMultiSelect ? 'multi-select' : 'single-select' }}
+              <span *ngIf="filter.parentKey"> · narrows by <em>{{ getParentFilterLabel(filter) }}</em></span>
+            </small>
+          </div>
+          <button type="button" class="formula-remove" (click)="removeGlobalFilter(filter.key)">Remove</button>
+        </div>
+      </div>
+      <div class="formula-add filter-add-grid">
+        <input type="text" [(ngModel)]="newGlobalFilterLabel" placeholder="Label (e.g., Region)" />
+        <input type="text" [(ngModel)]="newGlobalFilterKey" placeholder="Column name (e.g., Region)" />
+        <ng-select
+          *ngIf="dashboardGlobalFilters.length"
+          #ssSel
+          class="ss-select"
+          [class.is-open]="!!ssSel.isOpen?.()"
+                  appendTo="body"
+                  ngClass="ss-dropdown-panel"
+          title="Cascading parent (optional)"
+          [items]="getCandidateParentFilters()"
+          bindLabel="label"
+          bindValue="key"
+          [clearable]="true"
+          [searchable]="true"
+          placeholder="No parent"
+          [ngModel]="newGlobalFilterParentKey || null"
+          (ngModelChange)="newGlobalFilterParentKey = $event || ''"
+          (clear)="newGlobalFilterParentKey = ''"
+        >
+          <ng-template ng-label-tmp let-item="item">Cascade from {{ item.label }}</ng-template>
+          <ng-template ng-option-tmp let-item="item">Cascade from {{ item.label }}</ng-template>
+        </ng-select>
+        <label class="multi-toggle">
+          <input type="checkbox" [(ngModel)]="newGlobalFilterMultiSelect" />
+          Multi-select
+        </label>
+        <button type="button" class="secondary-action formula-add-btn" (click)="addGlobalFilter()">Add filter</button>
+      </div>
+      <small class="control-hint">
+        Renders as a dashboard-wide dropdown above the chart grid. Filters every chart whose dataset has the column. Cascading filters narrow their options based on the parent's selection.
+      </small>
+      <small class="control-warning" *ngIf="newGlobalFilterError">{{ newGlobalFilterError }}</small>
+    </div>
+
+    <div class="global-filters-bar ng-select-bar" *ngIf="dashboardGlobalFilters.length && dashboardCards.length">
+      <div
+        class="global-filter"
+        *ngFor="let filter of sortedDashboardGlobalFilters"
+        [class.filter-cascaded]="filter.parentKey"
+        [class.filter-disabled]="!isFilterEnabled(filter)"
+        [style.margin-left.px]="16 * getFilterDepth(filter)"
+      >
+        <label>
+          <span class="cascade-prefix" *ngIf="filter.parentKey">└─</span>
+          {{ filter.label }}
+          <span class="filter-type-badge" [class.badge-cascading]="filter.parentKey">
+            {{ filter.parentKey ? 'Cascading' : (filter.isMultiSelect ? 'Multi' : 'Single') }}
+          </span>
+        </label>
+
+        <ng-select
+          *ngIf="filter.isMultiSelect"
+          class="global-filter-ngselect"
+          [items]="getGlobalFilterOptions(filter)"
+          [multiple]="true"
+          [closeOnSelect]="false"
+          [searchable]="true"
+          [clearable]="true"
+          [hideSelected]="false"
+          [disabled]="!isFilterEnabled(filter)"
+          [placeholder]="getFilterPlaceholder(filter)"
+          [ngModel]="activeGlobalFilters[filter.key] || []"
+          (ngModelChange)="onGlobalFilterChange(filter, $event)"
+        >
+          <ng-template ng-header-tmp>
+            <div class="ng-select-header">
+              <label class="select-all-checkbox">
+                <input
+                  type="checkbox"
+                  [checked]="isAllSelectedForFilter(filter)"
+                  (change)="toggleSelectAll(filter)"
+                />
+                Select all
+              </label>
+            </div>
+          </ng-template>
+          <ng-template ng-option-tmp let-item="item" let-item$="item$">
+            <span class="ng-option-row">
+              <input type="checkbox" [checked]="item$.selected" class="ng-option-check" />
+              {{ item }}
+            </span>
+          </ng-template>
+        </ng-select>
+
+        <ng-select
+          *ngIf="!filter.isMultiSelect"
+          class="global-filter-ngselect"
+          [items]="getGlobalFilterOptions(filter)"
+          [multiple]="false"
+          [searchable]="true"
+          [clearable]="true"
+          [disabled]="!isFilterEnabled(filter)"
+          [placeholder]="getFilterPlaceholder(filter)"
+          [ngModel]="(activeGlobalFilters[filter.key] || [])[0] || null"
+          (ngModelChange)="onGlobalFilterChange(filter, $event)"
+        ></ng-select>
+      </div>
       <button
         type="button"
-        class="primary-action save-dashboard-action"
-        [disabled]="!canSaveDashboard"
-        (click)="saveDashboard()"
+        class="secondary-action clear-global-filters-btn"
+        [disabled]="!hasActiveGlobalFilters"
+        (click)="clearAllGlobalFilters()"
       >
-        {{ activeSavedDashboardId ? 'Update Dashboard' : 'Save Dashboard' }}
+        Clear all
+      </button>
+    </div>
+          <div class="step-nav">
+            <button mat-stroked-button matStepperPrevious>← Back</button>
+            <button mat-flat-button color="primary" matStepperNext>Next: Arrange →</button>
+          </div>
+        </div>
+      </mat-step>
+
+      <!-- ============== Step 4 — Arrange ============== -->
+      <mat-step>
+        <ng-template matStepLabel>Arrange</ng-template>
+        <div class="step-content">
+          <div class="cross-filter-bar" *ngIf="hasActiveCrossFilters">
+      <span class="cross-filter-bar-label">Cross-filters active</span>
+      <button
+        type="button"
+        class="secondary-action clear-cross-filters-btn"
+        (click)="clearAllCrossFilters()"
+      >
+        Clear all cross-filters
       </button>
     </div>
 
@@ -313,24 +1134,197 @@
       Add a saved chart to start building a dashboard draft.
     </div>
 
-    <div *ngIf="dashboardCards.length" class="dashboard-grid">
-      <article class="dashboard-card" *ngFor="let card of dashboardCards; trackBy: trackDashboardCard">
+    <div
+      *ngIf="dashboardCards.length"
+      class="dashboard-grid"
+      [style.grid-template-columns]="'repeat(' + dashboardColumns + ', minmax(0, 1fr))'"
+    >
+      <article
+        class="dashboard-card"
+        *ngFor="let card of dashboardCards; let i = index; trackBy: trackDashboardCard"
+        [style.grid-column]="'span ' + getEffectiveCardSpan(card)"
+      >
         <header>
           <div>
             <h3>{{ card.chart.name }}</h3>
             <p>{{ card.chart.chartType }} · {{ card.chart.aggregation || 'raw' }}</p>
           </div>
-          <button
-            type="button"
-            class="remove-dashboard-item"
-            (click)="removeDashboardItem(card.item)"
-          >
-            Remove
-          </button>
+          <div class="card-controls">
+            <button
+              type="button"
+              class="card-control-btn"
+              title="Move up"
+              [disabled]="i === 0"
+              (click)="moveDashboardItem(card.item, 'up')"
+            >&#9650;</button>
+            <button
+              type="button"
+              class="card-control-btn"
+              title="Move down"
+              [disabled]="i === dashboardCards.length - 1"
+              (click)="moveDashboardItem(card.item, 'down')"
+            >&#9660;</button>
+            <ng-select
+              #ssSel
+              class="ss-select ss-select--inline card-control-span"
+              [class.is-open]="!!ssSel.isOpen?.()"
+                  appendTo="body"
+                  ngClass="ss-dropdown-panel"
+              title="Card width"
+              [items]="spanOptionsForCurrentGrid"
+              bindLabel="label"
+              bindValue="value"
+              [clearable]="false"
+              [searchable]="false"
+              [ngModel]="getEffectiveCardSpan(card)"
+              (ngModelChange)="setCardSpan(card.item, $event)"
+            ></ng-select>
+            <button
+              type="button"
+              class="card-control-btn card-control-wire"
+              title="Cross-filter wiring"
+              [class.active]="expandedListenerEditor === card.item.id"
+              (click)="toggleListenerEditor(card.item.id)"
+            >&#9783;</button>
+            <button
+              type="button"
+              class="remove-dashboard-item"
+              (click)="removeDashboardItem(card.item)"
+            >
+              Remove
+            </button>
+          </div>
         </header>
-        <div #dashboardChart class="dashboard-chart"></div>
+
+        <div class="listener-editor" *ngIf="expandedListenerEditor === card.item.id">
+          <div class="listener-editor-row">
+            <label>Publishes filter key</label>
+            <ng-select
+              #ssSel
+              class="ss-select"
+              [class.is-open]="!!ssSel.isOpen?.()"
+                  appendTo="body"
+                  ngClass="ss-dropdown-panel"
+              [items]="card.chart.dataset.columns"
+              bindLabel="name"
+              bindValue="name"
+              [clearable]="true"
+              [searchable]="true"
+              placeholder="(none — does not publish)"
+              [ngModel]="getEffectiveFilterKey(card) || null"
+              (ngModelChange)="setItemFilterKey(card.item, $event || '')"
+              (clear)="setItemFilterKey(card.item, '')"
+            ></ng-select>
+          </div>
+          <div class="listener-editor-row">
+            <label>Components that react to this card</label>
+            <div class="listener-checkboxes" *ngIf="dashboardCards.length > 1; else onlyOneCard">
+              <label
+                class="listener-checkbox"
+                *ngFor="let target of dashboardCards"
+                [class.disabled]="target.item.id === card.item.id"
+              >
+                <input
+                  type="checkbox"
+                  [disabled]="target.item.id === card.item.id"
+                  [checked]="isItemListener(card.item, target.item.id)"
+                  (change)="toggleItemListener(card.item, target.item.id)"
+                />
+                <span>{{ target.chart.name }} <small>({{ target.chart.chartType }})</small></span>
+              </label>
+            </div>
+            <ng-template #onlyOneCard>
+              <small class="control-hint">Add more components to wire listeners.</small>
+            </ng-template>
+          </div>
+          <div class="listener-editor-actions">
+            <button type="button" class="formula-remove" (click)="resetItemListeners(card.item)">Reset to chart defaults</button>
+            <button type="button" class="secondary-action listener-done-btn" (click)="toggleListenerEditor(card.item.id)">Done</button>
+          </div>
+        </div>
+
+        <div class="cross-filter-chips" *ngIf="getActiveFiltersForCard(card).length">
+          <span
+            class="cross-filter-chip"
+            *ngFor="let cf of getActiveFiltersForCard(card)"
+            [class.chip-self]="cf.isSelf"
+          >
+            <strong>{{ cf.sourceLabel }}:</strong>
+            {{ cf.filterKey }} =
+            <span
+              class="chip-value"
+              *ngFor="let v of cf.values; let last = last"
+            >
+              {{ v }}<a
+                class="chip-remove"
+                title="Remove this value"
+                (click)="clearCrossFilterValue(cf.sourceChartId, v); $event.stopPropagation()"
+              >×</a>{{ last ? '' : ', ' }}
+            </span>
+            <a
+              class="chip-clear-all"
+              title="Clear this filter"
+              (click)="clearCrossFilterFromSource(cf.sourceChartId); $event.stopPropagation()"
+            >clear</a>
+          </span>
+        </div>
+
+        <ng-container *ngIf="isKpiCard(card); else nonKpi">
+          <div class="dashboard-kpi" *ngIf="getKpiDisplay(card) as kpi">
+            <div class="kpi-label">{{ kpi.label }}</div>
+            <div class="kpi-value">{{ kpi.value }}</div>
+            <div
+              class="kpi-comparison"
+              *ngIf="kpi.comparisonText"
+              [class.kpi-up]="kpi.comparisonDirection === 'up'"
+              [class.kpi-down]="kpi.comparisonDirection === 'down'"
+              [class.kpi-flat]="kpi.comparisonDirection === 'flat'"
+            >
+              {{ kpi.comparisonText }}
+            </div>
+            <div class="kpi-meta">{{ kpi.aggregation }}</div>
+          </div>
+        </ng-container>
+        <ng-template #nonKpi>
+          <ng-container *ngIf="isTableCard(card); else echartsBlock">
+            <div class="dashboard-table" *ngIf="getTableDisplay(card) as tbl">
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th *ngFor="let column of tbl.columns">{{ column.name }}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr
+                      *ngFor="let row of tbl.rows"
+                      class="table-row"
+                      [class.table-row-clickable]="getEffectiveFilterKey(card)"
+                      (click)="onTableRowClick(card, row)"
+                    >
+                      <td *ngFor="let column of tbl.columns">{{ row[column.name] }}</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="table-meta">
+                {{ tbl.rows.length }} rows shown
+                <span *ngIf="getEffectiveFilterKey(card)" class="table-hint"> · click a row to filter listeners by {{ getEffectiveFilterKey(card) }}</span>
+              </div>
+            </div>
+          </ng-container>
+          <ng-template #echartsBlock>
+            <div #dashboardChart class="dashboard-chart"></div>
+          </ng-template>
+        </ng-template>
       </article>
     </div>
+          <div class="step-nav">
+            <button mat-stroked-button matStepperPrevious>← Back</button>
+          </div>
+        </div>
+      </mat-step>
+    </mat-stepper>
 
     <div class="saved-dashboards-panel">
       <h3>Saved dashboards</h3>
@@ -346,7 +1340,16 @@
       >
         <span>
           <strong>{{ dashboard.name }}</strong>
-          <small>{{ dashboard.items.length }} charts</small>
+          <small>
+            {{ dashboard.items.length }} charts
+            <span
+              class="status-badge status-badge-inline"
+              [class.status-published]="isPublished(dashboard)"
+              [class.status-draft]="!isPublished(dashboard)"
+            >
+              {{ isPublished(dashboard) ? 'Published' : 'Draft' }}
+            </span>
+          </small>
         </span>
         <span
           class="delete-chart"
@@ -360,9 +1363,9 @@
       </button>
     </div>
 
-    <div class="dashboard-config-panel">
+    <!-- <div class="dashboard-config-panel">
       <h3>Generated dashboard config</h3>
       <pre>{{ generatedDashboardConfig || 'Add charts to generate dashboard config.' }}</pre>
-    </div>
+    </div> -->
   </section>
 </main>
