@@ -218,6 +218,7 @@
           "type": "quad-bubble-chart",
           "title": "Quadrant Bubble Chart",
           "class": "col-12 col-md-6 col-sm-12 col-lg-4",
+          "height": "50vh",
           "apiUrl": "/assets/chart-mock-data/quad-bubble-chart-data.json",
           "method": "post",
           "series": "chartData",

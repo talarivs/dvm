@@ -1,0 +1,48 @@
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mDeprecation[0m [1m[35m[plugin angular-sass][0m
+
+    libs/shared/libraries/generic-shared-library/src/lib/chart-components/dynamic-edit-table/dynamic-edit-table.component.scss:295:8:
+[37m      295 │ @import [32m[37m'../../styles/table-freeze';
+          ╵         [32m^[0m
+
+
+  Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+  
+  More info and automated migrator: [4mhttps://sass-lang.com/d/import[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mDeprecation[0m [1m[35m[plugin angular-sass][0m
+
+    libs/shared/libraries/generic-shared-library/src/lib/chart-components/editable-table/editable-table.component.scss:163:8:
+[37m      163 │ @import [32m[37m'../../styles/table-freeze';
+          ╵         [32m^[0m
+
+
+  Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+  
+  More info and automated migrator: [4mhttps://sass-lang.com/d/import[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mDeprecation[0m [1m[35m[plugin angular-sass][0m
+
+    libs/shared/libraries/generic-shared-library/src/lib/chart-components/generic-table/generic-table.scss:421:8:
+[37m      421 │ @import [32m[37m'../../styles/table-freeze';
+          ╵         [32m^[0m
+
+
+  Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+  
+  More info and automated migrator: [4mhttps://sass-lang.com/d/import[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mDeprecation[0m [1m[35m[plugin angular-sass][0m
+
+    libs/shared/libraries/generic-shared-library/src/lib/global-components/table/table.component.scss:247:8:
+[37m      247 │ @import [32m[37m'../../styles/table-freeze';
+          ╵         [32m^[0m
+
+
+  Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+  
+  More info and automated migrator: [4mhttps://sass-lang.com/d/import[0m
+
+[39m[22m
