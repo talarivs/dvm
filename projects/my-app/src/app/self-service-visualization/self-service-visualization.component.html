@@ -1054,7 +1054,11 @@
 
         <ng-select
           *ngIf="filter.isMultiSelect"
-          class="global-filter-ngselect"
+          #gfMultiSel
+          class="global-filter-ngselect ss-select"
+          [class.is-open]="!!gfMultiSel.isOpen?.()"
+          appendTo="body"
+          ngClass="ss-dropdown-panel"
           [items]="getGlobalFilterOptions(filter)"
           [multiple]="true"
           [closeOnSelect]="false"
@@ -1088,7 +1092,11 @@
 
         <ng-select
           *ngIf="!filter.isMultiSelect"
-          class="global-filter-ngselect"
+          #gfSingleSel
+          class="global-filter-ngselect ss-select"
+          [class.is-open]="!!gfSingleSel.isOpen?.()"
+          appendTo="body"
+          ngClass="ss-dropdown-panel"
           [items]="getGlobalFilterOptions(filter)"
           [multiple]="false"
           [searchable]="true"
