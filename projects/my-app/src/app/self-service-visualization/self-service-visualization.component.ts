@@ -13,6 +13,7 @@ import { FormsModule } from '@angular/forms';
 import { MatStepperModule } from '@angular/material/stepper';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
+import { MatTooltipModule } from '@angular/material/tooltip';
 import { NgSelectModule } from '@ng-select/ng-select';
 import * as echarts from 'echarts';
 
@@ -243,7 +244,7 @@ interface DatasetFormulas {
 @Component({
   selector: 'app-self-service-visualization',
   standalone: true,
-  imports: [CommonModule, FormsModule, MatStepperModule, MatButtonModule, MatIconModule, NgSelectModule],
+  imports: [CommonModule, FormsModule, MatStepperModule, MatButtonModule, MatIconModule, MatTooltipModule, NgSelectModule],
   templateUrl: './self-service-visualization.component.html',
   styleUrl: './self-service-visualization.component.scss',
 })
@@ -1943,16 +1944,19 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
 
   setViewMode(mode: 'data' | 'charts' | 'dashboards'): void {
     this.viewMode = mode;
-    if (mode === 'dashboards') {
+    // The chart-preview DOM node is wrapped in *ngIf="viewMode === 'charts'" and
+    // *ngIf="dataset". Switching views unmounts/remounts it, so the existing
+    // ECharts instance is orphaned. Always dispose first.
+    this.chart?.dispose();
+    this.chart = undefined;
+
+    if (mode === 'charts' && this.dataset) {
+      // Wait for Angular CD to mount the new DOM before reading the ViewChild —
+      // a microtask runs too early and the ViewChild is still undefined, which
+      // is why the first click used to no-op and only the second click worked.
+      setTimeout(() => this.renderPreview(), 0);
+    } else if (mode === 'dashboards') {
       this.scheduleDashboardRender();
-    } else {
-      // Returning to charts: the chart-preview *ngIf re-mounts a fresh DOM node, so
-      // the existing ECharts instance is orphaned. Force dispose + re-init on the new node.
-      this.chart?.dispose();
-      this.chart = undefined;
-      if (this.dataset) {
-        queueMicrotask(() => this.renderPreview());
-      }
     }
   }
 

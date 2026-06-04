@@ -18,7 +18,7 @@
         (click)="setViewMode('data')"
       >
         Data Builder
-        <span class="tab-badge" *ngIf="dataset"></span>
+        <!-- <span class="tab-badge" *ngIf="dataset"></span> -->
       </button>
       <button
         type="button"
@@ -35,7 +35,7 @@
         (click)="setViewMode('dashboards')"
       >
         Dashboard Builder
-        <span class="tab-badge" *ngIf="dashboardItems.length">{{ dashboardItems.length }}</span>
+        <!-- <span class="tab-badge" *ngIf="dashboardItems.length">{{ dashboardItems.length }}</span> -->
       </button>
     </div>
   </section>
@@ -51,14 +51,16 @@
           <div class="step-grid">
             <div class="step-form">
               <div class="control-group">
-                <label for="dataFile">Upload data file (CSV / Excel)</label>
+                <label for="dataFile">
+                  Upload data file (CSV / Excel)
+                  <span class="label-info" matTooltip="Pick a .csv or .xlsx file. The first row should be column headers.">ⓘ</span>
+                </label>
                 <input
                   id="dataFile"
                   type="file"
                   accept=".csv,.xlsx,.xls,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel"
                   (change)="onFileSelected($event)"
                 />
-                <small class="control-hint">Pick a .csv or .xlsx file. The first row should be column headers.</small>
               </div>
 
               <div class="reset-row">
@@ -238,7 +240,10 @@
             </div>
             <small class="control-warning" *ngIf="newColumnError">{{ newColumnError }}</small>
 
-            <h3 class="formula-section">Row filter</h3>
+            <h3 class="formula-section">
+              Row filter
+              <span class="label-info" matTooltip="Only rows where the expression is true are charted. Leave blank for no filter.">ⓘ</span>
+            </h3>
             <input
               id="rowFilterData"
               type="text"
@@ -246,7 +251,6 @@
               (ngModelChange)="onRowFilterChange()"
               placeholder='e.g., Revenue > 50000 AND Region == "North"'
             />
-            <small class="control-hint">Only rows where the expression is true are charted. Leave blank for no filter.</small>
             <small class="control-warning" *ngIf="rowFilterError">{{ rowFilterError }}</small>
 
             <h3 class="formula-section">Custom aggregations</h3>
@@ -324,7 +328,10 @@
           <div class="step-grid">
             <div class="step-form">
               <div class="control-group">
-                <label for="chartType">Chart type</label>
+                <label for="chartType">
+                  Chart type
+                  <span class="label-info" matTooltip="Pick the visualization style. You can change it any time.">ⓘ</span>
+                </label>
                 <ng-select
                   labelForId="chartType"
                   #ssSel
@@ -340,7 +347,6 @@
                   [(ngModel)]="selectedChartTypeOption"
                   (change)="onChartTypeChange()"
                 ></ng-select>
-                <small class="control-hint">Pick the visualization style. You can change it any time.</small>
               </div>
 
               <button
@@ -463,7 +469,10 @@
 
             <div class="control-row">
               <div class="control-group" *ngIf="supportsSeriesField">
-                <label for="seriesField">Series / split by</label>
+                <label for="seriesField">
+                  Series / split by
+                  <span class="label-info" matTooltip="Optional — splits into one series per value.">ⓘ</span>
+                </label>
                 <ng-select
                   labelForId="seriesField"
                   #ssSel
@@ -481,7 +490,6 @@
                   (ngModelChange)="seriesField = $event || ''; onSeriesFieldChange()"
                   (clear)="seriesField = ''; onSeriesFieldChange()"
                 ></ng-select>
-                <small class="control-hint">Optional — splits into one series per value.</small>
               </div>
 
               <div class="control-group" *ngIf="showAggregationControl">
@@ -554,7 +562,10 @@
               </div>
 
               <div class="control-group" *ngIf="supportsTopN">
-                <label for="topN">Limit (Top/Bottom N)</label>
+                <label for="topN">
+                  Limit (Top/Bottom N)
+                  <span class="label-info" matTooltip="Leave blank for no limit.">ⓘ</span>
+                </label>
                 <div class="topn-controls">
                   <ng-select
                     #ssSel
@@ -579,11 +590,13 @@
                     placeholder="All"
                   />
                 </div>
-                <small class="control-hint">Leave blank for no limit.</small>
               </div>
 
               <div class="control-group" *ngIf="supportsDateGranularity">
-                <label for="dateGranularity">Date granularity</label>
+                <label for="dateGranularity">
+                  Date granularity
+                  <span class="label-info" matTooltip="Buckets the X-axis dates before aggregating.">ⓘ</span>
+                </label>
                 <ng-select
                   labelForId="dateGranularity"
                   #ssSel
@@ -599,7 +612,6 @@
                   [(ngModel)]="dateGranularity"
                   (ngModelChange)="onChartOptionsChange()"
                 ></ng-select>
-                <small class="control-hint">Buckets the X-axis dates before aggregating.</small>
               </div>
             </div>
 
@@ -608,7 +620,10 @@
               *ngIf="supportsTooltipColumns || supportsReferenceLine || supportsComparison"
             >
               <div class="control-group" *ngIf="supportsTooltipColumns">
-                <label for="tooltipColumns">Tooltip columns</label>
+                <label for="tooltipColumns">
+                  Tooltip columns
+                  <span class="label-info" matTooltip="Extra columns shown on hover.">ⓘ</span>
+                </label>
                 <ng-select
                   labelForId="tooltipColumns"
                   #ssSel
@@ -627,11 +642,13 @@
                   [(ngModel)]="tooltipColumns"
                   (ngModelChange)="onChartOptionsChange()"
                 ></ng-select>
-                <small class="control-hint">Extra columns shown on hover.</small>
               </div>
 
               <div class="control-group" *ngIf="supportsReferenceLine">
-                <label for="referenceValue">Reference value</label>
+                <label for="referenceValue">
+                  Reference value
+                  <span class="label-info" matTooltip="Draws a horizontal target line at this value.">ⓘ</span>
+                </label>
                 <input
                   id="referenceValue"
                   type="number"
@@ -639,11 +656,13 @@
                   (ngModelChange)="onChartOptionsChange()"
                   placeholder="No reference line"
                 />
-                <small class="control-hint">Draws a horizontal target line at this value.</small>
               </div>
 
               <div class="control-group" *ngIf="supportsComparison">
-                <label for="comparisonColumn">Comparison column</label>
+                <label for="comparisonColumn">
+                  Comparison column
+                  <span class="label-info" matTooltip="Previous-period column for KPI deltas.">ⓘ</span>
+                </label>
                 <ng-select
                   labelForId="comparisonColumn"
                   #ssSel
@@ -661,7 +680,6 @@
                   (ngModelChange)="comparisonColumn = $event || ''; onChartOptionsChange()"
                   (clear)="comparisonColumn = ''; onChartOptionsChange()"
                 ></ng-select>
-                <small class="control-hint">Previous-period column for KPI deltas.</small>
               </div>
             </div>
 
@@ -995,7 +1013,10 @@
               <h3>KPI options</h3>
             </header>
             <div class="control-group">
-              <label for="comparisonValue">Comparison target (optional)</label>
+              <label for="comparisonValue">
+                Comparison target (optional)
+                <span class="label-info" matTooltip="Shown as % delta against the aggregated KPI value.">ⓘ</span>
+              </label>
               <input
                 id="comparisonValue"
                 type="number"
@@ -1003,7 +1024,6 @@
                 (ngModelChange)="onStyleChange()"
                 placeholder="e.g., 100000"
               />
-              <small class="control-hint">Shown as % delta against the aggregated KPI value.</small>
             </div>
           </section>
 
@@ -1045,7 +1065,10 @@
           <div class="step-form step-form-wide">
             <div class="control-row">
               <div class="control-group">
-                <label for="filterKey">Publish filter key</label>
+                <label for="filterKey">
+                  Publish filter key
+                  <span class="label-info" matTooltip="Column this chart publishes when a bar/slice is clicked.">ⓘ</span>
+                </label>
                 <ng-select
                   labelForId="filterKey"
                   #ssSel
@@ -1063,7 +1086,6 @@
                   (ngModelChange)="filterKey = $event || ''; onFilterMetadataChange()"
                   (clear)="filterKey = ''; onFilterMetadataChange()"
                 ></ng-select>
-                <small class="control-hint">Column this chart publishes when a bar/slice is clicked.</small>
                 <small class="control-warning" *ngIf="filterKeyMismatchWarning">{{ filterKeyMismatchWarning }}</small>
               </div>
 
@@ -1365,32 +1387,6 @@
               </ng-select>
             </div>
 
-            <button
-              type="button"
-              class="primary-action save-dashboard-action"
-              [disabled]="!canSaveDashboard"
-              (click)="saveDashboard()"
-            >
-              {{ activeSavedDashboardId ? 'Update Dashboard' : 'Save Dashboard' }}
-            </button>
-
-            <button
-              type="button"
-              class="primary-action publish-dashboard-action"
-              *ngIf="dashboardStatus !== 'published'"
-              [disabled]="!canSaveDashboard"
-              (click)="publishDashboard()"
-            >
-              Publish
-            </button>
-            <button
-              type="button"
-              class="secondary-action publish-dashboard-action"
-              *ngIf="dashboardStatus === 'published'"
-              (click)="unpublishDashboard()"
-            >
-              Unpublish
-            </button>
           </div>
           <div class="step-nav">
             <span></span>
@@ -1826,14 +1822,41 @@
         ></ng-container>
       </ng-container>
     </div>
-          <div class="step-nav">
+          <div class="step-nav arrange-step-nav">
             <button mat-stroked-button matStepperPrevious>← Back</button>
+            <div class="arrange-step-actions">
+              <button
+                type="button"
+                class="primary-action arrange-save-action"
+                [disabled]="!canSaveDashboard"
+                (click)="saveDashboard()"
+              >
+                {{ activeSavedDashboardId ? 'Update Dashboard' : 'Save Dashboard' }}
+              </button>
+              <button
+                type="button"
+                class="primary-action arrange-publish-action"
+                *ngIf="dashboardStatus !== 'published'"
+                [disabled]="!canSaveDashboard"
+                (click)="publishDashboard()"
+              >
+                Publish
+              </button>
+              <button
+                type="button"
+                class="secondary-action arrange-publish-action"
+                *ngIf="dashboardStatus === 'published'"
+                (click)="unpublishDashboard()"
+              >
+                Unpublish
+              </button>
+            </div>
           </div>
         </div>
       </mat-step>
     </mat-stepper>
 
-    <div class="saved-dashboards-panel">
+    <div class="saved-dashboards-panel" *ngIf="dashboardStepper.selectedIndex === 0">
       <h3>Saved dashboards</h3>
       <div *ngIf="!savedDashboards.length" class="saved-empty">
         No saved dashboards yet.
