@@ -31,7 +31,7 @@ import { TableComponent } from '@shared-lib/global-components/table/table.compon
 import { EditableTableComponent } from '@shared-lib/chart-components/editable-table/editable-table.component';
 import { DynamicEditTableComponent } from '@shared-lib/chart-components/dynamic-edit-table/dynamic-edit-table.component';
 import { UploadFileComponent } from '@shared-lib/chart-components/upload-file/upload-file.component';
-import { NumberStatsComponent } from '../../projects/my-app/src/app/number-stats/number-stats.component';
+import { NumberStatsComponent } from '@shared-lib/global-components/number-stats/number-stats.component';
 import { StackBarChartComponent } from '@shared-lib/chart-components/stack-bar-chart/stack-bar-chart.component';
 import { GenericStackbarChart } from '@shared-lib/chart-components/generic-stackbar-chart/generic-stackbar-chart';
 import { GenericTableComponent } from '@shared-lib/chart-components/generic-table/generic-table';
@@ -61,6 +61,10 @@ import { ButtonComponent } from '@shared-lib/global-components/button/button.com
 import { TextWidgetComponent } from '@shared-lib/global-components/text-widget/text-widget.component';
 import { ChatComponent } from '@shared-lib/global-components/chat/chat.component';
 import { NamedBarChartWithDivisionComponent } from '@shared-lib/chart-components/named-bar-chart-with-division/named-bar-chart-with-division.component';
+import { JsonDrivenSmartTableComponent } from '@shared-lib/chart-components/json-driven-smart-table/json-driven-smart-table.component';
+import { AxisDriversComponent } from '@shared-lib/global-components/axis-drivers/axis-drivers.component';
+import { PricingLeverSliderComponent } from '@shared-lib/global-components/pricing-lever-slider/pricing-lever-slider.component';
+import { ComparisonBarChartComponent } from '@shared-lib/chart-components/comparison-bar-chart/comparison-bar-chart.component';
 
 
 @Injectable({
@@ -84,6 +88,9 @@ export class ChartRendererService {
       case 'line-chart':
         component = LineChartComponent;
         break;
+      case 'comparison-bar-chart':
+                      component = ComparisonBarChartComponent;
+                      break;  
       case 'bar-chart':
         // CUSTOM: Uses custom BarChartComponent with pink/red color
         component = BarChartComponent;
@@ -121,6 +128,10 @@ export class ChartRendererService {
         break;
       case 'config-driven-super-table':
         component = ConfigDrivenSuperTableComponent;
+        break;
+      case 'json-driven-smart-table':
+      case 'scenario-planner-table':
+        component = JsonDrivenSmartTableComponent;
         break;
       case 'quad-bubble-chart':
         component = QuadBubbleChartComponent;
@@ -245,11 +256,17 @@ export class ChartRendererService {
         component = ChatComponent;
         break;
       case 'named-bar-chart-with-division':
-                      component = NamedBarChartWithDivisionComponent;
-                      break;   
+        component = NamedBarChartWithDivisionComponent;
+        break;
       case 'configurable-form':
         component = ConfigurableFormComponent;
-        break;                  
+        break;
+      case 'axis-drivers':
+        component = AxisDriversComponent;
+        break;
+      case 'pricing-lever-slider':
+        component = PricingLeverSliderComponent;
+        break;
 
       default:
 

@@ -6,7 +6,7 @@
     {
       "data": [
         {
-          "bar": [
+          "test": [
             { "quarter": "Q1 2024", "value": 1100 },
             { "quarter": "Q2 2024", "value": 2100 },
             { "quarter": "Q3 2024", "value": 1300 },

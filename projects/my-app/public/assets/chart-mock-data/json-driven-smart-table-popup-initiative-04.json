@@ -1,0 +1,51 @@
+{
+  "requestData": {
+    "customerId": [
+      "initiative-04"
+    ]
+  },
+  "responseList": [
+    {
+      "data": [
+        {
+          "tableRows": [
+            {
+              "engineModel": "QSB6.7",
+              "segment": "INDUSTRIAL",
+              "certification": "Pending",
+              "sales": 612440,
+              "margin": 18,
+              "productPriceType": "Hold",
+              "planningState": "Needs Review",
+              "planningStateColor": "#dc2626"
+            },
+            {
+              "engineModel": "QSL9",
+              "segment": "CONSTRUCTION",
+              "certification": "Not Required",
+              "sales": 433210,
+              "margin": 22,
+              "productPriceType": "Strategic",
+              "planningState": "Monitor",
+              "planningStateColor": "#d97706"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "entity": "customer_planning_popup",
+  "batchId": "demo",
+  "workflowId": "JSON-SMART-TABLE-POPUP-001",
+  "endpoints": [
+    {
+      "functionName": "CustomerPlanningPopupService",
+      "version": "1.0"
+    }
+  ],
+  "version": "1.0",
+  "businessId": "json-driven-smart-table-popup-initiative-04",
+  "commitOffset": 0,
+  "error": null,
+  "commitStatus": "COMMIT_SUCCESS"
+}

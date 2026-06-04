@@ -1,0 +1,68 @@
+{
+  "policies": {
+    "clustered-bar-sensitive-fields": {
+      "labels": {
+        "deniedUsers": [
+          "aditya",
+          "aditya.b@simadvisorytech.com"
+        ]
+      },
+      "tooltip": {
+        "deniedUsers": [
+          "aditya",
+          "aditya.b@simadvisorytech.com"
+        ]
+      }
+    },
+    "stacked-horizontal-bar-sensitive-fields": {
+      "labels": {
+        "deniedUsers": [
+          "aditya",
+          "aditya.b@simadvisorytech.com"
+        ]
+      },
+      "tooltip": {
+        "deniedUsers": [
+          "aditya",
+          "aditya.b@simadvisorytech.com"
+        ]
+      }
+    },
+    "line-chart-sensitive-fields": {
+      "labels": {
+        "deniedUsers": [
+          "aditya",
+          "aditya.b@simadvisorytech.com"
+        ]
+      },
+      "tooltip": {
+        "deniedUsers": [
+          "aditya",
+          "aditya.b@simadvisorytech.com"
+        ]
+      }
+    },
+    "comparison-bar-sensitive-fields": {
+      "labels": {
+        "deniedUsers": [
+          "aditya",
+          "aditya.b@simadvisorytech.com"
+        ]
+      }
+    },
+    "all-charts-sensitive-fields": {
+      "labels": {
+        "deniedUsers": [
+          "aditya",
+          "aditya.b@simadvisorytech.com"
+        ]
+      },
+      "tooltip": {
+        "deniedUsers": [
+          "aditya",
+          "aditya.b@simadvisorytech.com"
+        ]
+      }
+    }
+  }
+}

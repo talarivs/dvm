@@ -14,7 +14,43 @@
   },
   "screenFloating": true,
   "dashboard-name": "Components Library 2",
-    "dashboardNamePosition": "top",
+  "dashboardNamePosition": "top",
+  "layoutPersistence": {
+    "emailOwnerMode": true,
+    "dashboard_id": "all-chart-2.json",
+    "allowDefaultSave": false,
+    "personalSaveLabel": "Save Layout",
+    "adminEmails": [
+      "kasthuri.siddartha@simadvisorytech.com"
+    ],
+    "fallbackAdminEmails": [
+      "kasthuri.siddartha@simadvisorytech.com"
+    ],
+    "load": {
+      "apiUrl": "http://localhost:8085/spriced/platform/dashboard_layouts/dynamic_filter",
+      "method": "post",
+      "skipDefaultPayload": true,
+      "includeRequestContext": false,
+      "customPayload": {},
+      "responsePath": "layout_json"
+    },
+    "save": {
+      "apiUrl": "http://localhost:8085/spriced/platform",
+      "method": "post",
+      "layoutKey": "layout_json",
+      "skipDefaultPayload": true,
+      "includeRequestContext": false,
+      "customPayload": {
+        "responseList": [],
+        "entity": "dashboard_layouts",
+        "batchId": "test",
+        "workflowId": "ABC-123",
+        "endpoints": [],
+        "version": "1.0"
+      }
+    }
+  },
+  "dashboardNameFontSize": "1.2rem",
   "filters": {
     "entity": "quote_details",
     "workflowId": "QUOTE_DETAILS_SUMMARY_001",
@@ -57,7 +93,7 @@
     {
       "id": "row1",
       "columns": [
-        {
+      {
           "widgetId": "widget-number-stats-1",
           "type": "number-stats",
           "title": "Average Margin % (2025)",
@@ -71,7 +107,8 @@
           "apiUrl": "assets/charts-config/number-stats.json",
           "method": "get",
           "suffix": "%",
-          "useFormatStat": true
+          "useFormatStat": true,
+          "alignment": "centre"
         },
         {
           "widgetId": "widget-number-stats-2",
@@ -79,15 +116,17 @@
           "title": "Average Margin % (2023)",
           "key": "Average Margin % (2023)",
           "customPayload": true,
-          "skipDefaultPayload": true,
-          "minH": 1,
-          "maxH": 1,
+          "skipDefaultPayload": false,
           "class": "col-12 col-md-6 col-sm-12 col-lg-4",
           "bgColor": "rgb(240, 240, 240)",
           "apiUrl": "assets/charts-config/number-stats.json",
-          "method": "get",
+          "minH": 1,
+          "maxH": 1,
+          "method": "post",
           "suffix": "%",
-          "useFormatStat": true
+          "useFormatStat": true,
+          "alignment": "centre",
+          "inputNumberStat": true
         },
         {
           "widgetId": "widget-range-bidirectional-slider",
@@ -214,65 +253,11 @@
           "type": "quad-bubble-chart",
           "title": "Quadrant Bubble Chart",
           "class": "col-12 col-md-6 col-sm-12 col-lg-4",
+          "height": "50vh",
+          "apiUrl": "/assets/chart-mock-data/quad-bubble-chart-data.json",
+          "method": "post",
           "series": "chartData",
-          "chartData": {
-            "q1": [
-              [
-                2,
-                2
-              ],
-              [
-                1,
-                3
-              ],
-              [
-                3,
-                1
-              ]
-            ],
-            "q2": [
-              [
-                -1,
-                3
-              ],
-              [
-                -3,
-                2
-              ],
-              [
-                -2,
-                1
-              ]
-            ],
-            "q3": [
-              [
-                -2,
-                -2
-              ],
-              [
-                -3,
-                -1
-              ],
-              [
-                -1,
-                -3
-              ]
-            ],
-            "q4": [
-              [
-                2,
-                -2
-              ],
-              [
-                3,
-                -1
-              ],
-              [
-                1,
-                -3
-              ]
-            ]
-          },
+          "filterKey": "quadrant",
           "clusterCount": 4,
           "symbolSize": 18,
           "xAxis": {
@@ -320,6 +305,7 @@
           ],
           "filterListener": [
             "widget-waterfall-stack",
+            "widget-bar",
             "widget-quad-bubble"
           ]
         }

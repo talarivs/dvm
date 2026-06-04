@@ -1,0 +1,5 @@
+{
+  "rules": {
+    "syncMessage": "Derived rows can be returned by the recalculation API."
+  }
+}

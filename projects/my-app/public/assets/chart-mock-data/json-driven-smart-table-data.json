@@ -1,0 +1,107 @@
+{
+  "requestData": {
+    "screen": [
+      "customer-planning"
+    ]
+  },
+  "responseList": [
+    {
+      "data": [
+        {
+          "tableRows": [
+            {
+              "id": "initiative-01",
+              "initiative": "TLD",
+              "owner": 9764025,
+              "priceLift": 17,
+              "confidence": 72.4,
+              "risk": 21,
+              "planningStatus": "Planned",
+              "accountType": "Star",
+              "resourceLoad": 43,
+              "healthScore": 76,
+              "healthColor": "#2563eb",
+              "projectedRevenue": 6.18,
+              "autoStatus": "In Review",
+              "autoStatusColor": "#2563eb",
+              "syncState": "Waiting",
+              "syncColor": "#64748b",
+              "baseRevenue": 5.1
+            },
+            {
+              "id": "initiative-02",
+              "initiative": "TAYLOR MACHINE WORKS",
+              "owner": 8365922,
+              "priceLift": 24,
+              "confidence": 68.2,
+              "risk": 29,
+              "planningStatus": "Not Planned",
+              "accountType": "Hold",
+              "resourceLoad": 52,
+              "healthScore": 64,
+              "healthColor": "#d97706",
+              "projectedRevenue": 5.42,
+              "autoStatus": "Monitor",
+              "autoStatusColor": "#d97706",
+              "syncState": "Waiting",
+              "syncColor": "#64748b",
+              "baseRevenue": 4.75
+            },
+            {
+              "id": "initiative-03",
+              "initiative": "MARINE SYSTEMS, INC(MAIN)",
+              "owner": 6777609,
+              "priceLift": 27,
+              "confidence": 81.6,
+              "risk": 16,
+              "planningStatus": "Planned",
+              "accountType": "Strategic",
+              "resourceLoad": 37,
+              "healthScore": 84,
+              "healthColor": "#0f766e",
+              "projectedRevenue": 7.04,
+              "autoStatus": "Ready",
+              "autoStatusColor": "#0f766e",
+              "syncState": "Waiting",
+              "syncColor": "#64748b",
+              "baseRevenue": 5.95
+            },
+            {
+              "id": "initiative-04",
+              "initiative": "DOOSAN BOBCAT NORTH AMERICA INC",
+              "owner": 6338075,
+              "priceLift": 19,
+              "confidence": 58.3,
+              "risk": 34,
+              "planningStatus": "Needs Review",
+              "accountType": "Strategic",
+              "resourceLoad": 61,
+              "healthScore": 54,
+              "healthColor": "#dc2626",
+              "projectedRevenue": 4.68,
+              "autoStatus": "Needs Action",
+              "autoStatusColor": "#dc2626",
+              "syncState": "Waiting",
+              "syncColor": "#64748b",
+              "baseRevenue": 4.36
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "entity": "customer_planning_table",
+  "batchId": "demo",
+  "workflowId": "JSON-SMART-TABLE-001",
+  "endpoints": [
+    {
+      "functionName": "CustomerPlanningTableService",
+      "version": "1.0"
+    }
+  ],
+  "version": "1.0",
+  "businessId": "json-driven-smart-table-demo",
+  "commitOffset": 0,
+  "error": null,
+  "commitStatus": "COMMIT_SUCCESS"
+}
