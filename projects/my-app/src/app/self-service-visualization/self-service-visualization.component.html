@@ -61,13 +61,15 @@
                 <small class="control-hint">Pick a .csv or .xlsx file. The first row should be column headers.</small>
               </div>
 
-              <button
-                type="button"
-                class="secondary-action"
-                (click)="startNewChart()"
-              >
-                Reset (clear current dataset and chart)
-              </button>
+              <div class="reset-row">
+                <button
+                  type="button"
+                  class="secondary-action reset-action"
+                  (click)="startNewChart()"
+                >
+                  Reset (clear current dataset and chart)
+                </button>
+              </div>
 
               <div *ngIf="errorMessage" class="message error-message">{{ errorMessage }}</div>
               <div *ngIf="validationMessage" class="message warning-message">{{ validationMessage }}</div>
@@ -302,7 +304,12 @@
   </section>
 
   <!-- ████████████████████████ CHART BUILDER ████████████████████████ -->
-  <section class="workspace stepper-workspace" *ngIf="viewMode === 'charts'">
+  <section
+    class="workspace stepper-workspace chart-builder-workspace"
+    [class.has-dataset]="!!dataset"
+    *ngIf="viewMode === 'charts'"
+  >
+    <div class="chart-builder-controls">
     <mat-stepper class="chart-stepper" orientation="horizontal" [linear]="false" #chartStepper>
 
       <!-- ============== Step 1 — Chart type ============== -->
@@ -393,7 +400,7 @@
       <mat-step>
         <ng-template matStepLabel>Map fields</ng-template>
         <div class="step-content" *ngIf="dataset; else mapNeedsData">
-          <div class="step-form step-form-wide">
+          <div class="step-form step-form-wide map-fields-form">
             <div class="control-row">
               <div class="control-group" *ngFor="let key of selectedChart.requiredMappings">
                 <label [for]="key">{{ mappingLabel(key) }}</label>
@@ -677,155 +684,185 @@
         <div class="step-content" *ngIf="dataset; else customizeNeedsData">
           <div class="styling-panel-wrapper">
 
-            <div class="styling-panel">
-          <div class="styling-panel-header">
-            <h2>Formatting &amp; styling</h2>
-            <button type="button" class="formula-remove" (click)="resetStyle()">Reset</button>
+            <div class="styling-panel rich-styling">
+          <div class="styling-panel-header rich-header">
+            <div class="rich-header-text">
+              <h2>Formatting &amp; styling</h2>
+              <p class="rich-header-sub">Tune visual presentation. Preview updates live.</p>
+            </div>
+            <button type="button" class="reset-style-btn" (click)="resetStyle()">
+              <span class="reset-icon" aria-hidden="true">↺</span> Reset
+            </button>
           </div>
 
-          <div class="control-group">
-            <label for="titleOverride">Title</label>
-            <input
-              id="titleOverride"
-              type="text"
-              [(ngModel)]="chartStyle.titleOverride"
-              (ngModelChange)="onStyleChange()"
-              placeholder="Leave blank to use chart name"
-            />
-          </div>
-
-          <div class="control-group" *ngIf="isEChartsPreview">
-            <label for="palette">Color palette</label>
-            <ng-select
-              labelForId="palette"
-              #ssSel
-              class="ss-select"
-              [class.is-open]="!!ssSel.isOpen?.()"
-                  appendTo="body"
-                  ngClass="ss-dropdown-panel"
-              [items]="palettes"
-              bindLabel="label"
-              bindValue="key"
-              [clearable]="false"
-              [searchable]="false"
-              [(ngModel)]="chartStyle.palette"
-              (ngModelChange)="onStyleChange()"
-            ></ng-select>
-            <div class="palette-swatches">
-              <span
-                *ngFor="let color of currentPaletteColors"
-                class="palette-swatch"
-                [style.background-color]="color"
-              ></span>
-            </div>
-          </div>
-
-          <div class="styling-row" *ngIf="isEChartsPreview">
+          <section class="styling-section">
+            <header class="styling-section-header">
+              <span class="section-accent section-accent-blue"></span>
+              <h3>General</h3>
+            </header>
             <div class="control-group">
-              <label>
-                <input type="checkbox" [(ngModel)]="chartStyle.showLegend" (ngModelChange)="onStyleChange()" />
-                Show legend
-              </label>
-            </div>
-            <div class="control-group" *ngIf="chartStyle.showLegend">
-              <label for="legendPosition">Legend position</label>
-              <ng-select
-                labelForId="legendPosition"
-                #ssSel
-                class="ss-select"
-                [class.is-open]="!!ssSel.isOpen?.()"
-                  appendTo="body"
-                  ngClass="ss-dropdown-panel"
-                [items]="legendPositions"
-                bindLabel="label"
-                bindValue="value"
-                [clearable]="false"
-                [searchable]="false"
-                [(ngModel)]="chartStyle.legendPosition"
-                (ngModelChange)="onStyleChange()"
-              ></ng-select>
-            </div>
-          </div>
-
-          <div class="styling-row" *ngIf="isEChartsPreview">
-            <div class="control-group">
-              <label>
-                <input type="checkbox" [(ngModel)]="chartStyle.showLabels" (ngModelChange)="onStyleChange()" />
-                Show data labels
-              </label>
-            </div>
-            <div class="control-group" *ngIf="chartStyle.showLabels">
-              <label for="labelMode">Label mode</label>
-              <ng-select
-                labelForId="labelMode"
-                #ssSel
-                class="ss-select"
-                [class.is-open]="!!ssSel.isOpen?.()"
-                  appendTo="body"
-                  ngClass="ss-dropdown-panel"
-                [items]="labelModes"
-                bindLabel="label"
-                bindValue="value"
-                [clearable]="false"
-                [searchable]="false"
-                [(ngModel)]="chartStyle.labelMode"
-                (ngModelChange)="onStyleChange()"
-              ></ng-select>
-            </div>
-          </div>
-
-          <div class="styling-row" *ngIf="isEChartsPreview">
-            <div class="control-group">
-              <label for="xAxisLabel">X-axis title</label>
-              <input id="xAxisLabel" type="text" [(ngModel)]="chartStyle.xAxisLabel" (ngModelChange)="onStyleChange()" placeholder="Auto" />
-            </div>
-            <div class="control-group">
-              <label for="yAxisLabel">Y-axis title</label>
-              <input id="yAxisLabel" type="text" [(ngModel)]="chartStyle.yAxisLabel" (ngModelChange)="onStyleChange()" placeholder="Auto" />
-            </div>
-          </div>
-
-          <div class="styling-row">
-            <div class="control-group">
-              <label for="numberFormat">Number format</label>
-              <ng-select
-                labelForId="numberFormat"
-                #ssSel
-                class="ss-select"
-                [class.is-open]="!!ssSel.isOpen?.()"
-                  appendTo="body"
-                  ngClass="ss-dropdown-panel"
-                [items]="numberFormats"
-                bindLabel="label"
-                bindValue="value"
-                [clearable]="false"
-                [searchable]="false"
-                [(ngModel)]="chartStyle.numberFormat"
-                (ngModelChange)="onStyleChange()"
-              ></ng-select>
-            </div>
-            <div class="control-group">
-              <label for="decimals">Decimals</label>
+              <label for="titleOverride">Chart title</label>
               <input
-                id="decimals"
-                type="number"
-                min="0"
-                max="6"
-                step="1"
-                [(ngModel)]="chartStyle.decimals"
+                id="titleOverride"
+                type="text"
+                [(ngModel)]="chartStyle.titleOverride"
                 (ngModelChange)="onStyleChange()"
+                placeholder="Leave blank to use chart name"
               />
             </div>
-          </div>
+          </section>
 
-          <div class="tooltip-section" *ngIf="isEChartsPreview">
-            <div class="tooltip-section-header">
-              <h3>Tooltip</h3>
-              <label class="tooltip-toggle">
-                <input type="checkbox" [(ngModel)]="chartStyle.tooltipEnabled" (ngModelChange)="onStyleChange()" />
-                Enabled
+          <section class="styling-section" *ngIf="isEChartsPreview">
+            <header class="styling-section-header">
+              <span class="section-accent section-accent-purple"></span>
+              <h3>Appearance</h3>
+            </header>
+
+            <div class="control-group">
+              <label for="palette">Color palette</label>
+              <ng-select
+                labelForId="palette"
+                #ssSel
+                class="ss-select"
+                [class.is-open]="!!ssSel.isOpen?.()"
+                appendTo="body"
+                ngClass="ss-dropdown-panel"
+                [items]="palettes"
+                bindLabel="label"
+                bindValue="key"
+                [clearable]="false"
+                [searchable]="false"
+                [(ngModel)]="chartStyle.palette"
+                (ngModelChange)="onStyleChange()"
+              ></ng-select>
+              <div class="palette-swatches palette-swatches-rich">
+                <span
+                  *ngFor="let color of currentPaletteColors"
+                  class="palette-swatch"
+                  [style.background-color]="color"
+                  [title]="color"
+                ></span>
+              </div>
+            </div>
+
+            <div class="control-group toggle-group">
+              <label class="toggle-switch">
+                <input type="checkbox" [(ngModel)]="chartStyle.showLegend" (ngModelChange)="onStyleChange()" />
+                <span class="toggle-slider"></span>
+                <span class="toggle-label">Show legend</span>
               </label>
             </div>
+
+            <div class="control-group" *ngIf="chartStyle.showLegend">
+              <label>Legend position</label>
+              <div class="segmented-control">
+                <button
+                  type="button"
+                  *ngFor="let opt of legendPositions"
+                  class="segmented-option"
+                  [class.active]="chartStyle.legendPosition === opt.value"
+                  (click)="chartStyle.legendPosition = opt.value; onStyleChange()"
+                >
+                  {{ opt.label }}
+                </button>
+              </div>
+            </div>
+
+            <div class="control-group toggle-group">
+              <label class="toggle-switch">
+                <input type="checkbox" [(ngModel)]="chartStyle.showLabels" (ngModelChange)="onStyleChange()" />
+                <span class="toggle-slider"></span>
+                <span class="toggle-label">Show data labels</span>
+              </label>
+            </div>
+
+            <div class="control-group" *ngIf="chartStyle.showLabels">
+              <label>Label mode</label>
+              <div class="segmented-control">
+                <button
+                  type="button"
+                  *ngFor="let opt of labelModes"
+                  class="segmented-option"
+                  [class.active]="chartStyle.labelMode === opt.value"
+                  (click)="chartStyle.labelMode = opt.value; onStyleChange()"
+                >
+                  {{ opt.label }}
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <section class="styling-section" *ngIf="isEChartsPreview">
+            <header class="styling-section-header">
+              <span class="section-accent section-accent-teal"></span>
+              <h3>Axes</h3>
+            </header>
+            <div class="styling-row">
+              <div class="control-group">
+                <label for="xAxisLabel">X-axis title</label>
+                <input id="xAxisLabel" type="text" [(ngModel)]="chartStyle.xAxisLabel" (ngModelChange)="onStyleChange()" placeholder="Auto" />
+              </div>
+              <div class="control-group">
+                <label for="yAxisLabel">Y-axis title</label>
+                <input id="yAxisLabel" type="text" [(ngModel)]="chartStyle.yAxisLabel" (ngModelChange)="onStyleChange()" placeholder="Auto" />
+              </div>
+            </div>
+          </section>
+
+          <section class="styling-section">
+            <header class="styling-section-header">
+              <span class="section-accent section-accent-amber"></span>
+              <h3>Number format</h3>
+              <div class="number-format-preview">
+                <span class="nf-preview-label">Sample</span>
+                <strong class="nf-preview-value">{{ numberFormatSample }}</strong>
+                <span class="nf-preview-neg">{{ numberFormatNegativeSample }}</span>
+              </div>
+            </header>
+            <div class="styling-row">
+              <div class="control-group">
+                <label for="numberFormat">Format</label>
+                <ng-select
+                  labelForId="numberFormat"
+                  #ssSel
+                  class="ss-select"
+                  [class.is-open]="!!ssSel.isOpen?.()"
+                  appendTo="body"
+                  ngClass="ss-dropdown-panel"
+                  [items]="numberFormats"
+                  bindLabel="label"
+                  bindValue="value"
+                  [clearable]="false"
+                  [searchable]="false"
+                  [(ngModel)]="chartStyle.numberFormat"
+                  (ngModelChange)="onStyleChange()"
+                ></ng-select>
+              </div>
+              <div class="control-group">
+                <label for="decimals">Decimals</label>
+                <input
+                  id="decimals"
+                  type="number"
+                  min="0"
+                  max="6"
+                  step="1"
+                  [(ngModel)]="chartStyle.decimals"
+                  (ngModelChange)="onStyleChange()"
+                />
+              </div>
+            </div>
+          </section>
+
+          <section class="styling-section tooltip-section" *ngIf="isEChartsPreview">
+            <header class="styling-section-header tooltip-section-header">
+              <span class="section-accent section-accent-pink"></span>
+              <h3>Tooltip</h3>
+              <label class="toggle-switch toggle-switch-inline">
+                <input type="checkbox" [(ngModel)]="chartStyle.tooltipEnabled" (ngModelChange)="onStyleChange()" />
+                <span class="toggle-slider"></span>
+                <span class="toggle-label">Enabled</span>
+              </label>
+            </header>
 
             <ng-container *ngIf="chartStyle.tooltipEnabled">
               <div class="tooltip-presets">
@@ -950,32 +987,44 @@
                 </div>
               </div>
             </ng-container>
-          </div>
+          </section>
 
-          <div class="control-group" *ngIf="isKpiPreview">
-            <label for="comparisonValue">KPI comparison target (optional)</label>
-            <input
-              id="comparisonValue"
-              type="number"
-              [(ngModel)]="chartStyle.comparisonValue"
-              (ngModelChange)="onStyleChange()"
-              placeholder="e.g., 100000"
-            />
-            <small class="control-hint">Shown as % delta against the aggregated KPI value.</small>
-          </div>
+          <section class="styling-section" *ngIf="isKpiPreview">
+            <header class="styling-section-header">
+              <span class="section-accent section-accent-green"></span>
+              <h3>KPI options</h3>
+            </header>
+            <div class="control-group">
+              <label for="comparisonValue">Comparison target (optional)</label>
+              <input
+                id="comparisonValue"
+                type="number"
+                [(ngModel)]="chartStyle.comparisonValue"
+                (ngModelChange)="onStyleChange()"
+                placeholder="e.g., 100000"
+              />
+              <small class="control-hint">Shown as % delta against the aggregated KPI value.</small>
+            </div>
+          </section>
 
-          <div class="control-group" *ngIf="isTablePreview">
-            <label for="tableRowLimit">Table row limit</label>
-            <input
-              id="tableRowLimit"
-              type="number"
-              min="1"
-              max="1000"
-              step="1"
-              [(ngModel)]="chartStyle.tableRowLimit"
-              (ngModelChange)="onStyleChange()"
-            />
-          </div>
+          <section class="styling-section" *ngIf="isTablePreview">
+            <header class="styling-section-header">
+              <span class="section-accent section-accent-green"></span>
+              <h3>Table options</h3>
+            </header>
+            <div class="control-group">
+              <label for="tableRowLimit">Row limit</label>
+              <input
+                id="tableRowLimit"
+                type="number"
+                min="1"
+                max="1000"
+                step="1"
+                [(ngModel)]="chartStyle.tableRowLimit"
+                (ngModelChange)="onStyleChange()"
+              />
+            </div>
+          </section>
         </div>
 
           </div>
@@ -1082,9 +1131,10 @@
         </ng-template>
       </mat-step>
     </mat-stepper>
+    </div>
 
     <!-- Preview card (only appears when a dataset is loaded) -->
-    <section class="preview-panel preview-below-stepper" *ngIf="dataset">
+    <section class="preview-panel preview-below-stepper chart-builder-preview" *ngIf="dataset">
       <div class="preview-header">
         <div>
           <h2>{{ selectedChart.label }} preview</h2>
@@ -1769,10 +1819,10 @@
     </div>
 
       <ng-container
-        *ngIf="dashboardGlobalFilters.length && (dashboardGlobalFiltersPosition === 'bottom' || dashboardGlobalFiltersPosition === 'right')"
+        *ngIf="dashboardGlobalFilters.length && dashboardGlobalFiltersPosition === 'right'"
       >
         <ng-container
-          *ngTemplateOutlet="globalFiltersBar; context: { orientation: dashboardGlobalFiltersPosition === 'bottom' ? 'horizontal' : 'vertical' }"
+          *ngTemplateOutlet="globalFiltersBar; context: { orientation: 'vertical' }"
         ></ng-container>
       </ng-container>
     </div>

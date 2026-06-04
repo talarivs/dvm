@@ -419,7 +419,6 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
   dashboardGlobalFiltersPosition: GlobalFiltersPosition = 'top';
   readonly globalFiltersPositionOptions: Array<{ label: string; value: GlobalFiltersPosition }> = [
     { label: 'Top', value: 'top' },
-    { label: 'Bottom', value: 'bottom' },
     { label: 'Left', value: 'left' },
     { label: 'Right', value: 'right' },
   ];
@@ -565,6 +564,14 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
     }
 
     return this.selectedChart.requiredMappings.every((key) => !!this.mapping[key]);
+  }
+
+  get numberFormatSample(): string {
+    return this.formatNumber(12345.6789, this.chartStyle);
+  }
+
+  get numberFormatNegativeSample(): string {
+    return this.formatNumber(-987.65, this.chartStyle);
   }
 
   get canRenderPreview(): boolean {
@@ -2629,7 +2636,7 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
   }
 
   private normalizeFiltersPosition(value: GlobalFiltersPosition | string | undefined): GlobalFiltersPosition {
-    return value === 'bottom' || value === 'left' || value === 'right' ? value : 'top';
+    return value === 'left' || value === 'right' ? value : 'top';
   }
 
   private clampSpan(n: number | undefined): number {
