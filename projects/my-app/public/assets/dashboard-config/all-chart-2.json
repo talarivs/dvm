@@ -15,6 +15,41 @@
   "screenFloating": true,
   "dashboard-name": "Components Library 2",
   "dashboardNamePosition": "top",
+  "layoutPersistence": {
+    "emailOwnerMode": true,
+    "dashboard_id": "all-chart-2.json",
+    "allowDefaultSave": false,
+    "personalSaveLabel": "Save Layout",
+    "adminEmails": [
+      "kasthuri.siddartha@simadvisorytech.com"
+    ],
+    "fallbackAdminEmails": [
+      "kasthuri.siddartha@simadvisorytech.com"
+    ],
+    "load": {
+      "apiUrl": "http://localhost:8085/spriced/platform/dashboard_layouts/dynamic_filter",
+      "method": "post",
+      "skipDefaultPayload": true,
+      "includeRequestContext": false,
+      "customPayload": {},
+      "responsePath": "layout_json"
+    },
+    "save": {
+      "apiUrl": "http://localhost:8085/spriced/platform",
+      "method": "post",
+      "layoutKey": "layout_json",
+      "skipDefaultPayload": true,
+      "includeRequestContext": false,
+      "customPayload": {
+        "responseList": [],
+        "entity": "dashboard_layouts",
+        "batchId": "test",
+        "workflowId": "ABC-123",
+        "endpoints": [],
+        "version": "1.0"
+      }
+    }
+  },
   "dashboardNameFontSize": "1.2rem",
   "filters": {
     "entity": "quote_details",

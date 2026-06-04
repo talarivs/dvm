@@ -6,9 +6,27 @@
   </h2>
 
   @if (layoutEditEnabled) {
-  <button type="button" class="layout-mode-toggle" [class.editing]="editMode" (click)="toggleEditMode()">
-    {{ editMode ? 'Save' : 'Edit' }}
-  </button>
+  <div class="layout-toolbar-actions">
+    @if (!editMode) {
+    <button type="button" class="layout-mode-toggle" (click)="enterEditMode()">
+      Edit Layout
+    </button>
+    } @else {
+    <div class="layout-save-actions">
+      <button type="button" class="layout-cancel-action" (click)="cancelEditMode()">
+        Cancel
+      </button>
+      <button type="button" class="layout-mode-toggle editing" (click)="saveMyLayout()">
+        {{ layoutSavePersonalLabel }}
+      </button>
+      @if (canSaveDefaultLayout) {
+      <button type="button" class="layout-default-action" (click)="saveDefaultLayout()">
+        {{ layoutSaveDefaultLabel }}
+      </button>
+      }
+    </div>
+    }
+  </div>
   }
 </div>
 
