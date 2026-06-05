@@ -65,6 +65,8 @@ import { JsonDrivenSmartTableComponent } from '@shared-lib/chart-components/json
 import { AxisDriversComponent } from '@shared-lib/global-components/axis-drivers/axis-drivers.component';
 import { PricingLeverSliderComponent } from '@shared-lib/global-components/pricing-lever-slider/pricing-lever-slider.component';
 import { ComparisonBarChartComponent } from '@shared-lib/chart-components/comparison-bar-chart/comparison-bar-chart.component';
+import { GroupedBarChartWithStatusTableComponent } from '@shared-lib/chart-components/grouped-bar-chart-with-status-table/grouped-bar-chart-with-status-table.component';
+import { PricePlannerComponent } from '@shared-lib/chart-components/price-planner/price-planner.component';
 
 
 @Injectable({
@@ -258,6 +260,9 @@ export class ChartRendererService {
       case 'named-bar-chart-with-division':
         component = NamedBarChartWithDivisionComponent;
         break;
+      case 'grouped-bar-chart-with-status-table':
+        component = GroupedBarChartWithStatusTableComponent;
+        break;
       case 'configurable-form':
         component = ConfigurableFormComponent;
         break;
@@ -266,6 +271,9 @@ export class ChartRendererService {
         break;
       case 'pricing-lever-slider':
         component = PricingLeverSliderComponent;
+        break;
+      case 'price-planner':
+        component = PricePlannerComponent;
         break;
 
       default:

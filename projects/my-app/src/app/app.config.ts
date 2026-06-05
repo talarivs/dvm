@@ -73,6 +73,7 @@ export const appConfig: ApplicationConfig = {
         COMPANY_LOGO_TEXT: environment.COMPANY_LOGO_TEXT,
         HELP_URL: environment.HELP_URL,
         FEEDBACK_URL: environment.FEEDBACK_URL,
+        USE_ALT_SIDENAV: environment.USE_ALT_SIDENAV,
       },
     },
   ],

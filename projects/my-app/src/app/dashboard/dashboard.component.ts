@@ -14,8 +14,8 @@ import { HttpClientModule } from '@angular/common/http';
 import { CommonModule } from '@angular/common';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { ActivatedRoute } from '@angular/router';
-import { Subscription, of } from 'rxjs';
-import { switchMap, tap } from 'rxjs/operators';
+import { Observable, Subscription, of } from 'rxjs';
+import { catchError, map, switchMap, tap } from 'rxjs/operators';
 import { environment } from '../../environments/environment';
 import { WidgetRendererComponent } from '../widget-renderer/widget-renderer.component';
 import { GlobalFilterComponent } from '@shared-lib/global-components/global-filter/global-filter.component';
@@ -29,6 +29,7 @@ import { ThemeService } from '@shared-lib/shared-services/theme.service';
 import { LayoutService } from '@shared-lib/shared-services/layout.service';
 import { CapitalCasePipe } from '@shared-lib/pipes/capital-case.pipe';
 import { RoleVisibilityService } from '../shared/role-visibility/role-visibility.service';
+import { KeycloakService } from 'keycloak-angular';
 
 interface GridItem {
   id: string;
@@ -78,6 +79,71 @@ interface CompactViewportSnapshot {
   scale: number;
   requiredHeight: number;
 }
+
+interface PersistedLayoutSnapshot {
+  version: number;
+  layouts: Record<string, GridItem[]>;
+}
+
+interface LayoutPersistenceRequestConfig {
+  apiUrl?: string;
+  method?: string;
+  dashboard_id?: string;
+  dashboardId?: string;
+  requestData?: Record<string, unknown>;
+  defaultRequestData?: Record<string, unknown>;
+  queryParams?: Record<string, unknown>;
+  headers?: Record<string, string>;
+  useQueryParams?: boolean;
+  includeRequestContext?: boolean;
+  responsePath?: string;
+  layoutKey?: string;
+  skipDefaultPayload?: boolean;
+  customPayload?: Record<string, unknown>;
+  entity?: string;
+  workflowId?: string;
+  functionName?: string;
+  version?: string;
+  communicationType?: string;
+  enabled?: boolean;
+}
+
+interface LayoutPersistenceConfig extends LayoutPersistenceRequestConfig {
+  load?: Partial<LayoutPersistenceRequestConfig>;
+  save?: Partial<LayoutPersistenceRequestConfig>;
+  emailOwnerMode?: boolean;
+  allowDefaultSave?: boolean;
+  adminEmails?: string[];
+  adminRoles?: string[];
+  fallbackAdminEmails?: string[];
+  fallbackAdminEmail?: string;
+  personalSaveLabel?: string;
+  defaultSaveLabel?: string;
+}
+
+interface LayoutUserContext {
+  userId: string | null;
+  username: string | null;
+  email: string | null;
+  roleIds: string[];
+}
+
+interface PersistedLayoutRecord {
+  emailId: string | null;
+  uuid: string | null;
+  role: string | null;
+  sourceEmail: string;
+  isFallback: boolean;
+  raw: any;
+}
+
+interface PersistedLayoutLookupResult {
+  layouts: Record<string, GridItem[]> | null;
+  record: PersistedLayoutRecord | null;
+}
+
+type LayoutPersistenceScope = 'USER' | 'GLOBAL';
+type LayoutPersistenceRequestMode = LayoutPersistenceScope | 'RESOLVE';
 
 const BPS: Record<string, number> = { xl: 1536, lg: 1200, md: 996, sm: 768, xs: 480, xxs: 0 };
 const COLS: Record<string, number> = { xl: 12, lg: 12, md: 10, sm: 6, xs: 4, xxs: 2 };
@@ -194,6 +260,9 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
   private compactScrollLock = false;
   private compactScrollLockSnapshot: CompactViewportSnapshot | null = null;
   private navFiltersApplied = false;
+  private persistedLayouts: Record<string, GridItem[]> | null = null;
+  private persistedLayoutRecord: PersistedLayoutRecord | null = null;
+  private editSessionLayouts: Record<string, GridItem[]> | null = null;
 
   get effectiveScreenFloating(): boolean {
     return this.responsiveLayoutService.effectiveScreenFloating;
@@ -209,6 +278,38 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
 
   get orderedBps(): string[] {
     return Object.entries(this.grid.breakpoints).sort((a, b) => b[1] - a[1]).map(([k]) => k);
+  }
+
+  get layoutSavePersonalLabel(): string {
+    return this.resolveLayoutPersistenceConfig(this.configurations)?.personalSaveLabel
+      || 'Save My Layout';
+  }
+
+  get layoutSaveDefaultLabel(): string {
+    return this.resolveLayoutPersistenceConfig(this.configurations)?.defaultSaveLabel
+      || 'Save As Default';
+  }
+
+  get canSaveDefaultLayout(): boolean {
+    if (!this.editMode || !this.layoutEditEnabled) return false;
+
+    const persistence = this.resolveLayoutPersistenceConfig(this.configurations);
+    if (!persistence || persistence.allowDefaultSave === false) return false;
+
+    const userRoles = new Set(
+      this.getCurrentLayoutUserContext().roleIds.map((role) => role.trim().toLowerCase())
+    );
+    if (!userRoles.size) return false;
+
+    const configuredAdminRoles = (persistence.adminRoles || [])
+      .map((role) => String(role || '').trim().toLowerCase())
+      .filter((role) => !!role);
+
+    if (configuredAdminRoles.length) {
+      return configuredAdminRoles.some((role) => userRoles.has(role));
+    }
+
+    return [...userRoles].some((role) => role.includes('admin'));
   }
 
   get cols(): number {
@@ -270,6 +371,7 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
     private themeService: ThemeService,
     private dashboardTitleService: DashboardTitleService,
     private roleVisibilityService: RoleVisibilityService,
+    private keycloakService: KeycloakService,
   ) { }
 
   ngOnInit(): void {
@@ -332,7 +434,7 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
-    this.finishInteraction(true);
+    this.finishInteraction(false);
     this.gridObserver?.disconnect();
     if (this.compactFitRafId !== null) {
       cancelAnimationFrame(this.compactFitRafId);
@@ -522,12 +624,6 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
         config?.['dashboardNamePosition'] ??
         config?.['dashboard-name-position']
       ),
-      this.normalizeDashboardNameFontSize(
-        config?.dashboardNameFontSize ??
-        config?.['dashboard-name-font-size'] ??
-        config?.['dashboardNamefontsize'] ??
-        config?.['dashboardNAmefontsize']
-      ),
     );
   }
 
@@ -549,7 +645,9 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
       .getDashboardConfigFromApi(projectId, appId)
       .pipe(
         switchMap((response: any) => {
-          if (!response?.length) return of(null);
+          if (!response?.length) {
+            return of({ config: null, persistedLayouts: null });
+          }
 
           const config = response[0].dvm_workflow_map;
           // Priority: user's saved active theme (Save Theme button) > current
@@ -574,14 +672,19 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
               }
             }),
             switchMap(() => this.roleVisibilityService.loadMapping().pipe(
-              switchMap(() => of(config))
+              switchMap(() =>
+              this.loadPersistedLayouts(config).pipe(
+                map((persistedLayouts) => ({ config, persistedLayouts }))
+              )
+            )
             ))
           );
         })
       )
       .subscribe({
-        next: (config: any) => {
+        next: ({ config, persistedLayouts }: { config: any; persistedLayouts: Record<string, GridItem[]> | null }) => {
           if (!config) return;
+          this.persistedLayouts = persistedLayouts;
           this.originalDashboardConfig = config;
           // Per-dashboard layout: tell the service which dashboard is active
           // (sourceKey = appId here) and what its JSON-declared default is,
@@ -628,12 +731,17 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
               }
             }),
             switchMap(() => this.roleVisibilityService.loadMapping().pipe(
-              switchMap(() => of(response))
+              switchMap(() =>
+              this.loadPersistedLayouts(response).pipe(
+                map((persistedLayouts) => ({ response, persistedLayouts }))
+              )
+            )
             ))
           );
         })
       )
-      .subscribe((response) => {
+      .subscribe(({ response, persistedLayouts }) => {
+        this.persistedLayouts = persistedLayouts;
         this.originalDashboardConfig = response;
         // Per-dashboard layout — see loadDashboardFromApi for the rationale.
         this.layoutService.setActiveDashboardKey(
@@ -958,21 +1066,37 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
   isDragging(id: string): boolean { return this.activeDragId === id; }
   isResizing(id: string): boolean { return this.activeResizeId === id; }
 
-  toggleEditMode(): void {
+  enterEditMode(): void {
     if (!this.layoutEditEnabled) return;
+    if (this.editMode) return;
 
-    if (this.editMode) {
-      if (this.interaction) {
-        this.finishInteraction(true);
-      } else {
-        this.writePersisted();
-      }
-      this.editMode = false;
-      this.activeDragId = null;
-      this.activeResizeId = null;
-      return;
-    }
+    this.editSessionLayouts = this.cloneLayouts(this.layouts);
     this.editMode = true;
+  }
+
+  cancelEditMode(): void {
+    if (!this.editMode) return;
+
+    if (this.interaction) {
+      this.finishInteraction(false);
+    }
+
+    const resetLayouts = this.cloneLayouts(this.editSessionLayouts);
+    if (resetLayouts) {
+      this.layouts = resetLayouts;
+      this.syncDashboardAfterLayoutChange();
+    }
+
+    this.exitEditMode();
+  }
+
+  saveMyLayout(): void {
+    this.saveLayout('USER');
+  }
+
+  saveDefaultLayout(): void {
+    if (!this.canSaveDefaultLayout) return;
+    this.saveLayout('GLOBAL');
   }
 
   startDrag(event: PointerEvent, item: GridItem): void { this.startInteraction(event, item, 'drag'); }
@@ -1003,12 +1127,12 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
     this.resolveGridConfig();
     this.resolveLayoutEditConfig();
     this.layouts = {};
-      const persisted = this.readPersisted();
+    const persisted = this.readPersisted();
     for (const bp of this.orderedBps) {
       const base = this.buildDefaultLayout(bp);
       const raw = this.parseRawLayout(this.grid.rawLayouts[bp] ?? [], bp);
       const mergedA = raw.length ? this.merge(base, raw, bp) : base;
-      const mergedB = persisted?.[bp]?.length ? this.merge(mergedA, persisted[bp], bp, { preserveBaseHeight: true }) : mergedA;
+      const mergedB = persisted?.[bp]?.length ? this.merge(mergedA, persisted[bp], bp) : mergedA;
       this.layouts[bp] = this.pack(mergedB, null, this.grid.columns[bp] ?? 12);
     }
     this.onViewportChange();
@@ -1437,17 +1561,20 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
     // of truth. Drag positions saved against a previous layout (or no layout)
     // would override the new column widths and leave cycled rows misaligned.
     if (this.layoutService.getActiveLayoutId()) return null;
-    try {
-      const raw = localStorage.getItem(this.persistKey());
-      if (!raw) return null;
-      const parsed = JSON.parse(raw);
-      return parsed?.layouts ?? null;
-    } catch { return null; }
+    return (
+      this.cloneLayouts(this.persistedLayouts) ??
+      this.readPersistedFromLocalStorage(this.grid.persist)
+    );
   }
 
-  private writePersisted(): void {
+  private writePersisted(scope: LayoutPersistenceScope = 'USER'): void {
     if (!this.grid.persist) return;
-    try { localStorage.setItem(this.persistKey(), JSON.stringify({ version: this.grid.version, layouts: this.layouts })); } catch { }
+    const snapshot = this.buildPersistedLayoutSnapshot();
+    this.persistedLayouts = this.cloneLayouts(snapshot.layouts);
+    if (scope === 'USER') {
+      this.writePersistedToLocalStorage(snapshot);
+    }
+    this.writePersistedToApi(snapshot, scope);
   }
 
   private persistKey(): string {
@@ -1673,4 +1800,758 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
     return Number.isFinite(n) && n > 0 ? Math.round(n) : fb;
   }
   private clamp(v: number, min: number, max: number): number { return Math.min(max, Math.max(min, Math.round(v))); }
+
+  private isGridPersistenceEnabled(config: any): boolean {
+    const gridConfig = config?.layoutConfig ?? config?.gridLayout ?? {};
+    return gridConfig?.persist !== false;
+  }
+
+  private buildPersistedLayoutSnapshot(): PersistedLayoutSnapshot {
+    return {
+      version: this.grid.version,
+      layouts: this.cloneLayouts(this.layouts) ?? {},
+    };
+  }
+
+  private cloneLayouts(layouts: Record<string, GridItem[]> | null | undefined): Record<string, GridItem[]> | null {
+    if (!layouts || typeof layouts !== 'object') return null;
+    return JSON.parse(JSON.stringify(layouts));
+  }
+
+  private cloneJson<T>(value: T): T {
+    return value == null ? value : JSON.parse(JSON.stringify(value));
+  }
+
+  private readPersistedFromLocalStorage(
+    persistEnabled = this.grid.persist,
+    ignoreActiveLayout = false
+  ): Record<string, GridItem[]> | null {
+    if (!persistEnabled) return null;
+    if (!ignoreActiveLayout && this.layoutService.getActiveLayoutId()) return null;
+    try {
+      const raw = localStorage.getItem(this.persistKey());
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      return this.normalizePersistedLayouts(parsed);
+    } catch {
+      return null;
+    }
+  }
+
+  private writePersistedToLocalStorage(snapshot: PersistedLayoutSnapshot): void {
+    try {
+      localStorage.setItem(this.persistKey(), JSON.stringify(snapshot));
+    } catch { }
+  }
+
+  private loadPersistedLayouts(config: any): Observable<Record<string, GridItem[]> | null> {
+    const fallback = this.readPersistedFromLocalStorage(
+      this.isGridPersistenceEnabled(config),
+      true,
+    );
+    const request = this.resolveLayoutPersistenceRequest(config, 'load');
+    if (!request) {
+      this.persistedLayoutRecord = null;
+      return of(fallback);
+    }
+
+    const persistence = this.resolveLayoutPersistenceConfig(config);
+    if (persistence && this.isEmailOwnedLayoutPersistence(persistence)) {
+      return this.loadPersistedLayoutsByEmail(config, request, fallback);
+    }
+
+    return this.requestPersistedLayout(request, null, 'RESOLVE').pipe(
+      map((response) => {
+        this.persistedLayoutRecord = null;
+        return this.extractPersistedLayouts(
+          response,
+          request.responsePath,
+          this.resolveLayoutDashboardId(request),
+        ) ?? fallback;
+      }),
+      catchError((err) => {
+        console.error('Error loading persisted dashboard layout:', err);
+        return of(fallback);
+      }),
+    );
+  }
+
+  private writePersistedToApi(
+    snapshot: PersistedLayoutSnapshot,
+    scope: LayoutPersistenceScope
+  ): void {
+    const request = this.resolveLayoutPersistenceRequest(this.configurations, 'save');
+    if (!request) return;
+
+    const persistence = this.resolveLayoutPersistenceConfig(this.configurations);
+    if (persistence && this.isEmailOwnedLayoutPersistence(persistence)) {
+      this.writePersistedToApiByEmail(snapshot, request, persistence);
+      return;
+    }
+
+    this.subs.add(
+      this.requestPersistedLayout(request, snapshot, scope)
+        .pipe(
+          catchError((err) => {
+            console.error('Error saving dashboard layout:', err);
+            return of(null);
+          }),
+        )
+        .subscribe()
+    );
+  }
+
+  private loadPersistedLayoutsByEmail(
+    config: any,
+    request: LayoutPersistenceRequestConfig,
+    fallback: Record<string, GridItem[]> | null,
+  ): Observable<Record<string, GridItem[]> | null> {
+    const user = this.getCurrentLayoutUserContext();
+    const currentEmail = user.email;
+    if (!currentEmail) {
+      this.persistedLayoutRecord = null;
+      return of(fallback);
+    }
+
+    const lookupEmails = [
+      currentEmail,
+      ...this.resolveFallbackAdminEmails(config, currentEmail),
+    ];
+
+    return this.resolvePersistedLayoutsByEmail(request, lookupEmails, currentEmail, 0).pipe(
+      map((result: PersistedLayoutLookupResult) => {
+        this.persistedLayoutRecord = result.record;
+        return result.layouts ?? fallback;
+      }),
+      catchError((err) => {
+        console.error('Error loading persisted dashboard layout:', err);
+        this.persistedLayoutRecord = null;
+        return of(fallback);
+      }),
+    );
+  }
+
+  private resolvePersistedLayoutsByEmail(
+    request: LayoutPersistenceRequestConfig,
+    lookupEmails: string[],
+    currentEmail: string,
+    index: number,
+  ): Observable<PersistedLayoutLookupResult> {
+    if (index >= lookupEmails.length) {
+      return of({
+        layouts: null,
+        record: null,
+      });
+    }
+
+    const email = lookupEmails[index];
+    const emailRequest = this.buildEmailLoadRequest(request, email);
+
+    return this.requestPersistedLayout(emailRequest, null, 'RESOLVE').pipe(
+      map((response) => {
+        const dashboardId = this.resolveLayoutDashboardId(emailRequest);
+        const record = this.extractPersistedLayoutRecord(response, dashboardId);
+        if (!record) return null;
+
+        const layouts = this.extractPersistedLayouts(
+          response,
+          emailRequest.responsePath,
+          dashboardId,
+        );
+        if (!layouts) return null;
+
+        return {
+          layouts,
+          record: this.normalizePersistedLayoutRecord(record, email, currentEmail),
+        };
+      }),
+      catchError((err) => {
+        console.error(`Error loading persisted dashboard layout for ${email}:`, err);
+        return of(null);
+      }),
+      switchMap((result: PersistedLayoutLookupResult | null) => result
+        ? of(result)
+        : this.resolvePersistedLayoutsByEmail(request, lookupEmails, currentEmail, index + 1))
+    );
+  }
+
+  private writePersistedToApiByEmail(
+    snapshot: PersistedLayoutSnapshot,
+    request: LayoutPersistenceRequestConfig,
+    persistence: LayoutPersistenceConfig,
+  ): void {
+    const user = this.getCurrentLayoutUserContext();
+    const email = user.email;
+    if (!email) {
+      console.error('Cannot save dashboard layout: logged-in user email is unavailable.');
+      return;
+    }
+
+    const role = this.resolveEmailOwnedLayoutRole(persistence, email);
+    const isCurrentUserRecord = this.isPersistedLayoutOwnedByEmail(email);
+    const uuid = isCurrentUserRecord
+      ? this.persistedLayoutRecord?.uuid ?? this.resolvePersistedLayoutUuid(this.persistedLayoutRecord?.raw) ?? null
+      : null;
+    const operation: 'insert' | 'update' = isCurrentUserRecord ? 'update' : 'insert';
+    if (operation === 'update' && !uuid) {
+      console.error('Cannot update dashboard layout: existing user layout was found but uuid is missing.');
+      return;
+    }
+
+    const emailRequest = this.buildEmailSaveRequest(request, email, role, operation, uuid);
+
+    this.subs.add(
+      this.requestPersistedLayout(emailRequest, snapshot, 'USER')
+        .pipe(
+          tap((response) => this.capturePersistedLayoutRecordAfterSave(response, email, role, operation, emailRequest)),
+          catchError((err) => {
+            console.error('Error saving dashboard layout:', err);
+            return of(null);
+          }),
+        )
+        .subscribe()
+    );
+  }
+
+  private resolveLayoutPersistenceRequest(
+    config: any,
+    mode: 'load' | 'save'
+  ): LayoutPersistenceRequestConfig | null {
+    const raw = this.resolveLayoutPersistenceConfig(config);
+    if (!raw) return null;
+
+    const { load, save, ...base } = raw;
+    const override = mode === 'load' ? load : save;
+    const endpoint = {
+      ...base,
+      ...(override && typeof override === 'object' ? override : {}),
+    } as LayoutPersistenceRequestConfig;
+    const apiUrl = String(endpoint.apiUrl ?? '').trim();
+
+    if (endpoint.enabled === false || !apiUrl) return null;
+
+    return {
+      ...endpoint,
+      apiUrl,
+    };
+  }
+
+  private resolveLayoutPersistenceConfig(config: any): LayoutPersistenceConfig | null {
+    const gridConfig = config?.layoutConfig ?? config?.gridLayout ?? {};
+    const raw =
+      config?.layoutPersistence ??
+      gridConfig?.layoutPersistence;
+
+    return raw && typeof raw === 'object'
+      ? raw as LayoutPersistenceConfig
+      : null;
+  }
+
+  private isEmailOwnedLayoutPersistence(config: LayoutPersistenceConfig | null): boolean {
+    return config?.emailOwnerMode === true;
+  }
+
+  private buildEmailLoadRequest(
+    request: LayoutPersistenceRequestConfig,
+    email: string,
+  ): LayoutPersistenceRequestConfig {
+    const customPayload = this.cloneJson(request.customPayload ?? {}) as Record<string, unknown>;
+    delete customPayload['requestData'];
+    customPayload['email_id'] = [email];
+
+    const dashboardId = this.resolveLayoutDashboardId(request);
+    if (dashboardId) {
+      customPayload['dashboard_id'] = [dashboardId];
+    }
+
+    return {
+      ...request,
+      includeRequestContext: false,
+      skipDefaultPayload: true,
+      requestData: {},
+      defaultRequestData: {},
+      customPayload,
+    };
+  }
+
+  private buildEmailSaveRequest(
+    request: LayoutPersistenceRequestConfig,
+    email: string,
+    role: 'Admin' | 'User',
+    operation: 'insert' | 'update',
+    uuid: string | null,
+  ): LayoutPersistenceRequestConfig {
+    const customPayload = this.cloneJson(request.customPayload ?? {}) as Record<string, unknown>;
+    delete customPayload['requestData'];
+
+    const requestData = this.cloneJson(request.requestData ?? request.defaultRequestData ?? {}) as Record<string, unknown>;
+    requestData['email_id'] = email;
+
+    const dashboardId = this.resolveLayoutDashboardId(request);
+    if (dashboardId) {
+      requestData['dashboard_id'] = dashboardId;
+    }
+
+    requestData['role'] = role;
+    requestData['operation'] = operation;
+
+    if (operation === 'update' && uuid) {
+      requestData['uuid'] = uuid;
+    } else {
+      delete requestData['uuid'];
+    }
+
+    return {
+      ...request,
+      includeRequestContext: false,
+      skipDefaultPayload: true,
+      requestData,
+      defaultRequestData: requestData,
+      customPayload,
+    };
+  }
+
+  private resolveLayoutDashboardId(request?: LayoutPersistenceRequestConfig | null): string | null {
+    const direct = this.firstString(
+      request?.dashboard_id,
+      request?.dashboardId,
+      typeof request?.requestData?.['dashboard_id'] === 'string' ? request.requestData['dashboard_id'] : null,
+      typeof request?.requestData?.['dashboardId'] === 'string' ? request.requestData['dashboardId'] : null,
+      typeof request?.defaultRequestData?.['dashboard_id'] === 'string' ? request.defaultRequestData['dashboard_id'] : null,
+      typeof request?.defaultRequestData?.['dashboardId'] === 'string' ? request.defaultRequestData['dashboardId'] : null,
+      this.configFileName,
+      this.sourceKey,
+    );
+
+    return direct ? direct.trim() : null;
+  }
+
+  private extractPersistedLayoutRecords(response: any): any[] {
+    if (Array.isArray(response)) {
+      return response.filter(Boolean);
+    }
+
+    if (response?.responseList?.[0]?.data?.length) {
+      return response.responseList[0].data.filter(Boolean);
+    }
+
+    if (Array.isArray(response?.data)) {
+      return response.data.filter(Boolean);
+    }
+
+    return response ? [response] : [];
+  }
+
+  private extractPersistedLayoutRecord(
+    response: any,
+    dashboardId?: string | null,
+  ): any | null {
+    const records = this.extractPersistedLayoutRecords(response);
+    if (!records.length) return response ?? null;
+
+    const expectedDashboardId = this.normalizeDashboardId(dashboardId);
+    if (!expectedDashboardId) {
+      return records[0] ?? null;
+    }
+
+    return records.find((record) =>
+      this.sameDashboardId(
+        this.resolvePersistedLayoutDashboardId(record),
+        expectedDashboardId,
+      )
+    ) ?? null;
+  }
+
+  private resolvePersistedLayoutDashboardId(record: any): string | null {
+    const direct = this.firstString(
+      record?.dashboard_id,
+      record?.dashboardId,
+      record?.requestData?.dashboard_id,
+      record?.requestData?.dashboardId,
+      record?.data?.dashboard_id,
+      record?.data?.dashboardId,
+    );
+
+    return direct ? direct.trim() : null;
+  }
+
+  private normalizeDashboardId(value: string | null | undefined): string | null {
+    const trimmed = typeof value === 'string' ? value.trim() : '';
+    return trimmed || null;
+  }
+
+  private sameDashboardId(a: string | null | undefined, b: string | null | undefined): boolean {
+    const left = this.normalizeDashboardId(a)?.toLowerCase();
+    const right = this.normalizeDashboardId(b)?.toLowerCase();
+    return !!left && !!right && left === right;
+  }
+
+  private normalizePersistedLayoutRecord(
+    record: any,
+    sourceEmail: string,
+    currentEmail: string,
+  ): PersistedLayoutRecord {
+    return {
+      emailId: this.firstString(record?.email_id, record?.emailId, record?.email) ?? sourceEmail,
+      uuid: this.resolvePersistedLayoutUuid(record),
+      role: this.firstString(record?.role, record?.scope_type),
+      sourceEmail,
+      isFallback: !this.sameEmail(sourceEmail, currentEmail),
+      raw: record,
+    };
+  }
+
+  private capturePersistedLayoutRecordAfterSave(
+    response: any,
+    email: string,
+    role: 'Admin' | 'User',
+    operation: 'insert' | 'update',
+    request?: LayoutPersistenceRequestConfig | null,
+  ): void {
+    const savedRecord = this.extractPersistedLayoutRecord(response, this.resolveLayoutDashboardId(request));
+    const uuid = this.resolvePersistedLayoutUuid(savedRecord)
+      ?? (operation === 'update' ? (this.persistedLayoutRecord?.uuid ?? null) : null);
+
+    this.persistedLayoutRecord = {
+      emailId: this.firstString(savedRecord?.email_id, savedRecord?.emailId, savedRecord?.email) ?? email,
+      uuid,
+      role: this.firstString(savedRecord?.role, savedRecord?.scope_type) ?? role,
+      sourceEmail: email,
+      isFallback: false,
+      raw: savedRecord,
+    };
+  }
+
+  private resolvePersistedLayoutUuid(record: any): string | null {
+    const direct = this.firstString(
+      record?.uuid,
+      record?.UUID,
+      record?.layout_uuid,
+      record?.layoutUuid,
+      record?.requestData?.uuid,
+      record?.data?.uuid,
+    );
+    if (direct) return direct;
+
+    const stringId = typeof record?.id === 'string' ? record.id.trim() : '';
+    return this.isUuidLike(stringId) ? stringId : null;
+  }
+
+  private resolveFallbackAdminEmails(
+    config: any,
+    currentEmail?: string | null,
+  ): string[] {
+    const persistence = this.resolveLayoutPersistenceConfig(config);
+    const configured = [
+      ...(Array.isArray(persistence?.fallbackAdminEmails) ? persistence!.fallbackAdminEmails : []),
+      ...(typeof persistence?.fallbackAdminEmail === 'string' ? [persistence.fallbackAdminEmail] : []),
+    ];
+    const source = configured.length
+      ? configured
+      : (Array.isArray(persistence?.adminEmails) ? persistence!.adminEmails : []);
+    const current = this.normalizeEmail(currentEmail);
+    const seen = new Set<string>();
+    const emails: string[] = [];
+
+    for (const value of source) {
+      const trimmed = String(value || '').trim();
+      const normalized = this.normalizeEmail(trimmed);
+      if (!trimmed || !normalized || normalized === current || seen.has(normalized)) continue;
+      seen.add(normalized);
+      emails.push(trimmed);
+    }
+
+    return emails;
+  }
+
+  private resolveEmailOwnedLayoutRole(
+    config: LayoutPersistenceConfig | null,
+    email: string,
+  ): 'Admin' | 'User' {
+    const normalized = this.normalizeEmail(email);
+    const adminEmails = new Set(
+      (config?.adminEmails || [])
+        .map((value) => this.normalizeEmail(value))
+        .filter((value): value is string => !!value)
+    );
+
+    return normalized && adminEmails.has(normalized) ? 'Admin' : 'User';
+  }
+
+  private isPersistedLayoutOwnedByEmail(email: string): boolean {
+    if (!this.persistedLayoutRecord || this.persistedLayoutRecord.isFallback) return false;
+
+    return this.sameEmail(
+      this.persistedLayoutRecord.emailId ?? this.persistedLayoutRecord.sourceEmail,
+      email,
+    );
+  }
+
+  private normalizeEmail(value: unknown): string | null {
+    return typeof value === 'string' && value.trim()
+      ? value.trim().toLowerCase()
+      : null;
+  }
+
+  private isUuidLike(value: string): boolean {
+    return /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value);
+  }
+
+  private sameEmail(left: unknown, right: unknown): boolean {
+    const a = this.normalizeEmail(left);
+    const b = this.normalizeEmail(right);
+    return !!a && !!b && a === b;
+  }
+
+  private requestPersistedLayout(
+    request: LayoutPersistenceRequestConfig,
+    snapshot?: PersistedLayoutSnapshot | null,
+    mode: LayoutPersistenceRequestMode = 'RESOLVE'
+  ) {
+    const method = String(request.method ?? 'post').trim().toLowerCase() || 'post';
+    const layoutKey = String(request.layoutKey ?? 'layout').trim() || 'layout';
+    const requestContext = request.includeRequestContext === false
+      ? {}
+      : this.buildLayoutPersistenceRequestContext(mode);
+    const defaultRequestData = this.cloneJson(
+      {
+        ...(request.requestData ?? request.defaultRequestData ?? {}),
+        ...requestContext,
+      }
+    ) as Record<string, unknown>;
+    const customPayload = this.cloneJson(request.customPayload ?? {}) as Record<string, unknown>;
+    const data: Record<string, unknown> = {
+      ...request,
+      headers: request.headers,
+      useQueryParam: request.useQueryParams === true,
+    };
+
+    if (request.skipDefaultPayload) {
+      const payload =
+        customPayload && typeof customPayload === 'object' ? customPayload : {};
+      const payloadRequestData =
+        payload['requestData'] && typeof payload['requestData'] === 'object'
+          ? payload['requestData'] as Record<string, unknown>
+          : {};
+      const mergedRequestData = {
+        ...defaultRequestData,
+        ...payloadRequestData,
+      };
+
+      if (Object.keys(mergedRequestData).length) {
+        payload['requestData'] = mergedRequestData;
+      }
+
+      data['customPayload'] = payload;
+      data['skipDefaultPayload'] = true;
+    } else {
+      data['defaultRequestData'] = defaultRequestData;
+      if (Object.keys(customPayload).length) {
+        data['customPayload'] = customPayload;
+      }
+    }
+
+    return this.configService.getConfig(
+      request.apiUrl!,
+      data,
+      {
+        requestParams: snapshot ? { [layoutKey]: snapshot } : {},
+        queryParams: this.cloneJson(request.queryParams ?? {}),
+        useQueryParams: request.useQueryParams === true,
+        headers: request.headers,
+      },
+      method,
+    );
+  }
+
+  private buildLayoutPersistenceRequestContext(
+    mode: LayoutPersistenceRequestMode
+  ): Record<string, unknown> {
+    const user = this.getCurrentLayoutUserContext();
+    const context: Record<string, unknown> = {
+      scopeType: mode,
+      resolveScopes: ['USER', 'GLOBAL'],
+      roleIds: user.roleIds,
+    };
+
+    if (user.userId) {
+      context['userId'] = user.userId;
+    }
+
+    if (user.username) {
+      context['username'] = user.username;
+    }
+
+    if (mode === 'USER') {
+      context['scopeId'] = user.userId || 'anonymous';
+    } else if (mode === 'GLOBAL') {
+      context['scopeId'] = 'GLOBAL';
+    }
+
+    if (mode !== 'RESOLVE') {
+      delete context['resolveScopes'];
+    }
+
+    return context;
+  }
+
+  private getCurrentLayoutUserContext(): LayoutUserContext {
+    const keycloak = this.keycloakService.getKeycloakInstance();
+    const tokenParsed: any = keycloak?.tokenParsed ?? {};
+    const realmRoles = Array.isArray(tokenParsed?.realm_access?.roles)
+      ? tokenParsed.realm_access.roles
+      : [];
+    const resourceRoles = Object.values(tokenParsed?.resource_access ?? {})
+      .flatMap((resource: any) => Array.isArray(resource?.roles) ? resource.roles : []);
+    const roleIds = [...new Set(
+      [...realmRoles, ...resourceRoles]
+        .map((role) => String(role || '').trim())
+        .filter((role) => !!role)
+    )];
+
+    return {
+      userId: this.firstString(tokenParsed?.sub, keycloak?.subject),
+      username: this.firstString(
+        tokenParsed?.preferred_username,
+        tokenParsed?.name
+      ),
+      email: this.firstString(
+        tokenParsed?.email,
+        typeof tokenParsed?.preferred_username === 'string' && tokenParsed.preferred_username.includes('@')
+          ? tokenParsed.preferred_username
+          : null,
+      ),
+      roleIds,
+    };
+  }
+
+  private saveLayout(scope: LayoutPersistenceScope): void {
+    if (!this.editMode) return;
+
+    if (this.interaction) {
+      this.finishInteraction(false);
+    }
+
+    this.writePersisted(scope);
+    this.syncDashboardAfterLayoutChange();
+    this.exitEditMode();
+  }
+
+  private exitEditMode(): void {
+    this.editMode = false;
+    this.activeDragId = null;
+    this.activeResizeId = null;
+    this.editSessionLayouts = null;
+  }
+
+  private syncDashboardAfterLayoutChange(): void {
+    this.updateRowsForResponsiveService();
+    this.queueCompactFitMeasurement();
+    requestAnimationFrame(() => this.responsiveLayoutService.triggerReflow());
+  }
+
+  private extractPersistedLayouts(
+    response: any,
+    responsePath?: string,
+    dashboardId?: string | null,
+  ): Record<string, GridItem[]> | null {
+    const matchedRecord = dashboardId
+      ? this.extractPersistedLayoutRecord(response, dashboardId)
+      : null;
+    if (dashboardId && !matchedRecord) return null;
+
+    const source = matchedRecord ?? response;
+    const preferred = responsePath
+      ? this.readPathValue(source, responsePath)
+      : source;
+    const candidates = [
+      preferred,
+      preferred?.layouts,
+      preferred?.layout,
+      preferred?.layout_json,
+      preferred?.gridLayout,
+      preferred?.savedLayout,
+      preferred?.savedLayouts,
+      source?.layouts,
+      source?.layout,
+      source?.layout_json,
+      source?.gridLayout,
+      source?.savedLayout,
+      source?.savedLayouts,
+      source?.requestData?.layout,
+      source?.requestData?.layouts,
+      source?.requestData?.layout_json,
+      source?.data?.layout,
+      source?.data?.layouts,
+      source?.data?.layout_json,
+      response?.layouts,
+      response?.layout,
+      response?.layout_json,
+      response?.gridLayout,
+      response?.savedLayout,
+      response?.savedLayouts,
+      response?.requestData?.layout,
+      response?.requestData?.layouts,
+      response?.requestData?.layout_json,
+      response?.data?.layout,
+      response?.data?.layouts,
+      response?.data?.layout_json,
+    ];
+
+    for (const candidate of candidates) {
+      const normalized = this.normalizePersistedLayouts(candidate);
+      if (normalized) return normalized;
+    }
+
+    return null;
+  }
+
+  private normalizePersistedLayouts(candidate: any): Record<string, GridItem[]> | null {
+    if (!candidate) return null;
+
+    let parsed = candidate;
+    if (typeof parsed === 'string') {
+      try {
+        parsed = JSON.parse(parsed);
+      } catch {
+        return null;
+      }
+    }
+
+    const rawLayouts =
+      parsed?.layouts && typeof parsed.layouts === 'object'
+        ? parsed.layouts
+        : parsed;
+
+    if (!rawLayouts || typeof rawLayouts !== 'object' || Array.isArray(rawLayouts)) {
+      return null;
+    }
+
+    const entries = Object.entries(rawLayouts)
+      .filter(([, value]) => Array.isArray(value));
+
+    if (!entries.length) return null;
+
+    return entries.reduce((acc, [bp, value]) => {
+      acc[bp] = (value as Array<Record<string, unknown>>)
+        .map((item) => ({ ...item } as unknown as GridItem));
+      return acc;
+    }, {} as Record<string, GridItem[]>);
+  }
+
+  private readPathValue(source: any, path?: string): any {
+    if (!path?.trim()) return source;
+
+    return path
+      .split('.')
+      .map((segment) => segment.trim())
+      .filter((segment) => !!segment)
+      .reduce((current: any, segment) => {
+        if (current == null) return undefined;
+        if (Array.isArray(current) && /^\d+$/.test(segment)) {
+          return current[Number(segment)];
+        }
+        return current?.[segment];
+      }, source);
+  }
 }
