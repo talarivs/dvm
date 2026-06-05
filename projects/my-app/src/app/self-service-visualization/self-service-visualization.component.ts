@@ -804,41 +804,42 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
       supportsTooltipColumns: true,
       supportsReferenceLine: true,
     } as const;
-    const comboExtras = { optionalMappings: ['yAxis2'] as MappingKey[] };
+    // Every axis-style chart now supports both secondary axes (X2 + Y2)
+    const dualAxisOpt: MappingKey[] = ['xAxis2', 'yAxis2'];
     const scatterDefaults = { supportsTooltipColumns: true } as const;
-    const scatterExtras = { optionalMappings: ['size', 'colorBy'] as MappingKey[] };
+    const scatterExtras: MappingKey[] = ['xAxis2', 'yAxis2', 'size', 'colorBy'];
     const pieDefaults = { supportsSort: true, supportsTopN: true, supportsTooltipColumns: true } as const;
 
     this.chartTypes = [
-      { label: 'Bar Chart', value: 'bar-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true, ...axisDefaults },
-      { label: 'Horizontal Bar Chart', value: 'horizontal-bar-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'horizontal-bar', supportsAggregation: true, ...axisDefaults },
-      { label: 'Stack Bar Chart', value: 'stack-bar-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true, ...axisDefaults },
-      { label: 'Generic Stack Bar Chart', value: 'generic-stack-bar-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true, ...axisDefaults },
-      { label: 'Mixed Stack Bar Chart', value: 'mixed-stackbar-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true, ...axisDefaults },
-      { label: 'Stacked Horizontal Bar Chart', value: 'stacked-horizontal-bar-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'horizontal-bar', supportsAggregation: true, ...axisDefaults },
-      { label: 'Horizontal Bar Chart Segment', value: 'horizontal-bar-chart-segment', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'horizontal-bar', supportsAggregation: true, ...axisDefaults },
-      { label: 'Clustered Bar Chart', value: 'clustered-bar-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true, ...axisDefaults },
-      { label: 'Comparison Bar Chart', value: 'comparison-bar-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true, ...axisDefaults },
-      { label: 'Named Bar Chart with Division', value: 'named-bar-chart-with-division', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true, ...axisDefaults },
-      { label: 'Waterfall Chart', value: 'waterfall-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true, ...axisDefaults },
-      { label: 'Waterfall Stack Chart', value: 'waterfall-stack', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true, ...axisDefaults },
-      { label: 'Line Chart', value: 'line-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-line', supportsAggregation: true, ...axisDefaults },
-      { label: 'Stacked Line Chart', value: 'stacked-line-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-line', supportsAggregation: true, ...axisDefaults },
-      { label: 'Stacked Area Chart', value: 'stacked-area-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'area', supportsAggregation: true, ...axisDefaults },
-      { label: 'Line Column Chart', value: 'line-column-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true, ...axisDefaults, ...comboExtras },
-      { label: 'Combined Chart', value: 'combined-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true, ...axisDefaults, ...comboExtras },
-      { label: 'Multi-Level Comparison Chart', value: 'multi-level-comparison-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true, ...axisDefaults },
-      { label: 'Multi-Series Bar-Line Combo Chart', value: 'multi-series-bar-line-combo-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true, ...axisDefaults, ...comboExtras },
-      { label: 'Bar-Line Chart', value: 'bar-line', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true, ...axisDefaults, ...comboExtras },
-      { label: 'Multi-Bar Multi-Line Chart', value: 'mbar-mline', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true, ...axisDefaults, ...comboExtras },
-      { label: 'Gantt Chart', value: 'gantt-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true, ...axisDefaults },
+      { label: 'Bar Chart', value: 'bar-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true, ...axisDefaults, optionalMappings: dualAxisOpt },
+      { label: 'Horizontal Bar Chart', value: 'horizontal-bar-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'horizontal-bar', supportsAggregation: true, ...axisDefaults, optionalMappings: dualAxisOpt },
+      { label: 'Stack Bar Chart', value: 'stack-bar-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true, ...axisDefaults, optionalMappings: dualAxisOpt },
+      { label: 'Generic Stack Bar Chart', value: 'generic-stack-bar-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true, ...axisDefaults, optionalMappings: dualAxisOpt },
+      { label: 'Mixed Stack Bar Chart', value: 'mixed-stackbar-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true, ...axisDefaults, optionalMappings: dualAxisOpt },
+      { label: 'Stacked Horizontal Bar Chart', value: 'stacked-horizontal-bar-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'horizontal-bar', supportsAggregation: true, ...axisDefaults, optionalMappings: dualAxisOpt },
+      { label: 'Horizontal Bar Chart Segment', value: 'horizontal-bar-chart-segment', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'horizontal-bar', supportsAggregation: true, ...axisDefaults, optionalMappings: dualAxisOpt },
+      { label: 'Clustered Bar Chart', value: 'clustered-bar-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true, ...axisDefaults, optionalMappings: dualAxisOpt },
+      { label: 'Comparison Bar Chart', value: 'comparison-bar-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true, ...axisDefaults, optionalMappings: dualAxisOpt },
+      { label: 'Named Bar Chart with Division', value: 'named-bar-chart-with-division', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true, ...axisDefaults, optionalMappings: dualAxisOpt },
+      { label: 'Waterfall Chart', value: 'waterfall-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true, ...axisDefaults, optionalMappings: dualAxisOpt },
+      { label: 'Waterfall Stack Chart', value: 'waterfall-stack', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true, ...axisDefaults, optionalMappings: dualAxisOpt },
+      { label: 'Line Chart', value: 'line-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-line', supportsAggregation: true, ...axisDefaults, optionalMappings: dualAxisOpt },
+      { label: 'Stacked Line Chart', value: 'stacked-line-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-line', supportsAggregation: true, ...axisDefaults, optionalMappings: dualAxisOpt },
+      { label: 'Stacked Area Chart', value: 'stacked-area-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'area', supportsAggregation: true, ...axisDefaults, optionalMappings: dualAxisOpt },
+      { label: 'Line Column Chart', value: 'line-column-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true, ...axisDefaults, optionalMappings: dualAxisOpt },
+      { label: 'Combined Chart', value: 'combined-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true, ...axisDefaults, optionalMappings: dualAxisOpt },
+      { label: 'Multi-Level Comparison Chart', value: 'multi-level-comparison-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true, ...axisDefaults, optionalMappings: dualAxisOpt },
+      { label: 'Multi-Series Bar-Line Combo Chart', value: 'multi-series-bar-line-combo-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true, ...axisDefaults, optionalMappings: dualAxisOpt },
+      { label: 'Bar-Line Chart', value: 'bar-line', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true, ...axisDefaults, optionalMappings: dualAxisOpt },
+      { label: 'Multi-Bar Multi-Line Chart', value: 'mbar-mline', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true, ...axisDefaults, optionalMappings: dualAxisOpt },
+      { label: 'Gantt Chart', value: 'gantt-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true, ...axisDefaults, optionalMappings: dualAxisOpt },
       { label: 'Pie Chart', value: 'pie-chart', requiredMappings: ['category', 'value'], previewKind: 'pie', supportsAggregation: true, ...pieDefaults },
       { label: 'Donut Chart', value: 'donut-chart', requiredMappings: ['category', 'value'], previewKind: 'donut', supportsAggregation: true, ...pieDefaults },
       { label: 'Treemap Chart', value: 'treemap-chart', requiredMappings: ['category', 'value'], previewKind: 'treemap', supportsAggregation: true, ...pieDefaults },
-      { label: 'Scatter Plot', value: 'scatter-plot', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'scatter', supportsAggregation: false, ...scatterDefaults, ...scatterExtras },
-      { label: 'Bubble Chart', value: 'bubble-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'scatter', supportsAggregation: false, ...scatterDefaults, ...scatterExtras },
-      { label: 'Quadrant Bubble Chart', value: 'quad-bubble-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'scatter', supportsAggregation: false, ...scatterDefaults, ...scatterExtras },
-      { label: 'Configurable Multi-Series Scatter Chart', value: 'configurable-multi-series-scatter-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'scatter', supportsAggregation: false, ...scatterDefaults, optionalMappings: ['xAxis2', 'size', 'colorBy'] },
+      { label: 'Scatter Plot', value: 'scatter-plot', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'scatter', supportsAggregation: false, ...scatterDefaults, optionalMappings: scatterExtras },
+      { label: 'Bubble Chart', value: 'bubble-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'scatter', supportsAggregation: false, ...scatterDefaults, optionalMappings: scatterExtras },
+      { label: 'Quadrant Bubble Chart', value: 'quad-bubble-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'scatter', supportsAggregation: false, ...scatterDefaults, optionalMappings: scatterExtras },
+      { label: 'Configurable Multi-Series Scatter Chart', value: 'configurable-multi-series-scatter-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'scatter', supportsAggregation: false, ...scatterDefaults, optionalMappings: scatterExtras },
       { label: 'KPI Card', value: 'kpi-card', requiredMappings: ['value'], previewKind: 'kpi', supportsAggregation: true, supportsComparison: true, supportsTooltipColumns: true },
       { label: 'Data Table', value: 'data-table', requiredMappings: [], previewKind: 'table', supportsAggregation: false, supportsSort: true, supportsTopN: true, supportsTooltipColumns: true },
     ];
@@ -3029,13 +3030,51 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
       ? [valueAxis, { type: 'value' as const, name: y2Key, position: 'right', axisLabel: { formatter: this.buildAxisLabelFormatter(style) } }]
       : valueAxis;
 
+    // Secondary X-axis (X2): a second category axis BELOW the primary X axis,
+    // showing the X2 column's value for each primary X category (uses the
+    // first row matched per category). Lets users pair two labels per bar —
+    // e.g. "Region" on the primary axis + "Region code" stacked below it.
+    const x2Key = mapping.xAxis2 || '';
+    const hasX2 = !options.horizontal && !!x2Key && dataset.columns.some((c) => c.name === x2Key);
+    let xAxisConfig: unknown = categoryAxis;
+    if (hasX2) {
+      const x2ByCategory = new Map<string, string>();
+      dataset.rows.forEach((row) => {
+        const cat = String(row[xKey] || '(blank)');
+        if (!x2ByCategory.has(cat)) {
+          x2ByCategory.set(cat, String(row[x2Key] ?? ''));
+        }
+      });
+      const x2Categories = categories.map((cat) => x2ByCategory.get(cat) ?? '');
+      xAxisConfig = [
+        categoryAxis,
+        {
+          type: 'category' as const,
+          data: x2Categories,
+          name: x2Key,
+          position: 'bottom' as const,
+          offset: 28, // push it down so it sits clearly under the primary X
+          splitLine: { show: false },
+          axisTick: { show: true },
+          axisLine: { show: true },
+        },
+      ];
+    }
+
+    const gridConfig = this.buildGridConfig(style, !!options.horizontal) as Record<string, unknown>;
+    if (hasX2) {
+      // No extra top padding needed — both X axes are at the bottom.
+      // Bump bottom padding so the second axis + its name aren't clipped.
+      gridConfig['bottom'] = Math.max(72, Number(gridConfig['bottom'] || 40) + 36);
+    }
+
     return {
       color: palette,
       title: this.buildTitleConfig(style, titleText),
       tooltip: this.buildAxisTooltip(style, dataset, xKey, options.area ? 'area' : (options.horizontal ? 'horizontal-bar' : (seriesType === 'line' ? 'axis-line' : 'axis-bar'))),
       legend: this.buildLegendConfig(style),
-      grid: this.buildGridConfig(style, !!options.horizontal),
-      xAxis: options.horizontal ? valueAxis : categoryAxis,
+      grid: gridConfig,
+      xAxis: options.horizontal ? valueAxis : (xAxisConfig as echarts.EChartsOption['xAxis']),
       yAxis: options.horizontal ? categoryAxis : (yAxisConfig as echarts.EChartsOption['yAxis']),
       series,
     };
@@ -3311,7 +3350,8 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
           {
             type: 'value' as const,
             name: x2Key,
-            position: 'top' as const,
+            position: 'bottom' as const,
+            offset: 28,
             min: x2Min,
             max: x2Max,
             axisLabel: { formatter: this.buildAxisLabelFormatter(style) },
@@ -3320,9 +3360,50 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
         ]
       : primaryXAxis;
 
+    // Secondary Y-axis (Y2) for scatter — second numeric value axis on the
+    // right with its own scale derived from the Y2 column range.
+    const y2Key = mapping.yAxis2 || '';
+    const hasY2 = !!y2Key && dataset.columns.some((c) => c.name === y2Key);
+    const primaryYAxis = {
+      type: 'value' as const,
+      name: style.yAxisLabel || yKey,
+      axisLabel: { formatter: this.buildAxisLabelFormatter(style) },
+    };
+    let y2Min = Infinity;
+    let y2Max = -Infinity;
+    if (hasY2) {
+      dataset.rows.forEach((row) => {
+        const v = this.toNumber(row[y2Key]);
+        if (Number.isFinite(v)) {
+          if (v < y2Min) y2Min = v;
+          if (v > y2Max) y2Max = v;
+        }
+      });
+      if (y2Min === Infinity) { y2Min = 0; y2Max = 1; }
+      if (y2Min === y2Max) y2Max = y2Min + 1;
+    }
+    const yAxisConfig: unknown = hasY2
+      ? [
+          primaryYAxis,
+          {
+            type: 'value' as const,
+            name: y2Key,
+            position: 'right' as const,
+            min: y2Min,
+            max: y2Max,
+            axisLabel: { formatter: this.buildAxisLabelFormatter(style) },
+            splitLine: { show: false },
+          },
+        ]
+      : primaryYAxis;
+
     const gridConfig = this.buildGridConfig(style, false) as Record<string, unknown>;
     if (hasX2) {
-      gridConfig['top'] = Math.max(56, Number(gridConfig['top'] || 32) + 24);
+      // X2 sits below the primary X-axis now; expand the bottom padding.
+      gridConfig['bottom'] = Math.max(72, Number(gridConfig['bottom'] || 40) + 36);
+    }
+    if (hasY2) {
+      gridConfig['right'] = Math.max(56, Number(gridConfig['right'] || 24) + 32);
     }
 
     return {
@@ -3332,7 +3413,7 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
       legend: this.buildLegendConfig(style),
       grid: gridConfig,
       xAxis: xAxisConfig as echarts.EChartsOption['xAxis'],
-      yAxis: { type: 'value', name: style.yAxisLabel || yKey, axisLabel: { formatter: this.buildAxisLabelFormatter(style) } },
+      yAxis: yAxisConfig as echarts.EChartsOption['yAxis'],
       series,
     };
   }
