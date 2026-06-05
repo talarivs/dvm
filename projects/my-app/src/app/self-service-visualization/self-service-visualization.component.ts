@@ -4045,6 +4045,24 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
     }, 50);
   }
 
+  // Mat-stepper keeps all step contents mounted (just hides inactive ones).
+  // When the user navigates to the Arrange step, the chart <div> elements were
+  // previously hidden with 0×0 dimensions, so ECharts couldn't measure them.
+  // The QueryList.changes subscription doesn't fire because the refs already
+  // existed. So when we arrive on Arrange (last step), force-resize existing
+  // chart instances and re-render. We also wait past mat-stepper's animation
+  // (~225ms) before measuring.
+  onDashboardStepChange(selectedIndex: number): void {
+    // Arrange is the 4th step (index 3). Only act when entering it.
+    if (selectedIndex !== 3) {
+      return;
+    }
+    setTimeout(() => {
+      this.dashboardCharts.forEach((chart) => chart.resize());
+      this.renderDashboardDraft();
+    }, 260);
+  }
+
   private updateDashboardConfig(): void {
     const config = this.buildDashboardConfig();
     this.generatedDashboardConfig = this.dashboardItems.length

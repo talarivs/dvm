@@ -1345,7 +1345,13 @@
     <div *ngIf="saveMessage" class="message success-message">{{ saveMessage }}</div>
     <div *ngIf="errorMessage" class="message error-message">{{ errorMessage }}</div>
 
-    <mat-stepper class="dashboard-stepper" orientation="horizontal" [linear]="false" #dashboardStepper>
+    <mat-stepper
+      class="dashboard-stepper"
+      orientation="horizontal"
+      [linear]="false"
+      #dashboardStepper
+      (selectionChange)="onDashboardStepChange($event.selectedIndex)"
+    >
 
       <!-- ============== Step 1 — Setup ============== -->
       <mat-step>
@@ -1639,7 +1645,7 @@
         [style.grid-column]="'span ' + getEffectiveCardSpan(card)"
       >
         <header>
-          <div>
+          <div class="pt-1">
             <h3>{{ card.chart.name }}</h3>
             <p>{{ card.chart.chartType }} · {{ card.chart.aggregation || 'raw' }}</p>
           </div>
