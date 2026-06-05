@@ -563,6 +563,12 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
     if (!this.hasDataset) {
       return false;
     }
+    // No chart type picked yet → can't be "complete". This also prevents the
+    // preview from silently rendering as Bar Chart (the fallback in
+    // `selectedChart`) when the user hasn't chosen a type.
+    if (!this.selectedChartType) {
+      return false;
+    }
 
     return this.selectedChart.requiredMappings.every((key) => !!this.mapping[key]);
   }
@@ -2102,6 +2108,19 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
     this.scheduleDashboardRender();
   }
 
+  // Setup-step picker: select an existing dashboard from the dropdown
+  // (loads its full state) or clear → reset to a blank new dashboard.
+  onDashboardPickerChange(dashboardId: string | null): void {
+    if (!dashboardId) {
+      this.startNewDashboard();
+      return;
+    }
+    const dashboard = this.savedDashboards.find((d) => d.id === dashboardId);
+    if (dashboard) {
+      this.loadSavedDashboard(dashboard);
+    }
+  }
+
   deleteSavedDashboard(dashboard: SavedSelfServiceDashboard, event?: Event): void {
     event?.stopPropagation();
     const nextDashboards = this.savedDashboards.filter((item) => item.id !== dashboard.id);
@@ -2334,7 +2353,12 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
       return;
     }
 
-    queueMicrotask(() => this.attachAndRenderEChartsPreview());
+    // setTimeout(0) instead of queueMicrotask — microtasks drain before
+    // Angular's change detection updates the DOM, which means the
+    // chart-preview div still has `.is-hidden` (height: 0) when ECharts inits.
+    // setTimeout schedules a macrotask, guaranteed to run AFTER CD has removed
+    // the class so the container has its real height when measured.
+    setTimeout(() => this.attachAndRenderEChartsPreview(), 0);
   }
 
   private attachAndRenderEChartsPreview(): void {
@@ -2352,6 +2376,9 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
     if (!this.chart) {
       this.chart = echarts.init(host);
     }
+    // Safety: ensure the chart matches the (now-visible) container size
+    // before drawing — guards against any residual 0×0 init.
+    this.chart.resize();
     const titleText = this.chartStyle.titleOverride || this.chartName || this.selectedChart.label;
     this.currentShapeOptions = this.getShapeOptionsFromState();
     const option = this.buildChartOption(

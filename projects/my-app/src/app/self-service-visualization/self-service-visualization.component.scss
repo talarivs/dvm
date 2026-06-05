@@ -533,6 +533,7 @@ pre {
 .saved-dashboards-panel h3,
 .dashboard-config-panel h3 {
   margin: 0;
+  color: rgb(60, 57, 57);
 }
 
 .dashboard-draft-header p,
@@ -2738,6 +2739,24 @@ pre {
   display: grid;
   grid-template-columns: minmax(260px, 1fr);
   row-gap: 12px;
+}
+
+// Setup step picker — choose an existing dashboard, or leave blank to start fresh.
+.dashboard-picker {
+  margin-bottom: 18px;
+  padding: 14px 16px;
+  background: #f8fbff;
+  border: 1px solid #c7d8f5;
+  border-radius: 10px;
+
+  .control-group {
+    margin-bottom: 0;
+  }
+
+  .control-hint {
+    display: block;
+    margin-top: 8px;
+  }
 }
 
 // Reset existing top margins on sections now inside steps
