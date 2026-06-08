@@ -1,0 +1,24 @@
+{
+  "id": "monthly_revenue",
+  "name": "Monthly Revenue",
+  "columns": [
+    { "name": "Month", "type": "string" },
+    { "name": "Revenue", "type": "number" },
+    { "name": "Expenses", "type": "number" },
+    { "name": "Profit", "type": "number" }
+  ],
+  "rows": [
+    { "Month": "Jan", "Revenue": "48500", "Expenses": "32100", "Profit": "16400" },
+    { "Month": "Feb", "Revenue": "52400", "Expenses": "33800", "Profit": "18600" },
+    { "Month": "Mar", "Revenue": "57100", "Expenses": "35200", "Profit": "21900" },
+    { "Month": "Apr", "Revenue": "53900", "Expenses": "34700", "Profit": "19200" },
+    { "Month": "May", "Revenue": "61300", "Expenses": "36500", "Profit": "24800" },
+    { "Month": "Jun", "Revenue": "64800", "Expenses": "37900", "Profit": "26900" },
+    { "Month": "Jul", "Revenue": "62500", "Expenses": "37200", "Profit": "25300" },
+    { "Month": "Aug", "Revenue": "66100", "Expenses": "38400", "Profit": "27700" },
+    { "Month": "Sep", "Revenue": "70200", "Expenses": "40100", "Profit": "30100" },
+    { "Month": "Oct", "Revenue": "73500", "Expenses": "41600", "Profit": "31900" },
+    { "Month": "Nov", "Revenue": "78900", "Expenses": "43200", "Profit": "35700" },
+    { "Month": "Dec", "Revenue": "85400", "Expenses": "45800", "Profit": "39600" }
+  ]
+}

@@ -293,12 +293,36 @@ body {
   }
 }
 
-// ── ng-select dropdown chevron — rotates on open ──
-// Hide default triangle and draw a fresh chevron via pseudo-element so the
-// default theme's open-state border overrides can't fight the rotation.
+// ── ng-select dropdown arrow — filled triangle, flips on open ──
+// Hide the default theme's triangle and draw a solid caret via pseudo-element
+// so the open-state border overrides can't fight the rotation. Closed = ▼,
+// open = ▲ (transform: rotate(180deg)).
+//
+// CRITICAL: the inner .ng-clear and .ng-arrow spans MUST have pointer-events:
+// none so that mousedown events bubble up to .ng-clear-wrapper / .ng-arrow-
+// wrapper. ng-select's handleMousedown uses `target.classList.contains(...)`
+// against the WRAPPER class — if the inner span is the event target, the
+// check fails and X/arrow clicks fall through to "open the dropdown" instead
+// of clearing/toggling. The bundled ng-select component styles set these,
+// but Angular CLI's style ordering can let later globals override; pinning
+// them here with !important guarantees the right click target.
+.ng-select .ng-clear-wrapper .ng-clear,
+.ng-select .ng-arrow-wrapper .ng-arrow {
+  pointer-events: none !important;
+}
+
+// Match the working global-dropdown approach: render the chevron as a Unicode
+// glyph (▼ / ▲) via `content`, with the wrapper as a flex container. The
+// previous border-drawn triangle worked visually but its absolute positioning
+// inside an already absolute-positioned wrapper made the click target
+// inconsistent on some browsers. With a static-positioned glyph and a flex
+// wrapper, the click target IS the wrapper, every time.
 .ng-select .ng-arrow-wrapper {
   width: calc(24px * var(--dvm-font-scale, 1)) !important;
-  padding-right: calc(8px * var(--dvm-font-scale, 1)) !important;
+  min-width: calc(24px * var(--dvm-font-scale, 1));
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
   position: relative;
 
   .ng-arrow {
@@ -306,23 +330,64 @@ body {
   }
 
   &::after {
-    content: "";
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: calc(8px * var(--dvm-font-scale, 1));
-    height: calc(8px * var(--dvm-font-scale, 1));
-    border-right: 2px solid var(--dvm-content-text, #555);
-    border-bottom: 2px solid var(--dvm-content-text, #555);
-    transform: translate(-50%, -75%) rotate(45deg);
-    transform-origin: center;
-    transition: transform 0.25s ease-in-out;
+    content: '▼';
+    display: inline-block;
+    font-size: calc(11px * var(--dvm-font-scale, 1));
+    line-height: 1;
+    color: var(--dvm-content-text, #555);
+    transition: transform 0.2s ease-in-out;
     pointer-events: none;
   }
 }
 
-.ng-select.ng-select-opened .ng-arrow-wrapper::after {
-  transform: translate(-50%, -25%) rotate(-135deg);
+// ng-select v15's `class.ng-select-opened` host binding is bound to the
+// internal `isOpen` signal (a function object), which Angular evaluates as
+// permanently truthy in host context — the class ends up applied even when
+// the dropdown is closed, so we can NOT rely on it. The reliable trigger is
+// `.is-open`, applied via template ref + signal call in the component HTML:
+//     <ng-select #ssSel [class.is-open]="!!ssSel.isOpen?.()" ...>
+// `ssSel.isOpen?.()` calls the signal as a function in a template expression,
+// where Angular's auto-tracking does work correctly.
+.ng-select.is-open .ng-arrow-wrapper::after {
+  content: '▲';
+}
+
+// ── Self-service wizard dropdown panel ──
+// Each .ss-select uses appendTo="body" so the panel renders outside the
+// component view (avoids parent overflow/stacking issues and visual bleed
+// into adjacent cards). Styles here are global so they reach the body-level
+// panel. Match via the .ss-dropdown-panel class added through ng-select's
+// [ngClass] input.
+.ng-dropdown-panel.ss-dropdown-panel {
+  z-index: 1100;
+  background: #fff;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.18);
+  overflow: hidden;
+  font-size: 13px;
+
+  &.ng-select-bottom {
+    margin-top: 4px;
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
+  }
+
+  &.ng-select-top {
+    margin-bottom: 4px;
+    border-bottom-left-radius: 6px;
+    border-bottom-right-radius: 6px;
+  }
+
+  .ng-dropdown-panel-items {
+    max-height: 220px;
+  }
+
+  .ng-option {
+    padding: 6px 10px;
+    line-height: 1.3;
+    white-space: normal;
+  }
 }
 
 .mat-mdc-form-field {

@@ -1,0 +1,28 @@
+{
+  "id": "sales_by_region",
+  "name": "Sales by Region",
+  "columns": [
+    { "name": "Region", "type": "string" },
+    { "name": "Quarter", "type": "string" },
+    { "name": "Revenue", "type": "number" },
+    { "name": "Units", "type": "number" }
+  ],
+  "rows": [
+    { "Region": "North", "Quarter": "Q1", "Revenue": "12500", "Units": "320" },
+    { "Region": "North", "Quarter": "Q2", "Revenue": "13800", "Units": "355" },
+    { "Region": "North", "Quarter": "Q3", "Revenue": "14600", "Units": "372" },
+    { "Region": "North", "Quarter": "Q4", "Revenue": "17200", "Units": "440" },
+    { "Region": "South", "Quarter": "Q1", "Revenue": "9800", "Units": "260" },
+    { "Region": "South", "Quarter": "Q2", "Revenue": "10500", "Units": "280" },
+    { "Region": "South", "Quarter": "Q3", "Revenue": "11900", "Units": "315" },
+    { "Region": "South", "Quarter": "Q4", "Revenue": "13400", "Units": "350" },
+    { "Region": "East", "Quarter": "Q1", "Revenue": "15200", "Units": "410" },
+    { "Region": "East", "Quarter": "Q2", "Revenue": "16400", "Units": "438" },
+    { "Region": "East", "Quarter": "Q3", "Revenue": "17800", "Units": "470" },
+    { "Region": "East", "Quarter": "Q4", "Revenue": "20100", "Units": "525" },
+    { "Region": "West", "Quarter": "Q1", "Revenue": "11200", "Units": "295" },
+    { "Region": "West", "Quarter": "Q2", "Revenue": "12700", "Units": "325" },
+    { "Region": "West", "Quarter": "Q3", "Revenue": "13500", "Units": "348" },
+    { "Region": "West", "Quarter": "Q4", "Revenue": "15800", "Units": "405" }
+  ]
+}

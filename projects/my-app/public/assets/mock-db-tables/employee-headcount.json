@@ -1,0 +1,24 @@
+{
+  "id": "employee_headcount",
+  "name": "Employee Headcount",
+  "columns": [
+    { "name": "Department", "type": "string" },
+    { "name": "Year", "type": "string" },
+    { "name": "Headcount", "type": "number" },
+    { "name": "AvgSalary", "type": "number" }
+  ],
+  "rows": [
+    { "Department": "Engineering", "Year": "2024", "Headcount": "142", "AvgSalary": "112000" },
+    { "Department": "Engineering", "Year": "2025", "Headcount": "168", "AvgSalary": "118500" },
+    { "Department": "Engineering", "Year": "2026", "Headcount": "195", "AvgSalary": "124800" },
+    { "Department": "Sales", "Year": "2024", "Headcount": "85", "AvgSalary": "92500" },
+    { "Department": "Sales", "Year": "2025", "Headcount": "98", "AvgSalary": "96400" },
+    { "Department": "Sales", "Year": "2026", "Headcount": "112", "AvgSalary": "101200" },
+    { "Department": "Marketing", "Year": "2024", "Headcount": "38", "AvgSalary": "88700" },
+    { "Department": "Marketing", "Year": "2025", "Headcount": "45", "AvgSalary": "92300" },
+    { "Department": "Marketing", "Year": "2026", "Headcount": "52", "AvgSalary": "97600" },
+    { "Department": "Operations", "Year": "2024", "Headcount": "67", "AvgSalary": "78400" },
+    { "Department": "Operations", "Year": "2025", "Headcount": "74", "AvgSalary": "82100" },
+    { "Department": "Operations", "Year": "2026", "Headcount": "81", "AvgSalary": "86500" }
+  ]
+}

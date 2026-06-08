@@ -1,0 +1,32 @@
+[
+  {
+    "id": "sales_by_region",
+    "name": "Sales by Region",
+    "description": "Quarterly revenue and units sold across regions",
+    "file": "sales-by-region.json"
+  },
+  {
+    "id": "monthly_revenue",
+    "name": "Monthly Revenue",
+    "description": "Monthly revenue, expenses, and profit for the year",
+    "file": "monthly-revenue.json"
+  },
+  {
+    "id": "product_categories",
+    "name": "Product Categories",
+    "description": "Sales, returns, and margin by product category",
+    "file": "product-categories.json"
+  },
+  {
+    "id": "employee_headcount",
+    "name": "Employee Headcount",
+    "description": "Headcount and average salary by department and year",
+    "file": "employee-headcount.json"
+  },
+  {
+    "id": "customer_acquisition",
+    "name": "Customer Acquisition",
+    "description": "New customers and cost per acquisition by channel and month",
+    "file": "customer-acquisition.json"
+  }
+]

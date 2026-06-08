@@ -1,0 +1,60 @@
+{
+  "title": "Price Planner",
+  "subtitle": "Eqp 1 - CPL",
+  "showClose": true,
+  "sliders": [
+    {
+      "key": "discount",
+      "label": "Set Discount",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "value": 20,
+      "valueSuffix": "%",
+      "secondaryValue": 745,
+      "secondaryPrefix": "$",
+      "secondarySuffix": "K",
+      "secondaryDecimals": 0
+    }
+  ],
+  "fields": [
+    {
+      "key": "futureVolume",
+      "label": "Future Volume",
+      "type": "number",
+      "value": 1240,
+      "editable": true,
+      "helperText": "Estimated based on market growth +12% [place holder text]"
+    }
+  ],
+  "resultRows": [
+    {
+      "label": "Current Volume",
+      "value": 1080,
+      "decimals": 0
+    },
+    {
+      "label": "Projected Sales",
+      "value": 802,
+      "prefix": "$",
+      "suffix": "K",
+      "decimals": 0
+    },
+    {
+      "label": "Total Impact",
+      "value": 57,
+      "prefix": "+$",
+      "suffix": "K",
+      "decimals": 0,
+      "tone": "positive"
+    }
+  ],
+  "actionButton": {
+    "label": "Apply Changes",
+    "apiUrl": "assets/charts-config/price-planner-submit.json",
+    "method": "get",
+    "successMessage": "Changes applied successfully.",
+    "backgroundColor": "#dc2626",
+    "textColor": "#ffffff"
+  }
+}

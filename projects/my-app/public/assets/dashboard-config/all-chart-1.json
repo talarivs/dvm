@@ -14,6 +14,41 @@
   },
   "screenFloating": true,
   "dashboard-name": "Components Library 1",
+  "layoutPersistence": {
+    "emailOwnerMode": true,
+    "dashboard_id": "all-chart-1.json",
+    "allowDefaultSave": false,
+    "personalSaveLabel": "Save Layout",
+    "adminEmails": [
+      "kasthuri.siddartha@simadvisorytech.com"
+    ],
+    "fallbackAdminEmails": [
+      "kasthuri.siddartha@simadvisorytech.com"
+    ],
+    "load": {
+      "apiUrl": "http://localhost:8085/spriced/platform/dashboard_layouts/dynamic_filter",
+      "method": "post",
+      "skipDefaultPayload": true,
+      "includeRequestContext": false,
+      "customPayload": {},
+      "responsePath": "layout_json"
+    },
+    "save": {
+      "apiUrl": "http://localhost:8085/spriced/platform",
+      "method": "post",
+      "layoutKey": "layout_json",
+      "skipDefaultPayload": true,
+      "includeRequestContext": false,
+      "customPayload": {
+        "responseList": [],
+        "entity": "dashboard_layouts",
+        "batchId": "test",
+        "workflowId": "ABC-123",
+        "endpoints": [],
+        "version": "1.0"
+      }
+    }
+  },
   "filters": {
     "entity": "quote_details",
     "workflowId": "QUOTE_DETAILS_SUMMARY_001",
@@ -1540,6 +1575,138 @@
             "widget-waterfall",
             "widget-tree-drill-down"
           ],
+          "isMultiSelect": true
+        }
+      ]
+    },
+    {
+      "id": "row-price-planner",
+      "columns": [
+        {
+          "widgetId": "widget-price-planner",
+          "type": "price-planner",
+          "title": "Price Planner",
+          "class": "col-12 col-md-6 col-sm-12 col-lg-4",
+          "height": "66vh",
+          "apiUrl": "assets/charts-config/price-planner-config.json",
+          "method": "get",
+          "themeOverrides": {
+            "card": {
+              "headerBg": "#ffffff",
+              "headerText": "#111827"
+            },
+            "button": {
+              "primaryBg": "#dc2626",
+              "primaryText": "#ffffff",
+              "primaryHoverBg": "#b91c1c"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "row-grouped-bar-status-table",
+      "columns": [
+        {
+          "widgetId": "widget-grouped-bar-chart-with-status-table",
+          "type": "grouped-bar-chart-with-status-table",
+          "title": "Price Analysis (Engine Level)",
+          "subtitle": "Customer 1 — AU-QLD",
+          "class": "col-12 col-md-12 col-sm-12 col-lg-12",
+          "heightLg": "74vh",
+          "apiUrl": "assets/charts-config/grouped-bar-chart-with-status-table-config.json",
+          "method": "get",
+          "dataKey": "priceAnalysisStatus",
+          "categoryKey": "equipmentLabel",
+          "filterKey": "equipmentLabel",
+          "chartConfig": {
+            "series": [
+              {
+                "id": "listPrice",
+                "name": "List Price",
+                "valueField": "listPrice",
+                "color": "#374151"
+              },
+              {
+                "id": "computedPrice",
+                "name": "Computed Transact Price",
+                "valueField": "computedPrice",
+                "color": "#dc2626"
+              },
+              {
+                "id": "recommendedPrice",
+                "name": "Recommended Price",
+                "valueField": "recommendedPrice",
+                "color": "#22c55e"
+              }
+            ],
+            "comparison": {
+              "baseSeries": "listPrice",
+              "compareSeries": "computedPrice",
+              "valueDecimals": 1,
+              "valueSuffix": "%",
+              "lineColor": "#111111",
+              "bubbleBackground": "#ffffff",
+              "bubbleBorderColor": "#111111",
+              "textColor": "#111111"
+            },
+            "statusRows": [
+              {
+                "label": "TCO",
+                "valueKey": "tcoStatus"
+              },
+              {
+                "label": "Engine Uptime",
+                "valueKey": "engineUptimeStatus"
+              },
+              {
+                "label": "Price Dynamics",
+                "valueKey": "priceDynamicsStatus"
+              }
+            ],
+            "statusStyles": {
+              "Good": {
+                "background": "#dcfce7",
+                "color": "#16a34a"
+              },
+              "Fair": {
+                "background": "#fef3c7",
+                "color": "#b45309"
+              },
+              "Weak": {
+                "background": "#fee2e2",
+                "color": "#dc2626"
+              }
+            },
+            "showLegend": true,
+            "legendTop": 0,
+            "legendLeft": 0,
+            "legendFontSize": 11,
+            "gridTop": 68,
+            "gridLeft": 88,
+            "gridRight": 24,
+            "gridBottom": 32,
+            "labelColumnWidth": 148,
+            "categorySlotWidth": 150,
+            "barWidth": 16,
+            "barMaxWidth": 22,
+            "showXAxisLabels": true,
+            "xAxisFontSize": 11,
+            "xAxisFontWeight": 500,
+            "showSplitLine": true,
+            "splitLineColor": "#e5e7eb",
+            "yAxisMin": 0,
+            "yAxisMax": 800000,
+            "yAxisInterval": 200000,
+            "yAxisName": "",
+            "valueDecimals": 0,
+            "disableHorizontalScroll": true
+          },
+          "enableColorConsistency": false,
+          "enableLegendClick": false,
+          "legendListener": [],
+          "enableLabelClick": true,
+          "labelListener": [],
           "isMultiSelect": true
         }
       ]

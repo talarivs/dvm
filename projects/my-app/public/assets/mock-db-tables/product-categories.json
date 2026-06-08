@@ -1,0 +1,20 @@
+{
+  "id": "product_categories",
+  "name": "Product Categories",
+  "columns": [
+    { "name": "Category", "type": "string" },
+    { "name": "Sales", "type": "number" },
+    { "name": "Returns", "type": "number" },
+    { "name": "Margin", "type": "number" }
+  ],
+  "rows": [
+    { "Category": "Electronics", "Sales": "184500", "Returns": "9800", "Margin": "38200" },
+    { "Category": "Apparel", "Sales": "127300", "Returns": "12400", "Margin": "29600" },
+    { "Category": "Home & Kitchen", "Sales": "98700", "Returns": "5100", "Margin": "31400" },
+    { "Category": "Sports", "Sales": "76200", "Returns": "3900", "Margin": "22800" },
+    { "Category": "Books", "Sales": "42800", "Returns": "1200", "Margin": "15600" },
+    { "Category": "Toys", "Sales": "58900", "Returns": "4300", "Margin": "18700" },
+    { "Category": "Beauty", "Sales": "89400", "Returns": "6700", "Margin": "27300" },
+    { "Category": "Grocery", "Sales": "153600", "Returns": "2800", "Margin": "21400" }
+  ]
+}
