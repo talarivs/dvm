@@ -11,6 +11,7 @@ import {
   ViewChildren,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { MatStepperModule } from '@angular/material/stepper';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
@@ -290,6 +291,7 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
   private readonly chartService = inject(SelfServiceChartService);
   private readonly dashboardService = inject(SelfServiceDashboardService);
   private readonly computationLibraryService = inject(SelfServiceComputationLibraryService);
+  private readonly router = inject(Router);
   private readonly dashboardDraftSave$ = new Subject<DashboardDraftState>();
   private dashboardDraftSaveSub?: Subscription;
   private entityOptionsLoadTimer: ReturnType<typeof setTimeout> | null = null;
@@ -2341,7 +2343,22 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
       } catch (error) {
         this.errorMessage = error instanceof Error ? error.message : 'Unable to publish dashboard.';
       }
+      if (!this.errorMessage) {
+        const slug = this.dashboardNameToSlug(this.dashboardName);
+        if (slug) {
+          this.router.navigate(['/', slug]);
+        }
+      }
     }
+  }
+
+  private dashboardNameToSlug(name: string): string {
+    return String(name || '')
+      .trim()
+      .toLowerCase()
+      .replace(/[^a-z0-9_-]+/g, '-')
+      .replace(/-+/g, '-')
+      .replace(/^-|-$/g, '');
   }
 
   async unpublishDashboard(): Promise<void> {
@@ -2438,27 +2455,16 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
     const matchingDashboards = this.findMatchingDashboards(dashboardName);
     const activeExisting = matchingDashboards.find((dashboard) => dashboard.id === this.activeSavedDashboardId);
     const existing = activeExisting || matchingDashboards[0];
-    const hasDuplicateName = matchingDashboards.some((dashboard) => dashboard.id !== this.activeSavedDashboardId);
-    let itemsToSave = this.dashboardItems.map((item) => ({ ...item }));
+    // Backfill item.id for any items that pre-date per-item-ids — needed for
+    // unique widgetId derivation in buildWidgetEntry.
+    const itemsToSave = this.dashboardItems.map((item) => ({
+      ...item,
+      id: item.id || this.createId(),
+    }));
+    this.dashboardItems = itemsToSave.map((item) => ({ ...item }));
 
-    if (existing && hasDuplicateName) {
-      const shouldMerge = window.confirm(
-        `A dashboard named "${dashboardName}" already exists. Add these charts to the existing dashboard?`,
-      );
-
-      if (!shouldMerge) {
-        this.saveMessage = 'Dashboard save cancelled.';
-        return;
-      }
-
-      const existingItems = matchingDashboards.reduce<DashboardDraftItem[]>(
-        (items, dashboard) => this.mergeDashboardItems(items, dashboard.items),
-        [],
-      );
-      itemsToSave = this.mergeDashboardItems(existingItems, this.dashboardItems);
-      this.dashboardItems = itemsToSave.map((item) => ({ ...item }));
+    if (existing && !this.activeSavedDashboardId) {
       this.activeSavedDashboardId = existing.id;
-      this.persistDashboardDraft(this.dashboardItems);
     }
 
     const savedDashboard: SavedSelfServiceDashboard = {
@@ -2491,9 +2497,7 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
         this.savedDashboards = persistedNextDashboards;
         this.activeSavedDashboardId = persistedDashboard.id;
         this.generatedDashboardConfig = JSON.stringify(persistedDashboard.config, null, 2);
-        this.saveMessage = hasDuplicateName
-          ? 'Charts added to the existing dashboard.'
-          : existing ? 'Existing dashboard updated.' : 'Dashboard saved.';
+        this.saveMessage = existing ? 'Dashboard updated.' : 'Dashboard saved.';
         this.scheduleDashboardRender();
       }
     } catch (error) {
@@ -2956,15 +2960,30 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
     return chartId.startsWith('widget-') ? chartId : `widget-${chartId}`;
   }
 
-  private buildWidgetEntry(chart: SavedSelfServiceChart): Record<string, unknown> {
-    const widgetId = this.buildWidgetId(chart.id);
-    const filterListener = this.mergeListenerWidgetIds(
-      chart.filterListener || [],
-      chart.filterListenerCustom,
-      widgetId,
-    );
+  private buildWidgetEntry(
+    chart: SavedSelfServiceChart,
+    item: DashboardDraftItem,
+    items: DashboardDraftItem[],
+  ): Record<string, unknown> {
+    // WidgetId is keyed off item.id (not chart.id) so the same saved chart
+    // dropped twice into a dashboard renders into two distinct DOM elements.
+    // The shared chart components do document.getElementById(widgetId); reused
+    // ids would point both widgets at the same div, leaving one blank.
+    // Fall back to chart.id + index when item.id is missing (older saved
+    // items from before the per-item-id era) so we still get unique ids.
+    const itemKey = item.id || `${chart.id}-${items.indexOf(item)}`;
+    const widgetId = this.buildWidgetId(itemKey);
+    const filterListener = this.buildListenerWidgetIds(chart, items, item, widgetId);
 
     const style = this.normalizeStyle(chart.style);
+    const requiresCategoryMapping = this.chartTypes
+      .find((item) => item.value === chart.chartType)?.requiredMappings.includes('category');
+    const aggCategoryKey = requiresCategoryMapping
+      ? (chart.mapping.category || '')
+      : (chart.mapping.xAxis || '');
+    const aggValueKey = requiresCategoryMapping
+      ? (chart.mapping.value || '')
+      : (chart.mapping.yAxis || '');
     const base: Record<string, unknown> = {
       widgetId,
       type: chart.chartType,
@@ -2973,8 +2992,35 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
       filterKey: chart.filterKey || '',
       filterListener,
       isMultiSelect: true,
-      chartConfig: { colorSyncEnabled: true, palette: style.palette, showLegend: style.showLegend, legendPosition: style.legendPosition, showLabels: style.showLabels, labelMode: style.labelMode, numberFormat: style.numberFormat, decimals: style.decimals, xAxisLabel: style.xAxisLabel, yAxisLabel: style.yAxisLabel },
-      inlineData: chart.dataset.rows,
+      // NOTE on showLabels: the shared library uses `chartConfig.showLabels` to
+      // gate AXIS labels (X categories + Y values) and a separate
+      // `chartConfig.showDataLabels` for on-bar data labels. The builder's
+      // `style.showLabels` only means "data labels on bars" — never axis labels.
+      chartConfig: { colorSyncEnabled: true, palette: style.palette, showLegend: style.showLegend, legendPosition: style.legendPosition, showLabels: true, showDataLabels: style.showLabels, labelMode: style.labelMode, numberFormat: style.numberFormat, decimals: style.decimals, xAxisLabel: style.xAxisLabel, yAxisLabel: style.yAxisLabel },
+      // `selfService` carries the raw dataset and aggregation parameters.
+      // ConfigService.getConfig() detects this payload and calls
+      // computeSelfServiceData(meta, filters) every time global filters or
+      // cross-filter publishes change — that's what makes filter dropdowns
+      // and chart-click cross-filtering actually re-narrow the charts in
+      // the published view.
+      selfService: {
+        rawRows: chart.dataset.rows,
+        columns: chart.dataset.columns.map((c) => ({ name: c.name, type: c.type })),
+        chartType: chart.chartType,
+        categoryKey: aggCategoryKey,
+        valueKey: aggValueKey,
+        aggregation: chart.aggregation || 'sum',
+        sortBy: chart.sortBy || undefined,
+        sortDir: chart.sortBy ? (chart.sortDir || 'asc') : undefined,
+        topN: chart.topN ?? undefined,
+        topNDirection: chart.topN ? (chart.topNDirection || 'top') : undefined,
+        dateGranularity: chart.dateGranularity && chart.dateGranularity !== 'none' ? chart.dateGranularity : undefined,
+        selfWidgetId: widgetId,
+      },
+      // `data` kept as a static fallback for tooling that doesn't run the
+      // selfService pipeline (e.g. preview without wrapper). Live published
+      // rendering goes through ConfigService.getConfig → computeSelfServiceData.
+      data: this.buildPublishedDataset(chart),
       seriesField: chart.seriesField || undefined,
       sortBy: chart.sortBy || undefined,
       sortDir: chart.sortBy ? (chart.sortDir || 'asc') : undefined,
@@ -3035,6 +3081,103 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
     };
   }
 
+  // For cross-filter wiring in the published view: a chart's filterListener
+  // stores chart IDs (saved-chart-level), but the published widgets are keyed
+  // by item.id. Fan out each listener chart-id to all dashboard items using
+  // that chart, then map to widget IDs. Item-level overrides on the source
+  // (listenerItemIds) take precedence — they already store item ids directly.
+  private buildListenerWidgetIds(
+    chart: SavedSelfServiceChart,
+    items: DashboardDraftItem[],
+    sourceItem: DashboardDraftItem,
+    selfWidgetId: string,
+  ): string[] {
+    const customWidgetIds = chart.filterListenerCustom || [];
+    let listenerWidgetIds: string[];
+    if (Array.isArray(sourceItem.listenerItemIds)) {
+      listenerWidgetIds = sourceItem.listenerItemIds.map((itemId) => this.buildWidgetId(itemId));
+    } else {
+      const listenerChartIds = chart.filterListener || [];
+      listenerWidgetIds = listenerChartIds.flatMap((listenerChartId) =>
+        items
+          .filter((it) => it.chartId === listenerChartId && it.id !== sourceItem.id)
+          .map((it) => this.buildWidgetId(it.id)),
+      );
+    }
+    const merged: string[] = [];
+    for (const id of [...listenerWidgetIds, ...customWidgetIds]) {
+      if (id === selfWidgetId) continue;
+      if (!merged.includes(id)) merged.push(id);
+    }
+    return merged;
+  }
+
+  // Produces data in the shape each shared chart component expects when
+  // ConfigService.getConfig() short-circuits (no apiUrl):
+  //   - bar / line / horizontal-bar / area / scatter: rows keyed by
+  //     categoryKey/valueKey, i.e. [{[catKey]: name, [valKey]: value}, ...]
+  //   - pie-chart:   literal [{name, value}, ...] (component passes it
+  //     straight to ECharts pie series)
+  //   - donut-chart: { bar: [{[catKey]: name, [valKey]: value}, ...] } —
+  //     DonutChartComponent reads res?.bar specifically
+  //   - table / kpi / treemap / scatter: raw rows (those components either
+  //     don't aggregate or have their own hierarchical shape)
+  private buildPublishedDataset(chart: SavedSelfServiceChart): unknown {
+    const chartTypeDef = this.chartTypes.find((item) => item.value === chart.chartType);
+    const previewKind = chartTypeDef?.previewKind;
+    const supportsAggregation = chartTypeDef?.supportsAggregation !== false;
+
+    if (
+      previewKind === 'table' ||
+      previewKind === 'scatter' ||
+      previewKind === 'kpi' ||
+      previewKind === 'treemap'
+    ) {
+      return chart.dataset.rows.map((row) => ({ ...row }));
+    }
+
+    const requiresCategory = chartTypeDef?.requiredMappings.includes('category');
+    const categoryKey = requiresCategory ? (chart.mapping.category || '') : (chart.mapping.xAxis || '');
+    const valueKey = requiresCategory ? (chart.mapping.value || '') : (chart.mapping.yAxis || '');
+
+    if (!categoryKey || !valueKey || !supportsAggregation) {
+      return chart.dataset.rows.map((row) => ({ ...row }));
+    }
+
+    // aggregateByCategory consults this.currentShapeOptions for sort/topN/granularity.
+    const previousShapeOptions = this.currentShapeOptions;
+    this.currentShapeOptions = this.getShapeOptionsFromChart(chart);
+    let aggregated: Array<{ name: string; value: number }>;
+    try {
+      aggregated = this.aggregateByCategory(
+        chart.dataset,
+        categoryKey,
+        valueKey,
+        chart.aggregation || 'sum',
+      );
+    } finally {
+      this.currentShapeOptions = previousShapeOptions;
+    }
+
+    // Pie passes the row array straight to an ECharts pie series — needs the
+    // literal {name, value} field names.
+    if (chart.chartType === 'pie-chart') {
+      return aggregated.map((item) => ({ name: item.name, value: item.value }));
+    }
+
+    const keyedRows = aggregated.map(({ name, value }) => ({
+      [categoryKey]: name,
+      [valueKey]: value,
+    }));
+
+    // Donut reads res?.bar — wrap accordingly.
+    if (chart.chartType === 'donut-chart') {
+      return { bar: keyedRows };
+    }
+
+    return keyedRows;
+  }
+
   private buildDashboardConfig(): Record<string, unknown> {
     return this.buildDashboardConfigFromItems(this.dashboardName, this.dashboardItems);
   }
@@ -3055,7 +3198,7 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
         this.clampSpan(item.colSpan ?? this.defaultSpanForChart(chart)),
         columns,
       );
-      const widget = this.buildWidgetEntry(chart);
+      const widget = this.buildWidgetEntry(chart, item, items);
       widget['layout'] = { colSpan: span };
       widget['class'] = this.spanToBootstrapClass(span, columns);
       widgets.push({ widget, span });
@@ -3094,6 +3237,7 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
           name: filter.label,
           key: filter.key,
           options: filter.key,
+          optionsList: this.computePublishedFilterOptions(filter, items),
           type: filter.parentKey ? 'cascading-dropdown' : 'dropdown',
           isMultiSelect: filter.isMultiSelect,
           ...(filter.parentKey ? { parentKey: filter.parentKey } : {}),
@@ -3102,6 +3246,28 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
     }
 
     return payload;
+  }
+
+  // Walks every chart dataset in `items` that exposes `filter.key` and
+  // returns the set of unique non-empty values to use as dropdown options
+  // in the published dashboard view (where there is no backend API).
+  private computePublishedFilterOptions(
+    filter: GlobalFilter,
+    items: DashboardDraftItem[],
+  ): string[] {
+    const values = new Set<string>();
+    items.forEach((item) => {
+      const chart = this.resolveDashboardChart(item);
+      if (!chart) return;
+      if (!chart.dataset.columns.some((column) => column.name === filter.key)) return;
+      chart.dataset.rows.forEach((row) => {
+        const raw = row[filter.key];
+        if (raw === undefined || raw === null) return;
+        const value = String(raw).trim();
+        if (value) values.add(value);
+      });
+    });
+    return Array.from(values).sort();
   }
 
   private spanToBootstrapClass(span: number, columns: number): string {
@@ -3139,6 +3305,7 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
       const draft = raw ? JSON.parse(raw) : null;
       if (Array.isArray(draft)) {
         this.dashboardItems = draft;
+        this.linkDraftToSavedDashboardByName();
         return;
       }
 
@@ -3149,11 +3316,24 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
       this.dashboardGlobalFiltersPosition = this.normalizeFiltersPosition(state?.globalFiltersPosition);
       this.dashboardColumns = this.clampColumns(state?.layout?.columns ?? this.dashboardColumns);
       this.activeGlobalFilters = {};
+      this.linkDraftToSavedDashboardByName();
     } catch {
       this.dashboardItems = [];
       this.dashboardGlobalFilters = [];
       this.activeGlobalFilters = {};
       this.errorMessage = 'Dashboard draft could not be loaded from this browser.';
+    }
+  }
+
+  private linkDraftToSavedDashboardByName(): void {
+    if (this.activeSavedDashboardId) return;
+    const normalizedName = this.normalizeDashboardName(this.dashboardName);
+    if (!normalizedName) return;
+    const match = this.savedDashboards.find(
+      (dashboard) => this.normalizeDashboardName(dashboard.name) === normalizedName,
+    );
+    if (match) {
+      this.activeSavedDashboardId = match.id;
     }
   }
 

@@ -5,26 +5,34 @@
     {{ configurations['dashboard-name'] | capitalCase }}
   </h2>
 
-  @if (layoutEditEnabled) {
+  @if (isSelfServicePublished || layoutEditEnabled) {
   <div class="layout-toolbar-actions">
-    @if (!editMode) {
-    <button type="button" class="layout-mode-toggle" (click)="enterEditMode()">
-      Edit Layout
+    @if (isSelfServicePublished) {
+    <button type="button" class="layout-cancel-action" (click)="backToSelfServiceBuilder()">
+      ← Back to Builder
     </button>
-    } @else {
-    <div class="layout-save-actions">
-      <button type="button" class="layout-cancel-action" (click)="cancelEditMode()">
-        Cancel
+    }
+
+    @if (layoutEditEnabled) {
+      @if (!editMode) {
+      <button type="button" class="layout-mode-toggle" (click)="enterEditMode()">
+        Edit Layout
       </button>
-      <button type="button" class="layout-mode-toggle editing" (click)="saveMyLayout()">
-        {{ layoutSavePersonalLabel }}
-      </button>
-      @if (canSaveDefaultLayout) {
-      <button type="button" class="layout-default-action" (click)="saveDefaultLayout()">
-        {{ layoutSaveDefaultLabel }}
-      </button>
+      } @else {
+      <div class="layout-save-actions">
+        <button type="button" class="layout-cancel-action" (click)="cancelEditMode()">
+          Cancel
+        </button>
+        <button type="button" class="layout-mode-toggle editing" (click)="saveMyLayout()">
+          {{ layoutSavePersonalLabel }}
+        </button>
+        @if (canSaveDefaultLayout) {
+        <button type="button" class="layout-default-action" (click)="saveDefaultLayout()">
+          {{ layoutSaveDefaultLabel }}
+        </button>
+        }
+      </div>
       }
-    </div>
     }
   </div>
   }

@@ -60,7 +60,7 @@ export const routes: Routes = [
     canActivate: [AuthGuard],
     data: { configFile: 'all-charts-theme.json' },
   },
-  
+
   {
     path: 'financial-metrics',
     component: DashboardComponent,
@@ -98,6 +98,12 @@ export const routes: Routes = [
     component: DashboardComponent,
     canActivate: [AuthGuard],
     data: { configFile: 'chat-config.json' },
+  },
+  {
+    path: ':slug',
+    component: DashboardComponent,
+    canActivate: [AuthGuard],
+    data: { configSource: 'self-service-local' },
   },
   {
     path: '**',
