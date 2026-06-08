@@ -20,6 +20,8 @@ export const environment = {
   LOGOUT_ENABLED: "true",
   THEME_NAME: 'default',
   USE_ALT_SIDENAV: false,
+  THEME_OPTIONS_ENABLED: true,
+  THEME_TOGGLE_ENABLED: true,
   ALT_COMPANY_LOGO_SRC: 'https://assets.alpha.simadvisory.com/cummins_white.png',
   ALT_SECONDARY_LOGO_SRC: 'https://assets.alpha.simadvisory.com/logos/image.png',
 };

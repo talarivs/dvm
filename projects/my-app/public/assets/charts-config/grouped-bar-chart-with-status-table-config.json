@@ -1,0 +1,65 @@
+{
+  "responseList": [
+    {
+      "functionName": "GroupedBarChartWithStatusTableMockService",
+      "version": "1.0",
+      "data": [
+        {
+          "priceAnalysisStatus": [
+            {
+              "equipmentLabel": "Eqp 1 - CPL",
+              "listPrice": 680000,
+              "computedPrice": 660000,
+              "recommendedPrice": 670000,
+              "tcoStatus": "Good",
+              "engineUptimeStatus": "Good",
+              "priceDynamicsStatus": "Weak"
+            },
+            {
+              "equipmentLabel": "Eqp 2 - CPL",
+              "listPrice": 700000,
+              "computedPrice": 651700,
+              "recommendedPrice": 680000,
+              "tcoStatus": "Good",
+              "engineUptimeStatus": "Fair",
+              "priceDynamicsStatus": "Weak"
+            },
+            {
+              "equipmentLabel": "Eqp 3 - CPL",
+              "listPrice": 710000,
+              "computedPrice": 680900,
+              "recommendedPrice": 690000,
+              "tcoStatus": "Weak",
+              "engineUptimeStatus": "Weak",
+              "priceDynamicsStatus": "Fair"
+            },
+            {
+              "equipmentLabel": "Eqp 4 - CPL",
+              "listPrice": 480000,
+              "computedPrice": 480000,
+              "recommendedPrice": 485000,
+              "tcoStatus": "Fair",
+              "engineUptimeStatus": "Weak",
+              "priceDynamicsStatus": "Fair"
+            },
+            {
+              "equipmentLabel": "Eqp 5 - CPL",
+              "listPrice": 575000,
+              "computedPrice": 575000,
+              "recommendedPrice": 578000,
+              "tcoStatus": "Good",
+              "engineUptimeStatus": "Weak",
+              "priceDynamicsStatus": "Good"
+            }
+          ],
+          "totalRecords": 5,
+          "totalPages": 1,
+          "currentPage": 1,
+          "pageSize": 5
+        }
+      ]
+    }
+  ],
+  "workflowId": "GROUPED_BAR_STATUS_TABLE_001",
+  "version": "1.0"
+}
