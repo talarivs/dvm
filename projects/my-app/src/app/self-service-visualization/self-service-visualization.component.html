@@ -58,9 +58,34 @@
                 <input
                   id="dataFile"
                   type="file"
+                  multiple
                   accept=".csv,.xlsx,.xls,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel"
                   (change)="onFileSelected($event)"
                 />
+              </div>
+
+              <div class="control-group">
+                <label for="entitySelect">
+                  Select Entities
+                  <span class="label-info" matTooltip="Loads entity names from the backend entity API.">â“˜</span>
+                </label>
+                <ng-select
+                  labelForId="entitySelect"
+                  #ssSel
+                  class="ss-select"
+                  [class.is-open]="!!ssSel.isOpen?.()"
+                  appendTo="body"
+                  ngClass="ss-dropdown-panel"
+                  [items]="entityOptions"
+                  [clearable]="true"
+                  [searchable]="true"
+                  [loading]="entitiesLoading"
+                  placeholder="Select entity"
+                  [(ngModel)]="selectedEntity"
+                  (ngModelChange)="onEntitySelectionChange($event)"
+                ></ng-select>
+                <small class="control-warning" *ngIf="entitiesErrorMessage">{{ entitiesErrorMessage }}</small>
+                <small class="control-warning" *ngIf="entityDataErrorMessage">{{ entityDataErrorMessage }}</small>
               </div>
 
               <div class="reset-row">
@@ -84,6 +109,26 @@
               </div>
             </div>
 
+          </div>
+
+          <div *ngIf="selectedEntity" class="data-preview-card">
+            <h3>{{ selectedEntity }} table data</h3>
+            <div *ngIf="entityDataLoading" class="message warning-message">Loading entity data...</div>
+            <div *ngIf="!entityDataLoading && !entityTableRows.length && !entityDataErrorMessage" class="message warning-message">
+              No rows returned for the selected entity.
+            </div>
+            <div class="table-wrap" *ngIf="entityTableRows.length && entityTableColumns.length">
+              <table>
+                <thead>
+                  <tr><th *ngFor="let column of entityTableColumns">{{ column }}</th></tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let row of entityTableRows">
+                    <td *ngFor="let column of entityTableColumns">{{ row[column] }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
 
           <div *ngIf="dataset" class="data-preview-card">
@@ -114,6 +159,136 @@
         <ng-template matStepLabel>Computations</ng-template>
         <div class="step-content" *ngIf="dataset; else computationNeedsData">
 
+          <ng-container *ngIf="isEntityDatasetMode; else legacyComputationBuilder">
+            <div class="formula-panel">
+              <div class="formula-panel-header">
+                <h2>Dynamic Formula Builder</h2>
+                <div class="formula-panel-actions">
+                  <button
+                    type="button"
+                    class="secondary-action formula-add-btn"
+                    [disabled]="entityDataLoading"
+                    (click)="executeEntityComputations()"
+                  >
+                    Execute
+                  </button>
+                </div>
+              </div>
+              <p class="formula-hint-block">
+                Type manual formula expressions, add aliases, define row filters, and execute them through the backend query.
+              </p>
+              <small class="control-hint" *ngIf="entityExecuteMessage">{{ entityExecuteMessage }}</small>
+
+              <div class="formula-template-bar">
+                <small class="control-hint">Available columns. Click a column to insert it into the formula editor.</small>
+                <div class="formula-template-chips">
+                  <button
+                    type="button"
+                    *ngFor="let column of dataset?.columns || []"
+                    class="formula-template-chip chip-column"
+                    (click)="insertEntityColumn(column.name)"
+                  >
+                    {{ column.name }}
+                  </button>
+                </div>
+              </div>
+
+              <h3 class="formula-section">Formulas</h3>
+              <div class="formula-add">
+                <input type="text" [(ngModel)]="entityFormulaName" placeholder="Formula name / alias (e.g., gross_margin)" />
+              </div>
+              <div class="formula-add">
+                <textarea [(ngModel)]="entityFormulaExpression" rows="4" placeholder="Type formula expression manually"></textarea>
+              </div>
+              <div class="formula-add">
+                <button type="button" class="secondary-action formula-add-btn" (click)="addEntityFormula()">
+                  {{ editingEntityFormulaIndex === null ? 'Add Formula' : 'Update Formula' }}
+                </button>
+                <button type="button" class="formula-remove" *ngIf="editingEntityFormulaIndex !== null" (click)="cancelEntityFormulaEdit()">Cancel</button>
+              </div>
+              <small class="control-warning" *ngIf="entityFormulaError">{{ entityFormulaError }}</small>
+
+              <div class="formula-existing" *ngIf="entityFormulas.length">
+                <div class="formula-item" *ngFor="let formula of entityFormulas; let i = index">
+                  <div class="formula-info">
+                    <strong>{{ formula.name }}</strong>
+                    <small>{{ formula.expression }}</small>
+                  </div>
+                  <div class="formula-item-actions">
+                    <button type="button" class="formula-edit" (click)="editEntityFormula(i)">Edit</button>
+                    <button type="button" class="formula-remove" (click)="deleteEntityFormula(i)">Delete</button>
+                  </div>
+                </div>
+              </div>
+
+              <h3 class="formula-section">Row Filters</h3>
+              <div class="formula-add">
+                <ng-select
+                  #ssSel
+                  class="ss-select"
+                  [class.is-open]="!!ssSel.isOpen?.()"
+                  appendTo="body"
+                  ngClass="ss-dropdown-panel"
+                  [items]="dataset?.columns || []"
+                  bindLabel="name"
+                  bindValue="name"
+                  [clearable]="true"
+                  [searchable]="true"
+                  placeholder="Select column"
+                  [(ngModel)]="entityFilterColumn"
+                ></ng-select>
+              </div>
+              <div class="formula-add">
+                <ng-select
+                  #ssSel
+                  class="ss-select"
+                  [class.is-open]="!!ssSel.isOpen?.()"
+                  appendTo="body"
+                  ngClass="ss-dropdown-panel"
+                  [items]="entityFilterOperators"
+                  [clearable]="false"
+                  [searchable]="false"
+                  placeholder="Operator"
+                  [(ngModel)]="entityFilterOperator"
+                ></ng-select>
+                <input type="text" [(ngModel)]="entityFilterValue" placeholder="Value (comma-separated for IN / BETWEEN)" />
+                <ng-select
+                  #ssSel
+                  class="ss-select"
+                  [class.is-open]="!!ssSel.isOpen?.()"
+                  appendTo="body"
+                  ngClass="ss-dropdown-panel"
+                  [items]="entityLogicalOperators"
+                  [clearable]="false"
+                  [searchable]="false"
+                  placeholder="Logical operator"
+                  [(ngModel)]="entityFilterLogicalOperator"
+                ></ng-select>
+              </div>
+              <div class="formula-add">
+                <button type="button" class="secondary-action formula-add-btn" (click)="addEntityFilter()">
+                  {{ editingEntityFilterIndex === null ? 'Add Filter' : 'Update Filter' }}
+                </button>
+                <button type="button" class="formula-remove" *ngIf="editingEntityFilterIndex !== null" (click)="cancelEntityFilterEdit()">Cancel</button>
+              </div>
+              <small class="control-warning" *ngIf="entityFilterError">{{ entityFilterError }}</small>
+
+              <div class="formula-existing" *ngIf="entityFilters.length">
+                <div class="formula-item" *ngFor="let filter of entityFilters; let i = index">
+                  <div class="formula-info">
+                    <strong>{{ filter.attributeName }} {{ filter.operator }}</strong>
+                    <small>{{ filter.attributeValue.join(', ') || '(no value)' }} <span *ngIf="i < entityFilters.length - 1">· {{ filter.logicalOperator }}</span></small>
+                  </div>
+                  <div class="formula-item-actions">
+                    <button type="button" class="formula-edit" (click)="editEntityFilter(i)">Edit</button>
+                    <button type="button" class="formula-remove" (click)="deleteEntityFilter(i)">Delete</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </ng-container>
+
+          <ng-template #legacyComputationBuilder>
           <div class="formula-panel">
             <div class="formula-panel-header">
               <h2>Computation builder</h2>
@@ -293,6 +468,8 @@
             </small>
             <small class="control-warning" *ngIf="newAggregationError">{{ newAggregationError }}</small>
           </div>
+
+          </ng-template>
 
           <div class="step-nav">
             <button mat-stroked-button matStepperPrevious>← Back to Upload</button>
