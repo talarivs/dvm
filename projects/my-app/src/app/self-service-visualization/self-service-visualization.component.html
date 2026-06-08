@@ -1164,7 +1164,11 @@
         </div>
       </div>
 
-      <div *ngIf="!isMappingComplete" class="empty-state">
+      <div *ngIf="!selectedChartType" class="empty-state">
+        Pick a chart type in step 1 to start building.
+      </div>
+
+      <div *ngIf="selectedChartType && !isMappingComplete" class="empty-state">
         Select the required columns in step 2 to preview the chart.
       </div>
 
@@ -1345,12 +1349,60 @@
     <div *ngIf="saveMessage" class="message success-message">{{ saveMessage }}</div>
     <div *ngIf="errorMessage" class="message error-message">{{ errorMessage }}</div>
 
-    <mat-stepper class="dashboard-stepper" orientation="horizontal" [linear]="false" #dashboardStepper>
+    <mat-stepper
+      class="dashboard-stepper"
+      orientation="horizontal"
+      [linear]="false"
+      #dashboardStepper
+      (selectionChange)="onDashboardStepChange($event.selectedIndex)"
+    >
 
       <!-- ============== Step 1 — Setup ============== -->
       <mat-step>
         <ng-template matStepLabel>Setup</ng-template>
         <div class="step-content">
+
+          <div class="dashboard-picker">
+            <div class="control-group">
+              <label for="dashboardPicker">Continue with an existing dashboard</label>
+              <ng-select
+                labelForId="dashboardPicker"
+                #ssSel
+                class="ss-select"
+                [class.is-open]="!!ssSel.isOpen?.()"
+                appendTo="body"
+                ngClass="ss-dropdown-panel"
+                [items]="savedDashboards"
+                bindLabel="name"
+                bindValue="id"
+                [clearable]="true"
+                [searchable]="true"
+                placeholder="Select a saved dashboard…"
+                [ngModel]="activeSavedDashboardId || null"
+                (ngModelChange)="onDashboardPickerChange($event)"
+                (clear)="onDashboardPickerChange(null)"
+              >
+                <ng-template ng-label-tmp let-item="item">
+                  {{ item.name }}
+                  <span class="ss-option-type" *ngIf="item.items?.length != null">
+                    ({{ item.items.length }} chart{{ item.items.length === 1 ? '' : 's' }})
+                  </span>
+                </ng-template>
+                <ng-template ng-option-tmp let-item="item">
+                  {{ item.name }}
+                  <span class="ss-option-type" *ngIf="item.items?.length != null">
+                    ({{ item.items.length }} chart{{ item.items.length === 1 ? '' : 's' }})
+                  </span>
+                </ng-template>
+              </ng-select>
+              <small class="control-hint">
+                {{ savedDashboards.length
+                  ? 'Pick a saved dashboard, or leave blank to start fresh.'
+                  : 'No saved dashboards yet — fill in the name below to start a new one.' }}
+              </small>
+            </div>
+          </div>
+
           <div class="dashboard-controls">
             <div class="control-group">
               <label for="dashboardName">Dashboard name</label>
@@ -1639,7 +1691,7 @@
         [style.grid-column]="'span ' + getEffectiveCardSpan(card)"
       >
         <header>
-          <div>
+          <div class="pt-1">
             <h3>{{ card.chart.name }}</h3>
             <p>{{ card.chart.chartType }} · {{ card.chart.aggregation || 'raw' }}</p>
           </div>
