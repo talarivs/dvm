@@ -26,6 +26,20 @@ export function getSelfServiceUploadApiUrl(): string {
   return buildSelfServiceApiUrl('/csv/upload-multiple');
 }
 
+export function getSelfServiceChatApiUrl(): string {
+  if (
+    'SELF_SERVICE_CHAT_API_URL' in environment &&
+    typeof environment.SELF_SERVICE_CHAT_API_URL === 'string'
+  ) {
+    const configuredChatUrl = environment.SELF_SERVICE_CHAT_API_URL.trim();
+    if (configuredChatUrl) {
+      return configuredChatUrl;
+    }
+  }
+
+  return buildSelfServiceApiUrl('/ppt-dashboard/generate');
+}
+
 export function unwrapArray<T>(response: unknown, keys: string[] = ['items', 'data', 'results', 'charts', 'dashboards']): T[] {
   if (Array.isArray(response)) {
     return response as T[];

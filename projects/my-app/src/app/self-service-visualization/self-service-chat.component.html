@@ -1,0 +1,302 @@
+<section class="self-service-chat-shell">
+  <aside class="chat-sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon">
+        <mat-icon>forum</mat-icon>
+      </div>
+      <div>
+        <h2>Chat</h2>
+        <small>Self-service assist</small>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <p class="sidebar-label">Conversations</p>
+      <button type="button" class="new-chat-button" (click)="startNewChat()">
+        <mat-icon>add</mat-icon>
+        New Chat
+      </button>
+    </div>
+
+    <div class="conversation-list">
+      <button
+        type="button"
+        class="conversation-card active"
+        *ngFor="let conversation of conversations"
+      >
+        <div class="conversation-card-top">
+          <strong>{{ conversation.title }}</strong>
+          <span>{{ conversation.updatedAt }}</span>
+        </div>
+        <small>{{ conversation.subtitle }}</small>
+      </button>
+    </div>
+
+    <div class="sidebar-footer">
+      <p>Need help?</p>
+      <small>Upload a file and map the missing fields using your entity columns.</small>
+    </div>
+  </aside>
+
+  <div class="chat-main">
+    <header class="chat-main-header">
+      <div>
+        <h3>{{ activeConversation.title }}</h3>
+        <div class="status-pill">
+          <span class="status-dot"></span>
+          {{ isLoading ? 'Analyzing' : 'In Progress' }}
+        </div>
+      </div>
+      <button type="button" class="close-chat-button" (click)="closeChat()" matTooltip="Close chat">
+        <mat-icon>close</mat-icon>
+      </button>
+    </header>
+
+    <div class="chat-scroll-area">
+      <div class="message-stack">
+        <div
+          *ngFor="let message of messages"
+          class="message-row"
+          [class.message-row-user]="message.sender === 'user'"
+        >
+          <div class="agent-avatar" *ngIf="message.sender === 'agent'">
+            <mat-icon>smart_toy</mat-icon>
+          </div>
+
+          <div class="message-bubble" [class.user-message]="message.sender === 'user'">
+            <div class="message-text" *ngIf="message.sender === 'agent'">
+              <app-streaming-text [content]="message.text"></app-streaming-text>
+            </div>
+            <div class="message-text" *ngIf="message.sender === 'user'">
+              {{ message.text }}
+            </div>
+
+            <div *ngIf="message.files?.length" class="message-files">
+              <div *ngFor="let file of message.files" class="message-file-chip">
+                <img *ngIf="isImageFile(file)" [src]="getFilePreviewUrl(file)" [alt]="file.name" />
+                <mat-icon *ngIf="!isImageFile(file)">attach_file</mat-icon>
+                <span>{{ file.name }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div *ngIf="isLoading" class="message-row">
+          <div class="agent-avatar">
+            <mat-icon>smart_toy</mat-icon>
+          </div>
+          <div class="message-bubble typing-indicator" aria-live="polite">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+
+        <div class="dynamic-form-card" *ngIf="missingFields.length">
+          <div class="dynamic-form-header">
+            <div>
+              <h4>Please map the missing fields</h4>
+              <p>
+                Dropdown options come from the API response when available, otherwise from the currently loaded entity or dataset columns.
+              </p>
+            </div>
+          </div>
+
+          <div class="dynamic-form-grid">
+            <div class="field-block" *ngFor="let field of missingFields">
+              <label [for]="'chat-field-' + field.key">
+                {{ field.label }}
+                <span class="field-source">{{ field.source === 'response' ? 'API options' : 'Column options' }}</span>
+              </label>
+              <ng-select
+                [labelForId]="'chat-field-' + field.key"
+                [items]="field.options"
+                bindLabel="label"
+                bindValue="value"
+                [clearable]="true"
+                [searchable]="true"
+                [placeholder]="'Select a column for ' + field.label"
+                [ngModel]="fieldSelections[field.key]"
+                (ngModelChange)="onMissingFieldSelectionChange(field.key, $event)"
+              ></ng-select>
+            </div>
+          </div>
+        </div>
+
+        <div class="template-editor-card" *ngIf="hasTemplateEditor">
+          <div class="template-editor-header">
+            <div>
+              <h4>Edit Generated DVM JSON</h4>
+              <p>
+                Update the entity name and business keys below. All matching references in the generated
+                <code>submitPayloadTemplate</code> are updated in the live preview.
+              </p>
+            </div>
+
+            <div class="template-editor-metrics">
+              <div class="metric-chip">
+                <span>Keys tracked</span>
+                <strong>{{ templateKeyMappings.length }}</strong>
+              </div>
+              <div class="metric-chip">
+                <span>Changed</span>
+                <strong>{{ templateChangedCount }}</strong>
+              </div>
+              <div class="metric-chip">
+                <span>Usages</span>
+                <strong>{{ templateUsageCount }}</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="template-editor-layout">
+            <section class="template-editor-panel">
+              <div class="template-editor-toolbar">
+                <div class="editor-field">
+                  <label for="template-entity-name">Entity name</label>
+                  <input
+                    id="template-entity-name"
+                    type="text"
+                    [ngModel]="templateEntityName"
+                    (ngModelChange)="onTemplateEntityNameInput($event)"
+                    placeholder="Enter entity name"
+                  />
+                  <small>
+                    Updates all matching API entity references such as
+                    <code>/spriced/platform/&lt;entity_name&gt;/dynamic_filter</code>.
+                  </small>
+                </div>
+
+                <div class="editor-field">
+                  <label for="template-search">Search keys or usage paths</label>
+                  <input
+                    id="template-search"
+                    type="text"
+                    [(ngModel)]="templateSearch"
+                    placeholder="Search machine_model, responseMapping, sampleResolvedBody..."
+                  />
+                </div>
+              </div>
+
+              <div class="mapping-table-shell">
+                <div class="mapping-table-head">
+                  <span>Current key</span>
+                  <span>New key</span>
+                  <span>Display label</span>
+                  <span>Usage</span>
+                </div>
+
+                <div class="mapping-row" *ngFor="let mapping of filteredTemplateKeyMappings; trackBy: trackTemplateKeyMapping">
+                  <div class="mapping-cell mapping-cell--current">
+                    <strong>{{ mapping.originalKey }}</strong>
+                  </div>
+
+                  <div class="mapping-cell">
+                    <input
+                      type="text"
+                      [ngModel]="mapping.nextKey"
+                      (ngModelChange)="onTemplateKeyInput(mapping, $event)"
+                      [class.has-change]="mapping.nextKey.trim() !== mapping.originalKey"
+                    />
+                  </div>
+
+                  <div class="mapping-cell">
+                    <input
+                      type="text"
+                      [ngModel]="mapping.displayLabel"
+                      (ngModelChange)="onTemplateLabelInput(mapping, $event)"
+                    />
+                  </div>
+
+                  <div class="mapping-cell mapping-cell--usage">
+                    <span class="usage-count">{{ mapping.usagePaths.length }} refs</span>
+                    <div class="usage-path-list">
+                      <code *ngFor="let usagePath of mapping.usagePaths | slice:0:4">{{ usagePath }}</code>
+                      <small *ngIf="mapping.usagePaths.length > 4">+{{ mapping.usagePaths.length - 4 }} more</small>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mapping-empty" *ngIf="!filteredTemplateKeyMappings.length">
+                  No business keys match the current search.
+                </div>
+              </div>
+
+              <div class="template-editor-feedback" *ngIf="templateValidationErrors.length || templateValidationMessage || templateSaveMessage">
+                <div class="feedback-error" *ngIf="templateValidationErrors.length">
+                  <strong>Validation issues</strong>
+                  <ul>
+                    <li *ngFor="let error of templateValidationErrors">{{ error }}</li>
+                  </ul>
+                </div>
+
+                <div class="feedback-success" *ngIf="templateValidationMessage">
+                  {{ templateValidationMessage }}
+                </div>
+
+                <div class="feedback-success" *ngIf="templateSaveMessage">
+                  {{ templateSaveMessage }}
+                </div>
+              </div>
+            </section>
+
+            <section class="template-preview-panel">
+              <div class="template-preview-header">
+                <h5>Live JSON preview</h5>
+                <small>Structure preserved. Only entity references, business keys, and edited labels are updated.</small>
+              </div>
+
+              <pre>{{ templatePreviewJson }}</pre>
+            </section>
+          </div>
+
+          <div class="template-editor-actions">
+            <button type="button" class="secondary-action" (click)="resetTemplateEditor()">Reset</button>
+            <button type="button" class="secondary-action" (click)="validateTemplateEditor()">Validate</button>
+            <button type="button" class="primary-action" (click)="saveTemplateEditor()">Save</button>
+          </div>
+        </div>
+
+        <div *ngIf="uploadError" class="chat-error">
+          {{ uploadError }}
+        </div>
+      </div>
+    </div>
+
+    <footer class="chat-footer">
+      <div class="file-chip-row" *ngIf="selectedFiles.length">
+        <div *ngFor="let file of selectedFiles" class="selected-file-chip">
+          <img *ngIf="isImageFile(file)" [src]="getFilePreviewUrl(file)" [alt]="file.name" />
+          <mat-icon *ngIf="!isImageFile(file)">insert_drive_file</mat-icon>
+          <span>{{ file.name }}</span>
+          <button type="button" (click)="removeFile(file)" matTooltip="Remove file">
+            <mat-icon>close</mat-icon>
+          </button>
+        </div>
+      </div>
+
+      <div class="composer">
+        <label class="attach-button" matTooltip="Attach file">
+          <input type="file" multiple (change)="onFileSelected($event)" hidden />
+          <mat-icon>attach_file</mat-icon>
+        </label>
+
+        <textarea
+          [(ngModel)]="composerText"
+          rows="1"
+          [disabled]="isLoading"
+          placeholder="Add a note for the analyzer or upload a file..."
+        ></textarea>
+
+        <button
+          type="button"
+          class="send-button"
+          [disabled]="!canSubmit"
+          (click)="submit()"
+        >
+          <mat-icon>send</mat-icon>
+        </button>
+      </div>
+    </footer>
+  </div>
+</section>

@@ -1,6 +1,6 @@
 <main class="self-service-page">
   <section class="page-header">
-    <div>
+    <div class="page-hero-copy">
       <p class="eyebrow">Self-service visualization POC</p>
       <h1>
         {{
@@ -9,33 +9,63 @@
           'Prepare your data'
         }}
       </h1>
+      <p class="page-subtitle">
+        {{
+          viewMode === 'dashboards'
+            ? 'Assemble consultant-ready dashboards, manage filters, and publish layouts with reusable chart components.'
+            : viewMode === 'charts'
+              ? 'Map fields, tune visual styling, and shape a presentation-grade chart experience from your working dataset.'
+              : 'Ingest files or entities, validate structure, and prepare a clean analytical foundation for charting and dashboard work.'
+        }}
+      </p>
+      <div class="page-hero-metrics">
+        <div class="hero-metric-chip">
+          <span>Active dataset</span>
+          <strong>{{ dataset?.fileName || selectedEntity || 'Not loaded' }}</strong>
+        </div>
+        <div class="hero-metric-chip">
+          <span>Saved charts</span>
+          <strong>{{ savedCharts.length }}</strong>
+        </div>
+        <div class="hero-metric-chip">
+          <span>Dashboard items</span>
+          <strong>{{ dashboardItems.length }}</strong>
+        </div>
+      </div>
     </div>
-    <div class="view-mode-tabs">
-      <button
-        type="button"
-        class="view-mode-tab"
-        [class.active]="viewMode === 'data'"
-        (click)="setViewMode('data')"
-      >
-        Data Builder
-        <!-- <span class="tab-badge" *ngIf="dataset"></span> -->
-      </button>
-      <button
-        type="button"
-        class="view-mode-tab"
-        [class.active]="viewMode === 'charts'"
-        (click)="setViewMode('charts')"
-      >
-        Chart Builder
-      </button>
-      <button
-        type="button"
-        class="view-mode-tab"
-        [class.active]="viewMode === 'dashboards'"
-        (click)="setViewMode('dashboards')"
-      >
-        Dashboard Builder
-        <!-- <span class="tab-badge" *ngIf="dashboardItems.length">{{ dashboardItems.length }}</span> -->
+    <div class="page-header-actions">
+      <div class="view-mode-tabs">
+        <button
+          type="button"
+          class="view-mode-tab"
+          [class.active]="viewMode === 'data'"
+          (click)="setViewMode('data')"
+        >
+          Data Builder
+          <!-- <span class="tab-badge" *ngIf="dataset"></span> -->
+        </button>
+        <button
+          type="button"
+          class="view-mode-tab"
+          [class.active]="viewMode === 'charts'"
+          (click)="setViewMode('charts')"
+        >
+          Chart Builder
+        </button>
+        <button
+          type="button"
+          class="view-mode-tab"
+          [class.active]="viewMode === 'dashboards'"
+          (click)="setViewMode('dashboards')"
+        >
+          Dashboard Builder
+          <!-- <span class="tab-badge" *ngIf="dashboardItems.length">{{ dashboardItems.length }}</span> -->
+        </button>
+      </div>
+
+      <button type="button" class="chat-trigger-button" (click)="openSelfServiceChat()">
+        <mat-icon>forum</mat-icon>
+        Open Assist Chat
       </button>
     </div>
   </section>
@@ -47,10 +77,10 @@
       <!-- ============== Step 1 — Upload data ============== -->
       <mat-step>
         <ng-template matStepLabel>Upload data</ng-template>
-        <div class="step-content">
-          <div class="step-grid">
-            <div class="step-form">
-              <div class="control-group">
+        <div class="step-content data-ingest-step">
+          <div class="step-grid data-ingest-grid">
+            <div class="step-form data-ingest-form">
+              <div class="control-group upload-ingest-card">
                 <label for="dataFile">
                   Upload data file (CSV / Excel)
                   <span class="label-info" matTooltip="Pick a .csv or .xlsx file. The first row should be column headers.">ⓘ</span>
@@ -62,9 +92,10 @@
                   accept=".csv,.xlsx,.xls,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel"
                   (change)="onFileSelected($event)"
                 />
+                <small class="control-hint">Supported formats: CSV, Excel (.xlsx, .xls)</small>
               </div>
 
-              <div class="control-group">
+              <div class="control-group entity-ingest-card">
                 <label for="entitySelect">
                   Select Entities
                   <span class="label-info" matTooltip="Loads entity names from the backend entity API.">â“˜</span>
@@ -86,6 +117,27 @@
                 ></ng-select>
                 <small class="control-warning" *ngIf="entitiesErrorMessage">{{ entitiesErrorMessage }}</small>
                 <small class="control-warning" *ngIf="entityDataErrorMessage">{{ entityDataErrorMessage }}</small>
+                <div class="entity-preview-actions" *ngIf="selectedEntity">
+                  <div class="entity-preview-meta" *ngIf="entityTableRows.length && entityTableColumns.length">
+                    <span>{{ entityTableRows.length }} rows</span>
+                    <span>{{ entityTableColumns.length }} visible columns</span>
+                  </div>
+                  <button
+                    type="button"
+                    class="secondary-action entity-preview-button"
+                    [disabled]="entityDataLoading || !entityTableRows.length || !entityTableColumns.length"
+                    (click)="openEntityPreview()"
+                  >
+                    See Preview
+                  </button>
+                </div>
+                <small class="control-hint" *ngIf="selectedEntity && entityDataLoading">Preparing entity preview...</small>
+                <small
+                  class="control-hint"
+                  *ngIf="selectedEntity && !entityDataLoading && !entityDataErrorMessage && !entityTableRows.length"
+                >
+                  No rows returned for the selected entity.
+                </small>
               </div>
 
               <div class="reset-row">
@@ -109,26 +161,6 @@
               </div>
             </div>
 
-          </div>
-
-          <div *ngIf="selectedEntity" class="data-preview-card">
-            <h3>{{ selectedEntity }} table data</h3>
-            <div *ngIf="entityDataLoading" class="message warning-message">Loading entity data...</div>
-            <div *ngIf="!entityDataLoading && !entityTableRows.length && !entityDataErrorMessage" class="message warning-message">
-              No rows returned for the selected entity.
-            </div>
-            <div class="table-wrap" *ngIf="entityTableRows.length && entityTableColumns.length">
-              <table>
-                <thead>
-                  <tr><th *ngFor="let column of entityTableColumns">{{ column }}</th></tr>
-                </thead>
-                <tbody>
-                  <tr *ngFor="let row of entityTableRows">
-                    <td *ngFor="let column of entityTableColumns">{{ row[column] }}</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
           </div>
 
           <div *ngIf="dataset" class="data-preview-card">
@@ -2133,4 +2165,46 @@
       <pre>{{ generatedDashboardConfig || 'Add charts to generate dashboard config.' }}</pre>
     </div> -->
   </section>
+
+  <div class="glass-overlay" *ngIf="isEntityPreviewOpen" (click)="closeEntityPreview()">
+    <div class="glass-popup entity-preview-popup" (click)="$event.stopPropagation()">
+      <div class="entity-preview-popup-header">
+        <div>
+          <p class="eyebrow">Entity Preview</p>
+          <h3>{{ selectedEntity }}</h3>
+          <small>{{ entityTableRows.length }} rows · {{ entityTableColumns.length }} visible columns</small>
+        </div>
+        <button type="button" class="close-popup-button" (click)="closeEntityPreview()" matTooltip="Close preview">
+          <mat-icon>close</mat-icon>
+        </button>
+      </div>
+
+      <div class="entity-preview-popup-body">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th *ngFor="let column of entityTableColumns">{{ column }}</th></tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let row of entityTableRows">
+                <td *ngFor="let column of entityTableColumns">{{ row[column] }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="glass-overlay" *ngIf="isSelfServiceChatOpen" (click)="closeSelfServiceChat()">
+    <div class="glass-popup self-service-chat-panel" (click)="$event.stopPropagation()">
+      <app-self-service-chat
+        [selectedEntity]="selectedEntity"
+        [availableColumns]="selfServiceChatColumns"
+        [dashboardName]="dashboardName"
+        (closed)="closeSelfServiceChat()"
+        (missingFieldSelectionsChange)="onSelfServiceChatSelectionsChange($event)"
+      ></app-self-service-chat>
+    </div>
+  </div>
 </main>

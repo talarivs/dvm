@@ -31,6 +31,7 @@ import {
   SelfServiceComputationLibraryService,
 } from './self-service-computation-library.service';
 import { SelfServiceDashboardService } from './self-service-dashboard.service';
+import { SelfServiceChatComponent } from './self-service-chat.component';
 
 type SupportedChartType = string;
 type ColumnType = 'string' | 'number' | 'date' | 'boolean' | 'empty';
@@ -268,7 +269,7 @@ interface DatasetFormulas {
 @Component({
   selector: 'app-self-service-visualization',
   standalone: true,
-  imports: [CommonModule, FormsModule, MatStepperModule, MatButtonModule, MatIconModule, MatTooltipModule, NgSelectModule],
+  imports: [CommonModule, FormsModule, MatStepperModule, MatButtonModule, MatIconModule, MatTooltipModule, NgSelectModule, SelfServiceChatComponent],
   templateUrl: './self-service-visualization.component.html',
   styleUrl: './self-service-visualization.component.scss',
 })
@@ -476,6 +477,9 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
   entityTableColumns: string[] = [];
   entityDataLoading = false;
   entityDataErrorMessage = '';
+  isEntityPreviewOpen = false;
+  isSelfServiceChatOpen = false;
+  chatMissingFieldSelections: Record<string, string> = {};
   dashboardName = 'Untitled dashboard';
   savedCharts: SavedSelfServiceChart[] = [];
   savedDashboards: SavedSelfServiceDashboard[] = [];
@@ -622,6 +626,13 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
 
   get previewRows(): Record<string, string>[] {
     return this.dataset?.rows.slice(0, this.maxPreviewRows) || [];
+  }
+
+  get selfServiceChatColumns(): string[] {
+    const columnNames = new Set<string>();
+    this.entityTableColumns.forEach((column) => columnNames.add(column));
+    (this.dataset?.columns || []).forEach((column) => columnNames.add(column.name));
+    return Array.from(columnNames);
   }
 
   get isEntityDatasetMode(): boolean {
@@ -913,12 +924,14 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
     this.selectedEntity = entityName;
     this.entityDataErrorMessage = '';
     this.entityExecuteMessage = '';
+    this.isEntityPreviewOpen = false;
     this.resetEntityComputationState();
 
     if (!entityName) {
       this.entityTableRows = [];
       this.entityTableColumns = [];
       this.entityDataLoading = false;
+      this.chatMissingFieldSelections = {};
       this.rawDataset = undefined;
       this.dataset = undefined;
       this.currentFileName = '';
@@ -1217,6 +1230,29 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
     this.chart?.dispose();
     this.dashboardCharts.forEach((chart) => chart.dispose());
     this.dashboardCharts.clear();
+  }
+
+  openSelfServiceChat(): void {
+    this.isSelfServiceChatOpen = true;
+  }
+
+  closeSelfServiceChat(): void {
+    this.isSelfServiceChatOpen = false;
+  }
+
+  openEntityPreview(): void {
+    if (!this.entityTableRows.length || !this.entityTableColumns.length) {
+      return;
+    }
+    this.isEntityPreviewOpen = true;
+  }
+
+  closeEntityPreview(): void {
+    this.isEntityPreviewOpen = false;
+  }
+
+  onSelfServiceChatSelectionsChange(selections: Record<string, string>): void {
+    this.chatMissingFieldSelections = selections;
   }
 
   // Force-null the chart type on (clear). Going through the option setter
@@ -2221,6 +2257,8 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
     this.newAggregationError = '';
     this.rawDataset = undefined;
     this.currentFileName = '';
+    this.isEntityPreviewOpen = false;
+    this.chatMissingFieldSelections = {};
     this.activeSavedChartId = '';
     this.errorMessage = '';
     this.validationMessage = '';
@@ -2455,15 +2493,40 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
     const matchingDashboards = this.findMatchingDashboards(dashboardName);
     const activeExisting = matchingDashboards.find((dashboard) => dashboard.id === this.activeSavedDashboardId);
     const existing = activeExisting || matchingDashboards[0];
-    // Backfill item.id for any items that pre-date per-item-ids — needed for
-    // unique widgetId derivation in buildWidgetEntry.
-    const itemsToSave = this.dashboardItems.map((item) => ({
+    const hasDuplicateName = matchingDashboards.some((dashboard) => dashboard.id !== this.activeSavedDashboardId);
+    let itemsToSave = this.dashboardItems.map((item) => ({
       ...item,
       id: item.id || this.createId(),
     }));
     this.dashboardItems = itemsToSave.map((item) => ({ ...item }));
 
-    if (existing && !this.activeSavedDashboardId) {
+    if (existing && hasDuplicateName) {
+      const shouldMerge = window.confirm(
+        `A dashboard named "${dashboardName}" already exists. Add these charts to the existing dashboard?`,
+      );
+
+      if (!shouldMerge) {
+        this.saveMessage = 'Dashboard save cancelled.';
+        return;
+      }
+
+      const existingItems = matchingDashboards
+        .reduce<DashboardDraftItem[]>(
+          (items, dashboard) => this.mergeDashboardItems(items, dashboard.items),
+          [],
+        )
+        .map((item) => ({
+          ...item,
+          id: item.id || this.createId(),
+        }));
+      itemsToSave = this.mergeDashboardItems(existingItems, itemsToSave).map((item) => ({
+        ...item,
+        id: item.id || this.createId(),
+      }));
+      this.dashboardItems = itemsToSave.map((item) => ({ ...item }));
+      this.activeSavedDashboardId = existing.id;
+      this.persistDashboardDraft(this.dashboardItems);
+    } else if (existing && !this.activeSavedDashboardId) {
       this.activeSavedDashboardId = existing.id;
     }
 
@@ -2493,14 +2556,16 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
           ]
         : [persistedDashboard, ...this.savedDashboards];
 
-      if (this.persistSavedDashboards(persistedNextDashboards)) {
-        this.savedDashboards = persistedNextDashboards;
-        this.activeSavedDashboardId = persistedDashboard.id;
-        this.generatedDashboardConfig = JSON.stringify(persistedDashboard.config, null, 2);
-        this.saveMessage = existing ? 'Dashboard updated.' : 'Dashboard saved.';
-        this.scheduleDashboardRender();
-      }
-    } catch (error) {
+        if (this.persistSavedDashboards(persistedNextDashboards)) {
+          this.savedDashboards = persistedNextDashboards;
+          this.activeSavedDashboardId = persistedDashboard.id;
+          this.generatedDashboardConfig = JSON.stringify(persistedDashboard.config, null, 2);
+          this.saveMessage = hasDuplicateName
+            ? 'Charts added to the existing dashboard.'
+            : existing ? 'Dashboard updated.' : 'Dashboard saved.';
+          this.scheduleDashboardRender();
+        }
+      } catch (error) {
       this.errorMessage = error instanceof Error ? error.message : 'Unable to save dashboard.';
     }
   }
@@ -3019,7 +3084,7 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
       },
       // `data` kept as a static fallback for tooling that doesn't run the
       // selfService pipeline (e.g. preview without wrapper). Live published
-      // rendering goes through ConfigService.getConfig → computeSelfServiceData.
+      // rendering goes through ConfigService.getConfig ? computeSelfServiceData.
       data: this.buildPublishedDataset(chart),
       seriesField: chart.seriesField || undefined,
       sortBy: chart.sortBy || undefined,
