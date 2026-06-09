@@ -1,92 +1,192 @@
-[
-  
-  {
-    "name": "PAT Dashboard",
-    "icon": "dashboard",
-    "children": [
-       {
-      "name": "Login Page",
-      "icon": "login",
-      "path": "/login",
-      "config_path": "assets/dashboard-config/PAT/login_page.json"
-    },
-     
-      {
-      "name": "OEM Positioning",
-      "icon": "dashboard",
-      "path": "/oem_positioning",
-      "config_path": "assets/dashboard-config/PAT/oem_positioning.json"
-    },
-    {
-        "name": "Confer",
-        "icon": "dashboard",
-        "path": "/confer",
-        "config_path": "assets/dashboard-config/PAT/confer.json"
-      },
-     {
-      "name": "Configuration",
-      "icon": "dashboard",
-      "path": "/configuration",
-      "config_path": "assets/dashboard-config/PAT/configuration.json"
-    },  
-    {
-        "name": "Revenue Overview",
-        "icon": "dashboard",
-        "path": "/revenue",
-        "config_path": "assets/dashboard-config/PAT/revenue.json"
-      },
-       {
-        "name": "OEM Price Positioning",
-        "icon": "dashboard",
-        "path": "/scatter",
-        "config_path": "assets/dashboard-config/PAT/scatter.json"
-      },
-       {
-        "name": "TCO calculator",
-        "icon": "dashboard",
-        "path": "/screen-1",
-        "config_path": "assets/dashboard-config/PAT/screen-1.json"
-      }
-    ]
-  },
-    {
-    "name": "Price Analysis ",
-    "icon": "dashboard",
-    "children": [
-            {
-        "name": "Customer Analysis",
-        "icon": "dashboard",
-        "path": "/customer_view_2",
-        "config_path": "assets/dashboard-config/PAT/customer_view_2.json"
-      },
-      {
-        "name": "Customer Analysis - Month Level",
-        "icon": "dashboard",
-        "path": "/customer_view",
-        "config_path": "assets/dashboard-config/PAT/customer_view.json"
-      },
-
-      {
-        "name": " Comparing BOMs at ESN Level",
-        "icon": "dashboard",
-        "path": "/table",
-        "config_path": "assets/dashboard-config/PAT/table.json"
-      },
-      {
-        "name": " ESNs at ECC Major Level",
-        "icon": "dashboard",
-        "path": "/stack-bar",
-        "config_path": "assets/dashboard-config/PAT/stack-bar.json"
-      }
-       
-    ]
-  },
-    
-  {
-    "name": "Chat",
-    "icon": "chat",
-    "path": "chat"
-  }
-]
-  
-  
+[ {
+  "name" : "PAT Dashboard",
+  "icon" : "dashboard",
+  "children" : [ {
+    "name" : "Login Page",
+    "icon" : "login",
+    "path" : "/login",
+    "config_path" : "assets/dashboard-config/PAT/login_page.json"
+  }, {
+    "name" : "OEM Positioning",
+    "icon" : "dashboard",
+    "path" : "/oem_positioning",
+    "config_path" : "assets/dashboard-config/PAT/oem_positioning.json"
+  }, {
+    "name" : "Confer",
+    "icon" : "dashboard",
+    "path" : "/confer",
+    "config_path" : "assets/dashboard-config/PAT/confer.json"
+  }, {
+    "name" : "Configuration",
+    "icon" : "dashboard",
+    "path" : "/configuration",
+    "config_path" : "assets/dashboard-config/PAT/configuration.json"
+  }, {
+    "name" : "Revenue Overview",
+    "icon" : "dashboard",
+    "path" : "/revenue",
+    "config_path" : "assets/dashboard-config/PAT/revenue.json"
+  }, {
+    "name" : "OEM Price Positioning",
+    "icon" : "dashboard",
+    "path" : "/scatter",
+    "config_path" : "assets/dashboard-config/PAT/scatter.json"
+  }, {
+    "name" : "TCO calculator",
+    "icon" : "dashboard",
+    "path" : "/screen-1",
+    "config_path" : "assets/dashboard-config/PAT/screen-1.json"
+  } ]
+}, {
+  "name" : "Price Analysis ",
+  "icon" : "dashboard",
+  "children" : [ {
+    "name" : "Customer Analysis",
+    "icon" : "dashboard",
+    "path" : "/customer_view_2",
+    "config_path" : "assets/dashboard-config/PAT/customer_view_2.json"
+  }, {
+    "name" : "Customer Analysis - Month Level",
+    "icon" : "dashboard",
+    "path" : "/customer_view",
+    "config_path" : "assets/dashboard-config/PAT/customer_view.json"
+  }, {
+    "name" : " Comparing BOMs at ESN Level",
+    "icon" : "dashboard",
+    "path" : "/table",
+    "config_path" : "assets/dashboard-config/PAT/table.json"
+  }, {
+    "name" : " ESNs at ECC Major Level",
+    "icon" : "dashboard",
+    "path" : "/stack-bar",
+    "config_path" : "assets/dashboard-config/PAT/stack-bar.json"
+  }, {
+    "name" : "Sales Overview",
+    "icon" : "dashboard",
+    "path" : "/sales-overview",
+    "config_path" : "assets/dashboard-config/generated/sales-overview.json"
+  } ]
+}, {
+  "name" : "Chat",
+  "icon" : "chat",
+  "path" : "chat"
+}, {
+  "name" : "Generated Dashboards",
+  "icon" : "dashboard",
+  "children" : [ {
+    "name" : "Kaveri Tests",
+    "icon" : "dashboard",
+    "path" : "/generated/kaveri-test",
+    "config_path" : "assets/dashboard-config/generated/kaveri-test.json"
+  }, {
+    "name" : "Demo Central",
+    "icon" : "dashboard",
+    "path" : "/generated/demo-central",
+    "config_path" : "assets/dashboard-config/generated/demo-central.json"
+  }, {
+    "name" : "Test",
+    "icon" : "dashboard",
+    "path" : "/generated/test-kave",
+    "config_path" : "assets/dashboard-config/generated/test-kave.json"
+  }, {
+    "name" : "Price Estimator",
+    "icon" : "dashboard",
+    "path" : "/generated/price-estimator",
+    "config_path" : "assets/dashboard-config/generated/price-estimator.json"
+  }, {
+    "name" : "PAT",
+    "icon" : "dashboard",
+    "path" : "/generated/pat",
+    "config_path" : "assets/dashboard-config/generated/pat.json"
+  }, {
+    "name" : "First",
+    "icon" : "dashboard",
+    "path" : "/generated/first",
+    "config_path" : "assets/dashboard-config/generated/first.json"
+  }, {
+    "name" : "Customer View",
+    "icon" : "dashboard",
+    "path" : "/generated/customer-view",
+    "config_path" : "assets/dashboard-config/generated/customer-view.json"
+  }, {
+    "name" : "Sunny",
+    "icon" : "dashboard",
+    "path" : "/generated/sunny",
+    "config_path" : "assets/dashboard-config/generated/sunny.json"
+  }, {
+    "name" : "test",
+    "icon" : "dashboard",
+    "path" : "/generated/test1",
+    "config_path" : "assets/dashboard-config/generated/test1.json"
+  }, {
+    "name" : "test",
+    "icon" : "dashboard",
+    "path" : "/generated/test2",
+    "config_path" : "assets/dashboard-config/generated/test2.json"
+  }, {
+    "name" : "test3",
+    "icon" : "dashboard",
+    "path" : "/generated/test3",
+    "config_path" : "assets/dashboard-config/generated/test3.json"
+  }, {
+    "name" : "test4",
+    "icon" : "dashboard",
+    "path" : "/generated/test4",
+    "config_path" : "assets/dashboard-config/generated/test4.json"
+  }, {
+    "name" : "test5",
+    "icon" : "dashboard",
+    "path" : "/generated/test5",
+    "config_path" : "assets/dashboard-config/generated/test5.json"
+  }, {
+    "name" : "test6",
+    "icon" : "dashboard",
+    "path" : "/generated/test6",
+    "config_path" : "assets/dashboard-config/generated/test6.json"
+  }, {
+    "name" : "test7",
+    "icon" : "dashboard",
+    "path" : "/generated/test7",
+    "config_path" : "assets/dashboard-config/generated/test7.json"
+  }, {
+    "name" : "test8",
+    "icon" : "dashboard",
+    "path" : "/generated/test8",
+    "config_path" : "assets/dashboard-config/generated/test8.json"
+  }, {
+    "name" : "test9",
+    "icon" : "dashboard",
+    "path" : "/generated/test9",
+    "config_path" : "assets/dashboard-config/generated/test9.json"
+  }, {
+    "name" : "test11",
+    "icon" : "dashboard",
+    "path" : "/generated/test11",
+    "config_path" : "assets/dashboard-config/generated/test11.json"
+  }, {
+    "name" : "test10",
+    "icon" : "dashboard",
+    "path" : "/generated/test10",
+    "config_path" : "assets/dashboard-config/generated/test10.json"
+  }, {
+    "name" : "test12",
+    "icon" : "dashboard",
+    "path" : "/generated/test12",
+    "config_path" : "assets/dashboard-config/generated/test12.json"
+  }, {
+    "name" : "test13",
+    "icon" : "dashboard",
+    "path" : "/generated/test13",
+    "config_path" : "assets/dashboard-config/generated/test13.json"
+  }, {
+    "name" : "Final",
+    "icon" : "dashboard",
+    "path" : "/generated/final",
+    "config_path" : "assets/dashboard-config/generated/final.json"
+  }, {
+    "name" : "Customer Equipment",
+    "icon" : "dashboard",
+    "path" : "/generated/customer-equipment",
+    "config_path" : "assets/dashboard-config/generated/customer-equipment.json"
+  } ]
+} ]

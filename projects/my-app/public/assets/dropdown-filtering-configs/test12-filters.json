@@ -1,0 +1,22 @@
+{
+  "responseList": [
+    {
+      "data": [
+        {
+          "brand": ["KOMATSU", "CAT", "HITACHI", "VOLVO", "LIEBHERR"],
+          "pdl_machine_model": ["930E", "785D", "EH5000AC-3", "A60H", "T 284"],
+          "org2_region": ["North America", "Europe", "Asia Pacific", "Latin America", "Middle East & Africa"],
+          "pdl_hp": [2300, 2700, 2500, 1800, 3650],
+          "serial_external_country": ["US", "Canada", "Australia", "Chile", "Germany", "Brazil"],
+          "certification": ["2T_TIER2", "TIER3", "TIER4", "EU_STAGE_V"],
+          "customer_name": ["ANTELOPE MINE", "SMS EQUIPMENT INC.", "BARRICK GOLD", "FREEPORT MCMORAN", "RIO TINTO"],
+          "serial8": [],
+          "engine_model": ["QSK50", "QSK60", "QSK80", "QSK95", "QSK38", "QSK19", "QSK78"],
+          "sales_order": [],
+          "engine_specification": [],
+          "cpl": []
+        }
+      ]
+    }
+  ]
+}

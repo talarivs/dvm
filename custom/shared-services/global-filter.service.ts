@@ -6,6 +6,41 @@ import { GlobalFilterService } from '@shared-lib/shared-services/global-filter-s
 })
 export class CustomGlobalFilterService extends GlobalFilterService {
   /**
+   * Always build a flat payload regardless of skipDefaultPayload.
+   * The /spriced/platform/ API expects: { key: value, ... }
+   */
+  override buildPayload(config: any, filters: any[]): any {
+    const basePayload =
+      config?.customPayload === true ? {}
+      : config?.customPayload && typeof config.customPayload === 'object' ? config.customPayload
+      : config?.body || config?.requestBody || config?.defaultRequestData || config?.defaultRequesData || {};
+
+    const requestPayload = Array.isArray(filters)
+      ? filters.reduce((acc: any, filter: any) => {
+          const key = filter?.attributeName;
+          const values = filter?.attributeValues ?? filter?.attributeValue;
+          if (!key || values === undefined || values === null) return acc;
+          if (Array.isArray(values) && values.length === 0) return acc;
+          acc[key] = values;
+          return acc;
+        }, {})
+      : {};
+
+    const merged = {
+      ...(basePayload && typeof basePayload === 'object' ? basePayload : {}),
+      ...requestPayload,
+    };
+
+    const preserveNulls = Object.keys(requestPayload).length === 0;
+    return Object.entries(merged).reduce((acc: any, [key, value]) => {
+      if (value === undefined || (Array.isArray(value) && value.length === 0)) return acc;
+      if (!preserveNulls && value === null) return acc;
+      acc[key] = value;
+      return acc;
+    }, {});
+  }
+
+  /**
    * Overrides updateFilterSelection to handle 'values' being a string instead of an array.
    * All other methods are inherited from GlobalFilterService.
    */

@@ -1,0 +1,9 @@
+{
+  "machine_model" : [ "Model A123", "Model B456", "Model C789", "Model D012", "Model E345", "Model F678" ],
+  "config" : [ "Config X", "Config Y", "Config Z", "Config Alpha", "Config Beta", "Config Gamma" ],
+  "country" : [ "USA", "Germany", "China", "Japan", "Canada", "UK" ],
+  "engine_build" : [ "Build 1.0", "Build 2.1", "Build 3.2", "Build 4.3", "Build 5.4", "Build 6.5" ],
+  "serial_external_year" : [ "2021", "2022", "2023", "2024", "2025", "2026" ],
+  "customer_name" : [ "Acme Corp", "Beta Industries", "Gamma Solutions", "Delta Group", "Epsilon Ltd", "Zeta Inc." ],
+  "esn" : [ "ESN-12345", "ESN-67890", "ESN-13579", "ESN-24680", "ESN-98765", "ESN-01234" ]
+}

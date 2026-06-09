@@ -14,8 +14,8 @@ import { HttpClientModule } from '@angular/common/http';
 import { CommonModule } from '@angular/common';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { ActivatedRoute } from '@angular/router';
-import { Subscription, of } from 'rxjs';
-import { switchMap, tap } from 'rxjs/operators';
+import { Subscription, combineLatest, of } from 'rxjs';
+import { catchError, switchMap, tap } from 'rxjs/operators';
 import { environment } from '../../environments/environment';
 import { WidgetRendererComponent } from '../widget-renderer/widget-renderer.component';
 import { GlobalFilterComponent } from '@shared-lib/global-components/global-filter/global-filter.component';
@@ -291,19 +291,52 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
     this.globalFilterService.activeFilter = null;
     this.globalFilterService.resetFilterSelection('customer_spec');
 
-    const data = this.route.snapshot.data;
-    const inputConfigFile = (this.configFile || '').trim();
-    if (inputConfigFile || data['configFile']) {
-      this.configFileName = inputConfigFile || data['configFile'];
-      this.sourceKey = this.dashboardSourceKey || this.configFileName;
-      this.loadCharts();
-    } else {
-      const appId = this.route.snapshot.data['dvmWorkflowAppId'];
-      if (appId) {
-        this.sourceKey = appId;
-        this.loadDashboardFromApi(environment.PROJECT_ID, appId);
-      }
+    this.subs.add(
+      combineLatest([this.route.paramMap, this.route.queryParamMap]).subscribe(([params]) => {
+        const data = this.route.snapshot.data;
+        const inputConfigFile = (this.configFile || '').trim();
+        const generatedSlug = this.generatedDashboardSlug(params.get('dashboardSlug'));
+        const generatedConfigFile = generatedSlug ? this.generatedDashboardConfigFile(generatedSlug) : null;
+        const nextConfigFile = inputConfigFile || generatedConfigFile || data['configFile'];
+
+        if (generatedSlug && !inputConfigFile) {
+          this.configFileName = generatedConfigFile!;
+          this.sourceKey = this.dashboardSourceKey || this.configFileName;
+          this.loadGeneratedDashboard(generatedSlug, this.configFileName);
+          return;
+        }
+
+        if (nextConfigFile) {
+          if (this.configFileName === nextConfigFile && this.originalDashboardConfig) {
+            return;
+          }
+          this.configFileName = nextConfigFile;
+          this.sourceKey = this.dashboardSourceKey || this.configFileName;
+          this.loadCharts();
+          return;
+        }
+
+        const appId = this.route.snapshot.data['dvmWorkflowAppId'];
+        if (appId) {
+          this.sourceKey = appId;
+          this.loadDashboardFromApi(environment.PROJECT_ID, appId);
+        }
+      })
+    );
+  }
+
+  private generatedDashboardSlug(dashboardSlug: string | null): string | null {
+    const slug = (dashboardSlug || '').trim();
+    if (!/^[A-Za-z0-9_-]+$/.test(slug)) {
+      return null;
     }
+    return slug;
+  }
+
+  private generatedDashboardConfigFile(dashboardSlug: string | null): string | null {
+    const slug = this.generatedDashboardSlug(dashboardSlug);
+    if (!slug) return null;
+    return `generated/${slug}.json`;
   }
 
   ngAfterViewInit(): void {
@@ -567,6 +600,47 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
       });
 
     this.subs.add(configSub); // ✅ fixed
+  }
+
+  loadGeneratedDashboard(dashboardSlug: string, fallbackConfigFile: string) {
+    const configSub = this.configService
+      .getGeneratedDashboardConfig(dashboardSlug)
+      .pipe(
+        catchError((err) => {
+          console.warn('Generated dashboard API unavailable; falling back to static dashboard config:', err);
+          return this.configService.getDashboardConfig(fallbackConfigFile);
+        }),
+        switchMap((response: any) => {
+          const themeName =
+            this.themeService.getSavedThemeName() ||
+            this.themeService.currentThemeName ||
+            this.themeService.getUserPreference() ||
+            response?.theme || (environment as any).THEME_NAME || 'default';
+
+          return this.themeService.loadTheme(themeName).pipe(
+            tap((theme) => {
+              this.themeService.initFromLoaded(themeName, theme);
+
+              if (response?.themeOverrides) {
+                this.themeService.setDashboardOverrides(
+                  response.themeOverrides
+                );
+              }
+            }),
+            switchMap(() => of(response))
+          );
+        })
+      )
+      .subscribe((response) => {
+        this.originalDashboardConfig = response;
+        this.layoutService.setActiveDashboardKey(
+          this.sourceKey,
+          response?.layoutId ?? null,
+        );
+        this.applyDashboardWithLayout(response);
+      });
+
+    this.subs.add(configSub);
   }
 
   loadCharts() {

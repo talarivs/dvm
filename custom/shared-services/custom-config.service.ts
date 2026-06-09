@@ -37,6 +37,47 @@ export class CustomConfigService extends ConfigService {
   }
 
   /**
+   * Force flat payload format for all chart data requests.
+   * The /spriced/platform/ API expects: { key: value, ... }
+   */
+  override getConfig(
+    url: string,
+    data?: any,
+    filters?: any,
+    method?: string,
+    isTable = false,
+  ): Observable<any> {
+    return super.getConfig(
+      url,
+      data ? { ...data, skipDefaultPayload: true } : data,
+      filters,
+      method,
+      isTable,
+    );
+  }
+
+  /**
+   * Normalize payload before sending dropdown options requests.
+   * Strips any envelope wrapper ({requestData, responseList, endpoints...})
+   * and flattens to a simple key-value object.
+   */
+  override getDropdownOptions(
+    url: string,
+    payload: any,
+    method = 'post',
+    headers?: Record<string, string>,
+  ): Observable<any> {
+    return super.getDropdownOptions(url, this.flattenEnvelope(payload), method, headers);
+  }
+
+  private flattenEnvelope(payload: any): any {
+    if (!payload || typeof payload !== 'object' || Array.isArray(payload)) return payload;
+    if (!('responseList' in payload) && !('requestData' in payload)) return payload;
+    const { requestData = {}, responseList, entity, workflowId, endpoints, communicationType, version, ...rest } = payload;
+    return { ...requestData, ...rest };
+  }
+
+  /**
    * Pass-through for getApi if needed, or override similarly
    */
   override getApi(

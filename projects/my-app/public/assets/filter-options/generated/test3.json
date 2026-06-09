@@ -1,0 +1,14 @@
+{
+  "brand" : [ "Bosch", "Siemens", "GE", "Caterpillar", "Rolls-Royce" ],
+  "machine_model" : [ "S7-1500 PLC", "840C Programmable Logic Controller", "GT26", "D9035AG", "H15" ],
+  "region" : [ "North America", "Europe", "Asia Pacific", "Latin America", "Middle East & Africa" ],
+  "hp" : [ "150HP", "220HP", "300HP", "400HP", "500HP" ],
+  "country" : [ "USA", "Germany", "China", "Brazil", "United Kingdom" ],
+  "certification" : [ "ISO 9001", "ASME", "CE", "UL", "CSA" ],
+  "customer_name" : [ "Acme Corp", "Beta Industries", "Gamma Solutions", "Delta Technologies", "Omega Systems" ],
+  "serial8" : [ "ABC123456789", "DEF987654321", "GHI555555555", "JKL111111111", "MNO222222222" ],
+  "engine_model" : [ "DTN 380", "CT9500", "DLA 4000", "EHV 600", "FMC 750" ],
+  "sales_order" : [ "SO-2023-123", "SO-2023-456", "SO-2023-789", "SO-2023-012", "SO-2023-345" ],
+  "engine_specification" : [ "High Torque", "Low Emission", "Variable Speed", "Heavy Duty", "Precision Control" ],
+  "cpl" : [ "CPL-A", "CPL-B", "CPL-C", "CPL-D", "CPL-E" ]
+}

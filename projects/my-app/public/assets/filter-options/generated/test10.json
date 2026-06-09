@@ -1,0 +1,14 @@
+{
+  "brand" : [ "Bosch", "Siemens", "GE", "Caterpillar", "Rolls-Royce" ],
+  "machine_model" : [ "S7-1500 PLC", "840C Programmable Logic Controller", "GF6320 Generator", "GA9500 Excavator", "DDC 150 Compressor" ],
+  "region" : [ "North America", "Europe", "Asia Pacific", "Latin America", "Middle East & Africa" ],
+  "hp" : [ "75HP", "150HP", "250HP", "300HP", "400HP" ],
+  "country" : [ "USA", "Germany", "China", "Brazil", "UAE" ],
+  "certification" : [ "ISO 9001", "ASME", "CE", "UL", "CSA" ],
+  "customer_name" : [ "Acme Corp", "Beta Industries", "Gamma Solutions", "Delta Technologies", "Omega Systems" ],
+  "serial8" : [ "ABC123456789", "DEF987654321", "GHI555555555", "JKL111111111", "MNO222222222" ],
+  "engine_model" : [ "D12 Two-Stroke Engine", "GEC D76 Gas Turbine", "CAT 3512 Diesel Engine", "GE LM2500 Turbine", "Wärtsilä R2000 Main Engine" ],
+  "sales_order" : [ "SO-2023-10-01", "SO-2023-11-15", "SO-2024-01-28", "SO-2024-03-10", "SO-2024-05-05" ],
+  "engine_specification" : [ "4 Stroke, 6.7L", "Two-Stroke, 12 Cylinders", "Direct Fuel Injection", "Variable Geometry Turbocharger", "High Efficiency Combustion System" ],
+  "cpl" : [ "1200 RPM", "1800 RPM", "2400 RPM", "3000 RPM", "3600 RPM" ]
+}

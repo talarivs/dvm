@@ -1,0 +1,14 @@
+{
+  "brand" : [ "Bosch", "Siemens", "GE", "ABB", "Schneider Electric" ],
+  "machine_model" : [ "S7-1200", "840C", "Q9000", "PAC5000", "PVM600" ],
+  "region" : [ "North America", "Europe", "Asia Pacific", "Latin America", "Middle East & Africa" ],
+  "hp" : [ "7.5 kW", "10 kW", "15 kW", "20 kW", "30 kW" ],
+  "country" : [ "USA", "Germany", "China", "Japan", "Brazil" ],
+  "certification" : [ "ISO 9001", "UL Listed", "CE Marked", "CSA Certified", "FCC Compliant" ],
+  "customer_name" : [ "Acme Corp", "Beta Industries", "Gamma Solutions", "Delta Technologies", "Omega Systems" ],
+  "serial8" : [ "ABC1234567890", "DEF9876543210", "GHI5555555555", "JKL1111111111", "MNO2222222222" ],
+  "engine_model" : [ "E63.4", "DWM 375-2", "GT13", "PGM25", "LM6000" ],
+  "sales_order" : [ "SO-2023-101", "SO-2023-102", "SO-2023-103", "SO-2023-104", "SO-2023-105" ],
+  "engine_specification" : [ "High Efficiency", "Variable Speed Drive", "Low Emission", "Robust Design", "Remote Monitoring" ],
+  "cpl" : [ "1.2 MVA", "1.8 MVA", "2.5 MVA", "3.6 MVA", "5.0 MVA" ]
+}

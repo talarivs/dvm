@@ -63,6 +63,13 @@ import { ButtonComponent } from '@shared-lib/global-components/button/button.com
 import { TextWidgetComponent } from '@shared-lib/global-components/text-widget/text-widget.component';
 import { ChatComponent } from '@shared-lib/global-components/chat/chat.component';
 import { PatHaulTruckScreenComponent } from '../chart-components/pat-haul-truck-screen/pat-haul-truck-screen.component';
+import { NamedBarChartWithDivisionComponent } from '@shared-lib/chart-components/named-bar-chart-with-division/named-bar-chart-with-division.component';
+import { ComparisonBarChartComponent } from '@shared-lib/chart-components/comparison-bar-chart/comparison-bar-chart.component';
+import { JsonDrivenSmartTableComponent } from '@shared-lib/chart-components/json-driven-smart-table/json-driven-smart-table.component';
+import { MultiselectToggle } from '@shared-lib/global-components/multiselect-toggle/multiselect-toggle';
+import { Stacked100BarComponent } from '@shared-lib/chart-components/stacked-barchart-hundred-percentage/stacked-barchart-hundred-percentage.component';
+import { AxisDriversComponent } from '@shared-lib/global-components/axis-drivers/axis-drivers.component';
+import { PricingLeverSliderComponent } from '@shared-lib/global-components/pricing-lever-slider/pricing-lever-slider.component';
 
 
 @Injectable({
@@ -253,6 +260,35 @@ export class ChartRendererService {
         break;
       case 'pat-haul-truck-screen':
         component = PatHaulTruckScreenComponent;
+        break;
+      case 'named-bar-chart-with-division':
+        component = NamedBarChartWithDivisionComponent;
+        break;
+      case 'comparison-bar-chart':
+        component = ComparisonBarChartComponent;
+        break;
+      case 'json-driven-smart-table':
+      case 'scenario-planner-table':
+        component = JsonDrivenSmartTableComponent;
+        break;
+      case 'multiselect-toggle':
+        component = MultiselectToggle;
+        break;
+      case 'stacked-100-bar-chart':
+        component = Stacked100BarComponent;
+        break;
+      case 'axis-drivers':
+        component = AxisDriversComponent;
+        break;
+      case 'pricing-lever-slider':
+        component = PricingLeverSliderComponent;
+        break;
+      case 'barline':
+      case 'bar_line':
+        component = BarLine;
+        break;
+      case 'numberstatscomponent':
+        component = NumberStatsComponent;
         break;
       case 'configurable-form':
         component = ConfigurableFormComponent;

@@ -19,6 +19,11 @@ export const routes: Routes = [
     canActivate: [AuthGuard],
     data: { configFile: 'dashboard-config.json' },
   },
+  {
+    path: 'generated/:dashboardSlug',
+    component: DashboardComponent,
+    canActivate: [AuthGuard],
+  },
    {
     path: 'revenue',
     component: DashboardComponent,
@@ -67,7 +72,7 @@ export const routes: Routes = [
     data: { configFile: 'PAT/stack-bar.json' },
   },
 
-  
+
 
   {
     path: 'all-chart-2',
@@ -93,7 +98,7 @@ export const routes: Routes = [
     canActivate: [AuthGuard],
     data: { configFile: 'all-charts-theme.json' },
   },
-  
+
   {
     path: 'financial-metrics',
     component: DashboardComponent,
@@ -162,7 +167,13 @@ export const routes: Routes = [
     canActivate: [AuthGuard],
     data: { configFile: 'PAT/scatter.json' },
   },
-   
+{
+    path: 'sales-overview',
+    component: DashboardComponent,
+    canActivate: [AuthGuard],
+    data: { configFile: 'generated/sales-overview.json' },
+  },
+
 
   {
     path: '**',

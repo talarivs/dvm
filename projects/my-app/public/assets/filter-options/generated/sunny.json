@@ -1,0 +1,14 @@
+{
+  "brand" : [ "Caterpillar", "Komatsu", "John Deere", "Volvo CE", "Hitachi" ],
+  "machine_model" : [ "Excavator 390", "Wheel Loader 950", "Dozer D9", "Grader 14M", "Dump Truck 789" ],
+  "region" : [ "North America", "Europe", "Asia Pacific", "Latin America", "Middle East" ],
+  "hp" : [ "150 HP", "200 HP", "300 HP", "400 HP", "500 HP" ],
+  "country" : [ "Canada", "United States", "Germany", "Australia", "Brazil" ],
+  "certification" : [ "ISO 9001", "CE Mark", "UL Listed", "CSA Certified" ],
+  "customer_name" : [ "Finning Ltd.", "Toromont Industries", "SMS Equipment Inc.", "WESCO Inc.", "Empire Cat" ],
+  "serial8" : [ "7392815460", "7392815461", "7392815462", "7392815463", "7392815464" ],
+  "engine_model" : [ "QSK50", "QSK60", "QSK80", "QSK95", "QSK38" ],
+  "sales_order" : [ "SO-2024-001", "SO-2024-002", "SO-2024-003", "SO-2024-004" ],
+  "engine_specification" : [ "Standard", "High Performance", "Economy", "Extreme Duty" ],
+  "cpl" : [ "CPL-A", "CPL-B", "CPL-C", "CPL-D" ]
+}

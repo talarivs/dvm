@@ -1,0 +1,14 @@
+{
+  "brand" : [ "Bosch", "Siemens", "Atlas Copco", "Ingersoll Rand", "Parker" ],
+  "machine_model" : [ "RT8000", "S7-1200", "HD160", "HPP-350", "R9000" ],
+  "region" : [ "North America", "Europe", "Asia Pacific", "Latin America", "Middle East & Africa" ],
+  "hp" : [ "100HP", "200HP", "300HP", "400HP", "500HP" ],
+  "country" : [ "USA", "Germany", "China", "Brazil", "UAE" ],
+  "certification" : [ "ISO 9001", "CE", "UL", "CSA", "RoHS" ],
+  "customer_name" : [ "Acme Corp", "Beta Industries", "Gamma Solutions", "Delta Technologies", "Omega Systems" ],
+  "serial8" : [ "8822776644", "9911885533", "7700339911", "6600118877", "5500992244" ],
+  "engine_model" : [ "EC2700", "EC3500", "EC4200", "EC5000", "EC6000" ],
+  "sales_order" : [ "SO12345", "SO67890", "SO24680", "SO13579", "SO98765" ],
+  "engine_specification" : [ "High Pressure", "Low Flow", "Variable Speed", "Heavy Duty", "Precision Control" ],
+  "cpl" : [ "CPL-A", "CPL-B", "CPL-C", "CPL-D", "CPL-E" ]
+}
