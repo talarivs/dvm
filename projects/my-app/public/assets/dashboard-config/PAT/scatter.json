@@ -1,0 +1,104 @@
+{            
+             "screenFloating":true,
+            "dashboard-name": "OEM Price Comparison",
+            "filters": {
+                "apiUrl": "",
+                "content": []
+            },
+            "pageContent": [
+                {
+                    "id": "row1",
+                    "columns": [
+                        {
+                            "widgetId": "widget-configurable-multi-series-scatter-chart",
+                            "type": "multi-series-scatter-chart",
+                            "title": "",
+                            "class": "col-12 col-md-12 col-sm-12 col-lg-12",
+                            "height": "55vh",
+                            "apiUrl": "/spriced/platform",
+                            "method": "post",
+                           "defaultRequestData": {
+                                         "uuid": null
+                             },
+                            "filterKey": "category",
+                            "xAxis": "category",
+                            "chartConfig": {
+                                "categoryKey": "category",
+                                "valueKey": "value",
+                                "seriesKey": "series",
+                                "customerKey": "customer",
+                                "oemKey": "oem",
+                                "labelKey": "label",
+                                "showPointLabels": false,
+                                "symbolSize": 14,
+                                "symbols": [
+                                    "circle",
+                                    "rect",
+                                    "triangle",
+                                    "diamond",
+                                    "pin",
+                                    "arrow",
+                                    "roundRect"
+                                ],
+                                "yAxis": {
+                                    "name": "%Premium vs Komatsu Price",
+                                    "min": -25,
+                                    "max": 80,
+                                    "suffix": "%"
+                                },
+                                "yAxis2": {},
+                                "xAxis": {
+                                    "showVerticalLines": true,
+                                    "verticalLineColor": "#d8dee4",
+                                    "verticalLineType": "solid",
+                                    "axisLabel": {
+                                        "width": 92,
+                                        "overflow": "breakAll",
+                                    "hideOverlap": false,
+                                    "lineHeight": 14,
+                                    "margin": 14,
+                                    "tile": true,
+                                    "backgroundColor": "#ffffff",
+                                    "borderColor": "#9aa4ad",
+                                    "borderWidth": 1,
+                                    "borderRadius": 8,
+                                    "padding": [6, 8],
+                                    "color": "#6b7280"
+                                }
+                            },
+                                "tooltip": {
+                                    "autoCapitalizeKeys": true,
+                                    "fields": [
+                                        {
+                                            "key": "_category",
+                                            "label": "Category"
+                                        },
+                                        {
+                                            "key": "_series",
+                                            "label": "Customer/OEM"
+                                        },
+                                        {
+                                            "key": "_value",
+                                            "label": "%premium",
+                                            "suffix": "%"
+                                        }
+                                    ]
+                                },
+                                "colorSyncEnabled": true
+                            },
+                            "filterListener": [],
+                            "enableColorConsistency": true,
+                            "enableLegendClick": true,
+                            "legendKey": "series",
+                            "legendListener": [],
+                            "enableLabelClick": true,
+                            "labelKey": "category",
+                            "labelListener": [],
+                            "isMultiSelect": true,
+                            "functionName": "OempricepositioningcomparisonService",
+                            "version": "1.0"
+                        }
+                    ]
+                }
+            ]
+        }

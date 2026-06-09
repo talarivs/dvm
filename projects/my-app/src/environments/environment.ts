@@ -1,5 +1,6 @@
 export const environment = {
   URL: 'https://domainurl.com',
+  SELF_SERVICE_CHAT_API_URL: 'https://domainurl.com/spriced/platform/ppt-dashboard/generate',
   KEYCLOAK_URL: 'https://auth.dev.simadvisory.com/auth',
   KEYCLOAK_REALM: 'D_SPRICED',
   KEYCLOAK_CLIENT_ID: 'D_SPRICED_Client',

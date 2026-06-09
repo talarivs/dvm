@@ -1,5 +1,7 @@
 export const environment = {
-  URL: 'https://cisr.dev.alpha.simadvisory.com',
+  URL: 'http://localhost:8880',
+  SELF_SERVICE_CHAT_API_URL: 'http://localhost:8880/spriced/platform/ppt-dashboard/generate',
+  KAVERI_DASHBOARD_CONFIG_BASE_URL: 'http://localhost:8880/spriced/platform',
   KEYCLOAK_URL: 'https://auth.dev.simadvisory.com/auth',
   KEYCLOAK_REALM: 'D_SPRICED',
   KEYCLOAK_CLIENT_ID: 'D_SPRICED_Client',
@@ -12,7 +14,7 @@ export const environment = {
   CLIENT_LOGO_ICON: "",
   CLIENT_LOGO_TEXT: "",
   COMPANY_LOGO_SRC: "https://assets.alpha.simadvisory.com/logos/image.png",
-  COMPANY_LOGO_TEXT: "SIMA",
+  COMPANY_LOGO_TEXT: "PAT",
   // DEFAULT_COMPANY_LOGO — local SVG SIM Advisory logo; takes precedence over COMPANY_LOGO_SRC when set.
   DEFAULT_COMPANY_LOGO: "assets/default-company-logo.svg",
   // DEFAULT_MAKE_INDIA_LOGO — local SVG Make-in-India logo; takes precedence over SECONDARY_LOGO_SRC when set.
@@ -21,7 +23,7 @@ export const environment = {
   SECONDARY_COLOR: '#9ccafb',
   SECONDARY_COLOR_2: '#9ccafb',
   ICON_URL: "https://assets.alpha.simadvisory.com/logos/image.png",
-  TAB_NAME: "DVM",
+  TAB_NAME: "PAT",
   HELP_ENABLED: "true",
   FEEDBACK_URL: "https://docs.google.com/forms/u/0/",
   FEEDBACK_ENABLED: "true",

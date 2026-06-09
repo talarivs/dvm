@@ -1,0 +1,182 @@
+{
+  "screenFloating": false,
+  "dashboard-name": "TCO Calculator",
+  "dashboardNamePosition": "top",
+
+  "filters": {
+    "apiUrl": "",
+    "content": []
+  },
+  "pageContent": [
+    {
+      "id": "row1",
+      "columns": [
+        {
+          "widgetId": "widget-pat-haul-truck-screen",
+          "type": "pat-haul-truck-screen",
+          "class": "col-12",
+          "heightLg": "80vh",
+          "title": "QSK60 2S - MCRS - Tier2 - Haul truck@35%LF",
+          "resetLabel": "Reset Filter",
+          "headerFilterApiUrl": "http://localhost:8085/spriced/platform/tco_master/dynamic_filter",
+          "headerFilterMethod": "post",
+          "headerFilterPayload": {
+            "is_active": ["true"]
+          },
+          "headerFilters": [
+            {
+              "name": "Engine Model",
+              "key": "engine_platform",
+              "options": ["QSK60"],
+              "defaultValue": "QSK60",
+              "clearable": false,
+              "showSearch": false
+            },
+            {
+              "name": "Machine Model",
+              "key": "machine_model",
+              "options": ["Komatsu - 930e-4"],
+              "defaultValue": "Komatsu - 930e-4",
+              "clearable": false,
+              "showSearch": false
+            },
+            {
+              "name": "Certification",
+              "key": "engine_specification",
+              "options": ["2S - MCRS - Tier2"],
+              "defaultValue": "2S - MCRS - Tier2",
+              "clearable": false,
+              "showSearch": false
+            },
+            {
+              "name": "HP",
+              "key": "rated_power_hp",
+              "options": ["2700"],
+              "defaultValue": "2700",
+              "clearable": false,
+              "showSearch": false
+            },
+            {
+              "name": "Application",
+              "key": "application",
+              "options": ["Haul truck"],
+              "defaultValue": "Haul truck",
+              "clearable": false,
+              "showSearch": false
+            },
+            {
+              "name": "Load Factor",
+              "key": "if_percent",
+              "options": ["35%", "40%", "45%"],
+              "defaultValue": "35%",
+              "clearable": false,
+              "showSearch": false
+            }
+          ],
+          "topStatCard": {
+            "title": "Fleet Reference",
+            "note": "",
+            "badges": [
+              { "label": "FR Number", "value": "6751" },
+              { "label": "RPM", "value": "1900" }
+            ],
+            "cardClass": "inline-badges",
+            "displayValue": ""
+          },
+          "topNote": "Note: All prices in USD. Volume displayed in US gallons (gal).",
+          "variableInputs": [
+            { "label": "Diesel Price ($/US Gal)", "value": 4.0, "step": 0.1 },
+            { "label": "DEF Price ($/US Gal)", "value": 4.0, "step": 0.1 },
+            { "label": "Labour Rate ($/hr)", "value": 170, "step": 1 },
+            { "label": "No. of Rebuilds", "value": 2, "step": 1 },
+            { "label": "Oil Price ($/Gal)", "value": 13.0, "step": 0.1 }
+          ],
+          "costTable": {
+            "title": "TCO components",
+            "columns": ["Cost Type", "TCO ($/hr)", "% Share", "Amount ($)"],
+            "rows": [
+              { "label": "Overhead cost", "tco": "178", "share": "0%", "amount": "178" },
+              { "label": "Fuel cost", "tco": "1,778", "share": "1%", "amount": "1,778" },
+              { "label": "Maintenance cost", "tco": "67.0", "share": "50%", "amount": "67,000", "variant": "group" },
+              { "label": "A Check", "tco": "0", "share": "0%", "amount": "0", "indent": true },
+              { "label": "B Check", "tco": "0", "share": "0%", "amount": "0", "indent": true },
+              { "label": "C Check", "tco": "0", "share": "0%", "amount": "0", "indent": true },
+              { "label": "D Check", "tco": "35,318", "share": "26%", "amount": "35,318", "indent": true },
+              { "label": "DEF cost", "tco": "6,100", "share": "5%", "amount": "6,100" },
+              { "label": "Oil cost", "tco": "24,375", "share": "18%", "amount": "24,375" },
+              { "label": "Total Cost of Ownership", "tco": "158.9", "share": "100%", "amount": "11,914,459", "variant": "total" },
+              { "label": "USE cost ($/hr)", "tco": "4.8", "share": "", "amount": "", "variant": "group" },
+              { "label": "USE cost risk factor ($/hr)", "tco": "1.4", "share": "", "amount": "", "variant": "group" },
+              { "label": "TCO with USE (added risk factor)", "tco": "165.1", "share": "", "amount": "", "variant": "summary" }
+            ]
+          },
+          "toggleConfig": {
+            "selectionMode": "single",
+            "selected": {
+              "pricing_type": ["List Price"],
+              "d_check_bom": ["W/O Injector"]
+            },
+            "groups": [
+              {
+                "title": "Pricing Type",
+                "key": "pricing_type",
+                "selectionMode": "single",
+                "options": ["List Price", "Fleet Price"]
+              },
+              {
+                "title": "D Check BOM",
+                "key": "d_check_bom",
+                "selectionMode": "single",
+                "options": ["With Injector", "W/O Injector"]
+              }
+            ]
+          },
+          "maintenanceRows": [
+            { "label": "Overhaul Cost per Engine LTO", "value": "670,565", "override": "-" },
+            { "label": "A check per Engine LTO", "value": "0", "override": "-" },
+            { "label": "B check per Engine LTO", "value": "0", "override": "-" },
+            { "label": "C check per Engine LTO", "value": "0", "override": "-" },
+            { "label": "D check per Engine LTO", "value": "0", "override": "-" }
+          ],
+          "optionalPartsTotal": 0,
+          "optionalParts": [
+            { "label": "Lube Pump", "selected": false },
+            { "label": "Alternator", "selected": false },
+            { "label": "Turbo", "selected": false },
+            { "label": "Starter", "selected": false }
+          ],
+          "overhaulParts": [
+            { "label": "SCR", "selected": false }
+          ],
+          "editableTable": {
+            "title": "Unit Cost Overrides",
+            "columns": ["Cost Item", "Value", "Override"],
+            "rows": [
+              { "label": "Overhaul labour", "value": 670565, "override": 0 },
+              { "label": "D check parts", "value": 35318, "override": 0 },
+              { "label": "Optional parts", "value": 0, "override": 0 }
+            ]
+          },
+          "bottomStats": [
+            {
+              "title": "Fuel Burned To Overhaul (US Gal)",
+              "displayValue": "1,100,000",
+              "cardClass": "compact-stat"
+            },
+            {
+              "title": "Fuel Rate Under Raw Tq. (US Gal/Hr)",
+              "displayValue": "44.4",
+              "cardClass": "compact-stat"
+            },
+            {
+              "title": "Engine Life To Overhaul (Hrs)",
+              "subtitle": "Calculated Result",
+              "displayValue": "24,756",
+              "cardClass": "compact-stat"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

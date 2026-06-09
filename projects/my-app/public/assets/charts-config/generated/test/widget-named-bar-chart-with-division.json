@@ -1,0 +1,41 @@
+[ {
+  "serial8" : "7392815460",
+  "engine_model" : "TurboMax 3000",
+  "price_usd" : 650000
+}, {
+  "serial8" : "7392815461",
+  "engine_model" : "TurboMax 3000",
+  "price_usd" : 285000
+}, {
+  "serial8" : "7392815462",
+  "engine_model" : "EcoDrive 2500",
+  "price_usd" : 120000
+}, {
+  "serial8" : "7392815463",
+  "engine_model" : "EcoDrive 2500",
+  "price_usd" : 875000
+}, {
+  "serial8" : "7392815464",
+  "engine_model" : "TurboMax 3000",
+  "price_usd" : 310000
+}, {
+  "serial8" : "7392815465",
+  "engine_model" : "EcoDrive 2500",
+  "price_usd" : 950000
+}, {
+  "serial8" : "7392815466",
+  "engine_model" : "TurboMax 3000",
+  "price_usd" : 420000
+}, {
+  "serial8" : "7392815467",
+  "engine_model" : "EcoDrive 2500",
+  "price_usd" : 180000
+}, {
+  "serial8" : "7392815468",
+  "engine_model" : "TurboMax 3000",
+  "price_usd" : 715000
+}, {
+  "serial8" : "7392815469",
+  "engine_model" : "EcoDrive 2500",
+  "price_usd" : 550000
+} ]

@@ -1,0 +1,24 @@
+{
+  "data" : [ {
+    "column1" : "Row 1 Value 1",
+    "column2" : "Row 1 Value 2",
+    "column3" : 100
+  }, {
+    "column1" : "Row 2 Value 1",
+    "column2" : "Row 2 Value 2",
+    "column3" : 200
+  }, {
+    "column1" : "Row 3 Value 1",
+    "column2" : "Row 3 Value 2",
+    "column3" : 300
+  }, {
+    "column1" : "Row 4 Value 1",
+    "column2" : "Row 4 Value 2",
+    "column3" : 400
+  }, {
+    "column1" : "Row 5 Value 1",
+    "column2" : "Row 5 Value 2",
+    "column3" : 500
+  } ],
+  "totalCount" : 5
+}

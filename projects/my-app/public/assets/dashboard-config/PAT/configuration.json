@@ -1,0 +1,254 @@
+
+ {
+ "screenfloating": true,
+
+  "dashboard-name": "OEM Price Segment Band",
+  "filters": {
+    "apiUrl": "",
+    "content": []
+  },
+ 
+  "pageContent": [
+    {
+      "id": "row1",
+      "columns": [
+        {
+          "widgetId": "widget-config-driven-super-table",
+          "type": "config-driven-super-table",
+          "title": "OEM Positioning & Weighted Score Matrix",
+          "class": "col-12",
+          "apiUrl": "/spriced/platform",
+         "functionName": "ScoringconfigurationtableService",
+          "defaultRequestData": {
+                                         "uuid": null
+                             },
+                              "headers": {
+                                   "X-TENANT-ID": "tenantA"
+                                   },
+          "version": "1.0",
+          "method": "post",
+          "rowsPath": "responseList.0.data",
+          "scoringMapping": {
+            "enabled": true,
+            "factorKey": "Factor",
+            "metricNameKey": "Metric_Name",
+            "weightageKey": "Weightage",
+            "valuesKey": "Values",
+            "scoreKey": "score",
+            "labelKey": "category_label",
+            "outputKeys": {
+              "factor": "factor",
+              "weightage": "weightage"
+            },
+            "scoreColumnMap": {
+              "9": "value_9",
+              "3": "value_3",
+              "1": "value_1",
+              "0": "value_0"
+            }
+          },
+          "tableDecorations": {
+            "criteriaBand": {
+              "enabled": true,
+              "label": "Criteria",
+              "width": 190
+            },
+            "bottomScoreRow": {
+              "enabled": true,
+              "label": "Score",
+              "labelColspan": 2,
+              "values": ["9", "3", "1", "0"]
+            }
+          },
+          "height": "350px",
+          "tableHeight": "100%",
+          "rowHeight": 52,
+          "headerRowHeight": 52,
+          "headerFontSize": 16,
+          "editable": false,
+          "hideColumnTitleRow": true,
+          "hideWeightageRow": true,
+          "editedPayload": {
+            "enabled": true,
+            "identityKey": "factor",
+            "mode": "combined",
+            "aggregateAsArray": true,
+            "includeEditedOnly": true,
+            "forceInclude": ["factor"],
+            "rename": {
+              "factor": "Factor",
+              "weightage": "Weightage"
+            }
+          },
+          "footerActions": [
+            {
+              
+              "key": "saveOemPositioning",
+              "label": "Save Weightage",
+              "eventName": "oemPositioningFooterAction",
+              "apiUrl": "/spriced/platform",
+              "functionName": "ScoringconfigurationupdateService",
+              "headers": {
+                "X-TENANT-ID": "tenantA"
+              },
+              "version": "1.0",
+              "method": "post",
+              "applyResponseToTable": true,
+              "refreshTableAfterSuccess": true,
+              "align": "center",
+              "refreshDelayMs": 4000,
+              "editedPayload": {
+                "enabled": true,
+                "identityKey": "factor",
+                "mode": "combined",
+                "aggregateAsArray": true,
+                "includeEditedOnly": true,
+                "forceInclude": ["factor"],
+                "rename": {
+                  "factor": "Factor",
+                  "weightage": "Weightage"
+                }
+              }
+            }
+          ],
+         
+          "columns": [
+            {
+              "key": "factor",
+              "label": "",
+              "width": 40,
+              "type": "text",
+              "align": "center"
+              
+            },
+            {
+              "key": "weightage",
+              "editable": true,
+              "label": "",
+              "width": 20,
+               "type": "number",
+              "align": "center"
+             
+            },
+            {
+              "key": "value_9",
+              "label": "",
+              "width": 20,
+              "type": "text",
+              "align": "center"
+            },
+            {
+              "key": "value_3",
+              "label": "",
+              "width": 20,
+              "type": "text",
+              "align": "center"
+            },
+            {
+              "key": "value_1",
+              "label": "",
+              "width": 20,
+              "type": "text",
+              "align": "center"
+            },
+            {
+              "key": "value_0",
+              "label": "",
+              "width": 20,
+              "type": "text",
+              "align": "center"
+            }
+          ],
+          "columnGroups": [
+            {
+              "key": "factor",
+              "label": "Factor",
+              "columns": ["factor"]
+            },
+            {
+              "key": "weightage",
+              "label": "Weightage",
+              "columns": ["weightage"]
+            },
+            {
+              "key": "values",
+              "label": "Values",
+              "align": "center",
+              "columns": ["value_9", "value_3", "value_1", "value_0"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "row2",
+      "columns": [
+        {
+          "widgetId": "widgetTable",
+          "type": "config-driven-super-table",
+          "title": "fixed criteria",
+          "class": "col-12 col-md-5 col-sm-12 col-lg-12",
+          "headerFontSize": 16,
+          "height": "160px",
+          "tableHeight": "100%",
+         "apiUrl": "/spriced/platform",
+         "functionName": "FixedtableService",
+          "defaultRequestData": {
+                                         "uuid": null
+                             },
+                              "headers": {
+                                   "X-TENANT-ID": "tenantA"
+                                   },
+          "version": "1.0",
+          "method": "post",
+          "rowsPath": "responseList.0.data",
+          "disableAutoChartFromText": true,
+          
+
+          "editable": true,
+          "columns": [
+             {
+              "key": "Price Index w.r.t Komatsu",
+              "label": "Price Index w.r.t Komatsu",
+              "headerClassName": "header-group-cell",
+              "width": "38%",
+              "type": "text",
+              "align": "center"
+            },
+            {
+              "key": "OEM Positioning",
+              "label": "OEM Positioning",
+              "headerClassName": "header-group-cell",
+              "width": "38%",
+              "type": "text",
+              "align": "left"
+            },
+           
+            {
+              "key": "Wt.Score",
+              "label": "Wt.Score",
+              "headerClassName": "header-group-cell",
+              "width": "24%",
+              "type": "text",
+              "align": "center"
+            }
+          ]
+         
+        }
+      ]
+    },
+    {
+      "id": "row3",
+      "columns": [
+        {
+          "widgetId": "widget-notes",
+          "type": "notes",
+          "title": "Notes",
+          "class": "col-12",
+          "notesApiUrl": "assets/notes/notes-config.json",
+          "method": "get"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "data" : [ {
+    "MISSING_BACKEND_MAPPING_ppt-slide-1-table-18-column-1" : "Industrial Robot R700",
+    "MISSING_BACKEND_MAPPING_ppt-slide-1-table-18-column-2" : "ABB Robotics"
+  }, {
+    "MISSING_BACKEND_MAPPING_ppt-slide-1-table-18-column-1" : "CNC Milling Machine X5",
+    "MISSING_BACKEND_MAPPING_ppt-slide-1-table-18-column-2" : "Fanuc Automation"
+  }, {
+    "MISSING_BACKEND_MAPPING_ppt-slide-1-table-18-column-1" : "3D Printer ProMaker 900",
+    "MISSING_BACKEND_MAPPING_ppt-slide-1-table-18-column-2" : "Stratasys"
+  }, {
+    "MISSING_BACKEND_MAPPING_ppt-slide-1-table-18-column-1" : "Laser Cutter LX-250",
+    "MISSING_BACKEND_MAPPING_ppt-slide-1-table-18-column-2" : "Epilog Laser Systems"
+  }, {
+    "MISSING_BACKEND_MAPPING_ppt-slide-1-table-18-column-1" : "Injection Molding Machine IM-450",
+    "MISSING_BACKEND_MAPPING_ppt-slide-1-table-18-column-2" : "Bosch Rexroth"
+  } ],
+  "totalCount" : 5
+}

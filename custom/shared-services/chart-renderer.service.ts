@@ -10,7 +10,7 @@ import { Injectable, ViewContainerRef } from '@angular/core';
 // import { BubbleChartComponent } from '../chart-components/bubble-chart/bubble-chart.component';
 
 // Import remaining components from shared library
-import { BarChartComponent } from '@shared-lib/chart-components/bar-chart/bar-chart.component';
+import { BarChartComponent } from '../chart-components/bar-chart/bar-chart.component';
 import { PieChartComponent } from '@shared-lib/chart-components/pie-chart/pie-chart.component';
 import { BubbleChartComponent } from '@shared-lib/chart-components/bubble-chart/bubble-chart.component';
 import { LineChartComponent } from '@shared-lib/chart-components/line-chart/line-chart.component';
@@ -19,7 +19,7 @@ import { StackedAreaChartComponent } from '@shared-lib/chart-components/stacked-
 import { WaterfallChartComponent } from '@shared-lib/chart-components/waterfall-chart/waterfall-chart.component';
 import { QuadBubbleChartComponent } from '@shared-lib/chart-components/quad-bubble-chart/quad-bubble-chart.component';
 import { DrillDownComponent } from '@shared-lib/chart-components/drill-down/drill-down.component';
-import { HorizontalBarChartComponent } from '@shared-lib/chart-components/horizontal-bar-chart/horizontal-bar-chart.component';
+import { HorizontalBarChartComponent } from '../chart-components/horizontal-bar-chart/horizontal-bar-chart.component';
 import { TreemapChartComponent } from '@shared-lib/chart-components/treemap-chart/treemap-chart.component';
 import { LineColumnChartComponent } from '@shared-lib/chart-components/line-column-chart/line-column-chart.component';
 import { CombinedChartComponent } from '@shared-lib/chart-components/combined-chart/combined-chart.component';
@@ -31,8 +31,10 @@ import { TableComponent } from '@shared-lib/global-components/table/table.compon
 import { EditableTableComponent } from '@shared-lib/chart-components/editable-table/editable-table.component';
 import { DynamicEditTableComponent } from '@shared-lib/chart-components/dynamic-edit-table/dynamic-edit-table.component';
 import { UploadFileComponent } from '@shared-lib/chart-components/upload-file/upload-file.component';
-import { NumberStatsComponent } from '@shared-lib/global-components/number-stats/number-stats.component';
-import { StackBarChartComponent } from '@shared-lib/chart-components/stack-bar-chart/stack-bar-chart.component';
+// import { NumberStatsComponent } from '@shared-lib/global-components/number-stats/number-stats.component';
+// import { StackBarChartComponent } from '@shared-lib/chart-components/stack-bar-chart/stack-bar-chart.component';
+import { NumberStatsComponent } from '../../projects/my-app/src/app/number-stats/number-stats.component';
+import { ImageShow } from '../global-components/image-show/image-show';
 import { GenericStackbarChart } from '@shared-lib/chart-components/generic-stackbar-chart/generic-stackbar-chart';
 import { GenericTableComponent } from '@shared-lib/chart-components/generic-table/generic-table';
 import { TreeDrillDownComponent } from '@shared-lib/chart-components/tree-drill-down/tree-drill-down.component';
@@ -52,14 +54,17 @@ import { HorizontalBarChartSegmentComponent } from '@shared-lib/chart-components
 import { ConfigurableMultiSeriesScatterChartComponent } from '@shared-lib/chart-components/configurable-multi-series-scatter-chart/configurable-multi-series-scatter-chart.component';
 import { RangeBidirectionalSliderComponent } from '@shared-lib/chart-components/range-bidirectional-slider/range-bidirectional-slider.component';
 import { MultiSeriesBarLineComboChartComponent } from '@shared-lib/chart-components/multi-series-bar-line-combo-chart/multi-series-bar-line-combo-chart.component';
-import { ConfigDrivenSuperTableComponent } from '@shared-lib/chart-components/config-driven-super-table/config-driven-super-table.component';
+import { ConfigDrivenSuperTableComponent } from '../chart-components/config-driven-super-table/config-driven-super-table.component';
 import { MineAssessmentDrilldownDashboardComponent } from '@shared-lib/chart-components/mine-assessment-drilldown-dashboard/mine-assessment-drilldown-dashboard.component';
 import { LandingModuleCardComponent } from '@shared-lib/global-components/landing-module-card/landing-module-card.component';
-import { ImageShow } from '@shared-lib/global-components/image-show/image-show';
+
 import { ConfigurableFormComponent } from '@shared-lib/global-components/configurable-form/configurable-form.component';
+import { StackBarChartComponent } from '../chart-components/stack-bar-chart/stack-bar-chart.component';
+
 import { ButtonComponent } from '@shared-lib/global-components/button/button.component';
 import { TextWidgetComponent } from '@shared-lib/global-components/text-widget/text-widget.component';
 import { ChatComponent } from '@shared-lib/global-components/chat/chat.component';
+import { PatHaulTruckScreenComponent } from '../chart-components/pat-haul-truck-screen/pat-haul-truck-screen.component';
 import { NamedBarChartWithDivisionComponent } from '@shared-lib/chart-components/named-bar-chart-with-division/named-bar-chart-with-division.component';
 import { JsonDrivenSmartTableComponent } from '@shared-lib/chart-components/json-driven-smart-table/json-driven-smart-table.component';
 import { AxisDriversComponent } from '@shared-lib/global-components/axis-drivers/axis-drivers.component';
@@ -144,6 +149,12 @@ export class ChartRendererService {
       case 'stacked-line-chart':
         component = StackedLineChartComponent;
         break;
+       case 'stack-bar-chart':
+        component = StackBarChartComponent;
+        break;
+        case 'image-show':
+        component = ImageShow;
+        break;
       case 'range-bidirectional-slider':
         component = RangeBidirectionalSliderComponent;
         break;
@@ -180,9 +191,7 @@ export class ChartRendererService {
       case 'table':
         component = TableComponent;
         break;
-      case 'stack-bar-chart':
-        component = StackBarChartComponent;
-        break;
+     
       case 'dynamic-edit-table':
         component = DynamicEditTableComponent;
         break;
@@ -236,6 +245,7 @@ export class ChartRendererService {
       case 'entity-form':
         component = SideEntityFormComponent;
         break;
+      
 
       case 'horizontal-bar-chart-segment':
         component = HorizontalBarChartSegmentComponent;
@@ -257,11 +267,34 @@ export class ChartRendererService {
       case 'chat':
         component = ChatComponent;
         break;
+      case 'pat-haul-truck-screen':
+        component = PatHaulTruckScreenComponent;
+        break;
       case 'named-bar-chart-with-division':
         component = NamedBarChartWithDivisionComponent;
         break;
       case 'grouped-bar-chart-with-status-table':
         component = GroupedBarChartWithStatusTableComponent;
+        break;
+      case 'comparison-bar-chart':
+        component = ComparisonBarChartComponent;
+        break;
+      case 'json-driven-smart-table':
+      case 'scenario-planner-table':
+        component = JsonDrivenSmartTableComponent;
+        break;
+      case 'axis-drivers':
+        component = AxisDriversComponent;
+        break;
+      case 'pricing-lever-slider':
+        component = PricingLeverSliderComponent;
+        break;
+      case 'barline':
+      case 'bar_line':
+        component = BarLine;
+        break;
+      case 'numberstatscomponent':
+        component = NumberStatsComponent;
         break;
       case 'configurable-form':
         component = ConfigurableFormComponent;

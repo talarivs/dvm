@@ -1,0 +1,207 @@
+{
+  "dashboard-name": "BOM comparison",
+  "filters": {
+    "apiUrl": "spriced/platform",
+    "functionName": "BomFilterService",
+    "version": "1.0",
+    "defaultRequestData": {
+      "uuid": null
+    },
+    "content": [
+      {
+        "name": "MACHINE MODEL",
+        "key": "machine_model",
+        "options": "machine_model",
+        "type": "dropdown",
+        "isMultiSelect": true,
+        "isfirstOptionDefault": false,
+        "isQueryParam": false
+      },
+      {
+        "name": "DESIGN CONFIG, CPL",
+        "key": "config",
+        "options": "config",
+        "type": "dropdown",
+        "isMultiSelect": false,
+        "isfirstOptionDefault": true,
+        "isQueryParam": false
+      },
+      {
+        "name": "Country of Operation",
+        "key": "country",
+        "options": "country_of_operation",
+            "type": "dropdown",
+            "isMultiSelect": false,
+            "isfirstOptionDefault": false,
+        "isQueryParam": false
+      },
+      {
+        "name": "Engine build",
+        "key": "engine_build",
+        "options": "engine_build",
+        "type": "dropdown",
+        "isMultiSelect": false,
+        "isfirstOptionDefault": false,
+        "isQueryParam": false
+      },
+      {
+        "name": "Transaction Date",
+        "key": "serial_external_year",
+        "options": "transaction_date",
+        "type": "dropdown",
+        "isMultiSelect": false,
+        "isfirstOptionDefault": false,
+        "isQueryParam": false
+      },
+      {
+        "name": "Customer Name",
+        "key": "customer_name",
+        "options": "customer_name",
+        "type": "dropdown",
+        "isMultiSelect": false,
+        "isfirstOptionDefault": false,
+        "isQueryParam": false
+      },
+      {
+        "name": "ESN",
+        "key": "esn",
+        "options": "esn",
+        "type": "dropdown",
+        "isMultiSelect": false,
+        "isfirstOptionDefault": false,
+        "isQueryParam": false
+      }
+    ]
+  },
+  "pageContent": [
+    {
+      "id": "row1",
+      "columns": [
+        {
+          "widgetId": "widget-named-bar-chart-with-division",
+          "type": "named-bar-chart-with-division",
+          "title": "BOM ECC Major Split",
+          "subtitle": "Stacked USDN sales by serial number",
+          "class": "col-12 col-md-12 col-sm-12 col-lg-12",
+          "heightLg": "82vh",
+           "functionName": "BomByEccMajorService",
+          "version": "1.0",
+          "apiUrl": "spriced/platform",
+          "method": "post",
+          "defaultRequestData": {
+            "config": "D593006CX03",
+            "serial_external_year": 2025
+          },
+          
+         
+          "responsePath": "responseList.0",
+          "dataKey": "data",
+          "xAxis": "serial_number",
+          "categoryKey": "serial_number",
+          "valueKey": "usdn_sales",
+          "seriesKey": "ecc_major",
+          "chartConfig": {
+            "categoryKey": "serial_number",
+            "valueKey": "usdn_sales",
+            "seriesKey": "ecc_major",
+            "stackSeries": true,
+            "stackVisible": true,
+            "stackBarVisible": true,
+            "stackedBar": true,
+            "stackName": "eccMajorStack",
+            "abbreviateValues": true,
+            "tooltipTrigger": "item",
+            "colors": [
+              "#B38A2A",
+              "#00618A",
+              "#008577",
+              "#7F9C2F",
+              "#8E5EA2",
+              "#C4512C",
+              "#4F4F4F"
+            ],
+            "colorMap": {
+              "QSK50": "#B38A2A",
+              "QSK60": "#00618A",
+              "QSK80": "#008577",
+              "QSK95": "#7F9C2F",
+              "QSK38": "#8E5EA2",
+              "QSK19": "#C4512C",
+              "QSK78": "#4F4F4F"
+            },
+            "barWidth": 16,
+            "barMaxWidth": 22,
+            "showLegend": true,
+            "legendTop": 0,
+            "legendLeft": "center",
+            "legendFontSize": 12,
+            "gridTop": 74,
+            "gridLeft": 96,
+            "gridRight": 28,
+            "gridBottom": 2,
+            "divisionLabelWidth": 96,
+            "categorySlotWidth": 44,
+            "disableHorizontalScroll": false,
+            "showXAxisLabels": true,
+            "xAxisFontSize": 12,
+            "xAxisFontWeight": 700,
+            "xAxisRotate": 45,
+            "labelRotate": 45,
+            "labelFontSize": 10,
+            "barLabelPosition": "top",
+            "labelDistance": 15,
+            "showDataLabels": false,
+            "showStackTotalLabels": true,
+            "lineLabelPosition": "top",
+            "lineLabelDistance": 12,
+            "lineLabelColor": "#111111",
+            "lineLabelFontSize": 12,
+            "lineLabelFontWeight": 700,
+            
+            "yAxes": [
+              {
+                "name": "USDN Sales",
+                "min": 0,
+                "splitLine": false,
+                "position": "left"
+              }
+            ],
+            "divisionRows": [
+                 {
+                "label": "ESN",
+                "valueKey": "serial_number"
+              },
+              {
+                "label": "Machine",
+                "valueKey": "machine_model"
+              },
+              {
+                "label": "Brand",
+                "valueKey": "brand"
+              },
+              {
+                "label": "Config",
+                "valueKey": "config"
+              },
+              {
+                "label": "Engine",
+                "valueKey": "engine_model"
+              }
+            ]
+          },
+          "enableColorConsistency": false,
+          "enableLegendClick": true,
+          "filterKey": "ecc_major",
+          "filterListener": [
+            "widget-bar"
+          ],
+          "legendKey": "ecc_major",
+          "legendListener": [],
+          "enableLabelClick": true,
+          "labelListener": [],
+          "isMultiSelect": true
+        }
+      ]
+    }
+  ]
+}

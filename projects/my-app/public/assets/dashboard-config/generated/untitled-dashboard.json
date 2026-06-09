@@ -1,0 +1,990 @@
+{
+  "screenFloating" : true,
+  "dashboard-name" : "Untitled dashboard",
+  "description" : "Generated from PPT analysis. Replace MISSING_BACKEND_MAPPING placeholders before production use.",
+  "filters" : {
+    "apiUrl" : "assets/filter-options/generated/untitled-dashboard.json",
+    "content" : [ {
+      "name" : "Year",
+      "key" : "MISSING_BACKEND_MAPPING_ppt-slide-1-filter-3-filter",
+      "options" : "MISSING_BACKEND_MAPPING_ppt-slide-1-filter-3-filter",
+      "type" : "dropdown",
+      "isMultiSelect" : true,
+      "backendMappingStatus" : "MISSING_BACKEND_MAPPING"
+    }, {
+      "name" : "Brand",
+      "key" : "MISSING_BACKEND_MAPPING_ppt-slide-1-filter-4-filter",
+      "options" : "MISSING_BACKEND_MAPPING_ppt-slide-1-filter-4-filter",
+      "type" : "dropdown",
+      "isMultiSelect" : true,
+      "backendMappingStatus" : "MISSING_BACKEND_MAPPING"
+    }, {
+      "name" : "Month",
+      "key" : "MISSING_BACKEND_MAPPING_ppt-slide-1-filter-5-filter",
+      "options" : "MISSING_BACKEND_MAPPING_ppt-slide-1-filter-5-filter",
+      "type" : "dropdown",
+      "isMultiSelect" : true,
+      "backendMappingStatus" : "MISSING_BACKEND_MAPPING"
+    }, {
+      "name" : "Machine",
+      "key" : "MISSING_BACKEND_MAPPING_ppt-slide-1-filter-6-filter",
+      "options" : "MISSING_BACKEND_MAPPING_ppt-slide-1-filter-6-filter",
+      "type" : "dropdown",
+      "isMultiSelect" : true,
+      "backendMappingStatus" : "MISSING_BACKEND_MAPPING"
+    }, {
+      "name" : "Model",
+      "key" : "MISSING_BACKEND_MAPPING_ppt-slide-1-filter-7-filter",
+      "options" : "MISSING_BACKEND_MAPPING_ppt-slide-1-filter-7-filter",
+      "type" : "dropdown",
+      "isMultiSelect" : true,
+      "backendMappingStatus" : "MISSING_BACKEND_MAPPING"
+    }, {
+      "name" : "Region",
+      "key" : "region",
+      "options" : "region",
+      "type" : "dropdown",
+      "isMultiSelect" : true
+    }, {
+      "name" : "HP",
+      "key" : "MISSING_BACKEND_MAPPING_ppt-slide-1-filter-9-filter",
+      "options" : "MISSING_BACKEND_MAPPING_ppt-slide-1-filter-9-filter",
+      "type" : "dropdown",
+      "isMultiSelect" : true,
+      "backendMappingStatus" : "MISSING_BACKEND_MAPPING"
+    }, {
+      "name" : "Country",
+      "key" : "MISSING_BACKEND_MAPPING_ppt-slide-1-filter-10-filter",
+      "options" : "MISSING_BACKEND_MAPPING_ppt-slide-1-filter-10-filter",
+      "type" : "dropdown",
+      "isMultiSelect" : true,
+      "backendMappingStatus" : "MISSING_BACKEND_MAPPING"
+    }, {
+      "name" : "Cert",
+      "key" : "MISSING_BACKEND_MAPPING_ppt-slide-1-filter-11-filter",
+      "options" : "MISSING_BACKEND_MAPPING_ppt-slide-1-filter-11-filter",
+      "type" : "dropdown",
+      "isMultiSelect" : true,
+      "backendMappingStatus" : "MISSING_BACKEND_MAPPING"
+    }, {
+      "name" : "Customer",
+      "key" : "MISSING_BACKEND_MAPPING_ppt-slide-1-filter-12-filter",
+      "options" : "MISSING_BACKEND_MAPPING_ppt-slide-1-filter-12-filter",
+      "type" : "dropdown",
+      "isMultiSelect" : true,
+      "backendMappingStatus" : "MISSING_BACKEND_MAPPING"
+    }, {
+      "name" : "ESN",
+      "key" : "MISSING_BACKEND_MAPPING_ppt-slide-1-filter-13-filter",
+      "options" : "MISSING_BACKEND_MAPPING_ppt-slide-1-filter-13-filter",
+      "type" : "dropdown",
+      "isMultiSelect" : true,
+      "backendMappingStatus" : "MISSING_BACKEND_MAPPING"
+    }, {
+      "name" : "Engine",
+      "key" : "MISSING_BACKEND_MAPPING_ppt-slide-1-filter-14-filter",
+      "options" : "MISSING_BACKEND_MAPPING_ppt-slide-1-filter-14-filter",
+      "type" : "dropdown",
+      "isMultiSelect" : true,
+      "backendMappingStatus" : "MISSING_BACKEND_MAPPING"
+    }, {
+      "name" : "Shop Order",
+      "key" : "MISSING_BACKEND_MAPPING_ppt-slide-1-filter-15-filter",
+      "options" : "MISSING_BACKEND_MAPPING_ppt-slide-1-filter-15-filter",
+      "type" : "dropdown",
+      "isMultiSelect" : true,
+      "backendMappingStatus" : "MISSING_BACKEND_MAPPING"
+    }, {
+      "name" : "Config",
+      "key" : "MISSING_BACKEND_MAPPING_ppt-slide-1-filter-16-filter",
+      "options" : "MISSING_BACKEND_MAPPING_ppt-slide-1-filter-16-filter",
+      "type" : "dropdown",
+      "isMultiSelect" : true,
+      "backendMappingStatus" : "MISSING_BACKEND_MAPPING"
+    }, {
+      "name" : "CPL",
+      "key" : "MISSING_BACKEND_MAPPING_ppt-slide-1-filter-17-filter",
+      "options" : "MISSING_BACKEND_MAPPING_ppt-slide-1-filter-17-filter",
+      "type" : "dropdown",
+      "isMultiSelect" : true,
+      "backendMappingStatus" : "MISSING_BACKEND_MAPPING"
+    } ],
+    "method" : "get"
+  },
+  "pageContent" : [ {
+    "id" : "slide-1-row-1",
+    "columns" : [ {
+      "widgetId" : "ppt-slide-1-kpi-card-21",
+      "type" : "number-stats",
+      "title" : "QSK50",
+      "class" : "col-12 col-md-6 col-sm-12 col-lg-3",
+      "height" : "120px",
+      "apiUrl" : "assets/charts-config/generated/untitled-dashboard/ppt-slide-1-kpi-card-21.json",
+      "key" : "MISSING_BACKEND_MAPPING",
+      "useFormatStat" : true,
+      "bgColor" : "rgb(240, 240, 240)",
+      "backendMappingStatus" : "MISSING_BACKEND_MAPPING",
+      "data" : {
+        "value" : 1234567
+      },
+      "method" : "get",
+      "_originalVersion" : "1.0",
+      "_mappingSuggestion" : {
+        "description" : "This widget displays the total count of QSK50 transactions.",
+        "suggestedServiceName" : "transactionDataService",
+        "suggestedEndpoint" : "/api/v1/transactions/summary",
+        "suggestedResponsePath" : "data[0].value",
+        "fieldDescriptions" : {
+          "Category" : "The category of the transaction (e.g., 'QSK50').",
+          "Value" : "The total count of transactions within that category.",
+          "Series" : "Not applicable for this widget type."
+        },
+        "configurationSteps" : [ "Ensure the backend API endpoint is accessible and returns data in the expected format.", "Configure the dashboard widget to consume the data from the specified endpoint and display the 'Value' field." ]
+      }
+    }, {
+      "widgetId" : "ppt-slide-1-kpi-card-24",
+      "type" : "number-stats",
+      "title" : "QSK60",
+      "class" : "col-12 col-md-6 col-sm-12 col-lg-6",
+      "height" : "120px",
+      "apiUrl" : "assets/charts-config/generated/untitled-dashboard/ppt-slide-1-kpi-card-24.json",
+      "key" : "MISSING_BACKEND_MAPPING",
+      "useFormatStat" : true,
+      "bgColor" : "rgb(240, 240, 240)",
+      "backendMappingStatus" : "MISSING_BACKEND_MAPPING",
+      "data" : {
+        "value" : 1234567
+      },
+      "method" : "get",
+      "_originalVersion" : "1.0",
+      "_mappingSuggestion" : {
+        "description" : "This widget displays the total count of QSK60 transactions.",
+        "suggestedServiceName" : "transactionStatsService",
+        "suggestedEndpoint" : "/api/v1/reports/qsk60",
+        "suggestedResponsePath" : "data[0].value",
+        "fieldDescriptions" : {
+          "Category" : "The category of the transaction (e.g., 'QSK60').",
+          "Value" : "The numerical count representing the number of transactions in that category.",
+          "Series" : "Not applicable for this widget type."
+        },
+        "configurationSteps" : [ "Call the /api/v1/reports/qsk60 endpoint.", "Extract the 'value' from the returned JSON data array." ]
+      }
+    }, {
+      "widgetId" : "ppt-slide-1-kpi-card-25",
+      "type" : "number-stats",
+      "title" : "QSK78",
+      "class" : "col-12 col-md-6 col-sm-12 col-lg-3",
+      "height" : "120px",
+      "apiUrl" : "assets/charts-config/generated/untitled-dashboard/ppt-slide-1-kpi-card-25.json",
+      "key" : "MISSING_BACKEND_MAPPING",
+      "useFormatStat" : true,
+      "bgColor" : "rgb(240, 240, 240)",
+      "backendMappingStatus" : "MISSING_BACKEND_MAPPING",
+      "data" : {
+        "value" : 1234567
+      },
+      "method" : "get",
+      "_originalVersion" : "1.0",
+      "_mappingSuggestion" : {
+        "description" : "This widget displays a numerical statistic, likely representing a key performance indicator (KPI) or metric.",
+        "suggestedServiceName" : "kpi_data_service",
+        "suggestedEndpoint" : "/api/v1/dashboards/{dashboardId}/widgets/qsk78",
+        "suggestedResponsePath" : "data[0].value",
+        "fieldDescriptions" : {
+          "Category" : "The category to which the KPI belongs (e.g., 'Sales', 'Marketing', 'Operations').",
+          "Value" : "The numerical value of the KPI at the time of the request.",
+          "Series" : "A string representing the series or period for which the value is recorded (e.g., 'Daily', 'Weekly', 'Monthly')."
+        },
+        "configurationSteps" : [ "Ensure the dashboard ID is correctly specified in the endpoint URL.", "Verify that the data returned by the API contains a 'data' array with at least one element." ]
+      }
+    }, {
+      "widgetId" : "ppt-slide-1-summary-card-20",
+      "type" : "number-stats",
+      "title" : "Engine",
+      "class" : "col-12 col-md-6 col-sm-12 col-lg-3",
+      "height" : "120px",
+      "apiUrl" : "assets/charts-config/generated/untitled-dashboard/ppt-slide-1-summary-card-20.json",
+      "key" : "MISSING_BACKEND_MAPPING",
+      "useFormatStat" : true,
+      "bgColor" : "rgb(240, 240, 240)",
+      "backendMappingStatus" : "MISSING_BACKEND_MAPPING",
+      "data" : {
+        "value" : 1234567
+      },
+      "method" : "get",
+      "_originalVersion" : "1.0",
+      "_mappingSuggestion" : {
+        "description" : "This widget displays the current engine performance value, likely representing a key operational metric.",
+        "suggestedServiceName" : "engineDataService",
+        "suggestedEndpoint" : "/api/v1/engine/status",
+        "suggestedResponsePath" : "data[0].value",
+        "fieldDescriptions" : {
+          "Value" : "The numerical value representing the engine's performance metric (e.g., RPM, temperature, pressure).",
+          "Series" : "Potentially indicates a time series or grouping for the data point; could be used to display trends.",
+          "Category" : "May represent the specific engine being monitored or a categorization of the measurement."
+        },
+        "configurationSteps" : [ "Call the /api/v1/engine/status endpoint.", "Extract the 'value' from the JSON response data array." ]
+      }
+    }, {
+      "widgetId" : "ppt-slide-1-kpi-card-32",
+      "type" : "number-stats",
+      "title" : "D773001C (S)",
+      "class" : "col-12 col-md-6 col-sm-12 col-lg-3",
+      "height" : "120px",
+      "apiUrl" : "assets/charts-config/generated/untitled-dashboard/ppt-slide-1-kpi-card-32.json",
+      "key" : "MISSING_BACKEND_MAPPING",
+      "useFormatStat" : true,
+      "bgColor" : "rgb(240, 240, 240)",
+      "backendMappingStatus" : "MISSING_BACKEND_MAPPING",
+      "data" : {
+        "value" : 1234567
+      },
+      "method" : "get",
+      "_originalVersion" : "1.0",
+      "_mappingSuggestion" : {
+        "description" : "This widget displays the total number of a specific category.",
+        "suggestedServiceName" : "inventoryCountService",
+        "suggestedEndpoint" : "/api/v1/categories/{category_id}/counts",
+        "suggestedResponsePath" : "data[0].value",
+        "fieldDescriptions" : {
+          "category_id" : "Unique identifier for the category being counted.",
+          "value" : "The total count of items within that category.",
+          "series" : "Optional: Could represent a time series if data is aggregated over time, otherwise likely null."
+        },
+        "configurationSteps" : [ "Set the 'category_id' parameter to the ID of the category you want to display (e.g., 'D773001C').", "The API will return a JSON object containing an array named 'data', with the total count at index 0." ]
+      }
+    }, {
+      "widgetId" : "ppt-slide-1-kpi-card-29",
+      "type" : "number-stats",
+      "title" : "D593010C (S)",
+      "class" : "col-12 col-md-6 col-sm-12 col-lg-3",
+      "height" : "120px",
+      "apiUrl" : "assets/charts-config/generated/untitled-dashboard/ppt-slide-1-kpi-card-29.json",
+      "key" : "MISSING_BACKEND_MAPPING",
+      "useFormatStat" : true,
+      "bgColor" : "rgb(240, 240, 240)",
+      "backendMappingStatus" : "MISSING_BACKEND_MAPPING",
+      "data" : {
+        "value" : 1234567
+      },
+      "method" : "get",
+      "_originalVersion" : "1.0",
+      "_mappingSuggestion" : {
+        "description" : "This widget displays the total number of 'S' category items.",
+        "suggestedServiceName" : "itemCountsService",
+        "suggestedEndpoint" : "/api/v1/reports/summary",
+        "suggestedResponsePath" : "data[0].series_counts",
+        "fieldDescriptions" : {
+          "Value" : "The total count of items within the specified category ('S').",
+          "Series" : "The name of the series, in this case 'S'.",
+          "Category" : "The category to filter by."
+        },
+        "configurationSteps" : [ "Send a GET request to /api/v1/reports/summary with a query parameter for 'category' set to 'S'.", "Parse the JSON response to extract the value from the data[0].series_counts array." ]
+      }
+    }, {
+      "widgetId" : "ppt-slide-1-kpi-card-30",
+      "type" : "number-stats",
+      "title" : "D593006C (D)",
+      "class" : "col-12 col-md-6 col-sm-12 col-lg-3",
+      "height" : "120px",
+      "apiUrl" : "assets/charts-config/generated/untitled-dashboard/ppt-slide-1-kpi-card-30.json",
+      "key" : "MISSING_BACKEND_MAPPING",
+      "useFormatStat" : true,
+      "bgColor" : "rgb(240, 240, 240)",
+      "backendMappingStatus" : "MISSING_BACKEND_MAPPING",
+      "data" : {
+        "value" : 1234567
+      },
+      "method" : "get",
+      "_originalVersion" : "1.0",
+      "_mappingSuggestion" : {
+        "description" : "This widget displays the total number of sales transactions.",
+        "suggestedServiceName" : "sales_data_service",
+        "suggestedEndpoint" : "/api/v1/reports/daily_summary",
+        "suggestedResponsePath" : "data[0].total_transactions",
+        "fieldDescriptions" : {
+          "total_transactions" : "The total number of sales transactions for the specified period.",
+          "Category" : "Not applicable - this is a summary statistic.",
+          "Value" : "The numerical value representing the total transactions."
+        },
+        "configurationSteps" : [ "Call the sales_data_service endpoint /api/v1/reports/daily_summary", "Extract the 'total_transactions' value from the JSON response." ]
+      }
+    }, {
+      "widgetId" : "ppt-slide-1-kpi-card-22",
+      "type" : "number-stats",
+      "title" : "D283038C (S/D)",
+      "class" : "col-12 col-md-6 col-sm-12 col-lg-3",
+      "height" : "120px",
+      "apiUrl" : "assets/charts-config/generated/untitled-dashboard/ppt-slide-1-kpi-card-22.json",
+      "key" : "MISSING_BACKEND_MAPPING",
+      "useFormatStat" : true,
+      "bgColor" : "rgb(240, 240, 240)",
+      "backendMappingStatus" : "MISSING_BACKEND_MAPPING",
+      "data" : {
+        "value" : 1234567
+      },
+      "method" : "get",
+      "_originalVersion" : "1.0",
+      "_mappingSuggestion" : {
+        "description" : "This widget displays the total number of 'S' and 'D' categories, representing a count.",
+        "suggestedServiceName" : "InventoryCountService",
+        "suggestedEndpoint" : "/api/v1/inventory/counts",
+        "suggestedResponsePath" : "data[0].count",
+        "fieldDescriptions" : {
+          "category" : "The category identifier ('S' or 'D')",
+          "value" : "The count of items within that category.",
+          "series" : "Not applicable for this specific widget."
+        },
+        "configurationSteps" : [ "Call the InventoryCountService API endpoint.", "Extract the 'count' value from the JSON response data array." ]
+      }
+    }, {
+      "widgetId" : "ppt-slide-1-kpi-card-31",
+      "type" : "number-stats",
+      "title" : "D593011C (D)",
+      "class" : "col-12 col-md-6 col-sm-12 col-lg-3",
+      "height" : "120px",
+      "apiUrl" : "assets/charts-config/generated/untitled-dashboard/ppt-slide-1-kpi-card-31.json",
+      "key" : "MISSING_BACKEND_MAPPING",
+      "useFormatStat" : true,
+      "bgColor" : "rgb(240, 240, 240)",
+      "backendMappingStatus" : "MISSING_BACKEND_MAPPING",
+      "data" : {
+        "value" : 1234567
+      },
+      "method" : "get",
+      "_originalVersion" : "1.0",
+      "_mappingSuggestion" : {
+        "description" : "This widget displays the total number of items in a specific category.",
+        "suggestedServiceName" : "itemCountsService",
+        "suggestedEndpoint" : "/api/v1/reports/summary",
+        "suggestedResponsePath" : "data[0].value",
+        "fieldDescriptions" : {
+          "value" : "The total count of items for the specified category.",
+          "series" : "A unique identifier for this specific data point (e.g., 'D593011C')."
+        },
+        "configurationSteps" : [ "Send a GET request to /api/v1/reports/summary", "Filter the response by the 'series' field matching 'D593011C'." ]
+      }
+    }, {
+      "widgetId" : "ppt-slide-1-kpi-card-27",
+      "type" : "number-stats",
+      "title" : "D593007C (S)",
+      "class" : "col-12 col-md-6 col-sm-12 col-lg-3",
+      "height" : "120px",
+      "apiUrl" : "assets/charts-config/generated/untitled-dashboard/ppt-slide-1-kpi-card-27.json",
+      "key" : "MISSING_BACKEND_MAPPING",
+      "useFormatStat" : true,
+      "bgColor" : "rgb(240, 240, 240)",
+      "backendMappingStatus" : "MISSING_BACKEND_MAPPING",
+      "data" : {
+        "value" : 1234567
+      },
+      "method" : "get",
+      "_originalVersion" : "1.0",
+      "_mappingSuggestion" : {
+        "description" : "This widget displays the total number of sales transactions.",
+        "suggestedServiceName" : "sales_data_service",
+        "suggestedEndpoint" : "/api/v1/reports/daily_summary",
+        "suggestedResponsePath" : "data[0].total_transactions",
+        "fieldDescriptions" : {
+          "total_transactions" : "The total number of sales transactions for the specified period.",
+          "Category" : "Placeholder - likely used for grouping or filtering, not directly relevant to the core count.",
+          "Value" : "The numerical value representing the total transaction count."
+        },
+        "configurationSteps" : [ "Call the /api/v1/reports/daily_summary endpoint with appropriate date filters (e.g., today, yesterday, last 7 days).", "Extract the 'total_transactions' field from the returned JSON data." ]
+      }
+    }, {
+      "widgetId" : "ppt-slide-1-kpi-card-28",
+      "type" : "number-stats",
+      "title" : "D593001C (S)",
+      "class" : "col-12 col-md-6 col-sm-12 col-lg-3",
+      "height" : "120px",
+      "apiUrl" : "assets/charts-config/generated/untitled-dashboard/ppt-slide-1-kpi-card-28.json",
+      "key" : "MISSING_BACKEND_MAPPING",
+      "useFormatStat" : true,
+      "bgColor" : "rgb(240, 240, 240)",
+      "backendMappingStatus" : "MISSING_BACKEND_MAPPING",
+      "data" : {
+        "value" : 1234567
+      },
+      "method" : "get",
+      "_originalVersion" : "1.0",
+      "_mappingSuggestion" : {
+        "description" : "This widget displays the total number of 'S' category items.",
+        "suggestedServiceName" : "itemCountsService",
+        "suggestedEndpoint" : "/api/v1/reports/summary",
+        "suggestedResponsePath" : "data[0].series_counts",
+        "fieldDescriptions" : {
+          "Value" : "The total count of items within the specified category ('S').",
+          "Series" : "The name of the series, in this case 'S'.",
+          "Category" : "The category to filter by."
+        },
+        "configurationSteps" : [ "Call the itemCountsService with a GET request.", "Parse the JSON response and extract the value from the data[0].series_counts array." ]
+      }
+    }, {
+      "widgetId" : "ppt-slide-1-kpi-card-26",
+      "type" : "number-stats",
+      "title" : "D283043C (S/D)",
+      "class" : "col-12 col-md-6 col-sm-12 col-lg-3",
+      "height" : "120px",
+      "apiUrl" : "assets/charts-config/generated/untitled-dashboard/ppt-slide-1-kpi-card-26.json",
+      "key" : "MISSING_BACKEND_MAPPING",
+      "useFormatStat" : true,
+      "bgColor" : "rgb(240, 240, 240)",
+      "backendMappingStatus" : "MISSING_BACKEND_MAPPING",
+      "data" : {
+        "value" : 1234567
+      },
+      "method" : "get",
+      "_originalVersion" : "1.0",
+      "_mappingSuggestion" : {
+        "description" : "This widget displays the total number of 'S' and 'D' categories, representing a count of items.",
+        "suggestedServiceName" : "InventoryCountService",
+        "suggestedEndpoint" : "/api/v1/inventory/summary",
+        "suggestedResponsePath" : "data[0].counts",
+        "fieldDescriptions" : {
+          "Value" : "The numerical count of the 'S' and 'D' categories.",
+          "Series" : "Indicates the specific category ('S' or 'D')",
+          "Category" : "The category being counted ('S' or 'D')"
+        },
+        "configurationSteps" : [ "Call the InventoryCountService endpoint with no query parameters.", "Parse the JSON response to extract the counts from the data array." ]
+      }
+    }, {
+      "widgetId" : "ppt-slide-1-summary-card-19",
+      "type" : "number-stats",
+      "title" : "Config",
+      "class" : "col-12 col-md-6 col-sm-12 col-lg-3",
+      "height" : "120px",
+      "apiUrl" : "assets/charts-config/generated/untitled-dashboard/ppt-slide-1-summary-card-19.json",
+      "key" : "MISSING_BACKEND_MAPPING",
+      "useFormatStat" : true,
+      "bgColor" : "rgb(240, 240, 240)",
+      "backendMappingStatus" : "MISSING_BACKEND_MAPPING",
+      "data" : {
+        "value" : 1234567
+      },
+      "method" : "get",
+      "_originalVersion" : "1.0",
+      "_mappingSuggestion" : {
+        "description" : "This widget displays configuration settings as numerical statistics, showing the current value for each category.",
+        "suggestedServiceName" : "ConfigurationService",
+        "suggestedEndpoint" : "/api/v1/config",
+        "suggestedResponsePath" : "data[].value",
+        "fieldDescriptions" : {
+          "Category" : "The name of the configuration setting (e.g., 'Timeout', 'MaxConnections').",
+          "Value" : "The current numerical value of the configuration setting.",
+          "Series" : "An array containing historical values for this category, allowing for trend analysis (optional)."
+        },
+        "configurationSteps" : [ "Call the ConfigurationService's GET endpoint at /api/v1/config.", "Parse the JSON response to extract the 'value' field from each object in the 'data' array." ]
+      }
+    }, {
+      "widgetId" : "ppt-slide-1-summary-card-37",
+      "type" : "number-stats",
+      "title" : "Komatsu",
+      "class" : "col-12 col-md-6 col-sm-12 col-lg-3",
+      "height" : "120px",
+      "apiUrl" : "assets/charts-config/generated/untitled-dashboard/ppt-slide-1-summary-card-37.json",
+      "key" : "MISSING_BACKEND_MAPPING",
+      "useFormatStat" : true,
+      "bgColor" : "rgb(240, 240, 240)",
+      "backendMappingStatus" : "MISSING_BACKEND_MAPPING",
+      "data" : {
+        "value" : 1234567
+      },
+      "method" : "get",
+      "_originalVersion" : "1.0",
+      "_mappingSuggestion" : {
+        "description" : "This widget displays the current number of Komatsu machines in operation.",
+        "suggestedServiceName" : "machineStatusService",
+        "suggestedEndpoint" : "/api/v1/machines/komatsu/status",
+        "suggestedResponsePath" : "data[0].value",
+        "fieldDescriptions" : {
+          "Category" : "Identifies the type of machine (Komatsu).",
+          "Value" : "The numerical count of Komatsu machines currently in operation.",
+          "Series" : "Not applicable for this simple number statistic."
+        },
+        "configurationSteps" : [ "Call the machineStatusService with the endpoint /api/v1/machines/komatsu/status.", "Extract the 'Value' field from the JSON response to display the Komatsu machine count." ]
+      }
+    }, {
+      "widgetId" : "ppt-slide-1-summary-card-35",
+      "type" : "number-stats",
+      "title" : "Komatsu",
+      "class" : "col-12 col-md-6 col-sm-12 col-lg-3",
+      "height" : "120px",
+      "apiUrl" : "assets/charts-config/generated/untitled-dashboard/ppt-slide-1-summary-card-35.json",
+      "key" : "MISSING_BACKEND_MAPPING",
+      "useFormatStat" : true,
+      "bgColor" : "rgb(240, 240, 240)",
+      "backendMappingStatus" : "MISSING_BACKEND_MAPPING",
+      "data" : {
+        "value" : 1234567
+      },
+      "method" : "get",
+      "_originalVersion" : "1.0",
+      "_mappingSuggestion" : {
+        "description" : "This widget displays the current number of Komatsu machines in operation.",
+        "suggestedServiceName" : "machineStatusService",
+        "suggestedEndpoint" : "/api/v1/machines/komatsu/status",
+        "suggestedResponsePath" : "data[0].value",
+        "fieldDescriptions" : {
+          "Category" : "Identifies the type of machine (Komatsu).",
+          "Value" : "The numerical count of Komatsu machines currently in operation.",
+          "Series" : "Not applicable for this simple number statistic."
+        },
+        "configurationSteps" : [ "Call the machineStatusService with the endpoint /api/v1/machines/komatsu/status.", "Extract the 'Value' field from the JSON response to display the Komatsu machine count." ]
+      }
+    }, {
+      "widgetId" : "ppt-slide-1-summary-card-34",
+      "type" : "number-stats",
+      "title" : "Hitachi",
+      "class" : "col-12 col-md-6 col-sm-12 col-lg-3",
+      "height" : "120px",
+      "apiUrl" : "assets/charts-config/generated/untitled-dashboard/ppt-slide-1-summary-card-34.json",
+      "key" : "MISSING_BACKEND_MAPPING",
+      "useFormatStat" : true,
+      "bgColor" : "rgb(240, 240, 240)",
+      "backendMappingStatus" : "MISSING_BACKEND_MAPPING",
+      "data" : {
+        "value" : 1234567
+      },
+      "method" : "get",
+      "_originalVersion" : "1.0",
+      "_mappingSuggestion" : {
+        "description" : "This widget displays the current value of a metric labeled 'Hitachi'.",
+        "suggestedServiceName" : "hitachiDataService",
+        "suggestedEndpoint" : "/api/v1/dashboards/widget_data",
+        "suggestedResponsePath" : "data[0].value",
+        "fieldDescriptions" : {
+          "Category" : "The name of the metric being displayed (e.g., 'Hitachi').",
+          "Value" : "The numerical value representing the current state of the metric.",
+          "Series" : "Potentially used for time-series data; currently unused in this widget definition."
+        },
+        "configurationSteps" : [ "Call the hitachiDataService with a request to fetch dashboard widget data.", "Parse the JSON response and extract the 'value' field from the first element of the 'data' array." ]
+      }
+    }, {
+      "widgetId" : "ppt-slide-1-summary-card-36",
+      "type" : "number-stats",
+      "title" : "Hitachi",
+      "class" : "col-12 col-md-6 col-sm-12 col-lg-3",
+      "height" : "120px",
+      "apiUrl" : "assets/charts-config/generated/untitled-dashboard/ppt-slide-1-summary-card-36.json",
+      "key" : "MISSING_BACKEND_MAPPING",
+      "useFormatStat" : true,
+      "bgColor" : "rgb(240, 240, 240)",
+      "backendMappingStatus" : "MISSING_BACKEND_MAPPING",
+      "data" : {
+        "value" : 1234567
+      },
+      "method" : "get",
+      "_originalVersion" : "1.0",
+      "_mappingSuggestion" : {
+        "description" : "This widget displays the current value of a metric labeled 'Hitachi'.",
+        "suggestedServiceName" : "hitachiDataService",
+        "suggestedEndpoint" : "/api/v1/dashboards/widget_data",
+        "suggestedResponsePath" : "data[0].value",
+        "fieldDescriptions" : {
+          "Category" : "The name of the metric being displayed (e.g., 'Hitachi').",
+          "Value" : "The numerical value representing the current state of the metric.",
+          "Series" : "Potentially used for time-series data; currently unused in this widget definition."
+        },
+        "configurationSteps" : [ "Call the hitachiDataService with a request to fetch dashboard widget data.", "Parse the JSON response and extract the 'value' field from the first element of the 'data' array." ]
+      }
+    }, {
+      "widgetId" : "ppt-slide-1-summary-card-33",
+      "type" : "number-stats",
+      "title" : "Komatsu",
+      "class" : "col-12 col-md-6 col-sm-12 col-lg-3",
+      "height" : "120px",
+      "apiUrl" : "assets/charts-config/generated/untitled-dashboard/ppt-slide-1-summary-card-33.json",
+      "key" : "MISSING_BACKEND_MAPPING",
+      "useFormatStat" : true,
+      "bgColor" : "rgb(240, 240, 240)",
+      "backendMappingStatus" : "MISSING_BACKEND_MAPPING",
+      "data" : {
+        "value" : 1234567
+      },
+      "method" : "get",
+      "_originalVersion" : "1.0",
+      "_mappingSuggestion" : {
+        "description" : "This widget displays the current number of Komatsu machines in operation.",
+        "suggestedServiceName" : "machineStatusService",
+        "suggestedEndpoint" : "/api/v1/machines/komatsu/status",
+        "suggestedResponsePath" : "data[0].value",
+        "fieldDescriptions" : {
+          "Category" : "Identifies the type of machine (Komatsu).",
+          "Value" : "The numerical count of Komatsu machines currently in operation.",
+          "Series" : "Not applicable for this simple number statistic."
+        },
+        "configurationSteps" : [ "Call the machineStatusService with the endpoint /api/v1/machines/komatsu/status.", "Extract the 'Value' field from the JSON response to display the Komatsu machine count." ]
+      }
+    }, {
+      "widgetId" : "ppt-slide-1-summary-card-23",
+      "type" : "number-stats",
+      "title" : "Komatsu",
+      "class" : "col-12 col-md-6 col-sm-12 col-lg-3",
+      "height" : "120px",
+      "apiUrl" : "assets/charts-config/generated/untitled-dashboard/ppt-slide-1-summary-card-23.json",
+      "key" : "MISSING_BACKEND_MAPPING",
+      "useFormatStat" : true,
+      "bgColor" : "rgb(240, 240, 240)",
+      "backendMappingStatus" : "MISSING_BACKEND_MAPPING",
+      "data" : {
+        "value" : 1234567
+      },
+      "method" : "get",
+      "_originalVersion" : "1.0",
+      "_mappingSuggestion" : {
+        "description" : "This widget displays the current number of Komatsu machines in operation.",
+        "suggestedServiceName" : "machineStatusService",
+        "suggestedEndpoint" : "/api/v1/machines/komatsu/status",
+        "suggestedResponsePath" : "data[0].value",
+        "fieldDescriptions" : {
+          "Category" : "Identifies the type of machine (Komatsu).",
+          "Value" : "The numerical count of Komatsu machines currently in operation.",
+          "Series" : "Not applicable for this simple number statistic."
+        },
+        "configurationSteps" : [ "Call the machineStatusService with the endpoint /api/v1/machines/komatsu/status.", "Extract the 'Value' field from the JSON response to display the Komatsu machine count." ]
+      }
+    } ]
+  }, {
+    "id" : "slide-1-row-2",
+    "columns" : [ {
+      "widgetId" : "ppt-slide-1-table-18",
+      "type" : "table-generic",
+      "title" : "Machine Model",
+      "class" : "col-12 col-md-6 col-sm-12 col-lg-4",
+      "height" : "236px",
+      "apiUrl" : "assets/charts-config/generated/untitled-dashboard/ppt-slide-1-table-18.json",
+      "headerColumns" : [ {
+        "key" : "MISSING_BACKEND_MAPPING_ppt-slide-1-table-18-column-1",
+        "label" : "Mode",
+        "type" : "text",
+        "sortable" : false,
+        "backendMappingStatus" : "MISSING_BACKEND_MAPPING"
+      }, {
+        "key" : "MISSING_BACKEND_MAPPING_ppt-slide-1-table-18-column-2",
+        "label" : "Average",
+        "type" : "text",
+        "sortable" : false,
+        "backendMappingStatus" : "MISSING_BACKEND_MAPPING"
+      } ],
+      "isPagination" : true,
+      "pageSize" : 10,
+      "chartConfig" : {
+        "height" : "236px"
+      },
+      "backendMappingStatus" : "MISSING_BACKEND_MAPPING",
+      "data" : {
+        "data" : [ {
+          "MISSING_BACKEND_MAPPING_ppt-slide-1-table-18-column-1" : "Industrial Robot R700",
+          "MISSING_BACKEND_MAPPING_ppt-slide-1-table-18-column-2" : "ABB Robotics"
+        }, {
+          "MISSING_BACKEND_MAPPING_ppt-slide-1-table-18-column-1" : "CNC Milling Machine X5",
+          "MISSING_BACKEND_MAPPING_ppt-slide-1-table-18-column-2" : "Fanuc Automation"
+        }, {
+          "MISSING_BACKEND_MAPPING_ppt-slide-1-table-18-column-1" : "3D Printer ProMaker 900",
+          "MISSING_BACKEND_MAPPING_ppt-slide-1-table-18-column-2" : "Stratasys"
+        }, {
+          "MISSING_BACKEND_MAPPING_ppt-slide-1-table-18-column-1" : "Laser Cutter LX-250",
+          "MISSING_BACKEND_MAPPING_ppt-slide-1-table-18-column-2" : "Epilog Laser Systems"
+        }, {
+          "MISSING_BACKEND_MAPPING_ppt-slide-1-table-18-column-1" : "Injection Molding Machine IM-450",
+          "MISSING_BACKEND_MAPPING_ppt-slide-1-table-18-column-2" : "Bosch Rexroth"
+        } ],
+        "totalCount" : 5
+      },
+      "method" : "get",
+      "_originalVersion" : "1.0",
+      "_mappingSuggestion" : {
+        "description" : "This widget displays a table of machine models, showing their category, value (likely representing some metric), and series (potentially time-based data).",
+        "suggestedServiceName" : "machineModelsApi",
+        "suggestedEndpoint" : "/api/v1/models",
+        "suggestedResponsePath" : "data",
+        "fieldDescriptions" : {
+          "Category" : "The category of the machine model (e.g., 'Server', 'Printer').",
+          "Value" : "A numerical value representing a metric associated with the machine model (e.g., CPU usage, memory consumption).",
+          "Series" : "The time series data for this model, likely represented as timestamps and corresponding values."
+        },
+        "configurationSteps" : [ "Ensure the backend API endpoint '/api/v1/models' is accessible.", "Configure the widget to consume the JSON response from this endpoint, mapping the 'Category', 'Value', and 'Series' fields to the appropriate table columns." ]
+      }
+    } ]
+  }, {
+    "id" : "slide-1-row-3",
+    "columns" : [ {
+      "widgetId" : "ppt-slide-1-chart-1",
+      "type" : "line-chart",
+      "title" : "Line Chart",
+      "class" : "col-12 col-md-6 col-sm-12 col-lg-8",
+      "height" : "274px",
+      "apiUrl" : "assets/charts-config/generated/untitled-dashboard/ppt-slide-1-chart-1.json",
+      "dataKey" : "MISSING_BACKEND_MAPPING",
+      "categoryKey" : "MISSING_BACKEND_MAPPING",
+      "valueKey" : "MISSING_BACKEND_MAPPING",
+      "xAxis" : "MISSING_BACKEND_MAPPING",
+      "yAxis" : "MISSING_BACKEND_MAPPING",
+      "legendKey" : "MISSING_BACKEND_MAPPING",
+      "filterKey" : "MISSING_BACKEND_MAPPING",
+      "method" : "get",
+      "enableColorConsistency" : true,
+      "enableLegendClick" : false,
+      "enableLabelClick" : false,
+      "isMultiSelect" : true,
+      "chartConfig" : {
+        "tooltip" : {
+          "fields" : [ {
+            "key" : "_category",
+            "label" : "Category"
+          }, {
+            "label" : "Value",
+            "useFormatStat" : true,
+            "key" : "_value"
+          } ],
+          "autoCapitalizeKeys" : true
+        },
+        "yAxis" : {
+          "useFormatStat" : true
+        },
+        "colorSyncEnabled" : true
+      },
+      "backendMappingStatus" : "MISSING_BACKEND_MAPPING",
+      "data" : [ {
+        "MISSING_BACKEND_MAPPING" : 678
+      }, {
+        "MISSING_BACKEND_MAPPING" : 234
+      }, {
+        "MISSING_BACKEND_MAPPING" : 891
+      }, {
+        "MISSING_BACKEND_MAPPING" : 325
+      }, {
+        "MISSING_BACKEND_MAPPING" : 987
+      }, {
+        "MISSING_BACKEND_MAPPING" : 123
+      }, {
+        "MISSING_BACKEND_MAPPING" : 546
+      }, {
+        "MISSING_BACKEND_MAPPING" : 789
+      }, {
+        "MISSING_BACKEND_MAPPING" : 450
+      }, {
+        "MISSING_BACKEND_MAPPING" : 210
+      } ],
+      "_originalVersion" : "1.0",
+      "_mappingSuggestion" : {
+        "description" : "This widget displays a line chart showing trends over time for the specified category.",
+        "suggestedServiceName" : "TimeSeriesDataService",
+        "suggestedEndpoint" : "/api/v1/time_series",
+        "suggestedResponsePath" : "data",
+        "fieldDescriptions" : {
+          "MISSING_BACKEND_MAPPING" : "Represents the numerical value associated with the corresponding timestamp.",
+          "" : ""
+        },
+        "configurationSteps" : [ "Ensure the TimeSeriesDataService is running and accessible.", "Configure the chart to use the 'timestamp' field as the X-axis and the 'value' field as the Y-axis." ]
+      }
+    } ]
+  }, {
+    "id" : "slide-1-row-4",
+    "columns" : [ {
+      "widgetId" : "ppt-slide-1-table-2",
+      "type" : "table-generic",
+      "title" : "414",
+      "class" : "col-12 col-md-6 col-sm-12 col-lg-4",
+      "height" : "236px",
+      "apiUrl" : "assets/charts-config/generated/untitled-dashboard/ppt-slide-1-table-2.json",
+      "headerColumns" : [ {
+        "key" : "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-1",
+        "label" : "Units @ (Mode Price)",
+        "type" : "text",
+        "sortable" : false,
+        "backendMappingStatus" : "MISSING_BACKEND_MAPPING"
+      }, {
+        "key" : "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-2",
+        "label" : "1",
+        "type" : "number",
+        "sortable" : false,
+        "backendMappingStatus" : "MISSING_BACKEND_MAPPING"
+      }, {
+        "key" : "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-3",
+        "label" : "1",
+        "type" : "number",
+        "sortable" : false,
+        "backendMappingStatus" : "MISSING_BACKEND_MAPPING"
+      }, {
+        "key" : "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-4",
+        "label" : "1",
+        "type" : "number",
+        "sortable" : false,
+        "backendMappingStatus" : "MISSING_BACKEND_MAPPING"
+      }, {
+        "key" : "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-5",
+        "label" : "2",
+        "type" : "number",
+        "sortable" : false,
+        "backendMappingStatus" : "MISSING_BACKEND_MAPPING"
+      }, {
+        "key" : "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-6",
+        "label" : "1",
+        "type" : "number",
+        "sortable" : false,
+        "backendMappingStatus" : "MISSING_BACKEND_MAPPING"
+      }, {
+        "key" : "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-7",
+        "label" : "1",
+        "type" : "number",
+        "sortable" : false,
+        "backendMappingStatus" : "MISSING_BACKEND_MAPPING"
+      }, {
+        "key" : "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-8",
+        "label" : "1",
+        "type" : "number",
+        "sortable" : false,
+        "backendMappingStatus" : "MISSING_BACKEND_MAPPING"
+      }, {
+        "key" : "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-9",
+        "label" : "1",
+        "type" : "number",
+        "sortable" : false,
+        "backendMappingStatus" : "MISSING_BACKEND_MAPPING"
+      }, {
+        "key" : "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-10",
+        "label" : "1",
+        "type" : "number",
+        "sortable" : false,
+        "backendMappingStatus" : "MISSING_BACKEND_MAPPING"
+      }, {
+        "key" : "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-11",
+        "label" : "1",
+        "type" : "number",
+        "sortable" : false,
+        "backendMappingStatus" : "MISSING_BACKEND_MAPPING"
+      }, {
+        "key" : "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-12",
+        "label" : "19",
+        "type" : "number",
+        "sortable" : false,
+        "backendMappingStatus" : "MISSING_BACKEND_MAPPING"
+      }, {
+        "key" : "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-13",
+        "label" : "1",
+        "type" : "number",
+        "sortable" : false,
+        "backendMappingStatus" : "MISSING_BACKEND_MAPPING"
+      }, {
+        "key" : "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-14",
+        "label" : "2",
+        "type" : "number",
+        "sortable" : false,
+        "backendMappingStatus" : "MISSING_BACKEND_MAPPING"
+      }, {
+        "key" : "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-15",
+        "label" : "1",
+        "type" : "number",
+        "sortable" : false,
+        "backendMappingStatus" : "MISSING_BACKEND_MAPPING"
+      } ],
+      "isPagination" : true,
+      "pageSize" : 10,
+      "chartConfig" : {
+        "height" : "236px"
+      },
+      "backendMappingStatus" : "MISSING_BACKEND_MAPPING",
+      "data" : {
+        "data" : [ {
+          "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-1" : "High Priority - Order ID 12345",
+          "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-2" : "Medium Priority - Invoice #INV-789",
+          "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-3" : "Low Priority - Payment Batch 20231026",
+          "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-4" : "Critical - System Alert - Database Connection Lost",
+          "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-5" : "High Priority - User Login Failure - Account XYZ",
+          "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-6" : "Medium Priority - Data Sync Error - Source: CRM",
+          "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-7" : "Low Priority - Report Generation Delay - Report Name: SalesSummary",
+          "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-8" : "High Priority - Transaction Rollback - Order ID 67890",
+          "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-9" : "Medium Priority - API Request Timeout - Endpoint: CustomerData",
+          "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-10" : "Low Priority - System Log Volume Increase - Source: Application Server",
+          "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-11" : "Critical - Data Corruption Detected - Table: CustomerProfiles",
+          "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-12" : "High Priority - Security Alert - Suspicious Login Attempt",
+          "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-13" : "Medium Priority - Performance Degradation - Query: ProductSearch",
+          "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-14" : "Low Priority - Configuration Change - Setting: CacheTTL",
+          "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-15" : "High Priority - Failed Job Execution - Job ID: JOB-4567"
+        }, {
+          "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-1" : "Medium Priority - Invoice #INV-801",
+          "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-2" : "Low Priority - Payment Batch 20231027",
+          "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-3" : "High Priority - System Alert - Disk Space Low",
+          "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-4" : "Medium Priority - Data Sync Error - Source: ERP",
+          "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-5" : "Low Priority - Report Generation Delay - Report Name: InventoryReport",
+          "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-6" : "High Priority - Transaction Rollback - Order ID 98765",
+          "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-7" : "Medium Priority - API Request Timeout - Endpoint: ProductCatalog",
+          "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-8" : "Low Priority - System Log Volume Increase - Source: Web Server",
+          "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-9" : "Critical - Data Corruption Detected - Table: OrderDetails",
+          "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-10" : "High Priority - Security Alert - Brute Force Attack Attempt",
+          "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-11" : "Medium Priority - Performance Degradation - Query: CustomerSearch",
+          "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-12" : "Low Priority - Configuration Change - Setting: MaxConnections",
+          "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-13" : "High Priority - Failed Job Execution - Job ID: JOB-8901",
+          "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-14" : "Medium Priority - User Login Failure - Account ABC",
+          "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-15" : "Low Priority - Data Sync Error - Source: MarketingAutomation"
+        }, {
+          "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-1" : "Critical - System Alert - Network Connectivity Lost",
+          "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-2" : "High Priority - Transaction Rollback - Order ID 34567",
+          "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-3" : "Medium Priority - Data Sync Error - Source: ShippingSystem",
+          "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-4" : "Low Priority - Report Generation Delay - Report Name: CustomerActivity",
+          "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-5" : "High Priority - User Login Failure - Account DEF",
+          "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-6" : "Medium Priority - API Request Timeout - Endpoint: PaymentGateway",
+          "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-7" : "Low Priority - System Log Volume Increase - Source: MonitoringAgent",
+          "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-8" : "Critical - Data Corruption Detected - Table: Products",
+          "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-9" : "High Priority - Security Alert - SQL Injection Attempt",
+          "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-10" : "Medium Priority - Performance Degradation - Query: OrderSearch",
+          "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-11" : "Low Priority - Configuration Change - Setting: SessionTimeout",
+          "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-12" : "High Priority - Failed Job Execution - Job ID: JOB-2345",
+          "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-13" : "Medium Priority - Data Sync Error - Source: InventoryManagement",
+          "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-14" : "Low Priority - System Alert - High CPU Utilization",
+          "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-15" : "Critical - Database Backup Failure"
+        }, {
+          "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-1" : "Medium Priority - Invoice #INV-9012",
+          "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-2" : "Low Priority - Payment Batch 20231028",
+          "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-3" : "High Priority - System Alert - Memory Leak Detected",
+          "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-4" : "Medium Priority - Data Sync Error - Source: WarehouseManagement",
+          "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-5" : "Low Priority - Report Generation Delay - Report Name: CustomerSegmentation",
+          "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-6" : "High Priority - Transaction Rollback - Order ID 78901",
+          "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-7" : "Medium Priority - API Request Timeout - Endpoint: ShippingAPI",
+          "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-8" : "Low Priority - System Log Volume Increase - Source: Application Logs",
+          "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-9" : "Critical - Data Corruption Detected - Table: Transactions",
+          "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-10" : "High Priority - Security Alert - Suspicious User Activity",
+          "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-11" : "Medium Priority - Performance Degradation - Query: ProductDetails",
+          "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-12" : "Low Priority - Configuration Change - Setting: RetryInterval",
+          "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-13" : "High Priority - Failed Job Execution - Job ID: JOB-6789",
+          "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-14" : "Medium Priority - User Login Failure - Account GHI",
+          "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-15" : "Low Priority - Data Sync Error - Source: CRM"
+        }, {
+          "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-1" : "Low Priority - Payment Batch 20231029",
+          "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-2" : "Critical - System Alert - Database Replication Issue",
+          "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-3" : "Medium Priority - Data Sync Error - Source: POS Systems",
+          "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-4" : "Low Priority - Report Generation Delay - Report Name: SalesTrends",
+          "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-5" : "High Priority - User Login Failure - Account JKL",
+          "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-6" : "Medium Priority - API Request Timeout - Endpoint: OrderAPI",
+          "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-7" : "Low Priority - System Log Volume Increase - Source: MonitoringService",
+          "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-8" : "Critical - Data Corruption Detected - Table: Inventory",
+          "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-9" : "High Priority - Security Alert - DDoS Attack Attempt",
+          "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-10" : "Medium Priority - Performance Degradation - Query: CustomerOrders",
+          "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-11" : "Low Priority - Configuration Change - Setting: MaxRetries",
+          "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-12" : "High Priority - Failed Job Execution - Job ID: JOB-3456",
+          "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-13" : "Medium Priority - Data Sync Error - Source: MarketingAutomation",
+          "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-14" : "Low Priority - System Alert - High Memory Usage",
+          "MISSING_BACKEND_MAPPING_ppt-slide-1-table-2-column-15" : "Critical - Database Connection Timeout"
+        } ]
+      },
+      "method" : "get",
+      "_originalVersion" : "1.0",
+      "_mappingSuggestion" : {
+        "description" : "This widget displays a table of category data with associated values and series information.",
+        "suggestedServiceName" : "categoryDataService",
+        "suggestedEndpoint" : "/api/v1/categories",
+        "suggestedResponsePath" : "data",
+        "fieldDescriptions" : {
+          "Category" : "The name or identifier of the category.",
+          "Value" : "A numerical value associated with the category.",
+          "Series" : "The series to which this category belongs (e.g., 'Sales', 'Units')."
+        },
+        "configurationSteps" : [ "Ensure the backend API endpoint '/api/v1/categories' is accessible and returns data in a JSON format suitable for table rendering.", "Configure the dashboard widget to consume the API endpoint and map the returned data fields to the corresponding columns in the table." ]
+      }
+    } ]
+  } ],
+  "demoMode" : true,
+  "demoMissingMappings" : [ "ppt-slide-1-kpi-card-21", "ppt-slide-1-kpi-card-24", "ppt-slide-1-kpi-card-25", "ppt-slide-1-summary-card-20", "ppt-slide-1-kpi-card-32", "ppt-slide-1-kpi-card-29", "ppt-slide-1-kpi-card-30", "ppt-slide-1-kpi-card-22", "ppt-slide-1-kpi-card-31", "ppt-slide-1-kpi-card-27", "ppt-slide-1-kpi-card-28", "ppt-slide-1-kpi-card-26", "ppt-slide-1-summary-card-19", "ppt-slide-1-summary-card-37", "ppt-slide-1-summary-card-35", "ppt-slide-1-summary-card-34", "ppt-slide-1-summary-card-36", "ppt-slide-1-summary-card-33", "ppt-slide-1-summary-card-23", "ppt-slide-1-table-18", "ppt-slide-1-chart-1", "ppt-slide-1-table-2" ]
+}

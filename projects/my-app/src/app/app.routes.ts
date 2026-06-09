@@ -10,7 +10,7 @@ import { ChatComponent } from '@shared-lib/global-components/chat/chat.component
 export const routes: Routes = [
   {
     path: '',
-    redirectTo: 'all-chart-1',
+    redirectTo: 'revenue',
     pathMatch: 'full',
   },
 
@@ -19,6 +19,23 @@ export const routes: Routes = [
     component: DashboardComponent,
     canActivate: [AuthGuard],
     data: { configFile: 'dashboard-config.json' },
+  },
+  {
+    path: 'generated/:dashboardSlug',
+    component: DashboardComponent,
+    canActivate: [AuthGuard],
+  },
+   {
+    path: 'revenue',
+    component: DashboardComponent,
+    canActivate: [AuthGuard],
+    data: { configFile: 'PAT/revenue.json' },
+  },
+   {
+    path: 'screen-1',
+    component: DashboardComponent,
+    canActivate: [AuthGuard],
+    data: { configFile: 'PAT/screen-1.json' },
   },
   {
     path: 'all-charts',
@@ -31,6 +48,33 @@ export const routes: Routes = [
     canActivate: [AuthGuard],
     data: { configFile: 'all-chart-1.json' },
   },
+  {
+    path: 'customer_view',
+    component: DashboardComponent,
+    canActivate: [AuthGuard],
+    data: { configFile: 'PAT/customer_view.json' },
+  },
+   {
+    path: 'customer_view_2',
+    component: DashboardComponent,
+    canActivate: [AuthGuard],
+    data: { configFile: 'PAT/customer_view_2.json' },
+  },
+   {
+    path: 'table',
+    component: DashboardComponent,
+    canActivate: [AuthGuard],
+    data: { configFile: 'PAT/table.json' },
+  },
+  {
+    path: 'stack-bar',
+    component: DashboardComponent,
+    canActivate: [AuthGuard],
+    data: { configFile: 'PAT/stack-bar.json' },
+  },
+
+
+
   {
     path: 'all-chart-2',
     component: DashboardComponent,
@@ -100,11 +144,43 @@ export const routes: Routes = [
     data: { configFile: 'chat-config.json' },
   },
   {
-    path: ':slug',
+    path: 'login',
     component: DashboardComponent,
     canActivate: [AuthGuard],
-    data: { configSource: 'self-service-local' },
+    data: { configFile: 'PAT/login_page.json' },
   },
+   {
+    path: 'oem_positioning',
+    component: DashboardComponent,
+    canActivate: [AuthGuard],
+    data: { configFile: 'PAT/oem_positioning.json' },
+  },
+  {
+    path: 'confer',
+    component: DashboardComponent,
+    canActivate: [AuthGuard],
+    data: { configFile: 'PAT/confer.json' },
+  },
+  {
+    path: 'configuration',
+    component: DashboardComponent,
+    canActivate: [AuthGuard],
+    data: { configFile: 'PAT/configuration.json' },
+  },
+   {
+    path: 'scatter',
+    component: DashboardComponent,
+    canActivate: [AuthGuard],
+    data: { configFile: 'PAT/scatter.json' },
+  },
+{
+    path: 'sales-overview',
+    component: DashboardComponent,
+    canActivate: [AuthGuard],
+    data: { configFile: 'generated/sales-overview.json' },
+  },
+
+
   {
     path: '**',
     redirectTo: 'all-chart-1',

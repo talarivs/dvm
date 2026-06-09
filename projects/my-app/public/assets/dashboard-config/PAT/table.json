@@ -1,0 +1,253 @@
+﻿{
+  "dashboard-name": "Pricing Analytics Home page",
+  "filters": {
+    "apiUrl": "spriced/platform",
+    "functionName": "BomFilterService",
+    "version": "1.0",
+    "defaultRequestData": {
+      "uuid": null
+    },
+    "content": [
+      {
+        "name": "MACHINE MODEL",
+        "key": "machine_model",
+        "options": "machine_model",
+        "type": "dropdown",
+        "isMultiSelect": true,
+        "isfirstOptionDefault": false,
+        "isQueryParam": false
+      },
+      {
+        "name": "DESIGN CONFIG, CPL",
+        "key": "config",
+        "options": "config",
+        "type": "dropdown",
+        "isMultiSelect": false,
+        "isfirstOptionDefault": true,
+        "isQueryParam": false
+      },
+      {
+        "name": "Country of Operation",
+        "key": "country",
+        "options": "country_of_operation",
+            "type": "dropdown",
+            "isMultiSelect": false,
+            "isfirstOptionDefault": false,
+        "isQueryParam": false
+      },
+      {
+        "name": "Engine build",
+        "key": "engine_build",
+        "options": "engine_build",
+        "type": "dropdown",
+        "isMultiSelect": false,
+        "isfirstOptionDefault": false,
+        "isQueryParam": false
+      },
+      {
+        "name": "Transaction Date",
+        "key": "serial_external_year",
+        "options": "transaction_date",
+        "type": "dropdown",
+        "isMultiSelect": false,
+        "isfirstOptionDefault": false,
+        "isQueryParam": false
+      },
+      {
+        "name": "Customer Name",
+        "key": "customer_name",
+        "options": "customer_name",
+        "type": "dropdown",
+        "isMultiSelect": false,
+        "isfirstOptionDefault": false,
+        "isQueryParam": false
+      },
+      {
+        "name": "ESN",
+        "key": "esn",
+        "options": "esn",
+        "type": "dropdown",
+        "isMultiSelect": false,
+        "isfirstOptionDefault": false,
+        "isQueryParam": false
+      }
+    ]
+  },
+  "pageContent": [
+    {
+      "id": "row1",
+      "columns": [
+        {
+          "widgetId": "widget-bom-pivot-table",
+          "type": "config-driven-super-table",
+          "title": "",
+          "class": "col-12",
+          "height": "75vh",
+          "tableHeight": "70vh",
+          "rowHeight": 32,
+          "headerRowHeight": 36,
+          "apiUrl": "spriced/platform",
+           "functionName": "BomPivotService",
+           "defaultRequestData": {
+               "config":"D593006CX03"
+        
+              
+            },
+             "version": "1.0",
+          "method": "post",
+          "rowsPath": "responseList.0.bom",
+          "bomPivotEnabled": true,
+          "editable": false,
+          "freezePane": {
+            "leftColumns": 3
+          },
+          "drillDown": {
+            "enabled": true,
+            "childKey": "children",
+            "rowIdKey": "id",
+            "toggleColumnKey": "ecc_code",
+            "defaultExpandedLevel": 0
+          },
+          "rowGrouping": {
+            "enabled": true,
+            "labelColumnKey": "design_config",
+            "groupBy": [
+              { "key": "design_config", "label": "DESIGN CONFIG" }
+            ]
+          },
+          "columnGroups": [
+            {
+              "label": "Date[Calendar Month]",
+              "children": [
+                {
+                  "label": "February 2025",
+                  "children": [
+                    {
+                      "label": "HENDERSON CO MRC",
+                      "children": [
+                        {
+                          "label": "00800541|32244",
+                          "columns": ["feb_32244_qty", "feb_32244_price"]
+                        },
+                        {
+                          "label": "00800541|32471",
+                          "columns": ["feb_32471_qty", "feb_32471_price"]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "label": "January 2025",
+                  "children": [
+                    {
+                      "label": "HENDERSON CO MRC",
+                      "children": [
+                        {
+                          "label": "33168433|31334",
+                          "columns": ["jan_31334_qty", "jan_31334_price"]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "label": "May 2025",
+                  "children": [
+                    {
+                      "label": "HENDERSON CO MRC",
+                      "children": [
+                        {
+                          "label": "33199257|32415",
+                          "columns": ["may_32415_qty", "may_32415_price"]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "columns": [
+            {
+              "key": "design_config",
+              "label": "DESIGN CONFIG",
+              "width": 180,
+              "type": "text",
+              "sticky": "left"
+            },
+            {
+              "key": "ecc_code",
+              "label": "ecc_code",
+              "width": 110,
+              "type": "text",
+              "sticky": "left",
+              "drillDownToggle": true
+            },
+           
+            {
+              "key": "feb_32244_qty",
+              "label": "Sum of [SumQuantity]",
+              "width": 155,
+              "type": "number",
+              "align": "right"
+            },
+            {
+              "key": "feb_32244_price",
+              "label": "Extended Price by PN",
+              "width": 165,
+              "type": "number",
+              "align": "right"
+            },
+            {
+              "key": "feb_32471_qty",
+              "label": "Sum of [SumQuantity]",
+              "width": 155,
+              "type": "number",
+              "align": "right"
+            },
+            {
+              "key": "feb_32471_price",
+              "label": "Extended Price by PN",
+              "width": 165,
+              "type": "number",
+              "align": "right"
+            },
+            {
+              "key": "jan_31334_qty",
+              "label": "Sum of [SumQuantity]",
+              "width": 155,
+              "type": "number",
+              "align": "right"
+            },
+            {
+              "key": "jan_31334_price",
+              "label": "Extended Price by PN",
+              "width": 165,
+              "type": "number",
+              "align": "right"
+            },
+            {
+              "key": "may_32415_qty",
+              "label": "Sum of [SumQuantity]",
+              "width": 155,
+              "type": "number",
+              "align": "right"
+            },
+            {
+              "key": "may_32415_price",
+              "label": "Extended Price by PN",
+              "width": 165,
+              "type": "number",
+              "align": "right"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+      
+    
+  
+

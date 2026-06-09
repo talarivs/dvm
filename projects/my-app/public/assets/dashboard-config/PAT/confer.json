@@ -1,0 +1,52 @@
+{
+ "screenFloating": false,
+ "dashboard-name": "CMI Revenue Trend",
+    "  filters": {
+                "apiUrl": "",
+                "content": []
+            },
+            "pageContent": [
+                {
+                    "id": "row1",
+                    "columns": [
+                        {
+                            "widgetId": "widget-horizontal-bar",
+                            "type": "horizontal-bar-chart",
+                            "title": "China OEM's",
+                            "class": "col-12 col-md-12 col-sm-12 col-lg-12",
+                            "apiUrl": "/spriced/platform",
+                            "method": "post",
+                            "headers": {
+                                "X-TENANT-ID": "tenantA"
+                            },
+                            "chartConfig": {
+                                "variant": "sales-opportunity",
+                                "categoryKey": "serial_external_country",
+                                "currentSalesKey": "price_usd",
+                                "listPriceKey": "list_price_usd",
+                                "currentSalesLabel": "Current Sales",
+                                "simulatedOpportunityLabel": "Simulated\nOpp. ($)",
+                                "aggregateLabel": "Aggregate\nOpp.",
+                                "yAxisName": "Regional\nSales ($M)",
+                                "currentSalesColor": "#005f8f",
+                                "simulatedOpportunityColor": "#718d16",
+                                "aggregateColor": "#ffc000",
+                                "gridLeft": 270,
+                                "gridRight": 28,
+                                "gridTop": 30,
+                                "gridBottom": 24,
+                                "barWidth": 86,
+                                "axisFontSize": 18,
+                                "valueFontSize": 20
+                            },
+                            "height": "230px",
+                            "functionName": "price_estimator_graph",
+                            "version": "1.0"
+                        }
+                    ]
+                }
+            ]
+        }
+ 
+ 
+

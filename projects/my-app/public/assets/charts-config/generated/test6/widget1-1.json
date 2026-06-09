@@ -1,0 +1,31 @@
+[ {
+  "category" : "New Business",
+  "value" : 325
+}, {
+  "category" : "Existing Customer - Small",
+  "value" : 789
+}, {
+  "category" : "Existing Customer - Medium",
+  "value" : 123
+}, {
+  "category" : "Existing Customer - Large",
+  "value" : 901
+}, {
+  "category" : "Strategic Accounts",
+  "value" : 456
+}, {
+  "category" : "New Business",
+  "value" : 187
+}, {
+  "category" : "Existing Customer - Small",
+  "value" : 632
+}, {
+  "category" : "Existing Customer - Medium",
+  "value" : 298
+}, {
+  "category" : "Strategic Accounts",
+  "value" : 815
+}, {
+  "category" : "New Business",
+  "value" : 500
+} ]

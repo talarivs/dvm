@@ -1,0 +1,13 @@
+{
+  "region" : [ "North America", "Europe", "Asia Pacific", "Latin America", "EMEA", "Africa" ],
+  "dbu_ebu_direct" : [ "Yes", "No", "Partial", "Unknown" ],
+  "engine_model_1" : [ "Model A", "Model B", "Model C", "Model D", "Model E", "Model F" ],
+  "cert_ps" : [ "PS Certified", "PS Pending", "PS Non-Certified", "PS Exempt", "PS In Progress", "PS N/A" ],
+  "application_id" : [ "Retail Banking", "Investment Banking", "Corporate Finance", "Wealth Management", "Private Client", "Treasury" ],
+  "sub_segment" : [ "SMB", "Enterprise", "Mid Market", "High Net Worth", "Ultra High Net Worth", "Government" ],
+  "dropdown_customer_category_filter" : [ "Commercial", "Retail", "Investment", "Personal", "Mixed", "Other" ],
+  "customer_name" : [ "Acme Corp", "Beta Industries", "Gamma Solutions", "Delta Group", "Epsilon Technologies", "Zeta Enterprises" ],
+  "customer_spec" : [ "Standard", "Premium", "Custom", "Complex", "Simple", "Advanced" ],
+  "aex_24_23" : [ "High", "Medium", "Low", "N/A", "Significant", "Minimal" ],
+  "pivot_filter" : [ "2023", "2024", "2025", "2026", "2027", "Rolling" ]
+}

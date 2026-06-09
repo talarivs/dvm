@@ -1,0 +1,455 @@
+Self-Service Visualization 
+Dashboard Flow & Backend API Integration Plan 
+Purpose 
+This document describes the complete end-to-end workflow of the Self-Service Visualization 
+module and identifies all locations where the current browser-based persistence mechanism 
+must be replaced with backend REST API integrations. 
+The current implementation is a Proof of Concept (POC) that relies entirely on browser 
+localStorage. The only existing backend-related functionality is the placeholder DEAM 
+synchronization method (syncToDeam()). 
+ 
+1. Module Overview 
+The Self-Service Visualization module is driven by the following state variable: 
+viewMode: 'data' | 'charts' | 'dashboards' 
+ 
+The application consists of three primary builders: 
+1.​ Data Builder 
+2.​ Chart Builder 
+3.​ Dashboard Builder 
+ 
+2. Application Workflow 
+2.1 Data Builder 
+Step 1: Upload Data 
+UI Components 
+
+
+●​ File Upload Control 
+●​ CSV Upload Support 
+●​ Excel Upload Support (.xlsx) 
+Current Processing 
+Handled by: 
+onFileSelected() 
+ 
+Responsibilities: 
+●​ Reads file using FileReader 
+●​ Parses CSV files through parseCsvRows() 
+●​ Dynamically imports XLSX library for Excel files 
+●​ Stores dataset entirely in browser memory 
+ 
+Step 2: Computations 
+Features 
+●​ Computed Columns 
+●​ Row Filters 
+●​ Custom Aggregations 
+●​ Computation Library 
+●​ Sync to DEAM 
+Main Handlers 
+addComputedColumn() 
+addCustomAggregation() 
+onRowFilterChange() 
+applyLibraryEntry() 
+syncToDeam() 
+ 
+ 
+2.2 Chart Builder 
+Step 1: Chart Selection 
+Features 
+
+
+●​ Chart Type Selection 
+●​ Saved Chart Management 
+Main Handlers 
+loadChartTypes() 
+loadSavedChart() 
+deleteSavedChart() 
+ 
+ 
+Step 2: Data Mapping 
+Features 
+●​ X-Axis Mapping 
+●​ Y-Axis Mapping 
+●​ Category Mapping 
+●​ Value Mapping 
+●​ Series Mapping 
+●​ Sorting 
+●​ Top N 
+●​ Date Granularity 
+●​ Tooltips 
+●​ Comparison Columns 
+Main Handlers 
+onMappingChange() 
+onAggregationChange() 
+onChartOptionsChange() 
+ 
+ 
+Step 3: Formatting & Styling 
+Features 
+●​ Chart Title 
+●​ Color Palettes 
+●​ Legends 
+●​ Labels 
+●​ Axis Settings 
+●​ Number Formatting 
+●​ Tooltip Configuration 
+●​ KPI Formatting 
+●​ Table Styling 
+
+
+Main Handlers 
+onStyleChange() 
+resetStyle() 
+applyTooltipPreset() 
+ 
+ 
+Step 4: Save & Publish 
+Features 
+●​ Publish Filter Keys 
+●​ Listener Chart Configuration 
+●​ Save Chart 
+●​ Update Chart 
+●​ Add to Dashboard 
+Main Handlers 
+saveChart() 
+addActiveChartToDashboard() 
+ 
+ 
+2.3 Dashboard Builder 
+Step 1: Dashboard Setup 
+Features 
+●​ Dashboard Naming 
+●​ Grid Layout Configuration 
+Main Handlers 
+onDashboardNameChange() 
+setDashboardColumns() 
+ 
+ 
+Step 2: Dashboard Components 
+Features 
+●​ Saved Chart Gallery 
+●​ Add Charts to Dashboard 
+
+
+Main Handler 
+addChartToDashboard() 
+ 
+ 
+Step 3: Global Filters 
+Features 
+●​ Single Select Filters 
+●​ Multi Select Filters 
+●​ Cascading Filters 
+Main Handlers 
+addGlobalFilter() 
+removeGlobalFilter() 
+onGlobalFilterChange() 
+ 
+ 
+Step 4: Layout & Publishing 
+Features 
+●​ Drag & Reorder 
+●​ Card Span Management 
+●​ Listener Configuration 
+●​ Cross Filtering 
+●​ Save Dashboard 
+●​ Publish Dashboard 
+●​ Unpublish Dashboard 
+Main Handlers 
+moveDashboardItem() 
+setCardSpan() 
+setItemFilterKey() 
+toggleItemListener() 
+saveDashboard() 
+publishDashboard() 
+unpublishDashboard() 
+ 
+Saved Dashboard Operations 
+loadSavedDashboard() 
+deleteSavedDashboard() 
+
+
+ 
+ 
+3. Current Persistence Architecture 
+The application currently uses browser localStorage for all persistence. 
+Storage Domains 
+Storage Key 
+Purpose 
+dvm.selfService.savedCharts 
+Saved Chart Configurations 
+dvm.selfService.savedDashboards 
+Saved Dashboards 
+dvm.selfService.dashboardDraft 
+Dashboard Draft Autosave 
+dvm.selfService.datasetFormulas 
+Dataset Formulas & 
+Aggregations 
+dvm.selfService.computationLibrary 
+Computation Library 
+Initialization 
+During application startup: 
+ngOnInit() 
+ 
+loads all localStorage-backed entities. 
+ 
+4. Backend Integration Requirements 
+4.1 Dataset Management APIs 
+Problem 
+Datasets currently remain inside the browser and are embedded into chart definitions. 
+
+
+Required Endpoints 
+Upload Dataset 
+POST /api/dvm/self-service/datasets 
+ 
+Response: 
+{ 
+  "datasetId": "123", 
+  "fileName": "sales.csv", 
+  "columns": [], 
+  "rowCount": 10000, 
+  "previewRows": [] 
+} 
+ 
+ 
+Dataset Preview 
+GET /api/dvm/self-service/datasets/{datasetId}/preview 
+ 
+ 
+Dataset Paging 
+GET /api/dvm/self-service/datasets/{datasetId}/rows 
+ 
+Parameters: 
+offset 
+limit 
+ 
+ 
+Delete Dataset 
+DELETE /api/dvm/self-service/datasets/{datasetId} 
+ 
+ 
+4.2 DEAM Synchronization 
+Current State 
+Only a placeholder implementation exists. 
+
+
+Required Endpoint 
+POST /api/deam/upload 
+ 
+Example Payload: 
+{ 
+  "fileName": "sales.csv", 
+  "columns": [], 
+  "rowCount": 1234, 
+  "computedColumns": [], 
+  "customAggregations": [], 
+  "rowFilter": "Revenue > 50000", 
+  "timestamp": "2026-06-04T10:00:00Z" 
+} 
+ 
+ 
+4.3 Dataset Formula Management 
+Required Endpoints 
+Retrieve Formulas 
+GET /api/dvm/self-service/datasets/{datasetId}/formulas 
+ 
+Update Formulas 
+PUT /api/dvm/self-service/datasets/{datasetId}/formulas 
+ 
+ 
+4.4 Computation Library Management 
+Required Endpoints 
+Get Library 
+GET /api/dvm/self-service/computation-library 
+ 
+Create Entry 
+
+
+POST /api/dvm/self-service/computation-library 
+ 
+Update Entry 
+PUT /api/dvm/self-service/computation-library/{id} 
+ 
+Delete Entry 
+DELETE /api/dvm/self-service/computation-library/{id} 
+ 
+Get Version History 
+GET /api/dvm/self-service/computation-library/{id}/versions 
+ 
+Restore Version 
+POST /api/dvm/self-service/computation-library/{id}/versions/{versionIndex}/restore 
+ 
+ 
+5. Chart Builder Backend APIs 
+Chart Type Registry 
+Required Endpoint 
+GET /api/dvm/self-service/chart-types 
+ 
+Purpose: 
+●​ Dynamic chart catalog management 
+●​ No UI redeployment required for new chart types 
+ 
+Saved Charts CRUD 
+List Charts 
+
+
+GET /api/dvm/self-service/charts 
+ 
+Get Chart 
+GET /api/dvm/self-service/charts/{id} 
+ 
+Create Chart 
+POST /api/dvm/self-service/charts 
+ 
+Update Chart 
+PUT /api/dvm/self-service/charts/{id} 
+ 
+Delete Chart 
+DELETE /api/dvm/self-service/charts/{id} 
+ 
+Important Change 
+Replace embedded datasets inside chart payloads with: 
+{ 
+  "datasetId": "123" 
+} 
+ 
+ 
+6. Dashboard Builder Backend APIs 
+Dashboard Draft Autosave 
+Retrieve Draft 
+GET /api/dvm/self-service/dashboards/draft 
+ 
+Save Draft 
+PUT /api/dvm/self-service/dashboards/draft 
+
+
+ 
+Recommendation: 
+●​ Debounce requests by 500ms 
+●​ Use optimistic UI updates 
+ 
+Saved Dashboard CRUD 
+List Dashboards 
+GET /api/dvm/self-service/dashboards 
+ 
+Get Dashboard 
+GET /api/dvm/self-service/dashboards/{id} 
+ 
+Create Dashboard 
+POST /api/dvm/self-service/dashboards 
+ 
+Update Dashboard 
+PUT /api/dvm/self-service/dashboards/{id} 
+ 
+Delete Dashboard 
+DELETE /api/dvm/self-service/dashboards/{id} 
+ 
+ 
+Dashboard Publishing Workflow 
+Publish Dashboard 
+POST /api/dvm/self-service/dashboards/{id}/publish 
+ 
+Response: 
+{ 
+
+
+  "publishedAt": "2026-06-04T12:00:00Z" 
+} 
+ 
+Unpublish Dashboard 
+POST /api/dvm/self-service/dashboards/{id}/unpublish 
+ 
+Purpose: 
+●​ Audit Logging 
+●​ ACL Updates 
+●​ Cache Refresh 
+●​ Publication Lifecycle Management 
+ 
+7. Cross-Cutting Technical Requirements 
+Authentication 
+●​ Use existing Keycloak authentication. 
+●​ Ensure all requests pass through the current HTTP Interceptor. 
+ 
+Environment Configuration 
+Use: 
+environment.URL 
+ 
+Do not hardcode API URLs. 
+ 
+Angular Service Architecture 
+Create dedicated services: 
+SelfServiceDatasetService 
+
+
+SelfServiceChartService 
+SelfServiceDashboardService 
+SelfServiceComputationLibraryService 
+ 
+Components should never directly use HttpClient. 
+ 
+Data Migration Strategy 
+Implement a one-time migration process: 
+1.​ Check localStorage. 
+2.​ Call backend GET endpoint. 
+3.​ If backend is empty: 
+○​ Upload local data. 
+4.​ Clear localStorage after successful migration. 
+ 
+Error Handling 
+Continue using: 
+this.errorMessage 
+this.saveMessage 
+ 
+Map API failures using: 
+●​ HTTP Interceptors 
+●​ Service-level catchError handlers 
+ 
+Write Strategy 
+Optimistic Updates 
+Recommended for: 
+●​ Dashboard Layout Changes 
+●​ Card Movement 
+
+
+●​ Span Updates 
+●​ Listener Configuration 
+Pessimistic Updates 
+Recommended for: 
+●​ Save Chart 
+●​ Save Dashboard 
+●​ Publish Dashboard 
+●​ Delete Chart 
+●​ Delete Dashboard 
+ 
+8. Integration Checklist 
+Data Builder 
+●​ Dataset Upload API Integration 
+●​ DEAM Sync API Integration 
+●​ Dataset Formula Retrieval 
+●​ Dataset Formula Persistence 
+●​ Computation Library APIs 
+●​ Formula Version Restore API 
+Chart Builder 
+●​ Chart Type Registry API 
+●​ Saved Charts Retrieval 
+●​ Create Chart API 
+●​ Update Chart API 
+●​ Delete Chart API 
+Dashboard Builder 
+●​ Draft Retrieval API 
+●​ Draft Persistence API 
+●​ Saved Dashboards Retrieval 
+●​ Create Dashboard API 
+●​ Update Dashboard API 
+
+
+●​ Delete Dashboard API 
+●​ Publish Dashboard API 
+●​ Unpublish Dashboard API 
+ 
+Conclusion 
+The Self-Service Visualization module currently functions as a browser-only Proof of Concept. 
+To support enterprise-scale usage, all localStorage-based persistence must be migrated to 
+backend REST services. The proposed architecture introduces dedicated APIs for datasets, 
+formulas, computation libraries, charts, dashboards, drafts, and publishing workflows while 
+preserving the existing user experience and component structure. 
+ 

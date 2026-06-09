@@ -37,7 +37,7 @@ export function getSelfServiceChatApiUrl(): string {
     }
   }
 
-  return buildSelfServiceApiUrl('/ppt-dashboard/generate');
+  return buildSelfServiceApiUrl('/spriced/platform/ppt-dashboard/generate');
 }
 
 export function unwrapArray<T>(response: unknown, keys: string[] = ['items', 'data', 'results', 'charts', 'dashboards']): T[] {

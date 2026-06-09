@@ -1,0 +1,43 @@
+{
+  "customer_view" : [ {
+    "serial8" : "Category A",
+    "engine_model" : "Series 1",
+    "price_usd" : 120
+  }, {
+    "serial8" : "Category A",
+    "engine_model" : "Series 2",
+    "price_usd" : 145
+  }, {
+    "serial8" : "Category B",
+    "engine_model" : "Series 1",
+    "price_usd" : 85
+  }, {
+    "serial8" : "Category B",
+    "engine_model" : "Series 2",
+    "price_usd" : 110
+  }, {
+    "serial8" : "Category C",
+    "engine_model" : "Series 1",
+    "price_usd" : 143
+  }, {
+    "serial8" : "Category C",
+    "engine_model" : "Series 2",
+    "price_usd" : 168
+  }, {
+    "serial8" : "Category D",
+    "engine_model" : "Series 1",
+    "price_usd" : 67
+  }, {
+    "serial8" : "Category D",
+    "engine_model" : "Series 2",
+    "price_usd" : 92
+  }, {
+    "serial8" : "Category E",
+    "engine_model" : "Series 1",
+    "price_usd" : 98
+  }, {
+    "serial8" : "Category E",
+    "engine_model" : "Series 2",
+    "price_usd" : 123
+  } ]
+}

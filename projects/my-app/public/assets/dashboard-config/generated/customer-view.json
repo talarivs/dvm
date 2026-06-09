@@ -1,0 +1,312 @@
+{
+  "dashboard-name" : "Customer View",
+  "filters" : {
+    "apiUrl" : "/spriced/platform/bom_screen_level/dynamic_filter",
+    "method" : "post",
+    "defaultRequestData" : {
+      "uuid" : null
+    },
+    "headers" : { },
+    "content" : [ {
+      "name" : "Brand",
+      "key" : "brand",
+      "options" : "brand",
+      "type" : "dropdown",
+      "isMultiSelect" : true,
+      "isfirstOptionDefault" : false,
+      "defaultRequestData" : {
+        "uuid" : null
+      },
+      "headers" : {
+        "X-TENANT-ID" : "tenantA"
+      },
+      "isQueryParam" : false
+    }, {
+      "name" : "Machine Model",
+      "key" : "pdl_machine_model",
+      "options" : "pdl_machine_model",
+      "type" : "dropdown",
+      "isMultiSelect" : true,
+      "isfirstOptionDefault" : false,
+      "defaultRequestData" : {
+        "uuid" : null
+      },
+      "headers" : {
+        "X-TENANT-ID" : "tenantA"
+      },
+      "isQueryParam" : false
+    }, {
+      "name" : "Region",
+      "key" : "org2_region",
+      "options" : "org2_region",
+      "type" : "dropdown",
+      "isMultiSelect" : true,
+      "isfirstOptionDefault" : false,
+      "defaultRequestData" : {
+        "uuid" : null
+      },
+      "headers" : {
+        "X-TENANT-ID" : "tenantA"
+      },
+      "isQueryParam" : false
+    }, {
+      "name" : "HP",
+      "key" : "pdl_hp",
+      "options" : "pdl_hp",
+      "type" : "dropdown",
+      "isMultiSelect" : true,
+      "isfirstOptionDefault" : false,
+      "defaultRequestData" : {
+        "uuid" : null
+      },
+      "headers" : {
+        "X-TENANT-ID" : "tenantA"
+      },
+      "isQueryParam" : false
+    }, {
+      "name" : "Country",
+      "key" : "serial_external_country",
+      "options" : "serial_external_country",
+      "type" : "dropdown",
+      "isMultiSelect" : true,
+      "defaultValue" : "Canada",
+      "isfirstOptionDefault" : true,
+      "defaultRequestData" : {
+        "uuid" : null
+      },
+      "headers" : {
+        "X-TENANT-ID" : "tenantA"
+      },
+      "isQueryParam" : false
+    }, {
+      "name" : "Cert",
+      "key" : "pdl_certification",
+      "options" : "pdl_certification",
+      "type" : "dropdown",
+      "isMultiSelect" : true,
+      "isfirstOptionDefault" : false,
+      "defaultRequestData" : {
+        "uuid" : null
+      },
+      "headers" : {
+        "X-TENANT-ID" : "tenantA"
+      },
+      "isQueryParam" : false
+    }, {
+      "name" : "Customer",
+      "key" : "customer_name",
+      "options" : "customer_name",
+      "type" : "dropdown",
+      "isMultiSelect" : true,
+      "defaultValue" : "SMS EQUIPMENT INC.",
+      "isfirstOptionDefault" : true,
+      "defaultRequestData" : {
+        "uuid" : null
+      },
+      "headers" : {
+        "X-TENANT-ID" : "tenantA"
+      },
+      "isQueryParam" : false
+    }, {
+      "name" : "ESN",
+      "key" : "serial8",
+      "options" : "serial8",
+      "type" : "dropdown",
+      "isMultiSelect" : true,
+      "isfirstOptionDefault" : false,
+      "defaultRequestData" : {
+        "uuid" : null
+      },
+      "headers" : {
+        "X-TENANT-ID" : "tenantA"
+      },
+      "isQueryParam" : false
+    }, {
+      "name" : "Engine",
+      "key" : "pdl_engine_model",
+      "options" : "pdl_engine_model",
+      "type" : "dropdown",
+      "isMultiSelect" : true,
+      "isfirstOptionDefault" : false,
+      "defaultRequestData" : {
+        "uuid" : null
+      },
+      "headers" : {
+        "X-TENANT-ID" : "tenantA"
+      },
+      "isQueryParam" : false
+    }, {
+      "name" : "Shop Order",
+      "key" : "pdl_so",
+      "options" : "pdl_so",
+      "type" : "dropdown",
+      "isMultiSelect" : true,
+      "isfirstOptionDefault" : false,
+      "defaultRequestData" : {
+        "uuid" : null
+      },
+      "headers" : {
+        "X-TENANT-ID" : "tenantA"
+      },
+      "isQueryParam" : false
+    }, {
+      "name" : "Config",
+      "key" : "pdl_config",
+      "options" : "pdl_config",
+      "type" : "dropdown",
+      "isMultiSelect" : true,
+      "isfirstOptionDefault" : false,
+      "defaultRequestData" : {
+        "uuid" : null
+      },
+      "headers" : {
+        "X-TENANT-ID" : "tenantA"
+      },
+      "isQueryParam" : false
+    }, {
+      "name" : "CPL",
+      "key" : "pdl_cpl",
+      "options" : "pdl_cpl",
+      "type" : "dropdown",
+      "isMultiSelect" : true,
+      "isfirstOptionDefault" : false,
+      "defaultRequestData" : {
+        "uuid" : null
+      },
+      "headers" : {
+        "X-TENANT-ID" : "tenantA"
+      },
+      "isQueryParam" : false
+    } ],
+    "_originalApiUrl" : "spriced/platform",
+    "_originalFunctionName" : "customer_view_filter_service",
+    "_originalVersion" : "1.0",
+    "customPayload" : {
+      "uuid" : null
+    },
+    "skipDefaultPayload" : true,
+    "body" : {
+      "uuid" : null
+    },
+    "requestBody" : {
+      "uuid" : null
+    },
+    "requestBodyMode" : "root"
+  },
+  "pageContent" : [ {
+    "id" : "row1",
+    "columns" : [ {
+      "widgetId" : "widget-named-bar-chart-with-division",
+      "type" : "named-bar-chart-with-division",
+      "title" : "Customer View (USD)",
+      "subtitle" : "Transaction price by month and equipment",
+      "class" : "col-12 col-md-12 col-sm-12 col-lg-12",
+      "heightLg" : "82vh",
+      "apiUrl" : "/spriced/platform/bom_screen_level/dynamic_filter",
+      "method" : "post",
+      "categoryKey" : "serial8",
+      "seriesKey" : "pdl_engine_model",
+      "chartConfig" : {
+        "categoryKey" : "serial8",
+        "valueKey" : "usdn_sales",
+        "seriesKey" : "pdl_engine_model",
+        "stackSeries" : true,
+        "stackName" : "engineModel",
+        "abbreviateValues" : true,
+        "tooltipTrigger" : "item",
+        "colors" : [ "#B38A2A", "#00618A", "#008577", "#7F9C2F", "#8E5EA2", "#C4512C", "#4F4F4F" ],
+        "colorMap" : {
+          "QSK50" : "#B38A2A",
+          "QSK60" : "#00618A",
+          "QSK80" : "#008577",
+          "QSK95" : "#7F9C2F",
+          "QSK38" : "#8E5EA2",
+          "QSK19" : "#C4512C",
+          "QSK78" : "#4F4F4F"
+        },
+        "barWidth" : 56,
+        "barMaxWidth" : 22,
+        "showLegend" : true,
+        "legendTop" : 0,
+        "legendLeft" : "center",
+        "legendFontSize" : 12,
+        "gridTop" : 54,
+        "gridLeft" : 96,
+        "gridRight" : 28,
+        "gridBottom" : 2,
+        "divisionLabelWidth" : 96,
+        "categorySlotWidth" : 44,
+        "disableHorizontalScroll" : true,
+        "showXAxisLabels" : false,
+        "xAxisFontSize" : 12,
+        "xAxisFontWeight" : 700,
+        "labelRotate" : 0,
+        "labelFontSize" : 10,
+        "barLabelPosition" : "top",
+        "labelDistance" : 15,
+        "yAxes" : [ {
+          "name" : "Trans.\nPrice\n(USD)",
+          "min" : 0,
+          "max" : 1000000,
+          "splitLine" : false,
+          "position" : "left"
+        } ],
+        "divisionRows" : [ {
+          "label" : "Month",
+          "valueKey" : "month"
+        }, {
+          "label" : "Equipment",
+          "valueKey" : "pdl_machine_model"
+        }, {
+          "label" : "Brand",
+          "valueKey" : "brand"
+        }, {
+          "label" : "Config",
+          "valueKey" : "pdl_config"
+        }, {
+          "label" : "Engine",
+          "valueKey" : "pdl_engine_model"
+        } ],
+        "views" : [ {
+          "id" : "usd",
+          "label" : "USD",
+          "title" : "Customer View (USD)",
+          "chartConfig" : {
+            "valueKey" : "usdn_sales"
+          }
+        } ]
+      },
+      "enableColorConsistency" : false,
+      "enableLegendClick" : true,
+      "filterKey" : "pdl_engine_model",
+      "filterListener" : [ "widget-bar" ],
+      "legendKey" : "pdl_engine_model",
+      "legendListener" : [ ],
+      "enableLabelClick" : true,
+      "labelListener" : [ ],
+      "isMultiSelect" : true,
+      "_originalApiUrl" : "spriced/platform",
+      "_originalFunctionName" : "CustomerViewFetchService",
+      "_originalVersion" : "1.0",
+      "_originalResponsePath" : "responseList.0",
+      "headers" : { },
+      "customPayload" : {
+        "uuid" : null
+      },
+      "skipDefaultPayload" : true,
+      "requestBodyMode" : "root",
+      "body" : {
+        "uuid" : null
+      },
+      "requestBody" : {
+        "uuid" : null
+      },
+      "xAxis" : "serial8",
+      "yAxis" : "usdn_sales",
+      "series" : "pdl_engine_model"
+    } ]
+  } ],
+  "generatedFromPpt" : true,
+  "reusedDashboardConfig" : "C:\\CodeBase\\NewPlatform\\Narma\\dvm_visualization_tool\\projects\\my-app\\public\\assets\\dashboard-config\\PAT\\customer_view.json",
+  "demoMode" : false
+}

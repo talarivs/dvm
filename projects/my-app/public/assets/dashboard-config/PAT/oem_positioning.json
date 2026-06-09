@@ -1,0 +1,291 @@
+{
+  "screenFloating": true,
+  "dashboard-name": "OEM Positioning Matrix",
+  "filters": {
+    "apiUrl": "",
+    "content": []
+  },
+  "pageContent": [
+    {
+      "id": "row1",
+      "columns": [
+        {
+          "widgetId": "widget-config-driven-super-table",
+          "type": "config-driven-super-table",
+          "title": "OEM Positioning & Weighted Score Matrix",
+          "class": "col-12",
+          "apiUrl": "/spriced/platform",
+         "functionName": "OempositioningmatrixfirstloadService",
+          "defaultRequestData": {
+                                         "uuid": null
+                             },
+                              "headers": {
+                                   "X-TENANT-ID": "tenantA"
+                                   },
+          "version": "1.0",
+          "method": "post",
+          "rowsPath": "responseList.0.data",
+          "defaultSort": { "key": "weighted_score", "direction": "desc" },
+          "height": "20vh",
+          "tableHeight": "10vh",
+          "rowHeight": 30,
+          "headerRowHeight": 30,
+          "editable": false,
+          "hideColumnTitleRow": true,
+          "hideWeightageRow": true,
+          "editedPayload": {
+            "enabled": true,
+            "identityKey": "oem_name",
+            "mode": "single",
+            "includeEditedOnly": true,
+            "forceInclude": ["oem_name"],
+            "rename": {
+              "Future Potential": "future_potential",
+              "Contractual Share of Wallet": "contractual_share",
+              "oem_name": "oem_name"
+            }
+          },
+          "footerActions": [
+            {
+              
+              "key": "saveOemPositioning",
+              "label": "Refresh WT Score",
+              "eventName": "oemPositioningFooterAction",
+              "apiUrl": "/spriced/platform",
+              "functionName": "OempositioningmatrixupdationService",
+              "headers": {
+                "X-TENANT-ID": "tenantA"
+              },
+              "version": "1.0",
+              "method": "post",
+              "applyResponseToTable": true,
+              "refreshTableAfterSuccess": true,
+              "refreshDelayMs": 100,
+              "editedPayload": {
+                "enabled": true,
+                "identityKey": "oem_name",
+                "mode": "single",
+                "includeEditedOnly": true,
+                "forceInclude": ["oem_name"],
+                "rename": {
+                  "Future Potential": "future_potential",
+                  "Contractual Share of Wallet": "contractual_share",
+                  "oem_name": "oem_name"
+                }
+              }
+            }
+          ],
+         
+          "columns": [
+            {
+              "key": "oem_name",
+              "label": "OE",
+              "width": 180,
+              "type": "text",
+              "align": "center",
+              "sticky": "left"
+            },
+            {
+              "key": "Contractual Share of Wallet",
+              "label": "",
+              "width": 170,
+              "type": "select",
+              "options": [
+                {
+                  "label": "Yes",
+                  "value": "Yes"
+                },
+                {
+                  "label": "No",
+                  "value": "No"
+                },
+                {
+                  "label": "Yes-Exclusive",
+                  "value": "Yes-Exclusive"
+                }
+              ],
+              "align": "center",
+              "editable": true
+            },
+            {
+              "key": "contractual_score",
+              "label": "",
+              "width": 60,
+              "type": "number",
+              "align": "center"
+            },
+            {
+              "key": "Avg IM Revenue",
+              "label": "",
+              "width": 70,
+              "type": "currency",
+              "align": "center"
+            },
+            {
+              "key": "im_revenue_score",
+              "label": "",
+              "width": 40,
+              "type": "number",
+              "align": "center"
+            },
+            {
+              "key": "Avg CMI Revenue",
+              "label": "",
+              "width": 80,
+              "type": "currency",
+             
+              "align": "center"
+            },
+            {
+              "key": "cmi_revenue_score",
+              "label": "",
+              "width": 80,
+              "type": "number",
+              "align": "center"
+            },
+            {
+              "key": "Applicable IM Share of Wallet",
+              "label": "",
+              "width": 80,
+              "type": "percentage",
+              "showPercentage": true,
+              "editable": true,
+              "align": "center"
+            },
+            {
+              "key": "applicable_im_share_score",
+              "label": "",
+              "width": 80,
+              "type": "number",
+              "align": "center"
+            },
+            {
+              "key": "IM Future Potential",
+              "label": "",
+              "width": 80,
+              "align": "center",
+              "type": "select",
+              "editable": true,
+              "options": [
+                {
+                  "label": "High",
+                  "value": "High"
+                },
+                {
+                  "label": "Med",
+                  "value": "Medium"
+                },
+                {
+                  "label": "Low",
+                  "value": "Low"
+                }
+              ]
+              }
+            ,
+            {
+              "key": "future_potential_score",
+              "label": "",
+              "width": 70,
+              "type": "number",
+              "align": "center"
+            },
+            {
+              "key": "IM Margin %",
+              "label": "",
+              "width": 70,
+              "type": "percentage",
+              "align": "center"
+            },
+            {
+              "key": "margin_score",
+              "label": "",
+              "width": 70,
+              "type": "number",
+              "align": "center"
+            },
+            {
+              "key": "weighted_score",
+              "label": "WT Score",
+              "width": 80,
+              "align": "center",
+              "type": "heatmap",
+              "decimalPlaces": 2,
+              "heatmapConfig": {
+                "min": 0,
+                "max": 8,
+                "colors": ["#ef4444", "#facc15", "#22c55e"]
+              }
+            },
+            {
+              "key": "oem_positioning",
+              "label": "OEM Positioning",
+              "width": 180,
+              "type": "text",
+              "align": "left",
+              "wrapText": true
+
+            }
+          ],
+          "columnGroups": [
+            {
+              "key": "oem_name",
+              "label": "OEM",
+              "columns": ["oem_name"]
+            },
+            {
+              "key": "contractualShare",
+              "label": "Contractual Share of wallet",
+              "columns": ["Contractual Share of Wallet", "contractual_score"]
+            },
+            {
+              "key": "avgIMRevenue",
+              "label": "Avg IM Revenue (2023-25)",
+              "columns": ["Avg IM Revenue", "im_revenue_score"]
+            },
+            {
+              "key": "avgCMRevenue",
+              "label": "Avg CMI (IM+EBU) Revenue (2023-25)",
+              "columns": ["Avg CMI Revenue", "cmi_revenue_score"]
+            },
+            {
+              "key": "applicableIMShare",
+              "label": "Applicable IM share of Wallet",
+              "columns": ["Applicable IM Share of Wallet", "applicable_im_share_score"]
+            },
+            {
+              "key": "futurePotential",
+              "label": "IM Future Potential",
+              "columns": ["IM Future Potential", "future_potential_score"]
+            },
+            {
+              "key": "imMargin",
+              "label": "IM Margin% (Last FY)",
+              "columns": ["IM Margin %", "margin_score"]
+            },
+            {
+              "label": "WT Score",
+              "columns": ["weighted_score"]
+            },
+            {
+              "label": "OEM Positioning",
+              "columns": ["oem_positioning"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "row2",
+      "columns": [
+        {
+          "widgetId": "widget-notes",
+          "type": "notes",
+          "title": "Notes",
+          "class": "col-12",
+          "notesApiUrl": "assets/notes/notes-config.json",
+          "method": "get"
+        }
+      ]
+    }
+  ]
+}

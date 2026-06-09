@@ -403,6 +403,10 @@
   :host ::ng-deep .card-body {
     padding: 4px 6px;
   }
+
+  .dashboard-content:not(.no-scroll-content) .chart-row + .chart-row {
+    margin-top: 10px;
+  }
 }
 
 @media (min-width: 768px) and (max-width: 1023.98px) {

@@ -1,0 +1,14 @@
+{
+  "brand" : [ "Bosch", "Siemens", "GE", "Atlas Copco", "Hitachi" ],
+  "machine_model" : [ "S60-2", "S70-1", "S80-3", "S90-4", "S100-5", "S110-6" ],
+  "region" : [ "North America", "Europe", "Asia Pacific", "Latin America", "Middle East & Africa" ],
+  "hp" : [ "200HP", "300HP", "400HP", "500HP", "600HP", "700HP" ],
+  "country" : [ "USA", "Germany", "China", "Brazil", "UAE", "Canada", "France" ],
+  "certification" : [ "ISO 9001", "ISO 14001", "CE Marking", "UL Listing", "CSA Certification" ],
+  "customer_name" : [ "Acme Corp", "Beta Industries", "Gamma Solutions", "Delta Technologies", "Omega Systems" ],
+  "serial8" : [ "87654321ABC", "98765432DEF", "12345678GHI", "23456789JKL", "34567890MNO", "45678901PQR" ],
+  "engine_model" : [ "E41", "E62", "F73", "G84", "H95", "I01" ],
+  "sales_order" : [ "SO-2023-123", "SO-2023-456", "SO-2023-789", "SO-2023-101", "SO-2023-222" ],
+  "engine_specification" : [ "High Precision", "Heavy Duty", "Compact Design", "Low Emission", "Variable Speed" ],
+  "cpl" : [ "1.5", "2.0", "2.5", "3.0", "3.5", "4.0" ]
+}

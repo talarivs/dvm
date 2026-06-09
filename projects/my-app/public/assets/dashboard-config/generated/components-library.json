@@ -1,0 +1,925 @@
+{
+  "enableEdit" : true,
+  "focusMode" : true,
+  "themeOverrides" : {
+    "chart" : {
+      "palette" : [ "#5470C6", "#91CC75", "#FAC858", "#EE6666", "#73C0DE" ]
+    }
+  },
+  "screenFloating" : true,
+  "dashboard-name" : "Components Library",
+  "filters" : {
+    "entity" : "quote_details",
+    "workflowId" : "QUOTE_DETAILS_SUMMARY_001",
+    "functionName" : "QuoteDetailsSummaryService",
+    "version" : "1",
+    "apiUrl" : "assets/dropdown-filtering-configs/filters.json",
+    "method" : "get",
+    "content" : [ {
+      "name" : "Region",
+      "key" : "region",
+      "options" : "region",
+      "type" : "dropdown",
+      "isMultiSelect" : true
+    }, {
+      "name" : "DBU/EBU Direct",
+      "key" : "dbu_ebu_direct",
+      "options" : "dbu_ebu_direct",
+      "type" : "dropdown",
+      "dependOn" : "region",
+      "isMultiSelect" : true
+    }, {
+      "name" : "Engine Model",
+      "key" : "engine_model",
+      "options" : "engine_model",
+      "type" : "dropdown",
+      "dependOn" : [ "dbu_ebu_direct", "region" ],
+      "isMultiSelect" : true
+    } ]
+  },
+  "pageContent" : [ {
+    "id" : "row1",
+    "columns" : [ {
+      "widgetId" : "widget-bar",
+      "type" : "bar-chart",
+      "title" : "Bar Chart ",
+      "filters" : {
+        "placement" : "inside-card",
+        "entity" : "quote_details",
+        "workflowId" : "QUOTE_DETAILS_SUMMARY_001",
+        "functionName" : "QuoteDetailsSummaryService",
+        "version" : "1",
+        "apiUrl" : "assets/dropdown-filtering-configs/filters.json",
+        "content" : [ {
+          "key" : "region",
+          "options" : "region",
+          "type" : "dropdown",
+          "isMultiSelect" : true
+        } ]
+      },
+      "themeOverrides" : {
+        "chart" : {
+          "palette" : [ "#E63946", "#F77F00", "#FCBF49" ]
+        },
+        "card" : {
+          "headerBg" : "#1D3557",
+          "headerText" : "#F1FAEE"
+        },
+        "tooltip" : {
+          "bg" : "#1D3557",
+          "textColor" : "#F1FAEE",
+          "borderColor" : "#457B9D"
+        }
+      },
+      "class" : "col-12 col-md-6 col-sm-12 col-lg-4",
+      "apiUrl" : "assets/charts-config/bar-chart-config.json",
+      "method" : "get",
+      "dataKey" : "bar",
+      "categoryKey" : "quarter",
+      "valueKey" : "value",
+      "filterKey" : "value",
+      "listenerFilterKeys" : {
+        "widget-donut" : [ "quarter" ]
+      },
+      "chartConfig" : {
+        "tooltip" : {
+          "autoCapitalizeKeys" : true,
+          "fields" : [ {
+            "key" : "_category",
+            "label" : "Category"
+          }, {
+            "key" : "_value",
+            "label" : "Value",
+            "useFormatStat" : true
+          } ]
+        },
+        "yAxis" : {
+          "useFormatStat" : true
+        },
+        "colorSyncEnabled" : true
+      },
+      "xAxis" : "quarter",
+      "filterListener" : [ "widget-donut", "widget-pie", "widget-stack-bar", "widget-line", "widget-bubble", "widget-stacked-area", "widget-horizontal-bar", "widget-treemap", "widget-generic-stack-bar", "widget-waterfall", "widget-tree-drill-down" ],
+      "enableColorConsistency" : true,
+      "enableYAxisClick" : true,
+      "enableLegendClick" : true,
+      "legendListener" : [ "widget-donut", "widget-pie", "widget-stack-bar", "widget-line", "widget-bubble", "widget-stacked-area", "widget-horizontal-bar", "widget-treemap", "widget-generic-stack-bar", "widget-waterfall", "widget-tree-drill-down" ],
+      "enableLabelClick" : true,
+      "labelListener" : [ "widget-donut", "widget-pie", "widget-stack-bar", "widget-line", "widget-bubble", "widget-stacked-area", "widget-horizontal-bar", "widget-treemap", "widget-generic-stack-bar", "widget-waterfall", "widget-tree-drill-down" ],
+      "enableDoubleXAxis" : true,
+      "enableXAxis2Click" : true,
+      "doublexAxisKey" : "Year",
+      "enableDoubleYAxis" : true,
+      "enableYAxis2Click" : true,
+      "isMultiSelect" : true
+    }, {
+      "widgetId" : "widget-horizontal-bar",
+      "type" : "horizontal-bar-chart",
+      "title" : "Horizontal Bar Chart (Listens To Stack Bar)",
+      "class" : "col-12 col-md-6 col-sm-12 col-lg-4",
+      "apiUrl" : "assets/charts-config/horizontal-bar-chart-config.json",
+      "method" : "get",
+      "dataKey" : "horizontalBar",
+      "categoryKey" : "department",
+      "valueKey" : "value",
+      "filterKey" : "department",
+      "requiredFilterKey" : "region",
+      "chartConfig" : {
+        "tooltip" : {
+          "autoCapitalizeKeys" : true,
+          "fields" : [ {
+            "key" : "_category",
+            "label" : "Category"
+          }, {
+            "key" : "_value",
+            "label" : "Value",
+            "useFormatStat" : true
+          } ]
+        },
+        "colorSyncEnabled" : true
+      },
+      "xAxis" : "value",
+      "filterListener" : [ "widget-bar", "widget-donut", "widget-pie", "widget-stack-bar", "widget-line", "widget-bubble", "widget-stacked-area", "widget-treemap", "widget-generic-stack-bar", "widget-waterfall", "widget-tree-drill-down" ],
+      "enableColorConsistency" : true,
+      "enableLegendClick" : true,
+      "legendKey" : "value",
+      "legendListener" : [ "widget-bar", "widget-donut", "widget-pie", "widget-stack-bar", "widget-line", "widget-bubble", "widget-stacked-area", "widget-treemap", "widget-generic-stack-bar", "widget-waterfall", "widget-tree-drill-down" ],
+      "enableLabelClick" : true,
+      "labelKey" : "value",
+      "labelListener" : [ "widget-bar", "widget-donut", "widget-pie", "widget-stack-bar", "widget-line", "widget-bubble", "widget-stacked-area", "widget-treemap", "widget-generic-stack-bar", "widget-waterfall", "widget-tree-drill-down" ],
+      "enableDoubleXAxis" : true,
+      "enableXAxis2Click" : true,
+      "doublexAxisKey" : "engine-model",
+      "enableDoubleYAxis" : true,
+      "enableYAxis2Click" : true,
+      "isMultiSelect" : true
+    }, {
+      "widgetId" : "widget-line-column",
+      "type" : "line-column-chart",
+      "title" : "Line Column Chart",
+      "class" : "col-12 col-md-6 col-sm-12 col-lg-4",
+      "apiUrl" : "assets/charts-config/line-column-chart-config.json",
+      "method" : "get",
+      "xAxis" : "data.years",
+      "barSeries" : "data.sales",
+      "lineSeries" : "data.opportunity",
+      "seriesNames" : [ "Projected Engine System Sales", "Opportunity %" ],
+      "isMultiSelect" : true,
+      "filterListner" : [ "widget-bar", "widget-donut", "widget-pie", "widget-stack-bar", "widget-line", "widget-bubble", "widget-stacked-area", "widget-horizontal-bar", "widget-treemap", "widget-generic-stack-bar", "widget-waterfall", "widget-tree-drill-down", "widget-line-column" ],
+      "filterListener" : [ "widget-bar", "widget-donut", "widget-pie", "widget-stack-bar", "widget-line", "widget-bubble", "widget-stacked-area", "widget-horizontal-bar", "widget-treemap", "widget-generic-stack-bar", "widget-waterfall", "widget-tree-drill-down", "widget-line-column" ]
+    } ]
+  }, {
+    "id" : "row2",
+    "columns" : [ {
+      "widgetId" : "widget-stack-bar",
+      "type" : "stack-bar-chart",
+      "title" : "Stack Bar Chart",
+      "class" : "col-12 col-md-6 col-sm-12 col-lg-4",
+      "apiUrl" : "assets/charts-config/stack-bar-config.json",
+      "method" : "get",
+      "dataKey" : "engineModels",
+      "seriesKey" : "engineModel",
+      "filterKey" : "year",
+      "listenerFilterKeys" : {
+        "widget-bar" : [ "year", "quarter", "engineModel", "quarter" ],
+        "widget-line" : [ "year", "value", "total" ]
+      },
+      "chartConfig" : {
+        "tooltip" : {
+          "autoCapitalizeKeys" : true,
+          "fields" : [ {
+            "key" : "_category",
+            "label" : "Quarter"
+          }, {
+            "key" : "_series",
+            "label" : "Engine Model"
+          }, {
+            "key" : "_value",
+            "label" : "Value",
+            "useFormatStat" : true
+          } ]
+        },
+        "yAxis" : {
+          "useFormatStat" : true
+        },
+        "colorSyncEnabled" : true
+      },
+      "xAxis" : "quarter",
+      "filterListener" : [ "widget-bar", "widget-donut", "widget-pie", "widget-line", "widget-bubble", "widget-stacked-area", "widget-horizontal-bar", "widget-treemap", "widget-generic-stack-bar", "widget-waterfall", "widget-tree-drill-down" ],
+      "enableColorConsistency" : true,
+      "enableLegendClick" : true,
+      "legendKey" : "engineModel",
+      "legendListener" : [ "widget-bar", "widget-donut", "widget-pie", "widget-line", "widget-bubble", "widget-stacked-area", "widget-horizontal-bar", "widget-treemap", "widget-generic-stack-bar", "widget-waterfall", "widget-tree-drill-down" ],
+      "enableLabelClick" : true,
+      "labelKey" : "year",
+      "labelListener" : [ "widget-bar", "widget-donut", "widget-pie", "widget-line", "widget-bubble", "widget-stacked-area", "widget-horizontal-bar", "widget-treemap", "widget-generic-stack-bar", "widget-waterfall", "widget-tree-drill-down" ],
+      "enableDoubleXAxis" : true,
+      "enableXAxis2Click" : true,
+      "doublexAxisKey" : "Year",
+      "enableDoubleYAxis" : true,
+      "enableYAxis2Click" : true,
+      "isMultiSelect" : true
+    }, {
+      "widgetId" : "widget-line",
+      "type" : "line-chart",
+      "title" : "Line Chart (Listens To Bar Chart)",
+      "filters" : {
+        "placement" : "inside-card",
+        "entity" : "quote_details",
+        "workflowId" : "QUOTE_DETAILS_SUMMARY_001",
+        "functionName" : "QuoteDetailsSummaryService",
+        "version" : "1",
+        "apiUrl" : "assets/dropdown-filtering-configs/filters.json",
+        "method" : "get",
+        "content" : [ {
+          "key" : "region",
+          "options" : "region",
+          "type" : "button",
+          "isMultiSelect" : true
+        } ]
+      },
+      "class" : "col-12 col-md-6 col-sm-12 col-lg-4",
+      "requiredFilterKey" : "",
+      "navigateTo" : "/all-chart-2",
+      "navigateAction" : {
+        "listenerWidget" : [ "widget-pie" ],
+        "stateKey" : "crossNavPayload",
+        "payload" : {
+          "requestParams" : {
+            "line-Value" : "$event.name",
+            "line-Category" : "$event.value",
+            "line-Series" : "$event.seriesName",
+            "line-dataIndex" : "$event.dataIndex"
+          }
+        }
+      },
+      "apiUrl" : "assets/charts-config/line-chart-config.json",
+      "method" : "get",
+      "dataKey" : "line",
+      "categoryKey" : "month",
+      "valueKey" : "value",
+      "filterKey" : "month",
+      "chartConfig" : {
+        "tooltip" : {
+          "autoCapitalizeKeys" : true,
+          "fields" : [ {
+            "key" : "_category",
+            "label" : "Category"
+          }, {
+            "key" : "_value",
+            "label" : "Value",
+            "useFormatStat" : true
+          } ]
+        },
+        "yAxis" : {
+          "useFormatStat" : true
+        },
+        "colorSyncEnabled" : true
+      },
+      "xAxis" : "months",
+      "filterListener" : [ "widget-bar", "widget-donut", "widget-pie", "widget-stack-bar", "widget-bubble", "widget-stacked-area", "widget-horizontal-bar", "widget-treemap", "widget-generic-stack-bar", "widget-waterfall", "widget-tree-drill-down" ],
+      "enableColorConsistency" : true,
+      "enableYAxisClick" : true,
+      "enableLegendClick" : true,
+      "legendKey" : "value",
+      "legendListener" : [ "widget-bar", "widget-donut", "widget-pie", "widget-stack-bar", "widget-bubble", "widget-stacked-area", "widget-horizontal-bar", "widget-treemap", "widget-generic-stack-bar", "widget-waterfall", "widget-tree-drill-down" ],
+      "enableLabelClick" : true,
+      "labelKey" : "value",
+      "labelListener" : [ "widget-bar", "widget-donut", "widget-pie", "widget-stack-bar", "widget-bubble", "widget-stacked-area", "widget-horizontal-bar", "widget-treemap", "widget-generic-stack-bar", "widget-waterfall", "widget-tree-drill-down" ],
+      "enableDoubleXAxis" : true,
+      "enableXAxis2Click" : true,
+      "doublexAxisKey" : "Year",
+      "enableDoubleYAxis" : true,
+      "enableYAxis2Click" : true,
+      "isMultiSelect" : true
+    }, {
+      "widgetId" : "widget-stacked-area",
+      "type" : "stacked-area-chart",
+      "title" : "Stacked Area Chart (Listens To Bar Chart)",
+      "class" : "col-12 col-md-6 col-sm-12 col-lg-4",
+      "requiredFilterKey" : "",
+      "navigateTo" : "/all-chart-2",
+      "navigateAction" : {
+        "queryParams" : {
+          "sourceWidgetId" : "$data.widgetId",
+          "month" : "$event.name"
+        }
+      },
+      "apiUrl" : "assets/charts-config/stacked-area-chart-config.json",
+      "method" : "get",
+      "dataKey" : "stackedArea",
+      "categoryKey" : "day",
+      "seriesKey" : "channel",
+      "valueKey" : "value",
+      "filterKey" : "day",
+      "chartConfig" : {
+        "tooltip" : {
+          "autoCapitalizeKeys" : true,
+          "fields" : [ {
+            "key" : "_category",
+            "label" : "Category"
+          }, {
+            "key" : "_series",
+            "label" : "Series"
+          }, {
+            "key" : "_value",
+            "label" : "Value",
+            "useFormatStat" : true
+          } ]
+        },
+        "yAxis" : {
+          "useFormatStat" : true
+        },
+        "colorSyncEnabled" : true
+      },
+      "xAxis" : "points",
+      "filterListener" : [ "widget-bar", "widget-donut", "widget-pie", "widget-stack-bar", "widget-line", "widget-bubble", "widget-horizontal-bar", "widget-treemap", "widget-generic-stack-bar", "widget-waterfall", "widget-tree-drill-down" ],
+      "enableColorConsistency" : true,
+      "enableLegendClick" : true,
+      "legendKey" : "points",
+      "legendListener" : [ "widget-bar", "widget-donut", "widget-pie", "widget-stack-bar", "widget-line", "widget-bubble", "widget-horizontal-bar", "widget-treemap", "widget-generic-stack-bar", "widget-waterfall", "widget-tree-drill-down" ],
+      "enableLabelClick" : true,
+      "labelKey" : "points",
+      "labelListener" : [ "widget-bar", "widget-donut", "widget-pie", "widget-stack-bar", "widget-line", "widget-bubble", "widget-horizontal-bar", "widget-treemap", "widget-generic-stack-bar", "widget-waterfall", "widget-tree-drill-down" ],
+      "enableDoubleXAxis" : true,
+      "enableXAxis2Click" : true,
+      "doublexAxisKey" : "socialmedia",
+      "enableDoubleYAxis" : true,
+      "enableYAxis2Click" : true,
+      "isMultiSelect" : true
+    } ]
+  }, {
+    "id" : "row4",
+    "columns" : [ {
+      "widgetId" : "widget-generic-stack-bar",
+      "type" : "generic-stack-bar-chart",
+      "title" : "Generic Stackbar Chart ",
+      "class" : "col-12 col-md-6 col-sm-12 col-lg-4",
+      "apiUrl" : "assets/charts-config/stack-bar-config.json",
+      "method" : "get",
+      "dataKey" : "engineModels",
+      "seriesKey" : "engineModel",
+      "filterKey" : "year",
+      "enableLegendClick" : true,
+      "legendKey" : "engineModel",
+      "legendListener" : [ "widget-bar", "widget-donut", "widget-pie", "widget-stack-bar", "widget-line", "widget-bubble", "widget-stacked-area", "widget-horizontal-bar", "widget-treemap", "widget-waterfall", "widget-tree-drill-down" ],
+      "enableLabelClick" : true,
+      "labelKey" : "year",
+      "labelListener" : [ "widget-bar", "widget-donut", "widget-pie", "widget-stack-bar", "widget-line", "widget-bubble", "widget-stacked-area", "widget-horizontal-bar", "widget-treemap", "widget-waterfall", "widget-tree-drill-down" ],
+      "enableColorConsistency" : true,
+      "chartConfig" : {
+        "tooltip" : {
+          "autoCapitalizeKeys" : true,
+          "fields" : [ {
+            "key" : "_category",
+            "label" : "Quarter"
+          }, {
+            "key" : "_series",
+            "label" : "Engine Model"
+          }, {
+            "key" : "_value",
+            "label" : "Value",
+            "useFormatStat" : true
+          } ]
+        },
+        "yAxis" : {
+          "useFormatStat" : true
+        },
+        "colorSyncEnabled" : true
+      },
+      "xAxis" : "quarter",
+      "filterListener" : [ "widget-bar", "widget-donut", "widget-pie", "widget-stack-bar", "widget-line", "widget-bubble", "widget-stacked-area", "widget-horizontal-bar", "widget-treemap", "widget-waterfall", "widget-tree-drill-down" ],
+      "enableDoubleXAxis" : true,
+      "enableXAxis2Click" : true,
+      "doublexAxisKey" : "year",
+      "enableDoubleYAxis" : true,
+      "enableYAxis2Click" : true,
+      "isMultiSelect" : true
+    }, {
+      "widgetId" : "widget-waterfall",
+      "type" : "waterfall-chart",
+      "title" : "Waterfall Chart (Listens To Pie Chart)",
+      "class" : "col-12 col-md-6 col-sm-12 col-lg-4",
+      "apiUrl" : "assets/charts-config/waterfall-chart-config.json",
+      "method" : "get",
+      "dataKey" : "waterfall",
+      "filterKey" : "name",
+      "chartConfig" : {
+        "tooltip" : {
+          "autoCapitalizeKeys" : true,
+          "fields" : [ {
+            "key" : "_name",
+            "label" : "Category"
+          }, {
+            "key" : "_series",
+            "label" : "Type"
+          }, {
+            "key" : "_value",
+            "label" : "Amount",
+            "useFormatStat" : true
+          } ]
+        },
+        "yAxis" : {
+          "useFormatStat" : true
+        },
+        "colorSyncEnabled" : true
+      },
+      "xAxis" : "points",
+      "filterListener" : [ "widget-bar", "widget-donut", "widget-pie", "widget-stack-bar", "widget-line", "widget-bubble", "widget-stacked-area", "widget-horizontal-bar", "widget-treemap", "widget-generic-stack-bar", "widget-tree-drill-down" ],
+      "enableColorConsistency" : true,
+      "enableLegendClick" : true,
+      "legendKey" : "name",
+      "legendListener" : [ "widget-bar", "widget-donut", "widget-pie", "widget-stack-bar", "widget-line", "widget-bubble", "widget-stacked-area", "widget-horizontal-bar", "widget-treemap", "widget-generic-stack-bar", "widget-tree-drill-down" ],
+      "enableLabelClick" : true,
+      "labelKey" : "name",
+      "labelListener" : [ "widget-bar", "widget-donut", "widget-pie", "widget-stack-bar", "widget-line", "widget-bubble", "widget-stacked-area", "widget-horizontal-bar", "widget-treemap", "widget-generic-stack-bar", "widget-tree-drill-down" ],
+      "enableDoubleXAxis" : true,
+      "enableXAxis2Click" : true,
+      "doublexAxisKey" : "Year",
+      "enableDoubleYAxis" : true,
+      "enableYAxis2Click" : true,
+      "isMultiSelect" : true
+    }, {
+      "widgetId" : "widget-tree-drill-down",
+      "type" : "tree-drill-down",
+      "title" : "Tree Drill Down (Listens To Stack Bar)",
+      "class" : "col-12 col-md-6 col-sm-12 col-lg-4",
+      "apiUrl" : "assets/charts-config/tree.json",
+      "method" : "get",
+      "dataKey" : "responseData",
+      "value" : "responseData",
+      "editableBox" : "true",
+      "filterKey" : "name",
+      "filterListener" : [ "widget-bar", "widget-donut", "widget-pie", "widget-stack-bar", "widget-line", "widget-bubble", "widget-stacked-area", "widget-horizontal-bar", "widget-treemap", "widget-generic-stack-bar", "widget-waterfall" ],
+      "enableDoubleXAxis" : true,
+      "enableXAxis2Click" : true,
+      "doublexAxisKey" : "Year",
+      "enableDoubleYAxis" : true,
+      "enableYAxis2Click" : true,
+      "isMultiSelect" : true
+    } ]
+  }, {
+    "id" : "row7",
+    "columns" : [ {
+      "widgetId" : "widget-mixed-stackbar-chart",
+      "type" : "mixed-stackbar-chart",
+      "title" : "Mixed stackbar chart",
+      "titleAlignment" : "center",
+      "class" : "col-12 col-md-6 col-sm-12 col-lg-4",
+      "apiUrl" : "assets/charts-config/mixed-stack-bar.json",
+      "method" : "get",
+      "categoryKey" : "year",
+      "seriesKey" : "abo_group_name_c",
+      "valueKey" : "net_sales",
+      "quantityKey" : "quantity",
+      "lineValueKey" : "net_margin_percent",
+      "lineLabel" : "Margin %",
+      "filterKey" : "year,abo_group_name_c",
+      "filterListener" : [ "widget-bar", "widget-donut", "widget-pie", "widget-generic-stack-bar", "widget-line", "widget-bubble", "widget-stacked-horizontal-bar-chart" ],
+      "xAxis" : "year",
+      "enableColorConsistency" : true,
+      "colorSyncEnabled" : true,
+      "enableLegendClick" : true,
+      "legendKey" : "abo_group_name_c",
+      "legendListener" : [ "widget-bar", "widget-donut", "widget-pie", "widget-generic-stack-bar", "widget-line", "widget-bubble", "widget-stacked-horizontal-bar-chart" ],
+      "enableLabelClick" : true,
+      "labelKey" : "year",
+      "labelListener" : [ "widget-bar", "widget-donut", "widget-pie", "widget-generic-stack-bar", "widget-line", "widget-bubble", "widget-stacked-horizontal-bar-chart" ],
+      "enableDoubleXAxis" : true,
+      "enableXAxis2Click" : true,
+      "doublexAxisKey" : "year",
+      "enableDoubleYAxis" : true,
+      "enableYAxis2Click" : true,
+      "doubleyAxisKey" : "net_margin_percent",
+      "isMultiSelect" : true,
+      "lineColor" : "#F37B75",
+      "defaultFilter" : {
+        "name" : "All"
+      },
+      "chartConfig" : {
+        "topNColorsByStackPosition" : [ "#DA291C", "#000000", "#999999", "#118DFF", "#1AAB40", "#7F0404", "#E0B5B5", "#5C2D91" ],
+        "colorMap" : { },
+        "sortReference" : "last",
+        "colorSyncEnabled" : true
+      }
+    }, {
+      "widgetId" : "widget-stacked-horizontal-bar-chart",
+      "type" : "stacked-horizontal-bar-chart",
+      "title" : "Stacked horizontal bar chart",
+      "titleAlignment" : "center",
+      "class" : "col-12 col-md-6 col-sm-12 col-lg-4",
+      "apiUrl" : "assets/charts-config/stack-horizontal-bar-chart.json",
+      "dataKey" : "bar",
+      "method" : "get",
+      "displacementKey" : "displacement_clean_cummins",
+      "kindKey" : "cummins_non_cummins",
+      "quantityKey" : "quantity",
+      "cumminsValue" : "Cummins",
+      "nonCumminsValue" : "Non Cummins",
+      "cumminsLabel" : "Cummins",
+      "nonCumminsLabel" : "Non Cummins",
+      "sortOrder" : "desc",
+      "filterKey" : "displacement_clean_cummins",
+      "filterListener" : [ "widget-bar", "widget-donut", "widget-pie", "widget-generic-stack-bar", "widget-line", "widget-bubble", "widget-mixed-stackbar-chart" ],
+      "enableColorConsistency" : true,
+      "colorSyncEnabled" : true,
+      "enableLegendClick" : true,
+      "legendKey" : "cummins_non_cummins",
+      "legendListener" : [ "widget-bar", "widget-donut", "widget-pie", "widget-generic-stack-bar", "widget-line", "widget-bubble", "widget-mixed-stackbar-chart" ],
+      "enableLabelClick" : true,
+      "labelKey" : "displacement_clean_cummins",
+      "labelListener" : [ "widget-bar", "widget-donut", "widget-pie", "widget-generic-stack-bar", "widget-line", "widget-bubble", "widget-mixed-stackbar-chart" ],
+      "enableDoubleXAxis" : true,
+      "enableXAxis2Click" : true,
+      "doublexAxisKey" : "quantity",
+      "enableDoubleYAxis" : true,
+      "enableYAxis2Click" : true,
+      "doubleyAxisKey" : "displacement_clean_cummins",
+      "isMultiSelect" : true,
+      "chartConfig" : {
+        "barColors" : [ "#DC143C", "#000000" ],
+        "colorSyncEnabled" : true
+      }
+    }, {
+      "widgetId" : "widget-clustered-bar-chart",
+      "type" : "clustered-bar-chart",
+      "title" : "Clustered bar chart",
+      "titleAlignment" : "center",
+      "class" : "col-12 col-md-6 col-sm-12 col-lg-4",
+      "apiUrl" : "assets/charts-config/clustered-bar-chart.json",
+      "method" : "get",
+      "categoryKey" : "engine_application_name",
+      "valueKey" : "sales_percent",
+      "quantityKey" : "quantity",
+      "showPercentage" : false,
+      "defaultFilter" : {
+        "name" : "All"
+      },
+      "chartConfig" : {
+        "topNColorsByStackPosition" : [ "#DA291C", "#000000", "#999999", "#118DFF", "#1AAB40", "#7F0404", "#E0B5B5", "#5C2D91" ],
+        "colorMap" : { },
+        "showLegend" : false,
+        "colorSyncEnabled" : true
+      },
+      "filterKey" : "engine_application_name",
+      "filterListener" : [ "widget-bar", "widget-donut", "widget-pie", "widget-generic-stack-bar", "widget-line", "widget-bubble", "widget-mixed-stackbar-chart", "widget-stacked-horizontal-bar-chart" ],
+      "enableColorConsistency" : true,
+      "colorSyncEnabled" : true,
+      "enableLegendClick" : true,
+      "legendKey" : "engine_application_name",
+      "legendListener" : [ "widget-bar", "widget-donut", "widget-pie", "widget-generic-stack-bar", "widget-line", "widget-bubble", "widget-mixed-stackbar-chart", "widget-stacked-horizontal-bar-chart" ],
+      "enableLabelClick" : true,
+      "labelKey" : "engine_application_name",
+      "labelListener" : [ "widget-bar", "widget-donut", "widget-pie", "widget-generic-stack-bar", "widget-line", "widget-bubble", "widget-mixed-stackbar-chart", "widget-stacked-horizontal-bar-chart" ],
+      "enableDoubleXAxis" : true,
+      "enableXAxis2Click" : true,
+      "doublexAxisKey" : "engine_application_name",
+      "enableDoubleYAxis" : true,
+      "enableYAxis2Click" : true,
+      "doubleyAxisKey" : "sales_percent",
+      "isMultiSelect" : true
+    } ]
+  }, {
+    "id" : "row8",
+    "columns" : [ {
+      "widgetId" : "widget-multi-level-comparison-chart",
+      "type" : "multi-level-comparison-chart",
+      "title" : "Multi-level comparison chart",
+      "titleAlignment" : "center",
+      "class" : "col-12 col-md-12 col-sm-12 col-lg-12",
+      "apiUrl" : "assets/charts-config/multi-level.json",
+      "method" : "get",
+      "altFunctionLabel" : "YoY",
+      "altFunctionToggleLabel" : "Agg. Change",
+      "altChangeKey" : "yoy_change",
+      "defaultFilter" : {
+        "name" : "All"
+      },
+      "responsePath" : "responseList.0.data.0.bar",
+      "engineKey" : "engine_c",
+      "yearKey" : "year",
+      "valueKey" : "avg_price",
+      "startYearKey" : "start_year",
+      "endYearKey" : "end_year",
+      "changeKey" : "avg_pct",
+      "filterKey" : "global_account",
+      "sortKey" : "avg_price",
+      "sortOrder" : "desc",
+      "filterListener" : [ "widget-bar", "widget-donut", "widget-pie", "widget-generic-stack-bar", "widget-line", "widget-bubble", "widget-mixed-stackbar-chart", "widget-stacked-horizontal-bar-chart" ],
+      "enableColorConsistency" : true,
+      "colorSyncEnabled" : true,
+      "enableLegendClick" : true,
+      "legendKey" : "engine_application_name",
+      "legendListener" : [ "widget-bar", "widget-donut", "widget-pie", "widget-generic-stack-bar", "widget-line", "widget-bubble", "widget-mixed-stackbar-chart", "widget-stacked-horizontal-bar-chart" ],
+      "enableLabelClick" : true,
+      "labelKey" : "engine_c",
+      "labelListener" : [ "widget-bar", "widget-donut", "widget-pie", "widget-generic-stack-bar", "widget-line", "widget-bubble", "widget-mixed-stackbar-chart", "widget-stacked-horizontal-bar-chart" ],
+      "enableDoubleXAxis" : true,
+      "enableXAxis2Click" : true,
+      "doublexAxisKey" : "year",
+      "enableDoubleYAxis" : true,
+      "enableYAxis2Click" : true,
+      "doubleyAxisKey" : "avg_price",
+      "isMultiSelect" : true,
+      "chartConfig" : {
+        "barColors" : [ "#008B8B", "#DC143C", "#696969", "#4169E1", "#DAA520", "#CD5C5C", "#9370DB", "#2F4F4F", "#FF8C00", "#8B0000", "#556B2F", "#6495ED", "#B8860B", "#483D8B", "#00CED1" ],
+        "colorMap" : { },
+        "colorSyncEnabled" : true
+      }
+    } ]
+  }, {
+    "id" : "row9",
+    "columns" : [ {
+      "widgetId" : "widget-bar-line",
+      "type" : "bar-line",
+      "title" : "Bar-Line",
+      "class" : "col-12 col-md-6 col-sm-12 col-lg-4",
+      "heightLg" : "50vh",
+      "apiUrl" : "assets/charts-config/bar-line.json",
+      "method" : "get",
+      "useQueryParams" : true,
+      "skipDefaultPayload" : true,
+      "customPayload" : true,
+      "barValueField" : "margin",
+      "lineValueField" : "percentage",
+      "dimensionField" : "year",
+      "categoryFields" : [ "quarter", "year" ],
+      "quarterField" : "quarter",
+      "yearField" : "year",
+      "useSingleMetricSeries" : true,
+      "chartConfig" : {
+        "enableQuarterYearAxis" : true,
+        "yearAxisOffset" : 20,
+        "yearLabelFontWeight" : 400,
+        "barSeriesName" : "Margin ($)",
+        "lineSeriesName" : "Margin %",
+        "barScale" : 1000000,
+        "barSuffix" : "M",
+        "lineSuffix" : "%",
+        "lineDecimals" : 0,
+        "colors" : [ "#DA291C", "#000000" ],
+        "barMaxWidth" : 35,
+        "lineSymbol" : "circle",
+        "lineSymbolSize" : 7,
+        "lineWidth" : 2,
+        "showBarLabels" : false,
+        "showLineLabels" : true,
+        "xAxisRotate" : 0,
+        "gridTop" : 40,
+        "gridBottom" : 60
+      },
+      "filterKey" : [ "qtr", "year" ],
+      "filterListener" : [ "widget-bar", "widget-donut", "widget-pie", "widget-generic-stack-bar", "widget-line", "widget-bubble", "widget-mixed-stackbar-chart", "widget-stacked-horizontal-bar-chart" ],
+      "enableColorConsistency" : true,
+      "colorSyncEnabled" : true,
+      "enableLegendClick" : true,
+      "legendKey" : "engine_application_name",
+      "legendListener" : [ "widget-bar", "widget-donut", "widget-pie", "widget-generic-stack-bar", "widget-line", "widget-bubble", "widget-mixed-stackbar-chart", "widget-stacked-horizontal-bar-chart" ],
+      "enableYAxisClick" : true,
+      "enableLabelClick" : true,
+      "labelKey" : "quarter",
+      "labelListener" : [ "widget-bar", "widget-donut", "widget-pie", "widget-generic-stack-bar", "widget-line", "widget-bubble", "widget-mixed-stackbar-chart", "widget-stacked-horizontal-bar-chart" ],
+      "enableDoubleXAxis" : true,
+      "enableXAxis2Click" : true,
+      "doublexAxisKey" : "year",
+      "enableDoubleYAxis" : true,
+      "enableYAxis2Click" : true,
+      "doubleyAxisKey" : "percentage",
+      "isMultiSelect" : true
+    } ]
+  }, {
+    "id" : "row11",
+    "columns" : [ {
+      "widgetId" : "widget-horizontal-bar-chart-segment",
+      "type" : "horizontal-bar-chart-segment",
+      "title" : "100% Stacked Horizontal Bar Chart",
+      "class" : "col-12 col-md-12 col-sm-12 col-lg-8",
+      "heightLg" : "50vh",
+      "apiUrl" : "assets/charts-config/horizontal-bar-chart-segment-config.json",
+      "method" : "get",
+      "filterKey" : "category",
+      "chartConfig" : {
+        "groupsKey" : "groups",
+        "groupLabelKey" : "label",
+        "groupValueKey" : "filterValue",
+        "childrenKey" : "children",
+        "childLabelKey" : "label",
+        "childValueKey" : "filterValue",
+        "segmentsKey" : "segments",
+        "segmentLabelKey" : "label",
+        "segmentValueKey" : "value",
+        "segmentColorKey" : "color",
+        "preferConfiguredSegmentColors" : true,
+        "segmentColorsByLabel" : {
+          "Cummins" : "#c30010",
+          "Non Cummins" : "#cbd5e1"
+        },
+        "layout" : {
+          "visibleChildCount" : 4,
+          "rowGap" : "0.85rem",
+          "parentWidth" : "21rem",
+          "mobileParentWidth" : "19rem",
+          "mobileChildWidth" : "13.5rem"
+        },
+        "styles" : {
+          "parentCardBackground" : "linear-gradient(180deg, rgba(236, 253, 245, 0.98) 0%, rgba(255, 255, 255, 0.94) 100%)",
+          "parentCardBorder" : "rgba(15, 118, 110, 0.34)",
+          "parentCardShadow" : "0 20px 36px rgba(15, 118, 110, 0.14)"
+        },
+        "defaultSegmentColors" : [ ]
+      },
+      "filterListener" : [ "widget-bar", "widget-donut", "widget-pie", "widget-stack-bar", "widget-line", "widget-bubble", "widget-stacked-area", "widget-horizontal-bar", "widget-treemap", "widget-generic-stack-bar", "widget-waterfall", "widget-tree-drill-down" ],
+      "enableColorConsistency" : true,
+      "enableLegendClick" : false,
+      "legendKey" : "series",
+      "legendListener" : [ "widget-bar", "widget-donut", "widget-pie", "widget-stack-bar", "widget-line", "widget-bubble", "widget-stacked-area", "widget-horizontal-bar", "widget-treemap", "widget-generic-stack-bar", "widget-waterfall", "widget-tree-drill-down" ],
+      "enableLabelClick" : true,
+      "labelKey" : "category",
+      "labelListener" : [ "widget-bar", "widget-donut", "widget-pie", "widget-stack-bar", "widget-line", "widget-bubble", "widget-stacked-area", "widget-horizontal-bar", "widget-treemap", "widget-generic-stack-bar", "widget-waterfall", "widget-tree-drill-down" ],
+      "isMultiSelect" : true
+    } ]
+  }, {
+    "id" : "row-multi-series-bar-line-combo",
+    "columns" : [ {
+      "widgetId" : "widget-multi-series-bar-line-combo-demo",
+      "type" : "multi-series-bar-line-combo-chart",
+      "title" : "Grouped Bar and Multi-Line Trend Chart",
+      "class" : "col-12 col-md-12 col-sm-12 col-lg-12",
+      "height" : "80vh",
+      "apiUrl" : "assets/charts-config/multi-series-bar-line-combo-chart-config.json",
+      "method" : "get",
+      "chartConfig" : {
+        "enableFlatArrayResponse" : true,
+        "enableQuarterYearAxis" : true,
+        "categoryFields" : [ "quarter", "year" ],
+        "barScale" : 1000,
+        "barSuffix" : "K",
+        "barDecimals" : 0,
+        "lineSuffix" : "%",
+        "lineDecimals" : 1,
+        "showLinePointValues" : true,
+        "showDataLabels" : false,
+        "lineLabelPlacement" : "",
+        "lineLabelBandTop" : 72,
+        "lineLabelBandRowGap" : 15,
+        "lineLabelLayout" : {
+          "placement" : "top-band",
+          "hideOverlap" : false
+        },
+        "lineLabelDistance" : 0,
+        "legendToggleMode" : "visibility",
+        "enableDataZoom" : false,
+        "gridTop" : 110,
+        "xAxisRotate" : 0,
+        "lineSymbol" : "circle",
+        "lineSymbolSize" : 6,
+        "lineWidth" : 2,
+        "series" : [ {
+          "mode" : "bar",
+          "name" : "Current Price",
+          "valueField" : "current_price",
+          "dimensionField" : "__all__",
+          "dimensionValue" : "__all__",
+          "yAxisIndex" : 0,
+          "color" : "#2563eb",
+          "valueScale" : 1000,
+          "valueSuffix" : "K",
+          "valueDecimals" : 0
+        }, {
+          "mode" : "bar",
+          "name" : "Proposed Price",
+          "valueField" : "proposed_price",
+          "dimensionField" : "__all__",
+          "dimensionValue" : "__all__",
+          "yAxisIndex" : 0,
+          "color" : "#0f766e",
+          "valueScale" : 1000,
+          "valueSuffix" : "K",
+          "valueDecimals" : 0
+        }, {
+          "mode" : "bar",
+          "name" : "Benchmark Price",
+          "valueField" : "benchmark_price",
+          "dimensionField" : "__all__",
+          "dimensionValue" : "__all__",
+          "yAxisIndex" : 0,
+          "color" : "#94a3b8",
+          "valueScale" : 1000,
+          "valueSuffix" : "K",
+          "valueDecimals" : 0
+        }, {
+          "mode" : "line",
+          "name" : "Current Margin",
+          "valueField" : "current_margin",
+          "dimensionField" : "__all__",
+          "dimensionValue" : "__all__",
+          "yAxisIndex" : 1,
+          "color" : "#f97316",
+          "lineStyleType" : "dashed",
+          "lineSymbol" : "diamond",
+          "lineSymbolSize" : 7,
+          "valueSuffix" : "%",
+          "valueDecimals" : 1,
+          "labelPosition" : "top",
+          "labelBandRow" : 1,
+          "labelOffset" : [ 0, 0 ]
+        }, {
+          "mode" : "line",
+          "name" : "Proposed Margin",
+          "valueField" : "proposed_margin",
+          "dimensionField" : "__all__",
+          "dimensionValue" : "__all__",
+          "yAxisIndex" : 1,
+          "color" : "#7c3aed",
+          "lineStyleType" : "solid",
+          "lineSymbol" : "triangle",
+          "lineSymbolSize" : 7,
+          "valueSuffix" : "%",
+          "valueDecimals" : 1,
+          "labelPosition" : "top",
+          "labelBandRow" : 0,
+          "labelOffset" : [ 0, 0 ]
+        } ],
+        "yAxes" : [ {
+          "name" : "Price (K USD)",
+          "suffix" : "K",
+          "decimals" : 0,
+          "position" : "left",
+          "min" : 110
+        }, {
+          "name" : "Margin %",
+          "suffix" : "%",
+          "decimals" : 1,
+          "position" : "right",
+          "min" : 16,
+          "max" : 28
+        } ],
+        "annotations" : {
+          "regions" : [ {
+            "name" : "Price Revision Window",
+            "startCategory" : "Q2 2025",
+            "endCategory" : "Q4 2025",
+            "color" : "rgba(250, 204, 21, 0.20)"
+          } ],
+          "lines" : [ {
+            "name" : "Target Margin 24%",
+            "axis" : "y",
+            "value" : 24,
+            "color" : "#15803d",
+            "style" : "dotted",
+            "width" : 2
+          } ],
+          "points" : [ {
+            "name" : "Launch Baseline",
+            "category" : "Q1 2026",
+            "value" : 24.2,
+            "color" : "#1d4ed8",
+            "symbol" : "pin",
+            "size" : 30
+          } ]
+        }
+      },
+      "enableColorConsistency" : true,
+      "enableLegendClick" : true,
+      "enableLabelClick" : true,
+      "legendKey" : "series",
+      "labelKey" : "__comboCategory",
+      "filterKey" : "__comboCategory",
+      "legendListener" : [ "widget-bar", "widget-donut", "widget-pie", "widget-stack-bar", "widget-line", "widget-waterfall", "widget-tree-drill-down" ],
+      "labelListener" : [ "widget-bar", "widget-donut", "widget-pie", "widget-stack-bar", "widget-line", "widget-waterfall", "widget-tree-drill-down" ],
+      "filterListener" : [ "widget-bar", "widget-donut", "widget-pie", "widget-stack-bar", "widget-line", "widget-waterfall", "widget-tree-drill-down" ],
+      "isMultiSelect" : true
+    } ]
+  }, {
+    "id" : "row-button-widget",
+    "columns" : [ {
+      "widgetId" : "widget-action-button",
+      "type" : "button",
+      "title" : "Action Button Widget",
+      "class" : "col-12 col-md-4 col-sm-6 col-lg-6",
+      "minW" : 1,
+      "maxW" : 3,
+      "minH" : 1,
+      "maxH" : 1,
+      "navigateTo" : "/all-chart-2",
+      "navigateAction" : {
+        "listenerWidget" : [ "widget-pie" ],
+        "stateKey" : "crossNavPayload",
+        "payload" : {
+          "requestParams" : {
+            "month" : "$event.name",
+            "value" : "$event.value"
+          }
+        }
+      },
+      "label" : "Apply Selection",
+      "key" : "apply_selection",
+      "filterKey" : "action",
+      "isQueryParam" : false,
+      "showReset" : false,
+      "iconHeight" : "3"
+    } ]
+  } ],
+  "generatedFromPpt" : true,
+  "reusedDashboardConfig" : "C:\\CodeBase\\lite\\dvm_visualization_tool\\projects\\my-app\\public\\assets\\dashboard-config\\all-chart-1.json"
+}

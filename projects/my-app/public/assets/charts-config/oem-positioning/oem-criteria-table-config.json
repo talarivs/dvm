@@ -1,0 +1,64 @@
+{
+  "data": [
+    {
+      "criteria": "Criteria",
+      "contractualShare": "Yes- Exclusive supplier",
+      "contractualScore": 9,
+      "imRevenue": ">$100M",
+      "imRevenueScore": 9,
+      "cmiRevenue": ">$200M",
+      "cmiRevenueScore": 9,
+      "applicableIMShare": ">85%",
+      "applicableIMShareScore": 9,
+      "futurePotential": "High",
+      "futurePotentialScore": 9,
+      "margin": "Above 50%",
+      "marginScore": 9
+    },
+    {
+      "criteria": "",
+      "contractualShare": "Yes",
+      "contractualScore": 3,
+      "imRevenue": "$50M - $100M",
+      "imRevenueScore": 3,
+      "cmiRevenue": "$100 - $200M",
+      "cmiRevenueScore": 3,
+      "applicableIMShare": "70% - 85%",
+      "applicableIMShareScore": 3,
+      "futurePotential": "Medium",
+      "futurePotentialScore": 3,
+      "margin": "45% - 50%",
+      "marginScore": 3
+    },
+    {
+      "criteria": "",
+      "contractualShare": "No",
+      "contractualScore": 0,
+      "imRevenue": "$20M - $50M",
+      "imRevenueScore": 1,
+      "cmiRevenue": "$50M - $100M",
+      "cmiRevenueScore": 1,
+      "applicableIMShare": "50% - 70%",
+      "applicableIMShareScore": 1,
+      "futurePotential": "Low",
+      "futurePotentialScore": 1,
+      "margin": "40% - 45%",
+      "marginScore": 1
+    },
+    {
+      "criteria": "",
+      "contractualShare": "",
+      "contractualScore": "",
+      "imRevenue": "<$20M",
+      "imRevenueScore": 0,
+      "cmiRevenue": "<$50M",
+      "cmiRevenueScore": 0,
+      "applicableIMShare": "below 50%",
+      "applicableIMShareScore": 0,
+      "futurePotential": "",
+      "futurePotentialScore": "",
+      "margin": "Below 40%",
+      "marginScore": 0
+    }
+  ]
+}

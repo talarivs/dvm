@@ -38,8 +38,11 @@ export class SelfServiceChatService {
     } = {},
   ): Observable<SelfServiceChatAnalysisResult> {
     const formData = new FormData();
-    const dashboardName = (payload.dashboardName || '').trim() || 'Final';
-    const dashboardSlug = (payload.dashboardSlug || '').trim() || dashboardName;
+    const fileDashboardName = this.getDashboardNameFromFiles(files);
+    const dashboardName = fileDashboardName || (payload.dashboardName || '').trim() || 'Final';
+    const dashboardSlug = this.getDashboardSlugFromName(fileDashboardName || dashboardName)
+      || (payload.dashboardSlug || '').trim()
+      || 'final';
 
     files.forEach((file) => {
       formData.append('ppt', file, file.name);
@@ -261,6 +264,22 @@ export class SelfServiceChatService {
       ?? record['description']
       ?? record['assistantMessage'];
     return typeof message === 'string' ? message.trim() : '';
+  }
+
+  private getDashboardNameFromFiles(files: File[]): string {
+    const fileName = String(files[0]?.name || '').trim();
+    if (!fileName) {
+      return '';
+    }
+
+    return fileName.replace(/\.[^.]+$/, '').trim();
+  }
+
+  private getDashboardSlugFromName(value: string): string {
+    return String(value || '')
+      .trim()
+      .toLowerCase()
+      .replace(/\s+/g, ' ');
   }
 
   private toLabel(value: string): string {

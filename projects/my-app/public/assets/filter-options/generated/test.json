@@ -1,0 +1,14 @@
+{
+  "brand" : [ "Bosch", "Siemens", "GE", "ABB", "Caterpillar" ],
+  "machine_model" : [ "S7-1500 PLC", "840C Programmable Logic Controller", "GF6320 Generator", "GT22", "EWR 1200" ],
+  "region" : [ "North America", "Europe", "Asia Pacific", "Latin America", "Middle East & Africa" ],
+  "hp" : [ "75HP", "150HP", "200HP", "300HP", "400HP" ],
+  "country" : [ "USA", "Germany", "China", "Brazil", "UAE" ],
+  "certification" : [ "ISO 9001", "CE Marking", "UL Listed", "CSA Certified", "FCC Compliant" ],
+  "customer_name" : [ "Acme Corp", "Beta Industries", "Gamma Solutions", "Delta Technologies", "Omega Systems" ],
+  "serial8" : [ "ABC1234567890", "DEF9876543210", "GHI5555555555", "JKL1111111111", "MNO2222222222" ],
+  "engine_model" : [ "D9ES 40", "QSC 83T", "CAT C3.8", "DEUTZ DPC 2211L", "VOLVO TAD130" ],
+  "sales_order" : [ "SO-2023-123", "SO-2023-456", "SO-2023-789", "SO-2023-012", "SO-2023-345" ],
+  "engine_specification" : [ "4 Stroke Diesel", "Turbocharged Engine", "High Torque Output", "Electronic Fuel Injection", "Variable Displacement" ],
+  "cpl" : [ "1.2M", "1.8M", "2.5M", "3.0M", "3.6M" ]
+}

@@ -1,0 +1,17 @@
+{
+  "MISSING_BACKEND_MAPPING_ppt-slide-1-filter-3-filter" : [ "2021", "2022", "2023", "2024", "2020" ],
+  "MISSING_BACKEND_MAPPING_ppt-slide-1-filter-4-filter" : [ "Bosch", "Mercedes-Benz", "Volvo", "MAN", "Scania" ],
+  "MISSING_BACKEND_MAPPING_ppt-slide-1-filter-5-filter" : [ "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December" ],
+  "MISSING_BACKEND_MAPPING_ppt-slide-1-filter-6-filter" : [ "Engine 12", "Engine 16", "Engine 24", "Engine 32", "Engine 48" ],
+  "MISSING_BACKEND_MAPPING_ppt-slide-1-filter-7-filter" : [ "Model A", "Model B", "Model C", "Model D", "Model E" ],
+  "region" : [ "North America", "Europe", "Asia Pacific", "Latin America", "Middle East & Africa" ],
+  "MISSING_BACKEND_MAPPING_ppt-slide-1-filter-9-filter" : [ "High", "Medium", "Low", "Very High", "Standard" ],
+  "MISSING_BACKEND_MAPPING_ppt-slide-1-filter-10-filter" : [ "USA", "Germany", "China", "Brazil", "India" ],
+  "MISSING_BACKEND_MAPPING_ppt-slide-1-filter-11-filter" : [ "ISO 9001", "IATF 16949", "AS9100", "VDA 6.3", "None" ],
+  "MISSING_BACKEND_MAPPING_ppt-slide-1-filter-12-filter" : [ "Customer X", "Customer Y", "Customer Z", "Supplier A", "Supplier B" ],
+  "MISSING_BACKEND_MAPPING_ppt-slide-1-filter-13-filter" : [ "ESN001", "ESN002", "ESN003", "ESN004", "ESN005" ],
+  "MISSING_BACKEND_MAPPING_ppt-slide-1-filter-14-filter" : [ "Engine 75HP", "Engine 90HP", "Engine 110HP", "Engine 135HP", "Engine 180HP" ],
+  "MISSING_BACKEND_MAPPING_ppt-slide-1-filter-15-filter" : [ "SO-2023-001", "SO-2023-002", "SO-2023-003", "SO-2023-004", "SO-2023-005" ],
+  "MISSING_BACKEND_MAPPING_ppt-slide-1-filter-16-filter" : [ "Config A", "Config B", "Config C", "Config D", "Config E" ],
+  "MISSING_BACKEND_MAPPING_ppt-slide-1-filter-17-filter" : [ "Low", "Medium", "High", "Very High", "Critical" ]
+}

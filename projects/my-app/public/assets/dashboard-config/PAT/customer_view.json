@@ -1,0 +1,323 @@
+{
+  "dashboard-name": "Customer View: Rebuilt engine prices are defined at Config \u2013 Equipment level",
+  "filters": {
+    "functionName": "customer_view_filter_service",
+    "version": "1.0",
+    "apiUrl": "spriced/platform",
+    "defaultRequestData": {
+          "uuid": null
+        },
+        "headers": {
+          "X-TENANT-ID": "tenantA"
+        },
+    "content": [
+     
+      {
+        "name": "Brand",
+        "key": "brand",
+        "options": "brand",
+        "type": "dropdown",
+        "isMultiSelect": true,
+        "isfirstOptionDefault": false,
+        "defaultRequestData": {
+          "uuid": null
+        },
+        "headers": {
+          "X-TENANT-ID": "tenantA"
+        },
+        "isQueryParam": false
+      },
+      
+      {
+        "name": "Machine Model",
+        "key": "machine_model",
+        "options": "machine_model",
+        "type": "dropdown",
+        "isMultiSelect": true,
+        "isfirstOptionDefault": false,
+        "defaultRequestData": {
+          "uuid": null
+        },
+        "headers": {
+          "X-TENANT-ID": "tenantA"
+        },
+        "isQueryParam": false
+      },
+      {
+        "name": "Region",
+        "key": "region",
+        "options": "region",
+        "type": "dropdown",
+        "isMultiSelect": true,
+        "isfirstOptionDefault": false,
+        "defaultRequestData": {
+          "uuid": null
+        },
+        "headers": {
+          "X-TENANT-ID": "tenantA"
+        },
+        "isQueryParam": false
+      },
+      {
+        "name": "HP",
+        "key": "hp",
+        "options": "hp",
+        "type": "dropdown",
+        "isMultiSelect": true,
+        "isfirstOptionDefault": false,
+        "defaultRequestData": {
+          "uuid": null
+        },
+        "headers": {
+          "X-TENANT-ID": "tenantA"
+        },
+        "isQueryParam": false
+      },
+      {
+        "name": "Country",
+        "key": "country",
+        "options": "country",
+        "type": "dropdown",
+        "isMultiSelect": true,
+        "defaultValue": "Canada",
+        "isfirstOptionDefault": true,
+        "defaultRequestData": {
+          "uuid": null
+        },
+        "headers": {
+          "X-TENANT-ID": "tenantA"
+        },
+        "isQueryParam": false
+      },
+      {
+        "name": "Cert",
+        "key": "certification",
+        "options": "certification",
+        "type": "dropdown",
+        "isMultiSelect": true,
+        "isfirstOptionDefault": false,
+        "defaultRequestData": {
+          "uuid": null
+        },
+        "headers": {
+          "X-TENANT-ID": "tenantA"
+        },
+        "isQueryParam": false
+      },
+      {
+        "name": "Customer",
+        "key": "customer_name",
+        "options": "customer_name",
+        "type": "dropdown",
+        "isMultiSelect": true,
+        "defaultValue": "SMS EQUIPMENT INC.",
+        "isfirstOptionDefault": true,
+        "defaultRequestData": {
+          "uuid": null
+        },
+        "headers": {
+          "X-TENANT-ID": "tenantA"
+        },
+        "isQueryParam": false
+      },
+      {
+        "name": "ESN",
+        "key": "serial8",
+        "options": "serial8",
+        "type": "dropdown",
+        "isMultiSelect": true,
+        "isfirstOptionDefault": false,
+        "defaultRequestData": {
+          "uuid": null
+        },
+        "headers": {
+          "X-TENANT-ID": "tenantA"
+        },
+        "isQueryParam": false
+      },
+      {
+        "name": "Engine",
+        "key": "engine_model",
+        "options": "engine_model",
+        "type": "dropdown",
+        "isMultiSelect": true,
+        "isfirstOptionDefault": false,
+        "defaultRequestData": {
+          "uuid": null
+        },
+        "headers": {
+          "X-TENANT-ID": "tenantA"
+        },
+        "isQueryParam": false
+      },
+      {
+        "name": "Shop Order",
+        "key": "sales_order",
+        "options": "sales_order",
+        "type": "dropdown",
+        "isMultiSelect": true,
+        "isfirstOptionDefault": false,
+        "defaultRequestData": {
+          "uuid": null
+        },
+        "headers": {
+          "X-TENANT-ID": "tenantA"
+        },
+        "isQueryParam": false
+      },
+      {
+        "name": "Config",
+        "key": "engine_specification",
+        "options": "engine_specification",
+        "type": "dropdown",
+        "isMultiSelect": true,
+        "isfirstOptionDefault": false,
+        "defaultRequestData": {
+          "uuid": null
+        },
+        "headers": {
+          "X-TENANT-ID": "tenantA"
+        },
+        "isQueryParam": false
+      },
+      {
+        "name": "CPL",
+        "key": "cpl",
+        "options": "cpl",
+        "type": "dropdown",
+        "isMultiSelect": true,
+        "isfirstOptionDefault": false,
+        "defaultRequestData": {
+          "uuid": null
+        },
+        "headers": {
+          "X-TENANT-ID": "tenantA"
+        },
+        "isQueryParam": false
+      }
+    ]
+  },
+  "pageContent": [
+    {
+      "id": "row1",
+      "columns": [
+        {
+          "widgetId": "widget-named-bar-chart-with-division",
+          "type": "named-bar-chart-with-division",
+          "title": "Customer View (USD)",
+          "subtitle": "Transaction price by month and equipment",
+          "class": "col-12 col-md-12 col-sm-12 col-lg-12",
+          "heightLg": "82vh",
+           "functionName": "CustomerViewFetchService",
+          "version": "1.0",
+          "apiUrl": "spriced/platform",
+          "method": "post",
+          "responsePath": "responseList.0",
+          "dataKey": "customer_view",
+          "categoryKey": "serial8",
+          "valueKey": "price_usd",
+          "seriesKey": "engine_model",
+          "chartConfig": {
+            "categoryKey": "serial8",
+            "valueKey": "price_usd",
+            "seriesKey": "engine_model",
+            "stackSeries": true,
+            "stackName": "engineModel",
+            "abbreviateValues": true,
+            "tooltipTrigger": "item",
+            "colors": [
+              "#B38A2A",
+              "#00618A",
+              "#008577",
+              "#7F9C2F",
+              "#8E5EA2",
+              "#C4512C",
+              "#4F4F4F"
+            ],
+            "colorMap": {
+              "QSK50": "#B38A2A",
+              "QSK60": "#00618A",
+              "QSK80": "#008577",
+              "QSK95": "#7F9C2F",
+              "QSK38": "#8E5EA2",
+              "QSK19": "#C4512C",
+              "QSK78": "#4F4F4F"
+            },
+            "barWidth": 56,
+            "barMaxWidth": 22,
+            "showLegend": true,
+            "legendTop": 0,
+            "legendLeft": "center",
+            "legendFontSize": 12,
+            "gridTop": 54,
+            "gridLeft": 96,
+            "gridRight": 28,
+            "gridBottom": 2,
+            "divisionLabelWidth": 96,
+            "categorySlotWidth": 44,
+            "disableHorizontalScroll": true,
+            "showXAxisLabels": false,
+            "xAxisFontSize": 12,
+            "xAxisFontWeight": 700,
+            "labelRotate": 0,
+            "labelFontSize": 10,
+            "barLabelPosition": "top",
+            "labelDistance": 15,
+            "yAxes": [
+              {
+                "name": "Trans.\nPrice\n(USD)",
+                "min": 0,
+                "max": 1000000,
+                "splitLine": false,
+                "position": "left"
+              }
+            ],
+            "divisionRows": [
+              {
+                "label": "Month",
+                "valueKey": "month"
+              },
+              {
+                "label": "Equipment",
+                "valueKey": "machine_model"
+              },
+              {
+                "label": "Brand",
+                "valueKey": "brand"
+              },
+              {
+                "label": "Config",
+                "valueKey": "engine_specification"
+              },
+              {
+                "label": "Engine",
+                "valueKey": "engine_model"
+              }
+            ],
+            "views": [
+              {
+                "id": "usd",
+                "label": "USD",
+                "title": "Customer View (USD)",
+                "chartConfig": {
+                  "valueKey": "price_usd"
+                }
+              }
+            ]
+          },
+          "enableColorConsistency": false,
+          "enableLegendClick": true,
+          "filterKey": "engine_model",
+          "filterListener": [
+            "widget-bar"
+          ],
+          "legendKey": "engine_model",
+          "legendListener": [],
+          "enableLabelClick": true,
+          "labelListener": [],
+          "isMultiSelect": true
+        }
+      ]
+    }
+  ]
+}

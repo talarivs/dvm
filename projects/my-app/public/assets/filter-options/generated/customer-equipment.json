@@ -1,0 +1,14 @@
+{
+  "brand" : [ "Brand A", "Brand B", "Brand C", "Brand D" ],
+  "machine_model" : [ "Excavator 300", "Loader 500", "Bulldozer 200", "Grader 150" ],
+  "region" : [ "North America", "Europe", "Asia Pacific", "Latin America" ],
+  "hp" : [ "150 HP", "200 HP", "300 HP", "400 HP" ],
+  "country" : [ "Canada", "United States", "Germany", "Australia" ],
+  "certification" : [ "ISO 9001", "CE Mark", "UL Listed", "CSA Certified" ],
+  "customer_name" : [ "Acme Corp", "Global Mining Ltd", "Pacific Construction", "Arctic Energy" ],
+  "serial8" : [ "SN-001", "SN-002", "SN-003", "SN-004", "SN-005" ],
+  "engine_model" : [ "QSK50", "QSK60", "QSK80", "QSK95" ],
+  "sales_order" : [ "SO-2024-001", "SO-2024-002", "SO-2024-003", "SO-2024-004" ],
+  "engine_specification" : [ "Standard", "High Performance", "Economy", "Extreme Duty" ],
+  "cpl" : [ "CPL-A", "CPL-B", "CPL-C", "CPL-D" ]
+}
