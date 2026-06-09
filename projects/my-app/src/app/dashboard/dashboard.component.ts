@@ -13,7 +13,7 @@ import {
 import { HttpClientModule } from '@angular/common/http';
 import { CommonModule } from '@angular/common';
 import { MatTooltipModule } from '@angular/material/tooltip';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { Observable, Subscription, of } from 'rxjs';
 import { catchError, map, switchMap, tap } from 'rxjs/operators';
 import { environment } from '../../environments/environment';
@@ -365,6 +365,7 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
     private hostRef: ElementRef<HTMLElement>,
     public configService: ConfigService,
     private route: ActivatedRoute,
+    private router: Router,
     private globalFilterService: GlobalFilterService,
     private platformService: PlatformService,
     private responsiveLayoutService: ResponsiveLayoutService,
@@ -373,6 +374,12 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
     private roleVisibilityService: RoleVisibilityService,
     private keycloakService: KeycloakService,
   ) { }
+
+  isSelfServicePublished = false;
+
+  backToSelfServiceBuilder(): void {
+    this.router.navigate(['/self-service-visualization']);
+  }
 
   ngOnInit(): void {
     this.responsiveLayoutService.init();
@@ -408,7 +415,12 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
 
     const data = this.route.snapshot.data;
     const inputConfigFile = (this.configFile || '').trim();
-    if (inputConfigFile || data['configFile']) {
+    if (data['configSource'] === 'self-service-local') {
+      const slug = this.route.snapshot.paramMap.get('slug') || '';
+      this.sourceKey = `self-service:${slug}`;
+      this.isSelfServicePublished = true;
+      this.loadSelfServicePublishedDashboard(slug);
+    } else if (inputConfigFile || data['configFile']) {
       this.configFileName = inputConfigFile || data['configFile'];
       this.sourceKey = this.dashboardSourceKey || this.configFileName;
       this.loadCharts();
@@ -419,6 +431,74 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
         this.loadDashboardFromApi(environment.PROJECT_ID, appId);
       }
     }
+  }
+
+  private static readonly SELF_SERVICE_DASHBOARDS_STORAGE_KEY = 'dvm.selfService.savedDashboards';
+
+  private loadSelfServicePublishedDashboard(slug: string): void {
+    const config = this.readSelfServicePublishedConfig(slug);
+    if (!config) {
+      console.error(`[Published dashboard] No saved dashboard with slug "${slug}".`);
+      return;
+    }
+
+    const themeName =
+      this.themeService.getSavedThemeName() ||
+      this.themeService.currentThemeName ||
+      this.themeService.getUserPreference() ||
+      (config as any)?.theme || (environment as any).THEME_NAME || 'default';
+
+    const configSub = this.themeService.loadTheme(themeName).pipe(
+      tap((theme) => {
+        this.themeService.initFromLoaded(themeName, theme);
+        if ((config as any)?.themeOverrides) {
+          this.themeService.setDashboardOverrides((config as any).themeOverrides);
+        }
+      }),
+      switchMap(() => this.roleVisibilityService.loadMapping().pipe(
+        switchMap(() => this.loadPersistedLayouts(config).pipe(
+          map((persistedLayouts) => ({ response: config, persistedLayouts })),
+        )),
+      )),
+    ).subscribe(({ response, persistedLayouts }) => {
+      this.persistedLayouts = persistedLayouts;
+      this.originalDashboardConfig = response;
+      this.layoutService.setActiveDashboardKey(
+        this.sourceKey,
+        (response as any)?.layoutId ?? null,
+      );
+      this.applyDashboardWithLayout(response);
+    });
+
+    this.subs.add(configSub);
+  }
+
+  private readSelfServicePublishedConfig(slug: string): Record<string, unknown> | null {
+    try {
+      const raw = window.localStorage.getItem(DashboardComponent.SELF_SERVICE_DASHBOARDS_STORAGE_KEY);
+      if (!raw) return null;
+      const dashboards = JSON.parse(raw) as Array<Record<string, unknown>>;
+      if (!Array.isArray(dashboards)) return null;
+      const target = (slug || '').toLowerCase();
+      const match = dashboards.find((d) => {
+        if (!d) return false;
+        const name = String((d as any).name ?? '');
+        return DashboardComponent.dashboardNameToSlug(name) === target;
+      });
+      const config = match?.['config'];
+      return config && typeof config === 'object' ? (config as Record<string, unknown>) : null;
+    } catch {
+      return null;
+    }
+  }
+
+  static dashboardNameToSlug(name: string): string {
+    return String(name || '')
+      .trim()
+      .toLowerCase()
+      .replace(/[^a-z0-9_-]+/g, '-')
+      .replace(/-+/g, '-')
+      .replace(/^-|-$/g, '');
   }
 
   ngAfterViewInit(): void {
