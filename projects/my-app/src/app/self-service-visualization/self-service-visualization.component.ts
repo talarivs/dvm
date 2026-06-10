@@ -2912,12 +2912,20 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
       };
     }
 
+    // KPI Card — only needs a single value column, no category/xAxis.
+    if (this.selectedChart.requiredMappings.includes('value')) {
+      const bestValueCol = this.numericColumns.find(c => !this.isLikelyYearColumn(c.name))?.name || firstNumber;
+      return { value: bestValueCol };
+    }
+
     const previewKind = this.selectedChart?.previewKind;
-    if (previewKind === 'scatter' || previewKind === 'bubble') {
-      return {
-        xAxis: firstNumber,
-        yAxis: secondNumber || firstNumber,
-      };
+    if (previewKind === 'scatter' || previewKind === 'bubble' || previewKind === 'quadrant-bubble') {
+      // Skip year-like columns (2020, 2021…) so bubbles aren't all clustered
+      // at x≈2020 — pick two distinct non-year numeric columns instead.
+      const bestX = this.numericColumns.find(c => !this.isLikelyYearColumn(c.name))?.name || firstNumber;
+      const bestY = this.numericColumns.find(c => !this.isLikelyYearColumn(c.name) && c.name !== bestX)?.name
+        || secondNumber || firstNumber;
+      return { xAxis: bestX, yAxis: bestY };
     }
 
     if (previewKind === 'gantt') {
@@ -4255,6 +4263,12 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
       durationData[idx] = { value: range.end - range.start, itemStyle: { color: palette[idx % palette.length] } };
     });
 
+    // Start the x-axis from the earliest task start so bars are visible even
+    // when start values are large numbers (e.g. year 2020). Without this, a
+    // bar spanning 2020→2025 is only 5/2500 wide and invisible.
+    const allStarts = Array.from(aggregatedByCategory.values()).map(r => r.start);
+    const xAxisMin = allStarts.length && Math.min(...allStarts) > 0 ? Math.min(...allStarts) : undefined;
+
     const formatter = this.buildAxisLabelFormatter(style);
     return {
       title: this.buildTitleConfig(style, titleText),
@@ -4274,7 +4288,7 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
           return `${visible.name}<br/>Start: ${this.formatNumber(startVal, style)}<br/>End: ${this.formatNumber(endVal, style)}`;
         },
       },
-      xAxis: { type: 'value', name: style.xAxisLabel || startKey || '', axisLabel: { formatter } },
+      xAxis: { type: 'value', min: xAxisMin, name: style.xAxisLabel || startKey || '', axisLabel: { formatter } },
       yAxis: { type: 'category', data: categories, name: style.yAxisLabel || categoryKey || '' },
       series: [
         {
