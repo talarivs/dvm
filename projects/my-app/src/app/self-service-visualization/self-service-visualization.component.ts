@@ -315,6 +315,27 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
   private static readonly DATASET_FORMULAS_STORAGE_KEY = 'dvm.selfService.datasetFormulas';
   private static readonly COMPUTATION_LIBRARY_STORAGE_KEY = 'dvm.selfService.computationLibrary';
 
+  // Chart types whose components consume a { category, series:[{name,data}] }
+  // shape. Kept in sync with CATEGORY_SERIES_CHART_TYPES in self-service-data.utils.ts.
+  private static readonly CATEGORY_SERIES_CHART_TYPES = new Set<string>([
+    'stack-bar-chart', 'generic-stack-bar-chart', 'stack-bar-chart-generic',
+    'mixed-stackbar-chart', 'clustered-bar-chart', 'stacked-100-bar-chart',
+    'stacked-line-chart', 'stacked-area-chart', 'combined-chart', 'bar-line',
+    'mbar-mline', 'multi-level-comparison-chart',
+  ]);
+  // Bespoke shapes handled separately from the category-series union.
+  private static readonly LINE_COLUMN_CHART_TYPES = new Set<string>(['line-column-chart']);
+  private static readonly COMBO_CHART_TYPES = new Set<string>(['multi-series-bar-line-combo-chart']);
+  // Reads { categories, series } but must NOT receive a `bar` field (which would
+  // trigger its domain-specific cummins/non-cummins path).
+  private static readonly HORIZONTAL_STACK_CHART_TYPES = new Set<string>([
+    'stacked-horizontal-bar-chart', 'horizontal-bar-chart-segment',
+  ]);
+  // Plain waterfall: [Placeholder, Increase, Decrease] ECharts series.
+  private static readonly WATERFALL_CHART_TYPES = new Set<string>(['waterfall-chart']);
+  // Waterfall-stack renders generic { category, series:[{name,data}] }.
+  private static readonly WATERFALL_STACK_CHART_TYPES = new Set<string>(['waterfall-stack']);
+
   chartTypes: ChartTypeOption[] = [];
 
   readonly maxPreviewRows = 5;
@@ -2468,12 +2489,36 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
       } catch (error) {
         this.errorMessage = error instanceof Error ? error.message : 'Unable to publish dashboard.';
       }
+      // Persist the published status onto the stored record. saveDashboard()
+      // merges the backend response over our object, and the separate /publish
+      // call doesn't re-save locally — so without this the localStorage copy can
+      // keep status='draft', making the Arrange tab show "Publish" on reload.
       if (!this.errorMessage) {
+        this.syncSavedDashboardStatus(this.activeSavedDashboardId, 'published', this.dashboardPublishedAt);
         const slug = this.dashboardNameToSlug(this.dashboardName);
         if (slug) {
           this.router.navigate(['/', slug]);
         }
       }
+    }
+  }
+
+  /** Update the in-memory savedDashboards entry and re-persist to localStorage
+   *  so publish/unpublish status survives a reload, independent of whatever the
+   *  save API echoed back. */
+  private syncSavedDashboardStatus(
+    dashboardId: string,
+    status: DashboardStatus,
+    publishedAt: string | null,
+  ): void {
+    let changed = false;
+    const next = this.savedDashboards.map((dashboard) => {
+      if (dashboard.id !== dashboardId) return dashboard;
+      changed = true;
+      return { ...dashboard, status, publishedAt: publishedAt || undefined };
+    });
+    if (changed && this.persistSavedDashboards(next)) {
+      this.savedDashboards = next;
     }
   }
 
@@ -2496,6 +2541,10 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
         this.saveMessage = 'Dashboard reverted to draft.';
       } catch (error) {
         this.errorMessage = error instanceof Error ? error.message : 'Unable to unpublish dashboard.';
+      }
+      // Keep the stored record in sync so it doesn't reload as 'published'.
+      if (!this.errorMessage) {
+        this.syncSavedDashboardStatus(this.activeSavedDashboardId, 'draft', null);
       }
     }
   }
@@ -3347,6 +3396,12 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
       filterKey: chart.filterKey || '',
       filterListener,
       isMultiSelect: true,
+      // Sentinel apiUrl: several components (clustered-bar, etc.) early-return
+      // when no apiUrl is set and never call ConfigService.getConfig — which is
+      // where the `selfService` short-circuit lives. getConfig returns the
+      // reshaped self-service data BEFORE any HTTP, so this URL is never fetched;
+      // it only routes those components into the self-service pipeline.
+      apiUrl: 'self-service://local',
       // NOTE on showLabels: the shared library uses `chartConfig.showLabels` to
       // gate AXIS labels (X categories + Y values) and a separate
       // `chartConfig.showDataLabels` for on-bar data labels. The builder's
@@ -3371,6 +3426,16 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
         topNDirection: chart.topN ? (chart.topNDirection || 'top') : undefined,
         dateGranularity: chart.dateGranularity && chart.dateGranularity !== 'none' ? chart.dateGranularity : undefined,
         selfWidgetId: widgetId,
+        // Extra mapping carried so computeSelfServiceData can reshape multi-series,
+        // scatter/bubble, KPI, treemap, gantt and table charts to each
+        // component's expected input shape (not just keyed rows).
+        seriesField: chart.seriesField || undefined,
+        xAxis: chart.mapping.xAxis || undefined,
+        yAxis: chart.mapping.yAxis || undefined,
+        sizeKey: chart.mapping.size || undefined,
+        colorByKey: chart.mapping.colorBy || undefined,
+        kpiKey: chart.mapping.value || undefined,
+        tableColumns: chart.dataset.columns.map((c) => c.name),
       },
       // `data` kept as a static fallback for tooling that doesn't run the
       // selfService pipeline (e.g. preview without wrapper). Live published
@@ -3397,15 +3462,22 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
       return {
         ...base,
         valueKey: chart.mapping.value,
+        // NumberStatsComponent reads the scalar from `this.data.key`; the
+        // selfService pipeline returns { [valueKey]: aggregated }.
+        key: chart.mapping.value,
         aggregation: chart.aggregation,
         comparisonValue: style.comparisonValue,
       };
     }
 
     if (previewKind === 'table') {
+      const columnNames = chart.dataset.columns.map((c) => c.name);
       return {
         ...base,
-        columns: chart.dataset.columns.map((c) => c.name),
+        columns: columnNames,
+        // TableComponent reads rows from `res.options` and column wiring from
+        // `this.data.headerColumns` ([{ key, label }]).
+        headerColumns: columnNames.map((name) => ({ key: name, label: name })),
         rowLimit: style.tableRowLimit,
       };
     }
@@ -3419,19 +3491,108 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
       };
     }
 
-    if (previewKind === 'scatter') {
+    // Scatter / bubble family consume { points: [[x, y, size, label]] }.
+    if (previewKind === 'scatter' || previewKind === 'bubble' || previewKind === 'quadrant-bubble') {
       return {
         ...base,
         xAxis: chart.mapping.xAxis,
         yAxis: chart.mapping.yAxis,
+        ...(chart.mapping.size ? { sizeKey: chart.mapping.size } : {}),
+        ...(chart.mapping.colorBy ? { colorByKey: chart.mapping.colorBy } : {}),
       };
     }
 
+    // Gantt: use the pre-built task records in `data` directly. We drop both
+    // selfService and the sentinel apiUrl so the component takes its
+    // `this.data.data ?? this.data` branch instead of trying to fetch a URL.
+    if (previewKind === 'gantt') {
+      return { ...base, selfService: undefined, apiUrl: undefined };
+    }
+
+    const xKey = chart.mapping.xAxis;
+    const yKey = chart.mapping.yAxis;
+    const seriesCol = chart.seriesField && chart.seriesField !== xKey ? chart.seriesField : '';
+
+    // Line-column reads number arrays at config-named paths; computeSelfServiceData
+    // and buildPublishedDataset both emit { category, barValues, lineValues }.
+    if (chart.chartType === 'line-column-chart') {
+      return {
+        ...base,
+        categoryKey: xKey, valueKey: yKey, xAxis: 'category',
+        barSeries: 'barValues', lineSeries: 'lineValues',
+        seriesNames: [yKey, yKey], yAxisNames: [yKey, yKey],
+        ...(supportsAggregation ? { aggregation: chart.aggregation } : {}),
+      };
+    }
+
+    // Multi-series bar-line combo reads a flat row array (payload.data) plus
+    // barSeries/lineSeries field config.
+    if (chart.chartType === 'multi-series-bar-line-combo-chart') {
+      return {
+        ...base,
+        categoryKey: xKey, valueKey: yKey,
+        chartConfig: { ...(base['chartConfig'] as Record<string, unknown>), categoryField: 'category' },
+        barSeries: [{ name: yKey, valueField: 'value' }],
+        lineSeries: [{ name: yKey, valueField: 'value' }],
+        ...(supportsAggregation ? { aggregation: chart.aggregation } : {}),
+      };
+    }
+
+    // Multi-level comparison reads a `bar` array keyed by engine/year/value.
+    // reshapeCategorySeries emits bar rows of { [xKey]: cat, [seriesCol]: name,
+    // [yKey]: value }, so engineKey=series (the grouping), yearKey=x, valueKey=y.
+    if (chart.chartType === 'multi-level-comparison-chart') {
+      return {
+        ...base,
+        categoryKey: xKey, valueKey: yKey, xAxis: xKey,
+        engineKey: seriesCol || xKey, yearKey: xKey,
+        ...(supportsAggregation ? { aggregation: chart.aggregation } : {}),
+      };
+    }
+
+    // Stacked-horizontal renders via its pre-formatted { categories, series }
+    // branch. We deliberately omit displacement/kind/quantity keys so it does
+    // NOT take the domain-specific cummins/non-cummins path (which would bail).
+    if (SelfServiceVisualizationComponent.HORIZONTAL_STACK_CHART_TYPES.has(chart.chartType)) {
+      return {
+        ...base,
+        categoryKey: xKey, valueKey: yKey, xAxis: xKey, seriesKey: seriesCol || 'series',
+        ...(supportsAggregation ? { aggregation: chart.aggregation } : {}),
+      };
+    }
+
+    // Bar-Line / Multi-Bar-Multi-Line: the component reads each category's value
+    // from row[barValueField] / row[lineValueField] (defaulting to 'gross_value'
+    // / 'percentage'). The union's { category, series } branch stores per-category
+    // records keyed by `value`, so point both metric fields at 'value' and the
+    // dimension at 'year' (the series name field) so bars AND the line draw from
+    // the single aggregated metric.
+    if (chart.chartType === 'bar-line' || chart.chartType === 'mbar-mline') {
+      return {
+        ...base,
+        categoryKey: xKey, valueKey: yKey, xAxis: xKey, seriesKey: seriesCol || 'series',
+        barValueField: 'value', lineValueField: 'value', dimensionField: 'year',
+        ...(supportsAggregation ? { aggregation: chart.aggregation } : {}),
+      };
+    }
+
+    // Stacked / clustered / area / line / mixed family: pivot via categoryKey /
+    // seriesKey / valueKey. The reshape emits a union { category, series, bar }.
+    if (SelfServiceVisualizationComponent.CATEGORY_SERIES_CHART_TYPES.has(chart.chartType)) {
+      return {
+        ...base,
+        categoryKey: xKey, valueKey: yKey, xAxis: xKey,
+        seriesKey: seriesCol || 'series',
+        ...(supportsAggregation ? { aggregation: chart.aggregation } : {}),
+      };
+    }
+
+    // Plain bar / line / horizontal-bar and waterfall: keyed rows / parallel arrays.
     return {
       ...base,
-      categoryKey: chart.mapping.xAxis,
-      valueKey: chart.mapping.yAxis,
-      xAxis: chart.mapping.xAxis,
+      categoryKey: xKey,
+      valueKey: yKey,
+      xAxis: xKey,
       ...(supportsAggregation ? { aggregation: chart.aggregation } : {}),
     };
   }
@@ -3467,28 +3628,160 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
     return merged;
   }
 
-  // Produces data in the shape each shared chart component expects when
-  // ConfigService.getConfig() short-circuits (no apiUrl):
-  //   - bar / line / horizontal-bar / area / scatter: rows keyed by
-  //     categoryKey/valueKey, i.e. [{[catKey]: name, [valKey]: value}, ...]
-  //   - pie-chart:   literal [{name, value}, ...] (component passes it
-  //     straight to ECharts pie series)
-  //   - donut-chart: { bar: [{[catKey]: name, [valKey]: value}, ...] } —
-  //     DonutChartComponent reads res?.bar specifically
-  //   - table / kpi / treemap / scatter: raw rows (those components either
-  //     don't aggregate or have their own hierarchical shape)
+  // Produces data in the shape each shared chart component expects when it
+  // reads the static `data` field directly (some components check
+  // `this.data?.data` before the apiUrl/selfService path). This MUST mirror
+  // the shapes that computeSelfServiceData (the live filtered path) produces,
+  // so a chart renders identically whichever path its component takes:
+  //   - bar / line / horizontal-bar: keyed rows [{[catKey]: name, [valKey]: value}]
+  //   - pie-chart:   literal [{name, value}, ...]
+  //   - donut-chart: { bar: keyedRows } (DonutChartComponent reads res?.bar)
+  //   - stacked/clustered/line-area/combo: { category: [...], series: [{name, data}] }
+  //   - waterfall:   { category: [...], series: number[] }
+  //   - scatter/bubble: { points: [[x, y, size, label], ...] }
+  //   - treemap:     [{ name, value, children:[{name,value}] }]
+  //   - kpi:         { [valueKey]: aggregatedScalar }
+  //   - table:       { options: rows[] }
+  //   - gantt:       [{ name, start, end, group }]
   private buildPublishedDataset(chart: SavedSelfServiceChart): unknown {
     const chartTypeDef = this.chartTypes.find((item) => item.value === chart.chartType);
     const previewKind = chartTypeDef?.previewKind;
     const supportsAggregation = chartTypeDef?.supportsAggregation !== false;
 
-    if (
-      previewKind === 'table' ||
-      previewKind === 'scatter' ||
-      previewKind === 'kpi' ||
-      previewKind === 'treemap'
-    ) {
-      return chart.dataset.rows.map((row) => ({ ...row }));
+    // Data table: { options: rows } so TableComponent (reads res.options) renders.
+    if (previewKind === 'table') {
+      const rows = chart.dataset.rows.map((row) => ({ ...row }));
+      const limited = chart.topN && chart.topN > 0 ? rows.slice(0, chart.topN) : rows;
+      return { options: limited };
+    }
+
+    // KPI: single aggregated scalar keyed by the value column.
+    if (previewKind === 'kpi') {
+      const valueKey = chart.mapping.value || '';
+      if (!valueKey) return { value: 0 };
+      const values = chart.dataset.rows.map((row) => this.toNumber(row[valueKey]));
+      return { [valueKey]: this.aggregateValues(values, chart.aggregation || 'sum') };
+    }
+
+    // Treemap: one-level hierarchy [{ name, value, children:[{name,value}] }].
+    if (previewKind === 'treemap') {
+      const catKey = chart.mapping.category || '';
+      const valKey = chart.mapping.value || '';
+      if (!catKey || !valKey) return chart.dataset.rows.map((row) => ({ ...row }));
+      const previousShapeOptions = this.currentShapeOptions;
+      this.currentShapeOptions = this.getShapeOptionsFromChart(chart);
+      let aggregated: Array<{ name: string; value: number }>;
+      try {
+        aggregated = this.aggregateByCategory(chart.dataset, catKey, valKey, chart.aggregation || 'sum');
+      } finally {
+        this.currentShapeOptions = previousShapeOptions;
+      }
+      return aggregated
+        .filter((a) => a.value > 0)
+        .map((a) => ({ name: a.name, value: a.value, children: [{ name: a.name, value: a.value }] }));
+    }
+
+    // Quadrant bubble: { q1, q2, q3, q4 } split by median(x), median(y).
+    if (previewKind === 'quadrant-bubble') {
+      const xKey = chart.mapping.xAxis || '';
+      const yKey = chart.mapping.yAxis || '';
+      const sizeKey = chart.mapping.size || '';
+      const labelKey = chart.mapping.colorBy || chart.seriesField || '';
+      const pts = chart.dataset.rows.map((row) => ({
+        x: this.toNumber(row[xKey]),
+        y: this.toNumber(row[yKey]),
+        size: sizeKey ? this.toNumber(row[sizeKey]) : 15,
+        label: labelKey ? String(row[labelKey] ?? '') : '',
+      }));
+      const median = (values: number[]): number => {
+        if (!values.length) return 0;
+        const sorted = [...values].sort((a, b) => a - b);
+        const mid = Math.floor(sorted.length / 2);
+        return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+      };
+      const mx = median(pts.map((p) => p.x));
+      const my = median(pts.map((p) => p.y));
+      const q1: unknown[] = [], q2: unknown[] = [], q3: unknown[] = [], q4: unknown[] = [];
+      pts.forEach((p) => {
+        const point = { x: p.x, y: p.y, size: p.size, label: p.label, name: p.label };
+        if (p.x >= mx && p.y >= my) q1.push(point);
+        else if (p.x < mx && p.y >= my) q2.push(point);
+        else if (p.x < mx && p.y < my) q3.push(point);
+        else q4.push(point);
+      });
+      return { q1, q2, q3, q4 };
+    }
+
+    // Scatter / bubble: { points: [[x, y, size, label], ...] } from raw rows.
+    if (previewKind === 'scatter' || previewKind === 'bubble') {
+      const xKey = chart.mapping.xAxis || '';
+      const yKey = chart.mapping.yAxis || '';
+      const sizeKey = chart.mapping.size || '';
+      const labelKey = chart.mapping.colorBy || chart.seriesField || '';
+      const points = chart.dataset.rows.map((row) => {
+        const x = this.toNumber(row[xKey]);
+        const y = this.toNumber(row[yKey]);
+        const size = sizeKey ? this.toNumber(row[sizeKey]) : Math.max(Math.abs(x), Math.abs(y), 1);
+        const label = labelKey ? String(row[labelKey] ?? '') : '';
+        return [x, y, size, label];
+      });
+      return { points };
+    }
+
+    // Gantt: aggregate per-category into task records with name/start/end fields
+    // that the DVM gantt-chart component can directly consume (it searches for
+    // 'name' as the task label and 'start'/'end' as ISO-8601 date strings).
+    if (previewKind === 'gantt') {
+      const startKey = chart.mapping.xAxis || '';
+      const endKey = chart.mapping.yAxis || '';
+      const catKey = chart.seriesField || startKey;
+      const sameCol = startKey === endKey;
+      const groups = new Map<string, { start: number; end: number }>();
+      chart.dataset.rows.forEach(row => {
+        const cat = String(row[catKey] || '(blank)');
+        const rawA = this.toNumber(row[startKey]);
+        const rawB = this.toNumber(row[endKey]);
+        const s = sameCol ? rawA : Math.min(rawA, rawB);
+        const e = sameCol ? rawA + 1 : Math.max(rawA, rawB);
+        if (e <= s) return;
+        const existing = groups.get(cat);
+        if (!existing) { groups.set(cat, { start: s, end: e }); }
+        else { existing.start = Math.min(existing.start, s); existing.end = Math.max(existing.end, e); }
+      });
+
+      // Determine whether the start values represent real dates.
+      // Year-like (1900-2100) and Unix timestamps (>1e8 seconds) are valid.
+      // Financial/ordinal values (e.g. Revenue=50000) are NOT valid dates and
+      // would map to 1970-01-01, so fall back to a synthetic monthly timeline.
+      const startVals = Array.from(groups.values()).map(r => r.start);
+      const haveMeaningfulDates = startVals.length > 0 && startVals.every(
+        v => (v >= 1900 && v <= 2100) || v > 1e8,
+      );
+
+      if (haveMeaningfulDates) {
+        return Array.from(groups.entries())
+          .filter(([, r]) => r.end > r.start)
+          .map(([name, r]) => ({ name, start: this.toGanttDateString(r.start), end: this.toGanttDateString(r.end), group: '' }));
+      }
+
+      // Fallback: values are not dates (e.g. financial figures).
+      // Assign tasks to consecutive calendar months, detecting month-name order.
+      const MONTH_ABBR = ['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
+      const monthIdx = (n: string): number => MONTH_ABBR.findIndex(m => n.toLowerCase().startsWith(m));
+      const baseYear = new Date().getFullYear();
+      const sorted = Array.from(groups.entries()).sort(([nA, a], [nB, b]) => {
+        const mA = monthIdx(nA); const mB = monthIdx(nB);
+        return (mA >= 0 && mB >= 0) ? mA - mB : a.start - b.start;
+      });
+      return sorted.map(([name], idx) => {
+        const m = idx % 12;
+        const yr = baseYear + Math.floor(idx / 12);
+        const nm = (m + 1) % 12; const nyr = m === 11 ? yr + 1 : yr;
+        // group is left empty: each category is its own row, so a group label
+        // would just duplicate the task name (rowLabelMode 'group-task' renders
+        // "Jan • Jan"). Empty group => the row shows just the month name once.
+        return { name, start: `${yr}-${String(m + 1).padStart(2, '0')}-01`, end: `${nyr}-${String(nm + 1).padStart(2, '0')}-01`, group: '' };
+      });
     }
 
     const requiresCategory = chartTypeDef?.requiredMappings.includes('category');
@@ -3497,6 +3790,129 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
 
     if (!categoryKey || !valueKey || !supportsAggregation) {
       return chart.dataset.rows.map((row) => ({ ...row }));
+    }
+
+    // Waterfall family: pre-built ECharts series (Placeholder + Increase +
+    // Decrease) carrying the running-balance math — the component spreads each
+    // series entry straight into ECharts. Mirrors computeSelfServiceData.
+    if (SelfServiceVisualizationComponent.WATERFALL_CHART_TYPES.has(chart.chartType)) {
+      const previous = this.currentShapeOptions;
+      this.currentShapeOptions = this.getShapeOptionsFromChart(chart);
+      try {
+        const agg = this.aggregateByCategory(chart.dataset, categoryKey, valueKey, chart.aggregation || 'sum');
+        const values = agg.map((a) => Number(a.value) || 0);
+        const placeholder: Array<number | string> = [];
+        const increase: Array<number | string> = [];
+        const decrease: Array<number | string> = [];
+        let running = 0;
+        for (const value of values) {
+          if (value >= 0) { placeholder.push(running); increase.push(value); decrease.push('-'); }
+          else { placeholder.push(running + value); increase.push('-'); decrease.push(-value); }
+          running += value;
+        }
+        return {
+          category: agg.map((a) => a.name),
+          series: [
+            { name: 'Placeholder', type: 'bar', stack: 'total', silent: true, itemStyle: { color: 'transparent', borderColor: 'transparent' }, emphasis: { itemStyle: { color: 'transparent', borderColor: 'transparent' } }, data: placeholder },
+            { name: 'Increase', type: 'bar', stack: 'total', itemStyle: { color: '#10b981' }, data: increase },
+            { name: 'Decrease', type: 'bar', stack: 'total', itemStyle: { color: '#ef4444' }, data: decrease },
+          ],
+        };
+      } finally {
+        this.currentShapeOptions = previous;
+      }
+    }
+
+    // Waterfall-stack (generic mode): { category, series:[{name,data}] }.
+    if (SelfServiceVisualizationComponent.WATERFALL_STACK_CHART_TYPES.has(chart.chartType)) {
+      const seriesField = chart.seriesField && chart.seriesField !== categoryKey ? chart.seriesField : '';
+      const previous = this.currentShapeOptions;
+      this.currentShapeOptions = this.getShapeOptionsFromChart(chart);
+      try {
+        if (seriesField) {
+          const pivot = this.aggregateByCategoryAndSeries(
+            chart.dataset, categoryKey, valueKey, seriesField, chart.aggregation || 'sum',
+          );
+          return {
+            category: pivot.categories,
+            series: pivot.seriesNames.map((name, si) => ({
+              name, data: pivot.categories.map((_, ci) => pivot.data[ci][si]),
+            })),
+          };
+        }
+        const agg = this.aggregateByCategory(chart.dataset, categoryKey, valueKey, chart.aggregation || 'sum');
+        return { category: agg.map((a) => a.name), series: [{ name: valueKey, data: agg.map((a) => a.value) }] };
+      } finally {
+        this.currentShapeOptions = previous;
+      }
+    }
+
+    // Line-column: { category, barValues, lineValues } at fixed paths.
+    if (SelfServiceVisualizationComponent.LINE_COLUMN_CHART_TYPES.has(chart.chartType)) {
+      const previous = this.currentShapeOptions;
+      this.currentShapeOptions = this.getShapeOptionsFromChart(chart);
+      try {
+        const agg = this.aggregateByCategory(chart.dataset, categoryKey, valueKey, chart.aggregation || 'sum');
+        const values = agg.map((a) => a.value);
+        return { category: agg.map((a) => a.name), barValues: values, lineValues: values };
+      } finally {
+        this.currentShapeOptions = previous;
+      }
+    }
+
+    // Multi-series bar-line combo: flat row array under `data`.
+    if (SelfServiceVisualizationComponent.COMBO_CHART_TYPES.has(chart.chartType)) {
+      const previous = this.currentShapeOptions;
+      this.currentShapeOptions = this.getShapeOptionsFromChart(chart);
+      try {
+        const agg = this.aggregateByCategory(chart.dataset, categoryKey, valueKey, chart.aggregation || 'sum');
+        return { data: agg.map((a) => ({ category: a.name, value: a.value })) };
+      } finally {
+        this.currentShapeOptions = previous;
+      }
+    }
+
+    // Multi-series category charts: UNION { category, categories, series, bar }
+    // mirroring computeSelfServiceData so a component renders identically whether
+    // it reads the static `data` or the live selfService path. seriesField (when
+    // set) pivots into one series per distinct value; otherwise a single series
+    // named after the value column. Stacked-horizontal is included but gets the
+    // `bar`-less shape (its `bar` branch routes into a domain-specific path).
+    const isHorizontalStack = SelfServiceVisualizationComponent.HORIZONTAL_STACK_CHART_TYPES.has(chart.chartType);
+    if (SelfServiceVisualizationComponent.CATEGORY_SERIES_CHART_TYPES.has(chart.chartType) || isHorizontalStack) {
+      const seriesField = chart.seriesField && chart.seriesField !== categoryKey ? chart.seriesField : '';
+      const seriesColName = seriesField || 'series';
+      const previous = this.currentShapeOptions;
+      this.currentShapeOptions = this.getShapeOptionsFromChart(chart);
+      try {
+        let categories: string[];
+        let series: Array<{ name: string; type: string; data: number[]; value: number[] }>;
+        if (seriesField) {
+          const pivot = this.aggregateByCategoryAndSeries(
+            chart.dataset, categoryKey, valueKey, seriesField, chart.aggregation || 'sum',
+          );
+          categories = pivot.categories;
+          series = pivot.seriesNames.map((name, si) => {
+            const dataArr = categories.map((_, ci) => pivot.data[ci][si]);
+            return { name, type: 'bar', data: dataArr, value: dataArr };
+          });
+        } else {
+          const agg = this.aggregateByCategory(chart.dataset, categoryKey, valueKey, chart.aggregation || 'sum');
+          categories = agg.map((a) => a.name);
+          const dataArr = agg.map((a) => a.value);
+          series = [{ name: valueKey, type: 'bar', data: dataArr, value: dataArr }];
+        }
+        if (isHorizontalStack) {
+          return { categories, series };
+        }
+        const bar: Array<Record<string, unknown>> = [];
+        categories.forEach((cat, ci) => {
+          series.forEach((s) => bar.push({ [categoryKey]: cat, [seriesColName]: s.name, [valueKey]: s.data[ci] }));
+        });
+        return { category: categories, categories, series, bar };
+      } finally {
+        this.currentShapeOptions = previous;
+      }
     }
 
     // aggregateByCategory consults this.currentShapeOptions for sort/topN/granularity.
@@ -5191,7 +5607,12 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
         seriesIndex.set(ser, seriesNames.length);
         seriesNames.push(ser);
       }
-      const bucketKey = `${cat} ${ser}`;
+      // Bucket by category+series INDICES (not a joined string) so labels that
+      // themselves contain the separator — e.g. "North America", "Q1 2023" —
+      // don't get mis-split when we read the bucket back.
+      const ci = categoryIndex.get(cat) ?? 0;
+      const si = seriesIndex.get(ser) ?? 0;
+      const bucketKey = `${ci}|${si}`;
       const list = buckets.get(bucketKey) || [];
       list.push(row);
       buckets.set(bucketKey, list);
@@ -5199,9 +5620,9 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
 
     const data: number[][] = categories.map(() => new Array(seriesNames.length).fill(0));
     for (const [bucketKey, rows] of buckets.entries()) {
-      const [cat, ser] = bucketKey.split(' ');
-      const ci = categoryIndex.get(cat) ?? 0;
-      const si = seriesIndex.get(ser) ?? 0;
+      const [ciStr, siStr] = bucketKey.split('|');
+      const ci = Number(ciStr);
+      const si = Number(siStr);
       const aggregated = this.aggregateByCategory(
         { ...dataset, rows },
         categoryKey,
@@ -5212,6 +5633,24 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
     }
 
     return { categories, seriesNames, data };
+  }
+
+  /** Converts a numeric timeline value to an ISO-8601 date string for the
+   *  DVM gantt-chart component, which parses "YYYY-MM-DD" natively.
+   *  Year-like values (1900–2100) → Jan 1 of that year.
+   *  Large values (>1e10) → treated as ms-timestamp.
+   *  Other positive values → treated as seconds-timestamp. */
+  private toGanttDateString(value: number): string {
+    if (Number.isFinite(value) && value >= 1900 && value <= 2100) {
+      return `${Math.round(value)}-01-01`;
+    }
+    if (value > 1e10) {
+      return new Date(value).toISOString().slice(0, 10);
+    }
+    if (value > 0) {
+      return new Date(value * 1000).toISOString().slice(0, 10);
+    }
+    return `${new Date().getFullYear()}-01-01`;
   }
 
   private toNumber(value: string | undefined): number {

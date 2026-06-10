@@ -421,6 +421,17 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
         const generatedConfigFile = generatedSlug ? this.generatedDashboardConfigFile(generatedSlug) : null;
         const nextConfigFile = inputConfigFile || generatedConfigFile || data['configFile'];
 
+        // Published self-service dashboards are served from the :slug route with
+        // data.configSource === 'self-service-local'. The config lives in
+        // localStorage (no backend), so it's read by name-slug rather than a file.
+        if (data['configSource'] === 'self-service-local' && !inputConfigFile) {
+          const slug = params.get('slug') || '';
+          this.sourceKey = `self-service:${slug}`;
+          this.isSelfServicePublished = true;
+          this.loadSelfServicePublishedDashboard(slug);
+          return;
+        }
+
         if (generatedSlug && !inputConfigFile) {
           this.configFileName = generatedConfigFile!;
           this.sourceKey = this.dashboardSourceKey || this.configFileName;
@@ -496,9 +507,27 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
         (response as any)?.layoutId ?? null,
       );
       this.applyDashboardWithLayout(response);
+      // Land at the top so the first row of charts is visible — the builder
+      // page may have been scrolled down when "Publish" was clicked, and that
+      // scroll position otherwise carries over into the published view.
+      this.scrollPublishedViewToTop();
     });
 
     this.subs.add(configSub);
+  }
+
+  /** Scroll the published dashboard back to the top after it renders. Defers a
+   *  frame so the grid has laid out before we reset the scroll position. */
+  private scrollPublishedViewToTop(): void {
+    setTimeout(() => {
+      const hostEl = this.hostRef?.nativeElement;
+      const viewportHost = hostEl?.closest(
+        'mat-sidenav-content, .mat-sidenav-content',
+      ) as HTMLElement | null;
+      viewportHost?.scrollTo({ top: 0, left: 0 });
+      this.dashboardContentRef?.nativeElement?.scrollTo?.({ top: 0, left: 0 });
+      window.scrollTo({ top: 0, left: 0 });
+    });
   }
 
   private readSelfServicePublishedConfig(slug: string): Record<string, unknown> | null {

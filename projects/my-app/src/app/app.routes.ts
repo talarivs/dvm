@@ -181,6 +181,17 @@ export const routes: Routes = [
   },
 
 
+  // Published self-service dashboards are navigated to by name-slug (e.g.
+  // /my-sales-dashboard). This MUST stay last among the matchable routes — a
+  // single-segment :slug greedily matches any path, so every hardcoded route
+  // above has to be declared first to win. The handler in DashboardComponent
+  // reads the slug from localStorage via configSource: 'self-service-local'.
+  {
+    path: ':slug',
+    component: DashboardComponent,
+    canActivate: [AuthGuard],
+    data: { configSource: 'self-service-local' },
+  },
   {
     path: '**',
     redirectTo: 'all-chart-1',
