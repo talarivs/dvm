@@ -61,6 +61,24 @@ export class SelfServiceChatComponent implements OnChanges, OnDestroy {
     'updated_by',
     'created_by',
   ]);
+  private static readonly TEMPLATE_MAPPING_VALUE_KEYS = new Set([
+    'key',
+    'options',
+    'dataKey',
+    'categoryKey',
+    'valueKey',
+    'xAxis',
+    'xAxis2',
+    'yAxis',
+    'yAxis2',
+    'legendKey',
+    'filterKey',
+    'seriesKey',
+    'labelKey',
+    'nameKey',
+    'sizeKey',
+    'colorKey',
+  ]);
 
   @Input() selectedEntity: string | null = null;
   @Input() availableColumns: string[] = [];
@@ -88,6 +106,8 @@ export class SelfServiceChatComponent implements OnChanges, OnDestroy {
   activeConversationId = this.conversations[0].id;
   templateOriginal: Record<string, unknown> | null = null;
   templatePreview: Record<string, unknown> | null = null;
+  templatePreviewDraft = '';
+  templatePreviewDraftError = '';
   templateEntityNameOriginal = '<entity_name>';
   templateEntityName = '<entity_name>';
   templateKeyMappings: TemplateKeyMapping[] = [];
@@ -157,7 +177,7 @@ export class SelfServiceChatComponent implements OnChanges, OnDestroy {
   }
 
   get templatePreviewJson(): string {
-    return this.templatePreview ? JSON.stringify(this.templatePreview, null, 2) : '';
+    return this.templatePreviewDraft || (this.templatePreview ? JSON.stringify(this.templatePreview, null, 2) : '');
   }
 
   get templateChangedCount(): number {
@@ -168,6 +188,14 @@ export class SelfServiceChatComponent implements OnChanges, OnDestroy {
 
   get templateUsageCount(): number {
     return this.templateKeyMappings.reduce((count, mapping) => count + mapping.usagePaths.length, 0);
+  }
+
+  get mappedTemplateKeyCount(): number {
+    return this.templateKeyMappings.filter((mapping) => this.isTemplateKeyMappedToEntityColumn(mapping)).length;
+  }
+
+  get unresolvedTemplateKeyCount(): number {
+    return this.templateKeyMappings.filter((mapping) => this.templateKeyNeedsAttention(mapping)).length;
   }
 
   get hasEntityColumns(): boolean {
@@ -342,6 +370,95 @@ export class SelfServiceChatComponent implements OnChanges, OnDestroy {
     this.rebuildTemplatePreview();
   }
 
+  onTemplatePreviewJsonInput(value: string): void {
+    this.templatePreviewDraft = value;
+    this.templateValidationMessage = '';
+    this.templateSaveMessage = '';
+
+    const parsed = this.parseTemplateDraft(value);
+    if (!parsed) {
+      return;
+    }
+
+    this.templatePreview = parsed;
+    this.templatePreviewDraftError = '';
+  }
+
+  formatTemplatePreviewJson(): void {
+    const parsed = this.parseTemplateDraft(this.templatePreviewDraft);
+    if (!parsed) {
+      return;
+    }
+
+    this.templatePreview = parsed;
+    this.templatePreviewDraft = JSON.stringify(parsed, null, 2);
+    this.templatePreviewDraftError = '';
+  }
+
+  autoMatchTemplateKeys(showFeedback = true): void {
+    let changed = false;
+    this.templateKeyMappings.forEach((mapping) => {
+      if (!this.shouldAutoMatchTemplateKey(mapping)) {
+        return;
+      }
+
+      const bestSuggestion = this.getRankedTemplateKeySuggestions(mapping)[0];
+      if (bestSuggestion && bestSuggestion.score >= 85 && mapping.nextKey !== bestSuggestion.column) {
+        mapping.nextKey = bestSuggestion.column;
+        changed = true;
+      }
+    });
+
+    if (!changed) {
+      if (!showFeedback) {
+        return;
+      }
+      this.templateValidationMessage = this.entityColumns.length
+        ? 'No confident column matches were found automatically. Use search and the dropdowns to finish the mapping.'
+        : 'Load an entity first to enable automatic column matching.';
+      this.templateSaveMessage = '';
+      return;
+    }
+
+    if (showFeedback) {
+      this.templateValidationMessage = 'Mapped the strongest matches to entity columns. Review the highlighted rows before saving.';
+      this.templateSaveMessage = '';
+    }
+    this.rebuildTemplatePreview();
+  }
+
+  isTemplateKeyMappedToEntityColumn(mapping: TemplateKeyMapping): boolean {
+    const nextKey = mapping.nextKey.trim();
+    return !!nextKey && this.entityColumns.includes(nextKey);
+  }
+
+  templateKeyNeedsAttention(mapping: TemplateKeyMapping): boolean {
+    const nextKey = mapping.nextKey.trim();
+    return !nextKey || this.isBackendMappingPlaceholder(nextKey) || !this.isValidTargetBusinessKey(nextKey);
+  }
+
+  getTemplateKeyStatusLabel(mapping: TemplateKeyMapping): string {
+    if (this.isTemplateKeyMappedToEntityColumn(mapping)) {
+      return 'Mapped';
+    }
+    if (!mapping.nextKey.trim()) {
+      return 'Empty';
+    }
+    if (this.isBackendMappingPlaceholder(mapping.nextKey.trim())) {
+      return 'Needs mapping';
+    }
+    if (!this.isValidTargetBusinessKey(mapping.nextKey.trim())) {
+      return 'Invalid';
+    }
+    return mapping.nextKey.trim() === mapping.originalKey ? 'Original key' : 'Edited';
+  }
+
+  getTemplateKeySuggestions(mapping: TemplateKeyMapping): string[] {
+    return this.getRankedTemplateKeySuggestions(mapping)
+      .slice(0, 3)
+      .map((suggestion) => suggestion.column);
+  }
+
   resetTemplateEditor(): void {
     if (!this.templateOriginal) {
       return;
@@ -357,6 +474,13 @@ export class SelfServiceChatComponent implements OnChanges, OnDestroy {
 
   validateTemplateEditor(showSuccess = true): boolean {
     const errors: string[] = [];
+    const parsedPreview = this.parseTemplateDraft(this.templatePreviewDraft);
+    if (!parsedPreview) {
+      errors.push(this.templatePreviewDraftError || 'The submitPayloadTemplate JSON editor contains invalid JSON.');
+    } else {
+      this.templatePreview = parsedPreview;
+    }
+
     const entityName = this.templateEntityName.trim();
     if (!entityName) {
       errors.push('Entity name is required.');
@@ -370,7 +494,7 @@ export class SelfServiceChatComponent implements OnChanges, OnDestroy {
         return;
       }
 
-      if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(nextKey)) {
+      if (!this.isValidTargetBusinessKey(nextKey)) {
         errors.push(`Business key "${mapping.originalKey}" must start with a letter or underscore and contain only letters, digits, or underscores.`);
         return;
       }
@@ -480,6 +604,9 @@ export class SelfServiceChatComponent implements OnChanges, OnDestroy {
       const rows = await firstValueFrom(this.selfServiceDatasetService.getEntityRows(entityName));
       this.entityColumns = this.extractEntityColumns(rows);
       this.entityRowsPreview = rows.slice(0, 5);
+      if (this.templateKeyMappings.length) {
+        this.autoMatchTemplateKeys(false);
+      }
     } catch (error) {
       this.entityColumns = [];
       this.entityRowsPreview = [];
@@ -540,6 +667,8 @@ export class SelfServiceChatComponent implements OnChanges, OnDestroy {
     this.uploadError = '';
     this.templateOriginal = null;
     this.templatePreview = null;
+    this.templatePreviewDraft = '';
+    this.templatePreviewDraftError = '';
     this.templateEntityNameOriginal = '<entity_name>';
     this.templateEntityName = '<entity_name>';
     this.templateKeyMappings = [];
@@ -607,6 +736,8 @@ export class SelfServiceChatComponent implements OnChanges, OnDestroy {
     if (!template) {
       this.templateOriginal = null;
       this.templatePreview = null;
+      this.templatePreviewDraft = '';
+      this.templatePreviewDraftError = '';
       this.templateKeyMappings = [];
       this.selectedTemplateEntity = '';
       this.entityColumns = [];
@@ -624,6 +755,7 @@ export class SelfServiceChatComponent implements OnChanges, OnDestroy {
     this.templateValidationErrors = [];
     this.templateValidationMessage = '';
     this.templateSaveMessage = '';
+    this.templatePreviewDraftError = '';
     this.savedTemplateSnapshot = '';
     this.rebuildTemplatePreview();
     this.loadEntityOptions();
@@ -635,6 +767,8 @@ export class SelfServiceChatComponent implements OnChanges, OnDestroy {
   private rebuildTemplatePreview(): void {
     if (!this.templateOriginal) {
       this.templatePreview = null;
+      this.templatePreviewDraft = '';
+      this.templatePreviewDraftError = '';
       return;
     }
 
@@ -653,6 +787,8 @@ export class SelfServiceChatComponent implements OnChanges, OnDestroy {
     );
     const renamedTemplate = this.renameTemplateKeysAndValues(entityAdjustedTemplate, renameMap);
     this.templatePreview = this.applyDisplayLabels(renamedTemplate, labelMap);
+    this.templatePreviewDraft = JSON.stringify(this.templatePreview, null, 2);
+    this.templatePreviewDraftError = '';
   }
 
   private buildSafeRenameMap(): Map<string, string> {
@@ -662,7 +798,7 @@ export class SelfServiceChatComponent implements OnChanges, OnDestroy {
     this.templateKeyMappings.forEach((mapping) => {
       const candidate = mapping.nextKey.trim();
       const validCandidate = candidate
-        && /^[A-Za-z_][A-Za-z0-9_]*$/.test(candidate)
+        && this.isValidTargetBusinessKey(candidate)
         && candidate.toLowerCase() !== 'uuid'
         && !seen.has(candidate)
           ? candidate
@@ -687,27 +823,15 @@ export class SelfServiceChatComponent implements OnChanges, OnDestroy {
       const display = this.asRecord(integration['display']);
       const request = this.asRecord(integration['request']);
       const sampleResolvedBody = this.asRecord(request?.['sampleResolvedBody']);
+      const contextLabel = String(display?.['label'] || integration['componentName'] || '').trim();
 
       [responseMapping?.['key'], responseMapping?.['options']].forEach((value) => {
         const key = typeof value === 'string' ? value.trim() : '';
-        if (this.isBusinessKey(key)) {
-          keys.add(key);
-          if (!labels.has(key)) {
-            labels.set(
-              key,
-              String(display?.['label'] || integration['componentName'] || this.toDisplayLabel(key)).trim(),
-            );
-          }
-        }
+        this.addTemplateKeyCandidate(keys, labels, key, contextLabel || this.toDisplayLabel(key));
       });
 
       Object.keys(sampleResolvedBody || {}).forEach((key) => {
-        if (this.isBusinessKey(key)) {
-          keys.add(key);
-          if (!labels.has(key)) {
-            labels.set(key, this.toDisplayLabel(key));
-          }
-        }
+        this.addTemplateKeyCandidate(keys, labels, key, contextLabel || this.toDisplayLabel(key));
       });
 
       this.collectKeysFromBindings(request?.['filterBindings'], keys, labels);
@@ -715,23 +839,23 @@ export class SelfServiceChatComponent implements OnChanges, OnDestroy {
 
     const apiBody = this.asRecord(this.asRecord(template['api'])?.['body']);
     Object.keys(apiBody || {}).forEach((key) => {
-      if (this.isBusinessKey(key)) {
-        keys.add(key);
-        if (!labels.has(key)) {
-          labels.set(key, this.toDisplayLabel(key));
-        }
-      }
+      this.addTemplateKeyCandidate(keys, labels, key, this.toDisplayLabel(key));
     });
 
+    this.collectKeysFromMappedTemplateValues(template, keys, labels);
+
     return Array.from(keys)
-      .sort((left, right) => left.localeCompare(right))
       .map((key) => ({
         originalKey: key,
         nextKey: key,
         originalDisplayLabel: labels.get(key) || this.toDisplayLabel(key),
         displayLabel: labels.get(key) || this.toDisplayLabel(key),
         usagePaths: this.findUsagePaths(template, key),
-      }));
+      }))
+      .sort((left, right) => (
+        left.displayLabel.localeCompare(right.displayLabel)
+        || left.originalKey.localeCompare(right.originalKey)
+      ));
   }
 
   private collectKeysFromBindings(
@@ -750,21 +874,45 @@ export class SelfServiceChatComponent implements OnChanges, OnDestroy {
 
     const record = value as Record<string, unknown>;
     Object.entries(record).forEach(([entryKey, entryValue]) => {
-      if (typeof entryValue === 'string' && this.isBusinessKey(entryValue.trim())) {
-        keys.add(entryValue.trim());
-        if (!labels.has(entryValue.trim())) {
-          labels.set(entryValue.trim(), this.toDisplayLabel(entryValue.trim()));
-        }
+      if (typeof entryValue === 'string') {
+        this.addTemplateKeyCandidate(keys, labels, entryValue.trim(), this.toDisplayLabel(entryValue.trim()));
       }
 
-      if (this.isBusinessKey(entryKey)) {
-        keys.add(entryKey);
-        if (!labels.has(entryKey)) {
-          labels.set(entryKey, this.toDisplayLabel(entryKey));
-        }
-      }
+      this.addTemplateKeyCandidate(keys, labels, entryKey, this.toDisplayLabel(entryKey));
 
       this.collectKeysFromBindings(entryValue, keys, labels);
+    });
+  }
+
+  private collectKeysFromMappedTemplateValues(
+    value: unknown,
+    keys: Set<string>,
+    labels: Map<string, string>,
+    path = '$',
+    inheritedLabel = '',
+  ): void {
+    if (Array.isArray(value)) {
+      value.forEach((entry, index) => this.collectKeysFromMappedTemplateValues(entry, keys, labels, `${path}[${index}]`, inheritedLabel));
+      return;
+    }
+
+    const record = this.asRecord(value);
+    if (!record) {
+      return;
+    }
+
+    const contextLabel = this.resolveTemplateContextLabel(record) || inheritedLabel;
+    Object.entries(record).forEach(([entryKey, entryValue]) => {
+      const nextPath = `${path}.${entryKey}`;
+      if (typeof entryValue === 'string' && SelfServiceChatComponent.TEMPLATE_MAPPING_VALUE_KEYS.has(entryKey)) {
+        this.addTemplateKeyCandidate(keys, labels, entryValue.trim(), contextLabel || this.toDisplayLabel(entryValue.trim()));
+      }
+
+      if (this.isBackendMappingPlaceholder(entryKey) && this.isLikelyTemplateDataPath(path)) {
+        this.addTemplateKeyCandidate(keys, labels, entryKey, contextLabel || this.toDisplayLabel(entryKey));
+      }
+
+      this.collectKeysFromMappedTemplateValues(entryValue, keys, labels, nextPath, contextLabel);
     });
   }
 
@@ -933,13 +1081,130 @@ export class SelfServiceChatComponent implements OnChanges, OnDestroy {
     return pattern.test(value);
   }
 
-  private isBusinessKey(value: string): boolean {
+  private addTemplateKeyCandidate(
+    keys: Set<string>,
+    labels: Map<string, string>,
+    candidate: string,
+    label: string,
+  ): void {
+    const normalized = candidate.trim();
+    if (!this.isEditableTemplateKeyCandidate(normalized)) {
+      return;
+    }
+
+    keys.add(normalized);
+    if (!labels.has(normalized)) {
+      labels.set(normalized, label.trim() || this.toDisplayLabel(normalized));
+    }
+  }
+
+  private shouldAutoMatchTemplateKey(mapping: TemplateKeyMapping): boolean {
+    const nextKey = mapping.nextKey.trim();
+    return !nextKey
+      || nextKey === mapping.originalKey
+      || this.isBackendMappingPlaceholder(nextKey)
+      || !this.entityColumns.includes(nextKey);
+  }
+
+  private getRankedTemplateKeySuggestions(mapping: TemplateKeyMapping): Array<{ column: string; score: number }> {
+    const uniqueColumns = new Set<string>();
+    const ranked = this.entityColumns
+      .map((column) => ({
+        column,
+        score: this.scoreEntityColumnForTemplateKey(column, mapping),
+      }))
+      .filter((candidate) => candidate.score > 0)
+      .sort((left, right) => right.score - left.score || left.column.localeCompare(right.column))
+      .filter((candidate) => {
+        if (uniqueColumns.has(candidate.column)) {
+          return false;
+        }
+        uniqueColumns.add(candidate.column);
+        return true;
+      });
+
+    return ranked;
+  }
+
+  private scoreEntityColumnForTemplateKey(column: string, mapping: TemplateKeyMapping): number {
+    const normalizedColumn = this.normalizeTemplateMatchValue(column);
+    const normalizedLabel = this.normalizeTemplateMatchValue(mapping.displayLabel);
+    const normalizedOriginalKey = this.normalizeTemplateMatchValue(mapping.originalKey);
+
+    if (!normalizedColumn) {
+      return 0;
+    }
+    if (normalizedColumn === normalizedLabel || normalizedColumn === normalizedOriginalKey) {
+      return 120;
+    }
+    if (normalizedLabel && (normalizedColumn.includes(normalizedLabel) || normalizedLabel.includes(normalizedColumn))) {
+      return 95;
+    }
+    if (normalizedOriginalKey && !this.isBackendMappingPlaceholder(mapping.originalKey)
+      && (normalizedColumn.includes(normalizedOriginalKey) || normalizedOriginalKey.includes(normalizedColumn))) {
+      return 85;
+    }
+
+    const columnTokens = new Set(this.tokenizeTemplateMatchValue(column));
+    const labelTokens = this.tokenizeTemplateMatchValue(mapping.displayLabel);
+    const originalTokens = this.isBackendMappingPlaceholder(mapping.originalKey)
+      ? []
+      : this.tokenizeTemplateMatchValue(mapping.originalKey);
+    const tokenSet = [...new Set([...labelTokens, ...originalTokens])];
+    const overlap = tokenSet.filter((token) => columnTokens.has(token));
+    if (!overlap.length) {
+      return 0;
+    }
+
+    return 40 + overlap.length * 16;
+  }
+
+  private normalizeTemplateMatchValue(value: string): string {
+    return value
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  private tokenizeTemplateMatchValue(value: string): string[] {
+    return this.normalizeTemplateMatchValue(value)
+      .split(' ')
+      .filter((token) => token.length >= 2);
+  }
+
+  private resolveTemplateContextLabel(record: Record<string, unknown>): string {
+    const displayLabel = String(this.asRecord(record['display'])?.['label'] || '').trim();
+    if (displayLabel) {
+      return displayLabel;
+    }
+
+    const name = String(record['name'] || record['title'] || record['componentName'] || '').trim();
+    return name;
+  }
+
+  private isLikelyTemplateDataPath(path: string): boolean {
+    return path.includes('.sampleResolvedBody')
+      || path.includes('.data[')
+      || path.includes('.rows[')
+      || path.includes('.body[');
+  }
+
+  private isEditableTemplateKeyCandidate(value: string): boolean {
     const normalized = value.trim();
     return !!normalized
       && normalized !== 'uuid'
       && normalized !== '<selected value>'
       && normalized !== '<entity_name>'
-      && /^[A-Za-z_][A-Za-z0-9_]*$/.test(normalized);
+      && (this.isValidTargetBusinessKey(normalized) || this.isBackendMappingPlaceholder(normalized));
+  }
+
+  private isValidTargetBusinessKey(value: string): boolean {
+    return /^[A-Za-z_][A-Za-z0-9_]*$/.test(value.trim());
+  }
+
+  private isBackendMappingPlaceholder(value: string): boolean {
+    return value.trim().startsWith('MISSING_BACKEND_MAPPING');
   }
 
   private toDisplayLabel(value: string): string {
@@ -952,6 +1217,29 @@ export class SelfServiceChatComponent implements OnChanges, OnDestroy {
 
   private cloneRecord(value: Record<string, unknown>): Record<string, unknown> {
     return JSON.parse(JSON.stringify(value)) as Record<string, unknown>;
+  }
+
+  private parseTemplateDraft(value: string): Record<string, unknown> | null {
+    const raw = String(value || '').trim();
+    if (!raw) {
+      this.templatePreviewDraftError = 'The submitPayloadTemplate JSON editor cannot be empty.';
+      return null;
+    }
+
+    try {
+      const parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+        this.templatePreviewDraftError = 'The submitPayloadTemplate JSON editor must contain a JSON object.';
+        return null;
+      }
+
+      this.templatePreviewDraftError = '';
+      return parsed as Record<string, unknown>;
+    } catch (error) {
+      const message = error instanceof Error ? error.message : 'Invalid JSON.';
+      this.templatePreviewDraftError = `JSON editor error: ${message}`;
+      return null;
+    }
   }
 
   private asRecord(value: unknown): Record<string, unknown> | null {

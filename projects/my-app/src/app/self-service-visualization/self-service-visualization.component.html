@@ -1,15 +1,15 @@
 <main class="self-service-page">
   <section class="page-header">
     <div class="page-hero-copy">
-      <p class="eyebrow">Self-service visualization POC</p>
+      <!-- <p class="eyebrow">Self-service visualization POC</p> -->
       <h1>
         {{
           viewMode === 'dashboards' ? 'Build a dashboard' :
-          viewMode === 'charts' ? 'Create a visualization from uploaded data' :
+          viewMode === 'charts' ? 'Create a Visualization' :
           'Prepare your data'
         }}
       </h1>
-      <p class="page-subtitle">
+      <!-- <p class="page-subtitle">
         {{
           viewMode === 'dashboards'
             ? 'Assemble consultant-ready dashboards, manage filters, and publish layouts with reusable chart components.'
@@ -17,7 +17,7 @@
               ? 'Map fields, tune visual styling, and shape a presentation-grade chart experience from your working dataset.'
               : 'Ingest files or entities, validate structure, and prepare a clean analytical foundation for charting and dashboard work.'
         }}
-      </p>
+      </p> -->
       <div class="page-hero-metrics">
         <div class="hero-metric-chip">
           <span>Active dataset</span>
@@ -226,11 +226,19 @@
               </div>
 
               <h3 class="formula-section">Formulas</h3>
+              <small class="control-hint entity-formula-operators">
+                Supported operators: <code>+</code> <code>-</code> <code>*</code> <code>/</code> <code>( )</code>. Constants such as <code>100</code>, <code>1000</code>, and <code>0.25</code> are allowed.
+              </small>
               <div class="formula-add">
                 <input type="text" [(ngModel)]="entityFormulaName" placeholder="Formula name / alias (e.g., gross_margin)" />
               </div>
               <div class="formula-add">
-                <textarea [(ngModel)]="entityFormulaExpression" rows="4" placeholder="Type formula expression manually"></textarea>
+                <textarea
+                  #entityFormulaEditor
+                  [(ngModel)]="entityFormulaExpression"
+                  rows="4"
+                  placeholder="Type formula expression manually (e.g., ((list_price_usd - price_usd) / list_price_usd) * 100)"
+                ></textarea>
               </div>
               <div class="formula-add">
                 <button type="button" class="secondary-action formula-add-btn" (click)="addEntityFormula()">
@@ -240,13 +248,21 @@
               </div>
               <small class="control-warning" *ngIf="entityFormulaError">{{ entityFormulaError }}</small>
 
-              <div class="formula-existing" *ngIf="entityFormulas.length">
-                <div class="formula-item" *ngFor="let formula of entityFormulas; let i = index">
-                  <div class="formula-info">
+              <div class="formula-existing formula-grid formula-grid-formulas" *ngIf="entityFormulas.length">
+                <div class="formula-grid-header">
+                  <span>Formula Name</span>
+                  <span>Expression</span>
+                  <span>Actions</span>
+                </div>
+                <div class="formula-item formula-grid-row" *ngFor="let formula of entityFormulas; let i = index">
+                  <div class="formula-info formula-grid-name">
                     <strong>{{ formula.name }}</strong>
-                    <small>{{ formula.expression }}</small>
                   </div>
-                  <div class="formula-item-actions">
+                  <div class="formula-info formula-grid-expression">
+                    <small>{{ formula.expression }}</small>
+                    <small>{{ formula.expression }} as {{ formula.name }}</small>
+                  </div>
+                  <div class="formula-item-actions formula-grid-actions">
                     <button type="button" class="formula-edit" (click)="editEntityFormula(i)">Edit</button>
                     <button type="button" class="formula-remove" (click)="deleteEntityFormula(i)">Delete</button>
                   </div>
@@ -282,8 +298,14 @@
                   [searchable]="false"
                   placeholder="Operator"
                   [(ngModel)]="entityFilterOperator"
+                  (ngModelChange)="onEntityFilterOperatorChange($event)"
                 ></ng-select>
-                <input type="text" [(ngModel)]="entityFilterValue" placeholder="Value (comma-separated for IN / BETWEEN)" />
+                <input
+                  type="text"
+                  [(ngModel)]="entityFilterValue"
+                  [disabled]="!entityFilterRequiresValue"
+                  [placeholder]="entityFilterValuePlaceholder"
+                />
                 <ng-select
                   #ssSel
                   class="ss-select"
@@ -1534,7 +1556,7 @@
         <p *ngIf="dashboardStatus === 'published' && dashboardPublishedAt">
           Published {{ dashboardPublishedAt | date: 'medium' }}
         </p>
-        <p *ngIf="dashboardStatus !== 'published'">Drag, resize, and arrange components — then publish.</p>
+        <p *ngIf="dashboardStatus !== 'published'"></p>
       </div>
       <div class="dashboard-actions">
         <button
@@ -1832,9 +1854,9 @@
         </label>
         <button type="button" class="secondary-action formula-add-btn" (click)="addGlobalFilter()">Add filter</button>
       </div>
-      <small class="control-hint">
+      <!-- <small class="control-hint">
         Renders as a dashboard-wide dropdown above the chart grid. Filters every chart whose dataset has the column. Cascading filters narrow their options based on the parent's selection.
-      </small>
+      </small> -->
       <small class="control-warning" *ngIf="newGlobalFilterError">{{ newGlobalFilterError }}</small>
     </div>
 

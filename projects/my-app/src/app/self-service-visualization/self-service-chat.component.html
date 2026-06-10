@@ -128,8 +128,8 @@
             <div>
               <h4>Edit Generated DVM JSON</h4>
               <p>
-                Update the entity name and business keys below. All matching references in the generated
-                <code>submitPayloadTemplate</code> are updated in the live preview.
+                Map the response keys from the PPT analysis to entity columns, edit the final backend key when needed,
+                and keep the live JSON preview in sync.
               </p>
             </div>
 
@@ -145,6 +145,14 @@
               <div class="metric-chip">
                 <span>Usages</span>
                 <strong>{{ templateUsageCount }}</strong>
+              </div>
+              <div class="metric-chip metric-chip--good">
+                <span>Mapped</span>
+                <strong>{{ mappedTemplateKeyCount }}</strong>
+              </div>
+              <div class="metric-chip metric-chip--warn">
+                <span>Need review</span>
+                <strong>{{ unresolvedTemplateKeyCount }}</strong>
               </div>
             </div>
           </div>
@@ -188,9 +196,24 @@
                     id="template-search"
                     type="text"
                     [(ngModel)]="templateSearch"
-                    placeholder="Search machine_model, responseMapping, sampleResolvedBody..."
+                    placeholder="Search label, response key, final key, or usage path..."
                   />
                 </div>
+              </div>
+
+              <div class="mapping-helper-bar">
+                <div class="mapping-helper-copy">
+                  <strong>Mapping flow</strong>
+                  <span>Select an entity, review the response keys, then map each one to a column or edit the final backend key directly.</span>
+                </div>
+                <button
+                  type="button"
+                  class="secondary-action compact-action"
+                  [disabled]="!entityColumns.length"
+                  (click)="autoMatchTemplateKeys()"
+                >
+                  Auto match columns
+                </button>
               </div>
 
               <div class="entity-columns-card" *ngIf="selectedTemplateEntity || entityColumns.length || entityLoadError">
@@ -212,19 +235,25 @@
 
               <div class="mapping-table-shell">
                 <div class="mapping-table-head">
-                  <span>Current key</span>
-                  <span>Entity column</span>
+                  <span>Response key</span>
+                  <span>Entity column mapping</span>
                   <span>New key</span>
                   <span>Display label</span>
-                  <span>Usage</span>
+                  <span>Usage / status</span>
                 </div>
 
                 <div class="mapping-row" *ngFor="let mapping of filteredTemplateKeyMappings; trackBy: trackTemplateKeyMapping">
                   <div class="mapping-cell mapping-cell--current">
-                    <strong>{{ mapping.originalKey }}</strong>
+                    <div class="mapping-current-header">
+                      <span class="mapping-status-badge" [class.is-mapped]="isTemplateKeyMappedToEntityColumn(mapping)" [class.needs-attention]="templateKeyNeedsAttention(mapping)">
+                        {{ getTemplateKeyStatusLabel(mapping) }}
+                      </span>
+                      <strong>{{ mapping.displayLabel }}</strong>
+                    </div>
+                    <code>{{ mapping.originalKey }}</code>
                   </div>
 
-                  <div class="mapping-cell">
+                  <div class="mapping-cell mapping-cell--select">
                     <ng-select
                       [items]="entityColumns"
                       [searchable]="true"
@@ -233,6 +262,16 @@
                       [ngModel]="entityColumns.includes(mapping.nextKey.trim()) ? mapping.nextKey.trim() : null"
                       (ngModelChange)="onTemplateEntityColumnSelect(mapping, $event)"
                     ></ng-select>
+                    <div class="mapping-suggestions" *ngIf="getTemplateKeySuggestions(mapping).length">
+                      <button
+                        type="button"
+                        class="suggestion-chip"
+                        *ngFor="let suggestion of getTemplateKeySuggestions(mapping)"
+                        (click)="onTemplateEntityColumnSelect(mapping, suggestion)"
+                      >
+                        {{ suggestion }}
+                      </button>
+                    </div>
                   </div>
 
                   <div class="mapping-cell">
@@ -286,11 +325,27 @@
 
             <section class="template-preview-panel">
               <div class="template-preview-header">
-                <h5>Live JSON preview</h5>
-                <small>Structure preserved. Only entity references, business keys, and edited labels are updated.</small>
+                <h5>submitPayloadTemplate JSON editor</h5>
+                <small>Edit any field inside the generated <code>submitPayloadTemplate</code>. Save uses the JSON from this editor.</small>
               </div>
 
-              <pre>{{ templatePreviewJson }}</pre>
+              <div class="template-preview-toolbar">
+                <span class="usage-count">Full template editor</span>
+                <button type="button" class="secondary-action compact-action" (click)="formatTemplatePreviewJson()">
+                  Format JSON
+                </button>
+              </div>
+
+              <textarea
+                class="template-json-editor"
+                [ngModel]="templatePreviewJson"
+                (ngModelChange)="onTemplatePreviewJsonInput($event)"
+                spellcheck="false"
+              ></textarea>
+
+              <div class="feedback-error" *ngIf="templatePreviewDraftError">
+                {{ templatePreviewDraftError }}
+              </div>
             </section>
           </div>
 

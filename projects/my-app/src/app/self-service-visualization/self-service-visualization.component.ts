@@ -295,6 +295,8 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
 
   @ViewChild('chartPreview', { static: false })
   chartPreview?: ElementRef<HTMLDivElement>;
+  @ViewChild('entityFormulaEditor', { static: false })
+  entityFormulaEditor?: ElementRef<HTMLTextAreaElement>;
   @ViewChildren('dashboardChart')
   dashboardChartRefs?: QueryList<ElementRef<HTMLDivElement>>;
 
@@ -647,6 +649,27 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
 
   get isEntityDatasetMode(): boolean {
     return !!this.selectedEntity;
+  }
+
+  get entityFilterRequiresValue(): boolean {
+    return !this.isEntityNoValueOperator(this.entityFilterOperator);
+  }
+
+  get entityFilterValuePlaceholder(): string {
+    switch (this.entityFilterOperator) {
+      case 'IN':
+      case 'NOT IN':
+        return 'Value (comma-separated, e.g., Asia, Europe)';
+      case 'BETWEEN':
+        return 'Two values (comma-separated, e.g., 2024, 2025)';
+      case 'LIKE':
+        return 'Value (e.g., Asia%)';
+      case 'IS NULL':
+      case 'IS NOT NULL':
+        return 'No value required for this operator';
+      default:
+        return 'Value';
+    }
   }
 
   get isMappingComplete(): boolean {
@@ -1002,8 +1025,28 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
   }
 
   insertEntityColumn(columnName: string): void {
-    const spacer = this.entityFormulaExpression && !/\s$/.test(this.entityFormulaExpression) ? ' ' : '';
-    this.entityFormulaExpression = `${this.entityFormulaExpression}${spacer}${columnName}`;
+    const editor = this.entityFormulaEditor?.nativeElement;
+    if (!editor) {
+      const spacer = this.entityFormulaExpression && !/\s$/.test(this.entityFormulaExpression) ? ' ' : '';
+      this.entityFormulaExpression = `${this.entityFormulaExpression}${spacer}${columnName}`;
+      return;
+    }
+
+    const selectionStart = editor.selectionStart ?? this.entityFormulaExpression.length;
+    const selectionEnd = editor.selectionEnd ?? selectionStart;
+    const prefix = this.entityFormulaExpression.slice(0, selectionStart);
+    const suffix = this.entityFormulaExpression.slice(selectionEnd);
+    const needsLeadingSpace = !!prefix && !/[\s(*/+\-]$/.test(prefix);
+    const needsTrailingSpace = !!suffix && !/^[\s)]/.test(suffix);
+    const insertion = `${needsLeadingSpace ? ' ' : ''}${columnName}${needsTrailingSpace ? ' ' : ''}`;
+
+    this.entityFormulaExpression = `${prefix}${insertion}${suffix}`;
+
+    setTimeout(() => {
+      const nextPosition = prefix.length + insertion.length;
+      editor.focus();
+      editor.setSelectionRange(nextPosition, nextPosition);
+    });
   }
 
   addEntityFormula(): void {
@@ -1117,6 +1160,13 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
     this.entityFilterError = '';
   }
 
+  onEntityFilterOperatorChange(operator: string): void {
+    this.entityFilterOperator = operator;
+    if (this.isEntityNoValueOperator(operator)) {
+      this.entityFilterValue = '';
+    }
+  }
+
   async executeEntityComputations(): Promise<void> {
     if (!this.selectedEntity) {
       this.entityDataErrorMessage = 'Select an entity before executing formulas.';
@@ -1130,7 +1180,7 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
       try {
       const rows = await firstValueFrom(this.datasetService.executeEntityQuery({
         entityName: this.selectedEntity,
-        attributesList: this.entityFormulas.map((formula) => `${formula.expression} as ${formula.name}`),
+        attributesList: this.buildEntityAttributesList(),
         filterList: this.buildEntityFilterPayload(),
       }));
 
@@ -2866,6 +2916,9 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
     if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(name)) {
       return 'Formula name must start with a letter or underscore and contain only letters, digits, and underscores.';
     }
+    if (/\bas\s+[A-Za-z_][A-Za-z0-9_]*$/i.test(expression)) {
+      return 'Enter the formula alias in the Formula name field only.';
+    }
 
     const duplicate = this.entityFormulas.some((formula, index) => (
       index !== editingIndex && formula.name.toLowerCase() === name.toLowerCase()
@@ -2875,11 +2928,27 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
     }
 
     const columns = (this.rawDataset?.columns || this.dataset?.columns || []).map((column) => column.name);
+    const unknownBracketReference = Array.from(expression.matchAll(/\[([^\]]+)\]/g))
+      .map((match) => match[1].trim())
+      .find((columnName) => !columns.includes(columnName));
+    if (unknownBracketReference) {
+      return `Unknown column "${unknownBracketReference}" in the formula expression.`;
+    }
+
     try {
       const replaced = this.substituteColumnRefs(expression, columns, () => '1');
-      const normalized = replaced.replace(/\d+(\.\d+)?/g, '1').trim();
+      const normalized = replaced
+        .replace(/\d+(\.\d+)?/g, '1')
+        .replace(/\s+/g, ' ')
+        .trim();
+      if (!/^[0-9+\-*/().\s]+$/.test(normalized)) {
+        return 'Only columns, numbers, spaces, parentheses, and + - * / operators are supported.';
+      }
       if (/[A-Za-z_]/.test(normalized)) {
         return 'Expression contains unknown column names or unsupported tokens.';
+      }
+      if (!this.hasBalancedParentheses(normalized)) {
+        return 'Formula syntax is invalid. Check the parentheses in the expression.';
       }
       // eslint-disable-next-line no-new-func
       new Function(`return (${normalized});`);
@@ -2914,8 +2983,15 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
     if (!attributeName) {
       return 'Filter column is required.';
     }
+    const availableColumns = new Set((this.dataset?.columns || []).map((column) => column.name));
+    if (availableColumns.size > 0 && !availableColumns.has(attributeName)) {
+      return `Unknown filter column "${attributeName}".`;
+    }
     if (!operator) {
       return 'Filter operator is required.';
+    }
+    if (!this.entityFilterOperators.includes(operator)) {
+      return `Unsupported filter operator "${operator}".`;
     }
     if ((operator === 'IS NULL' || operator === 'IS NOT NULL') && attributeValue.length === 0) {
       return '';
@@ -2929,11 +3005,34 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
     return '';
   }
 
+  private buildEntityAttributesList(): string[] {
+    return this.entityFormulas.map((formula) => `${formula.expression} as ${formula.name}`);
+  }
+
   private buildEntityFilterPayload(): EntityFilterDefinition[] {
     return this.entityFilters.map((filter, index) => ({
       ...filter,
       logicalOperator: index === this.entityFilters.length - 1 ? '' : (filter.logicalOperator || 'AND'),
     }));
+  }
+
+  private isEntityNoValueOperator(operator: string): boolean {
+    return operator === 'IS NULL' || operator === 'IS NOT NULL';
+  }
+
+  private hasBalancedParentheses(expression: string): boolean {
+    let depth = 0;
+    for (const char of expression) {
+      if (char === '(') {
+        depth += 1;
+      } else if (char === ')') {
+        depth -= 1;
+        if (depth < 0) {
+          return false;
+        }
+      }
+    }
+    return depth === 0;
   }
 
   private createDefaultMapping(): Partial<Record<MappingKey, string>> {
