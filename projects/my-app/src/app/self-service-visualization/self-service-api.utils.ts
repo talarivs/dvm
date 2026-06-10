@@ -40,6 +40,15 @@ export function getSelfServiceChatApiUrl(): string {
   return buildSelfServiceApiUrl('/spriced/platform/ppt-dashboard/generate');
 }
 
+export function getSelfServiceGeneratedDashboardSaveApiUrl(
+  dashboardSlug: string,
+  workflow = 'fulfillment',
+): string {
+  const normalizedSlug = encodeURIComponent(String(dashboardSlug || '').trim());
+  const normalizedWorkflow = encodeURIComponent(String(workflow || 'fulfillment').trim() || 'fulfillment');
+  return buildSelfServiceApiUrl(`/spriced/platform/ppt-dashboard/generated/${normalizedSlug}/${normalizedWorkflow}`);
+}
+
 export function unwrapArray<T>(response: unknown, keys: string[] = ['items', 'data', 'results', 'charts', 'dashboards']): T[] {
   if (Array.isArray(response)) {
     return response as T[];

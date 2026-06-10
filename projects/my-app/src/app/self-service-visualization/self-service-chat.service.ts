@@ -2,7 +2,11 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable, throwError } from 'rxjs';
 import { catchError, map } from 'rxjs/operators';
-import { getSelfServiceChatApiUrl, unwrapObject } from './self-service-api.utils';
+import {
+  getSelfServiceChatApiUrl,
+  getSelfServiceGeneratedDashboardSaveApiUrl,
+  unwrapObject,
+} from './self-service-api.utils';
 
 export interface SelfServiceChatFieldOption {
   label: string;
@@ -20,6 +24,14 @@ export interface SelfServiceChatAnalysisResult {
   message: string;
   missingFields: SelfServiceChatMissingField[];
   submitPayloadTemplate: Record<string, unknown> | null;
+  dashboardName: string;
+  dashboardSlug: string;
+  raw: unknown;
+}
+
+export interface SelfServiceChatSaveResult {
+  message: string;
+  dashboardSlug: string;
   raw: unknown;
 }
 
@@ -51,7 +63,12 @@ export class SelfServiceChatService {
     formData.append('dashboardSlug', dashboardSlug);
 
     return this.http.post<unknown>(getSelfServiceChatApiUrl(), formData).pipe(
-      map((response) => this.normalizeAnalysisResponse(response, payload.availableColumns || [])),
+      map((response) => this.normalizeAnalysisResponse(
+        response,
+        payload.availableColumns || [],
+        dashboardName,
+        dashboardSlug,
+      )),
       catchError((error) => {
         const message =
           this.extractMessage(error?.error)
@@ -65,6 +82,8 @@ export class SelfServiceChatService {
   private normalizeAnalysisResponse(
     response: unknown,
     availableColumns: string[],
+    dashboardName: string,
+    dashboardSlug: string,
   ): SelfServiceChatAnalysisResult {
     const nestedResponse =
       unwrapObject<Record<string, unknown>>(response, ['data', 'result', 'analysis', 'payload'])
@@ -92,8 +111,49 @@ export class SelfServiceChatService {
       message,
       missingFields,
       submitPayloadTemplate,
+      dashboardName,
+      dashboardSlug,
       raw: response,
     };
+  }
+
+  saveGeneratedDashboard(
+    dashboardSlug: string,
+    template: Record<string, unknown>,
+    workflow = 'fulfillment',
+  ): Observable<SelfServiceChatSaveResult> {
+    return this.http.post<unknown>(
+      getSelfServiceGeneratedDashboardSaveApiUrl(dashboardSlug, workflow),
+      template,
+    ).pipe(
+      map((response) => {
+        const nestedResponse =
+          unwrapObject<Record<string, unknown>>(response, ['data', 'result', 'payload'])
+          || null;
+        const candidates = [response, nestedResponse].filter(
+          (candidate): candidate is Record<string, unknown> =>
+            !!candidate && typeof candidate === 'object' && !Array.isArray(candidate),
+        );
+        const message =
+          candidates
+            .map((candidate) => this.extractMessage(candidate))
+            .find((candidate) => !!candidate)
+          || 'Generated dashboard JSON saved successfully.';
+
+        return {
+          message,
+          dashboardSlug,
+          raw: response,
+        };
+      }),
+      catchError((error) => {
+        const message =
+          this.extractMessage(error?.error)
+          || (typeof error?.message === 'string' ? error.message : '')
+          || 'Unable to save the edited dashboard JSON.';
+        return throwError(() => new Error(message));
+      }),
+    );
   }
 
   private extractSubmitPayloadTemplate(
@@ -104,10 +164,23 @@ export class SelfServiceChatService {
         candidate['submitPayloadTemplate']
         ?? candidate['submit_payload_template']
         ?? candidate['payloadTemplate']
-        ?? candidate['template'];
+        ?? candidate['template']
+        ?? candidate['response']
+        ?? candidate['config']
+        ?? candidate['dashboardJson']
+        ?? candidate['dashboardConfig'];
       const parsedTemplate = this.parseTemplateObject(rawTemplate);
       if (parsedTemplate) {
         return parsedTemplate;
+      }
+
+      if (this.isTemplateLike(candidate)) {
+        return candidate;
+      }
+
+      const nestedTemplate = this.findNestedTemplate(candidate);
+      if (nestedTemplate) {
+        return nestedTemplate;
       }
     }
 
@@ -303,6 +376,76 @@ export class SelfServiceChatService {
           : null;
       } catch {
         return null;
+      }
+    }
+
+    return null;
+  }
+
+  private isTemplateLike(value: unknown): value is Record<string, unknown> {
+    if (!value || typeof value !== 'object' || Array.isArray(value)) {
+      return false;
+    }
+
+    const record = value as Record<string, unknown>;
+    const api = record['api'];
+    const integrations = record['integrations'];
+    const pageContent = record['pageContent'];
+
+    return (
+      (!!api && typeof api === 'object' && !Array.isArray(api) && Array.isArray(integrations))
+      || Array.isArray(pageContent)
+    );
+  }
+
+  private findNestedTemplate(
+    value: unknown,
+    visited = new Set<unknown>(),
+  ): Record<string, unknown> | null {
+    if (!value || typeof value !== 'object') {
+      return null;
+    }
+
+    if (visited.has(value)) {
+      return null;
+    }
+    visited.add(value);
+
+    if (this.isTemplateLike(value)) {
+      return value;
+    }
+
+    if (Array.isArray(value)) {
+      for (const item of value) {
+        const found = this.findNestedTemplate(item, visited);
+        if (found) {
+          return found;
+        }
+      }
+      return null;
+    }
+
+    const record = value as Record<string, unknown>;
+    const templateKeys = [
+      'submitPayloadTemplate',
+      'submit_payload_template',
+      'payloadTemplate',
+      'template',
+      'dashboardJson',
+      'dashboardConfig',
+    ];
+
+    for (const key of templateKeys) {
+      const parsed = this.parseTemplateObject(record[key]);
+      if (parsed) {
+        return parsed;
+      }
+    }
+
+    for (const nested of Object.values(record)) {
+      const found = this.findNestedTemplate(nested, visited);
+      if (found) {
+        return found;
       }
     }
 

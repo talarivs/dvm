@@ -153,6 +153,21 @@
             <section class="template-editor-panel">
               <div class="template-editor-toolbar">
                 <div class="editor-field">
+                  <label for="template-entity-select">Select entity</label>
+                  <ng-select
+                    [labelForId]="'template-entity-select'"
+                    [items]="entityOptions"
+                    [searchable]="true"
+                    [clearable]="true"
+                    [loading]="isEntityOptionsLoading"
+                    [placeholder]="isEntityOptionsLoading ? 'Loading entities...' : 'Choose an entity'"
+                    [ngModel]="selectedTemplateEntity"
+                    (ngModelChange)="onTemplateEntitySelectionChange($event)"
+                  ></ng-select>
+                  <small>Loads entity columns from <code>/spriced/platform/getAllEntities/NontimeSeriesEntities</code> and the selected entity table.</small>
+                </div>
+
+                <div class="editor-field">
                   <label for="template-entity-name">Entity name</label>
                   <input
                     id="template-entity-name"
@@ -178,9 +193,27 @@
                 </div>
               </div>
 
+              <div class="entity-columns-card" *ngIf="selectedTemplateEntity || entityColumns.length || entityLoadError">
+                <div class="entity-columns-header">
+                  <div>
+                    <h5>Entity columns</h5>
+                    <small *ngIf="selectedTemplateEntity">Columns for <strong>{{ selectedTemplateEntity }}</strong></small>
+                  </div>
+                  <span class="usage-count" *ngIf="entityColumns.length">{{ entityColumns.length }} columns</span>
+                </div>
+
+                <div class="entity-columns-loading" *ngIf="isEntityColumnsLoading">Loading entity columns...</div>
+                <div class="chat-error entity-columns-error" *ngIf="entityLoadError">{{ entityLoadError }}</div>
+
+                <div class="entity-column-chip-list" *ngIf="entityColumns.length">
+                  <code *ngFor="let column of entityColumns">{{ column }}</code>
+                </div>
+              </div>
+
               <div class="mapping-table-shell">
                 <div class="mapping-table-head">
                   <span>Current key</span>
+                  <span>Entity column</span>
                   <span>New key</span>
                   <span>Display label</span>
                   <span>Usage</span>
@@ -189,6 +222,17 @@
                 <div class="mapping-row" *ngFor="let mapping of filteredTemplateKeyMappings; trackBy: trackTemplateKeyMapping">
                   <div class="mapping-cell mapping-cell--current">
                     <strong>{{ mapping.originalKey }}</strong>
+                  </div>
+
+                  <div class="mapping-cell">
+                    <ng-select
+                      [items]="entityColumns"
+                      [searchable]="true"
+                      [clearable]="true"
+                      [placeholder]="entityColumns.length ? 'Map to entity column' : 'Select entity first'"
+                      [ngModel]="entityColumns.includes(mapping.nextKey.trim()) ? mapping.nextKey.trim() : null"
+                      (ngModelChange)="onTemplateEntityColumnSelect(mapping, $event)"
+                    ></ng-select>
                   </div>
 
                   <div class="mapping-cell">
@@ -253,7 +297,9 @@
           <div class="template-editor-actions">
             <button type="button" class="secondary-action" (click)="resetTemplateEditor()">Reset</button>
             <button type="button" class="secondary-action" (click)="validateTemplateEditor()">Validate</button>
-            <button type="button" class="primary-action" (click)="saveTemplateEditor()">Save</button>
+            <button type="button" class="primary-action" [disabled]="isTemplateSaving" (click)="saveTemplateEditor()">
+              {{ isTemplateSaving ? 'Saving...' : 'Save' }}
+            </button>
           </div>
         </div>
 

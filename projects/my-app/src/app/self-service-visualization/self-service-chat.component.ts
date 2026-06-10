@@ -9,8 +9,10 @@ import { StreamingTextComponent } from '@shared-lib/global-components/streaming-
 import {
   SelfServiceChatAnalysisResult,
   SelfServiceChatMissingField,
+  SelfServiceChatSaveResult,
   SelfServiceChatService,
 } from './self-service-chat.service';
+import { SelfServiceDatasetService } from './self-service-dataset.service';
 
 interface SelfServiceChatMessage {
   id: string;
@@ -51,6 +53,15 @@ interface TemplateKeyMapping {
   styleUrl: './self-service-chat.component.scss',
 })
 export class SelfServiceChatComponent implements OnChanges, OnDestroy {
+  private static readonly HIDDEN_ENTITY_COLUMNS = new Set([
+    'uuid',
+    'created_at',
+    'updated_date',
+    'created_date',
+    'updated_by',
+    'created_by',
+  ]);
+
   @Input() selectedEntity: string | null = null;
   @Input() availableColumns: string[] = [];
   @Input() dashboardName = '';
@@ -84,11 +95,24 @@ export class SelfServiceChatComponent implements OnChanges, OnDestroy {
   templateValidationErrors: string[] = [];
   templateValidationMessage = '';
   templateSaveMessage = '';
+  entityOptions: string[] = [];
+  selectedTemplateEntity = '';
+  entityColumns: string[] = [];
+  entityRowsPreview: Array<Record<string, unknown>> = [];
+  entityLoadError = '';
+  isEntityOptionsLoading = false;
+  isEntityColumnsLoading = false;
+  isTemplateSaving = false;
+  generatedDashboardName = '';
+  generatedDashboardSlug = '';
   private savedTemplateSnapshot = '';
 
   private readonly objectUrlMap = new Map<File, string>();
 
-  constructor(private readonly selfServiceChatService: SelfServiceChatService) {
+  constructor(
+    private readonly selfServiceChatService: SelfServiceChatService,
+    private readonly selfServiceDatasetService: SelfServiceDatasetService,
+  ) {
     this.resetConversation();
   }
 
@@ -146,6 +170,10 @@ export class SelfServiceChatComponent implements OnChanges, OnDestroy {
     return this.templateKeyMappings.reduce((count, mapping) => count + mapping.usagePaths.length, 0);
   }
 
+  get hasEntityColumns(): boolean {
+    return this.entityColumns.length > 0;
+  }
+
   startNewChat(): void {
     this.revokeAllPreviewUrls();
     this.resetConversation();
@@ -184,6 +212,8 @@ export class SelfServiceChatComponent implements OnChanges, OnDestroy {
       }
 
       this.analysis = result;
+      this.generatedDashboardName = result.dashboardName;
+      this.generatedDashboardSlug = result.dashboardSlug;
       this.initializeFieldSelections(result.missingFields);
       this.initializeTemplateEditor(result.submitPayloadTemplate);
       this.pushMessage({
@@ -261,12 +291,44 @@ export class SelfServiceChatComponent implements OnChanges, OnDestroy {
 
   onTemplateEntityNameInput(value: string): void {
     this.templateEntityName = value;
+    if (this.selectedTemplateEntity && this.selectedTemplateEntity !== value.trim()) {
+      this.selectedTemplateEntity = '';
+    }
     this.templateValidationMessage = '';
     this.templateSaveMessage = '';
     this.rebuildTemplatePreview();
   }
 
+  async onTemplateEntitySelectionChange(entityName: string | null): Promise<void> {
+    const nextEntity = String(entityName || '').trim();
+    this.selectedTemplateEntity = nextEntity;
+    this.entityLoadError = '';
+    this.templateValidationMessage = '';
+    this.templateSaveMessage = '';
+
+    if (!nextEntity) {
+      this.entityColumns = [];
+      this.entityRowsPreview = [];
+      return;
+    }
+
+    this.templateEntityName = nextEntity;
+    this.rebuildTemplatePreview();
+    await this.loadEntityColumns(nextEntity);
+  }
+
   onTemplateKeyInput(mapping: TemplateKeyMapping, value: string): void {
+    mapping.nextKey = value;
+    this.templateValidationMessage = '';
+    this.templateSaveMessage = '';
+    this.rebuildTemplatePreview();
+  }
+
+  onTemplateEntityColumnSelect(mapping: TemplateKeyMapping, value: string | null): void {
+    if (!value) {
+      return;
+    }
+
     mapping.nextKey = value;
     this.templateValidationMessage = '';
     this.templateSaveMessage = '';
@@ -337,17 +399,35 @@ export class SelfServiceChatComponent implements OnChanges, OnDestroy {
     return errors.length === 0;
   }
 
-  saveTemplateEditor(): void {
+  async saveTemplateEditor(): Promise<void> {
     if (!this.validateTemplateEditor(true) || !this.templatePreview) {
       return;
     }
 
-    this.savedTemplateSnapshot = JSON.stringify(this.templatePreview);
-    this.templateSaveMessage = 'Updated DVM JSON saved in the chat session. The preview is ready to submit.';
-    this.pushMessage({
-      sender: 'agent',
-      text: 'The generated DVM JSON has been updated and saved in this chat session.',
-    });
+    const saveSlug = this.generatedDashboardSlug || this.resolveDashboardSlugFallback();
+    if (!saveSlug) {
+      this.templateValidationErrors = ['Dashboard slug is missing. Upload the PPT again before saving.'];
+      this.templateValidationMessage = '';
+      this.templateSaveMessage = '';
+      return;
+    }
+
+    this.isTemplateSaving = true;
+    try {
+      const response = await firstValueFrom(
+        this.selfServiceChatService.saveGeneratedDashboard(saveSlug, this.templatePreview),
+      );
+      this.savedTemplateSnapshot = JSON.stringify(this.templatePreview);
+      this.handleTemplateSaveSuccess(response);
+    } catch (error) {
+      this.templateSaveMessage = '';
+      this.templateValidationMessage = '';
+      this.templateValidationErrors = [
+        error instanceof Error ? error.message : 'Unable to save the edited dashboard JSON.',
+      ];
+    } finally {
+      this.isTemplateSaving = false;
+    }
   }
 
   private refreshMissingFieldOptions(): void {
@@ -364,6 +444,82 @@ export class SelfServiceChatComponent implements OnChanges, OnDestroy {
           : this.availableColumns.map((column) => ({ label: column, value: column })),
       })),
     };
+  }
+
+  private loadEntityOptions(): void {
+    if (this.isEntityOptionsLoading || this.entityOptions.length) {
+      return;
+    }
+
+    this.isEntityOptionsLoading = true;
+    this.entityLoadError = '';
+    this.selfServiceDatasetService.getEntities().subscribe({
+      next: (entities) => {
+        this.entityOptions = entities;
+        this.isEntityOptionsLoading = false;
+        if (!this.selectedTemplateEntity && this.selectedEntity && entities.includes(this.selectedEntity)) {
+          this.selectedTemplateEntity = this.selectedEntity;
+          this.templateEntityName = this.selectedEntity;
+          this.rebuildTemplatePreview();
+          void this.loadEntityColumns(this.selectedEntity);
+        }
+      },
+      error: () => {
+        this.entityOptions = [];
+        this.isEntityOptionsLoading = false;
+        this.entityLoadError = 'Unable to load entities.';
+      },
+    });
+  }
+
+  private async loadEntityColumns(entityName: string): Promise<void> {
+    this.isEntityColumnsLoading = true;
+    this.entityLoadError = '';
+
+    try {
+      const rows = await firstValueFrom(this.selfServiceDatasetService.getEntityRows(entityName));
+      this.entityColumns = this.extractEntityColumns(rows);
+      this.entityRowsPreview = rows.slice(0, 5);
+    } catch (error) {
+      this.entityColumns = [];
+      this.entityRowsPreview = [];
+      this.entityLoadError = error instanceof Error ? error.message : 'Unable to load entity columns.';
+    } finally {
+      this.isEntityColumnsLoading = false;
+    }
+  }
+
+  private extractEntityColumns(rows: Array<Record<string, unknown>>): string[] {
+    const columns: string[] = [];
+    const seen = new Set<string>();
+
+    rows.forEach((row) => {
+      Object.keys(row || {}).forEach((key) => {
+        if (SelfServiceChatComponent.HIDDEN_ENTITY_COLUMNS.has(key) || seen.has(key)) {
+          return;
+        }
+        seen.add(key);
+        columns.push(key);
+      });
+    });
+
+    return columns;
+  }
+
+  private handleTemplateSaveSuccess(response: SelfServiceChatSaveResult): void {
+    this.templateValidationErrors = [];
+    this.templateValidationMessage = '';
+    this.templateSaveMessage = response.message || 'Updated DVM JSON saved successfully.';
+    this.pushMessage({
+      sender: 'agent',
+      text: this.templateSaveMessage,
+    });
+  }
+
+  private resolveDashboardSlugFallback(): string {
+    return String(this.generatedDashboardName || this.dashboardName || '')
+      .trim()
+      .toLowerCase();
   }
 
   private resetConversation(): void {
@@ -391,6 +547,16 @@ export class SelfServiceChatComponent implements OnChanges, OnDestroy {
     this.templateValidationErrors = [];
     this.templateValidationMessage = '';
     this.templateSaveMessage = '';
+    this.entityOptions = [];
+    this.selectedTemplateEntity = '';
+    this.entityColumns = [];
+    this.entityRowsPreview = [];
+    this.entityLoadError = '';
+    this.isEntityOptionsLoading = false;
+    this.isEntityColumnsLoading = false;
+    this.isTemplateSaving = false;
+    this.generatedDashboardName = '';
+    this.generatedDashboardSlug = '';
     this.savedTemplateSnapshot = '';
     this.updateConversationSubtitle('Waiting for file');
     this.missingFieldSelectionsChange.emit({});
@@ -442,18 +608,28 @@ export class SelfServiceChatComponent implements OnChanges, OnDestroy {
       this.templateOriginal = null;
       this.templatePreview = null;
       this.templateKeyMappings = [];
+      this.selectedTemplateEntity = '';
+      this.entityColumns = [];
+      this.entityRowsPreview = [];
       return;
     }
 
     this.templateOriginal = this.cloneRecord(template);
     this.templateEntityNameOriginal = this.extractEntityName(this.templateOriginal);
     this.templateEntityName = this.templateEntityNameOriginal;
+    this.selectedTemplateEntity = this.templateEntityNameOriginal !== '<entity_name>'
+      ? this.templateEntityNameOriginal
+      : '';
     this.templateKeyMappings = this.collectTemplateKeyMappings(this.templateOriginal);
     this.templateValidationErrors = [];
     this.templateValidationMessage = '';
     this.templateSaveMessage = '';
     this.savedTemplateSnapshot = '';
     this.rebuildTemplatePreview();
+    this.loadEntityOptions();
+    if (this.selectedTemplateEntity) {
+      void this.loadEntityColumns(this.selectedTemplateEntity);
+    }
   }
 
   private rebuildTemplatePreview(): void {
