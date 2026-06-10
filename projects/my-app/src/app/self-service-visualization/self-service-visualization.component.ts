@@ -1,4 +1,4 @@
-import { CommonModule } from '@angular/common';
+﻿import { CommonModule } from '@angular/common';
 import {
   AfterViewInit,
   Component,
@@ -45,10 +45,20 @@ type ChartPreviewKind =
   | 'axis-line'
   | 'horizontal-bar'
   | 'area'
+  | 'stacked-bar'
+  | 'stacked-horizontal-bar'
+  | 'stacked-line'
+  | 'stacked-area'
+  | 'bar-line'
   | 'pie'
   | 'donut'
   | 'treemap'
   | 'scatter'
+  | 'bubble'
+  | 'quadrant-bubble'
+  | 'waterfall'
+  | 'waterfall-stack'
+  | 'gantt'
   | 'kpi'
   | 'table';
 type NumberFormat = 'plain' | 'thousands' | 'percent' | 'currency';
@@ -724,7 +734,25 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
 
   get supportsSeriesField(): boolean {
     const kind = this.currentPreviewKind;
-    return kind === 'axis-bar' || kind === 'axis-line' || kind === 'area' || kind === 'horizontal-bar' || kind === 'scatter';
+    // Charts with multi-series rendering — including the stacked variants which
+    // need a series column to actually stack, and bar-line / bubble variants
+    // which group series by this column. Gantt uses it as task-category labels.
+    return (
+      kind === 'axis-bar' ||
+      kind === 'axis-line' ||
+      kind === 'area' ||
+      kind === 'horizontal-bar' ||
+      kind === 'scatter' ||
+      kind === 'stacked-bar' ||
+      kind === 'stacked-horizontal-bar' ||
+      kind === 'stacked-line' ||
+      kind === 'stacked-area' ||
+      kind === 'bar-line' ||
+      kind === 'waterfall-stack' ||
+      kind === 'bubble' ||
+      kind === 'quadrant-bubble' ||
+      kind === 'gantt'
+    );
   }
 
   get optionalMappings(): MappingKey[] {
@@ -949,6 +977,7 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
           this.currentFileName = `entity:${entityName}`;
           this.dataset = this.cloneDataset(parsedDataset);
           this.mapping = this.createDefaultMapping();
+          this.applyDefaultSeriesField();
           this.activeSavedChartId = '';
           this.chartName = this.createDefaultChartName(entityName);
           this.autoDefaultFilterKey();
@@ -1113,6 +1142,7 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
         this.rawDataset = parsedDataset;
         this.dataset = this.cloneDataset(parsedDataset);
         this.mapping = this.createDefaultMapping();
+        this.applyDefaultSeriesField();
         this.autoDefaultFilterKey();
         this.renderPreview();
       } else {
@@ -1161,41 +1191,41 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
       supportsTooltipColumns: true,
       supportsReferenceLine: true,
     } as const;
-    const comboExtras = { optionalMappings: ['yAxis2'] as MappingKey[] };
+    const dualAxisExtras = { optionalMappings: ['xAxis2', 'yAxis2'] as MappingKey[] };
     const scatterDefaults = { supportsTooltipColumns: true } as const;
     const scatterExtras = { optionalMappings: ['size', 'colorBy'] as MappingKey[] };
     const pieDefaults = { supportsSort: true, supportsTopN: true, supportsTooltipColumns: true } as const;
 
     this.chartTypes = [
-      { label: 'Bar Chart', value: 'bar-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true, ...axisDefaults },
-      { label: 'Horizontal Bar Chart', value: 'horizontal-bar-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'horizontal-bar', supportsAggregation: true, ...axisDefaults },
-      { label: 'Stack Bar Chart', value: 'stack-bar-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true, ...axisDefaults },
-      { label: 'Generic Stack Bar Chart', value: 'generic-stack-bar-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true, ...axisDefaults },
-      { label: 'Mixed Stack Bar Chart', value: 'mixed-stackbar-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true, ...axisDefaults },
-      { label: 'Stacked Horizontal Bar Chart', value: 'stacked-horizontal-bar-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'horizontal-bar', supportsAggregation: true, ...axisDefaults },
-      { label: 'Horizontal Bar Chart Segment', value: 'horizontal-bar-chart-segment', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'horizontal-bar', supportsAggregation: true, ...axisDefaults },
-      { label: 'Clustered Bar Chart', value: 'clustered-bar-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true, ...axisDefaults },
-      { label: 'Comparison Bar Chart', value: 'comparison-bar-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true, ...axisDefaults },
-      { label: 'Named Bar Chart with Division', value: 'named-bar-chart-with-division', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true, ...axisDefaults },
-      { label: 'Waterfall Chart', value: 'waterfall-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true, ...axisDefaults },
-      { label: 'Waterfall Stack Chart', value: 'waterfall-stack', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true, ...axisDefaults },
-      { label: 'Line Chart', value: 'line-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-line', supportsAggregation: true, ...axisDefaults },
-      { label: 'Stacked Line Chart', value: 'stacked-line-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-line', supportsAggregation: true, ...axisDefaults },
-      { label: 'Stacked Area Chart', value: 'stacked-area-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'area', supportsAggregation: true, ...axisDefaults },
-      { label: 'Line Column Chart', value: 'line-column-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true, ...axisDefaults, ...comboExtras },
-      { label: 'Combined Chart', value: 'combined-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true, ...axisDefaults, ...comboExtras },
-      { label: 'Multi-Level Comparison Chart', value: 'multi-level-comparison-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true, ...axisDefaults },
-      { label: 'Multi-Series Bar-Line Combo Chart', value: 'multi-series-bar-line-combo-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true, ...axisDefaults, ...comboExtras },
-      { label: 'Bar-Line Chart', value: 'bar-line', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true, ...axisDefaults, ...comboExtras },
-      { label: 'Multi-Bar Multi-Line Chart', value: 'mbar-mline', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true, ...axisDefaults, ...comboExtras },
-      { label: 'Gantt Chart', value: 'gantt-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true, ...axisDefaults },
+      { label: 'Bar Chart', value: 'bar-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true, ...axisDefaults, ...dualAxisExtras },
+      { label: 'Horizontal Bar Chart', value: 'horizontal-bar-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'horizontal-bar', supportsAggregation: true, ...axisDefaults, ...dualAxisExtras },
+      { label: 'Stack Bar Chart', value: 'stack-bar-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'stacked-bar', supportsAggregation: true, ...axisDefaults, ...dualAxisExtras },
+      { label: 'Generic Stack Bar Chart', value: 'generic-stack-bar-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'stacked-bar', supportsAggregation: true, ...axisDefaults, ...dualAxisExtras },
+      { label: 'Mixed Stack Bar Chart', value: 'mixed-stackbar-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'bar-line', supportsAggregation: true, ...axisDefaults, ...dualAxisExtras },
+      { label: 'Stacked Horizontal Bar Chart', value: 'stacked-horizontal-bar-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'stacked-horizontal-bar', supportsAggregation: true, ...axisDefaults, ...dualAxisExtras },
+      { label: 'Horizontal Bar Chart Segment', value: 'horizontal-bar-chart-segment', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'stacked-horizontal-bar', supportsAggregation: true, ...axisDefaults, ...dualAxisExtras },
+      { label: 'Clustered Bar Chart', value: 'clustered-bar-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true, ...axisDefaults, ...dualAxisExtras },
+      // { label: 'Comparison Bar Chart', value: 'comparison-bar-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true, ...axisDefaults, ...dualAxisExtras },
+      // { label: 'Named Bar Chart with Division', value: 'named-bar-chart-with-division', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true, ...axisDefaults, ...dualAxisExtras },
+      { label: 'Waterfall Chart', value: 'waterfall-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'waterfall', supportsAggregation: true, ...axisDefaults },
+      { label: 'Waterfall Stack Chart', value: 'waterfall-stack', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'waterfall-stack', supportsAggregation: true, ...axisDefaults },
+      { label: 'Line Chart', value: 'line-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-line', supportsAggregation: true, ...axisDefaults, ...dualAxisExtras },
+      { label: 'Stacked Line Chart', value: 'stacked-line-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'stacked-line', supportsAggregation: true, ...axisDefaults, ...dualAxisExtras },
+      { label: 'Stacked Area Chart', value: 'stacked-area-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'stacked-area', supportsAggregation: true, ...axisDefaults, ...dualAxisExtras },
+      { label: 'Line Column Chart', value: 'line-column-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'bar-line', supportsAggregation: true, ...axisDefaults, ...dualAxisExtras },
+      // { label: 'Combined Chart', value: 'combined-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'bar-line', supportsAggregation: true, ...axisDefaults, ...dualAxisExtras },
+      { label: 'Multi-Level Comparison Chart', value: 'multi-level-comparison-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'axis-bar', supportsAggregation: true, ...axisDefaults, ...dualAxisExtras },
+      { label: 'Multi-Series Bar-Line Combo Chart', value: 'multi-series-bar-line-combo-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'bar-line', supportsAggregation: true, ...axisDefaults, ...dualAxisExtras },
+      { label: 'Bar-Line Chart', value: 'bar-line', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'bar-line', supportsAggregation: true, ...axisDefaults, ...dualAxisExtras },
+      { label: 'Multi-Bar Multi-Line Chart', value: 'mbar-mline', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'bar-line', supportsAggregation: true, ...axisDefaults, ...dualAxisExtras },
+      { label: 'Gantt Chart', value: 'gantt-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'gantt', supportsAggregation: true, ...axisDefaults },
       { label: 'Pie Chart', value: 'pie-chart', requiredMappings: ['category', 'value'], previewKind: 'pie', supportsAggregation: true, ...pieDefaults },
       { label: 'Donut Chart', value: 'donut-chart', requiredMappings: ['category', 'value'], previewKind: 'donut', supportsAggregation: true, ...pieDefaults },
       { label: 'Treemap Chart', value: 'treemap-chart', requiredMappings: ['category', 'value'], previewKind: 'treemap', supportsAggregation: true, ...pieDefaults },
       { label: 'Scatter Plot', value: 'scatter-plot', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'scatter', supportsAggregation: false, ...scatterDefaults, ...scatterExtras },
-      { label: 'Bubble Chart', value: 'bubble-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'scatter', supportsAggregation: false, ...scatterDefaults, ...scatterExtras },
-      { label: 'Quadrant Bubble Chart', value: 'quad-bubble-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'scatter', supportsAggregation: false, ...scatterDefaults, ...scatterExtras },
-      { label: 'Configurable Multi-Series Scatter Chart', value: 'configurable-multi-series-scatter-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'scatter', supportsAggregation: false, ...scatterDefaults, optionalMappings: ['xAxis2', 'size', 'colorBy'] },
+      { label: 'Bubble Chart', value: 'bubble-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'bubble', supportsAggregation: false, ...scatterDefaults, ...scatterExtras },
+      { label: 'Quadrant Bubble Chart', value: 'quad-bubble-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'quadrant-bubble', supportsAggregation: false, ...scatterDefaults, ...scatterExtras },
+      { label: 'Configurable Multi-Series Scatter Chart', value: 'configurable-multi-series-scatter-chart', requiredMappings: ['xAxis', 'yAxis'], previewKind: 'bubble', supportsAggregation: false, ...scatterDefaults, optionalMappings: ['xAxis2', 'size', 'colorBy'] },
       { label: 'KPI Card', value: 'kpi-card', requiredMappings: ['value'], previewKind: 'kpi', supportsAggregation: true, supportsComparison: true, supportsTooltipColumns: true },
       { label: 'Data Table', value: 'data-table', requiredMappings: [], previewKind: 'table', supportsAggregation: false, supportsSort: true, supportsTopN: true, supportsTooltipColumns: true },
     ];
@@ -1274,6 +1304,12 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
     this.chart = undefined;
     if (this.dataset) {
       this.mapping = this.createDefaultMapping();
+      this.applyDefaultSeriesField();
+      // Reset chart name so the preview title reflects the new chart type,
+      // not the stale name from a previously-selected type.
+      if (!this.activeSavedChartId) {
+        this.chartName = this.createDefaultChartName(this.dataset.fileName);
+      }
       this.renderPreview();
     }
   }
@@ -1360,6 +1396,7 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
         this.customAggregations = savedFormulas.customAggregations.map((a) => ({ ...a }));
         this.applyDatasetFormulas();
         this.mapping = this.createDefaultMapping();
+        this.applyDefaultSeriesField();
         this.activeSavedChartId = '';
         this.chartName = this.createDefaultChartName(file.name);
         this.autoDefaultFilterKey();
@@ -2493,40 +2530,15 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
     const matchingDashboards = this.findMatchingDashboards(dashboardName);
     const activeExisting = matchingDashboards.find((dashboard) => dashboard.id === this.activeSavedDashboardId);
     const existing = activeExisting || matchingDashboards[0];
-    const hasDuplicateName = matchingDashboards.some((dashboard) => dashboard.id !== this.activeSavedDashboardId);
-    let itemsToSave = this.dashboardItems.map((item) => ({
+    // Backfill item.id for any items that pre-date per-item-ids — needed for
+    // unique widgetId derivation in buildWidgetEntry.
+    const itemsToSave = this.dashboardItems.map((item) => ({
       ...item,
       id: item.id || this.createId(),
     }));
     this.dashboardItems = itemsToSave.map((item) => ({ ...item }));
 
-    if (existing && hasDuplicateName) {
-      const shouldMerge = window.confirm(
-        `A dashboard named "${dashboardName}" already exists. Add these charts to the existing dashboard?`,
-      );
-
-      if (!shouldMerge) {
-        this.saveMessage = 'Dashboard save cancelled.';
-        return;
-      }
-
-      const existingItems = matchingDashboards
-        .reduce<DashboardDraftItem[]>(
-          (items, dashboard) => this.mergeDashboardItems(items, dashboard.items),
-          [],
-        )
-        .map((item) => ({
-          ...item,
-          id: item.id || this.createId(),
-        }));
-      itemsToSave = this.mergeDashboardItems(existingItems, itemsToSave).map((item) => ({
-        ...item,
-        id: item.id || this.createId(),
-      }));
-      this.dashboardItems = itemsToSave.map((item) => ({ ...item }));
-      this.activeSavedDashboardId = existing.id;
-      this.persistDashboardDraft(this.dashboardItems);
-    } else if (existing && !this.activeSavedDashboardId) {
+    if (existing && !this.activeSavedDashboardId) {
       this.activeSavedDashboardId = existing.id;
     }
 
@@ -2556,16 +2568,14 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
           ]
         : [persistedDashboard, ...this.savedDashboards];
 
-        if (this.persistSavedDashboards(persistedNextDashboards)) {
-          this.savedDashboards = persistedNextDashboards;
-          this.activeSavedDashboardId = persistedDashboard.id;
-          this.generatedDashboardConfig = JSON.stringify(persistedDashboard.config, null, 2);
-          this.saveMessage = hasDuplicateName
-            ? 'Charts added to the existing dashboard.'
-            : existing ? 'Dashboard updated.' : 'Dashboard saved.';
-          this.scheduleDashboardRender();
-        }
-      } catch (error) {
+      if (this.persistSavedDashboards(persistedNextDashboards)) {
+        this.savedDashboards = persistedNextDashboards;
+        this.activeSavedDashboardId = persistedDashboard.id;
+        this.generatedDashboardConfig = JSON.stringify(persistedDashboard.config, null, 2);
+        this.saveMessage = existing ? 'Dashboard updated.' : 'Dashboard saved.';
+        this.scheduleDashboardRender();
+      }
+    } catch (error) {
       this.errorMessage = error instanceof Error ? error.message : 'Unable to save dashboard.';
     }
   }
@@ -2638,6 +2648,14 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
   }
 
   mappingLabel(key: MappingKey): string {
+    const previewKind = this.currentPreviewKind;
+    if (previewKind === 'gantt') {
+      if (key === 'xAxis') return 'Start value (numeric)';
+      if (key === 'yAxis') return 'End value (numeric)';
+    }
+    if (previewKind === 'scatter' || previewKind === 'bubble') {
+      if (key === 'xAxis') return 'X-axis (numeric)';
+    }
     const labels: Record<MappingKey, string> = {
       xAxis: 'X-axis',
       yAxis: 'Y-axis / value',
@@ -2645,7 +2663,7 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
       value: 'Value',
       xAxis2: 'Secondary X-axis',
       yAxis2: 'Secondary Y-axis',
-      size: 'Size',
+      size: 'Size (numeric)',
       colorBy: 'Color by',
     };
 
@@ -2653,10 +2671,16 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
   }
 
   columnsForMapping(key: MappingKey): DatasetColumn[] {
-    if (key === 'yAxis' || key === 'value') {
+    if (key === 'yAxis' || key === 'value' || key === 'size' || key === 'yAxis2') {
       return this.numericColumns;
     }
-
+    const previewKind = this.currentPreviewKind;
+    if (key === 'xAxis' && (previewKind === 'scatter' || previewKind === 'bubble' || previewKind === 'gantt')) {
+      return this.numericColumns;
+    }
+    if (key === 'xAxis2' && (previewKind === 'scatter' || previewKind === 'bubble')) {
+      return this.numericColumns;
+    }
     return this.categoryColumns;
   }
 
@@ -2915,18 +2939,185 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
   private createDefaultMapping(): Partial<Record<MappingKey, string>> {
     const firstCategory = this.categoryColumns[0]?.name;
     const firstNumber = this.numericColumns[0]?.name;
+    const secondNumber = this.numericColumns[1]?.name;
 
     if (this.selectedChart.requiredMappings.includes('category')) {
+      // Prefer a non-year numeric column for the value axis (pie/donut/treemap).
+      const bestValueCol = this.numericColumns.find(c => !this.isLikelyYearColumn(c.name))?.name || firstNumber;
       return {
         category: firstCategory,
-        value: firstNumber,
+        value: bestValueCol,
       };
+    }
+
+    // KPI Card — only needs a single value column, no category/xAxis.
+    if (this.selectedChart.requiredMappings.includes('value')) {
+      const bestValueCol = this.numericColumns.find(c => !this.isLikelyYearColumn(c.name))?.name || firstNumber;
+      return { value: bestValueCol };
+    }
+
+    const previewKind = this.selectedChart?.previewKind;
+    if (previewKind === 'scatter' || previewKind === 'bubble' || previewKind === 'quadrant-bubble') {
+      // Skip year-like columns (2020, 2021…) so bubbles aren't all clustered
+      // at x˜2020 — pick two distinct non-year numeric columns instead.
+      const bestX = this.numericColumns.find(c => !this.isLikelyYearColumn(c.name))?.name || firstNumber;
+      const bestY = this.numericColumns.find(c => !this.isLikelyYearColumn(c.name) && c.name !== bestX)?.name
+        || secondNumber || firstNumber;
+      return { xAxis: bestX, yAxis: bestY };
+    }
+
+    if (previewKind === 'gantt') {
+      // Prefer year-like columns for the timeline so the Gantt shows a proper
+      // date range. If a year column exists, use it for both start and end —
+      // buildGanttOption will auto-increment end by 1 to give each row a
+      // 1-unit duration, producing a timeline like 2020?2024.
+      const yearCol = this.numericColumns.find(c => this.isLikelyYearColumn(c.name))?.name;
+      if (yearCol) {
+        return { xAxis: yearCol, yAxis: yearCol };
+      }
+      // No year column — use two distinct numeric columns with similar scale.
+      return { xAxis: firstNumber, yAxis: secondNumber || firstNumber };
+    }
+
+    // For axis charts prefer a non-year numeric column for yAxis so we don't
+    // accidentally render "sum of Year" (2020+2021+...) as the bar height.
+    const bestYAxis = this.numericColumns.find(c => !this.isLikelyYearColumn(c.name))?.name || firstNumber;
+
+    const chartType = this.selectedChartType || '';
+
+    // Multi-Level Comparison: set xAxis2 to a second category column so the
+    // preview shows a proper two-level X-axis hierarchy rather than plain bars.
+    if (chartType === 'multi-level-comparison-chart') {
+      const secondCategory = this.categoryColumns.find(c => c.name !== firstCategory)?.name;
+      return {
+        xAxis: firstCategory,
+        xAxis2: secondCategory,
+        yAxis: bestYAxis,
+      };
+    }
+
+    // For bar-line chart types that are NOT mixed/stacked variants: auto-set
+    // yAxis2 to a second numeric metric so the preview shows the characteristic
+    // dual-axis bars + line pattern instead of stacked multi-series bars.
+    if (previewKind === 'bar-line') {
+      const STACKED_BAR_LINE = ['mixed-stackbar-chart', 'mbar-mline'];
+      if (!STACKED_BAR_LINE.includes(chartType)) {
+        const secondMetric = this.numericColumns.find(
+          c => !this.isLikelyYearColumn(c.name) && c.name !== bestYAxis,
+        )?.name;
+        if (secondMetric) {
+          return {
+            xAxis: firstCategory,
+            yAxis: bestYAxis,
+            yAxis2: secondMetric,
+          };
+        }
+      }
     }
 
     return {
       xAxis: firstCategory,
-      yAxis: firstNumber,
+      yAxis: bestYAxis,
     };
+  }
+
+  private isLikelyYearColumn(colName: string): boolean {
+    if (!this.dataset) return false;
+    const sample = this.dataset.rows.slice(0, 20).map(r => Number(r[colName]));
+    const valid = sample.filter(v => Number.isFinite(v) && v !== 0);
+    if (!valid.length) return false;
+    return valid.every(v => v >= 1900 && v <= 2100);
+  }
+
+  /** Auto-pick a sensible default for the Series / split-by field — same idea
+   *  as createDefaultMapping for xAxis/yAxis, but only for chart types that
+   *  genuinely need multi-series to render correctly (stacked variants,
+   *  bar-line combos, bubble). For optional cases (plain bar, line, area,
+   *  scatter) the user picks if they want — we don't auto-fill. */
+  private applyDefaultSeriesField(): void {
+    if (!this.dataset || !this.supportsSeriesField) {
+      this.seriesField = '';
+      return;
+    }
+
+    // Preserve a valid existing selection (don't overwrite user's pick if it's
+    // still a real column in the current dataset).
+    if (
+      this.seriesField &&
+      this.dataset.columns.some((c) => c.name === this.seriesField)
+    ) {
+      return;
+    }
+
+    if (!this.requiresSeriesFieldDefault()) {
+      this.seriesField = '';
+      return;
+    }
+
+    const usedX = this.mapping.xAxis || this.mapping.category || '';
+    const usedY = this.mapping.yAxis || this.mapping.value || '';
+
+    // For multi-level comparison: match seriesField to xAxis2 (same column) so
+    // bars are both sub-labelled on the second X axis AND colour-coded.
+    if (this.selectedChartType === 'multi-level-comparison-chart' && this.mapping.xAxis2) {
+      this.seriesField = this.mapping.xAxis2;
+      return;
+    }
+
+    // Prefer string columns (most natural for grouping). Fallback to any
+    // non-numeric, non-empty column that isn't already used as x or y.
+    const stringCandidate = this.dataset.columns.find(
+      (c) => c.type === 'string' && c.name !== usedX && c.name !== usedY,
+    );
+    if (stringCandidate) {
+      this.seriesField = stringCandidate.name;
+      return;
+    }
+
+    // Year-like numeric columns (2020, 2021 …) are excellent series splitters
+    // for clustered/multi-level charts even though they're stored as numbers.
+    const yearCandidate = this.dataset.columns.find(
+      (c) => c.type === 'number' && c.name !== usedX && c.name !== usedY && this.isLikelyYearColumn(c.name),
+    );
+    if (yearCandidate) {
+      this.seriesField = yearCandidate.name;
+      return;
+    }
+
+    const anyCandidate = this.dataset.columns.find(
+      (c) => c.type !== 'empty' && c.type !== 'number' && c.name !== usedX && c.name !== usedY,
+    );
+    this.seriesField = anyCandidate ? anyCandidate.name : '';
+  }
+
+  private requiresSeriesFieldDefault(): boolean {
+    const kind = this.currentPreviewKind;
+    const chartType = this.selectedChartType || '';
+    // These axis-bar chart types render as plain bars without a series split —
+    // auto-default the series field so they show meaningful clustering/comparison.
+    const needsSeriesForClustering = [
+      'clustered-bar-chart',
+      'comparison-bar-chart',
+      'multi-level-comparison-chart',
+      'named-bar-chart-with-division',
+    ];
+    // Mixed/multi-series bar-line variants need stacked series to show their
+    // characteristic mixed-stack appearance. Plain bar-line chart types
+    // instead get a yAxis2 auto-set (in createDefaultMapping) so they render
+    // as single-metric bars + line — no seriesField needed there.
+    const stackedBarLineTypes = ['mixed-stackbar-chart', 'mbar-mline'];
+    return (
+      needsSeriesForClustering.includes(chartType) ||
+      stackedBarLineTypes.includes(chartType) ||
+      kind === 'stacked-bar' ||
+      kind === 'stacked-horizontal-bar' ||
+      kind === 'stacked-line' ||
+      kind === 'stacked-area' ||
+      kind === 'waterfall-stack' ||
+      kind === 'bubble' ||
+      kind === 'quadrant-bubble' ||
+      kind === 'gantt'
+    );
   }
 
   private renderPreview(): void {
@@ -3671,16 +3862,665 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
         return this.buildTreemapOption(mapping, aggregation, dataset, style, titleText);
       case 'scatter':
         return this.buildScatterOption(mapping, dataset, style, seriesField, titleText);
+      case 'bubble':
+        return this.buildBubbleOption(mapping, dataset, style, seriesField, titleText);
+      case 'quadrant-bubble':
+        return this.buildQuadrantBubbleOption(mapping, dataset, style, seriesField, titleText);
       case 'horizontal-bar':
         return this.buildAxisChartOption('bar', mapping, aggregation, dataset, style, seriesField, titleText, { horizontal: true });
+      case 'stacked-bar':
+        return this.buildAxisChartOption('bar', mapping, aggregation, dataset, style, seriesField, titleText, { stacked: true });
+      case 'stacked-horizontal-bar':
+        return this.buildAxisChartOption('bar', mapping, aggregation, dataset, style, seriesField, titleText, { horizontal: true, stacked: true });
+      case 'stacked-line':
+        return this.buildAxisChartOption('line', mapping, aggregation, dataset, style, seriesField, titleText, { stacked: true });
+      case 'stacked-area':
+        return this.buildAxisChartOption('line', mapping, aggregation, dataset, style, seriesField, titleText, { area: true, stacked: true });
       case 'area':
         return this.buildAxisChartOption('line', mapping, aggregation, dataset, style, seriesField, titleText, { area: true });
       case 'axis-line':
         return this.buildAxisChartOption('line', mapping, aggregation, dataset, style, seriesField, titleText);
+      case 'bar-line':
+        return this.buildBarLineOption(mapping, aggregation, dataset, style, seriesField, titleText);
+      case 'waterfall':
+        return this.buildWaterfallOption(mapping, aggregation, dataset, style, titleText);
+      case 'waterfall-stack':
+        return this.buildWaterfallStackOption(mapping, aggregation, dataset, style, seriesField, titleText);
+      case 'gantt':
+        return this.buildGanttOption(mapping, dataset, style, seriesField, titleText);
       case 'axis-bar':
       default:
         return this.buildAxisChartOption('bar', mapping, aggregation, dataset, style, seriesField, titleText);
     }
+  }
+
+  /** Bar + line combo with a secondary y-axis. Primary yAxis renders as bars,
+   *  yAxis2 (if set) renders as a line — same pattern the DVM combined-chart
+   *  components use. */
+  private buildBarLineOption(
+    mapping: Partial<Record<MappingKey, string>>,
+    aggregation: AggregationType,
+    dataset: UploadedDataset,
+    style: ChartStyle,
+    seriesField: string,
+    titleText: string,
+  ): echarts.EChartsOption {
+    const xKey = mapping.xAxis || '';
+    const yKey = mapping.yAxis || '';
+    const y2Key = mapping.yAxis2 || '';
+    const palette = this.getPaletteColors(style.palette);
+    const labelConfig = this.buildSeriesLabel(style);
+    const useMultiSeries = !!seriesField && dataset.columns.some((c) => c.name === seriesField) && seriesField !== xKey;
+    const hasSecondary = !!y2Key && dataset.columns.some((c) => c.name === y2Key);
+
+    let categories: string[];
+    const series: echarts.SeriesOption[] = [];
+    // Capture per-category bar totals so we can synthesise a "Total" line on
+    // top of the stack when yAxis2 isn't explicitly set. Without this, Mixed
+    // Stackbar with auto-default seriesField rendered as just stacked bars.
+    let barTotals: number[] | null = null;
+
+    if (useMultiSeries) {
+      const grouped = this.aggregateByCategoryAndSeries(dataset, xKey, yKey, seriesField, aggregation);
+      categories = grouped.categories;
+      barTotals = grouped.data.map((row) => row.reduce((acc, v) => acc + (Number(v) || 0), 0));
+      grouped.seriesNames.forEach((name, idx) => {
+        series.push({
+          name,
+          type: 'bar',
+          data: grouped.data.map((row) => row[idx]),
+          stack: 'total',
+          itemStyle: { color: palette[idx % palette.length] },
+          label: labelConfig as unknown as Record<string, unknown>,
+        } as echarts.SeriesOption);
+      });
+    } else {
+      const aggregated = this.aggregateByCategory(dataset, xKey, yKey, aggregation);
+      categories = aggregated.map((item) => item.name);
+      series.push({
+        name: yKey || 'Value',
+        type: 'bar',
+        data: aggregated.map((item) => item.value),
+        itemStyle: { color: palette[0] },
+        label: labelConfig as unknown as Record<string, unknown>,
+      } as echarts.SeriesOption);
+    }
+
+    if (hasSecondary) {
+      const y2Aggregated = this.aggregateByCategory(dataset, xKey, y2Key, aggregation);
+      const y2Values = categories.map((cat) => {
+        const match = y2Aggregated.find((item) => item.name === cat);
+        return match ? match.value : 0;
+      });
+      series.push({
+        name: y2Key,
+        type: 'line',
+        yAxisIndex: 1,
+        data: y2Values,
+        smooth: true,
+        itemStyle: { color: palette[(useMultiSeries ? series.length : 1) % palette.length] },
+        lineStyle: { width: 2.5 },
+        symbol: 'circle',
+        symbolSize: 6,
+        label: labelConfig as unknown as Record<string, unknown>,
+      } as echarts.SeriesOption);
+    } else if (useMultiSeries && barTotals) {
+      // No explicit yAxis2 — overlay a "Total" line so the bar-line combo
+      // shape is visible (sum across all stack segments per category).
+      series.push({
+        name: 'Total',
+        type: 'line',
+        yAxisIndex: 1,
+        data: barTotals,
+        smooth: true,
+        itemStyle: { color: palette[series.length % palette.length] },
+        lineStyle: { width: 2.5 },
+        symbol: 'circle',
+        symbolSize: 6,
+      } as echarts.SeriesOption);
+    } else {
+      // Single-series fallback — synthesise a running-average trend line so
+      // the preview still conveys "bar + line combo" intent.
+      const values = (series[0] as { data: number[] }).data;
+      const trend = values.map((_, idx) => {
+        const window = values.slice(0, idx + 1);
+        return window.reduce((acc, v) => acc + (Number(v) || 0), 0) / window.length;
+      });
+      series.push({
+        name: 'Trend',
+        type: 'line',
+        yAxisIndex: 1,
+        data: trend,
+        smooth: true,
+        itemStyle: { color: palette[1 % palette.length] },
+        lineStyle: { width: 2.5, type: 'dashed' },
+        symbol: 'circle',
+        symbolSize: 6,
+      } as echarts.SeriesOption);
+    }
+
+    // Secondary X-axis (X2): a second category axis below the primary X,
+    // showing the X2 column's value for each primary X category (uses the
+    // first row matched per category). Same pattern as buildAxisChartOption.
+    const x2Key = mapping.xAxis2 || '';
+    const hasX2 = !!x2Key && dataset.columns.some((c) => c.name === x2Key);
+    let xAxisConfig: unknown = { type: 'category', data: categories, name: style.xAxisLabel || xKey || '' };
+    if (hasX2) {
+      const x2ByCategory = new Map<string, string>();
+      dataset.rows.forEach((row) => {
+        const cat = String(row[xKey] || '(blank)');
+        if (!x2ByCategory.has(cat)) {
+          x2ByCategory.set(cat, String(row[x2Key] ?? ''));
+        }
+      });
+      const x2Categories = categories.map((cat) => x2ByCategory.get(cat) ?? '');
+      xAxisConfig = [
+        { type: 'category', data: categories, name: style.xAxisLabel || xKey || '' },
+        {
+          type: 'category',
+          data: x2Categories,
+          name: x2Key,
+          position: 'bottom',
+          offset: 28,
+          splitLine: { show: false },
+          axisTick: { show: true },
+          axisLine: { show: true },
+        },
+      ];
+    }
+
+    const formatter = this.buildAxisLabelFormatter(style);
+    const gridConfig = this.buildGridConfig(style, false) as Record<string, unknown>;
+    if (hasX2) {
+      gridConfig['bottom'] = Math.max(72, Number(gridConfig['bottom'] || 40) + 36);
+    }
+
+    return {
+      title: this.buildTitleConfig(style, titleText),
+      legend: this.buildLegendConfig(style),
+      grid: gridConfig,
+      tooltip: { trigger: 'axis', axisPointer: { type: 'cross' } },
+      xAxis: xAxisConfig as echarts.EChartsOption['xAxis'],
+      yAxis: [
+        { type: 'value', name: style.yAxisLabel || yKey || '', axisLabel: { formatter } },
+        { type: 'value', name: y2Key || (useMultiSeries ? 'Total' : 'Trend'), position: 'right', axisLabel: { formatter } },
+      ],
+      series,
+    } as echarts.EChartsOption;
+  }
+
+  /** Scatter with size dimension. If `size` mapping is set, point radius
+   *  reflects the value; otherwise falls back to fixed-radius bubbles so the
+   *  preview still looks like a bubble chart, not a flat scatter. */
+  private buildBubbleOption(
+    mapping: Partial<Record<MappingKey, string>>,
+    dataset: UploadedDataset,
+    style: ChartStyle,
+    seriesField: string,
+    titleText: string,
+  ): echarts.EChartsOption {
+    const xKey = mapping.xAxis || '';
+    const yKey = mapping.yAxis || '';
+    const sizeKey = mapping.size || '';
+    const colorByKey = mapping.colorBy || seriesField || '';
+    const palette = this.getPaletteColors(style.palette);
+
+    const xValues = dataset.rows.map((row) => this.toNumber(row[xKey]));
+    const yValues = dataset.rows.map((row) => this.toNumber(row[yKey]));
+    const sizeValues = sizeKey
+      ? dataset.rows.map((row) => this.toNumber(row[sizeKey]))
+      : [];
+    const sizeMax = sizeValues.length ? Math.max(...sizeValues, 1) : 1;
+    const minRadius = 8;
+    const maxRadius = 36;
+
+    const useGroups = !!colorByKey && dataset.columns.some((c) => c.name === colorByKey);
+    const groups = new Map<string, Array<[number, number, number]>>();
+    if (useGroups) {
+      dataset.rows.forEach((row, idx) => {
+        const group = String(row[colorByKey] || '(blank)');
+        const point: [number, number, number] = [xValues[idx], yValues[idx], sizeValues[idx] ?? 0];
+        const list = groups.get(group) || [];
+        list.push(point);
+        groups.set(group, list);
+      });
+    }
+
+    const symbolSize = (value: unknown): number => {
+      if (!sizeKey) return minRadius + 6;
+      const raw = Array.isArray(value) ? Number(value[2]) : Number(value);
+      if (!Number.isFinite(raw) || raw <= 0) return minRadius;
+      return minRadius + (raw / sizeMax) * (maxRadius - minRadius);
+    };
+
+    const series: echarts.SeriesOption[] = useGroups
+      ? Array.from(groups.entries()).map(([name, data], idx) => ({
+          name,
+          type: 'scatter',
+          data,
+          symbolSize,
+          itemStyle: { color: palette[idx % palette.length], opacity: 0.7 },
+        } as echarts.SeriesOption))
+      : [{
+          name: yKey || 'Series',
+          type: 'scatter',
+          data: xValues.map((x, i) => [x, yValues[i], sizeValues[i] ?? 0]),
+          symbolSize,
+          itemStyle: { color: palette[0], opacity: 0.75 },
+        } as echarts.SeriesOption];
+
+    const formatter = this.buildAxisLabelFormatter(style);
+    return {
+      title: this.buildTitleConfig(style, titleText),
+      legend: this.buildLegendConfig(style),
+      grid: this.buildGridConfig(style, false),
+      tooltip: { trigger: 'item' },
+      xAxis: { type: 'value', name: style.xAxisLabel || xKey || '', axisLabel: { formatter } },
+      yAxis: { type: 'value', name: style.yAxisLabel || yKey || '', axisLabel: { formatter } },
+      series,
+    } as echarts.EChartsOption;
+  }
+
+  /** Quadrant Bubble: scatter plot with 4 coloured quadrant backgrounds,
+   *  dashed crosshair dividers at data midpoints, and optional bubble sizing. */
+  private buildQuadrantBubbleOption(
+    mapping: Partial<Record<MappingKey, string>>,
+    dataset: UploadedDataset,
+    style: ChartStyle,
+    seriesField: string,
+    titleText: string,
+  ): echarts.EChartsOption {
+    const xKey = mapping.xAxis || '';
+    const yKey = mapping.yAxis || '';
+    const sizeKey = mapping.size || '';
+    const colorByKey = mapping.colorBy || seriesField || '';
+    const palette = this.getPaletteColors(style.palette);
+
+    // Compute data extent for midpoints and axis padding
+    const allXRaw = dataset.rows.map(r => this.toNumber(r[xKey]));
+    const allYRaw = dataset.rows.map(r => this.toNumber(r[yKey]));
+    const xMin = Math.min(...allXRaw);
+    const xMax = Math.max(...allXRaw);
+    const yMin = Math.min(...allYRaw);
+    const yMax = Math.max(...allYRaw);
+    const xPad = (xMax - xMin) * 0.08 || 1;
+    const yPad = (yMax - yMin) * 0.08 || 1;
+    const xMid = (xMin + xMax) / 2;
+    const yMid = (yMin + yMax) / 2;
+    const xL = xMin - xPad;
+    const xR = xMax + xPad;
+    const yB = yMin - yPad;
+    const yT = yMax + yPad;
+
+    // Size scaling
+    const sizeValues = sizeKey ? dataset.rows.map(r => this.toNumber(r[sizeKey])) : [];
+    const sizeMax = sizeValues.length ? Math.max(...sizeValues, 1) : 1;
+    const minR = 10;
+    const maxR = 40;
+    const symbolSize = (value: unknown): number => {
+      if (!sizeKey || !sizeValues.length) return 18;
+      const raw = Array.isArray(value) ? Number(value[2]) : Number(value);
+      if (!Number.isFinite(raw) || raw <= 0) return minR;
+      return minR + (raw / sizeMax) * (maxR - minR);
+    };
+
+    // Build scatter series grouped by colorBy / seriesField
+    let series: echarts.SeriesOption[];
+    if (colorByKey && dataset.columns.some(c => c.name === colorByKey)) {
+      const grouped = new Map<string, number[][]>();
+      dataset.rows.forEach(row => {
+        const key = row[colorByKey] || '(blank)';
+        const pts = grouped.get(key) || [];
+        const pt: number[] = [this.toNumber(row[xKey]), this.toNumber(row[yKey])];
+        if (sizeKey) pt.push(this.toNumber(row[sizeKey]));
+        pts.push(pt);
+        grouped.set(key, pts);
+      });
+      series = Array.from(grouped.entries()).map(([name, data], idx) => ({
+        name,
+        type: 'scatter',
+        data,
+        symbolSize,
+        itemStyle: { color: palette[idx % palette.length], opacity: 0.85 },
+      } as echarts.SeriesOption));
+    } else {
+      const points = dataset.rows.map(row => {
+        const pt: number[] = [this.toNumber(row[xKey]), this.toNumber(row[yKey])];
+        if (sizeKey) pt.push(this.toNumber(row[sizeKey]));
+        return pt;
+      });
+      series = [{ name: yKey || 'Value', type: 'scatter', data: points, symbolSize, itemStyle: { color: palette[0], opacity: 0.85 } } as echarts.SeriesOption];
+    }
+
+    // Quadrant background colours — light tints matching reference (BL, BR, TL, TR)
+    const Q = [
+      'rgba(239,68,68,0.09)',    // bottom-left: light red
+      'rgba(245,158,11,0.09)',   // bottom-right: light amber
+      'rgba(16,185,129,0.09)',   // top-left: light green
+      'rgba(59,130,246,0.09)',   // top-right: light blue
+    ];
+
+    // Attach quadrant markArea + crosshair markLine to the first series
+    const firstSeries = series[0] as Record<string, unknown>;
+    firstSeries['markArea'] = {
+      silent: true,
+      data: [
+        [{ coord: [xL, yB], itemStyle: { color: Q[0] } }, { coord: [xMid, yMid] }],
+        [{ coord: [xMid, yB], itemStyle: { color: Q[1] } }, { coord: [xR, yMid] }],
+        [{ coord: [xL, yMid], itemStyle: { color: Q[2] } }, { coord: [xMid, yT] }],
+        [{ coord: [xMid, yMid], itemStyle: { color: Q[3] } }, { coord: [xR, yT] }],
+      ],
+    };
+    firstSeries['markLine'] = {
+      silent: true,
+      symbol: ['none', 'none'],
+      lineStyle: { color: '#6b7280', type: 'dashed', width: 1.5, opacity: 0.55 },
+      label: { show: false },
+      data: [{ xAxis: xMid }, { yAxis: yMid }],
+    };
+
+    const formatter = this.buildAxisLabelFormatter(style);
+    return {
+      title: this.buildTitleConfig(style, titleText),
+      legend: this.buildLegendConfig(style),
+      grid: this.buildGridConfig(style, false),
+      tooltip: { trigger: 'item' },
+      xAxis: { type: 'value', name: style.xAxisLabel || xKey || '', axisLabel: { formatter }, min: xL, max: xR },
+      yAxis: { type: 'value', name: style.yAxisLabel || yKey || '', axisLabel: { formatter }, min: yB, max: yT },
+      series,
+    } as echarts.EChartsOption;
+  }
+
+  /** Simple Gantt-style timeline: each row becomes one horizontal bar from
+   *  xAxis (start) to yAxis (end / numeric position), grouped by category
+   *  (seriesField if present, else xAxis). */
+  private buildGanttOption(
+    mapping: Partial<Record<MappingKey, string>>,
+    dataset: UploadedDataset,
+    style: ChartStyle,
+    seriesField: string,
+    titleText: string,
+  ): echarts.EChartsOption {
+    const startKey = mapping.xAxis || '';
+    const endKey = mapping.yAxis || '';
+    const categoryKey = seriesField && dataset.columns.some((c) => c.name === seriesField) ? seriesField : startKey;
+    const palette = this.getPaletteColors(style.palette);
+
+    const sameColumn = startKey === endKey;
+    const tasks: Array<{ category: string; start: number; end: number; label: string }> = [];
+    dataset.rows.forEach((row) => {
+      const rawA = this.toNumber(row[startKey]);
+      const rawB = this.toNumber(row[endKey]);
+      // When the same column is mapped to both axes (e.g., Year?Year), each row
+      // gets a 1-unit duration so the Gantt shows a timeline rather than zero bars.
+      const start = sameColumn ? rawA : Math.min(rawA, rawB);
+      const end = sameColumn ? rawA + 1 : Math.max(rawA, rawB);
+      if (end <= start) return;
+      tasks.push({
+        category: String(row[categoryKey] || '(blank)'),
+        start,
+        end,
+        label: String(row[categoryKey] || ''),
+      });
+    });
+
+    // If all rows were filtered (e.g., all values are 0), fall back to horizontal bar.
+    if (!tasks.length) {
+      const catCol = categoryKey !== startKey ? categoryKey : (this.categoryColumns[0]?.name || startKey);
+      return this.buildAxisChartOption('bar', { xAxis: catCol, yAxis: startKey }, 'sum', dataset, style, '', titleText, { horizontal: true });
+    }
+
+    const categories = Array.from(new Set(tasks.map((t) => t.category)));
+    // Each "bar" is positioned by start (transparent placeholder) + duration
+    // (visible coloured segment) stacked together — standard ECharts Gantt trick.
+    const placeholderData: Array<{ value: number; itemStyle: Record<string, unknown> }> = [];
+    const durationData: Array<{ value: number; itemStyle: Record<string, unknown> }> = [];
+    const yIndexByCategory = new Map<string, number>(categories.map((c, idx) => [c, idx]));
+
+    categories.forEach(() => {
+      placeholderData.push({ value: 0, itemStyle: { color: 'transparent' } });
+      durationData.push({ value: 0, itemStyle: { color: palette[0] } });
+    });
+
+    // For multi-row Gantt, fold all tasks into one row per category by taking
+    // earliest start + latest end (a "bar = lifetime of category" preview).
+    const aggregatedByCategory = new Map<string, { start: number; end: number }>();
+    for (const task of tasks) {
+      const existing = aggregatedByCategory.get(task.category);
+      if (!existing) {
+        aggregatedByCategory.set(task.category, { start: task.start, end: task.end });
+      } else {
+        existing.start = Math.min(existing.start, task.start);
+        existing.end = Math.max(existing.end, task.end);
+      }
+    }
+    aggregatedByCategory.forEach((range, category) => {
+      const idx = yIndexByCategory.get(category);
+      if (idx === undefined) return;
+      placeholderData[idx] = { value: range.start, itemStyle: { color: 'transparent', borderColor: 'transparent' } };
+      durationData[idx] = { value: range.end - range.start, itemStyle: { color: palette[idx % palette.length] } };
+    });
+
+    // Start the x-axis from the earliest task start so bars are visible even
+    // when start values are large numbers (e.g. year 2020). Without this, a
+    // bar spanning 2020?2025 is only 5/2500 wide and invisible.
+    const allStarts = Array.from(aggregatedByCategory.values()).map(r => r.start);
+    const xAxisMin = allStarts.length && Math.min(...allStarts) > 0 ? Math.min(...allStarts) : undefined;
+
+    const formatter = this.buildAxisLabelFormatter(style);
+    return {
+      title: this.buildTitleConfig(style, titleText),
+      legend: { show: false },
+      grid: this.buildGridConfig(style, true),
+      tooltip: {
+        trigger: 'axis',
+        axisPointer: { type: 'shadow' },
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        formatter: (params: any): string => {
+          const list = Array.isArray(params) ? params : [params];
+          const visible = list.find((p: any) => p?.seriesName !== 'Start');
+          const placeholder = list.find((p: any) => p?.seriesName === 'Start');
+          if (!visible) return '';
+          const startVal = Number(placeholder?.value ?? 0);
+          const endVal = startVal + Number(visible.value ?? 0);
+          return `${visible.name}<br/>Start: ${this.formatNumber(startVal, style)}<br/>End: ${this.formatNumber(endVal, style)}`;
+        },
+      },
+      xAxis: { type: 'value', min: xAxisMin, name: style.xAxisLabel || startKey || '', axisLabel: { formatter } },
+      yAxis: { type: 'category', data: categories, name: style.yAxisLabel || categoryKey || '' },
+      series: [
+        {
+          name: 'Start',
+          type: 'bar',
+          stack: 'total',
+          silent: true,
+          itemStyle: { color: 'transparent', borderColor: 'transparent' },
+          emphasis: { itemStyle: { color: 'transparent', borderColor: 'transparent' } },
+          data: placeholderData,
+        },
+        {
+          name: 'Duration',
+          type: 'bar',
+          stack: 'total',
+          data: durationData,
+          label: this.buildSeriesLabel(style) as unknown as Record<string, unknown>,
+        },
+      ],
+    } as echarts.EChartsOption;
+  }
+
+  /** ECharts waterfall pattern: stack a transparent placeholder bar (running
+   *  pre-balance) with a coloured delta bar so each step shows the cumulative
+   *  contribution. Positive and negative deltas use separate visible series so
+   *  they can be coloured independently. */
+  private buildWaterfallOption(
+    mapping: Partial<Record<MappingKey, string>>,
+    aggregation: AggregationType,
+    dataset: UploadedDataset,
+    style: ChartStyle,
+    titleText: string,
+  ): echarts.EChartsOption {
+    const xKey = mapping.xAxis || '';
+    const yKey = mapping.yAxis || '';
+    const palette = this.getPaletteColors(style.palette);
+    const positiveColor = palette[0] || '#10b981';
+    const negativeColor = palette[1] || palette[0] || '#ef4444';
+
+    const aggregated = this.aggregateByCategory(dataset, xKey, yKey, aggregation);
+    const categories = aggregated.map((entry) => entry.name);
+    const values = aggregated.map((entry) => Number(entry.value) || 0);
+
+    const placeholder: Array<number | string> = [];
+    const positive: Array<number | string> = [];
+    const negative: Array<number | string> = [];
+    let running = 0;
+    for (const value of values) {
+      if (value >= 0) {
+        placeholder.push(running);
+        positive.push(value);
+        negative.push('-');
+      } else {
+        placeholder.push(running + value);
+        positive.push('-');
+        negative.push(-value);
+      }
+      running += value;
+    }
+
+    const labelConfig = this.buildSeriesLabel(style);
+    const valueAxisFormatter = this.buildAxisLabelFormatter(style);
+
+    return {
+      title: this.buildTitleConfig(style, titleText),
+      legend: { ...this.buildLegendConfig(style), data: ['Increase', 'Decrease'] },
+      grid: this.buildGridConfig(style, false),
+      tooltip: {
+        trigger: 'axis',
+        axisPointer: { type: 'shadow' },
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        formatter: (params: any): string => {
+          const list = Array.isArray(params) ? params : [params];
+          const real = list.find((p: any) => p?.seriesName !== 'Placeholder' && p?.value !== '-' && p?.value != null);
+          if (!real) return '';
+          const raw = Number(real.value);
+          return `${real.name}<br/>${real.seriesName}: ${this.formatNumber(raw, style)}`;
+        },
+      },
+      xAxis: {
+        type: 'category',
+        data: categories,
+        name: style.xAxisLabel || xKey || '',
+      },
+      yAxis: {
+        type: 'value',
+        name: style.yAxisLabel || yKey || '',
+        axisLabel: { formatter: valueAxisFormatter },
+      },
+      series: [
+        {
+          name: 'Placeholder',
+          type: 'bar',
+          stack: 'total',
+          silent: true,
+          itemStyle: { color: 'transparent', borderColor: 'transparent' },
+          emphasis: { itemStyle: { color: 'transparent', borderColor: 'transparent' } },
+          data: placeholder,
+        },
+        {
+          name: 'Increase',
+          type: 'bar',
+          stack: 'total',
+          itemStyle: { color: positiveColor },
+          label: labelConfig as unknown as Record<string, unknown>,
+          data: positive,
+        },
+        {
+          name: 'Decrease',
+          type: 'bar',
+          stack: 'total',
+          itemStyle: { color: negativeColor },
+          label: labelConfig as unknown as Record<string, unknown>,
+          data: negative,
+        },
+      ],
+    } as echarts.EChartsOption;
+  }
+
+  /** Waterfall Stack: each series contributes a stacked segment per category,
+   *  and the running total across categories creates a waterfall cumulative
+   *  effect. Without a seriesField it falls back to a plain waterfall. */
+  private buildWaterfallStackOption(
+    mapping: Partial<Record<MappingKey, string>>,
+    aggregation: AggregationType,
+    dataset: UploadedDataset,
+    style: ChartStyle,
+    seriesField: string,
+    titleText: string,
+  ): echarts.EChartsOption {
+    const xKey = mapping.xAxis || '';
+    const yKey = mapping.yAxis || '';
+    const palette = this.getPaletteColors(style.palette);
+    const labelConfig = this.buildSeriesLabel(style);
+
+    const hasMultiSeries = !!seriesField && dataset.columns.some((c) => c.name === seriesField) && seriesField !== xKey;
+    if (!hasMultiSeries) {
+      return this.buildWaterfallOption(mapping, aggregation, dataset, style, titleText);
+    }
+
+    const grouped = this.aggregateByCategoryAndSeries(dataset, xKey, yKey, seriesField, aggregation);
+    const { categories, seriesNames, data } = grouped;
+
+    // For each category compute the cumulative starting offset across all series.
+    // Each bar within a category stacks — plus we add one transparent placeholder
+    // per category whose height is the running cumulative total up to that point.
+    const categoryTotals = data.map(row => row.reduce((s, v) => s + (Number(v) || 0), 0));
+    const placeholderData: number[] = [];
+    let runningTotal = 0;
+    for (const total of categoryTotals) {
+      placeholderData.push(runningTotal);
+      runningTotal += total;
+    }
+
+    const series: echarts.SeriesOption[] = [
+      {
+        name: '__placeholder__',
+        type: 'bar',
+        stack: 'wf',
+        silent: true,
+        itemStyle: { color: 'transparent', borderColor: 'transparent' },
+        emphasis: { itemStyle: { color: 'transparent', borderColor: 'transparent' } },
+        data: placeholderData,
+      } as echarts.SeriesOption,
+      ...seriesNames.map((name, idx) => ({
+        name,
+        type: 'bar' as const,
+        stack: 'wf',
+        data: data.map(row => row[idx] ?? 0),
+        itemStyle: { color: palette[idx % palette.length] },
+        label: labelConfig as unknown as Record<string, unknown>,
+      } as echarts.SeriesOption)),
+    ];
+
+    const formatter = this.buildAxisLabelFormatter(style);
+    return {
+      title: this.buildTitleConfig(style, titleText),
+      legend: this.buildLegendConfig(style),
+      grid: this.buildGridConfig(style, false),
+      tooltip: {
+        trigger: 'axis',
+        axisPointer: { type: 'shadow' },
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        formatter: (params: any): string => {
+          const list = (Array.isArray(params) ? params : [params]).filter((p: any) => p?.seriesName !== '__placeholder__');
+          const name = String(list[0]?.name ?? '');
+          const lines = list.map((p: any) => `${p.marker || ''} ${p.seriesName}: ${this.formatNumber(Number(p.value ?? 0), style)}`);
+          return `<strong>${name}</strong><br/>${lines.join('<br/>')}`;
+        },
+      },
+      xAxis: { type: 'category', data: categories, name: style.xAxisLabel || xKey || '' },
+      yAxis: { type: 'value', name: style.yAxisLabel || yKey || '', axisLabel: { formatter } },
+      series,
+    } as echarts.EChartsOption;
   }
 
   private buildLegendConfig(style: ChartStyle): Record<string, unknown> {
@@ -3747,13 +4587,14 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
     style: ChartStyle,
     seriesField: string,
     titleText: string,
-    options: { horizontal?: boolean; area?: boolean } = {},
+    options: { horizontal?: boolean; area?: boolean; stacked?: boolean } = {},
   ): echarts.EChartsOption {
     const xKey = mapping.xAxis || '';
     const yKey = mapping.yAxis || '';
     const palette = this.getPaletteColors(style.palette);
     const labelConfig = this.buildSeriesLabel(style);
     const useMultiSeries = !!seriesField && dataset.columns.some((c) => c.name === seriesField) && seriesField !== xKey;
+    const stackId = options.stacked ? 'total' : undefined;
 
     let categories: string[];
     let series: echarts.SeriesOption[];
@@ -3769,6 +4610,7 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
         itemStyle: { color: palette[idx % palette.length] },
         label: labelConfig as unknown as Record<string, unknown>,
         ...(options.area ? { areaStyle: {} } : {}),
+        ...(stackId ? { stack: stackId } : {}),
       } as echarts.SeriesOption));
     } else {
       const aggregated = this.aggregateByCategory(dataset, xKey, yKey, aggregation);
@@ -3782,26 +4624,32 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
         itemStyle: { color: palette[0] },
         label: labelConfig as unknown as Record<string, unknown>,
         ...(options.area ? { areaStyle: {} } : {}),
+        ...(stackId ? { stack: stackId } : {}),
       } as echarts.SeriesOption];
+    }
 
-      const y2Key = mapping.yAxis2 || '';
-      if (y2Key && dataset.columns.some((c) => c.name === y2Key)) {
-        const y2Aggregated = this.aggregateByCategory(dataset, xKey, y2Key, aggregation);
-        const y2Values = categories.map((cat) => {
-          const match = y2Aggregated.find((item) => item.name === cat);
-          return match ? match.value : 0;
-        });
-        const secondaryType: 'line' | 'bar' = seriesType === 'bar' ? 'line' : 'bar';
-        series.push({
-          name: y2Key,
-          type: secondaryType,
-          yAxisIndex: 1,
-          data: y2Values,
-          smooth: secondaryType === 'line',
-          itemStyle: { color: palette[1 % palette.length] },
-          label: labelConfig as unknown as Record<string, unknown>,
-        } as echarts.SeriesOption);
-      }
+    // Secondary y-axis series — applied to BOTH single- and multi-series paths
+    // so stacked / multi-series charts can also show an extra metric on yAxis2.
+    const secondaryYKey = mapping.yAxis2 || '';
+    if (secondaryYKey && dataset.columns.some((c) => c.name === secondaryYKey)) {
+      const y2Aggregated = this.aggregateByCategory(dataset, xKey, secondaryYKey, aggregation);
+      const y2Values = categories.map((cat) => {
+        const match = y2Aggregated.find((item) => item.name === cat);
+        return match ? match.value : 0;
+      });
+      const secondaryType: 'line' | 'bar' = seriesType === 'bar' ? 'line' : 'bar';
+      series.push({
+        name: secondaryYKey,
+        type: secondaryType,
+        yAxisIndex: 1,
+        data: y2Values,
+        smooth: secondaryType === 'line',
+        itemStyle: { color: palette[(series.length) % palette.length] },
+        lineStyle: secondaryType === 'line' ? { width: 2.5 } : undefined,
+        symbol: secondaryType === 'line' ? 'circle' : undefined,
+        symbolSize: secondaryType === 'line' ? 6 : undefined,
+        label: labelConfig as unknown as Record<string, unknown>,
+      } as echarts.SeriesOption);
     }
 
     const refValue = this.currentShapeOptions?.referenceValue;
@@ -4556,7 +5404,7 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
     if (previewKind === 'table') {
       return [];
     }
-    if (previewKind === 'scatter') {
+    if (previewKind === 'scatter' || previewKind === 'bubble' || previewKind === 'gantt') {
       return ['xAxis', 'yAxis'];
     }
     if (this.selectedChart?.requiredMappings.includes('value')) {
@@ -4958,3 +5806,4 @@ export class SelfServiceVisualizationComponent implements OnInit, AfterViewInit,
     this.dashboardCharts.forEach((chart) => chart.resize());
   };
 }
+
