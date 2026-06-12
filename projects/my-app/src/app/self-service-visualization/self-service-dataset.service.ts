@@ -84,7 +84,7 @@ export class SelfServiceDatasetService {
   executeEntityQuery(payload: ExecuteEntityQueryPayload): Observable<Array<Record<string, unknown>>> {
     return this.http
       .post<unknown>(
-        buildSelfServiceApiUrl('/getData'),
+        buildSelfServiceApiUrl('/persistComputedColumn'),
         payload,
       )
       .pipe(

@@ -1,5 +1,5 @@
 export const environment = {
-  URL: 'http://localhost:8880',
+  URL: 'http://localhost:8880/spriced/platform',
   SELF_SERVICE_CHAT_API_URL: 'http://localhost:8880/spriced/platform/ppt-dashboard/generate',
   KAVERI_DASHBOARD_CONFIG_BASE_URL: 'http://localhost:8880/spriced/platform',
   KEYCLOAK_URL: 'https://auth.dev.simadvisory.com/auth',

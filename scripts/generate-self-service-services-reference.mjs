@@ -309,7 +309,7 @@ const doc = new Document({
           ],
           [
             "executeEntityQuery(payload)",
-            "POST /getData",
+            "POST /persistComputedColumn",
             "Executes the dynamic formula builder payload with entityName, attributesList, and filterList, and returns the backend-generated rows.",
           ],
           [
